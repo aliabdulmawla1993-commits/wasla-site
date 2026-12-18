@@ -1,0 +1,133 @@
+# wasla.dk
+
+Statisk side på GitHub Pages. Alle nøgler og id'er står ét sted: **`config.js`** i roden.
+
+```js
+window.WASLA_CONFIG = {
+  LEAD_ENDPOINT: '',  // modtager af kontaktformular, chat-booking og chat-samtaler
+  GA_ID: '',          // Google Analytics 4 måle-id, fx 'G-ABC123XYZ'
+  PSI_KEY: ''         // Google PageSpeed Insights API-nøgle til "Tjek min side"
+};
+```
+
+Ret filen direkte på GitHub (blyanten), tryk "Commit changes", og siden er opdateret efter ca. 1 minut.
+Når du har ændret `config.js`, så hæv tallet i `?v=1` i `tools/post.py` (V['config']) og kør trinnene under "Byg siden", eller bed Claude om det, så browsere henter den nye fil.
+
+---
+
+## 1. Leads ét sted (LEAD_ENDPOINT)
+
+Kontaktformularen og chatten sender til samme modtager. Felterne er:
+`type` (kontakt, booking eller chat), `navn`, `telefon`, `besked`, `booking`, `virksomhed`, `samtale`, `side`, `tidspunkt`, `sprog`.
+
+"Tak, beskeden er modtaget" vises **kun**, når modtageren svarer OK. Ved fejl ser kunden en dansk fejlbesked med WhatsApp-link og telefonnummer.
+Så længe `LEAD_ENDPOINT` er tom, sendes til den gamle Google Form, og kunden får at vide, at vi ikke kan bekræfte modtagelsen.
+
+Chat-samtaler sendes, når kunden lukker chatten, efter 2 minutter uden ny besked, eller når siden lukkes.
+
+> **Status (17. dec. 2026):** Valg A er sat op og testet. Projektet hedder **Wasla lead-modtager** og ligger på aliabdulmawla1993@gmail.com. Henvendelser lander i regnearket **Wasla henvendelser** og som mail til samme adresse. Alle felter gemmes som tekst, så telefonnumre ikke ændres. Retter du i scriptet: *Implementer → Administrer implementeringer → blyant → Version: Ny version → Implementer*, så adressen forbliver den samme.
+
+### Valg A: Google Apps Script (gratis, lander i et Google Sheet og en mail til dig)
+
+1. Opret et nyt Google Sheet, fx "Wasla leads". Skriv i række 1: `tidspunkt, type, navn, telefon, besked, booking, virksomhed, side, sprog, samtale`.
+2. Menu **Udvidelser → Apps Script**. Slet det, der står, og indsæt:
+
+```js
+const MAIL = 'aliabdulmawla1993@gmail.com';
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const sh = SpreadsheetApp.getActive().getSheets()[0];
+    sh.appendRow([d.tidspunkt, d.type, d.navn, d.telefon, d.besked, d.booking, d.virksomhed, d.side, d.sprog, d.samtale]);
+    const emne = d.type === 'booking' ? 'Ny mødebooking: ' + d.booking : d.type === 'chat' ? 'Ny chat på wasla.dk' : 'Ny henvendelse fra ' + d.navn;
+    MailApp.sendEmail(MAIL, emne, Object.keys(d).map(k => k + ': ' + d[k]).join('\n'));
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, fejl: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+```
+
+3. **Implementer → Ny implementering → Type: Webapp**. "Udfør som": *Mig*. "Hvem har adgang": *Alle*. Tryk Implementer, og godkend adgang.
+4. Kopiér webapp-adressen (slutter på `/exec`) ind i `LEAD_ENDPOINT` i `config.js`.
+5. Test: send formularen på wasla.dk. Der skal komme en række i arket og en mail.
+
+### Valg B: Formspree
+
+1. Opret en konto på formspree.io, og lav en ny form med din mail som modtager.
+2. Kopiér adressen `https://formspree.io/f/XXXXXXX` ind i `LEAD_ENDPOINT`.
+3. Under formens indstillinger: tilføj `wasla.dk` som tilladt domæne. Gratisplanen har et loft over antal beskeder pr. måned.
+
+---
+
+## 2. Google Analytics 4 og samtykke (GA_ID)
+
+1. Gå til analytics.google.com → **Administrator → Opret → Ejendom**. Navn: Wasla, land Danmark, valuta DKK.
+2. Vælg **Web**, skriv `https://wasla.dk`, og opret datastrømmen.
+3. Kopiér **Måle-id** (starter med `G-`) ind i `GA_ID` i `config.js`.
+
+Når `GA_ID` er udfyldt, vises en dansk samtykke-boks. GA4 indlæses **kun**, hvis besøgende trykker "Ja tak". Valget gemmes i browseren.
+
+Events, der sendes:
+
+| Event | Hvornår |
+|---|---|
+| `click_tel` | klik på et telefonnummer (header, bundbjælke, tekst) |
+| `click_whatsapp` | klik på et wa.me-link |
+| `generate_lead` | kontaktformularen er modtaget (kun ved bekræftet svar) |
+| `chat_open` | chatten åbnes |
+| `booking_complete` | mødebooking i chatten er sendt |
+
+Markér `generate_lead` og `booking_complete` som **nøglebegivenheder** i GA4 (Administrator → Begivenheder).
+
+## 3. Google Search Console
+
+1. Gå til search.google.com/search-console, og tilføj ejendommen `wasla.dk` som **Domæne**.
+2. Google viser en TXT-post. Læg den ind i DNS hos One.com (Avanceret DNS → TXT), og tryk Bekræft. Det kan tage op til et døgn.
+3. Vælg **Sitemaps**, skriv `sitemap.xml`, og tryk Send.
+4. Kig under **Forbedringer** efter fejl i FAQ og structured data efter et par dage.
+
+## 4. "Tjek min side" (PSI_KEY)
+
+Uden nøgle bruger målingen Googles fælles kvote og fejler ofte med 429. Så vises en besked med et link til pagespeed.web.dev.
+
+1. Gå til console.cloud.google.com, opret et projekt "Wasla".
+2. **API'er og tjenester → Bibliotek**: søg "PageSpeed Insights API", og tryk Aktivér.
+3. **Loginoplysninger → Opret loginoplysninger → API-nøgle**.
+4. Tryk på nøglen og begræns den:
+   - Programbegrænsninger: **Websites**, tilføj `https://wasla.dk/*` og `https://www.wasla.dk/*`.
+   - API-begrænsninger: kun **PageSpeed Insights API**.
+5. Kopiér nøglen ind i `PSI_KEY`.
+
+---
+
+## Byg siden
+
+Flere sider er genereret af Python-scripts. Ret i scriptet, ikke i HTML-filen, ellers overskrives rettelsen:
+
+| Fil | Bygges af |
+|---|---|
+| `index.html` | `tools/ro/home.py` |
+| `en/index.html`, `ar/index.html` | `tools/ro/i18n_build.py` (oversættelser i `tools/ro/i18n.py`) |
+| `webdesigner-*/`, `hjemmeside-til-*/`, `hvad-koster-en-hjemmeside/`, `case-sikkertrafikant/` | `tools/ro/local.py` |
+| `skabeloner.html`, `skabeloner/*.html` | `tools/ro/build.py` |
+
+Kør i rækkefølge:
+
+```
+python3 tools/ro/home.py
+python3 tools/ro/i18n_build.py
+python3 tools/ro/local.py
+python3 tools/post.py
+```
+
+`tools/post.py` sætter favicon, `config.js`, `site.js` (mobilmenu, ring-knap, bundbjælke, samtykke) og `leads.js` på alle Waslas egne sider.
+
+## Til redaktøren
+
+Svar i FAQ'erne med tal eller løfter er markeret med `<!-- REDAKTØR: bekræft -->` i HTML'en. Søg efter `REDAKTØR` og bekræft eller ret dem i `tools/ro/local.py` (og direkte i `some.html`).
+
+## Status (17. dec. 2026)
+- GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
+- Search Console: https://wasla.dk/ verificeret med google5b2a791a93759f8d.html (slet ikke filen). sitemap.xml indsendt, 62 sider.
+- PSI_KEY: Google Cloud-projekt "wasla-hjemmeside", nøgle kun til PageSpeed API og wasla.dk/*. "Tjek min side" testet live.

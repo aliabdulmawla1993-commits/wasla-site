@@ -1,0 +1,88 @@
+/* Wasla fx – bevægelse og detaljer ovenpå temaerne */
+:root{--r:0px;--bw:0px}
+.t-warm{--r:26px}.t-playful{--r:30px;--bw:3px}.t-dark{--r:4px}.t-brutal{--bw:2px}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:60;pointer-events:none}
+body:after{content:"";position:fixed;inset:-50%;z-index:55;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.t-dark body:after,.t-dark:after{opacity:.1}
+.top{transition:box-shadow .3s,background .3s}.top.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+
+/* Kinetisk overskrift */
+.kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.kw>span{display:inline-block}
+.js-k .kw>span{transform:translateY(105%) rotate(4deg);transition:transform .9s cubic-bezier(.2,.75,.15,1)}
+.js-k.k-in .kw>span{transform:none}
+
+/* Fotos: parallakse, afsløring og zoom */
+.hero .photo img{will-change:transform}
+.zoom{overflow:hidden}
+.zoom img{transition:transform 1.4s cubic-bezier(.2,.75,.15,1)}
+.zoom:hover img{transform:scale(1.06)}
+.js-r .zoom{clip-path:inset(14% 8% 14% 8% round var(--r));transition:clip-path 1.2s cubic-bezier(.2,.75,.15,1)}
+.js-r .zoom.in{clip-path:inset(0 0 0 0 round var(--r))}
+
+/* Rækker glider ind én ad gangen */
+.js-r .list .row{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s;transition-delay:calc(var(--i,0)*60ms)}
+.js-r .list.in .row{opacity:1;translate:0 0}
+.js-r .list.in{opacity:1;transform:none}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:14px}
+.bt{border-radius:var(--r);border:var(--bw) solid var(--tx);overflow:hidden;position:relative;min-width:0}
+.bt.photo{aspect-ratio:auto!important;height:100%}
+.bt.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bt-a{grid-column:1/3;grid-row:1/3}
+.bt-q{grid-column:3/5;background:var(--ac);color:var(--ac-tx);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.bt-q .qm{font:400 96px/.6 var(--hf);opacity:.5;height:40px}
+.bt-q p{font:400 clamp(19px,1.7vw,24px)/1.35 var(--hf)}
+.bt-q b{font-size:14px;font-weight:600;opacity:.85}
+.bt-s{grid-column:3;background:var(--card);padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
+.bt-s .cnt{font:400 clamp(34px,3.4vw,52px)/1 var(--hf);color:var(--ac);display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.bt-s span{color:var(--mut);font-size:15px}
+.bt-c{grid-column:4;grid-row:2/4}
+.bt-t{grid-column:1/4;background:var(--card);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bt-t span{font:400 clamp(20px,2vw,28px)/1.25 var(--hf);max-width:28em}
+.t-poster .bt-s .cnt,.t-poster .bt-t span{text-transform:uppercase}
+.t-dark.up .bt-s .cnt{text-transform:uppercase}
+.t-playful .bt-q{transform:rotate(-1deg)}
+.t-poster .bt{box-shadow:8px 8px 0 var(--tx);border:2px solid var(--tx)}
+@media(max-width:860px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+ .bt-a{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.bt-q{grid-column:1/-1}.bt-s{grid-column:1;grid-row:auto;min-height:190px}
+ .bt-c{grid-column:2;grid-row:auto;min-height:190px}.bt-t{grid-column:1/-1;padding:22px}.bt-q{padding:24px}}
+
+/* Kæmpe navn i bunden */
+.mega{grid-column:1/-1;min-width:0;width:100%;overflow:hidden;font:400 120px/.86 var(--hf);letter-spacing:-.035em;white-space:nowrap;margin:36px 0 6px;color:var(--tx);opacity:.92}
+.t-poster .mega,.t-dark.up .mega,.t-luxe .mega{text-transform:uppercase}
+.t-luxe .mega{letter-spacing:.06em;font-weight:400}
+.t-playful .mega,.t-dark .mega,.t-brutal .mega{font-weight:800}
+.t-editorial .mega,.t-warm .mega{font-style:italic}
+.js-r .mega{opacity:0;translate:0 40px;transition:opacity 1s,translate 1.2s cubic-bezier(.2,.75,.15,1)}
+.js-r .mega.in{opacity:.92;translate:0 0}
+
+/* Knapper og markør */
+.btn{transition:transform .35s cubic-bezier(.2,.75,.15,1),background .2s,color .2s,box-shadow .2s}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:70;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:none}
+.cur.big{width:54px;height:54px}
+@media(pointer:fine){.cur{display:block}}
+
+@media(prefers-reduced-motion:reduce){.js-k .kw>span,.js-r .zoom,.js-r .list .row,.js-r .mega{transform:none!important;clip-path:none!important;opacity:1!important;translate:none!important;transition:none!important}.cur{display:none!important}}
+
+/* v3: intro, overskrifter, header, hover */
+.js-r .hero .photo{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1) .15s}
+.js-r .hero .photo img{scale:1.25;transition:scale 2s cubic-bezier(.2,.75,.15,1) .15s}
+.js-r.loaded .hero .photo{clip-path:inset(0 0 0 0)}
+.js-r.loaded .hero .photo img{scale:1}
+.js-r .hx-full .bgp{clip-path:none}
+.js-r .sec h2 .kw>span{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1)}
+.js-r .sec h2.k-in .kw>span{transform:none}
+.top{transition:transform .45s cubic-bezier(.2,.75,.15,1),box-shadow .3s,background .3s}
+.top.hide{transform:translateY(-100%)}
+.link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;text-decoration:none!important;transition:background-size .4s;padding-bottom:2px}
+.link:hover{background-size:100% 1.5px}
+.row{transition:background .35s,padding .35s}
+.row:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.t-poster .row:hover,.t-brutal .row:hover{background:var(--ac);color:var(--ac-tx)}
+.t-poster .row:hover .p,.t-brutal .row:hover .d,.t-poster .row:hover .d{color:inherit}
+.sticker{will-change:transform}
+@media(prefers-reduced-motion:reduce){.js-r .hero .photo,.js-r .hero .photo img,.js-r .sec h2 .kw>span{clip-path:none!important;scale:1!important;transform:none!important}}
+/* Wasla-mærket ligger nu stille nederst på siden i stedet for at følge med */
+.wtag{position:static!important;display:flex!important;justify-content:center;width:max-content;max-width:calc(100% - 32px);margin:0 auto 28px!important;box-shadow:none!important;transform:none!important}

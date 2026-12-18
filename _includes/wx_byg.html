@@ -1,0 +1,152 @@
+<style>
+.byg{margin-top:56px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px)}
+.byg h3{font-size:26px;margin:0 0 8px}
+.byg .bl{color:var(--muted);margin:0 0 22px;max-width:40em}
+.byg-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.byg-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bm{border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--paper);transition:border-color .15s,background .15s}
+.bm:hover{border-color:var(--g)}
+.bm.on{border-color:var(--g);background:var(--mint)}
+.bm-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.bm-t b{font-weight:600;font-size:16px}.bm-t>span:first-child{flex:1;min-width:0}
+.bm-p{flex:none;white-space:nowrap;font-weight:600;color:var(--g2);font-size:14px}
+.bm ul{margin:2px 0 0;padding:0 0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.bm-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bm-lv button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.bm-lv button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bm-ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.bm.on .bm-ck{background:var(--g);border-color:var(--g)}
+.bm.on .bm-ck:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bm-inc{cursor:default;background:#fff;border-style:dashed}
+.byg-r{position:sticky;top:90px;background:var(--ink);color:#e9f1ed;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.byg-r .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.byg-r .row b{color:#fff;font-weight:500}
+.byg-big{font-size:clamp(30px,4vw,40px);font-weight:600;color:#fff;line-height:1.1}
+.byg-big small{font-size:14px;font-weight:400;color:var(--soft)}
+.byg-sv{background:rgba(15,175,106,.16);color:#7fe0b2;border-radius:10px;padding:8px 12px;font-size:14px}
+.byg-nt{font-size:12.5px;color:var(--soft);margin:0}
+.byg-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;border-top:1px solid var(--lineD);padding-top:12px}
+.byg-ls li{display:flex;justify-content:space-between;gap:10px}
+.byg-ls li span:last-child{white-space:nowrap;color:#fff}
+@media(max-width:980px){.byg-g{grid-template-columns:1fr}.byg-r{position:static}}
+@media(max-width:600px){.byg-m{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var M=[
+{id:"google",lv:[1195]},
+{id:"web",lv:[1195,1495]},
+{id:"posts",lv:[795,1495,2495]},
+{id:"video",lv:[2995,4495,7995]},
+{id:"local",lv:[995]},
+{id:"chat",lv:[1195]},
+{id:"phone",lv:[1795,2995]},
+{id:"books",lv:[2395]},
+{id:"photo",lv:[4695],once:1},
+{id:"logo",lv:[3495],once:1}
+];
+var I={
+da:{pr:["Tryk og merchandise","Vælg det, I vil have med jeres logo. Vi designer, bestiller og leverer.","Fast pris før bestilling","pris efter tilbud"],h:"Byg jeres egen pakke",lead:"Vælg præcis det, I har brug for. Jo mere I vælger, jo større rabat: 10 % ved 3 ydelser og 15 % ved 5 eller flere.",per:"kr./md.",once:"engang",mo:"Pr. måned",on:"Engangsbeløb",disc:"Rabat",save:"I sparer {s} kr. om året",cta:"Send min pakke",none:"Vælg mindst én ydelse",note:"Alle priser er ekskl. moms. 0 kr. i opstart. 12 måneders binding på månedlige ydelser. Alt er jeres fra dag ét.",inc:"Altid med",incT:"Fast kontaktperson og månedlig rapport",incL:["Svar på dit sprog inden for én hverdag","Rapport med opkald, besøg og placering på Google"],free:"Gratis",msg:"Vi vil gerne have denne pakke:",tot:"I alt",
+m:{google:["Google og anmeldelser",["Google-profil sat op fra bunden: kategorier, åbningstider, ydelser og 10 billeder","2 Google-opslag om måneden","Vi svarer på alle anmeldelser inden for 48 timer","Anmeldelsesstander og 2 NFC/QR-kort med jeres logo"]],
+web:["Hjemmeside",["Mobilvenlig hjemmeside med kontaktformular, SSL og hosting","1 ændring om måneden er med","Domæne og hjemmeside står i jeres navn"],["Op til 5 sider","Op til 8 sider + online booking"]],
+posts:["Vi overtager jeres sociale medier",["Vi overtager jeres profiler 100 %","Tekster, billeder, stories og reels","Ingen binding, 0 kr. i opstart"],["Start: 3 opslag/uge","Vækst: 5/uge + reels + TikTok","Fuld kontrol: dagligt + beskeder"]],
+video:["Video",["Optaget hos jer eller lavet med AI","Klippet til Reels, TikTok og YouTube Shorts","Med undertekster"],["1 pr. md.","2 pr. md.","4 pr. md."]],
+local:["Lokale bysider",["4 sider til de byer, I arbejder i","Skrevet til Google, så I bliver fundet lokalt","Hjemmesiden på 1 ekstra sprog"]],
+chat:["AI-chat",["Svarer kunder døgnet rundt på hjemmesiden, Messenger, Instagram og WhatsApp","Kender jeres priser, ydelser og åbningstider","Booker tider direkte i jeres kalender"]],
+phone:["AI-telefon",["Tager telefonen, når I er optaget eller har lukket","Booker tider og sender jer et resumé","Stiller vigtige opkald videre til jer"],["200 min.","500 min."]],
+books:["Bogføring og moms",["Bogføring ud fra bank og bilag","Momsangivelse klar til godkendelse","Månedligt overblik over indtægter og udgifter"]],
+photo:["Fotodag hos jer",["En fotograf hos jer i op til 3 timer","30 færdigredigerede billeder","Til hjemmeside, Google og sociale medier"]],
+logo:["Logo og farver",["Logo i 3 udkast, I vælger og retter","Farver og skrifttyper","Filer til tryk, web og sociale medier"]]}},
+en:{pr:["Print and merchandise","Pick what you want with your logo. We design, order and deliver.","Fixed price before ordering","price on quote"],h:"Build your own package",lead:"Pick exactly what you need. The more you pick, the bigger the discount: 10% for 3 services and 15% for 5 or more.",per:"DKK/mo",once:"one-off",mo:"Per month",on:"One-off",disc:"Discount",save:"You save DKK {s} a year",cta:"Send my package",none:"Pick at least one service",note:"All prices excl. VAT. No setup fee. 12-month commitment on monthly services. Everything is yours from day one.",inc:"Always included",incT:"One contact person and a monthly report",incL:["Replies in your language within one working day","Report with calls, visits and Google ranking"],free:"Free",msg:"We would like this package:",tot:"Total",
+m:{google:["Google and reviews",["Google profile set up from scratch: categories, hours, services and 10 photos","2 Google posts per month","We reply to every review within 48 hours","Review stand and 2 NFC/QR cards with your logo"]],
+web:["Website",["Mobile-friendly website with contact form, SSL and hosting","1 change per month included","Domain and website are in your name"],["Up to 5 pages","Up to 8 pages + online booking"]],
+posts:["We take over your social media",["We take over your profiles 100%","Copy, images, stories and reels","No commitment, DKK 0 setup"],["Start: 3 posts/week","Growth: 5/week + reels + TikTok","Full control: daily + messages"]],
+video:["Video",["Filmed at your place or made with AI","Edited for Reels, TikTok and YouTube Shorts","With subtitles"],["1 per month","2 per month","4 per month"]],
+local:["Local city pages",["4 pages for the towns you work in","Written for Google so you get found locally","Your website in 1 extra language"]],
+chat:["AI chat",["Answers customers 24/7 on your website, Messenger, Instagram and WhatsApp","Knows your prices, services and opening hours","Books appointments straight into your calendar"]],
+phone:["AI phone",["Answers when you are busy or closed","Books appointments and sends you a summary","Puts important calls through to you"],["200 min","500 min"]],
+books:["Bookkeeping and VAT",["Bookkeeping from your bank and receipts","VAT return ready for your approval","Monthly overview of income and costs"]],
+photo:["Photo day at your place",["A photographer with you for up to 3 hours","30 fully edited photos","For your website, Google and social media"]],
+logo:["Logo and colours",["Logo in 3 drafts, you choose and adjust","Colours and fonts","Files for print, web and social media"]]}},
+ku:{pr:["Çap û merchandise","Tiştên ku hûn bi logoya xwe dixwazin hilbijêrin. Em sêwiran dikin, ferman didin û radestî we dikin.","Biha sabit berî fermanê","biha li gorî pêşniyarê"],h:"Pakêta xwe ava bikin",lead:"Tam tiştê ku hûn hewce ne hilbijêrin. Çiqas zêdetir hilbijêrin, daxistin mezintir e: 10 % ji bo 3 xizmetan û 15 % ji bo 5 an zêdetir.",per:"kr./meh",once:"carekê",mo:"Her meh",on:"Carekê",disc:"Daxistin",save:"Hûn salê {s} kr. teserûf dikin",cta:"Pakêta min bişîne",none:"Herî kêm xizmetekê hilbijêrin",note:"Hemû biha bê bacê (moms) ne. 0 kr. ji bo destpêkê. 12 meh peywendî ji bo xizmetên mehane. Her tişt ji roja yekem ya we ye.",inc:"Her dem tê de",incT:"Kesek têkiliyê ya sabit û rapora mehane",incL:["Bersiv bi zimanê we di nav rojek kar de","Rapor bi telefon, serdan û cihê li Google"],free:"Belaş",msg:"Em vê pakêtê dixwazin:",tot:"Bi tevahî",
+m:{google:["Google û nirxandin",["Profîla Google ji sifirê: kategorî, demên vekirinê, xizmet û 10 wêne","2 şandiyên Google di mehê de","Em di nav 48 saetan de bersiva hemû nirxandinan didin","Tabela nirxandinê û 2 kartên NFC/QR bi logoya we"]],
+web:["Malper",["Malpera ji bo mobîlê bi forma têkiliyê, SSL û xebitandin","1 guhertin di mehê de tê de ye","Domain û malper bi navê we ne"],["Heta 5 rûpel","Heta 8 rûpel + rezervasyona online"]],
+posts:["Şandiyên medyaya civakî",["Em profîlên we 100 % digirin ser xwe","Nivîs, wêne, story û reel","Bê girêdan, 0 kr. destpêk"],["Destpêk: 3 şandî/hefte","Mezinbûn: 5/hefte + reel + TikTok","Kontrola tevahî: rojane + peyam"]],
+video:["Vîdyo",["Li cem we tê kişandin an bi AI tê çêkirin","Ji bo Reels, TikTok û YouTube Shorts tê birîn","Bi binnivîs"],["1 di mehê de","2 di mehê de","4 di mehê de"]],
+local:["Rûpelên bajaran",["4 rûpel ji bo bajarên ku hûn lê dixebitin","Ji bo Google hatine nivîsîn da ku hûn herêmî werin dîtin","Malper bi 1 zimanê zêde"]],
+chat:["Chata AI",["24/7 li malper, Messenger, Instagram û WhatsApp bersiva xerîdaran dide","Biha, xizmet û demên vekirinê yên we dizane","Rasterast di salnameya we de rezervasyon dike"]],
+phone:["Telefona AI",["Dema hûn mijûl an girtî ne, telefonê vedike","Rezervasyon dike û kurteyekê ji we re dişîne","Telefonên girîng ji we re derbas dike"],["200 deqe","500 deqe"]],
+books:["Hesabdarî û moms",["Hesabdarî ji bank û belgeyan","Danezana moms ji bo erêkirinê amade ye","Nêrîna mehane li ser dahat û lêçûnan"]],
+photo:["Roja wênekişandinê li cem we",["Wênekêşek heta 3 saetan li cem we","30 wêneyên amade","Ji bo malper, Google û medyaya civakî"]],
+logo:["Logo û reng",["Logo bi 3 pêşnûmeyan, hûn hilbijêrin û rast bikin","Reng û tîpên nivîsê","Pel ji bo çap, web û medyaya civakî"]]}},
+ar:{pr:["الطباعة والمنتجات الدعائية","اختر ما تريده بشعارك. نصمم ونطلب ونسلّم.","سعر ثابت قبل الطلب","السعر حسب العرض"],h:"اصنع باقتك بنفسك",lead:"اختر ما تحتاجه بالضبط. كلما اخترت أكثر زاد الخصم: 10٪ عند 3 خدمات و15٪ عند 5 خدمات أو أكثر.",per:"كرونة/شهر",once:"مرة واحدة",mo:"شهريًا",on:"دفعة واحدة",disc:"الخصم",save:"توفّر {s} كرونة سنويًا",cta:"أرسل باقتي",none:"اختر خدمة واحدة على الأقل",note:"جميع الأسعار بدون ضريبة القيمة المضافة. لا رسوم تأسيس. التزام 12 شهرًا للخدمات الشهرية. كل شيء ملكك من اليوم الأول.",inc:"مشمول دائمًا",incT:"شخص تواصل ثابت وتقرير شهري",incL:["رد بلغتك خلال يوم عمل واحد","تقرير بالمكالمات والزيارات وترتيبك على Google"],free:"مجانًا",msg:"نرغب في هذه الباقة:",tot:"المجموع",
+m:{google:["Google والتقييمات",["إعداد ملف Google من البداية: الفئات وساعات العمل والخدمات و10 صور","منشوران على Google شهريًا","نرد على كل التقييمات خلال 48 ساعة","حامل تقييمات وبطاقتا NFC/QR بشعارك"]],
+web:["موقع إلكتروني",["موقع مناسب للجوال مع نموذج تواصل وSSL واستضافة","تعديل واحد شهريًا مشمول","النطاق والموقع باسمك"],["حتى 5 صفحات","حتى 8 صفحات + حجز إلكتروني"]],
+posts:["منشورات على وسائل التواصل",["نتولى حساباتكم بالكامل 100٪","نصوص وصور وستوريز وريلز","بدون التزام، 0 كرونة للبدء"],["البداية: 3 منشورات أسبوعياً","النمو: 5 أسبوعياً + ريلز + تيك توك","تحكم كامل: يومياً + الرسائل"]],
+video:["فيديو",["يُصوَّر عندك أو يُصنع بالذكاء الاصطناعي","مُعدّ لـ Reels وتيك توك وYouTube Shorts","مع ترجمة نصية"],["1 شهريًا","2 شهريًا","4 شهريًا"]],
+local:["صفحات المدن",["4 صفحات للمدن التي تعمل فيها","مكتوبة لـ Google ليجدك العملاء محليًا","موقعك بلغة إضافية واحدة"]],
+chat:["دردشة بالذكاء الاصطناعي",["ترد على العملاء على مدار الساعة في موقعك وماسنجر وإنستغرام وواتساب","تعرف أسعارك وخدماتك وساعات عملك","تحجز المواعيد مباشرة في تقويمك"]],
+phone:["هاتف بالذكاء الاصطناعي",["يرد عندما تكون مشغولًا أو مغلقًا","يحجز المواعيد ويرسل لك ملخصًا","يحوّل المكالمات المهمة إليك"],["200 دقيقة","500 دقيقة"]],
+books:["المحاسبة والضريبة",["محاسبة من كشف البنك والإيصالات","إقرار الضريبة جاهز لموافقتك","نظرة شهرية على الدخل والمصاريف"]],
+photo:["يوم تصوير عندك",["مصوّر عندك حتى 3 ساعات","30 صورة جاهزة ومعدّلة","لموقعك وGoogle ووسائل التواصل"]],
+logo:["شعار وألوان",["3 تصاميم للشعار، تختار وتعدّل","الألوان والخطوط","ملفات للطباعة والويب ووسائل التواصل"]]}},
+tr:{pr:["Baskı ve promosyon ürünleri","Logonuzla istediklerinizi seçin. Tasarlar, sipariş verir ve teslim ederiz.","Siparişten önce sabit fiyat","fiyat teklife göre"],h:"Kendi paketinizi oluşturun",lead:"Tam ihtiyacınız olanı seçin. Ne kadar çok seçerseniz indirim o kadar büyür: 3 hizmette %10, 5 veya daha fazlasında %15.",per:"DKK/ay",once:"tek seferlik",mo:"Aylık",on:"Tek seferlik",disc:"İndirim",save:"Yılda {s} DKK tasarruf edersiniz",cta:"Paketimi gönder",none:"En az bir hizmet seçin",note:"Tüm fiyatlar KDV hariçtir. Kuruluş ücreti yok. Aylık hizmetlerde 12 ay taahhüt. Her şey ilk günden sizindir.",inc:"Her zaman dahil",incT:"Sabit bir muhatap ve aylık rapor",incL:["Bir iş günü içinde sizin dilinizde cevap","Aramalar, ziyaretler ve Google sıralamanızla rapor"],free:"Ücretsiz",msg:"Bu paketi istiyoruz:",tot:"Toplam",
+m:{google:["Google ve yorumlar",["Google profili sıfırdan kurulur: kategoriler, çalışma saatleri, hizmetler ve 10 fotoğraf","Ayda 2 Google gönderisi","Tüm yorumlara 48 saat içinde cevap veririz","Logolu yorum standı ve 2 NFC/QR kart"]],
+web:["Web sitesi",["İletişim formlu, SSL'li ve barındırmalı mobil uyumlu site","Ayda 1 değişiklik dahil","Alan adı ve site sizin adınızadır"],["5 sayfaya kadar","8 sayfaya kadar + online randevu"]],
+posts:["Sosyal medya paylaşımları",["Hesaplarınızı %100 devralıyoruz","Metin, görsel, hikâye ve reels","Taahhüt yok, 0 DKK kurulum"],["Başlangıç: haftada 3 paylaşım","Büyüme: haftada 5 + reels + TikTok","Tam kontrol: her gün + mesajlar"]],
+video:["Video",["İşletmenizde çekilir veya yapay zekâ ile hazırlanır","Reels, TikTok ve YouTube Shorts için kurgulanır","Altyazılı"],["Ayda 1","Ayda 2","Ayda 4"]],
+local:["Yerel şehir sayfaları",["Çalıştığınız şehirler için 4 sayfa","Yerelde bulunmanız için Google'a göre yazılır","Web siteniz 1 ek dilde"]],
+chat:["Yapay zekâ sohbeti",["Web sitenizde, Messenger, Instagram ve WhatsApp'ta müşterilere 7/24 cevap verir","Fiyatlarınızı, hizmetlerinizi ve çalışma saatlerinizi bilir","Randevuları doğrudan takviminize kaydeder"]],
+phone:["Yapay zekâ telefonu",["Meşgulken veya kapalıyken telefonu açar","Randevu alır ve size özet gönderir","Önemli aramaları size aktarır"],["200 dk","500 dk"]],
+books:["Muhasebe ve KDV",["Banka dökümü ve fişlerden muhasebe","Onayınıza hazır KDV beyannamesi","Gelir ve giderlerin aylık özeti"]],
+photo:["İşletmenizde fotoğraf günü",["3 saate kadar bir fotoğrafçı","30 düzenlenmiş fotoğraf","Web sitesi, Google ve sosyal medya için"]],
+logo:["Logo ve renkler",["3 logo taslağı, siz seçer ve düzeltirsiniz","Renkler ve yazı tipleri","Baskı, web ve sosyal medya için dosyalar"]]}}
+};
+var S={};M.forEach(function(m){S[m.id]={on:false,l:0};});S.print={on:false,sel:[]};
+function shop(l){var W=window.WSITE;return(W&&W.SHOP&&(W.SHOP[l]||W.SHOP.da))||[];}
+try{var sv=JSON.parse(localStorage.getItem("wasla_byg")||"null");if(sv)Object.keys(sv).forEach(function(k){if(S[k])S[k]=sv[k];if(!S.print.sel)S.print.sel=[];});}catch(e){}
+function lg(){var l=document.documentElement.lang||"da";return I[l]?l:"da";}
+function fmt(n,l){var s=Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,l==="en"?",":".");return s;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var calc=document.getElementById("calc");if(!calc)return;
+var box=document.createElement("div");box.className="byg rv in";box.id="byg";calc.parentNode.insertBefore(box,calc);
+function totals(){var mo=0,on=0,n=0;M.forEach(function(m){var s=S[m.id];if(!s.on)return;n++;var p=m.lv[s.l]||m.lv[0];if(m.once)on+=p;else mo+=p;});var r=n>=5?.15:n>=3?.10:0;return{mo:mo,on:on,n:n,r:r,mod:Math.round(mo*(1-r)/5)*5,ond:Math.round(on*(1-r)/5)*5};}
+function render(){
+var l=lg(),t=I[l],c=totals();
+var h='<h3>'+esc(t.h)+'</h3><p class="bl">'+esc(t.lead)+'</p><div class="byg-g"><div class="byg-m">';
+M.forEach(function(m){var d=t.m[m.id],s=S[m.id],p=m.lv[s.l]||m.lv[0];
+h+='<div class="bm'+(s.on?' on':'')+'" data-m="'+m.id+'" role="checkbox" tabindex="0" aria-checked="'+s.on+'"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck"></span><b>'+esc(d[0])+'</b></span><span class="bm-p">'+fmt(p,l)+' '+esc(m.once?t.per.split("/")[0]+" "+t.once:t.per)+'</span></div><ul>'+d[1].map(function(x){return'<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+if(d[2])h+='<div class="bm-lv">'+d[2].map(function(x,i){return'<button type="button" data-m="'+m.id+'" data-l="'+i+'" class="'+(s.on&&s.l===i?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div>';
+h+='</div>';});
+var ps=S.print.sel,sh=shop(l);
+h+='<div class="bm'+(ps.length?' on':'')+'" style="cursor:default;grid-column:1/-1"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck"></span><b>'+esc(t.pr[0])+'</b></span><span class="bm-p">'+esc(t.pr[2])+'</span></div><ul><li>'+esc(t.pr[1])+'</li></ul><div class="bm-lv">'+sh.map(function(x,i){return'<button type="button" data-p="'+i+'" class="'+(ps.indexOf(i)>-1?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div></div>';
+h+='<div class="bm bm-inc"><div class="bm-t"><b>'+esc(t.inc)+'</b><span class="bm-p">'+esc(t.free)+'</span></div><ul><li>'+esc(t.incT)+'</li>'+t.incL.map(function(x){return'<li>'+esc(x)+'</li>';}).join("")+'</ul></div></div>';
+h+='<div class="byg-r"><div class="row"><span>'+esc(t.mo)+'</span></div><div class="byg-big">'+fmt(c.mod,l)+' <small>'+esc(t.per)+'</small></div>';
+if(c.on)h+='<div class="row"><span>'+esc(t.on)+'</span><b>'+fmt(c.ond,l)+' '+esc(t.per.split("/")[0])+'</b></div>';
+if(c.r)h+='<div class="byg-sv">'+esc(t.disc)+' '+Math.round(c.r*100)+' % · '+esc(t.save.replace("{s}",fmt((c.mo-c.mod)*12+(c.on-c.ond),l)))+'</div>';
+var ls=M.filter(function(m){return S[m.id].on;});
+if(ls.length||ps.length){h+='<ul class="byg-ls">'+ls.map(function(m){var d=t.m[m.id],s=S[m.id];return'<li><span>'+esc(d[0])+(d[2]?' · '+esc(d[2][s.l]):'')+'</span><span>'+fmt(m.lv[s.l],l)+'</span></li>';}).join("")+(ps.length?'<li><span>'+esc(t.pr[0])+' · '+ps.length+'</span><span>'+esc(t.pr[3])+'</span></li>':'')+'</ul>';}
+h+='<a class="btn btn-g" href="#kontakt" id="byg-cta">'+esc(ls.length||ps.length?t.cta:t.none)+'</a><p class="byg-nt">'+esc(t.note)+'</p></div></div>';
+box.innerHTML=h;
+try{localStorage.setItem("wasla_byg",JSON.stringify(S));}catch(e){}
+}
+box.addEventListener("click",function(e){
+var bp=e.target.closest("button[data-p]");
+if(bp){var ix=+bp.dataset.p,a2=S.print.sel,k=a2.indexOf(ix);if(k>-1)a2.splice(k,1);else a2.push(ix);render();return;}
+var b=e.target.closest("button[data-l]");
+if(b){var s=S[b.dataset.m];s.l=+b.dataset.l;s.on=true;render();return;}
+var c=e.target.closest(".bm[data-m]");
+if(c){var s2=S[c.dataset.m];s2.on=!s2.on;render();return;}
+var a=e.target.closest("#byg-cta");
+if(a){var l=lg(),t=I[l],tt=totals();if(!tt.n&&!S.print.sel.length){e.preventDefault();return;}
+var lines=M.filter(function(m){return S[m.id].on;}).map(function(m){var d=t.m[m.id],s=S[m.id];return"- "+d[0]+(d[2]?" ("+d[2][s.l]+")":"")+": "+fmt(m.lv[s.l],l)+" "+(m.once?t.per.split("/")[0]+" "+t.once:t.per);});
+if(S.print.sel.length){var sh2=shop(l);lines.push("- "+t.pr[0]+": "+S.print.sel.map(function(i){return sh2[i];}).join(", ")+" ("+t.pr[3]+")");}
+var msg=t.msg+"\n"+lines.join("\n")+"\n"+t.tot+": "+fmt(tt.mod,l)+" "+t.per+(tt.on?" + "+fmt(tt.ond,l)+" "+t.per.split("/")[0]+" "+t.once:"")+(tt.r?" ("+t.disc+" "+Math.round(tt.r*100)+" %)":"");
+var ta=document.getElementById("c-besked");if(ta){ta.value=msg;ta.dispatchEvent(new Event("input",{bubbles:true}));}
+}
+});
+box.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".bm[data-m]")){e.preventDefault();e.target.click();}});
+render();
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+  </script>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla portal – log ind</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b09;--bg2:#0b1311;--bg3:#111c19;--ink:#eef7f2;--soft:#9fb3aa;--g:#0faf6a;--g2:#3ee39a;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--ai:#8ab4ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Readex Pro',system-ui,sans-serif;height:100svh;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--glass);text-decoration:none}
+.btn.g{background:var(--g);color:#03130b;border-color:transparent;font-weight:600}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em}
+.logo small{color:var(--g2);letter-spacing:0;font-weight:500}
+/* login */
+.login{height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 60% at 50% 30%,rgba(15,175,106,.22),transparent 70%)}
+.lbox{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:30px}
+.lbox h1{font-size:26px;margin:18px 0 4px;font-weight:600}
+.lbox p{color:var(--soft);margin:0 0 6px}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:none}
+.tabs button.on{background:var(--g);color:#03130b;border-color:transparent;font-weight:600}
+.err{color:#ff8f7a;font-size:14px;min-height:20px;margin-top:10px}
+.demo{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.demo small{color:var(--soft)}
+/* app */
+.app{display:grid;grid-template-columns:280px 1fr;height:100svh}
+.side{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.side .hd{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--g2));color:#03130b;font-weight:700;flex:none}
+.av.ai{background:linear-gradient(135deg,#4f7bff,#8ab4ff)}
+.who small{display:block;color:var(--soft)}
+.list{flex:1;overflow:auto;padding:8px}
+.fi{width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:0;background:none}
+.fi:hover{background:var(--glass)}
+.fi.on{background:rgba(15,175,106,.15)}
+.fi b{display:block;font-weight:500}
+.fi small{display:block;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .dot{width:10px;height:10px;border-radius:50%;background:var(--g2);margin-left:auto;flex:none;box-shadow:0 0 10px var(--g2)}
+.side .ft{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.main{display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h2{margin:0;font-size:20px;font-weight:600}
+.top small{color:var(--soft)}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.sw input{width:44px;height:24px;appearance:none;border-radius:99px;background:var(--line);position:relative;padding:0;border:0;cursor:pointer}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--ai)}
+.sw input:checked::after{left:23px}
+.nav2{display:flex;gap:4px;padding:8px 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.nav2 button{border:0;background:none;padding:8px 14px;border-radius:10px;color:var(--soft);white-space:nowrap}
+.nav2 button.on{background:var(--glass);color:var(--ink)}
+.pane{overflow:auto;padding:20px}
+.chat{display:grid;grid-template-rows:1fr auto;height:100%;overflow:hidden;padding:0}
+.msgs{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:min(560px,85%);display:flex;gap:10px;align-items:flex-end}
+.m .b{padding:10px 14px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);white-space:pre-wrap}
+.m .b small{display:block;font-size:12px;color:var(--soft);margin-bottom:2px}
+.m.me{align-self:flex-end;flex-direction:row-reverse}
+.m.me .b{background:rgba(15,175,106,.2);border-color:rgba(62,227,154,.35)}
+.m.ai .b{background:rgba(79,123,255,.14);border-color:rgba(138,180,255,.35)}
+.typing{color:var(--soft);font-size:14px;padding:0 20px 8px}
+.comp{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:var(--bg2)}
+.comp textarea{resize:none;height:48px}
+.empty{color:var(--soft);text-align:center;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b.n{display:block;font-size:30px;font-weight:600}
+.card small{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--soft);font-weight:500}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;background:var(--glass);border:1px solid var(--line)}
+.tag.ok{background:rgba(15,175,106,.2);border-color:rgba(62,227,154,.4)}
+.tag.w{background:rgba(255,200,61,.15);border-color:rgba(255,200,61,.4)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1;min-width:160px}
+.banner{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.4);font-size:14px}
+.menu{display:none}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 20% 0 0;z-index:20;transform:translateX(-100%);transition:.25s}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}.menu{display:inline-flex}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+/* ===== Indsæt Supabase-nøgler her (Project URL + anon public key). Tom = demo-tilstand ===== */
+const SB_URL='https://wrpwidnnilsfgczkmado.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndycHdpZG5uaWxzZmdjemttYWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODUxMzYsImV4cCI6MjExMjY2MTEzNn0.ND0wHQPpEVkr19yG6fQj4qwjLkRmpg-JXVYdo9gh7WM';
+/* ======================================================================================== */
+const LIVE=!!(SB_URL&&SB_KEY&&window.supabase);
+const sb=LIVE?supabase.createClient(SB_URL,SB_KEY):null;
+const $=s=>document.querySelector(s),root=$('#root');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tid=d=>new Date(d).toLocaleString('da-DK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const kr=n=>n==null?'':Number(n).toLocaleString('da-DK')+' kr.';
+let toastT;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)};
+
+/* ---------- DEMO-data (gemmes kun i denne browser) ---------- */
+const DK='wasla_portal_demo';
+const seed=()=>{const f1='f-frisor',f2='f-mad',now=Date.now();return{
+ firmaer:[{id:f1,navn:'Karims Frisør',cvr:'12345678',pakke:'Alt-i-én',ai_aktiv:true},{id:f2,navn:'Beirut Grill',cvr:'87654321',pakke:'Vækst',ai_aktiv:true}],
+ profiler:[{id:'u-ali',navn:'Ali',email:'ali@wasla.dk',rolle:'admin'},{id:'u-karim',navn:'Karim',email:'karim@frisor.dk',rolle:'kunde',firma_id:f1},{id:'u-rami',navn:'Rami',email:'rami@beirutgrill.dk',rolle:'kunde',firma_id:f2}],
+ beskeder:[{id:1,firma_id:f1,fra:'kunde',navn:'Karim',tekst:'Hej! Kan I sætte vores nye åbningstider på Google?',oprettet:now-3600e3},{id:2,firma_id:f1,fra:'ai',navn:'Wasla AI',tekst:'Hej Karim. Jeg er Waslas AI-assistent. Skriv de nye tider her, så sørger Ali for at de kommer på Google i dag.',oprettet:now-3590e3},{id:3,firma_id:f1,fra:'admin',navn:'Ali',tekst:'Hej Karim, det er Ali. Send tiderne, så er det klaret inden kl. 16.',oprettet:now-1800e3},{id:4,firma_id:f2,fra:'kunde',navn:'Rami',tekst:'Har I fået mine bilag for november?',oprettet:now-600e3}],
+ opgaver:[{id:1,firma_id:f1,titel:'Google-profil opdateret',status:'Færdig'},{id:2,firma_id:f1,titel:'Ny hjemmeside med booking',status:'I gang'},{id:3,firma_id:f1,titel:'250 visitkort',status:'Venter'},{id:4,firma_id:f2,titel:'Moms 3. kvartal',status:'Færdig'},{id:5,firma_id:f2,titel:'Menukort til tryk',status:'I gang'}],
+ bilag:[{id:1,firma_id:f2,beskrivelse:'Metro – køkkenvarer',beloeb:4312,status:'Bogført',oprettet:now-86400e3*5},{id:2,firma_id:f2,beskrivelse:'Husleje december',beloeb:18000,status:'Modtaget',oprettet:now-86400e3}],
+ nid:100}};
+let D;try{D=JSON.parse(localStorage.getItem(DK))}catch(e){}if(!D)D=seed();
+const save=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
+const subs=new Set();
+const demoAI=(f,t)=>{t=t.toLowerCase();if(/pris|koste|pakke/.test(t))return 'Jeg er Waslas AI-assistent. Vores pakker starter ved 1.795 kr./md. (Synlig) og Alt-i-én koster 3.495 kr./md. Ali ringer gerne og finder den rigtige pakke til jer.';
+ if(/bilag|moms|bogf/.test(t))return 'Jeg er Waslas AI-assistent. Upload bilag under fanen "Bilag", så bogfører vi dem. Ali bekræfter, når de er gennemgået.';
+ if(/tryk|visitkort|merch|t-shirt|krus/.test(t))return 'Jeg er Waslas AI-assistent. Vi laver visitkort, NFC-kort, tøj, krus og meget mere med jeres logo. Skriv antal og hvad I skal bruge, så får I en fast pris fra Ali.';
+ return `Tak for beskeden, ${f.navn}. Jeg er Waslas AI-assistent og har sendt den videre. Ali vender tilbage personligt hurtigst muligt.`};
+
+/* ---------- API (samme funktioner i demo og live) ---------- */
+const API={
+ async login(email,pw){if(!LIVE)return;const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error},
+ async signup(navn,email,pw){const{error}=await sb.auth.signUp({email,password:pw,options:{data:{navn}}});if(error)throw error},
+ async logout(){if(LIVE)await sb.auth.signOut();ME=null;start()},
+ async me(){if(!LIVE)return ME;const{data:{user}}=await sb.auth.getUser();if(!user)return null;const{data}=await sb.from('profiler').select('*').eq('id',user.id).single();return data},
+ async firmaer(){if(!LIVE)return ME.rolle=='admin'?D.firmaer:D.firmaer.filter(f=>f.id==ME.firma_id);const{data}=await sb.from('firmaer').select('*').order('navn');return data||[]},
+ async kunder(){if(!LIVE)return D.profiler;const{data}=await sb.from('profiler').select('*').order('navn');return data||[]},
+ async beskeder(fid){if(!LIVE)return D.beskeder.filter(m=>m.firma_id==fid);const{data}=await sb.from('beskeder').select('*').eq('firma_id',fid).order('oprettet').limit(300);return data||[]},
+ async seneste(){if(!LIVE){const o={};D.beskeder.forEach(m=>o[m.firma_id]=m);return o}const{data}=await sb.from('beskeder').select('firma_id,fra,tekst,oprettet').order('oprettet',{ascending:false}).limit(300);const o={};(data||[]).forEach(m=>{if(!o[m.firma_id])o[m.firma_id]=m});return o},
+ async send(fid,tekst){const fra=ME.rolle=='admin'?'admin':'kunde';
+  if(!LIVE){const m={id:++D.nid,firma_id:fid,fra,navn:ME.navn,tekst,oprettet:Date.now()};D.beskeder.push(m);save();subs.forEach(f=>f(m));
+   if(fra=='kunde'){const f=D.firmaer.find(x=>x.id==fid);if(f.ai_aktiv){typing(true);setTimeout(()=>{typing(false);const a={id:++D.nid,firma_id:fid,fra:'ai',navn:'Wasla AI',tekst:demoAI(f,tekst),oprettet:Date.now()};D.beskeder.push(a);save();subs.forEach(f=>f(a))},1400)}}return}
+  const{error}=await sb.from('beskeder').insert({firma_id:fid,afsender:ME.id,fra,navn:ME.navn,tekst});if(error)throw error;
+  if(fra=='kunde'){typing(true);sb.functions.invoke('ai-svar',{body:{firma_id:fid}}).finally(()=>typing(false))}},
+ listen(fid,cb){if(!LIVE){const f=m=>m.firma_id==fid&&cb(m);subs.add(f);return()=>subs.delete(f)}
+  const ch=sb.channel('b'+fid).on('postgres_changes',{event:'INSERT',schema:'public',table:'beskeder',filter:'firma_id=eq.'+fid},p=>cb(p.new)).subscribe();return()=>sb.removeChannel(ch)},
+ async setAI(fid,v){if(!LIVE){D.firmaer.find(f=>f.id==fid).ai_aktiv=v;save();return}await sb.from('firmaer').update({ai_aktiv:v}).eq('id',fid)},
+ async opgaver(fid){if(!LIVE)return D.opgaver.filter(o=>o.firma_id==fid);const{data}=await sb.from('opgaver').select('*').eq('firma_id',fid).order('oprettet');return data||[]},
+ async nyOpgave(fid,titel){if(!LIVE){D.opgaver.push({id:++D.nid,firma_id:fid,titel,status:'Venter'});save();return}await sb.from('opgaver').insert({firma_id:fid,titel,status:'Venter'})},
+ async opgStatus(id,status){if(!LIVE){D.opgaver.find(o=>o.id==id).status=status;save();return}await sb.from('opgaver').update({status}).eq('id',id)},
+ async bilag(fid){if(!LIVE)return D.bilag.filter(b=>b.firma_id==fid);const{data}=await sb.from('bilag').select('*').eq('firma_id',fid).order('oprettet',{ascending:false});return data||[]},
+ async nytBilag(fid,file,beskrivelse,beloeb){if(!LIVE){D.bilag.unshift({id:++D.nid,firma_id:fid,fil:file?.name,beskrivelse,beloeb,status:'Modtaget',oprettet:Date.now()});save();return}
+  let fil=null;if(file){fil=fid+'/'+Date.now()+'-'+file.name.replace(/[^\w.\-]/g,'_');const{error}=await sb.storage.from('bilag').upload(fil,file);if(error)throw error}
+  const{error}=await sb.from('bilag').insert({firma_id:fid,fil,beskrivelse,beloeb});if(error)throw error},
+ async bilagStatus(id,status){if(!LIVE){D.bilag.find(b=>b.id==id).status=status;save();return}await sb.from('bilag').update({status}).eq('id',id)},
+ async bilagLink(fil){if(!LIVE||!fil)return null;const{data}=await sb.storage.from('bilag').createSignedUrl(fil,300);return data?.signedUrl},
+ async nyFirma(navn,cvr,pakke){if(!LIVE){const id='f-'+(++D.nid);D.firmaer.push({id,navn,cvr,pakke,ai_aktiv:true});save();return id}const{data,error}=await sb.from('firmaer').insert({navn,cvr,pakke}).select().single();if(error)throw error;return data.id},
+ async tilknyt(email,fid){if(!LIVE){const p=D.profiler.find(x=>x.email==email);if(!p)throw new Error('Ingen bruger med den mail');p.firma_id=fid;save();return}
+  const{data,error}=await sb.from('profiler').update({firma_id:fid}).eq('email',email).select();if(error)throw error;if(!data.length)throw new Error('Kunden skal først oprette sig i portalen')},
+ async online(){if(!LIVE||ME.rolle!='admin')return;await sb.from('profiler').update({online_til:new Date(Date.now()+120e3).toISOString()}).eq('id',ME.id)}
+};
+let ME=null,CUR=null,TAB='chat',unsub=null,beat=null;
+const typing=v=>{const e=$('#typing');if(e)e.textContent=v?'Wasla AI skriver …':''};
+
+/* ---------- LOGIN ---------- */
+function loginView(mode='ind'){
+ root.innerHTML=`<div class="login"><div class="lbox"><div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA</div>
+ <h1>Kundeportal</h1><p>Chat med Wasla, se jeres opgaver og send bilag.</p>
+ ${LIVE?`<div class="tabs"><button class="${mode=='ind'?'on':''}" data-m="ind">Log ind</button><button class="${mode=='ny'?'on':''}" data-m="ny">Opret bruger</button></div>
+ <form id="lf">${mode=='ny'?'<label for="ln">Navn</label><input id="ln" required autocomplete="name">':''}<label for="le">E-mail</label><input id="le" type="email" required autocomplete="email"><label for="lp">Adgangskode</label><input id="lp" type="password" required minlength="8" autocomplete="${mode=='ny'?'new-password':'current-password'}"><div class="err" id="lerr" role="alert"></div><button class="btn g" style="width:100%">${mode=='ny'?'Opret bruger':'Log ind'}</button></form>`
+ :`<p class="banner" style="margin-top:16px">Demo-tilstand: portalen kører med eksempeldata i jeres egen browser, indtil Supabase er koblet på.</p><div class="demo"><small>Prøv som</small><button class="btn g" data-demo="u-ali">Ali · admin</button><button class="btn" data-demo="u-karim">Karim · kunde (Karims Frisør)</button><button class="btn" data-demo="u-rami">Rami · kunde (Beirut Grill)</button><button class="btn s" data-reset style="margin-top:6px">Nulstil demo</button></div>`}
+ </div></div>`;
+ root.onclick=e=>{const m=e.target.closest('[data-m]');if(m)loginView(m.dataset.m);const d=e.target.closest('[data-demo]');if(d){ME=D.profiler.find(p=>p.id==d.dataset.demo);boot()}if(e.target.closest('[data-reset]')){D=seed();save();toast('Demo nulstillet')}};
+ const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const er=$('#lerr');er.textContent='';
+  try{if(mode=='ny'){await API.signup($('#ln').value.trim(),$('#le').value.trim(),$('#lp').value);er.style.color='var(--g2)';er.textContent='Tjek din mail og bekræft, og log så ind.'}else{await API.login($('#le').value.trim(),$('#lp').value);start()}}catch(x){er.textContent=x.message=='Invalid login credentials'?'Forkert e-mail eller adgangskode.':x.message}}}
+
+/* ---------- APP ---------- */
+async function boot(){
+ const adm=ME.rolle=='admin';const fs=await API.firmaer();const last=await API.seneste();
+ if(!adm&&!fs.length){root.innerHTML=`<div class="login"><div class="lbox"><h1>Velkommen, ${esc(ME.navn)}</h1><p>Din bruger er oprettet. Ali kobler den til jeres virksomhed, og så kan du chatte, se opgaver og sende bilag her.</p><button class="btn" id="lo" style="margin-top:16px">Log ud</button></div></div>`;$('#lo').onclick=API.logout;return}
+ if(!CUR||!fs.find(f=>f.id==CUR))CUR=fs[0]?.id;
+ root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="hd"><div class="logo"><svg width="30" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small>${adm?'Admin':'Kundeportal'}</small></div>
+ <div class="who"><span class="av">${esc(ME.navn[0])}</span><div>${esc(ME.navn)}<small>${adm?'Administrator':esc(fs[0].navn)}</small></div></div></div>
+ <div class="list" id="flist">${adm?fs.map(f=>{const l=last[f.id];return `<button class="fi${f.id==CUR?' on':''}" data-f="${f.id}"><span class="av">${esc(f.navn[0])}</span><span style="min-width:0;flex:1"><b>${esc(f.navn)}</b><small>${l?esc((l.fra=='ai'?'AI: ':l.fra=='admin'?'Du: ':'')+l.tekst):esc(f.pakke||'')}</small></span>${l&&l.fra=='kunde'?'<i class="dot" title="Venter på svar"></i>':''}</button>`}).join(''):''}
+ ${adm?'':`<button class="fi on"><span class="av">${esc(fs[0].navn[0])}</span><span><b>${esc(fs[0].navn)}</b><small>${esc(fs[0].pakke||'')}</small></span></button>`}</div>
+ <div class="ft">${adm?'<button class="btn s" data-nav="oversigt">Oversigt</button><button class="btn s" data-nav="ny">+ Ny kunde</button>':''}<button class="btn s" id="lo">Log ud</button></div></aside>
+ <main class="main" id="main"></main></div>`;
+ $('#lo').onclick=API.logout;
+ $('#side').onclick=e=>{const b=e.target.closest('[data-f]');if(b){CUR=b.dataset.f;TAB='chat';boot();return}const n=e.target.closest('[data-nav]');if(n){TAB=n.dataset.nav;renderMain(fs)}};
+ clearInterval(beat);if(adm){API.online();beat=setInterval(API.online,60e3)}
+ renderMain(fs)}
+
+async function renderMain(fs){
+ const adm=ME.rolle=='admin',f=fs.find(x=>x.id==CUR),m=$('#main');unsub&&unsub();unsub=null;$('#side').classList.remove('open');
+ if(TAB=='oversigt'&&adm)return oversigt(fs);
+ if(TAB=='ny'&&adm)return nyKunde(fs);
+ m.innerHTML=`<div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="btn s menu" id="mb" aria-label="Menu">☰</button><div><h2>${esc(f.navn)}</h2><small>${esc(f.pakke||'')}${f.cvr?' · CVR '+esc(f.cvr):''}</small></div></div>
+ ${adm?`<label class="sw" style="margin:0"><input type="checkbox" id="aisw" ${f.ai_aktiv?'checked':''}> AI svarer, når Ali ikke er online</label>`:'<span class="sw"><span class="av ai" style="width:24px;height:24px;font-size:11px">AI</span> AI svarer, når Ali er optaget</span>'}</div>
+ <div class="nav2">${[['chat','Chat'],['opg','Opgaver'],['bilag','Bilag og bogføring']].map(t=>`<button data-t="${t[0]}" class="${TAB==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div class="pane" id="pane"></div>`;
+ $('#mb').onclick=()=>$('#side').classList.add('open');
+ m.querySelector('.nav2').onclick=e=>{const b=e.target.closest('[data-t]');if(b){TAB=b.dataset.t;renderMain(fs)}};
+ const s=$('#aisw');if(s)s.onchange=async()=>{await API.setAI(f.id,s.checked);f.ai_aktiv=s.checked;toast(s.checked?'AI-svar slået til':'AI-svar slået fra')};
+ if(TAB=='opg')return opgaver(f);if(TAB=='bilag')return bilag(f);return chat(f)}
+
+async function chat(f){const p=$('#pane');p.className='pane chat';
+ p.innerHTML=`<div class="msgs" id="msgs"></div><div><div class="typing" id="typing" aria-live="polite"></div><form class="comp" id="cf"><textarea id="ct" placeholder="Skriv en besked …" aria-label="Besked" required></textarea><button class="btn g">Send</button></form></div>`;
+ const box=$('#msgs'),seen=new Set();
+ const add=mm=>{if(seen.has(mm.id))return;seen.add(mm.id);const me=(ME.rolle=='admin'&&mm.fra=='admin')||(ME.rolle!='admin'&&mm.fra=='kunde');
+  box.insertAdjacentHTML('beforeend',`<div class="m${me?' me':''}${mm.fra=='ai'?' ai':''}"><span class="av${mm.fra=='ai'?' ai':''}">${mm.fra=='ai'?'AI':esc((mm.navn||'?')[0])}</span><div class="b"><small>${esc(mm.navn||'')} · ${tid(mm.oprettet)}</small>${esc(mm.tekst)}</div></div>`);box.scrollTop=box.scrollHeight};
+ const ms=await API.beskeder(f.id);ms.length?ms.forEach(add):box.innerHTML='<p class="empty">Ingen beskeder endnu. Skriv den første.</p>';
+ unsub=API.listen(f.id,mm=>{box.querySelector('.empty')?.remove();if(mm.fra=='ai')typing(false);add(mm)});
+ const ct=$('#ct');ct.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('#cf').requestSubmit()}};
+ $('#cf').onsubmit=async e=>{e.preventDefault();const t=ct.value.trim();if(!t)return;ct.value='';box.querySelector('.empty')?.remove();try{await API.send(f.id,t)}catch(x){toast('Kunne ikke sende: '+x.message);ct.value=t}};ct.focus()}
+
+async function opgaver(f){const p=$('#pane');p.className='pane';const adm=ME.rolle=='admin',o=await API.opgaver(f.id);
+ const n=s=>o.filter(x=>x.status==s).length;
+ p.innerHTML=`<div class="cards"><div class="card"><b class="n">${n('I gang')}</b><small>I gang</small></div><div class="card"><b class="n">${n('Venter')}</b><small>Venter</small></div><div class="card"><b class="n">${n('Færdig')}</b><small>Færdige</small></div></div>
+ ${adm?`<form class="row" id="of" style="margin-top:18px"><div><label for="ot">Ny opgave</label><input id="ot" required placeholder="Fx 250 visitkort"></div><button class="btn g">Tilføj</button></form>`:''}
+ <table><thead><tr><th>Opgave</th><th>Status</th></tr></thead><tbody>${o.map(x=>`<tr><td>${esc(x.titel)}</td><td>${adm?`<select data-o="${x.id}" aria-label="Status">${['Venter','I gang','Færdig'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="tag ${x.status=='Færdig'?'ok':x.status=='I gang'?'w':''}">${x.status}</span>`}</td></tr>`).join('')||'<tr><td colspan="2" style="color:var(--soft)">Ingen opgaver endnu.</td></tr>'}</tbody></table>`;
+ const of=$('#of');if(of)of.onsubmit=async e=>{e.preventDefault();await API.nyOpgave(f.id,$('#ot').value.trim());opgaver(f)};
+ p.onchange=async e=>{const s=e.target.closest('[data-o]');if(s){await API.opgStatus(+s.dataset.o,s.value);toast('Status opdateret');opgaver(f)}}}
+
+async function bilag(f){const p=$('#pane');p.className='pane';const adm=ME.rolle=='admin',b=await API.bilag(f.id);
+ const sum=b.reduce((a,x)=>a+(+x.beloeb||0),0);
+ p.innerHTML=`<div class="cards"><div class="card"><b class="n">${b.length}</b><small>Bilag i alt</small></div><div class="card"><b class="n">${b.filter(x=>x.status=='Modtaget').length}</b><small>Venter på bogføring</small></div><div class="card"><b class="n" style="font-size:24px">${kr(sum)}</b><small>Samlet beløb</small></div></div>
+ <form class="row" id="bf" style="margin-top:18px"><div><label for="bfi">Kvittering eller faktura</label><input id="bfi" type="file" accept="image/*,application/pdf"></div><div><label for="bd">Hvad er det?</label><input id="bd" required placeholder="Fx Metro, varer"></div><div style="max-width:160px"><label for="bb">Beløb (kr.)</label><input id="bb" type="number" step="0.01" inputmode="decimal"></div><button class="btn g">Send bilag</button></form>
+ <table><thead><tr><th>Dato</th><th>Bilag</th><th>Beløb</th><th>Status</th></tr></thead><tbody>${b.map(x=>`<tr><td>${tid(x.oprettet)}</td><td>${esc(x.beskrivelse||'')}${x.fil?` <button class="btn s" data-fil="${esc(x.fil)}" style="min-height:28px">Se fil</button>`:''}</td><td>${kr(x.beloeb)}</td><td>${adm?`<select data-b="${x.id}" aria-label="Status">${['Modtaget','Bogført','Mangler info'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="tag ${x.status=='Bogført'?'ok':x.status=='Mangler info'?'w':''}">${x.status}</span>`}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--soft)">Ingen bilag endnu.</td></tr>'}</tbody></table>`;
+ $('#bf').onsubmit=async e=>{e.preventDefault();try{await API.nytBilag(f.id,$('#bfi').files[0],$('#bd').value.trim(),$('#bb').value?+$('#bb').value:null);toast('Bilag sendt');bilag(f)}catch(x){toast('Fejl: '+x.message)}};
+ p.onchange=async e=>{const s=e.target.closest('[data-b]');if(s){await API.bilagStatus(+s.dataset.b,s.value);toast('Status opdateret')}};
+ p.onclick=async e=>{const s=e.target.closest('[data-fil]');if(s){const u=await API.bilagLink(s.dataset.fil);u?open(u,'_blank','noopener'):toast('Filen kan ses, når Supabase er koblet på')}}}
+
+async function oversigt(fs){const m=$('#main'),last=await API.seneste();const venter=fs.filter(f=>last[f.id]?.fra=='kunde');
+ m.innerHTML=`<div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="btn s menu" id="mb" aria-label="Menu">☰</button><h2>Oversigt</h2></div></div><div></div><div class="pane">
+ ${LIVE?'':'<p class="banner">Demo-tilstand. Data gemmes kun i denne browser.</p>'}
+ <div class="cards"><div class="card"><b class="n">${fs.length}</b><small>Kunder</small></div><div class="card"><b class="n">${venter.length}</b><small>Venter på svar fra os</small></div><div class="card"><b class="n">${fs.filter(f=>f.ai_aktiv).length}</b><small>Med AI-svar slået til</small></div></div>
+ <h3 style="margin:24px 0 0;font-weight:500">Venter på svar</h3><table><tbody>${venter.map(f=>`<tr><td><b>${esc(f.navn)}</b><br><small style="color:var(--soft)">${esc(last[f.id].tekst)}</small></td><td>${tid(last[f.id].oprettet)}</td><td><button class="btn s" data-go="${f.id}">Svar</button></td></tr>`).join('')||'<tr><td style="color:var(--soft)">Alle er besvaret.</td></tr>'}</tbody></table></div>`;
+ $('#mb').onclick=()=>$('#side').classList.add('open');
+ m.onclick=e=>{const g=e.target.closest('[data-go]');if(g){CUR=g.dataset.go;TAB='chat';m.onclick=null;boot()}}}
+
+async function nyKunde(fs){const m=$('#main'),ps=(await API.kunder()).filter(p=>p.rolle=='kunde');
+ m.innerHTML=`<div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="btn s menu" id="mb" aria-label="Menu">☰</button><h2>Ny kunde</h2></div></div><div></div><div class="pane">
+ <form id="nf" class="card" style="max-width:560px"><h3 style="margin:0;font-weight:500">1 · Opret virksomhed</h3><label for="nn">Navn</label><input id="nn" required><label for="nc">CVR</label><input id="nc" inputmode="numeric"><label for="np">Pakke</label><select id="np"><option>Synlig</option><option selected>Alt-i-én</option><option>Vækst</option><option>Fuld</option><option>Kun bogføring</option></select><button class="btn g" style="margin-top:16px">Opret</button></form>
+ <form id="tf" class="card" style="max-width:560px;margin-top:14px"><h3 style="margin:0;font-weight:500">2 · Kobl kundens bruger på</h3><p style="color:var(--soft);margin:6px 0 0;font-size:14px">Kunden opretter sig selv på wasla.dk/portal.html med sin mail. Vælg mailen her.</p><label for="te">Kundens e-mail</label><input id="te" type="email" required list="tel"><datalist id="tel">${ps.map(p=>`<option value="${esc(p.email)}">${esc(p.navn)}</option>`).join('')}</datalist><label for="tfi">Virksomhed</label><select id="tfi">${fs.map(f=>`<option value="${f.id}">${esc(f.navn)}</option>`).join('')}</select><button class="btn g" style="margin-top:16px">Kobl på</button></form></div>`;
+ $('#mb').onclick=()=>$('#side').classList.add('open');
+ $('#nf').onsubmit=async e=>{e.preventDefault();try{CUR=await API.nyFirma($('#nn').value.trim(),$('#nc').value.trim(),$('#np').value);toast('Kunde oprettet');TAB='ny';boot()}catch(x){toast('Fejl: '+x.message)}};
+ $('#tf').onsubmit=async e=>{e.preventDefault();try{await API.tilknyt($('#te').value.trim(),$('#tfi').value);toast('Bruger koblet på')}catch(x){toast(x.message)}}}
+
+async function start(){if(!LIVE){ME?boot():loginView();return}ME=await API.me();ME?boot():loginView()}
+if(LIVE)sb.auth.onAuthStateChange((ev)=>{if(ev=='SIGNED_OUT'){ME=null;loginView()}});
+start();
+})();
+</script>
+<script src="/leads.js?v=2" defer></script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+details.extra summary::after{content:"+";font-size:22px;line-height:1}
+details.extra[open] summary::after{content:"–"}
+.xt{overflow-x:auto;padding:0 22px 18px}
+.xt table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.xt td,.xt th{padding:12px 8px;border-top:1px solid var(--line);text-align:start}
+.xt td:not(:first-child){white-space:nowrap}
+@media(max-width:900px){.plans,.terms{grid-template-columns:1fr}.plan.hl{transform:none}}
+</style>
+<section class="band" id="priser">
+<div class="wrap">
+<div class="sec-h rv"><h2 data-t="p_h">Én fast pris om måneden.</h2><p class="lead" style="max-width:28em" data-t="p_lead">0 kr. i opstart. Alle priser er ekskl. moms, og der er ingen skjulte gebyrer.</p></div>
+<div class="plans" id="plans"></div>
+<div class="terms" id="terms"></div>
+<div class="cmpw rv"><h3 data-t="cmp_h">Se forskellen på pakkerne</h3><div class="cmpbox"><table class="cmpt" id="cmpt"></table></div></div>
+<div class="calc rv" id="calc">
+<div><h3 data-t="cl_h">Vælg selv, hvor meget indhold I vil have</h3><p data-t="cl_lead">Læg opslag og videoer oven i en pakke, eller køb dem alene. Prisen opdateres med det samme.</p>
+<div class="cl-g"><span class="cl-l" data-t="cl_p">Opslag pr. uge</span><div class="cl-o" id="cl-p"></div></div>
+<div class="cl-g"><span class="cl-l" data-t="cl_v">Videoer pr. måned</span><div class="cl-o" id="cl-v"></div></div>
+<div class="cl-g"><span class="cl-l" data-t="cl_t">Type video</span><div class="cl-o" id="cl-t"></div></div>
+</div>
+<div class="cl-r"><div class="cl-viz" id="cl-viz" aria-hidden="true"></div><div class="cl-sum" id="cl-sum"></div><div class="cl-pr"><b id="cl-price">0</b> <span data-t="cl_per">kr./md. ekskl. moms</span></div><a class="btn btn-g" href="#kontakt" id="cl-cta" data-t="cl_cta">Send mit valg</a></div>
+</div>
+<details class="extra"><summary data-t="x_sum">Tilvalg og indhold efter ønske</summary><div class="xt"><table><thead><tr><th data-t="x1">Indhold</th><th data-t="x2">Lille</th><th data-t="x3">Stor</th></tr></thead><tbody id="extras"></tbody></table></div></details>
+</div>
+</section>
+<style>
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.trust div{background:var(--ink2);border:1px solid var(--lineD);border-radius:20px;padding:24px}
+.trust b{display:block;color:#fff;font-size:19px;font-weight:500;margin:12px 0 4px}
+.trust span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.trust{grid-template-columns:1fr 1fr}}@media(max-width:560px){.trust{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="tryghed">
+<div class="wrap">
+<div class="sec-h rv"><h2 data-t="tr_h">Tryghed hele vejen.</h2><p class="lead" style="max-width:30em" data-t="tr_lead">Vi vil hellere levere mere, end I betaler for, end omvendt. Derfor er reglerne enkle og skrevet ned.</p></div>
+<div class="trust" id="trust"></div>
+</div>
+</section>
+<style>
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.shop div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.shop svg{width:34px;height:34px}
+.shop b{font-weight:500}
+@media(max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="tryk" style="background:var(--white)">
+<div class="wrap">
+<div class="sec-h rv"><h2 data-t="sh_h">Tryk og merchandise med jeres logo.</h2><p class="lead" style="max-width:30em" data-t="sh_lead">Vi er ved at finde den rigtige produktionspartner, så kvaliteten er i orden fra første ordre. Skriv jer op, så hører I fra os først. Derefter designer, bestiller og leverer vi, og I får en fast pris, før noget bliver bestilt.</p></div>
+<div class="shop" id="shop"></div>
+<p style="margin-top:24px"><a class="btn" style="background:var(--ink);color:#fff" href="#kontakt" data-t="sh_cta">Få et tilbud på tryk</a></p>
+</div>
+</section>
+<style>
+.gar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.gar h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05}
+.gar .seal{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;border:2px dashed #04140b;display:grid;place-items:center;text-align:center;padding:30px}
+.gar .seal b{display:block;font-size:64px;line-height:1;font-weight:600}
+.ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.ref div{background:rgba(4,20,11,.08);border-radius:18px;padding:22px}
+.ref b{display:block;font-size:19px;font-weight:500;margin-bottom:4px}
+@media(max-width:860px){.gar,.ref{grid-template-columns:1fr}}
+</style>
+<section class="band" id="garanti" style="background:var(--g);color:#04140b">
+<div class="wrap">
+<div class="gar">
+<div class="rv"><p style="font-weight:500;margin:0 0 10px" data-t="g_eye">Vækstgaranti</p><h2 data-t="g_h">Ingen vækst efter 90 dage? Så arbejder vi gratis, til I kan se den.</h2><p style="font-size:18px;margin:18px 0 0;max-width:34em" data-t="g_lead">Vi sammenligner opkald, ruteanmodninger og henvendelser fra Google med måneden før, vi startede. Er der ikke flere, fortsætter vi uden regning, til der er.</p></div>
+<div class="seal rv" aria-hidden="true"><div><b>90</b><span data-t="g_seal">dage eller gratis</span></div></div>
+</div>
+<div class="ref" id="ref"></div>
+</div>
+</section>
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.case h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+.big{text-align:center;border:1px solid var(--lineD);border-radius:24px;padding:36px}
+.big .v{font-size:88px;font-weight:600;line-height:1;color:#fff}
+.big .s{color:#e9b44c;letter-spacing:4px;font-size:22px}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+</style>
+<section class="band dark">
+<div class="wrap case">
+<div class="rv"><p class="eyebrow" data-t="c_eye">Vores første case er vores egen</p><h2 data-t="c_h">Vi byggede det først til vores egen køreskole.</h2><p class="lead" style="margin-top:16px" data-t="c_lead">Hjemmeside, Google-profil, anmeldelsesskilt og videoer på tre sprog. Det er det samme system, vi bruger hos jer.</p></div>
+<div class="big rv"><div class="v">5,0</div><div class="s">★★★★★</div><div style="color:var(--soft);margin-top:6px" data-t="c_rev">106 anmeldelser på Google</div></div><a class="rv" href="https://parkai.dk" target="_blank" rel="noopener" style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 26px;border-radius:24px;border:1px solid rgba(91,140,255,.45);background:linear-gradient(120deg,rgba(37,99,235,.25),rgba(255,255,255,.03));color:#fff;text-decoration:none"><span style="display:flex;align-items:center;gap:14px"><b style="display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#1d4ed8;font-size:28px">P</b><span><b style="font-size:20px;font-weight:600">ParkAI</b><br><span style="color:var(--soft)">App · parkai.dk</span></span></span><span style="color:#9db8ff;font-weight:600">parkai.dk →</span></a>
+</div>
+</section>
+<style>
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;font-weight:500;min-height:44px}
+.faq summary::after{content:"+";color:var(--g);font-size:26px;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 22px;color:var(--muted);max-width:46em}
+</style>
+<section class="band" id="faq" style="background:var(--white)">
+<div class="wrap">
+<div class="sec-h rv"><h2 data-t="q_h">Det, de fleste spørger om</h2></div>
+<div class="faq" id="faqlist"></div>
+</div>
+</section>
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.contact h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08}
+form.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf label{font-size:14px;font-weight:500;display:block}
+.cf input,.cf textarea,.cf select{display:block;width:100%;margin-top:6px;min-height:50px;font-size:16px;padding:10px 14px;border:1.5px solid var(--lineD);border-radius:12px;background:var(--ink2);color:#fff}
+.cf textarea{min-height:120px;resize:vertical}
+.cf .full{grid-column:1/-1}
+.cf .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--soft)}
+.cf .chk input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--g)}
+.err{color:#ff8f7a;font-size:14px;min-height:1.2em}
+.ok{background:var(--ink2);border:1px solid var(--lineD);border-radius:18px;padding:24px}
+.ok pre{white-space:pre-wrap;font:14px/1.5 inherit;color:var(--soft);background:transparent;margin:12px 0}
+.ok .row{display:flex;flex-wrap:wrap;gap:10px}
+.ok .btn-o{color:#fff}
+@media(max-width:860px){.contact{grid-template-columns:1fr}form.cf{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="kontakt">
+<div class="wrap contact">
+<div class="rv">
+<h2 data-t="k_h">Lad os tage en snak.</h2>
+<p class="lead" style="margin-top:16px" data-t="k_lead">Skriv, hvad I gerne vil have hjælp til. Vi ringer inden for én hverdag med tre konkrete forslag og en fast pris.</p>
+<p style="color:var(--soft);margin-top:24px;font-size:15px" data-t="k_info">Telefon og e-mail indsættes, når firmaet er oprettet.</p>
+</div>
+<div>
+<form class="cf" id="cf" novalidate>
+<div><label for="c-navn" data-t="k1">Navn</label><input id="c-navn" name="navn" autocomplete="name" required></div>
+<div><label for="c-firma" data-t="k2">Virksomhed</label><input id="c-firma" name="firma" autocomplete="organization"></div>
+<div><label for="c-tlf" data-t="k3">Telefon</label><input id="c-tlf" name="tlf" type="tel" autocomplete="tel" required></div>
+<div><label for="c-mail" data-t="k4">E-mail</label><input id="c-mail" name="mail" type="email" autocomplete="email"></div>
+<div class="full"><label for="c-pakke" data-t="k5">Interesseret i</label><select id="c-pakke" name="pakke"></select></div>
+<div class="full"><label for="c-besked" data-t="k6">Besked</label><textarea id="c-besked" name="besked"></textarea></div>
+<label class="full chk"><input type="checkbox" id="c-ok" required><span data-t="k7">Ja, Wasla må kontakte mig på telefon og e-mail om min henvendelse. Jeg kan altid trække det tilbage.</span></label>
+<div class="full err" id="c-err" role="alert"></div>
+<div class="full"><button class="btn btn-g" type="submit" data-t="k8">Send henvendelse</button></div>
+</form>
+<div class="ok" id="c-ok-box" hidden>
+<b style="font-size:20px;color:#fff" data-t="o_h">Tak. Jeres henvendelse er klar.</b>
+<p style="color:var(--soft);margin:8px 0 0" id="o-txt"></p>
+<pre id="o-msg"></pre>
+<div class="row"><a class="btn btn-g" id="o-mail" href="#" data-t="o_mail">Send som e-mail</a><button class="btn btn-o" type="button" id="o-copy" data-t="o_copy">Kopiér tekst</button><button class="btn btn-o" type="button" id="o-new" data-t="o_new">Ny henvendelse</button></div>
+<div class="err" id="o-st" role="status" style="color:var(--soft)"></div>
+</div>
+</div>
+</div>
+</section>
+<style>
+footer{background:#070c0b;color:var(--soft);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:48px}
+footer details summary{cursor:pointer;color:#fff;min-height:44px}
+footer p{margin:8px 0 0;font-size:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer>
+<div class="wrap">
+<div><div style="color:#fff;font-weight:600;letter-spacing:.06em">WASLA</div><p data-t="ft1">Vi forbinder jer med kunderne.</p></div>
+<div><span data-t="ft2">CVR, adresse og telefon indsættes, når firmaet er oprettet.</span><p><a href="skabeloner.html#frisor">Frisører</a> · <a href="skabeloner.html#mad">Restauranter</a> · <a href="skabeloner.html#vvs">Håndværkere</a> · <a href="skabeloner.html#klinik">Klinikker</a> · <a href="skabeloner.html#koreskole">Køreskoler</a></p></div>
+<div><details><summary data-t="ft3">Privatliv og cookies</summary><p data-t="ft4">Vi bruger kun jeres oplysninger til at besvare henvendelsen. Siden bruger ingen sporings-cookies. Svarene i tjekket gemmes kun i jeres egen browser.</p></details></div>
+</div>
+</footer>
+<script>
+{
+const CONTACT_MAIL = "aliabdulmawla1993@gmail.com";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0faf6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const icons = [
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+];
+const T = {
+da: {

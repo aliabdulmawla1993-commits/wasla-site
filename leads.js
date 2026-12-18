@@ -1,0 +1,57 @@
+/* Leads ét sted: kontaktformularen og chatten sender hertil. Modtageren sættes i config.js (LEAD_ENDPOINT). */
+(function () {
+  var GF = 'https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse', GF_FIELD = 'entry.1793443643';
+  function endpoint() { return (window.WASLA_CONFIG && WASLA_CONFIG.LEAD_ENDPOINT) || ''; }
+  var lang = (document.documentElement.lang || 'da').slice(0, 2);
+  var TX = {
+    da: { ok: function (n) { return 'Tak' + (n ? ', ' + n : '') + '! Beskeden er modtaget, og Ali ringer dig op inden for én hverdag. Vil du have svar hurtigere, så '; }, wa: 'send beskeden på WhatsApp',
+      unconf: 'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så ', err: 'Beskeden kunne ikke sendes lige nu. Du kan ', or: ' eller ringe på ', sending: 'Sender …', hi: 'Hej Ali, jeg hedder ' },
+    en: { ok: function (n) { return 'Thank you' + (n ? ', ' + n : '') + '! Your message has been received, and Ali will call you within one working day. For a faster reply, '; }, wa: 'send the message on WhatsApp',
+      unconf: 'Your message was sent from your browser, but we cannot confirm that it arrived. To be sure, ', err: 'The message could not be sent right now. You can ', or: ' or call ', sending: 'Sending …', hi: 'Hi Ali, my name is ' },
+    ar: { ok: function (n) { return 'شكرًا' + (n ? ' يا ' + n : '') + '! وصلتنا رسالتك، وسيتصل بك علي خلال يوم عمل واحد. لرد أسرع، '; }, wa: 'أرسل الرسالة على واتساب',
+      unconf: 'أُرسلت الرسالة من متصفحك، لكن لا يمكننا التأكد من وصولها. للتأكد، ', err: 'تعذر إرسال الرسالة الآن. يمكنك ', or: ' أو الاتصال على ', sending: 'جارٍ الإرسال …', hi: 'مرحبًا علي، اسمي ' }
+  }[lang] || null;
+
+  /* Sender ét lead. Løser med {confirmed:true} kun når modtageren har svaret OK. Afviser ved fejl. */
+  function send(lead) {
+    var data = {
+      type: lead.type || 'kontakt', navn: lead.navn || '', telefon: lead.telefon || '', besked: lead.besked || '',
+      booking: lead.booking || '', virksomhed: lead.virksomhed || '', samtale: lead.samtale || '',
+      side: location.href, tidspunkt: new Date().toISOString(), sprog: lang
+    };
+    var ep = endpoint();
+    if (ep) {
+      var gas = /script\.google(usercontent)?\.com/.test(ep);
+      return fetch(ep, gas ? { method: 'POST', body: JSON.stringify(data) }
+                           : { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (!r.ok) throw new Error('status ' + r.status);
+          if (!gas) return { confirmed: true };
+          return r.json().then(function (j) { if (!j || j.ok !== true) throw new Error('svar'); return { confirmed: true }; });
+        });
+    }
+    var txt = Object.keys(data).filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+    return fetch(GF, { method: 'POST', mode: 'no-cors', body: new URLSearchParams([[GF_FIELD, txt]]) }).then(function () { return { confirmed: false }; });
+  }
+  window.WaslaLead = { send: send };
+
+  var f = document.getElementById('cf'), ok = document.getElementById('ok');
+  if (!f || !ok || !TX) return;
+  var T = TX;
+  function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(html, err) { ok.innerHTML = html; ok.classList.add('on'); ok.classList.toggle('err', !!err); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var navn = v('n'), tlf = v('t'), besked = v('b');
+    var wa = '<a href="https://wa.me/4560484470?text=' + encodeURIComponent(T.hi + navn + ' (' + tlf + '). ' + besked) + '" target="_blank" rel="noopener">' + T.wa + '</a>';
+    var tel = '<a href="tel:+4560484470">60 48 44 70</a>';
+    var btn = f.querySelector('button[type="submit"]'), bt = btn && btn.textContent;
+    if (btn) { btn.disabled = true; btn.textContent = T.sending; }
+    send({ type: 'kontakt', navn: navn, telefon: tlf, besked: besked }).then(function (r) {
+      if (r.confirmed) { show(T.ok(esc(navn.split(' ')[0] || '')) + wa + '.'); f.reset(); if (window.wTrack) wTrack('generate_lead', { method: 'kontaktformular' }); }
+      else show(T.unconf + wa + T.or + tel + '.');
+    }, function () { show(T.err + wa + T.or + tel + '.', true); })
+    .then(function () { if (btn) { btn.disabled = false; btn.textContent = bt; } });
+  });
+})();

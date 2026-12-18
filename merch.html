@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design jeres merch – Wasla</title>
+<meta name="description" content="Vælg produkt, farve, logo, placering, tryk og antal – se det med det samme og få en fast pris fra Wasla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b09;--bg2:#0b1311;--ink:#eef7f2;--soft:#9fb3aa;--g:#0faf6a;--g2:#3ee39a;--mint:#bff5da;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:var(--glass);cursor:pointer}
+.btn.g{background:var(--g);color:#03130b;border-color:transparent;box-shadow:0 0 40px rgba(15,175,106,.4);font-weight:600}
+.nav{position:sticky;top:12px;z-index:20;margin:12px max(3vw,12px) 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 18px;border-radius:999px;background:rgba(5,11,9,.7);border:1px solid var(--line);backdrop-filter:blur(16px)}
+.lg{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;text-decoration:none}
+.lg small{color:var(--g2);letter-spacing:0;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{padding:56px 0 24px}
+.k{color:var(--g2);font-size:14px;letter-spacing:.2em;font-weight:500}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:8px 0 12px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--soft);font-size:18px;max-width:40em;margin:0}
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:24px 0 40px;align-items:start}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}}
+.prev{position:sticky;top:90px;border-radius:24px;background:radial-gradient(70% 70% at 50% 55%,rgba(15,175,106,.22),transparent 70%),var(--bg2);border:1px solid var(--line);padding:18px}
+@media(max-width:900px){.prev{position:static}}
+.prev svg{display:block;width:100%;height:auto;max-height:62vh}
+.sum{margin-top:10px;border-radius:14px;background:rgba(255,255,255,.05);padding:12px 14px;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:18px}
+.grp{border:0;margin:0;padding:0}
+.grp legend{font-size:12px;color:var(--soft);letter-spacing:.15em;margin-bottom:8px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--g);color:#03130b;border-color:var(--g2);font-weight:600}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer}
+.sw[aria-pressed="true"]{border-color:var(--g2);box-shadow:0 0 0 3px var(--bg) inset}
+.up{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.up label{cursor:pointer}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.list{border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.list h2{font-size:12px;color:var(--soft);letter-spacing:.15em;margin:0 0 6px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+.x{min-width:40px;min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;cursor:pointer}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+form .full{grid-column:1/-1}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+input.t,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.ok{display:none;padding:12px 14px;border-radius:14px;background:rgba(15,175,106,.18);border:1px solid var(--g)}
+.gal{padding:20px 0 30px}
+h2.sec{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:6px 0 8px;font-weight:600;text-wrap:balance}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.gc{margin:0;border-radius:20px;background:var(--bg2);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
+.gc:hover{transform:translateY(-4px);border-color:var(--g2)}
+.gc.w{grid-column:span 2}@media(max-width:600px){.gc.w{grid-column:auto}}
+.gv{flex-grow:1;display:flex;align-items:center;justify-content:center;min-height:200px;overflow:hidden}
+.gv>svg{display:block}
+.gc figcaption b{display:block;font-weight:600}.gc figcaption span{color:var(--soft);font-size:14px}
+.cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:28px max(4vw,16px);color:var(--soft);font-size:14px;text-align:center}
+</style>
+<link rel="canonical" href="https://wasla.dk/merch.html">
+<meta property="og:title" content="Design jeres merch – Wasla">
+<meta property="og:description" content="Vælg produkt, farve, logo, placering, tryk og antal – se det med det samme og få en fast pris fra Wasla.">
+<meta property="og:url" content="https://wasla.dk/merch.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="da_DK">
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Design jeres merch – Wasla", "description": "Vælg produkt, farve, logo, placering, tryk og antal – se det med det samme og få en fast pris fra Wasla.", "url": "https://wasla.dk/merch.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Design jeres merch", "item": "https://wasla.dk/merch.html"}]}]</script>
+</head>
+<body>
+<nav class="nav" aria-label="Hovedmenu">
+<a class="lg" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA</a>
+<a class="btn" href="index.html#tryk">← Tilbage til forsiden</a>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+<div class="k">TRYK OG MERCH · PÅ VEJ</div><p style="display:inline-block;margin:6px 0 14px;padding:8px 14px;border-radius:12px;border:1px solid #5fe0a3;color:#5fe0a3;font-size:14px">Vi leder efter den rigtige samarbejdspartner til produktionen. Du kan allerede designe og sende din liste, så kontakter vi dig, så snart vi er klar.</p>
+<h1>Design jeres merch – se det med det samme.</h1>
+<p class="lead">Vælg produkt, farve, logo, placering, tryk og antal. Upload jeres eget logo, saml en liste og send den til os. Når vores produktionspartner er på plads, får I en fast pris, før noget bliver bestilt.</p>
+<div class="cta2"><a class="btn g" href="#design">Design jeres egen</a><a class="btn" href="#eksempler">Se eksempler</a></div>
+</header>
+
+<section class="gal" id="eksempler" aria-label="Eksempler på logo-tøj og merch"><div class="k">EKSEMPLER</div><h2 class="sec">Logo-tøj og merch – sådan kan det se ud.</h2><p class="lead" style="margin-bottom:22px">Her vist med Waslas eget logo. Vi laver det samme med jeres.</p><div class="gg"><figure class="gc"><div class="gv"><svg aria-label="Sort t-shirt forfra med lille logo på brystet" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 300 340">
+<path d="M105 18 Q150 52 195 18 L268 46 L298 122 L250 140 L238 112 L238 330 L62 330 L62 112 L50 140 L2 122 L32 46 Z" fill="#141a18" stroke="#2a3330" stroke-width="2"></path>
+<path d="M105 18 Q150 52 195 18" fill="none" stroke="#2f3a36" stroke-width="6"></path>
+<g transform="translate(180 92) scale(1.3)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></g>
+<text fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="2.5" text-anchor="middle" x="202" y="136">WASLA</text>
+</svg></div><figcaption><b>T-shirt</b><span>Vælg farve · bryst eller ryg · tryk eller broderi</span></figcaption></figure><figure class="gc"><div class="gv"><svg aria-label="Sort hoodie forfra med brystlogo" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 300 340">
+<path d="M110 30 L60 50 L20 130 L10 300 L50 305 L62 150 L62 330 L238 330 L238 150 L250 305 L290 300 L280 130 L240 50 L190 30 Q150 72 110 30 Z" fill="#141a18" stroke="#2a3330" stroke-width="2"></path>
+<path d="M110 30 Q150 -8 190 30 Q150 72 110 30 Z" fill="#0e1311" stroke="#2a3330" stroke-width="2"></path>
+<path d="M140 58 L136 110 M160 58 L164 110" stroke="#3ee39a" stroke-linecap="round" stroke-width="2"></path>
+<path d="M95 245 L205 245 L218 305 L82 305 Z" fill="none" stroke="#2a3330" stroke-width="2"></path>
+<g transform="translate(176 110) scale(1.1)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></g>
+<text fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-size="10" font-weight="600" letter-spacing="2.4" text-anchor="middle" x="195" y="146">WASLA</text>
+</svg></div><figcaption><b>Hoodie</b><span>Vælg farve · bryst eller ryg · broderi</span></figcaption></figure><figure class="gc"><div class="gv"><svg aria-label="Sort kasket med broderet bue-logo" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 300 240">
+<path d="M50 160 Q48 48 160 44 Q256 44 258 160 Z" fill="#141a18" stroke="#2a3330" stroke-width="2"></path>
+<path d="M160 44 L150 160 M100 60 L96 160 M215 62 L222 160" stroke="#222b28" stroke-width="2"></path>
+<circle cx="158" cy="46" fill="#0faf6a" r="6"></circle>
+<path d="M40 160 Q150 172 292 160 Q302 180 258 188 Q150 196 40 172 Z" fill="#0e1311" stroke="#2a3330" stroke-width="2"></path>
+<g transform="translate(112 88) scale(2.6)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></g>
+</svg></div><figcaption><b>Kasket</b><span>Sort · 3D-broderet bue, grøn knap</span></figcaption></figure><figure class="gc"><div class="gv"><svg aria-label="Grøn hue med vævet label" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 300 260">
+<circle cx="150" cy="38" fill="#3ee39a" r="22"></circle>
+<path d="M70 180 Q70 56 150 56 Q230 56 230 180 Z" fill="#0faf6a" stroke="#0a8a52" stroke-width="2"></path>
+<rect fill="#0c9a5d" height="60" rx="14" stroke="#0a8a52" stroke-width="2" width="180" x="60" y="160"></rect>
+<rect fill="#050b09" height="32" rx="5" width="76" x="112" y="174"></rect>
+<g transform="translate(120 177) scale(0.8)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></g>
+<text fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-size="8" font-weight="600" letter-spacing="1.2" text-anchor="middle" x="165" y="195">WASLA</text>
+</svg></div><figcaption><b>Hue</b><span>Wasla-grøn · vævet sort label</span></figcaption></figure><figure class="gc"><div class="gv"><div style="position: relative; width: 100%; max-width: 250px; height: 190px">
+<div style="position: absolute; left: 0; top: 6px; width: 170px; height: 100px; border-radius: 8px; background: #f3f8f5; color: #050b09; padding: 12px; box-sizing: border-box; transform: rotate(-6deg); box-shadow: 0 10px 24px rgba(0,0,0,.4)">
+<div style="font-size: 13px; font-weight: 600">Jeres navn</div>
+<div style="font-size: 10px; color: #4b5d55">Titel · Firma</div>
+<div style="font-size: 9px; color: #4b5d55; margin-top: 18px">mail · telefon · web</div>
+</div>
+<div style="position: absolute; right: 0; bottom: 4px; width: 170px; height: 100px; border-radius: 8px; background: #050b09; border: 1px solid #2a3330; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.5)">
+<svg aria-hidden="true" height="26" viewbox="0 0 34 22" width="40"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></svg>
+<span style="font-weight: 600; letter-spacing: .14em; font-size: 16px">WASLA</span>
+</div>
+</div></div><figcaption><b>Visitkort</b><span>Sort front, lys bagside, soft-touch</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: center; justify-content: center;min-height:200px">
+<div style="width: 190px; height: 118px; border-radius: 12px; background: linear-gradient(140deg, #0faf6a, #0a8a52); color: #03130b; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 28px rgba(0,0,0,.5)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg aria-hidden="true" height="22" viewbox="0 0 34 22" width="34"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#050b09" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#050b09" r="3.6"></circle></svg>
+<svg aria-hidden="true" fill="none" height="22" stroke="#050b09" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M8 7a7 7 0 0 1 0 10M12 4a11 11 0 0 1 0 16M4 10a3 3 0 0 1 0 4"></path></svg>
+</div>
+<div style="font-weight: 600; font-size: 15px">Tap og giv os 5 ★</div>
+</div>
+</div></div><figcaption><b>NFC-anmeldelseskort</b><span>Også som white-label til kunder</span></figcaption></figure><figure class="gc"><div class="gv"><svg aria-label="Sort krus med logo" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 200 130">
+<path d="M150 40 Q185 40 185 70 Q185 100 150 100" fill="none" stroke="#1d2523" stroke-width="12"></path>
+<rect fill="#141a18" height="104" rx="10" stroke="#2a3330" stroke-width="2" width="104" x="50" y="18"></rect>
+<ellipse cx="102" cy="20" fill="#0e1311" rx="52" ry="6" stroke="#2a3330" stroke-width="2"></ellipse>
+<g transform="translate(78 48) scale(1.4)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></g>
+<text fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" x="102" y="96">WASLA</text>
+</svg></div><figcaption><b>Krus</b><span>Mat sort keramik</span></figcaption></figure><figure class="gc"><div class="gv"><svg aria-label="Kuglepenne i sort og grøn" role="img" style="width:100%;height:auto;max-height:220px" viewbox="0 0 220 120">
+<g transform="rotate(-14 110 60)">
+<rect fill="#141a18" height="16" rx="8" stroke="#2a3330" stroke-width="1.5" width="170" x="20" y="40"></rect>
+<path d="M190 42 L210 48 L190 54 Z" fill="#9fb3aa"></path>
+<rect fill="#3ee39a" height="5" rx="2" width="50" x="40" y="36"></rect>
+<text fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-size="9" font-weight="600" letter-spacing="2" x="120" y="52">WASLA</text>
+</g>
+<g transform="rotate(-14 110 90)">
+<rect fill="#0faf6a" height="16" rx="8" width="170" x="20" y="78"></rect>
+<path d="M190 80 L210 86 L190 92 Z" fill="#9fb3aa"></path>
+<rect fill="#050b09" height="5" rx="2" width="50" x="40" y="74"></rect>
+<text fill="#03130b" font-family="Readex Pro,system-ui,sans-serif" font-size="9" font-weight="600" letter-spacing="2" x="120" y="90">WASLA</text>
+</g>
+</svg></div><figcaption><b>Kuglepenne</b><span>Metal, lasergravering</span></figcaption></figure><figure class="gc"><div class="gv"><svg viewBox="0 0 240 160" style="width:100%;height:auto;max-height:220px" role="img" aria-label="Sort logomåtte med grøn kant"><rect x="10" y="20" width="220" height="130" rx="10" fill="#141a18" stroke="#0faf6a" stroke-width="6"/><rect x="24" y="34" width="192" height="102" rx="6" fill="none" stroke="#2a3330" stroke-width="2" stroke-dasharray="4 4"/><g transform="translate(86 46) scale(2.0)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="16" r="3.6" fill="#fff"/><circle cx="29" cy="16" r="3.6" fill="#0faf6a"/></g><text x="120" y="120" text-anchor="middle" fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-weight="600" font-size="16" letter-spacing="4">WASLA</text></svg></div><figcaption><b>Logomåtte</b><span>Til indgangen · tåler vejr og vask</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: flex-end; justify-content: center;min-height:200px">
+<div style="width: 92px; height: 200px; border-radius: 4px; background: linear-gradient(180deg, #0b1311, #050b09 60%, #0a3a26); border: 1px solid #2a3330; display: flex; flex-direction: column; align-items: center; padding: 14px 6px; box-sizing: border-box; gap: 8px">
+<svg aria-hidden="true" height="28" viewbox="0 0 34 22" width="44"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></svg>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: .14em">WASLA</span>
+<span style="font-size: 13px; font-weight: 600; text-align: center; line-height: 1.15; margin-top: 10px">Bliv fundet.<br/><span style="color: #3ee39a">Bliv valgt.</span></span>
+<span style="margin-top: auto; font-size: 8px; color: #9fb3aa">wasla.dk</span>
+</div>
+</div></div><figcaption><b>Roll-up</b><span>85×200 cm til messer</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; flex-direction: column; align-items: center; justify-content: center;min-height:200px">
+<div style="width: 14px; height: 50px; background: #0faf6a"></div>
+<div style="width: 96px; height: 130px; border-radius: 12px; background: #f3f8f5; color: #050b09; display: flex; flex-direction: column; align-items: center; padding: 12px 8px; box-sizing: border-box; gap: 6px">
+<div style="width: 46px; height: 46px; border-radius: 50%; background: #d7e3dd"></div>
+<span style="font-size: 12px; font-weight: 600">Jeres navn</span>
+<span style="font-size: 9px; color: #4b5d55">Titel</span>
+<svg aria-hidden="true" height="17" viewbox="0 0 34 22" width="26"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0a8a52" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#050b09" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></svg>
+</div>
+</div></div><figcaption><b>ID-kort + snor</b><span>Til kundebesøg og events</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: center; justify-content: center;min-height:200px">
+<div style="width: 86px; height: 170px; border-radius: 18px; background: #0faf6a; position: relative; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 9px; background: #050b09"></div>
+<svg aria-hidden="true" height="36" viewbox="0 0 34 22" width="56"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#050b09" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#050b09" r="3.6"></circle></svg>
+</div>
+</div></div><figcaption><b>Mobilcover</b><span>Silikone, Wasla-grøn</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: center; justify-content: center; gap: 18px;min-height:200px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<div style="width: 26px; height: 26px; border-radius: 50%; border: 4px solid #9fb3aa"></div>
+<div style="width: 70px; height: 70px; margin-top: -6px; border-radius: 16px; background: #050b09; border: 2px solid #3ee39a; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" height="28" viewbox="0 0 34 22" width="44"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></svg></div>
+</div>
+
+</div></div><figcaption><b>Nøglering</b><span>Med logo – altid i lommen</span></figcaption></figure></div></section>
+
+<div class="k" id="design" style="padding-top:20px">DESIGN JERES EGEN</div><h2 class="sec">Vælg produkt, farve, logo og tryk.</h2>
+<section class="cfg" aria-label="Merch-konfigurator">
+<div class="prev">
+<svg id="pv" viewBox="0 0 300 300" role="img" aria-label="Forhåndsvisning">
+<g id="shape"></g>
+<g id="logo"></g>
+</svg>
+<div class="sum" id="sum" aria-live="polite"></div>
+</div>
+
+<div class="opts">
+<fieldset class="grp"><legend>PRODUKT</legend><div class="pills" id="o-product"></div></fieldset>
+<fieldset class="grp"><legend>FARVE · <span id="cname"></span></legend><div class="pills" id="o-colour"></div></fieldset>
+<fieldset class="grp"><legend>LOGO</legend><div class="pills" id="o-logo"></div>
+<div class="up" style="margin-top:10px"><label class="btn" for="file">Upload jeres eget logo</label><input id="file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span id="fname">PNG, JPG, SVG eller WebP</span></div>
+</fieldset>
+<fieldset class="grp" id="g-place"><legend>PLACERING</legend><div class="pills" id="o-place"></div></fieldset>
+<fieldset class="grp" id="g-size"><legend>STØRRELSE</legend><div class="pills" id="o-size"></div></fieldset>
+<fieldset class="grp"><legend>TRYK</legend><div class="pills" id="o-method"></div></fieldset>
+<fieldset class="grp"><legend>ANTAL</legend><div class="pills" id="o-qty"></div></fieldset>
+<button class="btn g" id="add" type="button" style="align-self:flex-start">Tilføj til listen</button>
+
+<div class="list">
+<h2>JERES LISTE (<span id="count">0</span>)</h2>
+<div id="cart"><p id="empty" style="color:var(--soft);font-size:14px;margin:4px 0">Intet valgt endnu.</p></div>
+</div>
+
+<div class="list">
+<h2>SEND TIL WASLA</h2>
+<form id="of">
+<div><label class="f" for="n">Navn</label><input class="t" id="n" required autocomplete="name"></div>
+<div><label class="f" for="tl">Telefon</label><input class="t" id="tl" type="tel" required autocomplete="tel"></div>
+<div class="full"><label class="f" for="firma">Virksomhed</label><input class="t" id="firma" autocomplete="organization"></div>
+<div class="full"><label class="f" for="b">Bemærkninger (fx deadline eller logo-fil)</label><textarea id="b" rows="3"></textarea></div>
+<div class="full"><button class="btn g" type="submit">Skriv mig op – send listen</button></div>
+<div class="ok full" id="ok" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Wasla · wasla.dk · Alle rettigheder forbeholdes. Tekster, design og billeder må ikke kopieres uden tilladelse.</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const P=[['tee','T-shirt'],['hoodie','Hoodie'],['kasket','Kasket'],['krus','Krus'],['kort','Visitkort'],['nfc','NFC-kort'],['maatte','Måtte']];
+const C={sort:['Sort','#141a18','#2a3330','dark'],hvid:['Hvid','#f3f6f4','#cfd8d3','light'],gron:['Wasla-grøn','#0faf6a','#0a8a52','green'],mint:['Mint','#bff5da','#8fd9b6','light']};
+const L=[['bue','Bue + WASLA'],['ikon','Kun bue']];
+const PL=[['bryst','Bryst'],['center','Center'],['ryg','Ryg']];
+const SZ=[['S','S'],['M','M'],['L','L'],['XL','XL'],['XXL','XXL']];
+const M=[['broderi','Broderi'],['tryk','Silketryk'],['gravering','Gravering']];
+const Q=[['25','25'],['50','50'],['100','100'],['250','250']];
+const S={product:'tee',colour:'sort',logo:'bue',place:'bryst',size:'L',method:'broderi',qty:'50',cart:[],img:null,imgName:''};
+const SHAPES={
+tee:(b,e)=>`<g transform="translate(18 2) scale(0.88)"><path d="M105 18 Q150 52 195 18 L268 46 L298 122 L250 140 L238 112 L238 330 L62 330 L62 112 L50 140 L2 122 L32 46 Z" fill="${b}" stroke="${e}" stroke-width="2"/></g>`,
+hoodie:(b,e)=>`<g transform="translate(18 2) scale(0.88)"><path d="M110 30 L60 50 L20 130 L10 300 L50 305 L62 150 L62 330 L238 330 L238 150 L250 305 L290 300 L280 130 L240 50 L190 30 Q150 72 110 30 Z" fill="${b}" stroke="${e}" stroke-width="2"/><path d="M110 30 Q150 -8 190 30 Q150 72 110 30 Z" fill="${b}" stroke="${e}" stroke-width="2"/><path d="M95 245 L205 245 L218 305 L82 305 Z" fill="none" stroke="${e}" stroke-width="2"/></g>`,
+kasket:(b,e)=>`<g transform="translate(0 30)"><path d="M50 160 Q48 48 160 44 Q256 44 258 160 Z" fill="${b}" stroke="${e}" stroke-width="2"/><path d="M40 160 Q150 172 292 160 Q302 180 258 188 Q150 196 40 172 Z" fill="${b}" stroke="${e}" stroke-width="2"/><circle cx="158" cy="46" r="6" fill="${e}"/></g>`,
+krus:(b,e)=>`<path d="M206 100 Q256 100 256 150 Q256 200 206 200" fill="none" stroke="${e}" stroke-width="16"/><rect x="70" y="60" width="140" height="180" rx="14" fill="${b}" stroke="${e}" stroke-width="2"/>`,
+pose:(b,e)=>`<path d="M118 102 Q118 40 150 40 Q182 40 182 102" fill="none" stroke="${e}" stroke-width="7"/><rect x="80" y="100" width="140" height="180" rx="5" fill="${b}" stroke="${e}" stroke-width="2"/>`,
+kort:(b,e)=>`<rect x="30" y="80" width="240" height="140" rx="10" fill="${b}" stroke="${e}" stroke-width="2"/>`,
+nfc:(b,e,ink)=>`<rect x="40" y="80" width="220" height="138" rx="16" fill="${b}" stroke="${e}" stroke-width="2"/><path d="M232 96 a8 8 0 0 1 0 14 M238 90 a14 14 0 0 1 0 26" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="206" text-anchor="middle" fill="${ink}" font-family="Readex Pro,system-ui,sans-serif" font-size="11">Tap og giv os 5 stjerner</text>`,
+maatte:(b,e)=>`<rect x="20" y="70" width="260" height="170" rx="12" fill="${b}" stroke="${e}" stroke-width="3"/><rect x="34" y="84" width="232" height="142" rx="8" fill="none" stroke="${e}" stroke-width="2" stroke-dasharray="5 5"/>`,
+flaske:(b,e)=>`<rect x="130" y="28" width="40" height="30" rx="6" fill="#050b09" stroke="${e}" stroke-width="2"/><path d="M122 58 L178 58 L188 84 L188 282 Q188 290 180 290 L120 290 Q112 290 112 282 L112 84 Z" fill="${b}" stroke="${e}" stroke-width="2"/>`
+};
+const POS={tee:{bryst:[172,82,1.2],center:[108,96,2.5],ryg:[94,86,3.3]},hoodie:{bryst:[168,104,1.1],center:[110,120,2.3],ryg:[97,112,3.1]},kasket:[115,92,2.1],krus:[105,110,2.1],pose:[111,140,2.3],kort:[109,104,2.4],nfc:[112,100,2.2],flaske:[126,130,1.4],maatte:[106,108,2.6]};
+const $=id=>document.getElementById(id);
+const garment=()=>S.product==='tee'||S.product==='hoodie';
+const name=(arr,k)=>arr.find(a=>a[0]===k)[1];
+function summary(){const p=[C[S.colour][0]+' '+name(P,S.product).toLowerCase(),S.img?'Eget logo ('+S.imgName+')':name(L,S.logo)];if(garment()){p.push(name(PL,S.place),'str. '+S.size)}p.push(name(M,S.method),S.qty+' stk');return p.join(' · ')}
+function pills(id,arr,key){const el=$(id);if(el.children.length){[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(S[key]===arr[i][0])));return}arr.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=l;b.setAttribute('aria-pressed',String(S[key]===k));b.addEventListener('click',()=>{S[key]=k;if(key==='logo'&&S.img){S.img=null;S.imgName='';$('file').value='';$('fname').textContent='PNG, JPG, SVG eller WebP'}render()});el.appendChild(b)})}
+function swatches(){const el=$('o-colour');const ks=Object.keys(C);if(el.children.length){[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(S.colour===ks[i])));return}ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.background=C[k][1];b.setAttribute('aria-label',C[k][0]);b.setAttribute('aria-pressed',String(S.colour===k));b.addEventListener('click',()=>{S.colour=k;render()});el.appendChild(b)})}
+function render(){
+const c=C[S.colour],tone=c[3];
+const arc=tone==='dark'?'#3ee39a':tone==='green'?'#050b09':'#0a8a52',dotL=tone==='light'?'#050b09':'#ffffff',dotR=tone==='green'?'#050b09':'#0faf6a',ink=tone==='dark'?'#eef7f2':'#050b09';
+$('shape').innerHTML=SHAPES[S.product](c[1],c[2],ink);
+const p=garment()?POS[S.product][S.place]:POS[S.product];
+const g=$('logo');g.setAttribute('transform',`translate(${p[0]} ${p[1]}) scale(${p[2]})`);g.textContent='';
+if(S.img){const im=document.createElementNS(NS,'image');im.setAttribute('href',S.img);im.setAttribute('x','-2');im.setAttribute('y','0');im.setAttribute('width','38');im.setAttribute('height','30');im.setAttribute('preserveAspectRatio','xMidYMid meet');g.appendChild(im)}
+else{g.innerHTML=`<path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="${arc}" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="16" r="3.6" fill="${dotL}"/><circle cx="29" cy="16" r="3.6" fill="${dotR}"/>`+(S.logo==='bue'?`<text x="17" y="31" text-anchor="middle" fill="${ink}" font-family="Readex Pro,system-ui,sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.6">WASLA</text>`:S.logo==='ar'?`<text x="17" y="33" text-anchor="middle" fill="${ink}" font-family="Readex Pro,system-ui,sans-serif" font-weight="600" font-size="11">وصلة</text>`:'')}
+pills('o-product',P,'product');swatches();pills('o-logo',L,'logo');if(S.img)[...$('o-logo').children].forEach(b=>b.setAttribute('aria-pressed','false'));pills('o-place',PL,'place');pills('o-size',SZ,'size');pills('o-method',M,'method');pills('o-qty',Q,'qty');
+$('cname').textContent=c[0].toUpperCase();
+$('g-place').hidden=!garment();$('g-size').hidden=!garment();
+const s=summary();$('sum').textContent=s;$('pv').setAttribute('aria-label','Forhåndsvisning: '+s);
+const cart=$('cart');cart.querySelectorAll('.row').forEach(r=>r.remove());$('empty').hidden=S.cart.length>0;$('count').textContent=S.cart.length;
+S.cart.forEach((t,i)=>{const r=document.createElement('div');r.className='row';const sp=document.createElement('span');sp.textContent=t;const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','Fjern '+t);x.addEventListener('click',()=>{S.cart.splice(i,1);render()});r.append(sp,x);cart.appendChild(r)});
+}
+$('add').addEventListener('click',()=>{S.cart.push(summary());render()});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){$('fname').textContent='Filen er for stor (max 5 MB)';return}const r=new FileReader();r.onload=()=>{S.img=r.result;S.imgName=f.name;$('fname').textContent=f.name;render()};r.readAsDataURL(f)});
+$('of').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();const ok=$('ok');
+const lines=S.cart.length?S.cart:[summary()];
+const msg='MERCH-FORESPØRGSEL\nnavn: '+v('n')+'\ntelefon: '+v('tl')+'\nvirksomhed: '+v('firma')+'\nbemærkninger: '+v('b')+'\nliste:\n- '+lines.join('\n- ')+'\nside: '+location.href;
+const fd=new URLSearchParams();fd.append('entry.1793443643',msg);
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd});ok.textContent='Tak! Vi har modtaget jeres liste og vender tilbage med en fast pris inden for én hverdag.'+(S.img?' Send gerne logo-filen til aliabdulmawla1993@gmail.com.':'');e.target.reset();S.cart=[];render()}
+catch(x){ok.textContent='Beskeden kunne ikke sendes. Skriv til aliabdulmawla1993@gmail.com.'}
+ok.style.display='block'});
+render();
+}
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

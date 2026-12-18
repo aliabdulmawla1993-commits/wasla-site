@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla Stadion – 3D billetvælger</title>
+<meta name="description" content="Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.">
+<meta name="claude:search" content="Interaktiv 3D-billetvælger til et fodboldstadion med to ringe af tribuner: se alle ledige pladser i 3D og på et oversigtskort, filtrer på priskategori, klik på et sæde og se udsigten fra pladsen. Mørk aftenstemning med lysende tag, LED-bander og en moderne glasbar i bunden. Svarer til en seat-view ticketing demo eller 3D stadium seat map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a0f;--ink:#f4f5f7;--mute:#9aa3b2;--glass:rgba(12,16,23,.72);--line:rgba(255,255,255,.1);--acc:#ff5a3c;--buy:#ffd43b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 'Inter Tight',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,path:focus-visible{outline:2px solid var(--buy);outline-offset:2px}
+h1,h2,p{margin:0}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:18px}
+</style>
+<link rel="canonical" href="https://wasla.dk/cases/stadion.html">
+<meta property="og:title" content="Wasla Stadion – 3D billetvælger">
+<meta property="og:description" content="Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.">
+<meta property="og:url" content="https://wasla.dk/cases/stadion.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="da_DK">
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Stadion – 3D billetvælger", "description": "Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/stadion.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Stadion", "item": "https://wasla.dk/cases/stadion.html"}]}]</script>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:fixed;inset:0;z-index:20;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s}
+#load.gone{opacity:0;pointer-events:none}
+#load svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
+#wm{position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA%3C/text%3E%3C/svg%3E")}
+#top{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px}
+#top b{font-size:18px;font-weight:800;letter-spacing:.04em}
+#top span{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--mute)}
+#top i{font-style:normal;font-size:12px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+#tip{position:fixed;pointer-events:none;background:#fff;color:#0b0d12;font-size:13px;font-weight:700;padding:6px 10px;border-radius:9px;display:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:5}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:#fff;color:#0b0d12;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;transition:transform .3s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+#zoom{position:fixed;right:360px;bottom:110px;display:flex;flex-direction:column;padding:4px;border-radius:14px;z-index:3}
+#zoom button{width:46px;height:46px;font-size:24px;font-weight:700;border-radius:10px}
+#zoom button:hover{background:rgba(255,255,255,.1)}
+@media (max-width:860px){#zoom{right:12px;bottom:auto;top:70px}}
+#mapbtn{display:none;position:fixed;right:12px;top:14px;min-height:44px;padding:0 14px;border-radius:14px;font-weight:700}
+</style>
+<div id="stage"></div>
+<div id="load"><svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3"/></svg><span>Indlæser stadion…</span></div>
+<div id="wm"></div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-billetvælger til stadion – demo fra Wasla</h1>
+<a id="top" class="glass" href="https://wasla.dk/" title="Tilbage til wasla.dk" style="color:inherit;text-decoration:none">
+  <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
+  <b>WASLA</b><i>3D billetsalg · ← wasla.dk</i>
+</a>
+<button id="mapbtn" class="glass" type="button">Oversigt</button>
+<div id="zoom" class="glass"><button id="zin" type="button" aria-label="Zoom ind">+</button><button id="zout" type="button" aria-label="Zoom ud">−</button></div>
+<div id="tip"></div>
+<div id="toast"></div>
+
+<style>
+#side{position:fixed;right:14px;top:14px;width:330px;max-height:calc(100% - 128px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.match{display:flex;align-items:center;gap:12px}
+.crest{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.match h2{font-size:17px;line-height:1.2;font-weight:800}
+.meta{font-size:13px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);opacity:.75}
+.lab{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+#map{width:100%;height:auto;display:block}
+#map path{cursor:pointer;stroke:#070a0f;stroke-width:.6;transition:opacity .2s}
+#map path.on{stroke:#fff;stroke-width:1.6}
+#mapcap{font-size:12px;color:var(--mute);min-height:18px;margin-top:6px}
+.cats{display:grid;gap:4px}
+.cat{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;text-align:left;min-height:44px;border:1px solid transparent}
+.cat:hover{background:rgba(255,255,255,.05)}
+.cat.on{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.cat.off{opacity:.4}
+.cat s{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.cat em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.cat b{font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border-radius:12px;padding:3px}
+.seg button{min-height:38px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button.on{background:#fff;color:#0b0d12}
+</style>
+<aside id="side" class="glass">
+  <div>
+    <div class="match">
+      <div class="crest" style="background:#e9edf3;color:#0b2a5b">NFC</div>
+      <div><h2>Nordhavn FC – Vestby United</h2><p class="meta">Lør 14. marts · 18:00 · Wasla Stadion</p></div>
+    </div>
+    <p class="note" style="margin-top:6px">Wasla Stadion · demo med eksempeldata</p>
+  </div>
+  <div>
+    <p class="lab"><span>Alle pladser</span><span id="freeTot"></span></p>
+    <svg id="map" viewBox="-108 -88 216 176" role="img" aria-label="Oversigtskort over sektioner"></svg>
+    <p id="mapcap">Tryk på en sektion. Du kan derefter vælge præcis dit sæde.</p>
+  </div>
+  <button class="bestbtn" id="best" type="button">Find bedste ledige pladser</button>
+  <div>
+    <p class="lab"><span>Priskategorier</span><span>tryk for at filtrere</span></p>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div>
+    <p class="lab"><span>Visning</span></p>
+    <div class="seg"><button id="mFree" class="on" type="button">Ledige pladser</button><button id="mReal" type="button">Realistisk</button></div>
+  </div>
+</aside>
+
+<style>
+#bar{position:fixed;left:16px;right:360px;bottom:16px;display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;min-height:78px}
+#empty{flex:1;font-size:15px;color:var(--mute)}
+#empty b{color:var(--ink)}
+#info[hidden],#empty[hidden]{display:none!important}
+#info{flex:1;display:flex;align-items:center;gap:22px}
+.nums{display:flex;gap:18px}
+.nums small,.pr small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.nums b{font-size:26px;font-weight:800;line-height:1.1}
+.pr b{font-size:22px;font-weight:800}
+.acts{display:flex;gap:8px;flex:none}
+.qty{flex:none}.qty small{display:block;font-size:11px;color:var(--mute);font-weight:700;text-align:center}
+.qty div{display:flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:13px;height:48px}
+.qty button{width:40px;height:46px;font-size:20px;font-weight:700}.qty b{min-width:22px;text-align:center;font-size:18px}
+#bC{max-width:340px}
+.bestbtn{min-height:46px;border-radius:12px;font-weight:800;background:#fff;color:#0b0d12;width:100%}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:30;padding:16px}
+#sheet[hidden]{display:none}
+#sheet .box{width:min(440px,100%);padding:22px;display:grid;gap:14px;background:rgba(14,18,25,.96)}
+#sheet h2{font-size:22px;font-weight:800}
+#sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+#sheet li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.sbtn{display:grid;grid-template-columns:1fr 2fr;gap:8px}.sbtn button{min-height:48px;border-radius:12px;font-weight:800}
+.acts button{min-height:48px;padding:0 18px;border-radius:13px;font-weight:800}
+#vbtn{border:1px solid rgba(255,255,255,.25)}
+#buy{background:var(--buy);color:#14120a}
+#buy:disabled,#vbtn:disabled{opacity:.35;cursor:default}
+@media (max-width:860px){
+ #info,#empty{flex-basis:100%}
+ .qty small{display:none}
+ #side{display:none;left:8px;right:8px;top:66px;width:auto;max-height:calc(100% - 200px);z-index:4}
+ #side.open{display:flex}
+ #mapbtn{display:block}
+ #top i{display:none}
+ #bar{left:8px;right:8px;bottom:8px;flex-wrap:wrap;gap:10px;padding:12px}
+ #info{gap:14px;flex-wrap:wrap}
+ .nums{gap:12px}.nums b{font-size:21px}
+ .acts{flex:1}.acts button{flex:1;padding:0 10px}
+}
+</style>
+<style>
+#pick{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:31;padding:12px}
+#pick[hidden]{display:none}
+#pick .box{width:min(760px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(14,18,25,.97)}
+#pick h2{font-size:20px;font-weight:800}
+#pick .ph{display:flex;justify-content:space-between;align-items:start;gap:10px}
+#pick .ph p{font-size:13px;color:var(--mute)}
+#pick .x{width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+#pgw{overflow:auto;flex:1;min-height:120px;-webkit-overflow-scrolling:touch}
+#pgi{width:max-content;margin:0 auto;padding:4px}
+.pfield{margin:0 30px 10px;padding:8px;border-radius:10px;background:#1f5b34;text-align:center;font-size:11px;font-weight:800;letter-spacing:.3em;color:#ffffffcc}
+.prow{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.prow .rn{width:28px;flex:none;font-size:11px;color:var(--mute);text-align:center}
+.pb{width:30px;height:30px;border-radius:8px;font-size:11px;font-weight:800;color:#0b0d12;flex:none;transition:transform .12s}
+.pb:hover:not(:disabled){transform:scale(1.15)}
+.pb.s{background:#ffd43b!important;box-shadow:0 0 0 2px #fff}
+.pb:disabled{background:#2a2f38!important;color:#ffffff38;cursor:not-allowed}
+#pick .pf{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+#pick .pf span{font-size:14px}
+#pick .pf div{display:flex;gap:8px}
+#pick .pf button{min-height:46px;padding:0 16px;border-radius:12px;font-weight:800}
+#pView{border:0;background:#ff5a3c;color:#fff;font-weight:700}
+#pDone{background:#fff;color:#0b0d12}
+@media (max-width:860px){.pb{width:28px;height:30px}.prow{gap:3px}#pick .pf div{width:100%}#pick .pf button{flex:1}}
+#pickbtn{border:1px solid rgba(255,255,255,.25)}
+#pickbtn:disabled{opacity:.35;cursor:default}
+@media (max-width:860px){
+ .acts button{padding:0 5px;font-size:13px;white-space:nowrap}
+ .acts{gap:6px}
+ .qty button{width:32px}
+ .qty b{min-width:16px}
+ .acts button:disabled{display:none}
+ #live{top:66px!important;font-size:12px!important;padding:6px 10px!important}
+ body:has(#side.open) #live{display:none!important}
+ #zoom{top:110px!important}
+}
+#choose{background:#fff;color:#0b0d12}
+@media (max-width:380px){.acts button{font-size:12px!important;padding:0 4px!important}.qty button{width:28px!important}}
+.has-sel #choose{display:none}
+</style>
+<div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
+  <div class="box glass">
+    <div class="ph"><div><h2 id="pT">Vælg sæde</h2><p id="pS"></p></div><button class="x" id="pX" type="button" aria-label="Luk">✕</button></div>
+    <div id="pgw"><div id="pgi"></div></div>
+    <div class="pf"><span id="pI">Tryk på en ledig plads</span><div><button id="pView" type="button">Se live i 3D</button><button id="pDone" type="button">Færdig</button></div></div>
+  </div>
+</div>
+<div id="bar" class="glass">
+  <div id="empty">Vælg en sektion på kortet eller en plads i 3D · <b id="freeBar"></b></div>
+  <div id="info" hidden>
+    <div class="nums">
+      <div><small>Sektion</small><b id="bS"></b></div>
+      <div><small>Række</small><b id="bR"></b></div>
+      <div><small>Sæde</small><b id="bN"></b></div>
+    </div>
+    <div class="pr"><small id="bC"></small><b id="bP"></b></div>
+  </div>
+  <div class="qty"><small>Billetter</small><div><button id="qm" type="button" aria-label="Færre billetter">−</button><b id="qn">2</b><button id="qp" type="button" aria-label="Flere billetter">+</button></div></div>
+  <div class="acts">
+    <button id="choose" type="button">Vælg plads</button>
+    <button id="pickbtn" type="button" disabled>Skift plads</button>
+    <button id="vbtn" type="button" disabled>Se i 3D</button>
+    <button id="buy" type="button" disabled>Køb billet</button>
+  </div>
+</div>
+
+<div id="sheet" hidden><div class="box glass" role="dialog" aria-modal="true" aria-labelledby="sumH">
+  <h2 id="sumH">Din ordre</h2>
+  <p class="meta">Nordhavn FC – Vestby United · Lør 14. marts · 18:00</p>
+  <p class="meta" id="sumI"></p>
+  <ul id="sumL"></ul>
+  <div class="tot"><span>I alt</span><span id="sumT"></span></div>
+  <p class="note">Billetterne sendes som QR-kode i app og på mail. Demo – ingen betaling.</p>
+  <div class="sbtn"><button id="closeSum" type="button" style="border:1px solid rgba(255,255,255,.25)">Tilbage</button><button id="pay" type="button" style="background:var(--buy);color:#14120a">Gå til betaling</button></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kr=n=>n.toLocaleString('da-DK')+' kr';
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+const CATS={
+  1:{n:'Kategori 1',d:'Langside midt, nederste ring',p:695,c:0xf3c969},
+  2:{n:'Kategori 2',d:'Langside øverst og hjørner',p:495,c:0xe8edf4},
+  3:{n:'Kategori 3',d:'Hjørner øverst og bag mål',p:345,c:0x47c9b9},
+  4:{n:'Kategori 4',d:'Bag mål, øverste ring',p:245,c:0x7d8bff}
+};
+const SOLD=0x1c2128,DIM=0x15191f,REAL=0x1f7a72,HOV=0xffffff,SEL=0xff5a3c;
+
+/* geometry of the bowl: rounded rectangle offset by d */
+const A=50,B=30,R=10,NS=24;
+const perim=d=>4*A+4*B+2*Math.PI*(R+d);
+function pt(d,s){
+  const r=R+d,q=Math.PI*r/2,L=[2*A,q,2*B,q,2*A,q,2*B,q];
+  let u=(((s%1)+1)%1)*perim(d);
+  if(u<L[0])return[-A+u,-B-r,0,-1];u-=L[0];
+  if(u<L[1]){const t=-Math.PI/2+u/r;return[A+r*Math.cos(t),-B+r*Math.sin(t),Math.cos(t),Math.sin(t)]}u-=L[1];
+  if(u<L[2])return[A+r,-B+u,1,0];u-=L[2];
+  if(u<L[3]){const t=u/r;return[A+r*Math.cos(t),B+r*Math.sin(t),Math.cos(t),Math.sin(t)]}u-=L[3];
+  if(u<L[4])return[A-u,B+r,0,1];u-=L[4];
+  if(u<L[5]){const t=Math.PI/2+u/r;return[-A+r*Math.cos(t),B+r*Math.sin(t),Math.cos(t),Math.sin(t)]}u-=L[5];
+  if(u<L[6])return[-A-r,B-u,-1,0];u-=L[6];
+  const t=Math.PI+u/r;return[-A+r*Math.cos(t),-B+r*Math.sin(t),Math.cos(t),Math.sin(t)];
+}
+const RINGS=[
+  {k:1,rows:22,d0:3,dr:.85,y0:.5,yr:.42},
+  {k:2,rows:18,d0:27,dr:.85,y0:14.5,yr:.6}
+];
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const seats=[],secs={},rowsOf={};
+RINGS.forEach(T=>{
+  const dm=T.d0+T.dr*T.rows/2;
+  for(let k=0;k<NS;k++){
+    const c=pt(dm,(k+.5)/NS),pos=Math.abs(c[3])>.9&&Math.abs(c[0])<36?'mid':Math.abs(c[2])>.9?'goal':'corner';
+    const cat=T.k===1?{mid:1,corner:2,goal:3}[pos]:{mid:2,corner:3,goal:4}[pos];
+    secs[T.k*100+k+1]={id:T.k*100+k+1,ring:T,k,cat,list:[]};
+  }
+  for(let r=0;r<T.rows;r++){
+    const d=T.d0+r*T.dr,y=T.y0+r*T.yr,n=Math.floor(perim(d)/.85),cnt={};
+    for(let i=0;i<n;i++){
+      const s=(i+.5)/n,f=s*NS,k=Math.floor(f),fr=f-k;
+      if(fr<.035||fr>.965)continue;
+      const id=T.k*100+k+1,sc=secs[id],p=pt(d,s);
+      cnt[id]=(cnt[id]||0)+1;
+      const sold=rnd()<[0,.55,.45,.35,.25][sc.cat]+.15*Math.sin(i*.07+r*.5);
+      seats.push({x:p[0],y,z:p[1],nx:p[2],nz:p[3],sec:id,cat:sc.cat,row:r+1,num:cnt[id],sold});
+      sc.list.push(seats.length-1);(rowsOf[id+'-'+(r+1)]=rowsOf[id+'-'+(r+1)]||[]).push(seats.length-1);
+    }
+  }
+});
+const freeOf=f=>seats.reduce((a,s)=>a+(!s.sold&&f(s)?1:0),0);
+const total=seats.length,freeAll=freeOf(()=>true);
+$('freeTot').textContent=`${freeAll.toLocaleString('da-DK')} af ${total.toLocaleString('da-DK')} ledige`;
+$('freeBar').textContent=`${freeAll.toLocaleString('da-DK')} ledige`;
+
+/* panel: categories + map */
+let filt=0,mode='free',sel=-1,qty=2,grp=[];
+$('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="cat" type="button" data-c="${k}"><s style="background:${hex(c.c)};color:${hex(c.c)}"></s><span>${c.n}<em>${c.d} · ${freeOf(s=>s.cat==k)} ledige</em></span><b>${kr(c.p)}</b></button>`).join('');
+const mapPath=sc=>{
+  const T=sc.ring,dIn=T.d0-.4,dOut=T.d0+T.dr*(T.rows-1)+.4,a=(sc.k+.035)/NS,b=(sc.k+.965)/NS,P=[];
+  for(let j=0;j<=8;j++){const p=pt(dIn,a+(b-a)*j/8);P.push(p)}
+  for(let j=8;j>=0;j--){const p=pt(dOut,a+(b-a)*j/8);P.push(p)}
+  return 'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+};
+const secFree=sc=>sc.list.filter(i=>!seats[i].sold).length;
+$('map').innerHTML=`<rect x="-56" y="-37" width="112" height="74" rx="3" fill="#1f5b34"/><rect x="-52.5" y="-34" width="105" height="68" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><line x1="0" y1="-34" x2="0" y2="34" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><circle r="9.15" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/>`+
+  Object.values(secs).map(sc=>`<path d="${mapPath(sc)}" data-s="${sc.id}" fill="${hex(CATS[sc.cat].c)}" tabindex="0"><title>Sektion ${sc.id}</title></path>`).join('')+
+  `<circle id="dot" r="2.6" fill="#ffd43b" stroke="#070a0f" stroke-width="1" style="display:none"/>`;
+function paintMap(){
+  document.querySelectorAll('#map path').forEach(el=>{
+    const sc=secs[el.dataset.s],fr=secFree(sc)/sc.list.length;
+    el.style.opacity=filt&&sc.cat!=filt?.12:(.3+.7*Math.min(1,fr*1.6));
+    el.classList.toggle('on',sel>=0&&seats[sel].sec==sc.id);
+  });
+  document.querySelectorAll('.cat').forEach(b=>{b.classList.toggle('on',b.dataset.c==filt);b.classList.toggle('off',!!filt&&b.dataset.c!=filt)});
+}
+paintMap();
+
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+$('mapbtn').onclick=()=>{const o=$('side').classList.toggle('open');$('mapbtn').textContent=o?'Luk':'Oversigt'};
+
+function start(){
+  const stage=$('stage');
+  const W0=innerWidth<760;
+  const Lc=h=>new THREE.Color(h).convertSRGBToLinear();
+  if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(W0?1.5:2,devicePixelRatio));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const FX=!!(THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.GammaCorrectionShader);
+  if(!FX)renderer.outputEncoding=THREE.sRGBEncoding;
+  stage.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.background=Lc(0x05070b);
+  scene.fog=new THREE.FogExp2(Lc(0x070a10),.0019);
+  const camera=new THREE.PerspectiveCamera(42,1,1,2000);
+  const PORT=innerWidth<innerHeight,OD=PORT?270:185,OVER=PORT?new THREE.Vector3(-95,215,250):new THREE.Vector3(-70,105,150);
+  camera.position.set(-260,330,520);
+  const controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=1.33;controls.minDistance=22;controls.maxDistance=330;controls.enablePan=false;controls.rotateSpeed=.6;
+  controls.autoRotateSpeed=.28;controls.enabled=false;
+  controls.addEventListener('start',()=>controls.autoRotate=false);
+
+  /* sky: gradient dome + stars */
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+    uniforms:{a:{value:Lc(0x0d1626)},b:{value:Lc(0x020305)}},
+    vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform vec3 a;uniform vec3 b;varying vec3 p;void main(){float t=smoothstep(-.05,.6,p.y);gl_FragColor=vec4(mix(a,b,t),1.);}'}));
+  scene.add(sky);
+  const sg=new THREE.BufferGeometry(),sp=[];
+  for(let i=0;i<900;i++){const t=rnd()*Math.PI*2,u=.15+rnd()*.85,r=850;sp.push(Math.cos(t)*Math.sqrt(1-u*u)*r,u*r,Math.sin(t)*Math.sqrt(1-u*u)*r)}
+  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false,transparent:true,opacity:.55,fog:false})));
+
+  /* light */
+  scene.add(new THREE.HemisphereLight(0xbfd2ff,0x0b0d12,.55));
+  const key=new THREE.DirectionalLight(0xfff4e6,1.5);key.position.set(55,140,70);key.castShadow=true;
+  const sc2=key.shadow.camera;sc2.left=-110;sc2.right=110;sc2.top=90;sc2.bottom=-90;sc2.near=20;sc2.far=360;
+  key.shadow.mapSize.set(W0?1024:2048,W0?1024:2048);key.shadow.bias=-.0006;key.shadow.radius=4;scene.add(key);
+  const fillL=new THREE.DirectionalLight(0x9db6ff,.45);fillL.position.set(-90,90,-70);scene.add(fillL);
+  const pitchLight=new THREE.PointLight(0xffffff,.6,160,2);pitchLight.position.set(0,40,0);scene.add(pitchLight);
+
+  const rr=(p,d)=>{const r=R+d;p.moveTo(-A,-B-r);p.lineTo(A,-B-r);p.absarc(A,-B,r,-Math.PI/2,0,false);p.lineTo(A+r,B);p.absarc(A,B,r,0,Math.PI/2,false);p.lineTo(-A,B+r);p.absarc(-A,B,r,Math.PI/2,Math.PI,false);p.lineTo(-A-r,-B);p.absarc(-A,-B,r,Math.PI,Math.PI*1.5,false)};
+  const ring=(dIn,dOut,h,mat,y=0,cast=true)=>{
+    const sh=new THREE.Shape();rr(sh,dOut);const ho=new THREE.Path();rr(ho,dIn);sh.holes.push(ho);
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:20}),mat);
+    m.rotation.x=-Math.PI/2;m.position.y=y;m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m;
+  };
+
+  /* pitch */
+  const c=document.createElement('canvas');c.width=2048;c.height=1366;const g=c.getContext('2d');
+  const k=2048/120,X=x=>x*k,Y=y=>y*k;
+  g.fillStyle='#1c4d29';g.fillRect(0,0,2048,1366);
+  for(let i=0;i<18;i++){g.fillStyle=i%2?'#2a7038':'#317f42';g.fillRect(X(7.5+i*105/18),Y(6),X(105/18)+1,Y(68))}
+  for(let j=0;j<12;j++){g.fillStyle=j%2?'rgba(0,0,0,.05)':'rgba(255,255,255,.025)';g.fillRect(X(7.5),Y(6+j*68/12),X(105),Y(68/12)+1)}
+  const im=g.getImageData(0,0,2048,1366),dd=im.data;for(let i=0;i<dd.length;i+=4){const n=(Math.random()-.5)*14;dd[i]+=n;dd[i+1]+=n;dd[i+2]+=n}g.putImageData(im,0,0);
+  const vg=g.createRadialGradient(1024,683,200,1024,683,1300);vg.addColorStop(0,'rgba(255,255,240,.10)');vg.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=vg;g.fillRect(0,0,2048,1366);
+  g.strokeStyle=g.fillStyle='rgba(255,255,255,.92)';g.lineWidth=X(.12);
+  const PL=X(7.5),PT=Y(6),PW=X(105),PH=Y(68),MX=X(60),MY=Y(40);
+  g.strokeRect(PL,PT,PW,PH);g.beginPath();g.moveTo(MX,PT);g.lineTo(MX,PT+PH);g.stroke();
+  g.beginPath();g.arc(MX,MY,X(9.15),0,7);g.stroke();g.beginPath();g.arc(MX,MY,X(.25),0,7);g.fill();
+  [[PL,1],[PL+PW,-1]].forEach(([x,s])=>{
+    g.strokeRect(s>0?x:x-X(16.5),MY-X(20.15),X(16.5),X(40.3));g.strokeRect(s>0?x:x-X(5.5),MY-X(9.16),X(5.5),X(18.32));
+    g.beginPath();g.arc(x+s*X(11),MY,X(.25),0,7);g.fill();
+    g.beginPath();s>0?g.arc(x+X(11),MY,X(9.15),-.927,.927):g.arc(x-X(11),MY,X(9.15),Math.PI-.927,Math.PI+.927);g.stroke();
+  });
+  const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const pitch=new THREE.Mesh(new THREE.PlaneGeometry(120,80),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));
+  pitch.rotation.x=-Math.PI/2;pitch.receiveShadow=true;scene.add(pitch);
+  const outside=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),new THREE.MeshStandardMaterial({color:Lc(0x0a0c11),roughness:1}));
+  outside.rotation.x=-Math.PI/2;outside.position.y=-.7;outside.receiveShadow=true;scene.add(outside);
+  const white=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4});
+  [-1,1].forEach(s=>{
+    [[0,1.22,-3.66,.12,2.44,.12],[0,1.22,3.66,.12,2.44,.12],[0,2.44,0,.12,.12,7.44]].forEach(([x,y,z,w,h,d])=>{
+      const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),white);m.position.set(s*52.5+x,y,z);m.castShadow=true;scene.add(m)});
+    const net=new THREE.Mesh(new THREE.BoxGeometry(2,2.44,7.32),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:1,depthWrite:false}));
+    net.position.set(s*53.6,1.22,0);scene.add(net);
+  });
+
+  /* live kamp */
+  const live=(()=>{
+    const TEAMS=[{shirt:0xeef1f5,short:0x0b2a5b,gk:0x2a6cff,dir:1},{shirt:0xd23a2a,short:0x1a1a1a,gk:0xffb020,dir:-1}];
+    const F=[[-49,0],[-36,-22],[-38,-8],[-38,8],[-36,22],[-21,-15],[-23,0],[-21,15],[-7,-24],[-4,-5],[-7,18]];
+    const bodyG=new THREE.CylinderGeometry(.42,.36,1.2,10),headG=new THREE.SphereGeometry(.29,12,10),legG=new THREE.CylinderGeometry(.15,.13,.8,8);
+    const skin=new THREE.MeshStandardMaterial({color:0xc99a74,roughness:.7});
+    const P=[];
+    TEAMS.forEach((T,ti)=>{
+      const shirt=new THREE.MeshStandardMaterial({color:T.shirt,roughness:.55}),gk=new THREE.MeshStandardMaterial({color:T.gk,roughness:.55}),sh=new THREE.MeshStandardMaterial({color:T.short,roughness:.6});
+      F.forEach(([fx,fz],i)=>{
+        const g=new THREE.Group(),b=new THREE.Mesh(bodyG,i?shirt:gk),h=new THREE.Mesh(headG,skin),l1=new THREE.Mesh(legG,sh),l2=new THREE.Mesh(legG,sh);
+        b.position.y=1.4;h.position.y=2.27;l1.position.set(-.16,.42,0);l2.position.set(.16,.42,0);
+        [b,h,l1,l2].forEach(m=>{m.castShadow=true;g.add(m)});
+        const home=new THREE.Vector2(fx*T.dir,fz*T.dir);g.position.set(home.x,0,home.y);scene.add(g);
+        P.push({g,l1,l2,team:ti,gk:!i,home,spd:i?6.2+Math.random()*1.4:5,ph:Math.random()*6});
+      });
+    });
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35}));ball.castShadow=true;scene.add(ball);
+    const B={p:new THREE.Vector2(0,0),v:new THREE.Vector2(),y:0,vy:0,owner:null,hold:0,last:0,lock:0};
+    const score=[0,0];let clock=0,prev=0,pause=0;
+    const sb=document.createElement('div');sb.id='live';sb.className='glass';sb.innerHTML='<i></i><b>LIVE</b><span id="lvS"></span><small id="lvM"></small>';document.body.appendChild(sb);
+    const st=document.createElement('style');st.textContent='#live{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;font-size:14px;z-index:5;white-space:nowrap}#live i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:lvp 1.2s infinite}#live b{color:#ff6b5e;font-size:12px;letter-spacing:.1em}#live small{color:var(--mute)}#live.goal{box-shadow:0 0 0 2px #ff5a3c,0 0 40px rgba(255,90,60,.6)}@keyframes lvp{50%{opacity:.3}}@media(max-width:700px){#live{top:66px;font-size:12px}}';document.head.appendChild(st);
+    const draw=()=>{$('lvS').textContent=`Nordhavn FC ${score[0]}–${score[1]} Vestby United`;$('lvM').textContent=`${Math.min(90,1+Math.floor(clock))}'`};draw();
+    const kick=team=>{B.p.set(0,0);B.v.set(0,0);B.y=0;B.vy=0;B.owner=P.find(p=>p.team===team&&!p.gk&&Math.abs(p.home.y)<8&&Math.abs(p.home.x)<8)||null;B.hold=.8;P.forEach(p=>{p.g.position.set(p.home.x*.9,0,p.home.y*.9)})};
+    kick(0);
+    const tgt=new THREE.Vector2(),tmp=new THREE.Vector2();
+    const pass=(o)=>{
+      const T=TEAMS[o.team],gx=52.5*T.dir,dist=gx-o.g.position.x;
+      if(Math.abs(dist)<30&&Math.random()<.55){ // skud
+        tgt.set(gx,(Math.random()-.5)*(Math.random()<.4?6:11));tmp.copy(tgt).sub(tmp.set(o.g.position.x,o.g.position.z)).setLength(24+Math.random()*6);
+        B.v.copy(tmp);B.vy=1.5+Math.random()*2.5;
+      }else{
+        const mates=P.filter(p=>p.team===o.team&&p!==o&&!p.gk);
+        const fwd=mates.filter(p=>(p.g.position.x-o.g.position.x)*T.dir>-6);
+        const pool=fwd.length&&Math.random()<.8?fwd:mates,m=pool[Math.floor(Math.random()*pool.length)];if(!m){B.hold=.5;return}
+        tmp.set(m.g.position.x-o.g.position.x,m.g.position.z-o.g.position.z);const d=tmp.length();
+        tmp.setLength(Math.min(26,8+d*.9));B.v.copy(tmp);B.vy=d>22?5+Math.random()*2:0;
+      }
+      B.last=o.team;B.owner=null;B.lock=.35;
+    };
+    return now=>{
+      let dt=Math.min(.05,(now-prev)/1000||0);prev=now;if(pause>0){pause-=dt;if(pause<=0){sb.classList.remove('goal');kick(1-B.last)}dt*=.25}
+      clock+=dt/4;if(clock>=90){clock=0;score[0]=score[1]=0;kick(0)}draw();
+      const bx=B.p.x;
+      // spillere
+      const chase=[0,1].map(t=>{let best=null,bd=1e9;P.forEach(p=>{if(p.team!==t||p.gk)return;const d=Math.hypot(p.g.position.x-B.p.x,p.g.position.z-B.p.y);if(d<bd){bd=d;best=p}});return best});
+      P.forEach(p=>{
+        const T=TEAMS[p.team];
+        if(p===B.owner){tgt.set(p.g.position.x+T.dir*3,p.g.position.z*.97)}
+        else if(chase.includes(p)&&!(B.owner&&B.owner.team===p.team)){tgt.copy(B.p)}
+        else if(p.gk){tgt.set(p.home.x,Math.max(-3,Math.min(3,B.p.y*.12)));if(Math.abs(B.p.x-p.home.x)<16&&Math.abs(B.p.y)<20&&!B.owner)tgt.copy(B.p)}
+        else{const att=B.owner&&B.owner.team===p.team?1:0;tgt.set(p.home.x+bx*.55+T.dir*(att?10:-2),p.home.y*.85+B.p.y*.25)}
+        tgt.x=Math.max(-55,Math.min(55,tgt.x));tgt.y=Math.max(-35,Math.min(35,tgt.y));
+        tmp.set(tgt.x-p.g.position.x,tgt.y-p.g.position.z);const d=tmp.length(),s=p===B.owner?p.spd*.72:p.spd,mv=Math.min(d,s*dt);
+        if(d>.05){tmp.setLength(mv);p.g.position.x+=tmp.x;p.g.position.z+=tmp.y;p.g.rotation.y=Math.atan2(tmp.x,tmp.y)}
+        const run=Math.min(1,d/2);p.ph+=dt*13*run;p.l1.rotation.x=Math.sin(p.ph)*.7*run;p.l2.rotation.x=-Math.sin(p.ph)*.7*run;
+      });
+      // bold
+      if(B.owner){const o=B.owner,r=o.g.rotation.y;B.p.set(o.g.position.x+Math.sin(r)*.7,o.g.position.z+Math.cos(r)*.7);B.y=0;B.hold-=dt;if(B.hold<=0&&pause<=0)pass(o)}
+      else{
+        B.p.addScaledVector(B.v,dt);B.v.multiplyScalar(Math.exp(-.75*dt));B.vy-=18*dt;B.y=Math.max(0,B.y+B.vy*dt);if(B.y===0&&B.vy<0)B.vy=-B.vy*.35;
+        B.lock-=dt;
+        if(pause<=0){
+          if(Math.abs(B.p.x)>52.5){
+            if(Math.abs(B.p.y)<3.4&&B.y<2.3){const t=B.p.x>0?0:1;score[t]++;B.last=t;pause=3;sb.classList.add('goal');B.v.multiplyScalar(.2)}
+            else{const gk=P.find(p=>p.gk&&Math.sign(p.home.x)===Math.sign(B.p.x));B.p.set(Math.sign(B.p.x)*50,0);B.v.set(0,0);B.owner=gk;B.hold=1.2}
+          }else if(Math.abs(B.p.y)>34){B.p.y=Math.sign(B.p.y)*33.5;B.v.set(0,0);const o=chase[1-B.last]||chase[0];B.owner=o;B.hold=.9}
+          else if(B.lock<=0&&B.y<1.4){let best=null,bd=1.3;P.forEach(p=>{const d=Math.hypot(p.g.position.x-B.p.x,p.g.position.z-B.p.y)*(p.gk?.7:1);if(d<bd){bd=d;best=p}});if(best){B.owner=best;B.hold=.5+Math.random()*1.1;B.v.set(0,0)}}
+        }
+      }
+      ball.position.set(B.p.x,.24+B.y,B.p.y);ball.rotation.x+=B.v.length()*dt*2;
+    };
+  })();
+
+  /* LED boards (Wasla) */
+  const lc=document.createElement('canvas');lc.width=1024;lc.height=64;const lg=lc.getContext('2d');
+  lg.fillStyle='#06080c';lg.fillRect(0,0,1024,64);lg.font='800 38px Arial';lg.textBaseline='middle';
+  ['WASLA','WASLA.DK','3D BILLETSALG'].forEach((w,i)=>{lg.fillStyle=i%2?'#ff5a3c':'#ffffff';lg.fillText(w,24+i*256,34)});
+  const ltex=new THREE.CanvasTexture(lc);ltex.encoding=THREE.sRGBEncoding;ltex.wrapS=THREE.RepeatWrapping;
+  const boards=[];
+  [[0,-38.6,0,110],[0,38.6,Math.PI,110],[58.6,0,-Math.PI/2,74],[-58.6,0,Math.PI/2,74]].forEach(([x,z,ry,len])=>{
+    const t=ltex.clone();t.needsUpdate=true;t.repeat.set(len/26,1);boards.push(t);
+    const b=new THREE.Mesh(new THREE.PlaneGeometry(len,.9),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
+    b.position.set(x,.55,z);b.rotation.y=ry;scene.add(b);
+  });
+
+  /* bowl architecture */
+  const conc=new THREE.MeshStandardMaterial({color:Lc(0x2a2f38),roughness:.92,metalness:.05});
+  const dark=new THREE.MeshStandardMaterial({color:Lc(0x14181f),roughness:.8,metalness:.2});
+  RINGS.forEach(T=>{const b=T.k===2?10.2:0;for(let r=0;r<T.rows;r++){const d=T.d0+r*T.dr,y=T.y0+r*T.yr;ring(d-.43,d+.43,y-.18-b,conc,b)}});
+  ring(-1.4,2.6,.3,dark,0,false);
+  ring(22,26.3,10.2,conc);
+  ring(22,26.35,.5,dark,10.2);
+  ring(26.05,26.25,1.3,new THREE.MeshBasicMaterial({color:Lc(0xe0a868),toneMapped:false,transparent:true,opacity:.75}),11.6,false);
+  ring(26,26.3,1.1,dark,10.4,false);ring(26,26.3,1.4,dark,12.9,false);
+  ring(25.6,26.4,.35,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),9.9,false);
+  ring(42,43.4,34,dark);
+  const glass=new THREE.MeshStandardMaterial({color:Lc(0xc9d6e6),transparent:true,opacity:.16,roughness:.1,metalness:.6,depthWrite:false,side:THREE.DoubleSide});
+  ring(29,50,.5,glass,33,false);
+  ring(43.4,50,1.2,dark,32.6);
+  ring(28.6,29.4,.9,dark,32.6);
+  const led=ring(28.7,29.3,.12,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),32.45,false);
+  /* roof ribs */
+  const ribs=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.9,21),dark,64);
+  for(let i=0;i<64;i++){const s=(i+.5)/64,a=pt(29,s),b=pt(50,s),m=new THREE.Object3D();
+    m.position.set((a[0]+b[0])/2,33.4,(a[1]+b[1])/2);m.lookAt(b[0],33.4,b[1]);m.scale.z=Math.hypot(b[0]-a[0],b[1]-a[1])/21;m.updateMatrix();ribs.setMatrixAt(i,m.matrix)}
+  scene.add(ribs);
+  /* floodlight heads under roof edge */
+  const fl=new THREE.InstancedMesh(new THREE.BoxGeometry(1.6,.5,.9),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),96);
+  for(let i=0;i<96;i++){const p=pt(30.2,(i+.5)/96),m=new THREE.Object3D();m.position.set(p[0],32.1,p[1]);m.lookAt(0,0,0);m.updateMatrix();fl.setMatrixAt(i,m.matrix)}
+  scene.add(fl);
+
+  /* seats: pan + backrest */
+  const pan=new THREE.BoxGeometry(.5,.09,.44);pan.translate(0,.06,.02);
+  const back=new THREE.BoxGeometry(.5,.52,.07);back.translate(0,.3,-.2);
+  const seatGeo=THREE.BufferGeometryUtils?THREE.BufferGeometryUtils.mergeBufferGeometries([pan,back]):new THREE.BoxGeometry(.52,.46,.48);
+  const mesh=new THREE.InstancedMesh(seatGeo,new THREE.MeshStandardMaterial({roughness:.38,metalness:.05}),seats.length);
+  mesh.receiveShadow=true;
+  const dummy=new THREE.Object3D(),col=new THREE.Color();
+  seats.forEach((s,i)=>{dummy.position.set(s.x,s.y,s.z);dummy.lookAt(s.x-s.nx,s.y,s.z-s.nz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);mesh.setColorAt(i,col.setHex(0))});
+  scene.add(mesh);
+  const baseC=i=>{const s=seats[i];if(mode==='real')return s.sold?0x123f3c:REAL;if(s.sold)return SOLD;if(filt&&s.cat!=filt)return DIM;return CATS[s.cat].c};
+  const paint=(i,h)=>{mesh.setColorAt(i,col.setHex(h).convertSRGBToLinear());mesh.instanceColor.needsUpdate=true};
+  function paintAll(){const G=new Set(grp);for(let i=0;i<seats.length;i++)mesh.setColorAt(i,col.setHex(G.has(i)?SEL:baseC(i)).convertSRGBToLinear());mesh.instanceColor.needsUpdate=true;paintMap()}
+  paintAll();
+
+  /* selection marker */
+  const glow=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false,transparent:true});
+  const mark=new THREE.Group();
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,6,8),glow(0xffe27a));beam.material.opacity=.6;beam.position.y=3.6;
+  const pin=new THREE.Mesh(new THREE.SphereGeometry(.55,24,16),glow(0xffe27a));pin.position.y=7;
+  const halo=new THREE.Mesh(new THREE.RingGeometry(.55,.75,48),glow(0xffe27a));halo.material.side=THREE.DoubleSide;halo.rotation.x=-Math.PI/2;halo.position.y=.4;
+  mark.add(beam,pin,halo);mark.visible=false;scene.add(mark);
+
+  /* post-processing */
+  let composer=null,bloom=null;
+  if(FX){
+    composer=new THREE.EffectComposer(renderer);
+    composer.addPass(new THREE.RenderPass(scene,camera));
+    bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.75,.55,.86);composer.addPass(bloom);
+    composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
+  }
+
+  /* interaction */
+  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+  let touches=new Map(),pinch=0,zd=0,hov=-1,view='intro',anim=null,down=null,last=null,yaw=0,pit=0,eye=null,base=null,hq=null;
+  const pick=e=>{
+    const r=renderer.domElement.getBoundingClientRect();
+    ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+    ray.setFromCamera(ptr,camera);const h=ray.intersectObject(mesh)[0];return h?h.instanceId:-1;
+  };
+  const label=s=>`Sektion ${s.sec} · Række ${s.row} · Sæde ${s.num} · ${s.sold?'Solgt':kr(CATS[s.cat].p)}`;
+  const cv=renderer.domElement;
+  cv.addEventListener('pointerdown',e=>{if(view==='intro'){anim=null;view='over';controls.enabled=true}touches.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY];last=[e.clientX,e.clientY];$('tip').style.display='none'});
+  cv.addEventListener('pointermove',e=>{
+    if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
+    if(view==='seat'&&touches.size===2){const [p,q]=[...touches.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch)fovZoom(pinch/d);pinch=d;return}
+    if(view==='seat'&&e.buttons&&last){yaw-=(e.clientX-last[0])*.004;pit=Math.max(-.45,Math.min(.35,pit+(e.clientY-last[1])*.0035));last=[e.clientX,e.clientY];return}
+    if(e.pointerType!=='mouse'||view!=='over'||e.buttons)return;
+    hq=e;
+  });
+  function hover(e){
+    const i=pick(e),tip=$('tip');
+    if(i!==hov){if(hov>=0&&!grp.includes(hov))paint(hov,baseC(hov));hov=i;if(i>=0&&!grp.includes(i))paint(i,HOV)}
+    cv.style.cursor=i>=0?'pointer':'grab';
+    if(i>=0){tip.style.display='block';tip.textContent=label(seats[i]);tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=e.clientY+16+'px'}else tip.style.display='none';
+  }
+  cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
+  const endT=e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=0};
+  cv.addEventListener('pointercancel',endT);
+  cv.addEventListener('wheel',e=>{if(view==='intro')skipIntro();if(view==='seat'){e.preventDefault();fovZoom(e.deltaY>0?1.08:.93)}},{passive:false});
+  function fovZoom(f){camera.fov=Math.max(14,Math.min(80,camera.fov*f));camera.updateProjectionMatrix()}
+  function zoom(f){
+    if(view==='seat'){fovZoom(f);return}
+    if(view==='intro'){anim=null;view='over';controls.enabled=true}
+    if(view!=='over')return;
+    controls.enabled=true;controls.autoRotate=false;
+    const v=camera.position.clone().sub(controls.target);zd=Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*f));
+  }
+  $('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.4);
+  cv.addEventListener('pointerup',e=>{
+    endT(e);
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||view!=='over')return;
+    const i=pick(e);if(i<0)return;
+    if(e.pointerType==='touch'||innerWidth<860){if(!seats[i].sold)select(i,false);openPick(seats[i].sec);return}
+    if(seats[i].sold){toast('Pladsen er solgt – vælg en anden');return}
+    select(i,true);
+  });
+
+  function groupFor(i,n){
+    const s=seats[i],L=rowsOf[s.sec+'-'+s.row],p=L.indexOf(i),ok=a=>a>=0&&a+n<=L.length&&L.slice(a,a+n).every(j=>!seats[j].sold);
+    for(let o=0;o<n;o++)if(ok(p-o))return L.slice(p-o,p-o+n);
+    for(let d=1;d<L.length;d++){if(ok(p+d))return L.slice(p+d,p+d+n);if(ok(p-n+1-d))return L.slice(p-n+1-d,p+1-d)}
+    return null;
+  }
+  const info=s=>{const dx=Math.max(Math.abs(s.x)-52.5,0),dz=Math.max(Math.abs(s.z)-34,0),d=s.y>12&&Math.hypot(s.x,s.z)>0&&s.row>=4&&s.sec>200;return `ca. ${Math.round(Math.hypot(dx,dz,s.y))} m til banen · ${s.sec>200&&s.row>=3?'under tag':'ikke overdækket'}`};
+  function select(i,go){
+    const G=groupFor(i,qty);
+    if(!G){toast(`Der er ikke ${qty} ledige pladser ved siden af hinanden i den række`);return false}
+    grp.forEach(j=>paint(j,baseC(j)));
+    grp=G;sel=G[0];hov=-1;G.forEach(j=>paint(j,SEL));
+    const s=seats[sel],e=seats[G[G.length-1]],cc=CATS[s.cat];
+    mark.position.set((s.x+e.x)/2,s.y,(s.z+e.z)/2);mark.visible=view==='over';
+    $('empty').hidden=true;$('info').hidden=false;
+    $('bS').textContent=s.sec;$('bR').textContent=s.row;$('bN').textContent=G.length>1?s.num+'–'+e.num:s.num;
+    $('bC').textContent=`${G.length} × ${kr(cc.p)} · ${info(s)}`;$('bP').textContent=kr(cc.p*G.length);
+    $('vbtn').disabled=$('buy').disabled=$('pickbtn').disabled=false;document.body.classList.add('has-sel');
+    const dot=$('dot');dot.style.display='';dot.setAttribute('cx',s.x.toFixed(1));dot.setAttribute('cy',s.z.toFixed(1));
+    paintMap();
+    if(go)toSeat();
+    return true;
+  }
+  /* curved camera flight */
+  function fly(pos,tgt,ms,lift,done){
+    const fp=camera.position.clone(),ft=controls.target.clone(),t0=performance.now();
+    const mid=fp.clone().lerp(pos,.5);mid.y=Math.max(fp.y,pos.y)+lift;
+    const q=new THREE.Vector3();
+    anim=now=>{
+      const k=reduce?1:Math.min(1,(now-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,u=1-e;
+      q.set(0,0,0).addScaledVector(fp,u*u).addScaledVector(mid,2*u*e).addScaledVector(pos,e*e);
+      camera.position.copy(q);controls.target.lerpVectors(ft,tgt,e);camera.lookAt(controls.target);
+      if(k>=1){anim=null;done&&done()}
+    };
+  }
+  function toSeat(){
+    if(sel<0)return;
+    const s=seats[sel];
+    controls.enabled=false;controls.autoRotate=false;view='fly';mark.visible=false;$('tip').style.display='none';
+    eye=new THREE.Vector3(s.x+s.nx*.12,s.y+1.15,s.z+s.nz*.12);
+    const dir=new THREE.Vector3(-eye.x*.9,-eye.y+1,-eye.z*.9).normalize();
+    base={t:Math.atan2(dir.x,dir.z),p:Math.asin(dir.y)};yaw=0;pit=0;
+    fly(eye,eye.clone().add(dir.multiplyScalar(30)),2200,25,()=>{view='seat'});
+    $('vbtn').textContent='Oversigt';
+  }
+  function toOver(){
+    if(view!=='seat')return;
+    view='fly';
+    const s=seats[sel],h=new THREE.Vector3(s.x,0,s.z).setLength(OD);h.y=PORT?200:95;
+    camera.fov=innerWidth<700?58:42;camera.updateProjectionMatrix();
+    fly(h,new THREE.Vector3(0,0,0),1800,15,()=>{view='over';controls.enabled=true;mark.visible=true});
+    $('vbtn').textContent='Se i 3D';
+  }
+  $('vbtn').onclick=()=>view==='seat'?toOver():view==='over'&&toSeat();
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pick').hidden){$('pick').hidden=true;return}toOver()}});
+  $('buy').onclick=()=>{
+    if(!grp.length)return;
+    const s=seats[sel],c=CATS[s.cat],fee=15*grp.length;
+    $('sumL').innerHTML=grp.map(j=>`<li><span>Sektion ${s.sec} · Række ${s.row} · Sæde ${seats[j].num}</span><b>${kr(c.p)}</b></li>`).join('')+`<li><span>Servicegebyr (${grp.length} × 15 kr)</span><b>${kr(fee)}</b></li>`;
+    $('sumT').textContent=kr(c.p*grp.length+fee);$('sumI').textContent=`${c.n} · ${info(s)}`;
+    $('sheet').hidden=false;$('pay').focus();
+  };
+  $('closeSum').onclick=()=>{$('sheet').hidden=true};
+  $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').hidden=true};
+  $('pay').onclick=()=>{$('sheet').hidden=true;toast('Demo – her kobles betaling (MobilePay/kort) på')};
+  const setQ=n=>{qty=Math.max(1,Math.min(8,n));$('qn').textContent=qty;if(sel>=0&&!select(sel,false))select(sel,false)};
+  $('qm').onclick=()=>setQ(qty-1);$('qp').onclick=()=>setQ(qty+1);
+  $('best').onclick=()=>{
+    skipIntro();if(view==='fly')return;
+    for(const c of filt?[filt]:[1,2,3,4]){
+      const list=Object.values(secs).filter(x=>x.cat==c).sort((a,b)=>Math.abs(pt(20,(a.k+.5)/NS)[0])-Math.abs(pt(20,(b.k+.5)/NS)[0]));
+      for(const sc of list){const b=bestIn(sc);if(b>=0){$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';if(view==='seat')toOver();select(b,true);return}}
+    }
+    toast('Ingen ledige pladser i den kategori');
+  };
+
+  const bestIn=sc=>{
+    const mid=sc.list.length?Math.max(...sc.list.map(i=>seats[i].num))/2:0,tr=sc.ring.rows*.4;let best=-1,bs=1e9;
+    const c=sc.list.filter(i=>!seats[i].sold).sort((a,b)=>{const A=seats[a],B=seats[b];return Math.abs(A.row-tr)*1.5+Math.abs(A.num-mid)-Math.abs(B.row-tr)*1.5-Math.abs(B.num-mid)});
+    for(const i of c){if(groupFor(i,qty))return i}
+    return best;
+  };
+  const goSec=id=>{
+    skipIntro();if(view==='fly')return;
+    const sc=secs[id],b=bestIn(sc);
+    if(b<0){toast(`Sektion ${id} har ikke ${qty} ledige pladser sammen`);return}
+    $('side').classList.remove('open');$('mapbtn').textContent='Oversigt';
+    if(view==='seat')toOver();
+    select(b,false);openPick(id);
+  };
+  $('map').addEventListener('click',e=>{const p=e.target.closest('path');if(p)goSec(p.dataset.s)});
+  $('map').addEventListener('keydown',e=>{const p=e.target.closest('path');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSec(p.dataset.s)}});
+  $('map').addEventListener('pointerover',e=>{const p=e.target.closest('path');if(!p)return;const sc=secs[p.dataset.s];$('mapcap').textContent=`Sektion ${sc.id} · ${CATS[sc.cat].n} · ${kr(CATS[sc.cat].p)} · ${secFree(sc)} ledige`});
+  $('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;filt=filt==b.dataset.c?0:+b.dataset.c;paintAll()};
+  $('mFree').onclick=()=>{mode='free';$('mFree').classList.add('on');$('mReal').classList.remove('on');paintAll()};
+  /* sædevælger for en sektion */
+  let pSec=0;
+  function drawPick(){
+    const sc=secs[pSec],c=CATS[sc.cat],G=new Set(grp);
+    $('pT').textContent=`Sektion ${sc.id}`;$('pS').textContent=`${c.n} · ${kr(c.p)} pr. billet · ${secFree(sc)} ledige · ${qty} ${qty>1?'billetter':'billet'}`;
+    let h='<div class="pfield">BANE</div>';
+    for(let r=1;r<=sc.ring.rows;r++){const L=rowsOf[sc.id+'-'+r];if(!L)continue;
+      h+=`<div class="prow"><span class="rn">${r}</span>`+L.map(j=>{const t=seats[j];return `<button class="pb${G.has(j)?' s':''}" style="background:${hex(c.c)}" data-j="${j}" ${t.sold?'disabled':''} aria-label="Række ${r}, sæde ${t.num}${t.sold?', solgt':''}">${t.num}</button>`}).join('')+`<span class="rn">${r}</span></div>`}
+    $('pgi').innerHTML=h;
+    const s=sel>=0?seats[sel]:null;
+    $('pI').innerHTML=s&&s.sec==pSec?`Række <b>${s.row}</b> · sæde <b>${grp.map(j=>seats[j].num).join(', ')}</b> · ${kr(c.p*grp.length)}`:'Tryk på en ledig plads';
+    $('pView').disabled=!(s&&s.sec==pSec);
+  }
+  function skipIntro(){if(view==='intro'){anim=null;view='over';controls.enabled=true}}
+  function openPick(id){skipIntro();if(view==='fly')return;pSec=id;$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';drawPick();$('pick').hidden=false;
+    const on=$('pgi').querySelector('.pb.s');if(on)on.scrollIntoView({block:'center',inline:'center'});}
+  $('pgi').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b||b.disabled)return;if(select(+b.dataset.j,false))drawPick()});
+  $('pX').onclick=$('pDone').onclick=()=>{$('pick').hidden=true};
+  $('pick').onclick=e=>{if(e.target.id==='pick')$('pick').hidden=true};
+  $('pView').onclick=()=>{$('pick').hidden=true;if(view==='seat'||view==='over')toSeat()};
+  $('pickbtn').onclick=()=>{if(sel>=0)openPick(seats[sel].sec)};
+  $('choose').onclick=()=>{if(innerWidth<860){$("side").classList.add("open");$('mapbtn').textContent='Luk'}else toast('Tryk på en sektion på kortet til højre')};
+  $('mReal').onclick=()=>{mode='real';$('mReal').classList.add('on');$('mFree').classList.remove('on');paintAll()};
+
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?58:42;camera.updateProjectionMatrix();
+    if(composer){composer.setPixelRatio&&composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h)}};
+  new ResizeObserver(size).observe(stage);size();
+
+  /* intro: sweep in */
+  fly(OVER,new THREE.Vector3(0,0,0),reduce?0:3600,0,()=>{view='over';controls.enabled=true;controls.autoRotate=!reduce});
+  $('load').classList.add('gone');setTimeout(()=>$('load').remove(),900);
+
+  const look=new THREE.Vector3();
+  renderer.setAnimationLoop(now=>{
+    if(hq){hover(hq);hq=null}
+    boards.forEach(t=>t.offset.x=(now*.00004)%1);
+    try{live(now)}catch(err){}
+    if(mark.visible){pin.position.y=7+Math.sin(now*.003)*.45;const s=1+.35*((now*.0012)%1);halo.scale.setScalar(s);halo.material.opacity=1-((now*.0012)%1)}
+    if(anim)anim(now);
+    else if(view==='seat'){const t=base.t+yaw,p=base.p+pit;look.set(eye.x+Math.sin(t)*Math.cos(p),eye.y+Math.sin(p),eye.z+Math.cos(t)*Math.cos(p));camera.lookAt(look)}
+    else{
+      if(zd){const v=camera.position.clone().sub(controls.target),l=v.length(),n=l+(zd-l)*.15;v.setLength(n);camera.position.copy(controls.target).add(v);if(Math.abs(zd-n)<.3)zd=0}
+      controls.update();
+    }
+    composer?composer.render():renderer.render(scene,camera);
+  });
+}
+if(window.THREE&&THREE.OrbitControls)start();else $('load').textContent='3D kunne ikke indlæses – prøv at genindlæse siden';
+}
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

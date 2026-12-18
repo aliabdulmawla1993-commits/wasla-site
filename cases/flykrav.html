@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlyKrav – tjek din flyerstatning på 1 minut</title>
+<meta name="description" content="Forsinket, aflyst eller overbooket fly? Tjek gratis, om du har krav på op til 600 € efter EU-forordning 261/2004, og få dit krav og din klage skrevet automatisk.">
+<meta name="theme-color" content="#0a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1f;--bg2:#0f1630;--card:#131c3b;--line:rgba(255,255,255,.1);--tx:#eef2ff;--mut:#a8b2d1;--acc:#4f8cff;--ok:#2fd38a;--warn:#ffb547;--bad:#ff6b6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:#8fb4ff}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.b1{background:var(--acc);color:#fff}.b2{background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--line)}
+.bok{background:var(--ok);color:#03281a}
+header{position:sticky;top:0;z-index:30;background:rgba(10,15,31,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:21px;color:var(--tx);text-decoration:none}
+.hd nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;margin-left:20px}
+@media(max-width:700px){.hd nav a:not(.btn){display:none}}
+.hero{position:relative;padding:60px 0 30px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(50% 50% at 70% 30%,rgba(79,140,255,.35),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:34px}}
+.hero h1{font-size:clamp(36px,5.6vw,62px)}
+.hero h1 span{background:linear-gradient(90deg,#7fb0ff,#2fd38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18.5px;color:var(--mut);margin:16px 0 24px;max-width:520px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px;font-weight:600;margin-top:20px}
+.ticks b{color:var(--ok)}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
+.amt .e{font-family:'Space Grotesk';font-size:34px;font-weight:700}
+.amt small{display:block;color:var(--mut);font-size:13px}
+.plane{width:100%;height:auto;display:block;margin-bottom:12px}
+section.s{padding:64px 0}
+.sh{margin-bottom:24px}.sh h2{font-size:clamp(28px,4vw,40px)}.sh p{color:var(--mut);max-width:620px;margin:8px 0 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7fb0ff;margin-bottom:8px}
+/* wizard */
+.wz{background:linear-gradient(180deg,#141f45,#111938);border:1px solid var(--line);border-radius:26px;padding:26px;max-width:820px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.1)}
+.steps i.on{background:var(--acc)}
+.st{display:none}.st.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.st h3{font-size:25px;margin-bottom:6px}
+.st .sub{color:var(--mut);margin:0 0 18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.g2{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#d7defa}
+input,select,textarea{width:100%;background:#0c1330;border:1px solid rgba(255,255,255,.14);color:var(--tx);border-radius:12px;padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,140,255,.25)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.chip{text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer}
+.chip b{display:block;font-size:16px}.chip span{font-size:13px;color:var(--mut)}
+.chip.on{border-color:var(--acc);background:rgba(79,140,255,.15);box-shadow:0 0 0 1px var(--acc) inset}
+.chip .ic{font-size:24px;display:block;margin-bottom:4px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.err{color:var(--bad);font-weight:600;font-size:14px;min-height:22px;margin-top:10px}
+.route{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--mut);font-weight:600;font-size:14px}
+/* result */
+.res{border-radius:22px;padding:24px;margin-bottom:16px}
+.res.yes{background:linear-gradient(140deg,rgba(47,211,138,.2),rgba(47,211,138,.05));border:1px solid rgba(47,211,138,.45)}
+.res.maybe{background:linear-gradient(140deg,rgba(255,181,71,.2),rgba(255,181,71,.05));border:1px solid rgba(255,181,71,.45)}
+.res.no{background:linear-gradient(140deg,rgba(255,107,107,.16),rgba(255,107,107,.04));border:1px solid rgba(255,107,107,.4)}
+.big{font-family:'Space Grotesk';font-size:clamp(40px,7vw,60px);font-weight:700}
+.why{margin:10px 0 0;padding-left:20px;color:#d7defa}
+.why li{margin:4px 0}
+.letter{white-space:pre-wrap;background:#f7f8fc;color:#11162a;border-radius:16px;padding:22px;font:14.5px/1.6 Georgia,serif;max-height:420px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tl{display:grid;gap:10px;margin-top:10px}
+.tl div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tl b{background:var(--acc);border-radius:50%;width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:0;color:var(--mut);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+td.y{color:var(--ok);font-weight:700}td.n{color:var(--bad);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ok);color:#03281a;font-weight:700;padding:12px 20px;border-radius:12px;transition:transform .3s;z-index:50}
+.toast.on{transform:translateX(-50%)}
+@media print{header,footer,.hero,section:not(#tjek),.acts,.steps,.nav2,.noprint{display:none!important}body{background:#fff}.wz{box-shadow:none;border:0;background:#fff}.letter{max-height:none;background:#fff}}
+</style>
+<link rel="canonical" href="https://wasla.dk/cases/flykrav.html">
+<meta property="og:title" content="FlyKrav – tjek din flyerstatning på 1 minut">
+<meta property="og:description" content="Forsinket, aflyst eller overbooket fly? Tjek gratis, om du har krav på op til 600 € efter EU-forordning 261/2004, og få dit krav og din klage skrevet automatisk.">
+<meta property="og:url" content="https://wasla.dk/cases/flykrav.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="da_DK">
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "FlyKrav – tjek din flyerstatning på 1 minut", "description": "Forsinket, aflyst eller overbooket fly? Tjek gratis, om du har krav på op til 600 € efter EU-forordning 261/2004, og få dit krav og din klage skrevet automatisk.", "url": "https://wasla.dk/cases/flykrav.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "FlyKrav", "item": "https://wasla.dk/cases/flykrav.html"}]}]</script>
+</head>
+<body>
+<header><div class="wrap hd"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#4f8cff"/><path d="M7 17l16-7-4 12-4-4-3 4v-5z" fill="#fff"/></svg>FlyKrav</a>
+<nav><a href="#saadan">Sådan virker det</a><a href="#regler">Reglerne</a><a href="#faq">Spørgsmål</a><a class="btn b1" href="#tjek" style="padding:9px 16px;font-size:14px;margin-left:16px">Tjek mit fly</a></nav></div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<span class="tag">EU-forordning 261/2004</span>
+<h1>Forsinket fly?<br><span>Få op til 600 €.</span></h1>
+<p class="lead">Tjek på 1 minut, om du har krav på erstatning. FlyKrav skriver dit krav til flyselskabet og din klage til myndigheden. Det er gratis, og du beholder hele beløbet.</p>
+<a class="btn b1" href="#tjek">Tjek mit fly gratis →</a>
+<div class="ticks"><span><b>✓</b> 0 kr. i gebyr</span><span><b>✓</b> Intet login</span><span><b>✓</b> Dine data bliver på din telefon</span></div>
+</div>
+<div>
+<svg class="plane" viewBox="0 0 520 170" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff" stop-opacity="0"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M20 140 C160 140 260 40 470 40" fill="none" stroke="url(#pg)" stroke-width="3" stroke-dasharray="6 8"/><g transform="translate(450 30) rotate(-12)"><path d="M0 12 L46 4 L56 12 L46 20 Z" fill="#eef2ff"/><path d="M22 10 L10 -10 L18 -10 L36 8Z M22 14 L10 34 L18 34 L36 16Z" fill="#a8c4ff"/><path d="M2 12 L-6 2 L0 2 L8 10Z" fill="#a8c4ff"/></g><circle cx="20" cy="140" r="7" fill="#2fd38a"/><text x="34" y="160" fill="#a8b2d1" font-size="14" font-family="Inter">CPH</text></svg>
+<div class="amts"><div class="amt"><div class="e">250 €</div><small>under 1.500 km</small></div><div class="amt"><div class="e">400 €</div><small>1.500–3.500 km</small></div><div class="amt"><div class="e">600 €</div><small>over 3.500 km</small></div></div>
+</div>
+</div></section>
+
+<section class="s" id="tjek" style="padding-top:30px"><div class="wrap">
+<div class="wz">
+<div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+<div class="st on" data-s="0">
+<h3>Hvad skete der?</h3><p class="sub">Vælg det, der passer bedst.</p>
+<div class="chips" id="cType">
+<button class="chip" data-v="delay"><span class="ic">⏱️</span><b>Forsinket</b><span>Jeg kom for sent frem</span></button>
+<button class="chip" data-v="cancel"><span class="ic">❌</span><b>Aflyst</b><span>Flyet blev aflyst</span></button>
+<button class="chip" data-v="denied"><span class="ic">🚫</span><b>Nægtet boarding</b><span>Overbooket, jeg kom ikke med</span></button>
+<button class="chip" data-v="missed"><span class="ic">🔁</span><b>Mistet forbindelse</b><span>Missede mit skift på samme booking</span></button>
+</div>
+<div class="err" id="e0"></div>
+<div class="nav2"><span></span><button class="btn b1" data-next>Videre →</button></div>
+</div>
+
+<div class="st" data-s="1">
+<h3>Hvor fløj du fra og til?</h3><p class="sub">Har du skiftet fly på samme booking, så skriv din første lufthavn og dit endelige mål.</p>
+<div class="g2">
+<div><label for="from">Fra</label><input id="from" list="aplist" placeholder="Fx København (CPH)" autocomplete="off"></div>
+<div><label for="to">Til</label><input id="to" list="aplist" placeholder="Fx Antalya (AYT)" autocomplete="off"></div>
+<div><label for="airline">Flyselskab</label><select id="airline"></select></div>
+<div><label for="date">Dato for flyvningen</label><input id="date" type="date"></div>
+<div><label for="fno">Flynummer</label><input id="fno" placeholder="Fx SK1234" autocomplete="off"></div>
+<div><label for="pax">Antal personer på bookingen</label><input id="pax" type="number" min="1" max="9" value="1"></div>
+</div>
+<datalist id="aplist"></datalist>
+<div class="route" id="route"></div>
+<div class="err" id="e1"></div>
+<div class="nav2"><button class="btn b2" data-prev>← Tilbage</button><button class="btn b1" data-next>Videre →</button></div>
+</div>
+
+<div class="st" data-s="2">
+<h3 id="q2h">Hvor meget for sent kom du frem?</h3><p class="sub" id="q2s">Det tidspunkt, hvor flyets dør blev åbnet på dit endelige mål.</p>
+<div class="chips" id="cDelay"></div>
+<div id="cancelBox" style="display:none;margin-top:16px"><label>Hvornår fik du besked om aflysningen?</label><div class="chips" id="cNotice">
+<button class="chip" data-v="lt7"><b>Under 7 dage før</b></button><button class="chip" data-v="7to14"><b>7–14 dage før</b></button><button class="chip" data-v="gt14"><b>Mere end 14 dage før</b></button></div></div>
+<div class="err" id="e2"></div>
+<div class="nav2"><button class="btn b2" data-prev>← Tilbage</button><button class="btn b1" data-next>Videre →</button></div>
+</div>
+
+<div class="st" data-s="3">
+<h3>Hvad sagde flyselskabet var årsagen?</h3><p class="sub">Ved du det ikke, så vælg "Ved ikke". Det er flyselskabet, der skal bevise, at det ikke var deres skyld.</p>
+<div class="chips" id="cReason">
+<button class="chip" data-v="tech"><span class="ic">🔧</span><b>Teknisk fejl</b></button>
+<button class="chip" data-v="crew"><span class="ic">👨‍✈️</span><b>Mangel på personale</b><span>eller flyselskabets egen strejke</span></button>
+<button class="chip" data-v="ops"><span class="ic">🔄</span><b>Driftsmæssige årsager</b><span>forsinket fra tidligere fly</span></button>
+<button class="chip" data-v="unknown"><span class="ic">❓</span><b>Ved ikke / ingen årsag</b></button>
+<button class="chip" data-v="weather"><span class="ic">🌩️</span><b>Dårligt vejr</b></button>
+<button class="chip" data-v="atc"><span class="ic">🗼</span><b>Flyveleder eller lufthavn</b><span>strejke, luftrumsrestriktioner</span></button>
+<button class="chip" data-v="security"><span class="ic">🛡️</span><b>Sikkerhed eller fugl</b><span>trussel, fuglekollision, syg passager</span></button>
+</div>
+<div class="err" id="e3"></div>
+<div class="nav2"><button class="btn b2" data-prev>← Tilbage</button><button class="btn b1" id="calc">Se mit resultat →</button></div>
+</div>
+
+<div class="st" data-s="4" id="result"></div>
+</div>
+</div></section>
+
+<section class="s" id="saadan" style="background:var(--bg2)"><div class="wrap">
+<div class="sh"><span class="tag">Fuldautomatisk</span><h2>Ingen sagsbehandler. Ingen ventetid.</h2><p>Hele vejen fra tjek til klage foregår på siden. Ingen medarbejder skal røre din sag.</p></div>
+<div class="cards">
+<div class="card"><h3>1 · Tjek</h3><p>Fire spørgsmål. Siden beregner flyafstanden og ser, om reglerne gælder for din rute og dit flyselskab, og hvor stort beløbet er.</p></div>
+<div class="card"><h3>2 · Krav</h3><p>Dit krav til flyselskabet bliver skrevet på dansk eller engelsk med de rigtige artikler fra forordningen. Du kan kopiere, sende eller gemme det som PDF.</p></div>
+<div class="card"><h3>3 · Påmindelse</h3><p>Læg en påmindelse i din kalender om 8 uger. Har flyselskabet ikke betalt til den tid, er det tid at gå videre.</p></div>
+<div class="card"><h3>4 · Klage</h3><p>Når flyselskabet ikke svarer, skriver siden din klage til Trafikstyrelsen. Det er gratis at klage, og du skal ikke have en advokat.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="regler"><div class="wrap">
+<div class="sh"><span class="tag">Reglerne kort</span><h2>Hvornår har du krav?</h2><p>EU-forordning 261/2004 gælder for alle fly, der letter fra en lufthavn i EU, Norge, Island eller Schweiz. Den gælder også for fly til EU, hvis flyselskabet er europæisk.</p></div>
+<div class="card" style="overflow-x:auto"><table>
+<tr><th>Årsag</th><th>Krav på erstatning?</th></tr>
+<tr><td>Teknisk fejl på flyet</td><td class="y">Ja, som udgangspunkt</td></tr>
+<tr><td>Flyselskabets eget personale strejker eller mangler</td><td class="y">Ja</td></tr>
+<tr><td>Flyet var forsinket fra en tidligere tur</td><td class="y">Ja, medmindre den første forsinkelse var ekstraordinær</td></tr>
+<tr><td>Overbooking</td><td class="y">Ja</td></tr>
+<tr><td>Ekstremt vejr, flyvelederstrejke, sikkerhedstrussel</td><td class="n">Normalt nej (ekstraordinære omstændigheder)</td></tr>
+</table></div>
+<p style="color:var(--mut);font-size:14px;margin-top:14px">Uanset årsagen har du altid ret til mad og drikke, når du venter, og til hotel, hvis du må vente til næste dag. Bliver flyet aflyst, kan du vælge pengene tilbage eller en ny rejse. EU har vedtaget nye regler (forordning 2026/2202), men de fleste af dem gælder først fra 23. oktober 2027. Indtil da gælder beløbene ovenfor.</p>
+</div></section>
+
+<section class="s" id="faq" style="background:var(--bg2)"><div class="wrap">
+<div class="sh"><span class="tag">Spørgsmål</span><h2>Det spørger folk om</h2></div>
+<details><summary>Hvad koster det?</summary><p>Ingenting. Andre firmaer tager 25–50 % af din erstatning. Her laver du kravet selv med vores hjælp, og pengene går direkte til dig.</p></details>
+<details><summary>Hvor længe kan jeg nå at kræve?</summary><p>For krav efter dansk ret er fristen normalt 3 år. Jo hurtigere du kræver, jo lettere er det at bevise, hvad der skete.</p></details>
+<details><summary>Hvad hvis flyselskabet siger nej?</summary><p>Mange flyselskaber svarer først nej. Har du ikke fået et svar inden for 2 måneder, eller er du uenig i afslaget, kan du klage gratis til Trafikstyrelsen. Det gælder for fly fra Danmark og for europæiske flyselskabers fly fra lande uden for EU til Danmark. Tager du fra en anden EU-lufthavn, klager du til myndigheden i det land.</p></details>
+<details><summary>Gemmer I mine oplysninger?</summary><p>Nej. Alt bliver regnet ud i din egen browser. Vi har ingen database og ingen konto.</p></details>
+<details><summary>Får jeg også pengene for billetten?</summary><p>Hvis flyet bliver aflyst, eller du er forsinket mere end 5 timer og vælger ikke at rejse, har du ret til at få billetprisen tilbage. Det er en anden ret end erstatningen, og du kan få begge dele.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<b style="color:var(--tx);font-family:'Space Grotesk';font-size:18px">FlyKrav</b> · Et koncept bygget af <a href="https://wasla.dk">Wasla</a>.
+<p style="margin:8px 0 0">FlyKrav giver vejledning ud fra EU-forordning 261/2004 og er ikke juridisk rådgivning. Flyselskabet eller Trafikstyrelsen afgør, om du får erstatning. Kilder: forordning (EF) 261/2004, bekendtgørelse nr. 1549 af 16/12/2013, forordning (EU) 2026/2202.</p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// [IATA, navn, lat, lon, EU-omfattet (EU/EØS/CH), land]
+const AP=[["CPH","København",55.618,12.656,1,"DK"],["BLL","Billund",55.740,9.152,1,"DK"],["AAL","Aalborg",57.093,9.849,1,"DK"],["AAR","Aarhus",56.300,10.619,1,"DK"],
+["ARN","Stockholm Arlanda",59.652,17.919,1,"SE"],["GOT","Göteborg",57.662,12.280,1,"SE"],["MMX","Malmö",55.536,13.376,1,"SE"],["OSL","Oslo",60.194,11.100,1,"NO"],["BGO","Bergen",60.293,5.218,1,"NO"],["HEL","Helsinki",60.317,24.963,1,"FI"],["KEF","Reykjavik",63.985,-22.605,1,"IS"],
+["LHR","London Heathrow",51.470,-0.454,0,"UK"],["LGW","London Gatwick",51.148,-0.190,0,"UK"],["STN","London Stansted",51.885,0.235,0,"UK"],["MAN","Manchester",53.354,-2.275,0,"UK"],["DUB","Dublin",53.421,-6.270,1,"IE"],
+["CDG","Paris CDG",49.010,2.548,1,"FR"],["NCE","Nice",43.658,7.216,1,"FR"],["AMS","Amsterdam",52.310,4.768,1,"NL"],["BRU","Bruxelles",50.901,4.484,1,"BE"],
+["FRA","Frankfurt",50.037,8.562,1,"DE"],["MUC","München",48.354,11.786,1,"DE"],["BER","Berlin",52.366,13.503,1,"DE"],["HAM","Hamburg",53.630,9.988,1,"DE"],["DUS","Düsseldorf",51.289,6.767,1,"DE"],
+["ZRH","Zürich",47.458,8.548,1,"CH"],["GVA","Genève",46.238,6.109,1,"CH"],["VIE","Wien",48.110,16.570,1,"AT"],["PRG","Prag",50.101,14.260,1,"CZ"],["WAW","Warszawa",52.166,20.967,1,"PL"],["KRK","Kraków",50.078,19.785,1,"PL"],["BUD","Budapest",47.437,19.256,1,"HU"],
+["MAD","Madrid",40.472,-3.561,1,"ES"],["BCN","Barcelona",41.297,2.078,1,"ES"],["PMI","Palma de Mallorca",39.552,2.739,1,"ES"],["AGP","Málaga",36.675,-4.499,1,"ES"],["ALC","Alicante",38.282,-0.558,1,"ES"],["LPA","Gran Canaria",27.932,-15.387,1,"ES"],["TFS","Tenerife Syd",28.044,-16.573,1,"ES"],
+["LIS","Lissabon",38.774,-9.134,1,"PT"],["FAO","Faro",37.014,-7.966,1,"PT"],["FCO","Rom",41.800,12.239,1,"IT"],["MXP","Milano",45.630,8.723,1,"IT"],["ATH","Athen",37.936,23.947,1,"GR"],["HER","Kreta (Heraklion)",35.340,25.180,1,"GR"],["RHO","Rhodos",36.405,28.086,1,"GR"],["SPU","Split",43.539,16.298,1,"HR"],["DBV","Dubrovnik",42.561,18.268,1,"HR"],["LCA","Larnaca",34.875,33.625,1,"CY"],
+["IST","Istanbul",41.275,28.752,0,"TR"],["SAW","Istanbul Sabiha",40.898,29.309,0,"TR"],["AYT","Antalya",36.898,30.800,0,"TR"],["ESB","Ankara",40.128,32.995,0,"TR"],
+["BEY","Beirut",33.821,35.488,0,"LB"],["AMM","Amman",31.723,35.993,0,"JO"],["TLV","Tel Aviv",32.011,34.887,0,"IL"],["CAI","Kairo",30.122,31.406,0,"EG"],["HRG","Hurghada",27.178,33.799,0,"EG"],["RAK","Marrakech",31.607,-8.036,0,"MA"],
+["DXB","Dubai",25.253,55.364,0,"AE"],["DOH","Doha",25.273,51.608,0,"QA"],["RUH","Riyadh",24.958,46.699,0,"SA"],["JED","Jeddah",21.680,39.157,0,"SA"],["MED","Madinah",24.553,39.705,0,"SA"],
+["ISB","Islamabad",33.549,72.825,0,"PK"],["LHE","Lahore",31.522,74.404,0,"PK"],["KHI","Karachi",24.906,67.161,0,"PK"],["MLE","Malé (Maldiverne)",4.192,73.529,0,"MV"],
+["BKK","Bangkok",13.690,100.750,0,"TH"],["HKT","Phuket",8.113,98.317,0,"TH"],["SIN","Singapore",1.364,103.991,0,"SG"],["ICN","Seoul",37.460,126.441,0,"KR"],["NRT","Tokyo Narita",35.772,140.393,0,"JP"],
+["JFK","New York JFK",40.641,-73.778,0,"US"],["EWR","New York Newark",40.690,-74.174,0,"US"],["MIA","Miami",25.793,-80.291,0,"US"],["LAX","Los Angeles",33.942,-118.408,0,"US"]];
+// [navn, EU-selskab]
+const AL=[["SAS",1],["Norwegian",1],["Lufthansa",1],["KLM",1],["Air France",1],["Ryanair",1],["easyJet",1],["Wizz Air",1],["Finnair",1],["Eurowings",1],["Austrian",1],["Swiss",1],["Brussels Airlines",1],["Iberia",1],["Vueling",1],["TAP Air Portugal",1],["Aegean",1],["LOT",1],["airBaltic",1],["Sunclass Airlines",1],["Andet europæisk flyselskab",1],
+["Turkish Airlines",0],["Pegasus",0],["SunExpress",0],["Emirates",0],["Qatar Airways",0],["Etihad",0],["Middle East Airlines",0],["British Airways",0],["Andet ikke-europæisk flyselskab",0]];
+$('#aplist').innerHTML=AP.map(a=>`<option value="${a[1]} (${a[0]})">`).join('');
+$('#airline').innerHTML='<option value="">Vælg flyselskab</option>'+AL.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('');
+const D=new Date();$('#date').max=D.toISOString().slice(0,10);
+const findAP=v=>{v=(v||'').trim().toUpperCase();if(!v)return null;const m=v.match(/\(([A-Z]{3})\)/);const code=m?m[1]:v.length===3?v:null;return AP.find(a=>a[0]===code)||AP.find(a=>a[1].toUpperCase()===v)||AP.find(a=>a[1].toUpperCase().startsWith(v))||null};
+const km=(a,b)=>{const r=Math.PI/180,dl=(b[2]-a[2])*r,dn=(b[3]-a[3])*r,x=Math.sin(dl/2)**2+Math.cos(a[2]*r)*Math.cos(b[2]*r)*Math.sin(dn/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)))};
+const S={type:null,delay:null,notice:null,reason:null};
+function chipGroup(id,key,cb){$$(`#${id} .chip`).forEach(c=>c.onclick=()=>{$$(`#${id} .chip`).forEach(x=>x.classList.remove('on'));c.classList.add('on');S[key]=c.dataset.v;cb&&cb()})}
+chipGroup('cType','type',setup2);chipGroup('cNotice','notice');chipGroup('cReason','reason');
+function setup2(){const t=S.type;S.delay=null;
+ const opts=t==='cancel'?[['lt2','Under 2 timer senere end planlagt'],['2to3','2–3 timer senere'],['3to4','3–4 timer senere'],['gt4','Mere end 4 timer / kom ikke af sted']]:[['lt2','Under 2 timer'],['2to3','2–3 timer'],['3to4','3–4 timer'],['gt4','Mere end 4 timer']];
+ $('#q2h').textContent=t==='cancel'?'Hvornår kom du frem med den nye rejse?':t==='denied'?'Hvor meget senere kom du frem?':'Hvor meget for sent kom du frem?';
+ $('#q2s').textContent=t==='cancel'?'Sammenlign med det oprindelige ankomsttidspunkt.':'Det tidspunkt, hvor flyets dør blev åbnet på dit endelige mål.';
+ $('#cDelay').innerHTML=opts.map(o=>`<button class="chip" data-v="${o[0]}"><b>${o[1]}</b></button>`).join('');chipGroup('cDelay','delay');
+ $('#cancelBox').style.display=t==='cancel'?'block':'none'}
+const upd=()=>{const a=findAP($('#from').value),b=findAP($('#to').value);$('#route').innerHTML=a&&b?`✈️ ${a[1]} → ${b[1]} · ${km(a,b).toLocaleString('da-DK')} km`:''};
+['from','to'].forEach(i=>$('#'+i).addEventListener('input',upd));
+let cur=0;
+function go(n){cur=n;$$('.st').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$$('#steps i').forEach((x,i)=>x.classList.toggle('on',i<=n));$('#tjek').scrollIntoView({behavior:'smooth'})}
+function valid(n){const e=$('#e'+n);if(e)e.textContent='';
+ if(n===0&&!S.type){e.textContent='Vælg hvad der skete.';return false}
+ if(n===1){if(!findAP($('#from').value)||!findAP($('#to').value)){e.textContent='Vælg lufthavne fra listen (skriv fx "København").';return false}
+  if(findAP($('#from').value)===findAP($('#to').value)){e.textContent='Fra og til kan ikke være samme lufthavn.';return false}
+  if($('#airline').value===''){e.textContent='Vælg flyselskab.';return false}if(!$('#date').value){e.textContent='Vælg dato.';return false}}
+ if(n===2){if(!S.delay&&S.type!=='denied'){e.textContent='Vælg hvor forsinket du var.';return false}if(S.type==='denied'&&!S.delay){S.delay='gt4'}if(S.type==='cancel'&&!S.notice){e.textContent='Vælg hvornår du fik besked.';return false}}
+ if(n===3&&!S.reason&&S.type!=='denied'){e.textContent='Vælg en årsag, eller "Ved ikke".';return false}
+ return true}
+$$('[data-next]').forEach(b=>b.onclick=()=>{if(valid(cur))go(cur+1)});
+$$('[data-prev]').forEach(b=>b.onclick=()=>go(cur-1));
+$('#calc').onclick=()=>{if(!valid(3))return;calc();go(4)};
+
+function calc(){
+ const A=findAP($('#from').value),B=findAP($('#to').value),al=AL[+$('#airline').value],dist=km(A,B),pax=Math.max(1,Math.min(9,+$('#pax').value||1));
+ const date=$('#date').value,fno=($('#fno').value||'').toUpperCase().replace(/\s/g,'');
+ const why=[];let verdict='yes',amt=0;
+ const scope=A[4]?'dep':(B[4]&&al[1]?'arr':null);
+ if(!scope){verdict='no';why.push(`Forordningen gælder ikke: Flyet lettede uden for EU (${A[1]}), og ${al[0]} er ikke et europæisk flyselskab. Tjek, om landets egne regler giver dig ret.`)}
+ else why.push(scope==='dep'?`Flyet lettede fra ${A[1]}, som ligger i EU/EØS. Reglerne gælder for alle flyselskaber.`:`${al[0]} er et europæisk flyselskab, og du fløj til ${B[1]} i EU/EØS.`);
+ const intraEU=A[4]&&B[4];
+ amt=dist<=1500?250:(intraEU||dist<=3500)?400:600;
+ if(verdict!=='no'){
+  why.push(`Afstanden er ${dist.toLocaleString('da-DK')} km${intraEU&&dist>3500?' inden for EU':''}, og det giver ${amt} € pr. person.`);
+  const t=S.type,d=S.delay;
+  if(t==='delay'||t==='missed'){if(d==='lt2'||d==='2to3'){verdict='no';why.push('Du skal være mindst 3 timer forsinket ved ankomsten for at få erstatning.')}else why.push(`Du kom ${d==='3to4'?'3–4':'mere end 4'} timer for sent frem, og grænsen er 3 timer.${t==='missed'?' Det gælder også et mistet skift på samme booking.':''}`)}
+  if(t==='cancel'){if(S.notice==='gt14'){verdict='no';why.push('Du fik besked mere end 14 dage før afgang, så du har ikke krav på erstatning. Du kan stadig få billetten refunderet.')}
+   else{why.push(`Aflysningen blev meldt ${S.notice==='lt7'?'under 7':'7–14'} dage før afgang.`);
+    const late={lt2:2,'2to3':3,'3to4':4,gt4:99}[d];
+    if((S.notice==='lt7'&&late<=2)||(S.notice==='7to14'&&late<=4)){verdict='no';why.push(S.notice==='lt7'?'Du fik en ny rejse, der kom frem under 2 timer senere end planlagt. Hvis den nye afgang højst var 1 time før den oprindelige, har du ikke krav (artikel 5, stk. 1, litra c).':'Du fik en ny rejse, der kom frem under 4 timer senere end planlagt. Hvis den nye afgang højst var 2 timer før den oprindelige, har du ikke krav (artikel 5, stk. 1, litra c).')}
+    else{const lim=dist<=1500?2:(dist<=3500||intraEU)?3:4;if(late<=lim){amt=amt/2;why.push(`Den nye rejse kom frem højst ${lim} timer for sent, så flyselskabet må halvere beløbet (artikel 7, stk. 2).`)}}}}
+  if(t==='denied')why.push('Du blev nægtet boarding mod din vilje, og det giver ret til fuld erstatning med det samme.');
+  if(verdict!=='no'&&dist>3500&&!intraEU&&d==='3to4'&&(t==='delay'||t==='missed')){amt=amt/2;why.push('Ved over 3.500 km og 3–4 timers forsinkelse må flyselskabet halvere beløbet.')}
+  if(verdict!=='no'&&t!=='denied'){const r=S.reason;
+   if(['weather','atc','security'].includes(r)){verdict='maybe';why.push('Vejr, flyvelederstrejke og sikkerhed tæller ofte som "ekstraordinære omstændigheder". Kræv alligevel: Flyselskabet skal bevise, at årsagen var reel, og at forsinkelsen ikke kunne have været undgået.')}
+   else why.push({tech:'Tekniske fejl er flyselskabets ansvar (EU-Domstolen, C-549/07 Wallentin-Hermann).',crew:'Mangel på personale og flyselskabets egen strejke er flyselskabets ansvar (EU-Domstolen, C-28/20 Airhelp mod SAS).',ops:'En forsinkelse fra en tidligere tur er flyselskabets ansvar, medmindre den første forsinkelse var ekstraordinær.',unknown:'Det er flyselskabet, der skal bevise ekstraordinære omstændigheder. Uden en årsag er udgangspunktet, at du har krav.'}[r])}}
+ const tot=amt*pax,dkk=Math.round(tot*7.46/10)*10;
+ const head=verdict==='yes'?`<span class="tag" style="color:var(--ok)">Du har sandsynligvis krav</span><div class="big">${tot} €</div><div style="color:var(--mut)">≈ ${dkk.toLocaleString('da-DK')} kr. for ${pax} ${pax>1?'personer':'person'}</div>`
+  :verdict==='maybe'?`<span class="tag" style="color:var(--warn)">Måske – kræv alligevel</span><div class="big">op til ${tot} €</div><div style="color:var(--mut)">≈ ${dkk.toLocaleString('da-DK')} kr. for ${pax} ${pax>1?'personer':'person'}</div>`
+  :`<span class="tag" style="color:var(--bad)">Sandsynligvis ikke erstatning</span><div class="big" style="font-size:34px">Ingen erstatning efter EU261</div>`;
+ const neb=A[5]==='DK'||(!A[4]&&B[5]==='DK'&&al[1]);
+ const ctx={A,B,al,dist,pax,date,fno,amt,tot,S};
+ $('#result').innerHTML=`<div class="res ${verdict}">${head}<ul class="why">${why.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+ <div class="g2 noprint" style="margin-bottom:14px"><div><label for="nm">Dit fulde navn</label><input id="nm" placeholder="Fx Ali Hansen" autocomplete="name"></div><div><label for="bk">Bookingnummer</label><input id="bk" placeholder="Fx ABC123" autocomplete="off"></div></div>
+ ${verdict!=='no'?`<h3 style="font-size:22px;margin:10px 0">Dit krav til ${al[0]}</h3>
+ <div class="acts"><button class="btn b2" data-lang="da">🇩🇰 Dansk</button><button class="btn b2" data-lang="en">🇬🇧 English</button></div>
+ <div class="letter" id="letter"></div>
+ <div class="acts"><button class="btn b1" id="cp">📋 Kopiér kravet</button><a class="btn b2" id="ml">✉️ Åbn i mail</a><button class="btn b2" id="pr">📄 Gem som PDF</button><button class="btn bok" id="ics">⏰ Påmind mig om 8 uger</button></div>
+ <h3 style="font-size:22px;margin:22px 0 8px">Sådan gør du nu</h3>
+ <div class="tl"><div><b>1</b><span>Send kravet via ${al[0]}s klageformular eller kundeservice-mail på deres hjemmeside. Vedhæft boardingkort og booking.</span></div><div><b>2</b><span>Tryk "Påmind mig". Har du ikke fået svar eller penge efter 8 uger, går du videre til trin 3.</span></div><div><b>3</b><span>${neb?`Klag gratis til Trafikstyrelsen (trafikstyrelsen.dk). Din klage er klar herunder.`:`Klag gratis til myndigheden i ${A[4]?'afgangslandet':'ankomstlandet'}. Du kan bruge klagen herunder som udgangspunkt.`}</span></div></div>
+ <details style="margin-top:14px"><summary>Se din klage til ${neb?'Trafikstyrelsen':'myndigheden'}</summary><div class="letter" id="neb" style="margin-top:12px"></div><div class="acts"><button class="btn b2" id="cp2">📋 Kopiér klagen</button></div></details>`:`<p style="color:var(--mut)">Du har stadig ret til mad, drikke og hotel, mens du venter. Bliver flyet aflyst, kan du få billetten refunderet. Gem dine kvitteringer.</p>`}
+ <div class="nav2 noprint"><button class="btn b2" id="again">↻ Tjek et andet fly</button></div>`;
+ $('#again').onclick=()=>{location.hash='';location.reload()};
+ if(verdict==='no')return;
+ let lang='da';const draw=()=>{const nm=$('#nm').value||'[Dit navn]',bk=$('#bk').value||'[Bookingnummer]';$('#letter').textContent=letter(ctx,lang,nm,bk);$('#neb').textContent=nebText(ctx,nm,bk);
+  $('#ml').href='mailto:?subject='+encodeURIComponent((lang==='da'?'Krav om kompensation – EU-forordning 261/2004 – ':'Compensation claim – Regulation (EC) 261/2004 – ')+(fno||'')+' '+date)+'&body='+encodeURIComponent($('#letter').textContent)};
+ draw();['nm','bk'].forEach(i=>$('#'+i).addEventListener('input',draw));
+ $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$$('[data-lang]').forEach(x=>x.classList.toggle('b1',x===b));draw()});$('[data-lang="da"]').classList.add('b1');
+ const copy=(id,msg)=>{const t=$(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');toast(msg)})};
+ $('#cp').onclick=()=>copy('#letter','Kravet er kopieret');$('#cp2').onclick=()=>copy('#neb','Klagen er kopieret');$('#pr').onclick=()=>print();
+ $('#ics').onclick=()=>{const d=new Date(Date.now()+56*864e5),p=n=>String(n).padStart(2,'0'),ds=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FlyKrav//DA','BEGIN:VEVENT','UID:'+Date.now()+'@flykrav','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+ds,'SUMMARY:Flyerstatning: Har '+al[0]+' betalt? Ellers klag til '+(neb?'Trafikstyrelsen':'myndigheden'),'DESCRIPTION:'+`${fno} ${date}. Krav: ${tot} EUR. Åbn FlyKrav og kopiér klagen.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='flykrav-paamindelse.ics';a.click();toast('Påmindelsen er hentet – åbn den for at gemme i kalenderen')};
+}
+const art=t=>t==='cancel'?'artikel 5 og 7':t==='denied'?'artikel 4 og 7':'artikel 6 og 7 samt EU-Domstolens dom i de forenede sager C-402/07 og C-432/07 (Sturgeon)';
+const artEn=t=>t==='cancel'?'Articles 5 and 7':t==='denied'?'Articles 4 and 7':'Articles 6 and 7 and the CJEU judgment in joined cases C-402/07 and C-432/07 (Sturgeon)';
+const what={da:{delay:'ankom mere end 3 timer forsinket til det endelige bestemmelsessted',missed:'missede min videreforbindelse på samme booking og ankom mere end 3 timer forsinket til det endelige bestemmelsessted',cancel:'blev aflyst',denied:'blev nægtet boarding mod min vilje'},en:{delay:'arrived more than 3 hours late at the final destination',missed:'caused me to miss my connection on the same booking, and I arrived more than 3 hours late at the final destination',cancel:'was cancelled',denied:'resulted in me being denied boarding against my will'}};
+function letter(c,l,nm,bk){const today=new Date().toLocaleDateString(l==='da'?'da-DK':'en-GB');
+ if(l==='da')return `${nm}
+${today}
+
+Til ${c.al[0]}, kundeservice / afdeling for erstatningskrav
+
+Krav om kompensation efter EU-forordning 261/2004
+
+Flynummer: ${c.fno||'[flynummer]'}
+Dato: ${c.date}
+Rute: ${c.A[1]} (${c.A[0]}) – ${c.B[1]} (${c.B[0]})
+Bookingnummer: ${bk}
+Antal passagerer: ${c.pax}
+
+Min flyvning ${what.da[c.S.type]}.
+
+Efter forordningens ${art(c.S.type)} har jeg krav på en kompensation på ${c.amt} € pr. passager, i alt ${c.tot} €. Flyafstanden er ${c.dist.toLocaleString('da-DK')} km.
+
+Hvis I mener, at der foreligger ekstraordinære omstændigheder efter artikel 5, stk. 3, beder jeg om dokumentation for hændelsen og for, at I har truffet alle rimelige foranstaltninger for at undgå forsinkelsen.
+
+Jeg beder om, at beløbet bliver udbetalt senest 14 dage fra i dag. Mine bankoplysninger sender jeg, når I bekræfter kravet. Jeg tager ikke imod værdibeviser i stedet for kontant betaling, jf. artikel 7, stk. 3.
+
+Hører jeg ikke fra jer inden for 2 måneder, går jeg videre med sagen til det nationale håndhævelsesorgan.
+
+Med venlig hilsen
+${nm}
+
+Bilag: boardingkort, bookingbekræftelse`;
+ return `${nm}
+${today}
+
+To ${c.al[0]}, Customer Relations / Claims Department
+
+Compensation claim under Regulation (EC) No 261/2004
+
+Flight number: ${c.fno||'[flight number]'}
+Date: ${c.date}
+Route: ${c.A[1]} (${c.A[0]}) – ${c.B[1]} (${c.B[0]})
+Booking reference: ${bk}
+Passengers: ${c.pax}
+
+My flight ${what.en[c.S.type]}.
+
+Under ${artEn(c.S.type)} of the Regulation, I am entitled to compensation of EUR ${c.amt} per passenger, EUR ${c.tot} in total. The flight distance is ${c.dist.toLocaleString('en-GB')} km.
+
+If you believe extraordinary circumstances under Article 5(3) apply, please provide documentation of the event and of the reasonable measures taken to avoid the delay.
+
+Please pay the amount within 14 days of today's date. I will send my bank details once you confirm the claim. I do not accept vouchers instead of a cash payment (Article 7(3)).
+
+If I have not heard from you within 2 months, I will refer the matter to the national enforcement body.
+
+Kind regards
+${nm}
+
+Attachments: boarding pass, booking confirmation`}
+function nebText(c,nm,bk){return `Klage over ${c.al[0]} – EU-forordning 261/2004
+
+Klager: ${nm}
+Flynummer: ${c.fno||'[flynummer]'}, dato: ${c.date}
+Rute: ${c.A[1]} (${c.A[0]}) – ${c.B[1]} (${c.B[0]}), ${c.dist.toLocaleString('da-DK')} km
+Bookingnummer: ${bk}
+Antal passagerer: ${c.pax}
+
+Min flyvning ${what.da[c.S.type]}.
+
+Jeg har den [dato] sendt et krav om kompensation på i alt ${c.tot} € (${c.amt} € pr. passager) til ${c.al[0]} efter forordningens ${art(c.S.type)}. ${c.al[0]} har [ikke svaret inden for 2 måneder / afvist kravet med begrundelsen: ...].
+
+Jeg beder Trafikstyrelsen om at behandle sagen og træffe afgørelse om, at ${c.al[0]} skal betale kompensationen.
+
+Bilag: mit krav til flyselskabet, eventuelt svar fra flyselskabet, boardingkort og bookingbekræftelse.
+
+Med venlig hilsen
+${nm}`}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

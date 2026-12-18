@@ -1,0 +1,19 @@
+name: Nour Koran
+on:
+  push:
+    paths: ['tools/nour_quran.py', '.github/workflows/nour-quran.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  quran:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/nour_quran.py
+        timeout-minutes: 20
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          git add cases/nour-quran
+          git diff --cached --quiet || (git commit -m "Nour: Koranen (arabisk, translitteration, dansk)" && git pull --rebase -q && git push)

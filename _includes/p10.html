@@ -1,0 +1,87 @@
+$("qs").innerHTML = Q.map((x, i) => { const d = x[L]; return `<div class="q"><h3><span class="n">${i + 1}</span><span>${esc(d[0])}</span></h3>${d[1] ? `<p class="help">${esc(d[1])}</p>` : ""}<div class="opts" role="group" aria-label="${esc(d[0])}">${d[2].map((o, j) => `<button type="button" data-q="${x.id}" data-i="${j}" aria-pressed="${A[x.id] === j}">${esc(o)}</button>`).join("")}</div></div>`; }).join("");
+}
+function calc() {
+let got = 0, max = 0, done = 0; const lost = [];
+for (const x of Q) { if (A[x.id] === undefined) continue; done++; max += x.max; const p = x.pts[A[x.id]]; got += p; if (p < x.max) lost.push({ x, l: x.max - p }); }
+lost.sort((a, b) => b.l - a.l);
+return { got, max, done, lost, score: done ? (done === Q.length ? got : Math.round(got / max * 100)) : null };
+}
+function pick(c) {
+const p = (id) => A[id] === undefined ? null : Q.find((q) => q.id === id).pts[A[id]];
+if (p("rank") !== null && p("rank") < 20 && c.score !== null && c.score < 50) return 2;
+if (p("mob") !== null && p("mob") < 12 || p("book") === 0 || p("cont") === 0) return 1;
+return 0;
+}
+function render() {
+const t = T[L], c = calc();
+const navn = $("f-navn").value.trim();
+$("r-title").textContent = navn ? t.rfor + navn : t.rt;
+$("prog").textContent = c.done + t.ans;
+const arc = $("arc");
+if (c.score === null) { $("score").textContent = "–"; $("verdict").textContent = t.none; arc.setAttribute("stroke-dasharray", "0 100"); }
+else {
+const s = c.score, vi = s >= 90 ? 3 : s >= 70 ? 2 : s >= 40 ? 1 : 0;
+$("score").textContent = s; $("verdict").textContent = t.v[vi] + (c.done < Q.length ? t.prel : "");
+arc.setAttribute("stroke-dasharray", `${s} 100`); arc.setAttribute("stroke", s >= 70 ? "#0faf6a" : s >= 40 ? "#e9b44c" : "#ff8f7a");
+}
+$("probs").innerHTML = c.lost.slice(0, 3).map(({ x, l }) => `<li><b>${esc(x[L][3])}</b>${esc(x[L][4])} (−${l}${esc(t.pts)})</li>`).join("");
+if (c.done >= 3) { const k = PLANS[L][pick(c)]; $("rec").hidden = false; $("rec-name").textContent = k.n; $("rec-price").textContent = `${k.p} ${PL[L].per}`; } else $("rec").hidden = true;
+}
+$("qs").addEventListener("click", (e) => { const b = e.target.closest("button[data-q]"); if (!b) return; const id = b.dataset.q, i = +b.dataset.i; A[id] = i; for (const o of document.querySelectorAll(`button[data-q="${id}"]`)) o.setAttribute("aria-pressed", String(+o.dataset.i === i)); save(); render(); });
+for (const id of ["f-navn", "f-branche", "f-by"]) $(id).addEventListener("input", render);
+$("reset").addEventListener("click", () => { for (const k of Object.keys(A)) delete A[k]; for (const id of ["f-navn", "f-branche", "f-by"]) $(id).value = ""; save(); renderQ(); render(); });
+for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang));
+$("r-cta").addEventListener("click", () => {
+const c = calc(); if (c.score === null) return;
+const t = T[L]; const probs = c.lost.slice(0, 3).map(({ x }) => x[L][3]).join(", ") || "–";
+if (!$("c-firma").value) $("c-firma").value = $("f-navn").value.trim();
+$("c-besked").value = t.tjekmsg.replace("{s}", c.score).replace("{p}", probs);
+$("c-pakke").selectedIndex = pick(c) + 1;
+});
+$("plans").addEventListener("click", (e) => { const a = e.target.closest("[data-plan]"); if (!a) return; const i = PLANS[L].findIndex((p) => p.n === a.dataset.plan); if (i >= 0) $("c-pakke").selectedIndex = i + 1; });
+let lastMsg = "";
+$("cf").addEventListener("submit", async (e) => {
+e.preventDefault();
+const t = T[L], v = (id) => $(id).value.trim();
+let err = "";
+if (!v("c-navn")) err = t.e_name; else if (v("c-tlf").replace(/\D/g, "").length < 8) err = t.e_tlf; else if (v("c-mail") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("c-mail"))) err = t.e_mail; else if (!$("c-ok").checked) err = t.e_ok;
+$("c-err").textContent = err; if (err) return;
+const data = { navn: v("c-navn"), firma: v("c-firma"), telefon: v("c-tlf"), email: v("c-mail"), pakke: $("c-pakke").value, besked: v("c-besked"), sprog: L, samtykke: new Date().toLocaleString("da-DK") };
+lastMsg = `${t.k1}: ${data.navn}\n${t.k2}: ${data.firma}\n${t.k3}: ${data.telefon}\n${t.k4}: ${data.email}\n${t.k5}: ${data.pakke}\n\n${data.besked}`;
+let sent = false;
+try { if (window.WaslaLead) { const r = await WaslaLead.send({ type: "kontakt (flersproget side)", navn: data.navn, telefon: data.telefon, virksomhed: data.firma, besked: [data.pakke && ("Pakke: " + data.pakke), data.email && ("Mail: " + data.email), data.besked].filter(Boolean).join("\n") }); sent = !!(r && r.confirmed); } } catch (x) { sent = false; }
+$("cf").hidden = true; $("c-ok-box").hidden = false;
+$("o-txt").textContent = sent ? t.o_sent : t.o_local;
+$("o-msg").textContent = lastMsg;
+$("o-mail").href = `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(t.mtitle)}&body=${encodeURIComponent(lastMsg)}`;
+$("o-mail").hidden = sent;
+});
+$("o-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastMsg); $("o-st").textContent = T[L].o_copied; } catch (x) { $("o-st").textContent = T[L].o_cfail; } });
+$("o-new").addEventListener("click", () => { $("cf").reset(); $("cf").hidden = false; $("c-ok-box").hidden = true; $("o-st").textContent = ""; });
+const CP = { 0: 0, 1: 1495, 2: 2995, 3: 3995, 5: 5795 };
+const CV = { ai: { 0: 0, 1: 2395, 2: 4495, 4: 7995 }, film: { 0: 0, 1: 3995, 2: 7495, 4: 13995 } };
+const C = { p: 1, v: 1, t: "ai" };
+const fmt = (n) => n.toLocaleString(L === "en" ? "en-GB" : "da-DK");
+function opts(id, vals, key, label) {
+$(id).innerHTML = vals.map((v) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${String(C[key]) === String(v)}">${esc(label ? label(v) : v)}</button>`).join("");
+}
+function renderCalc() {
+const t = T[L];
+opts("cl-p", [0, 1, 2, 3, 5], "p"); opts("cl-v", [0, 1, 2, 4], "v"); opts("cl-t", ["ai", "film"], "t", (v) => v === "ai" ? t.cl_ai : t.cl_film);
+const price = CP[C.p] + CV[C.t][C.v];
+$("cl-price").textContent = fmt(price);
+let w = "";
+for (let i = 0; i < 4; i++) { let dots = ""; for (let k = 0; k < C.p; k++) dots += "<i></i>"; const vids = C.v === 4 ? 1 : (C.v === 2 ? (i % 2 === 0 ? 1 : 0) : (C.v === 1 && i === 0 ? 1 : 0)); for (let k = 0; k < vids; k++) dots += '<i class="v"></i>'; w += `<div class="cl-wk">${esc(t.cl_wk)} ${i + 1}<br>${dots}</div>`; }
+$("cl-viz").innerHTML = w;
+$("cl-sum").textContent = price ? t.cl_sum.replace("{p}", Math.round(C.p * 4.33)).replace("{v}", C.v) : t.cl_none;
+}
+$("calc").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; const k = b.dataset.k; C[k] = k === "t" ? b.dataset.v : +b.dataset.v; renderCalc(); });
+$("cl-cta").addEventListener("click", () => { const t = T[L]; const price = CP[C.p] + CV[C.t][C.v]; $("c-besked").value = t.cl_msg.replace("{p}", C.p).replace("{v}", C.v).replace("{t}", C.t === "ai" ? t.cl_ai : t.cl_film).replace("{k}", fmt(price)); });
+const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { for (const en of es) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }, { threshold: 0.15 }) : null;
+for (const el of document.querySelectorAll(".rv")) { if (io) io.observe(el); else el.classList.add("in"); }
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const d = $("dot"); if (d) d.remove(); }
+setLang(L);
+}
+</script>
+</body>
+</html>

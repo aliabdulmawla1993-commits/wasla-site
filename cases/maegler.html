@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3 måder at vise en bolig – demoer til ejendomsmæglere | Wasla</title>
+<meta name="description" content="Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside. Prøv tre demoer, som Wasla bygger til ejendomsmæglere – på mobil og computer.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="canonical" href="https://wasla.dk/cases/maegler.html">
+<meta property="og:title" content="3 måder at vise en bolig – Wasla">
+<meta property="og:description" content="Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside. Tre demoer til ejendomsmæglere.">
+<meta property="og:url" content="https://wasla.dk/cases/maegler.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/media/villa/ude-1200.webp">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap"></noscript>
+<style>
+:root{--bg:#0d0b09;--ink:#f4efe7;--mute:rgba(244,239,231,.72);--line:rgba(244,239,231,.2);--gold:#d9b98a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) clamp(20px,5vw,72px) 20px}
+.logo{text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.42em}
+.back{font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.hero{padding:clamp(40px,8vw,110px) clamp(20px,5vw,72px) clamp(40px,6vw,80px);max-width:1280px;margin:0 auto}
+.hero .cap{color:var(--gold);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero .cap:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-weight:200;font-size:clamp(46px,8vw,120px);line-height:.95;letter-spacing:-.04em}
+.lead{margin-top:24px;max-width:54ch;color:var(--mute);font-weight:300;font-size:clamp(15px,1.4vw,19px);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);padding:0 clamp(20px,5vw,72px);max-width:1380px;margin:0 auto}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:22px;overflow:hidden;background:#17130f;border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:rgba(244,239,231,.45)}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.07)}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 50%,rgba(0,0,0,.75))}
+.no{position:absolute;top:18px;left:20px;z-index:2;font-size:11px;letter-spacing:.22em;color:var(--ink)}
+.kind{position:absolute;top:14px;right:16px;z-index:2;padding:7px 12px;border-radius:99px;background:rgba(13,11,9,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.ov{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.ov h2{font-weight:200;font-size:clamp(30px,2.8vw,42px);letter-spacing:-.03em;line-height:1}
+.ov span{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.body p{color:var(--mute);font-weight:300;line-height:1.6;font-size:15px}
+.body ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.body li{display:flex;gap:10px}
+.body li:before{content:"";flex:0 0 5px;height:5px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.go b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:16px;transition:background .3s}
+.card:hover .go b{background:var(--gold)}
+.cmp{max-width:1280px;margin:clamp(80px,10vw,130px) auto 0;padding:0 clamp(20px,5vw,72px)}
+.cmp h2,.cta h2{font-weight:200;font-size:clamp(34px,5vw,68px);letter-spacing:-.03em;line-height:1}
+.tbl{margin-top:40px;width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:300}
+.tbl th{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.tbl td:first-child{color:var(--mute)}
+.cta{max-width:1280px;margin:clamp(80px,10vw,130px) auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,72px);border-top:1px solid var(--line)}
+.cta p{margin-top:20px;color:var(--mute);font-weight:300;max-width:52ch;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{padding:16px 24px;border-radius:99px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:var(--gold);border-color:var(--gold)}
+.btn:not(.p):hover{border-color:var(--ink)}
+footer{padding:30px clamp(20px,5vw,72px) calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
+footer a{text-decoration:none}
+@media (max-width:960px){.grid{grid-template-columns:1fr;max-width:560px}.ph{aspect-ratio:4/3.4}}
+@media (max-width:640px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:12px 0}.tbl td{border:0;padding:4px 0}.tbl td:first-child{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.tbl td[data-l]:before{content:attr(data-l) " · ";color:var(--mute)}}
+</style>
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "3 måder at vise en bolig – demoer til ejendomsmæglere | Wasla", "description": "Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside. Prøv tre demoer, som Wasla bygger til ejendomsmæglere – på mobil og computer.", "url": "https://wasla.dk/cases/maegler.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "3 måder at vise en bolig", "item": "https://wasla.dk/cases/maegler.html"}]}]</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://wasla.dk/">WASLA</a>
+  <a class="back" href="https://wasla.dk/">← wasla.dk</a>
+</header>
+
+<section class="hero">
+  <p class="cap">Til ejendomsmæglere · 3 demoer</p>
+  <h1>Tre måder at<br>vise en bolig.</h1>
+  <p class="lead">Fra en boligside der føles som en film til et 3D-dukkehus, man kan gå rundt i – og hele mæglerens egen hjemmeside. Prøv dem på mobilen. Det er sådan, jeres købere ser dem.</p>
+</section>
+
+<section class="grid" aria-label="Eksempler">
+  <a class="card" href="/cases/bolig.html">
+    <div class="ph"><img src="/media/villa/ude-1200.webp" alt="Villa Solhav ved solnedgang" width="1200" height="620"><span class="no">01</span><span class="kind">Boligfilm</span><div class="ov"><h2>Villa Solhav</h2><span>Luksusvilla ved havet</span></div></div>
+    <div class="body">
+      <p>Køberen scroller sig fra udsigten, forbi poolen og ind i suiten. Én bolig, fortalt som en film.</p>
+      <ul><li>Store fotos med langsom zoom og overgange</li><li>Rum-menu, fakta og booking af fremvisning</li><li>Bedst til villaer og boliger med en historie</li></ul>
+      <span class="go">Se boligfilmen <b>→</b></span>
+    </div>
+  </a>
+  <a class="card" href="/cases/bolig-3d.html">
+    <div class="ph"><img srcset="/media/px/3705529-700.webp 700w, /media/px/3705529-900.webp 900w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/3705529-900.webp" alt="Lys stue med trappe" width="900" height="600" loading="lazy"><span class="no">02</span><span class="kind">3D-tur</span><div class="ov"><h2>Dukkehuset</h2><span>Lejlighed i 3D</span></div></div>
+    <div class="body">
+      <p>Hele boligen som et 3D-dukkehus. Drej den, tryk på et rum og gå rundt indeni – før man booker.</p>
+      <ul><li>Dukkehus, gå-rundt-visning og plantegning</li><li>Køberen ser rumfølelsen hjemmefra</li><li>Bedst til lejligheder og rækkehuse</li></ul>
+      <span class="go">Gå ind i boligen <b>→</b></span>
+    </div>
+  </a>
+  <a class="card" href="/skabeloner/husmodel.html">
+    <div class="ph"><img srcset="/media/px/280222-600.webp 600w, /media/px/280222-700.webp 700w, /media/px/280222-800.webp 800w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/280222-800.webp" alt="Hvidt hus med stor have" width="800" height="531" loading="lazy"><span class="no">03</span><span class="kind">Hjemmeside</span><div class="ov"><h2>Atrium Bolig</h2><span>Mæglerens egen side</span></div></div>
+    <div class="body">
+      <p>Hele hjemmesiden til mæglerforretningen: boliger til salg, salgsvurdering og booking af fremvisning.</p>
+      <ul><li>Boliger til salg med filter</li><li>Gratis salgsvurdering der giver nye sælgere</li><li>Bedst til den lokale mæglerbutik</li></ul>
+      <span class="go">Se hjemmesiden <b>→</b></span>
+    </div>
+  </a>
+</section>
+
+<section class="cmp">
+  <p class="cap" style="color:var(--gold);margin-bottom:20px">Hvilken passer til jer?</p>
+  <h2>Kort fortalt.</h2>
+  <table class="tbl">
+    <thead><tr><th></th><th>Boligfilm</th><th>3D-dukkehus</th><th>Hjemmeside</th></tr></thead>
+    <tbody>
+      <tr><td>Hvad er det</td><td data-l="Boligfilm">En side pr. bolig, der scroller som en film</td><td data-l="3D-dukkehus">En 3D-tur pr. bolig</td><td data-l="Hjemmeside">Hele forretningens hjemmeside</td></tr>
+      <tr><td>Det sælger på</td><td data-l="Boligfilm">Stemning og udsigt</td><td data-l="3D-dukkehus">Rum, størrelser og planløsning</td><td data-l="Hjemmeside">Nye sælgere og flere fremvisninger</td></tr>
+      <tr><td>Vi skal bruge</td><td data-l="Boligfilm">Jeres fotos fra salgsopstillingen</td><td data-l="3D-dukkehus">Jeres plantegning og fotos</td><td data-l="Hjemmeside">Logo, tekster og jeres boliger</td></tr>
+      <tr><td>Kan kombineres</td><td data-l="Boligfilm">Ja, med 3D-turen i bunden</td><td data-l="3D-dukkehus">Ja, inde på hver boligside</td><td data-l="Hjemmeside">Ja, alle boliger kan få film og 3D</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cta">
+  <p class="cap" style="color:var(--gold);margin-bottom:20px">Kom i gang</p>
+  <h2>Skal vi lave en<br>af jeres boliger?</h2>
+  <p>Send en bolig, I har til salg, så viser vi jer, hvordan den ser ud som film eller i 3D. Vi bruger jeres egne fotos og plantegning. Skal vi selv fotografere, giver vi en pris oveni. Ali svarer selv.</p>
+  <div class="btns">
+    <a class="btn p" href="tel:+4560484470">Ring til Ali · 60 48 44 70</a>
+    <a class="btn" href="https://wa.me/4560484470">Skriv på WhatsApp</a>
+    <a class="btn" href="https://wasla.dk/#kontakt">Til wasla.dk</a>
+  </div>
+</section>
+
+<footer>
+  <span>Alle tre boliger er fiktive eksempler. Fotos: Pexels.</span>
+  <a href="https://wasla.dk/">Lavet af Wasla</a>
+</footer>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

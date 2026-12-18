@@ -1,0 +1,123 @@
+/* Wasla-assistent: chat og mødebooking på wasla.dk (ingen nøgler, kører i browseren) */
+(function(){
+if(window.__wchat)return;window.__wchat=1;
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',FIELD='entry.1793443643',WA='4560484470';
+function L(){var l=(document.documentElement.lang||'da').slice(0,2);return l==='ar'?'ar':(l==='en'||l==='ku'||l==='tr')?'en':'da'}
+var T={
+da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali får samtalen',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
+chips:['Priser','Hjemmeside','Bogføring','Start virksomhed','Book et møde','Tal med et menneske'],
+book:'Book et møde',bookq:'Vælg en dag til et gratis møde på 20 minutter (telefon eller video):',timeq:'Vælg et tidspunkt:',nameq:'Hvad hedder du, og hvilket nummer kan vi ringe på?',name:'Navn',tel:'Telefon',firm:'Virksomhed (valgfri)',confirm:'Book mødet',
+booked:function(d){return 'Tak! Dit møde er booket '+d+'. Ali ringer til dig på det aftalte tidspunkt. Du kan også skrive på WhatsApp, hvis noget ændrer sig.'},
+human:'Skriv til os på WhatsApp, så svarer Ali personligt. Du kan også ringe på +45 60 48 44 70.',wa:'Åbn WhatsApp',call:'Ring nu',
+fallback:'Det kan jeg ikke svare sikkert på. Book et kort møde, eller skriv direkte til Ali på WhatsApp, så får du et præcist svar.',
+err:'Beskeden kunne ikke sendes. Skriv i stedet på WhatsApp.',days:['søn','man','tir','ons','tor','fre','lør'],at:'kl.',open:'Chat med Wasla'},
+en:{title:'Wasla assistant',sub:'Automated assistant · Ali gets the conversation',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
+chips:['Prices','Website','Bookkeeping','Start a company','Book a meeting','Talk to a person'],
+book:'Book a meeting',bookq:'Pick a day for a free 20-minute meeting (phone or video):',timeq:'Pick a time:',nameq:'What is your name, and which number can we call?',name:'Name',tel:'Phone',firm:'Company (optional)',confirm:'Book the meeting',
+booked:function(d){return 'Thank you! Your meeting is booked '+d+'. Ali will call you at that time. You can also message us on WhatsApp if anything changes.'},
+human:'Message us on WhatsApp and Ali will reply personally. You can also call +45 60 48 44 70.',wa:'Open WhatsApp',call:'Call now',
+fallback:'I cannot answer that for sure. Book a short meeting or message Ali on WhatsApp for an exact answer.',
+err:'The message could not be sent. Please use WhatsApp instead.',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],at:'at',open:'Chat with Wasla'},
+ar:{title:'مساعد وصلة',sub:'مساعد آلي · تصل المحادثة إلى علي',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
+chips:['الأسعار','موقع إلكتروني','مسك الدفاتر','تأسيس شركة','احجز اجتماعاً','تحدث مع شخص'],
+book:'احجز اجتماعاً',bookq:'اختر يوماً لاجتماع مجاني مدته 20 دقيقة (هاتف أو فيديو):',timeq:'اختر الوقت:',nameq:'ما اسمك، وما الرقم الذي نتصل به؟',name:'الاسم',tel:'الهاتف',firm:'الشركة (اختياري)',confirm:'احجز الاجتماع',
+booked:function(d){return 'شكراً! تم حجز اجتماعك '+d+'. سيتصل بك علي في الموعد. يمكنك أيضاً مراسلتنا على واتساب إذا تغير شيء.'},
+human:'راسلنا على واتساب وسيرد عليك علي شخصياً. أو اتصل على ‎+45 60 48 44 70.',wa:'افتح واتساب',call:'اتصل الآن',
+fallback:'لا أستطيع الإجابة على ذلك بدقة. احجز اجتماعاً قصيراً أو راسل علي على واتساب.',
+err:'تعذر إرسال الرسالة. استخدم واتساب بدلاً من ذلك.',days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],at:'الساعة',open:'تحدث مع وصلة'}};
+/* vidensbase: [nøgleord, svar pr. sprog, link] */
+var KB=[
+[/pris|koster|price|cost|سعر|أسعار|كم/i,{
+da:'Månedspakker (ekskl. moms, 0 kr. i opstart):\n• Synlig 1.795 kr./md. – Google-profil, anmeldelser, NFC-skilt\n• Alt-i-én 3.495 kr./md. – ny hjemmeside med booking, fotodag, 1 opslag/uge\n• Vækst 6.995 kr./md. – 2 opslag/uge, 1 video/md., lokale sider\n• Komplet 11.995 kr./md. – alt inkl. bogføring\nDu kan også bygge din egen pakke og få op til 15 % rabat.\n\nKun sociale medier? Vi overtager dem 100 % fra 795 kr./md. uden binding.',
+en:'Monthly packages (excl. VAT, DKK 0 setup):\n• Visible DKK 1,795/mo – Google profile, reviews, NFC sign\n• All-in-one DKK 3,495/mo – new website with booking, photo day, 1 post/week\n• Growth DKK 6,995/mo – 2 posts/week, 1 video/mo, local pages\n• Complete DKK 11,995/mo – everything incl. bookkeeping\nYou can also build your own package with up to 15% off.\n\nJust social media? We take over 100% from DKK 795/mo, no commitment.',
+ar:'الباقات الشهرية (بدون ضريبة، 0 كرونة للبدء):\n• مرئي 1.795 كرونة/شهر\n• الكل في واحد 3.495 كرونة/شهر – موقع جديد مع حجز\n• نمو 6.995 كرونة/شهر\n• كامل 11.995 كرونة/شهر – يشمل مسك الدفاتر'},'alt.html#priser'],
+[/hjemmeside|website|side|webshop|booking|موقع/i,{
+da:'Hjemmeside: fra 9.495 kr. engang (op til 5 sider, mobilvenlig, op til 2 sprog), drift fra 245 kr./md. Eller som del af Alt-i-én til 3.495 kr./md. med booking og 0 kr. i opstart. I ejer siden og domænet 100 %. Se vores skabeloner for hver branche.',
+en:'Website: from DKK 9,495 one-off (up to 5 pages, mobile-friendly, up to 2 languages), hosting from DKK 245/mo. Or included in All-in-one at DKK 3,495/mo with booking and DKK 0 setup. You own the site and domain 100%.',
+ar:'موقع إلكتروني: من 9.495 كرونة مرة واحدة، والتشغيل من 245 كرونة/شهر. أو ضمن باقة الكل في واحد بـ 3.495 كرونة/شهر مع الحجز. الموقع والدومين ملككم 100٪.'},'skabeloner.html'],
+[/bogf|regnskab|moms|bilag|bank|bookkeep|account|vat|دفاتر|محاسب|ضريبة/i,{
+da:'Bogføring fra 2.395 kr./md. (opsætning 5.795 kr.). Du sender bilag på app, mail eller WhatsApp, banken kobles på jeres bogføringssystem (e-conomic, Dinero m.fl.), AI læser bilagene, og en bogholder tjekker hver post. Momsen er klar til godkendelse. Løn fra 445 kr./md. Vi er bogholdere, ikke revisorer.',
+en:'Bookkeeping from DKK 2,395/mo (setup DKK 5,795). Send receipts via app, email or WhatsApp; your bank connects to your bookkeeping system; AI reads receipts and a bookkeeper checks every entry. Payroll from DKK 445/mo. We are bookkeepers, not auditors.',
+ar:'مسك الدفاتر من 2.395 كرونة/شهر (الإعداد 5.795 كرونة). ترسلون الإيصالات عبر التطبيق أو البريد أو واتساب، ويتحقق محاسب من كل قيد. الرواتب من 445 كرونة/شهر.'},'alt.html#bogforing'],
+[/cvr|start|stift|opret|aps|enkeltmand|company|شركة|تأسيس/i,{
+da:'Start virksomhed:\n• Start Basis 2.395 kr. – CVR, moms, MitID Erhverv, bogføringssystem og hjælp til bankkonto\n• Start Komplet 7.995 kr. – alt fra Basis + logo, domæne og firmamail, Google-profil, enkel hjemmeside, bank koblet på og 250 visitkort\nI godkender selv med jeres MitID, så alt står i jeres navn. Offentlige gebyrer betales direkte.',
+en:'Start a company:\n• Start Basic DKK 2,395 – CVR, VAT, MitID Business, bookkeeping system, help with bank account\n• Start Complete DKK 7,995 – everything in Basic + logo, domain and email, Google profile, simple website, bank connected and 250 business cards\nYou approve with your own MitID.',
+ar:'تأسيس شركة:\n• البداية الأساسية 2.395 كرونة – CVR والضريبة وMitID للأعمال\n• البداية الكاملة 7.995 كرونة – كل ما سبق + شعار ودومين وبريد وموقع بسيط و250 بطاقة عمل'},'index.html#start'],
+[/google|anmeld|review|seo|kort|maps|جوجل|تقييم/i,{
+da:'Google og anmeldelser fra 1.195 kr./md.: vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
+en:'Google and reviews from DKK 1,195/mo: we set up your Google profile, post twice a month, reply to all reviews within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
+ar:'جوجل والتقييمات من 1.195 كرونة/شهر: نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
+[/some|sociale|facebook|instagram|tiktok|opslag|video|foto|drone|social|فيديو|انستغرام|تيك/i,{
+da:'Vi overtager jeres sociale medier 100 % – Facebook, Instagram og TikTok. Ingen binding, 0 kr. i opstart:\n• Start 795 kr./md. – 3 opslag + 3 stories om ugen\n• Vækst 1.495 kr./md. – 5 opslag/uge, daglige stories, 2 reels/uge, svar på kommentarer\n• Fuld kontrol 2.495 kr./md. – dagligt opslag, 4 reels/uge, svar på beskeder, optagedag hvert kvartal og annoncer\nFørste opslag inden for 7 dage.',
+en:'We take over your social media 100% – Facebook, Instagram and TikTok. No commitment, DKK 0 setup:\n• Start DKK 795/mo – 3 posts + 3 stories a week\n• Growth DKK 1,495/mo – 5 posts/week, daily stories, 2 reels/week, replies to comments\n• Full control DKK 2,495/mo – daily posts, 4 reels/week, replies to messages, quarterly filming day and ads',
+ar:'نتولى حساباتكم على وسائل التواصل بالكامل – بدون التزام:\n• البداية 795 كرونة/شهر – 3 منشورات أسبوعياً\n• النمو 1.495 كرونة/شهر – 5 منشورات و2 ريلز أسبوعياً\n• تحكم كامل 2.495 كرونة/شهر – منشور يومي والرد على الرسائل'},'some.html'],
+[/ai|chat|telefon|robot|assistent|phone|مساعد|هاتف/i,{
+da:'AI-assistent: chat og beskeder 1.195 kr./md., telefon 1.795 kr./md. inkl. 200 min., begge 2.395 kr./md. (opsætning 3.495 kr.). Den kender jeres priser og åbningstider, booker tider og siger altid, at den er en AI.',
+en:'AI assistant: chat and messages DKK 1,195/mo, phone DKK 1,795/mo incl. 200 min, both DKK 2,395/mo (setup DKK 3,495). It knows your prices and hours, books appointments and always says it is an AI.',
+ar:'المساعد الذكي: الدردشة 1.195 كرونة/شهر، الهاتف 1.795 كرونة/شهر مع 200 دقيقة، الاثنان 2.395 كرونة/شهر.'},'alt.html'],
+[/merch|visitkort|t-?shirt|hoodie|trøje|tryk|skilt|krus|kuglepen|print|طباعة|بطاقات/i,{
+da:'Tryk og merch er på vej – vi leder efter den rigtige samarbejdspartner til produktionen. Det bliver: visitkort, gavekort, NFC-anmeldelseskort, skilte, bannere, roll-ups, menukort, flyers, kuglepenne, krus, samt 1 t-shirt og 1 hoodie med jeres logo (vælg farve, bryst eller ryg, tryk eller broderi). Skriv dig op, så kontakter vi dig, når vi er klar.',
+en:'Print and merch is coming soon – we are looking for the right production partner. It will include: business cards, gift cards, NFC review cards, signs, banners, roll-ups, menus, flyers, pens, mugs, plus 1 t-shirt and 1 hoodie with your logo. Sign up and we will contact you when we are ready.',
+ar:'الطباعة والمنتجات قريباً – نبحث عن شريك إنتاج مناسب. ستشمل: بطاقات عمل، بطاقات هدايا، بطاقات NFC، لافتات، قوائم طعام، أقلام، أكواب، وتيشيرت وهودي بشعاركم.'},'merch.html'],
+[/binding|opsig|ejer|own|cancel|عقد|إلغاء/i,{
+da:'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Hjemmeside, domæne, profiler, billeder og video står i jeres navn fra dag ét – stopper I, tager I det hele med.',
+en:'Monthly packages run 12 months, then 1 month notice. Website, domain, profiles, photos and video are in your name from day one – if you stop, you keep everything.',
+ar:'الباقات الشهرية لمدة 12 شهراً ثم إشعار شهر واحد. كل شيء باسمكم من اليوم الأول.'},null],
+[/sprog|arab|kurd|engelsk|language|tyrk|لغة|عربي/i,{
+da:'Vi taler dansk, arabisk, engelsk og kurdisk, og siden findes også på tyrkisk. Hjemmesider kan laves på flere sprog.',
+en:'We speak Danish, Arabic, English and Kurdish, and the site is also in Turkish. Websites can be multilingual.',
+ar:'نتحدث الدنماركية والعربية والإنجليزية والكردية، والموقع متوفر أيضاً بالتركية.'},null]];
+var css='#wc-b{position:fixed;inset-inline-end:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:#24574a;color:#03130b;border:0;border-radius:999px;padding:13px 18px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}#wc-b i{width:9px;height:9px;border-radius:50%;background:#03130b;box-shadow:0 0 0 0 #03130b;animation:wcp 2s infinite}@keyframes wcp{70%{box-shadow:0 0 0 7px #03130b00}}'+
+'#wc{position:fixed;inset-inline-end:18px;bottom:18px;z-index:2147483001;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100svh - 36px));background:#08130e;color:#e8f2ed;border:1px solid #ffffff1f;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#wc.on{display:flex}'+
+'#wc header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0c1d15;border-bottom:1px solid #ffffff14}#wc header .av{width:38px;height:38px;border-radius:50%;background:#24574a;display:grid;place-items:center;font-weight:800;color:#03130b}#wc header b{display:block;font-size:15px}#wc header span{font-size:12px;color:#8fb3a2}#wc header button{margin-inline-start:auto;background:none;border:0;color:#e8f2ed;font-size:24px;cursor:pointer;line-height:1}'+
+'#wc .ms{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}#wc .m{max-width:86%;padding:10px 13px;border-radius:14px;white-space:pre-line;word-wrap:break-word}#wc .m.a{background:#12261c;border-start-start-radius:4px}#wc .m.u{background:#24574a;color:#03130b;align-self:flex-end;border-start-end-radius:4px}#wc .m a{color:#5fe0a3}'+
+'#wc .ch{display:flex;flex-wrap:wrap;gap:6px}#wc .ch button{background:transparent;border:1px solid #24574a88;color:#9ff0c8;border-radius:999px;padding:7px 12px;font:500 13px inherit;font-family:inherit;cursor:pointer}#wc .ch button:hover{background:#24574a22}#wc .ch button.on{background:#24574a;color:#03130b}'+
+'#wc form.in{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff14}#wc form.in input{flex:1;min-width:0;background:#0c1d15;border:1px solid #ffffff1f;color:#e8f2ed;border-radius:12px;padding:11px 12px;font:15px inherit;font-family:inherit}#wc form.in button,#wc .go{background:#24574a;color:#03130b;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer;font-family:inherit}'+
+'#wc .bf{display:grid;gap:8px;width:100%}#wc .bf input{background:#0c1d15;border:1px solid #ffffff1f;color:#e8f2ed;border-radius:10px;padding:10px 12px;font:15px inherit;font-family:inherit}#wc .go{padding:11px 16px;text-decoration:none;display:inline-block;text-align:center}#wc .go.o{background:transparent;border:1px solid #24574a;color:#9ff0c8}'+
+'@media(max-width:520px){#wc{inset:auto 0 0 0;width:100%;height:88svh;border-radius:20px 20px 0 0}#wc-b{bottom:14px;inset-inline-end:14px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var fab=document.querySelector('.wx-fab');
+var btn=document.createElement('button');btn.id='wc-b';btn.type='button';btn.innerHTML='<i></i><span></span>';
+var box=document.createElement('div');box.id='wc';box.setAttribute('role','dialog');box.setAttribute('aria-modal','false');
+box.innerHTML='<header><div class="av">W</div><div><b></b><span></span></div><button type="button" aria-label="Luk">×</button></header><div class="ms" aria-live="polite"></div><form class="in"><input autocomplete="off" maxlength="400"><button type="submit"></button></form>';
+document.body.appendChild(box);
+if(fab){fab.addEventListener('click',function(e){e.preventDefault();open()});}else document.body.appendChild(btn);
+var ms=box.querySelector('.ms'),inp=box.querySelector('form.in input'),log=[],started=false,lang=L();
+function t(){return T[L()]}
+function paint(){var x=t();btn.querySelector('span').textContent=x.open;box.querySelector('header b').textContent=x.title;box.querySelector('header span').textContent=x.sub;inp.placeholder=x.ph;box.querySelector('form.in button').textContent=x.send;box.dir=L()==='ar'?'rtl':'ltr'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(who,html,raw){var d=document.createElement('div');d.className='m '+who;d.innerHTML=html;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;log.push((who==='u'?'Kunde: ':'Wasla: ')+(raw||d.textContent));return d}
+function chips(list,fn){var d=document.createElement('div');d.className='ch';list.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){fn(i,c,b)};d.appendChild(b)});ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
+function menu(){chips(t().chips,function(i,c){add('u',esc(c),c);route(i)})}
+function route(i){if(i===4)return book();if(i===5)return human();var k=[0,1,2,3][i];answer(KB[k])}
+function answer(k){var x=k[1][L()]||k[1].da;var h=esc(x);if(k[2])h+='<br><a href="'+k[2]+'">→ '+({da:'Læs mere',en:'Read more',ar:'اقرأ المزيد'})[L()]+'</a>';setTimeout(function(){add('a',h,x);menu()},350)}
+function human(){var x=t();var txt=encodeURIComponent('Hej Wasla!\n'+log.slice(-8).join('\n'));setTimeout(function(){var d=add('a',esc(x.human),x.human);d.insertAdjacentHTML('beforeend','<div class="ch" style="margin-top:8px"><a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+txt+'">'+x.wa+'</a><a class="go o" href="tel:+'+WA+'">'+x.call+'</a></div>')},300)}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function holiday(d){var md=(d.getMonth()+1)+'-'+d.getDate();if(['12-24','12-25','12-26','12-31','1-1','6-5'].indexOf(md)>-1)return true;var e=easter(d.getFullYear()),diff=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-e)/864e5);return [-3,-2,0,1,39,49,50].indexOf(diff)>-1}
+function book(){var x=t(),days=[],d=new Date();while(days.length<8){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6&&!holiday(d))days.push(new Date(d))}
+ setTimeout(function(){add('a',esc(x.bookq),x.bookq);var cd=chips(days.map(function(dd){return x.days[dd.getDay()]+' '+dd.getDate()+'/'+(dd.getMonth()+1)}),function(i,lab,b){[].forEach.call(cd.children,function(c){c.classList.remove('on')});b.classList.add('on');pickTime(days[i],lab)})},300)}
+var tchips=null;
+function pickTime(day,lab){var x=t();if(tchips){tchips.previousSibling&&tchips.previousSibling.remove();tchips.remove()}add('a',esc(x.timeq),x.timeq);
+ var S=['10:00','11:00','13:00','14:00','15:00','16:00'];tchips=chips(S,function(i,tm,b){[].forEach.call(tchips.children,function(c){c.classList.remove('on')});b.classList.add('on');form(lab+' '+x.at+' '+tm)})}
+var bfEl=null;
+function form(when){var x=t();if(bfEl)bfEl.remove();bfEl=add('a','<div>'+esc(x.nameq)+'</div><form class="bf"><input required name="n" placeholder="'+x.name+'" autocomplete="name"><input required name="p" type="tel" placeholder="'+x.tel+'" autocomplete="tel"><input name="f" placeholder="'+x.firm+'" autocomplete="organization"><button class="go" type="submit">'+x.confirm+' · '+esc(when)+'</button><small style="opacity:.7">'+({da:'Vi bruger kun oplysningerne til at kontakte dig.',en:'We only use this to contact you.',ar:'نستخدم بياناتك فقط للتواصل معك.'})[L()]+' <a href="privatliv.html">'+({da:'Privatlivspolitik',en:'Privacy',ar:'الخصوصية'})[L()]+'</a></small></form>',x.nameq);
+ bfEl.querySelector('form').onsubmit=function(e){e.preventDefault();var f=e.target,b=f.querySelector('button');b.disabled=true;
+  var msg='MØDEBOOKING via chat\nTid: '+when+'\nNavn: '+f.n.value+'\nTelefon: '+f.p.value+'\nVirksomhed: '+(f.f.value||'-')+'\nSprog: '+L()+'\nSide: '+location.pathname+'\n\nSamtale:\n'+log.join('\n');
+  sentLen=log.length;var lead={type:'booking',navn:f.n.value,telefon:f.p.value,virksomhed:f.f.value,booking:when,samtale:log.join('\n')};
+  (window.WaslaLead?WaslaLead.send(lead):send(msg).then(function(){return{confirmed:false}})).then(function(r){f.remove();add('a',esc(x.booked(when)),x.booked(when));if(window.wTrack)wTrack('booking_complete',{method:'chat',confirmed:!!r.confirmed});if(!r.confirmed)human()},function(){sentLen=0;b.disabled=false;add('a',esc(x.err),x.err);human()})}}
+function send(msg){var fd=new URLSearchParams();fd.append(FIELD,msg);return fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}
+function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|whatsapp|human|شخص|واتساب/i.test(q))return human();
+ for(var i=0;i<KB.length;i++){if(KB[i][0].test(q)){hit=KB[i];break}}
+ if(hit)return answer(hit);var x=t();setTimeout(function(){add('a',esc(x.fallback),x.fallback);chips([x.chips[4],x.chips[5]],function(i){add('u',esc([x.chips[4],x.chips[5]][i]),'');i?human():book()})},350)}
+box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q);idle()};
+/* Samtalen sendes til Ali, når chatten lukkes, eller efter 2 minutter uden ny besked. */
+var sentLen=0,idleT=null;function idle(){clearTimeout(idleT);idleT=setTimeout(flush,120000)}
+function flush(){clearTimeout(idleT);if(log.length<=sentLen||!log.some(function(l){return l.indexOf('Kunde: ')===0}))return;var lead={type:'chat',samtale:log.join('\n')};sentLen=log.length;if(window.WaslaLead)WaslaLead.send(lead).catch(function(){sentLen=0});else send('CHAT\n'+lead.samtale)}
+window.addEventListener('pagehide',flush);
+function open(mode){if(window.wTrack&&!box.classList.contains('on'))wTrack('chat_open',{mode:mode||'menu'});paint();box.classList.add('on');btn.style.display='none';if(!started||lang!==L()){started=true;lang=L();ms.innerHTML='';log=[];add('a',esc(t().hi),t().hi);if(mode==='book')book();else menu()}else if(mode==='book')book();setTimeout(function(){inp.focus({preventScroll:true})},50)}
+function close(){flush();box.classList.remove('on');if(!fab)btn.style.display=''}
+btn.onclick=function(){open()};box.querySelector('header button').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wchat]');if(a){e.preventDefault();open(a.getAttribute('data-wchat'))}});
+paint();window.WaslaChat={open:open};
+})();

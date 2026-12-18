@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villa Solhav – boligside som film | Wasla</title>
+<meta name="description" content="Scroll dig fra udsigten, forbi poolen og ind i suiten. En boligside der føles som en film – demo til ejendomsmæglere fra Wasla.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="canonical" href="https://wasla.dk/cases/bolig.html">
+<meta property="og:title" content="Villa Solhav – boligside som film">
+<meta property="og:description" content="Scroll dig fra udsigten, forbi poolen og ind i suiten. En boligside der føles som en film – demo fra Wasla.">
+<meta property="og:url" content="https://wasla.dk/cases/bolig.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/media/villa/ude-1200.webp">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap"></noscript>
+<link rel="preload" as="image" href="/media/villa/ude-1920.webp" imagesrcset="/media/villa/ude-1200.webp 1200w, /media/villa/ude-1920.webp 1920w" imagesizes="100vw">
+<style>
+:root{--bg:#0d0b09;--ink:#f4efe7;--mute:rgba(244,239,231,.72);--line:rgba(244,239,231,.22);--glass:rgba(22,18,14,.38);--gold:#d9b98a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+
+/* top bar */
+#bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3vw,38px) 18px;pointer-events:none}
+#bar>*{pointer-events:auto}
+.logo{text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.pill{transition:opacity .4s}.pill.off{opacity:0;pointer-events:none}
+.pill button{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--mute);transition:color .4s}
+.pill button i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;transition:transform .4s,opacity .4s,background .4s}
+.pill button.on{color:var(--ink)}
+.pill button.on i{opacity:1;transform:scale(1.5);background:var(--gold)}
+.pill s{display:block;width:22px;height:1px;background:var(--line);text-decoration:none;position:relative;overflow:hidden}
+.pill s b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.rt{display:flex;align-items:center;gap:10px}
+.cta{padding:11px 18px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;white-space:nowrap;text-decoration:none;transition:background .3s,color .3s}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--bg)}
+.vbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.vbtn span{display:block;width:14px;height:1px;background:var(--ink);box-shadow:0 4px 0 var(--ink)}
+
+/* film */
+#film{position:relative;height:calc(var(--n,4) * 170vh + 60vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;will-change:transform,opacity;opacity:0}
+.shot:first-child{opacity:1}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.55) 100%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.35))}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.txt{text-shadow:0 2px 24px rgba(0,0,0,.45);position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(64px,13vh,140px);opacity:0;will-change:transform,opacity;pointer-events:none}
+.txt .cap{color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.txt .cap:before{content:"";width:28px;height:1px;background:currentColor}
+.txt h2{font-weight:200;font-size:clamp(44px,8.2vw,124px);line-height:.95;letter-spacing:-.035em}
+.txt p{margin-top:16px;font-size:clamp(14px,1.25vw,17px);font-weight:300;color:var(--mute);max-width:34ch;line-height:1.55}
+.side{text-shadow:0 1px 14px rgba(0,0,0,.65);position:absolute;left:clamp(20px,5vw,72px);top:26vh;max-width:30ch;font-size:13.5px;line-height:1.6;font-weight:300;color:var(--ink);opacity:0;will-change:opacity,transform}
+.side:before{content:"";display:block;width:30px;height:1px;background:var(--ink);margin-bottom:16px;opacity:.7}
+.intro{text-shadow:0 2px 30px rgba(0,0,0,.4);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;will-change:opacity,transform}
+.intro .cap{color:var(--gold);margin-bottom:22px}
+.intro h1{font-weight:200;font-size:clamp(52px,11vw,170px);line-height:.9;letter-spacing:-.045em}
+.intro p{margin-top:22px;font-weight:300;color:var(--mute);font-size:clamp(14px,1.3vw,18px)}
+.hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.hint i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.count{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(64px,13vh,140px);font-size:11px;letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink);font-weight:500}
+.tag{position:absolute;right:clamp(16px,3vw,38px);bottom:calc(18px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-decoration:none;opacity:.8}
+
+/* after film */
+main{position:relative;z-index:2;background:var(--bg)}
+.sec{padding:clamp(80px,12vw,150px) clamp(20px,5vw,72px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{color:var(--gold);margin-bottom:22px}
+.big{font-weight:200;font-size:clamp(36px,5.4vw,76px);line-height:1;letter-spacing:-.03em}
+.lead{margin-top:22px;max-width:52ch;font-weight:300;color:var(--mute);font-size:clamp(15px,1.4vw,18px);line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:64px}
+.facts div{padding:26px 18px 0 0}
+.facts b{display:block;font-weight:200;font-size:clamp(32px,4vw,54px);letter-spacing:-.03em}
+.facts span{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:start}
+form{display:grid;gap:14px}
+label{display:grid;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+input,select{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;border-radius:0;outline:none;transition:border-color .3s}
+input:focus,select:focus{border-color:var(--gold)}
+select option{color:#111}
+.send{margin-top:14px;justify-self:start;padding:16px 26px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.send:hover{background:var(--gold)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5}
+.ok{display:none;padding:18px 0;font-size:15px;line-height:1.6}
+.wasla{border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.steps i{font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.22em}
+.steps b{display:block;margin:14px 0 8px;font-weight:400;font-size:19px}
+.steps p{color:var(--mute);font-weight:300;line-height:1.6;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.btns a{text-decoration:none}
+.ghost{padding:16px 24px;border-radius:99px;border:1px solid var(--line);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:border-color .3s}
+.ghost:hover{border-color:var(--ink)}
+footer{padding:34px clamp(20px,5vw,72px) calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
+footer a{text-decoration:none}
+
+/* menu */
+#vsheet{position:fixed;inset:0;z-index:40;background:rgba(10,8,6,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#vsheet.on{opacity:1;visibility:visible}
+#vsheet a,#vsheet button.lnk{display:block;text-align:left;text-decoration:none;font-weight:200;font-size:clamp(34px,6vw,68px);letter-spacing:-.03em;line-height:1.25;color:var(--ink);opacity:.82}
+#vsheet a:hover,#vsheet button.lnk:hover{opacity:1;color:var(--gold)}
+#vsheet .x{position:absolute;top:calc(18px + env(safe-area-inset-top));right:clamp(16px,3vw,38px)}
+#vsheet .x span{transform:rotate(45deg);box-shadow:none;position:relative}
+#vsheet .x span:after{content:"";position:absolute;inset:0;background:var(--ink);transform:rotate(90deg)}
+#vsheet small{margin-top:40px;color:var(--mute);font-size:13px}
+
+@media (max-width:820px){
+  .pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+  .pill button{padding:6px 7px;font-size:9.5px;letter-spacing:.14em}
+  .pill s{width:10px}
+  .cta{padding:10px 14px;font-size:9.5px}
+  .logo{font-size:11px;letter-spacing:.32em}
+  .txt{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .count,.tag{display:none}
+  .side{top:auto;bottom:calc(92px + env(safe-area-inset-bottom) + 32vh);font-size:13px;max-width:26ch}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div{padding-bottom:22px}
+  .duo,.steps{grid-template-columns:1fr}
+  .hint{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){.cta{display:none}}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}}
+</style>
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Villa Solhav – boligside som film | Wasla", "description": "Scroll dig fra udsigten, forbi poolen og ind i suiten. En boligside der føles som en film – demo til ejendomsmæglere fra Wasla.", "url": "https://wasla.dk/cases/bolig.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Villa Solhav", "item": "https://wasla.dk/cases/bolig.html"}]}]</script>
+</head>
+<body>
+
+<header id="bar">
+  <a class="logo" href="#top" aria-label="Villa Solhav, til toppen">Solhav</a>
+  <nav class="pill" aria-label="Rum i boligen">
+    <button type="button" data-go="0" class="on"><i></i>Ude</button><s><b></b></s>
+    <button type="button" data-go="1"><i></i>Pool</button><s><b></b></s>
+    <button type="button" data-go="2"><i></i>Stue</button><s><b></b></s>
+    <button type="button" data-go="3"><i></i>Suite</button>
+  </nav>
+  <div class="rt">
+    <a class="cta" href="#book">Book fremvisning</a>
+    <button class="vbtn" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="vsheet" id="vbtn"><span></span></button>
+  </div>
+</header>
+
+<section id="film" aria-label="Rundvisning i Villa Solhav">
+  <div class="stage" id="top">
+    <div class="shot" data-o="62% 55%"><img src="/media/villa/ude-1920.webp" srcset="/media/villa/ude-1200.webp 1200w, /media/villa/ude-1920.webp 1920w" sizes="100vw" alt="Villa Solhav ved solnedgang med infinity pool og havudsigt" fetchpriority="high"></div>
+    <div class="shot" data-o="38% 70%"><img src="/media/villa/pool-1920.webp" srcset="/media/villa/pool-1200.webp 1200w, /media/villa/pool-1920.webp 1920w" sizes="100vw" alt="Infinity pool i skumringen med udsigt over bugten" loading="lazy" decoding="async"></div>
+    <div class="shot" data-o="70% 62%"><img src="/media/villa/stue-1920.webp" srcset="/media/villa/stue-1200.webp 1200w, /media/villa/stue-1920.webp 1920w" sizes="100vw" alt="Stue med dobbelt loftshøjde, lounge-sofa og glasfacade mod havet" loading="lazy" decoding="async"></div>
+    <div class="shot" data-o="30% 66%"><img src="/media/villa/suite-1920.webp" srcset="/media/villa/suite-1200.webp 1200w, /media/villa/suite-1920.webp 1920w" sizes="100vw" alt="Master suite med spabad foran panoramavindue og havudsigt" loading="lazy" decoding="async"></div>
+    <div class="shade"></div>
+    <div class="grain"></div>
+
+    <div class="intro" id="intro">
+      <p class="cap">Middelhavskysten · Eksempelbolig</p>
+      <h1>Villa Solhav</h1>
+      <p>Seks værelser. Én udsigt, du aldrig bliver træt af.</p>
+    </div>
+
+    <div class="side" data-s="0">Bygget ind i skrænten, vendt mod vest. Hver aften ender solen direkte i jeres pool.</div>
+    <div class="txt" data-s="0"><p class="cap">01 · Ude</p><h2>Villaen</h2><p>Hvidt, roligt og helt privat – med havet som nærmeste nabo.</p></div>
+
+    <div class="side" data-s="1">16 meter infinity pool i grøn glasmosaik. Kanten forsvinder ud i bugten.</div>
+    <div class="txt" data-s="1"><p class="cap">02 · Pool</p><h2>Poolterrassen</h2><p>Når lyset går, tænder poolen. Lige der begynder aftenen.</p></div>
+
+    <div class="side" data-s="2">Dobbelt loftshøjde. Marmor under fødderne, egetræ langs vinduerne og havet i hver eneste rude.</div>
+    <div class="txt" data-s="2"><p class="cap">03 · Stue</p><h2>Stuen</h2><p>Plads til hele familien – og stadig stille nok til en bog.</p></div>
+
+    <div class="side" data-s="3">Spabad foran panoramavinduet. Sengen vender mod solopgangen.</div>
+    <div class="txt" data-s="3"><p class="cap">04 · Suite</p><h2>Master suiten</h2><p>Vågn op til havet. Fald i søvn til det.</p></div>
+
+    <div class="hint" id="hint"><span class="cap">Scroll</span><i></i></div>
+    <div class="count" aria-hidden="true"><b id="num">01</b> / 04</div>
+    <a class="tag" href="/cases/maegler.html">Demo af Wasla · alle 3 eksempler</a>
+  </div>
+</section>
+
+<main>
+  <section class="sec" id="fakta">
+    <div class="wrap">
+      <p class="cap kick">Fakta</p>
+      <h2 class="big">Et hjem bygget<br>omkring udsigten.</h2>
+      <p class="lead">Villa Solhav ligger højt over bugten med fri udsigt mod vest. Alle opholdsrum vender ud mod havet, og terrassen løber hele vejen langs huset.</p>
+      <div class="facts">
+        <div><b>410 m²</b><span>Boligareal</span></div>
+        <div><b>6</b><span>Værelser, heraf 4 soveværelser</span></div>
+        <div><b>16 m</b><span>Infinity pool</span></div>
+        <div><b>1.200 m²</b><span>Grund med terrasser</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book" style="padding-top:0">
+    <div class="wrap duo">
+      <div>
+        <p class="cap kick">Fremvisning</p>
+        <h2 class="big">Se den<br>med egne øjne.</h2>
+        <p class="lead">Vælg et tidspunkt, så ringer mægleren dig op og bekræfter fremvisningen.</p>
+      </div>
+      <div>
+        <form id="bookForm" novalidate>
+          <label>Navn<input id="bName" required autocomplete="name"></label>
+          <label>Telefon<input id="bTel" required inputmode="tel" autocomplete="tel"></label>
+          <label>Tidspunkt<select id="bTime"><option>Lørdag kl. 11–12</option><option>Søndag kl. 13–14 (åbent hus)</option><option>Hverdag efter kl. 17</option><option>Ring mig op</option></select></label>
+          <button class="send" type="submit">Book fremvisning</button>
+          <p class="note">Dette er en demo. Intet bliver sendt.</p>
+        </form>
+        <p class="ok" id="ok" role="status">Tak. I den rigtige version går din forespørgsel direkte til mægleren, som ringer dig op.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wasla">
+    <div class="wrap">
+      <p class="cap kick">Til ejendomsmæglere</p>
+      <h2 class="big">Vil I vise jeres<br>boliger sådan her?</h2>
+      <p class="lead">Wasla bygger boligsider, der føles som en film. Køberne scroller sig fra vejen ind i soveværelset – og booker fremvisning, mens de stadig er forelskede.</p>
+      <div class="steps">
+        <div><i>01</i><b>I sender fotos</b><p>Vi bruger fotos og plantegning fra jeres salgsopstilling. Skal vi selv fotografere, giver vi en pris oveni.</p></div>
+        <div><i>02</i><b>Vi bygger filmen</b><p>Rum for rum, med tekster, fakta og jeres logo. Virker på mobil og computer.</p></div>
+        <div><i>03</i><b>I deler linket</b><p>På jeres hjemmeside, Boligsiden og sociale medier. Køberne booker direkte.</p></div>
+      </div>
+      <div class="btns">
+        <a class="send" href="tel:+4560484470">Ring til Ali · 60 48 44 70</a>
+        <a class="ghost" href="/cases/maegler.html">Se alle 3 eksempler</a>
+        <a class="ghost" href="https://wasla.dk/">Til wasla.dk</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Villa Solhav er en fiktiv eksempelbolig. Fotos: Pexels.</span>
+  <a href="https://wasla.dk/">Lavet af Wasla</a>
+</footer>
+
+<div id="vsheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="vbtn x" type="button" aria-label="Luk menu" id="close"><span></span></button>
+  <button class="lnk" type="button" data-go="0">Ude</button>
+  <button class="lnk" type="button" data-go="1">Pool</button>
+  <button class="lnk" type="button" data-go="2">Stue</button>
+  <button class="lnk" type="button" data-go="3">Suite</button>
+  <a href="#fakta">Fakta</a>
+  <a href="#book">Book fremvisning</a>
+  <a href="/cases/maegler.html">Alle 3 eksempler</a>
+  <small>Demo af Wasla · <a href="https://wasla.dk/" style="font-size:inherit;display:inline">wasla.dk</a></small>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const film=$('#film'),shots=$$('.shot'),txts=$$('.txt'),sides=$$('.side'),btns=$$('.pill button'),bars=$$('.pill s b'),intro=$('#intro'),hint=$('#hint'),num=$('#num');
+const N=shots.length;film.style.setProperty('--n',N);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mix=(a,b,t)=>a+(b-a)*t;
+shots.forEach(s=>{s.style.transformOrigin=s.dataset.o||'50% 50%'});
+let target=0,cur=0,active=-1,raf=0;
+const XF=.3; // del af hver scene der bruges paa overgang
+function prog(){const r=film.getBoundingClientRect(),h=r.height-innerHeight;return h>0?cl(-r.top/h)*(N-1+.55):0}
+function render(p){
+  // p: 0..N-.45  (scene i fylder [i, i+1))
+  for(let i=0;i<N;i++){
+    const t=p-i, s=shots[i];
+    let o=1,sc,blur=0;
+    if(i>0){o=cl((t+XF)/XF)}
+    const enter=ease(cl((t+XF)/XF));
+    sc=i>0?mix(1.28,1.08,enter):1.08;
+    if(t>0)sc+=ease(cl(t/1.1))*.2;
+    if(reduce)sc=1.04;
+    if(i>0&&o<1&&!reduce)blur=(1-o)*7;
+    s.style.opacity=o;
+    s.style.transform=`scale(${sc.toFixed(4)})`;
+    s.style.filter=blur>.3?`blur(${blur.toFixed(1)}px)`:'none';
+    s.style.visibility=(o<=0||p>i+1.2+XF&&i<N-1)?'hidden':'visible';
+    // tekst
+    const ti=t-(i===0?.18:.02);
+    const a=cl(ti/.22)*(i===N-1?1:cl((.78-ti)/.18));
+    const tx=txts[i];tx.style.opacity=a;tx.style.transform=`translateY(${((1-a)*30).toFixed(1)}px)`;
+    const sd=sides[i],b=cl((ti-.12)/.2)*(i===N-1?1:cl((.7-ti)/.16));sd.style.opacity=b;sd.style.transform=`translateY(${((1-b)*16).toFixed(1)}px)`;
+  }
+  const io=1-cl(p/.16);intro.style.opacity=io;intro.style.transform=`translateY(${(-p*90).toFixed(1)}px) scale(${(1+p*.15).toFixed(3)})`;intro.style.visibility=io<=0?'hidden':'visible';
+  hint.style.opacity=io;
+  const a=Math.min(N-1,Math.max(0,Math.round(p-.15)));
+  if(a!==active){active=a;btns.forEach((b,k)=>b.classList.toggle('on',k===a));num.textContent=String(a+1).padStart(2,'0')}
+  bars.forEach((b,k)=>{b.style.transform=`scaleX(${cl(p-k-.15).toFixed(3)})`});
+}
+function loop(){cur+=(target-cur)*(reduce?1:.085);if(Math.abs(target-cur)<.0005)cur=target;render(cur);raf=Math.abs(target-cur)>0?requestAnimationFrame(loop):0}
+function onScroll(){target=prog();document.querySelector('.pill').classList.toggle('off',film.getBoundingClientRect().bottom<innerHeight*.6);if(!raf)raf=requestAnimationFrame(loop)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+function go(i){const r=film.getBoundingClientRect(),h=r.height-innerHeight,y=scrollY+r.top+h*((i+.2)/(N-1+.55));scrollTo({top:i===0?0:y,behavior:reduce?'auto':'smooth'})}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{closeMenu();go(+b.dataset.go)}));
+// menu
+const menu=$('#vsheet'),vbtn=$('#vbtn');
+function openMenu(){menu.classList.add('on');vbtn.setAttribute('aria-expanded','true');$('#close').focus()}
+function closeMenu(){if(!menu.classList.contains('on'))return;menu.classList.remove('on');vbtn.setAttribute('aria-expanded','false');vbtn.focus()}
+vbtn.addEventListener('click',openMenu);$('#close').addEventListener('click',closeMenu);
+menu.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+// form (demo)
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!$('#bName').value.trim()||!$('#bTel').value.trim()){(!$('#bName').value.trim()?$('#bName'):$('#bTel')).focus();return}f.style.display='none';$('#ok').style.display='block'});
+// forudindlaes resten af billederne naar foerste er vist
+addEventListener('load',()=>shots.forEach(s=>{const im=s.querySelector('img');im.loading='eager'}));
+target=cur=prog();render(cur);
+})();
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

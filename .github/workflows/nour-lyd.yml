@@ -1,0 +1,22 @@
+name: Nour lyd
+on:
+  push:
+    paths: ['cases/nour-lyd/tekster.json', 'tools/nour_lyd.py', '.github/workflows/nour-lyd.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lyd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -U edge-tts
+      - run: python -u tools/nour_lyd.py
+        timeout-minutes: 15
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          git add cases/nour-lyd
+          git diff --cached --quiet || (git commit -m "Nour: lydfiler (naturlige stemmer)" && git pull --rebase -q && git push)

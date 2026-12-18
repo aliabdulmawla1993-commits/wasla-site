@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla Bolig – 3D fremvisning</title>
+<meta name="description" content="Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.">
+<meta name="claude:search" content="Interaktiv 3D-fremvisning af en lejlighed til ejendomsmæglere: se boligen som dukkehus ovenfra, tryk på et punkt og gå rundt i rummene som i Street View, med plantegning der viser hvor du står og hvilken vej du kigger. Mørk aftenstemning med glaspaneler, boligdata, rumliste og knap til at booke fremvisning. Svarer til en Matterport-lignende virtual tour eller 360-boligfremvisning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a0f;--ink:#f4f5f7;--mute:#9aa3b2;--glass:rgba(12,16,23,.74);--line:rgba(255,255,255,.1);--acc:#ff5a3c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 'Inter Tight',system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,circle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:18px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;background:rgba(255,255,255,.08)}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.acc{background:var(--acc);color:#fff}.btn.acc:hover{filter:brightness(1.08)}
+</style>
+<link rel="canonical" href="https://wasla.dk/cases/bolig-3d.html">
+<meta property="og:title" content="Wasla Bolig – 3D fremvisning">
+<meta property="og:description" content="Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.">
+<meta property="og:url" content="https://wasla.dk/cases/bolig-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="da_DK">
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Bolig – 3D fremvisning", "description": "Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.", "url": "https://wasla.dk/cases/bolig-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Bolig", "item": "https://wasla.dk/cases/bolig-3d.html"}]}]</script>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:fixed;inset:0;z-index:30;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s}
+#load.gone{opacity:0;pointer-events:none}
+#load svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA%3C/text%3E%3C/svg%3E")}
+#top{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;z-index:4}
+#top b{font-size:18px;font-weight:800;letter-spacing:.04em}
+#top span{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--mute)}
+#top i{font-style:normal;font-size:12px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:9px 16px;border-radius:14px;font-size:13px;font-weight:700;color:var(--mute);z-index:3;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:#fff;color:#0b0d12;font-size:13px;font-weight:700;padding:6px 10px;border-radius:9px;display:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:#fff;color:#0b0d12;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;transition:transform .3s;z-index:40;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+.rl{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff;background:rgba(7,10,15,.7);padding:6px 11px;border-radius:9px;white-space:nowrap;transition:opacity .3s,background .2s;pointer-events:auto;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
+.rl:hover{background:#ff5a3c}
+#labels.off .rl{pointer-events:none}
+#infobtn{display:none;position:fixed;right:12px;top:14px;z-index:4}
+@media (max-width:860px){#hint{top:70px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 24px)}#infobtn{display:block}#top i{display:none}}
+</style>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="load"><svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3"/></svg><span>Indlæser bolig…</span></div>
+<div id="wm"></div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-boligfremvisning – demo fra Wasla</h1>
+<a id="top" class="glass" href="/cases/maegler.html" title="Se alle 3 bolig-eksempler" style="color:inherit;text-decoration:none">
+  <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
+  <b>WASLA</b><i>← Alle 3 eksempler</i>
+</a>
+<p id="hint" class="glass">Tryk på en orange prik for at gå ind i boligen</p>
+<button id="infobtn" class="glass btn" type="button">Bolig &amp; plan</button>
+<div id="tip"></div>
+<div id="toast" role="status"></div>
+
+<style>
+#side{position:fixed;right:14px;top:14px;width:340px;max-height:calc(100% - 124px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:18px;z-index:4}
+.price{font-size:30px;font-weight:800;line-height:1.05}
+.addr{font-size:14px;color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.stats div{background:rgba(255,255,255,.05);border-radius:10px;padding:8px 6px;text-align:center}
+.stats b{display:block;font-size:16px}.stats small{font-size:11px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);opacity:.8;margin-top:8px}
+.lab{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+#plan{width:100%;height:auto;display:block}
+#plan rect{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.4);stroke-width:.06}
+#plan rect.on{fill:rgba(255,90,60,.16)}
+#plan text{font-size:.36px;fill:#9aa3b2;font-weight:700;pointer-events:none}
+#plan circle{cursor:pointer}
+.rooms{display:grid;gap:4px}
+.room{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-align:left;border:1px solid transparent}
+.room:hover{background:rgba(255,255,255,.05)}
+.room.on{border-color:rgba(255,90,60,.6);background:rgba(255,90,60,.1)}
+.room small{color:var(--mute);font-size:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border-radius:12px;padding:3px}
+.seg button{min-height:40px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button.on{background:#fff;color:#0b0d12}
+#closeSide{display:none}
+@media (max-width:860px){
+  #side{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:72%;transform:translateY(110%);transition:transform .35s;z-index:12}
+  #side.open{transform:none}
+  #closeSide{display:block}
+}
+</style>
+<aside id="side" class="glass" aria-label="Boligoplysninger">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+      <div><p class="price">3.295.000 kr.</p><p class="addr">Eksempelvej 12, 2. th. · 2800 Kgs. Lyngby</p></div>
+      <button id="closeSide" class="btn" type="button" aria-label="Luk">✕</button>
+    </div>
+    <div class="stats">
+      <div><b id="m2"></b><small>m²</small></div>
+      <div><b>3</b><small>værelser</small></div>
+      <div><b>1964</b><small>opført</small></div>
+      <div><b>C</b><small>energi</small></div>
+    </div>
+    <p class="note">Eksempelbolig med fiktive data – demo af Wasla Bolig</p>
+  </div>
+  <div>
+    <p class="lab"><span>Plantegning</span><span>tryk for at gå derhen</span></p>
+    <svg id="plan" viewBox="-.4 -.4 12.8 8.8" role="img" aria-label="Plantegning med punkter man kan gå til"></svg>
+  </div>
+  <div>
+    <p class="lab"><span>Visning</span></p>
+    <div class="seg"><button id="mDoll" class="on" type="button">Dukkehus</button><button id="mWalk" type="button">Gå rundt</button></div>
+  </div>
+  <div>
+    <p class="lab"><span>Rum</span><span id="cnt"></span></p>
+    <div class="rooms" id="rooms"></div>
+  </div>
+  <button class="btn" id="forBroker" type="button">Til ejendomsmæglere – sådan virker det</button>
+</aside>
+
+<style>
+#bar{position:fixed;left:16px;right:370px;bottom:16px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;min-height:72px;z-index:4;flex-wrap:wrap}
+#where{flex:1;min-width:160px}
+#where small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+#where b{font-size:19px;font-weight:800}
+#where p{font-size:13px;color:var(--mute)}
+#nav{display:flex;gap:4px}
+#nav button{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav[hidden]{display:none}
+#chips{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;order:-1}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;min-height:42px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.1)}
+#chips button:hover{background:rgba(255,255,255,.16)}
+#chips button.on{background:#ff5a3c;border-color:#ff5a3c;color:#fff}
+.acts{display:flex;gap:8px}
+@media (max-width:860px){#bar{right:16px;left:10px;right:10px;bottom:10px;padding:10px 12px}#where p{display:none}}
+</style>
+<div id="bar" class="glass">
+  <div id="chips" role="toolbar" aria-label="Gå til rum"></div>
+  <div id="where"><small id="wl">Oversigt</small><b id="wn">Hele boligen</b><p id="wd">Træk for at dreje · scroll for zoom</p></div>
+  <div id="nav" hidden>
+    <button id="nL" type="button" aria-label="Drej til venstre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 5 5"/></svg></button>
+    <button id="nF" type="button" aria-label="Gå frem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
+    <button id="nB" type="button" aria-label="Gå tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
+    <button id="nR" type="button" aria-label="Drej til højre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 7 5 5-5 5M20 12H9a5 5 0 0 0-5 5"/></svg></button>
+    <button id="nO" type="button" aria-label="Tilbage til dukkehus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/></svg></button>
+  </div>
+  <div class="acts">
+    <button class="btn" id="share" type="button">Del</button>
+    <button class="btn acc" id="book" type="button">Book fremvisning</button>
+  </div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(3,5,8,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.card{width:min(460px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:90%;overflow-y:auto}
+.card h2{font-size:22px;font-weight:800}
+.card p{color:var(--mute)}
+.card label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mute)}
+.card input,.card select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:0 12px;font-size:16px}
+.card select option{color:#0b0d12}
+.steps{display:grid;gap:10px}
+.steps div{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}.steps span{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+</style>
+<div class="modal" id="mBook" role="dialog" aria-modal="true" aria-labelledby="bkT">
+  <form class="card glass" id="bookForm">
+    <h2 id="bkT">Book fremvisning</h2>
+    <p>Eksempelvej 12, 2. th. – vælg et tidspunkt, så kontakter mægleren dig.</p>
+    <label>Navn<input id="bName" required autocomplete="name"></label>
+    <label>Telefon<input id="bTel" required inputmode="tel" autocomplete="tel"></label>
+    <label>Tidspunkt<select id="bTime"><option>Søndag kl. 13–14 (åbent hus)</option><option>Mandag kl. 17–18</option><option>Onsdag kl. 16–17</option><option>Ring mig op</option></select></label>
+    <div class="row"><button class="btn" type="button" data-close>Annullér</button><button class="btn acc" type="submit">Send forespørgsel</button></div>
+  </form>
+</div>
+<div class="modal" id="mInfo" role="dialog" aria-modal="true" aria-labelledby="inT">
+  <div class="card glass">
+    <h2 id="inT">Wasla Bolig – til ejendomsmæglere</h2>
+    <p>Lad køberne gå rundt i boligen hjemmefra, før de booker fremvisning.</p>
+    <div class="steps">
+      <div><i>1</i><p><b>I sender plantegning og fotos</b><span>Vi bruger materialet fra jeres salgsopstilling. Skal vi selv fotografere, giver vi en pris oveni.</span></p></div>
+      <div><i>2</i><p><b>Vi bygger turen</b><span>Dukkehus, gå-rundt-visning, plantegning og jeres logo – klar på få dage.</span></p></div>
+      <div><i>3</i><p><b>I deler linket</b><span>Sæt turen på jeres hjemmeside, Boligsiden og SoMe. Køberne booker fremvisning direkte.</span></p></div>
+    </div>
+    <p style="font-size:14px">Kontakt: aliabdulmawla1993@gmail.com</p>
+    <div class="row"><button class="btn acc" type="button" data-close>Se demoen</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ACC=0xff5a3c,H=2.6,T=.12,EYE=1.6;
+
+/* ---------- data ---------- */
+const ROOMS=[
+  {id:'kok',n:'Køkken',r:[0,0,4,5],f:['wood',34]},
+  {id:'stue',n:'Stue',r:[4,0,12,5],f:['wood',34]},
+  {id:'entre',n:'Entré',r:[0,5,4,8],f:['tile','#cfc8bd']},
+  {id:'sove',n:'Soveværelse',r:[4,5,9,8],f:['wood',28]},
+  {id:'bad',n:'Badeværelse',r:[9,5,12,8],f:['tile','#b9c3c8']}
+];
+/* pano: sæt en URL/data-URL til et 360-billede (equirektangulært), så vises det rigtige foto i det punkt */
+const SCENES=[
+  {n:'Entré',room:'entre',p:[3.1,7.25],l:[1.6,0.3],d:'Hoveddør, garderobe og udsigt helt ind i køkkenet.'},
+  {n:'Køkken',room:'kok',p:[3.55,4.55],l:[0.4,0.4],d:'Åbent køkken med køkkenø og vindue mod gården.'},
+  {n:'Spiseplads',room:'stue',p:[4.5,4.5],l:[11.6,0.4],d:'Plads til 6 ved bordet, med udsigt over hele stuen.'},
+  {n:'Stue',room:'stue',p:[11.45,4.55],l:[4.4,0.4],d:'Store vinduer, masser af lys og plads til sofa og tv.'},
+  {n:'Soveværelse',room:'sove',p:[4.45,5.45],l:[9,8],d:'Dobbeltseng, garderobe og vindue mod haven.'},
+  {n:'Badeværelse',room:'bad',p:[9.4,5.4],l:[12,8],d:'Fliser, brus med glasvæg og vask med spejl.'}
+];
+const area=r=>(r[2]-r[0])*(r[3]-r[1]);
+$('m2').textContent=ROOMS.reduce((s,r)=>s+area(r.r),0);
+$('cnt').textContent=SCENES.length+' punkter';
+
+/* ---------- three setup ---------- */
+if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.25:1.5));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+$('stage').appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,1,.05,400);
+camera.position.set(15,12,16);
+
+/* sky */
+{const c=document.createElement('canvas');c.width=8;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#081224');gr.addColorStop(.32,'#1d3558');gr.addColorStop(.47,'#c98a5e');gr.addColorStop(.5,'#3a3330');gr.addColorStop(1,'#0b0d10');
+ g.fillStyle=gr;g.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;}
+scene.fog=new THREE.Fog(0x14161a,35,120);
+
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x3a2c22,.8));
+const sun=new THREE.DirectionalLight(0xffd9b0,1.5);
+sun.position.set(16,14,-10);sun.target.position.set(6,0,4);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:60});
+scene.add(sun,sun.target);
+[[4,2.2,3,1.1],[8,2.3,6.5,.8]].forEach(([x,y,z,i])=>{const l=new THREE.PointLight(0xffc98a,i,7,2);l.position.set(x,y,z);scene.add(l)});
+
+/* textures */
+function canvasTex(draw,rx,ry){const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}
+let s0=7;const rnd=()=>(s0=(s0*16807)%2147483647)/2147483647;
+const wood=(hue,rx,ry)=>canvasTex(g=>{const ph=64;for(let y=0;y<512;y+=ph){let x=-Math.floor(rnd()*300);while(x<512){const w=200+rnd()*220,l=44+rnd()*12;g.fillStyle=`hsl(${hue},38%,${l}%)`;g.fillRect(x,y,w,ph);
+  for(let k=0;k<7;k++){g.strokeStyle=`rgba(70,40,15,${rnd()*.12})`;g.lineWidth=1+rnd()*2;g.beginPath();const yy=y+rnd()*ph;g.moveTo(x,yy);g.bezierCurveTo(x+w/3,yy+5,x+2*w/3,yy-5,x+w,yy);g.stroke()}
+  g.strokeStyle='rgba(30,15,5,.35)';g.lineWidth=2;g.strokeRect(x,y,w,ph);x+=w}}},rx,ry);
+const tile=(col,rx,ry)=>canvasTex(g=>{g.fillStyle=col;g.fillRect(0,0,512,512);for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=`rgba(255,255,255,${rnd()*.06})`;g.fillRect(i*128,j*128,128,128)}g.strokeStyle='rgba(60,60,60,.35)';g.lineWidth=4;for(let i=0;i<=512;i+=128){g.beginPath();g.moveTo(i,0);g.lineTo(i,512);g.moveTo(0,i);g.lineTo(512,i);g.stroke()}},rx,ry);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+function box(w,h,d,x,y,z,mat,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat.isMaterial?mat:M(mat));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+function cyl(r,h,x,y,z,mat,rt=r){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,r,h,24),mat.isMaterial?mat:M(mat));m.position.set(x,y+h/2,z);m.castShadow=true;scene.add(m);return m}
+
+/* ground + slab */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),M(0x18221b,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.32;ground.receiveShadow=true;scene.add(ground);
+box(12.6,.3,8.6,6,-.32,4,M(0x2a2d33));
+[[-3,-3],[15,-4],[17,9],[-4,11],[6,-6],[2,13],[11,13],[-6,4]].forEach(([x,z])=>{cyl(.15,1.4,x,-.32,z,0x4a3526);const c=new THREE.Mesh(new THREE.ConeGeometry(1.3+rnd(),3.6,10),M(0x1f3d2a,{roughness:1}));c.position.set(x,2.6,z);c.castShadow=true;scene.add(c)});
+
+/* floors + ceilings */
+const floors=[],ceilings=new THREE.Group();scene.add(ceilings);ceilings.visible=false;
+ROOMS.forEach(R=>{const[x0,z0,x1,z1]=R.r,w=x1-x0,d=z1-z0;
+  const map=R.f[0]==='wood'?wood(R.f[1],w/3,d/3):tile(R.f[1],w/1.2,d/1.2);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(0xffffff,{map,roughness:R.f[0]==='wood'?.55:.35}));
+  f.rotation.x=-Math.PI/2;f.position.set(x0+w/2,.002,z0+d/2);f.receiveShadow=true;f.userData.room=R.id;scene.add(f);floors.push(f);
+  const c=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(0xf3f1ec,{roughness:1}));c.rotation.x=Math.PI/2;c.position.set(x0+w/2,H,z0+d/2);ceilings.add(c);
+});
+
+/* walls with door/window gaps: [a,b,lo,hi] along the wall */
+const walls=new THREE.Group();scene.add(walls);
+const wallM=M(0xeeebe5,{roughness:.92}),glassM=new THREE.MeshStandardMaterial({color:0xa8cbe8,transparent:true,opacity:.16,roughness:.05,metalness:.1,depthWrite:false}),frameM=M(0x2b2e33,{roughness:.5});
+function wall(x0,z0,x1,z1,gaps=[]){
+  const hor=z0===z1,L=hor?x1-x0:z1-z0;
+  const piece=(s,len,y0,h,mat=wallM)=>{if(len<=.001||h<=.001)return;const m=box(hor?len:T,h,hor?T:len,hor?x0+s+len/2:x0,y0,hor?z0:z0+s+len/2,mat,walls);if(mat===glassM)m.castShadow=false;return m};
+  let cur=0;gaps.sort((a,b)=>a[0]-b[0]).forEach(([a,b,lo,hi])=>{piece(cur,a-cur,0,H);piece(a,b-a,0,lo);piece(a,b-a,hi,H-hi);
+    if(lo>0){const g=piece(a,b-a,lo,hi-lo,glassM);if(g){g.scale[hor?'z':'x']=.25}piece(a,b-a,lo-.04,.04,frameM)}cur=b});
+  piece(cur,L-cur,0,H);
+}
+wall(0,0,12,0,[[1,3,.9,2.2],[5,7.5,.25,2.3],[9,11.2,.25,2.3]]);
+wall(0,8,12,8,[[6,7.6,.9,2.2],[10,11,1.4,2.1]]);
+wall(0,0,0,8,[[1.5,3.5,.9,2.2],[6,7,0,2.1]]);
+wall(12,0,12,8,[[5.6,6.8,1.4,2.1]]);
+wall(0,5,4,5,[[1,3,0,H]]);
+wall(4,5,9,5,[[1,1.9,0,2.1]]);
+wall(9,5,12,5,[[1.2,2.1,0,2.1]]);
+wall(4,5,4,8,[[1.3,2.2,0,2.1]]);
+wall(9,5,9,8);
+box(.06,2.1,1,.03,0,6.5,M(0x3b2a1e,{roughness:.6}),walls);
+
+/* furniture */
+const W=0xf4f2ee,DK=0x23262b,OAK=0x9a6b43,FAB=0x5d6b7a,GRN=0x2f6b45;
+// køkken
+box(3.6,.88,.62,2,0,.36,W);box(3.64,.04,.66,2,.88,.36,DK);
+box(3.6,.7,.36,2,1.55,.2,W).visible=false;
+box(1.9,.88,.9,2,0,1.9,W);box(1.98,.04,.98,2,.88,1.9,DK);
+box(.68,2.05,.68,.4,0,4.3,0xdfe2e6);
+[1.4,2.1,2.8].forEach(x=>{cyl(.17,.04,x,.66,2.62,DK);cyl(.03,.66,x,0,2.62,DK)});
+cyl(.13,.18,1.2,.92,.36,0x8b9aa6);
+// spiseplads
+box(1.9,.04,.95,5.3,.72,2.4,M(OAK,{roughness:.5}));box(.14,.72,.6,5.3,0,2.4,DK);
+[[4.7,1.75],[5.9,1.75],[4.7,3.05],[5.9,3.05]].forEach(([x,z])=>{box(.44,.46,.44,x,0,z,M(0xd6d1c8));box(.44,.42,.05,x,.46,z+(z<2.4?-.2:.2),M(0xd6d1c8))});
+const pend=cyl(.32,.16,5.3,1.9,2.4,M(0x1a1a1a,{emissive:0xffb066,emissiveIntensity:.25}),.06);cyl(.008,.55,5.3,2.05,2.4,DK);
+// stue
+box(.95,.42,2.5,8.8,0,2.6,FAB);box(.24,.48,2.5,8.42,.42,2.6,FAB);box(.95,.22,.2,8.8,.42,1.4,FAB);box(.95,.22,.2,8.8,.42,3.8,FAB);
+box(.6,.12,.6,8.85,.42,2,M(0x7d8b99));box(.6,.12,.6,8.85,.42,3.2,M(0x7d8b99));
+box(.7,.36,1.1,10.1,0,2.6,M(OAK,{roughness:.5}));
+const rug=new THREE.Mesh(new THREE.PlaneGeometry(2.8,3),M(0xb7aa95,{roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(10,.006,2.6);rug.receiveShadow=true;scene.add(rug);
+box(.45,.5,2,11.72,0,2.6,DK);box(.05,.75,1.3,11.85,.62,2.6,M(0x0a0c10,{roughness:.2,emissive:0x16324a,emissiveIntensity:.35}));
+cyl(.2,.32,11.4,0,.6,0xc8b8a4);{const p=new THREE.Mesh(new THREE.IcosahedronGeometry(.45,1),M(GRN,{roughness:1}));p.position.set(11.4,.85,.6);p.castShadow=true;scene.add(p)}
+cyl(.02,1.5,8.4,0,.9,DK);cyl(.18,.25,8.4,1.5,.9,M(0xfff1dc,{emissive:0xffcf8a,emissiveIntensity:.6}),.1);
+box(1.4,1.9,.35,6.4,0,4.72,M(OAK,{roughness:.6}));
+// soveværelse
+box(2.1,.32,1.7,7.88,0,6.5,M(0x6e7480));box(2,.22,1.6,7.9,.32,6.5,W);box(.7,.08,1.5,7.2,.54,6.5,M(0xc9b8a2));box(.1,1,1.8,8.9,0,6.5,M(0x6e7480));
+box(.3,.12,.5,8.6,.54,6.05,W);box(.3,.12,.5,8.6,.54,6.95,W);
+box(.45,.5,.4,8.62,0,5.35,M(OAK));box(.45,.5,.4,8.62,0,7.65,M(OAK));
+box(1.3,2.1,.6,4.9,0,7.66,W);
+// bad
+box(1.1,.06,1.1,11.4,0,7.4,M(0xe8ecef,{roughness:.3}));box(.02,2,1.1,10.85,0,7.4,glassM).castShadow=false;
+box(.56,.42,.38,9.36,0,7.55,W);box(.4,.06,.5,9.34,.42,7.5,W);
+box(.5,.82,.9,11.72,0,5.85,M(OAK));box(.52,.06,.94,11.72,.82,5.85,W);box(.03,.8,.7,11.92,1.15,5.85,M(0xcfe2ee,{roughness:.05,metalness:.9}));
+// entré
+box(1.2,.45,.4,2,0,7.76,M(OAK));box(1.2,.04,.3,2,1.75,7.86,DK);box(.03,1.2,.6,.08,.8,5.6,M(0xcfe2ee,{roughness:.05,metalness:.9}));
+
+// ---- ekstra møbler og detaljer ----
+const art=(w,h,x,y,z,ry,c1,c2)=>{const g=new THREE.Group();const fr=new THREE.Mesh(new THREE.BoxGeometry(w+.08,h+.08,.03),M(0x1c1d20,{roughness:.4}));const cv=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:canvasTex(g2=>{const gr=g2.createLinearGradient(0,0,512,512);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g2.fillStyle=gr;g2.fillRect(0,0,512,512);g2.fillStyle='rgba(255,255,255,.25)';g2.beginPath();g2.arc(330,200,90,0,7);g2.fill();g2.fillStyle='rgba(0,0,0,.18)';g2.fillRect(0,330,512,182)},1,1),roughness:.9}));cv.position.z=.018;g.add(fr,cv);g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);return g};
+const plant=(x,z,s=1)=>{cyl(.17*s,.34*s,x,0,z,0xc8b8a4,.2*s);for(let k=0;k<5;k++){const lf=new THREE.Mesh(new THREE.SphereGeometry(.22*s,10,8),M(k%2?0x2f6b45:0x3c7d52,{roughness:1}));lf.scale.set(1,1.6,.5);lf.position.set(x+Math.cos(k*1.3)*.14*s,.62*s+(k%3)*.12*s,z+Math.sin(k*1.3)*.14*s);lf.rotation.set(Math.cos(k)*.6,k,Math.sin(k)*.6);lf.castShadow=true;scene.add(lf)}};
+const rug2=(w,d,x,z,c)=>{const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(c,{roughness:1}));r.rotation.x=-Math.PI/2;r.position.set(x,.007,z);r.receiveShadow=true;scene.add(r)};
+// køkken: overskabe, komfur, vask, emhætte, frugtskål
+box(.3,.9,.32,.2,1.6,.2,W);box(.3,.9,.32,3.8,1.6,.2,W);
+box(.6,.02,.5,2.9,.9,.36,M(0x111111,{roughness:.2}));[[2.75,.25],[3.05,.25],[2.75,.48],[3.05,.48]].forEach(([x,z])=>cyl(.08,.005,x,.92,z,M(0x333333)));
+box(.5,.03,.4,1.2,.9,.36,M(0x9aa3ab,{roughness:.2,metalness:.8}));cyl(.015,.3,1.2,.92,.18,M(0xcfd3d6,{metalness:.9,roughness:.2}));
+for(let k=0;k<4;k++)box(.02,.6,.02,.3+k*.9+.43,.15,.67,DK);
+cyl(.16,.07,2,.92,1.9,0xe7e1d6,.2);[[1.95,1.88,0xd84a2b],[2.06,1.94,0xf0b429],[1.98,1.98,0x8fbf3f]].forEach(([x,z,c])=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),M(c,{roughness:.6}));f.position.set(x,1.03,z);scene.add(f)});
+[1.4,2.1,2.8].forEach(x=>{cyl(.11,.14,x,1.95,1.9,M(0x1a1a1a,{emissive:0xffb066,emissiveIntensity:.3}),.04);cyl(.005,.5,x,2.1,1.9,DK)});
+// spiseplads: vase, billede
+cyl(.06,.25,5.3,.76,2.4,M(0xdfe7ea,{roughness:.15,transparent:true,opacity:.6}));
+art(1.1,.75,4.0,1.6,.08,0,'#d98e5c','#3f5f7a');
+// stue: lænestol, sofabord-ting, reol med bøger, tv-billede, gardiner, kunst
+box(.8,.4,.8,10.7,0,4.2,M(0xb9714a));box(.8,.45,.15,10.7,.4,4.55,M(0xb9714a));box(.12,.2,.7,10.33,.4,4.2,M(0xb9714a));box(.12,.2,.7,11.07,.4,4.2,M(0xb9714a));
+box(.3,.04,.22,10.05,.36,2.4,M(0x2c3e50));box(.24,.03,.18,10.1,.4,2.42,M(0xc0392b));cyl(.07,.12,10.2,.36,2.9,M(0xf4f2ee,{roughness:.3}));
+{const cols=[0x8e3b2f,0x2c5d7c,0xd2a24c,0x3f6b47,0x5b4a7a,0xc96f45];for(let sh=0;sh<4;sh++)for(let k=0;k<7;k++){const h=.25+((k*7+sh*3)%5)*.03;box(.06,h,.2,5.8+k*.13+(sh%2)*.05,.2+sh*.45,4.45,cols[(k+sh)%6])}}
+box(.04,.7,1.25,11.83,.64,2.6,M(0x0a0c10,{roughness:.15,emissive:0x3a6ea8,emissiveIntensity:.5}));
+[[4.75],[7.75],[8.75],[11.45]].forEach(([x])=>{box(.5,2.3,.06,x,.05,.12,M(0xe8dfd0,{roughness:1}))});
+art(1.3,.85,8.3,1.55,4.92,Math.PI,'#2c3e50','#d9a066');
+plant(4.6,.5,1.1);plant(7.6,4.5,.9);
+// soveværelse: tæppe, sengelamper, kunst, plante
+rug2(2.6,2.2,7.6,6.5,0xd9cbb7);
+[[8.62,5.35],[8.62,7.65]].forEach(([x,z])=>{cyl(.09,.04,x,.5,z,DK);cyl(.12,.18,x,.62,z,M(0xfff1dc,{emissive:0xffcf8a,emissiveIntensity:.7}),.09)});
+art(1.5,.7,8.93,1.45,6.5,-Math.PI/2,'#9fb7c9','#e9d5c0');
+plant(5.9,7.7,.8);
+// bad: toiletkumme, håndklæder, spejl-lys, bademåtte
+box(.4,.4,.55,9.34,0,7.2,W);box(.34,.06,.44,9.34,.4,7.2,M(0xe8ecef));
+box(.05,.5,.35,11.93,.9,7.55,M(0x6fa3b8));box(.05,.4,.3,11.93,.95,7.15,M(0xe9e2d4));
+box(.03,.05,.7,11.9,1.98,5.85,M(0xffffff,{emissive:0xffffff,emissiveIntensity:.8}));
+rug2(.7,.45,10.6,6.2,0x9fc1cf);
+// entré: knagerække med jakker, dørmåtte, plante
+box(1,.06,.05,.95,1.7,7.92,DK);[[.6,0x34495e],[.95,0x7f5539],[1.3,0x9b2c2c]].forEach(([x,c])=>box(.3,.75,.12,x,.95,7.84,M(c,{roughness:1})));
+rug2(.9,.6,.55,6.5,0x4a4a4a);plant(3.65,5.35,.8);
+// ekstra lys i rummene
+[[2,2.3,2.5,.7],[10,2.3,2.6,.8],[7,2.3,6.5,.6],[10.5,2.3,6.5,.5],[2,2.3,6.5,.5]].forEach(([x,y,z,i])=>{const l=new THREE.PointLight(0xffd8a8,i,6,2);l.position.set(x,y,z);scene.add(l)});
+
+/* hotspots */
+const hot=[];
+SCENES.forEach((S,i)=>{const g=new THREE.Group();g.position.set(S.p[0],.015,S.p[1]);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(.62,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.46,.62,48),new THREE.MeshBasicMaterial({color:ACC,transparent:true,opacity:.95,depthWrite:false}));
+  disc.rotation.x=ring.rotation.x=-Math.PI/2;ring.position.y=.002;disc.userData.i=ring.userData.i=i;g.add(disc,ring);g.userData.ring=ring;scene.add(g);hot.push(g)});
+
+/* optional 360 photo sphere */
+const panoSphere=new THREE.Mesh(new THREE.SphereGeometry(4.5,60,40),new THREE.MeshBasicMaterial({side:THREE.BackSide}));panoSphere.visible=false;scene.add(panoSphere);
+const loader=new THREE.TextureLoader();
+function showPano(i){const S=SCENES[i];if(!S.pano){panoSphere.visible=false;return}
+  loader.load(S.pano,t=>{t.encoding=THREE.sRGBEncoding;panoSphere.material.map=t;panoSphere.material.needsUpdate=true;panoSphere.position.set(S.p[0],EYE,S.p[1]);panoSphere.visible=mode==='walk'&&cur===i})}
+
+/* controls */
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.target.set(6,0,4);controls.enableDamping=true;controls.dampingFactor=.08;
+controls.minDistance=6;controls.maxDistance=34;controls.maxPolarAngle=1.25;controls.enablePan=false;
+const DOLL={p:new THREE.Vector3(15,12,16),t:new THREE.Vector3(6,0,4)};
+
+/* state */
+let mode='doll',cur=-1,yaw=0,pitch=-.05,tw=null,wallT=.42;
+walls.scale.y=.42;
+const dir=(y,p)=>new THREE.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p));
+const eyeOf=i=>new THREE.Vector3(SCENES[i].p[0],EYE,SCENES[i].p[1]);
+const roomOf=id=>ROOMS.find(r=>r.id===id);
+const faceRoom=i=>{const S=SCENES[i];if(S.l)return Math.atan2(S.l[0]-S.p[0],S.l[1]-S.p[1]);R=roomOf(S.room).r,cx=(R[0]+R[2])/2,cz=(R[1]+R[3])/2;const dx=cx-S.p[0],dz=cz-S.p[1];return Math.hypot(dx,dz)<.6?Math.PI:Math.atan2(dx,dz)};
+
+function tween(tp,tt,dur,done){tw={t0:performance.now(),dur:reduce?1:dur,fp:camera.position.clone(),tp,ft:mode==='walk'?camera.position.clone().add(dir(yaw,pitch)):controls.target.clone(),tt,done}}
+
+const walkFov=()=>{const a=innerWidth/innerHeight;return a>=1?68:Math.min(98,2*Math.atan(Math.tan(41*Math.PI/180)/a)*180/Math.PI)};
+function goTo(i){
+  if(tw)return;
+  const np=eyeOf(i);let ny;
+  ny=faceRoom(i);camera.fov=walkFov();camera.updateProjectionMatrix();
+  controls.enabled=false;wallT=1;
+  const wasDoll=mode!=='walk';
+  if(wasDoll){$('labels').style.opacity=0}
+  tween(np,np.clone().add(dir(ny,-.05)),wasDoll?1600:900,()=>{mode='walk';yaw=ny;pitch=-.05;ceilings.visible=true;showPano(i);ui()});
+  cur=i;ui();
+}
+function toDoll(){
+  if(tw||mode==='doll')return;
+  ceilings.visible=false;panoSphere.visible=false;wallT=.42;camera.fov=50;camera.updateProjectionMatrix();
+  tween(DOLL.p.clone(),DOLL.t.clone(),1500,()=>{mode='doll';controls.target.copy(DOLL.t);controls.enabled=true;$('labels').style.opacity=1;ui()});
+  mode='trans';cur=-1;ui();
+}
+function step(sign){
+  if(mode!=='walk')return;
+  const fy=sign>0?yaw:yaw+Math.PI;let best=-1,bd=1.05;
+  SCENES.forEach((S,i)=>{if(i===cur)return;const dx=S.p[0]-camera.position.x,dz=S.p[1]-camera.position.z;if(Math.hypot(dx,dz)>7.5)return;
+    let a=Math.atan2(dx,dz)-fy;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<bd){bd=Math.abs(a);best=i}});
+  if(best<0){toast('Ingen punkter i den retning – drej lidt');return}
+  goTo(best);
+}
+
+/* ---------- UI ---------- */
+const plan=$('plan');
+plan.innerHTML=ROOMS.map(R=>{const[x0,z0,x1,z1]=R.r;return`<rect data-r="${R.id}" x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}"/><text x="${x0+.25}" y="${z0+.55}">${R.n}</text>`}).join('')
+ +`<path id="wedge" d="M0 0 L-.7 1.4 A1.6 1.6 0 0 0 .7 1.4 Z" fill="rgba(255,90,60,.35)" style="display:none"/>`
+ +SCENES.map((S,i)=>`<circle data-i="${i}" cx="${S.p[0]}" cy="${S.p[1]}" r=".28" fill="#fff" stroke="#ff5a3c" stroke-width=".1" tabindex="0" role="button" aria-label="Gå til ${S.n}"/>`).join('');
+plan.addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null)goTo(+i)});
+plan.addEventListener('keydown',e=>{const i=e.target.dataset?.i;if(i!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(+i)}});
+$('rooms').innerHTML=SCENES.map((S,i)=>`<button class="room" data-i="${i}" type="button"><b>${S.n}</b><small>${area(roomOf(S.room).r)} m²</small></button>`).join('');
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('.room');if(b){goTo(+b.dataset.i);$('side').classList.remove('open')}});
+$('labels').innerHTML=ROOMS.map(R=>`<div class="rl" data-r="${R.id}">${R.n}</div>`).join('');
+const lbls=[...document.querySelectorAll('.rl')];
+$('labels').addEventListener('click',e=>{const l=e.target.closest('.rl');if(!l)return;const i=SCENES.findIndex(S=>S.room===l.dataset.r);if(i>=0)goTo(i)});
+$('chips').innerHTML=`<button type="button" data-c="-1">⌂ Hele boligen</button>`+SCENES.map((S,i)=>`<button type="button" data-c="${i}">${S.n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c;if(i<0)toDoll();else if(i!==cur)goTo(i)});
+/* gør dukkehuset så stort som skærmen tillader */
+function fitDoll(){
+  const w=innerWidth,h=innerHeight,mob=w<860;
+  const tb=Math.max($('top').getBoundingClientRect().bottom,mob?$('hint').getBoundingClientRect().bottom:0)+10;
+  const bb=h-$('bar').getBoundingClientRect().top+10;
+  const rr=mob?0:Math.max(0,w-$('side').getBoundingClientRect().left+10);
+  camera.setViewOffset(w,h,rr/2,(bb-tb)/2,w,h);
+  const uw=w-rr,uh=h-tb-bb,d=(uw<uh?new THREE.Vector3(1,1.5,.28):new THREE.Vector3(.72,.95,1)).normalize(),tg=new THREE.Vector3(6,0,4);
+  const sp=camera.position.clone(),sq=camera.quaternion.clone(),v=new THREE.Vector3();
+  const C=[];for(const x of[0,12])for(const y of[0,H*.42])for(const z of[0,8])C.push([x,y,z]);
+  let lo=3,hi=80;
+  for(let k=0;k<26;k++){const m=(lo+hi)/2;camera.position.copy(tg).addScaledVector(d,m);camera.lookAt(tg);camera.updateMatrixWorld();
+    const ok=C.every(c=>{v.set(c[0],c[1],c[2]).project(camera);const px=(v.x+1)/2*w,py=(1-v.y)/2*h;return px>=14&&px<=w-rr-14&&py>=tb&&py<=h-bb});
+    if(ok)hi=m;else lo=m}
+  camera.position.copy(sp);camera.quaternion.copy(sq);camera.updateMatrixWorld();
+  DOLL.p.copy(tg).addScaledVector(d,hi*1.03);DOLL.t.copy(tg);
+  controls.minDistance=Math.min(6,hi*.5);controls.maxDistance=Math.max(34,hi*1.6);
+  if(mode==='doll'&&!tw){camera.position.copy(DOLL.p);controls.target.copy(DOLL.t);controls.update()}
+}
+
+function ui(){
+  need=2;
+  const walk=cur>=0;
+  $('mDoll').classList.toggle('on',!walk);$('mWalk').classList.toggle('on',walk);
+  document.querySelectorAll('.room').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+  plan.querySelectorAll('rect').forEach(r=>r.classList.toggle('on',walk&&r.dataset.r===SCENES[cur].room));
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.c===cur));
+  $('labels').classList.toggle('off',walk);
+  plan.querySelectorAll('circle').forEach(c=>c.setAttribute('fill',+c.dataset.i===cur?'#ff5a3c':'#fff'));
+  $('wedge').style.display=walk?'':'none';
+  $('nav').hidden=!walk;
+  $('wl').textContent=walk?'Du står i':'Oversigt';
+  $('wn').textContent=walk?SCENES[cur].n:'Hele boligen';
+  $('wd').textContent=walk?SCENES[cur].d:'Træk for at dreje · scroll for zoom';
+  $('hint').textContent=walk?'Træk for at kigge rundt · tryk på et rum nedenfor for at gå':'Tryk på et rum, en orange prik eller et rumnavn';
+  hot.forEach((h,i)=>h.visible=!(walk&&i===cur&&mode!=='trans'));
+}
+$('mDoll').onclick=toDoll;
+$('mWalk').onclick=()=>{if(cur<0)goTo(0)};
+$('nL').onclick=()=>{yaw+=.4};$('nR').onclick=()=>{yaw-=.4};
+$('nF').onclick=()=>step(1);$('nB').onclick=()=>step(-1);$('nO').onclick=toDoll;
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+const open=id=>$(id).classList.add('on');
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('on')}));
+$('book').onclick=()=>{open('mBook');$('bName').focus()};
+$('forBroker').onclick=()=>open('mInfo');
+$('bookForm').addEventListener('submit',e=>{e.preventDefault();$('mBook').classList.remove('on');toast('Demo: intet er sendt. I den rigtige version går forespørgslen direkte til mægleren.')});
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link kopieret')}catch(e){toast('Kopiér linket fra adresselinjen')}};
+$('infobtn').onclick=()=>$('side').classList.add('open');
+$('closeSide').onclick=()=>$('side').classList.remove('open');
+
+/* ---------- pointer ---------- */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),cv=renderer.domElement;
+const targets=[...hot.flatMap(h=>h.children),...floors,...walls.children];
+function pick(e){const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,camera);
+  const hits=ray.intersectObjects(targets,false).filter(h=>h.object.parent.visible!==false&&!(h.object.userData.i===cur));
+  for(const h of hits){if(h.object.userData.i!=null)return{i:h.object.userData.i};if(h.object.userData.room){const i=SCENES.findIndex(S=>S.room===h.object.userData.room);if(i>=0&&i!==cur)return{i,room:true}}break}
+  return null}
+let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,m:0};if(mode==='walk')cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(down){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;down.m+=Math.abs(dx)+Math.abs(dy);
+    if(mode==='walk'&&!tw){yaw+=dx*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.004))}$('tip').style.display='none';return}
+  const p=pick(e),tip=$('tip');
+  if(p&&!tw){tip.textContent=(mode==='walk'?'Gå til ':'Gå ind: ')+SCENES[p.i].n;tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';cv.style.cursor='pointer'}
+  else{tip.style.display='none';cv.style.cursor=mode==='walk'?'grab':''}
+});
+cv.addEventListener('pointerup',e=>{if(down&&down.m<6){const p=pick(e);if(p)goTo(p.i)}down=null});
+cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
+cv.addEventListener('wheel',e=>{if(mode!=='walk')return;e.preventDefault();camera.fov=Math.max(35,Math.min(100,camera.fov+e.deltaY*.03));camera.updateProjectionMatrix()},{passive:false});
+addEventListener('keydown',e=>{if(document.querySelector('.modal.on')||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='Escape'){toDoll();return}if(mode!=='walk')return;
+  if(e.key==='ArrowLeft'){yaw+=.15;e.preventDefault()}else if(e.key==='ArrowRight'){yaw-=.15;e.preventDefault()}
+  else if(e.key==='ArrowUp'){step(1);e.preventDefault()}else if(e.key==='ArrowDown'){step(-1);e.preventDefault()}});
+
+/* ---------- loop ---------- */
+let need=2;
+function resize(){need=2;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;if(mode==='walk')camera.fov=walkFov();camera.updateProjectionMatrix();fitDoll()}
+addEventListener('resize',resize);resize();
+const ease=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2;
+const tmp=new THREE.Vector3();
+let first=true;const last=new Float32Array(16);
+function loop(now){
+  requestAnimationFrame(loop);
+  if(Math.abs(wallT-walls.scale.y)>.002){walls.scale.y+=(wallT-walls.scale.y)*(reduce?1:.08);need=2;renderer.shadowMap.needsUpdate=true}
+  if(tw){const k=Math.min(1,(now-tw.t0)/tw.dur),e=ease(k);camera.position.lerpVectors(tw.fp,tw.tp,e);tmp.lerpVectors(tw.ft,tw.tt,e);camera.lookAt(tmp);
+    need=2;if(k>=1){const d=tw.done;tw=null;d()}}
+  else if(mode==='walk'){camera.lookAt(tmp.copy(camera.position).add(dir(yaw,pitch)))}
+  else if(mode==='doll')controls.update();
+  camera.updateMatrixWorld();const me=camera.matrixWorld.elements;let ch=false;for(let j=0;j<16;j++)if(Math.abs(me[j]-last[j])>1e-6){ch=true;last[j]=me[j]}
+  if(ch)need=2;if(need<=0)return;need--;
+  if(mode==='doll'){const r=cv.getBoundingClientRect();lbls.forEach((l,i)=>{const R=ROOMS[i].r;tmp.set((R[0]+R[2])/2,1.3,(R[1]+R[3])/2).project(camera);
+    l.style.left=(tmp.x+1)/2*r.width+'px';l.style.top=(1-tmp.y)/2*r.height+'px';l.style.opacity=tmp.z<1?1:0})}
+  if(cur>=0){const w=$('wedge');w.setAttribute('transform',`translate(${camera.position.x} ${camera.position.z}) rotate(${-yaw*180/Math.PI})`)}
+  renderer.render(scene,camera);
+  if(first){first=false;$('load').classList.add('gone')}
+}
+ui();requestAnimationFrame(loop);
+}
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

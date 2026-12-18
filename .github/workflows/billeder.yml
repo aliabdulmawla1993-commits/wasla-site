@@ -1,0 +1,24 @@
+name: Egne billeder
+on:
+  push:
+    paths: ['tools/px.py', '.github/workflows/billeder.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  billeder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -U pillow
+      - run: python -u tools/px.py fetch
+        timeout-minutes: 20
+      - run: python -u tools/px.py rewrite
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          git add media/px
+          git add -u
+          git diff --cached --quiet || (git commit -m "Egne WebP-billeder i stedet for Pexels" && git pull --rebase -q && git push)

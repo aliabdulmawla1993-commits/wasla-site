@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /portal.html
+Disallow: /supabase/
+
+Sitemap: https://wasla.dk/sitemap.xml

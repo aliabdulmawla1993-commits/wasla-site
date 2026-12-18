@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biograf – 3D billetkøb · Wasla case</title>
+<meta name="description" content="Wasla Biograf: vælg film og sæde i en 3D-sal og se lærredet fra netop din plads, før du køber billetten. En demo fra Wasla.">
+<meta name="claude:search" content="Wasla-demo: biografside med 3D-billetkøb: man vælger film og tidspunkt, ser salen i 3D, trykker på et sæde og ser udsigten til lærredet fra netop den plads. Mørk, varm biografstemning med røde sæder og glødende lærred. Lavet som salgsdemo af bureauet Wasla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0807;--ink:#f6ece6;--mut:#b9a59b;--red:#9e1b24;--amber:#ffb347;--card:#1a110f;--line:#2e211d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://wasla.dk/cases/bio.html">
+<meta property="og:title" content="Biograf – 3D billetkøb · Wasla case">
+<meta property="og:description" content="Wasla Biograf: vælg film og sæde i en 3D-sal og se lærredet fra netop din plads, før du køber billetten. En demo fra Wasla.">
+<meta property="og:url" content="https://wasla.dk/cases/bio.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="da_DK">
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Biograf – 3D billetkøb · Wasla case", "description": "Wasla Biograf: vælg film og sæde i en 3D-sal og se lærredet fra netop din plads, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/bio.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Biograf", "item": "https://wasla.dk/cases/bio.html"}]}]</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(13,8,7,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px/1 "Inter Tight";letter-spacing:.02em}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--red);color:#fff;font-size:18px}
+.logo small{display:block;font:500 12px/1.2 Inter;color:var(--mut);letter-spacing:0}
+.top nav{display:flex;gap:18px;font-size:15px;color:var(--mut)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:700px){.top nav{display:none}}
+.concept{background:#ffb347;color:#1a0d00;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+.mark{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid rgba(255,179,71,.5);font-size:13px;color:#fff;pointer-events:none}
+.mark i{font-style:normal;font:800 14px/1 "Inter Tight";letter-spacing:.12em;color:var(--amber)}
+</style>
+<div class="concept">Demo fra WASLA · Wasla Biograf</div>
+<header class="top"><div class="wrap">
+  <div class="logo"><b>W</b><div>Wasla Biograf<small>Demo · København</small></div></div>
+  <nav><a href="#billetter">Billetter</a><a href="#film">Film</a><a href="#om">Om biografen</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;background:#050302}
+#stage{position:relative;height:calc(100svh - 210px);min-height:480px;max-height:820px}
+@media(max-width:600px){#stage{height:calc(100svh - 300px);min-height:440px}}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.55));z-index:1}
+.wm{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;z-index:1}
+.hud,.tip,.seat,.toast,.tools,.back,.mark{z-index:2}
+.wm span{transform:rotate(-18deg);font:800 clamp(40px,11vw,130px)/1 "Inter Tight";letter-spacing:.2em;color:rgba(255,255,255,.05);white-space:nowrap}
+.hud{position:absolute;left:0;right:0;top:0;padding:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.film{max-width:440px}
+.film p{margin:0 0 4px;color:var(--amber);font-weight:600;font-size:14px}
+.film h1{font-size:clamp(26px,4.6vw,48px);text-shadow:0 2px 20px #000}
+@media(max-width:600px){.hud{padding:12px;gap:8px}#fmeta{display:none}.film p,.film span{font-size:13px}.times button{min-height:40px;padding:0 12px;font-size:14px}}
+.film span{color:var(--mut);font-size:14px}
+.times{display:flex;flex-wrap:wrap;gap:4px;align-self:flex-start;padding:4px;border-radius:14px;background:rgba(20,14,14,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+.times button{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:transparent;font-weight:600;transition:background .25s,color .25s}
+.times button[aria-pressed=true]{background:var(--amber);color:#1a0d00;border-color:var(--amber)}
+.tip{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:rgba(20,14,14,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.back{position:absolute;left:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:#111;font-weight:700;display:none}
+.pov .back{display:block}
+.pov .tip{opacity:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#ddd;margin-top:8px}
+.tools{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.tools button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(20,14,14,.45);backdrop-filter:blur(14px);font-size:22px;font-weight:700}
+
+.seat{position:absolute;left:50%;top:auto;bottom:70px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:rgba(20,14,14,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);font-size:15px;text-align:center;display:none;white-space:nowrap}
+.pov .seat{display:block}
+.seat{white-space:normal!important;min-width:min(320px,86vw)}
+.score{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:#ccc}
+.score i{flex:1;height:6px;border-radius:9px;background:#ffffff22;overflow:hidden}.score b{display:block;height:100%;background:linear-gradient(90deg,#c98a34,#2fe0a0);border-radius:9px;transition:width .6s}
+.up{display:none;margin-top:8px;width:100%;min-height:40px;border-radius:10px;border:1px solid #c98a34;background:#c98a3422;color:#ffd79a;font-weight:600;font-size:14px}
+.up.on{display:block}
+.toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;white-space:nowrap;border-radius:10px;background:#000c;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:600px){.legend{gap:8px;font-size:12px}.tip{font-size:13px;white-space:normal;width:max-content;max-width:80%;text-align:center}}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+#stage canvas{animation:fadein 1.2s ease both}@keyframes fadein{from{opacity:0}to{opacity:1}}
+</style>
+<style>
+.show{background:#0d0807;border-bottom:1px solid var(--line)}
+.show .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px}
+.dates{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 320px}
+.dates::-webkit-scrollbar{display:none}
+.dates button{flex:none;min-height:44px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:#161010;font-size:13px;line-height:1.15;text-align:center}
+.dates button b{display:block;font-size:15px}
+.dates button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+</style>
+<section class="show"><div class="wrap"><div class="dates" id="dates"></div><div class="times" id="times"></div></div></section>
+<section class="hero" id="billetter">
+  <div id="stage">
+    <div id="load">Bygger salen i 3D …</div>
+    <div class="wm"><span>WASLA</span></div>
+    <div class="hud">
+      <div class="film"><p id="fsal">Sal 1 · Storsal · Stort lærred</p><h1 id="ftitle">Kaiju Nat</h1><span id="fmeta">Storsal · Recliners i alle rækker</span>
+        <div class="legend"><span><i style="background:#8e1d2a"></i>Ledig</span><span><i style="background:#c98a34"></i>Premium</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div></div>
+    </div>
+    <div class="tip" id="tip">Træk for at dreje · tryk på et sæde · eller brug sædekortet nedenfor</div>
+    <div class="seat" id="seatcard"><div id="seatinfo"></div><div class="score"><span>Udsigt</span><i><b id="scbar"></b></i><strong id="scnum"></strong></div><button id="upsell" class="up"></button></div>
+    <div class="toast" id="toast"></div>
+    <div class="tools"><button id="zin" aria-label="Zoom ind">+</button><button id="zout" aria-label="Zoom ud">−</button><button id="reset" aria-label="Nulstil visning">⟲</button></div>
+    <button class="back" id="back">← Hele salen</button>
+    <div class="mark"><i>WASLA</i> konceptudkast</div>
+  </div>
+</section>
+
+<style>
+.smap{background:#0d0807;border-top:1px solid var(--line);padding:22px 0 26px}
+.smh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.smh h2{font-size:22px}.smh p{margin:0;color:var(--mut);font-size:14px}
+.smw{overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.smi{width:max-content;margin:0 auto}
+.scr{height:10px;margin:0 40px 6px;border-radius:50%/100% 100% 0 0;background:linear-gradient(#ffd79a,#c98a3400);box-shadow:0 -6px 24px #ffd79a55}
+.scrl{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--mut);margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:4px;margin-bottom:5px}
+.srow .rn{width:30px;font-size:12px;color:var(--mut);text-align:center;flex:none}
+.srow .ai{width:22px;flex:none}
+.sb{width:30px;height:30px;border-radius:8px 8px 5px 5px;border:0;background:#8e1d2a;color:#ffffffcc;font-size:11px;font-weight:700;padding:0;flex:none;transition:transform .12s,background .2s}
+.sb:hover:not(:disabled){transform:scale(1.15)}
+.sb.p{background:#c98a34;color:#1a0d00}.sb.w{background:#3d7bff}
+.sb.s{background:#2fe0a0;color:#062a1c;box-shadow:0 0 0 2px #fff}
+.sb:disabled{background:#2c2a2e;color:#ffffff40;cursor:not-allowed}
+.sinfo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;min-height:44px;font-size:14px;color:#eee}
+.sinfo button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--amber);background:#c98a3422;color:#ffd79a;font-weight:700}
+@media(max-width:600px){.sb{width:28px;height:30px}.srow{gap:3px}.srow .ai{width:14px}.srow .rn{width:26px}}
+</style>
+<section class="smap" id="saedekort"><div class="wrap">
+  <div class="smh"><h2>Sædekort</h2><p>Tryk på en plads her eller i 3D. Lærredet er øverst.</p></div>
+  <div class="smw" id="smw"><div class="smi"><div class="scr"></div><div class="scrl">LÆRRED</div><div id="smap"></div></div></div>
+  <div class="legend" style="justify-content:center"><span><i style="background:#8e1d2a"></i>Ledig 125 kr.</span><span><i style="background:#c98a34"></i>Premium 145 kr.</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div>
+  <div class="sinfo" id="sinfo"></div>
+</div></section>
+
+<style>
+.cart{background:var(--red);position:sticky;bottom:0;z-index:15;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+.cart .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding-block:12px}
+.cart h2{font-size:22px;display:inline}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.cart .wrap{padding-block:10px;gap:8px}.cart h2{font-size:19px}.cart p{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cart .wrap>div:first-child{width:100%}.btns{width:100%;flex-wrap:nowrap}.btns>*{flex:1 1 auto}.best,.pay{padding:0 8px;font-size:13px;white-space:nowrap}.qty{flex:none}.qty button{width:34px}}
+.hold{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#0003;font-size:12px;font-weight:600;vertical-align:4px}.hold:empty{display:none}
+.clr{min-height:28px;padding:0 8px;vertical-align:4px;border-radius:12px;border:0;background:transparent;color:#ffd9d3;text-decoration:underline;font-size:14px}
+.qty{display:flex;align-items:center;border:1px solid #ffffff80;border-radius:12px;overflow:hidden}
+.qty button{width:40px;min-height:48px;border:0;background:transparent;font-size:20px;font-weight:700}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.best{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff80;background:transparent;color:#fff;font-weight:700}
+.cart p{margin:2px 0 0;color:#ffd9d3;font-size:15px}
+.pay{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#fff;color:#7a1219;font-weight:800;font-size:16px}
+.pay:disabled{opacity:.5;cursor:default}
+</style>
+<style>
+@media(max-width:600px){
+ .top{position:relative}
+ #stage{height:calc(100svh - 128px)!important;min-height:400px!important;max-height:none!important}
+ .hud{padding:10px 12px;transition:opacity .35s}
+ .film h1{font-size:22px}
+ .film p{font-size:12px!important;margin:0 0 2px}
+ .hud .legend{display:none}
+ .pov .hud{opacity:0;pointer-events:none}
+ .tools{top:10px;right:10px;transform:none;gap:6px}
+ .tools button{width:38px;height:38px;font-size:18px;border-radius:10px}
+ .pov .tools{display:none}
+ .seat{left:10px!important;right:10px;bottom:62px;transform:none!important;min-width:0!important;padding:8px 12px;font-size:13px;text-align:left}
+ .score{margin-top:4px}
+ .up{min-height:36px;margin-top:6px;font-size:13px}
+ .back{left:10px;bottom:10px;min-height:42px}
+ .mark{display:none}
+ .tip{bottom:14px}
+ .cart .wrap{padding-block:8px;gap:6px}
+ .cart h2{font-size:17px}
+ .cart p{font-size:12px!important}
+ .qty button{min-height:42px}.best,.pay{min-height:42px}
+}
+</style>
+<section class="cart"><div class="wrap">
+  <div><h2 id="ctitle">Vælg dine sæder</h2><span class="hold" id="hold"></span><button class="clr" id="clr" hidden>Ryd</button><p id="cseats">Ingen sæder valgt endnu</p></div>
+  <div class="btns"><div class="qty"><button id="qm" aria-label="Færre billetter">−</button><span id="qn" aria-live="polite">2</span><button id="qp" aria-label="Flere billetter">+</button></div><button class="best" id="best">Find 2 pladser</button><button class="pay" id="pay" disabled>Til betaling</button></div>
+</div></section>
+
+<style>
+.films{padding:56px 0}
+.films h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.films>.wrap>p{color:var(--mut);margin:0 0 24px}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.poster{flex:0 0 min(230px,62vw);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left}
+.poster div{aspect-ratio:2/3;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font:800 26px/1 "Inter Tight";color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+.poster:hover div{transform:translateY(-4px)}
+.poster[aria-pressed=true] div{outline:3px solid var(--amber);outline-offset:3px}
+.poster span{display:block;margin-top:10px;color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<section class="films" id="film"><div class="wrap">
+  <h2>På plakaten</h2>
+  <p>Vælg en film – salen og lærredet skifter med det samme.</p>
+  <div class="row" id="posters"></div>
+  <div class="note">Film, tider og priser er eksempler – i den rigtige løsning hentes de live fra jeres billetsystem.</div>
+</div></section>
+
+<style>
+.why{background:#f6ece6;color:#1b100c;padding:60px 0}
+.why h2{font-size:clamp(30px,4vw,44px);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:30px}
+.grid b{display:block;font:800 44px/1 "Inter Tight";color:var(--red);margin-bottom:8px}
+.grid p{margin:0;color:#4a3a33}
+</style>
+<section class="why" id="om"><div class="wrap">
+  <h2>Lad gæsterne se lærredet, før de køber</h2>
+  <div class="grid">
+    <div><b>3D</b><p>Gæsten ser salen og lærredet fra sin egen plads, før de betaler. Det giver færre fortrudte køb og mere tryghed.</p></div>
+    <div><b>Premium</b><p>De bedste rækker og recliners sælger sig selv, når man kan se forskellen. Opgradering tilbydes direkte ved sædet.</p></div>
+    <div><b>Ét flow</b><p>Billet, snacks og betaling i samme køb, også med MobilePay. Kobles på jeres eget billetsystem.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:#050302;padding:34px 0 80px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--amber);letter-spacing:.12em}
+#fail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.7);padding:18px}
+.modal.on{display:grid}
+.sheet{width:min(520px,100%);max-height:92svh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps span{flex:1;padding:6px 0;border-radius:99px;background:#ffffff10;text-align:center;font-size:12px;color:var(--mut)}.steps span.on{background:var(--amber);color:#1a0d00;font-weight:700}
+.sheet h3{font-size:24px;margin-bottom:12px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mut);font-size:13px}
+.step{display:flex;align-items:center;gap:6px}.step button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;font-size:18px}.step b{min-width:20px;text-align:center}
+.mfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.mfoot strong{order:-1;width:100%;font-size:18px;text-align:right}
+.line b{white-space:nowrap}
+.mfoot button,.payb{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--amber);color:#1a0d00;font-weight:700}
+.mfoot .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.mfoot button:disabled{opacity:.4}
+.payg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.payb{background:#fff;color:#111}
+.warn{color:#ffb4a8;font-size:13px;margin:8px 0 0}
+.demo{color:var(--mut);font-size:12px;margin:12px 0 0}
+.tix{margin-top:6px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#2a1714,#120a09);border:1px dashed #c98a34}
+.tix b{display:block;font:700 20px/1.2 "Inter Tight",sans-serif}
+</style>
+<footer><div class="wrap">
+  <span>Wasla Biograf · Demo bygget af Wasla · wasla.dk</span>
+  <span>Design og udvikling: <b>WASLA</b> · wasla.dk</span>
+</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
+ <div class="steps" id="steps"><span>1 Billetter</span><span>2 Snacks</span><span>3 Betaling</span></div>
+ <h3 id="mt">Billettyper</h3><div id="mbody"></div>
+ <div class="mfoot"><button class="ghost" id="mback">Tilbage</button><strong id="mtotal"></strong><button id="mnext">Videre</button></div>
+ <p class="demo">Priser, snacks og betaling er eksempler i denne demo.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const FILMS=[
+ {t:'Kaiju Nat',sal:'Sal 1 · Storsal · Stort lærred',m:'Storsal · Recliners i alle rækker',c:['#0b2a2a','#38e0b0']},
+ {t:'Høstens Spil',sal:'Sal 2 · Laser · Dolby',m:'Premiere · Recliners',c:['#3a0c10','#ff7a3d']},
+ {t:'Svigerfar Igen',sal:'Sal 4 · Dolby',m:'Komedie · Recliners',c:['#1d3f8a','#ffd25e']},
+ {t:'Forhekset',sal:'Sal 3 · RealD 3D',m:'Familie · 3D og 2D',c:['#2b1e4a','#d89be0']},
+ {t:'Ni Vilde Heste',sal:'Sal 5 · Dolby',m:'Recliners',c:['#5a2a07','#ffb347']},
+ {t:'Kurven',sal:'Sal 8 · Intimsal',m:'Recliners',c:['#10200f','#9fd36b']}
+];
+const TIMES=['14:30','17:15','19:45','22:10'];
+let film=0,time=2;
+const $=s=>document.querySelector(s);
+
+$('#posters').innerHTML=FILMS.map((f,i)=>`<button class="poster" data-i="${i}" aria-pressed="${i==film}"><div style="background:linear-gradient(160deg,${f.c[1]},${f.c[0]} 70%)">${f.t}</div><span>${f.sal}</span></button>`).join('');
+const DAYS=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d;});
+let day=0;
+const wd=['søn','man','tir','ons','tor','fre','lør'];
+const drawDates=()=>$('#dates').innerHTML=DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==day}">${i==0?'I dag':i==1?'I morgen':wd[d.getDay()]}<b>${d.getDate()}/${d.getMonth()+1}</b></button>`).join('');
+drawDates();
+const drawTimes=()=>$('#times').innerHTML=TIMES.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==time}">${t}</button>`).join('');
+drawTimes();
+
+// ---- 3D ----
+const stage=$('#stage');
+if(!window.THREE){$('#load').textContent='3D-salen kunne ikke indlæses. Tjek forbindelsen og genindlæs siden.';throw new Error('three mangler');}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+stage.prepend(renderer.domElement);$('#load').remove();
+const scene=new THREE.Scene();
+scene.background=lin(0x050304);
+scene.fog=new THREE.FogExp2(lin(0x050304),.016);
+const cam=new THREE.PerspectiveCamera(58,1,.1,120);
+
+// soft reflections for leather and metal
+{const pm=new THREE.PMREMGenerator(renderer),env=new THREE.Scene();
+ env.add(new THREE.Mesh(new THREE.BoxGeometry(40,20,40),new THREE.MeshBasicMaterial({color:lin(0x120b09),side:THREE.BackSide})));
+ const pan=new THREE.Mesh(new THREE.PlaneGeometry(20,8),new THREE.MeshBasicMaterial({color:0xffffff}));pan.position.set(0,6,-19);env.add(pan);
+ [-1,1].forEach(k=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(30,1),new THREE.MeshBasicMaterial({color:lin(0xffa860)}));w.position.set(k*19.5,4,0);w.rotation.y=-k*Math.PI/2;env.add(w);});
+ scene.environment=pm.fromScene(env,.04).texture;pm.dispose();}
+
+scene.add(new THREE.HemisphereLight(lin(0xffd2b0),lin(0x0a0505),.35));
+
+// glow sprites (fake bloom)
+const gc=document.createElement('canvas');gc.width=gc.height=128;{const g=gc.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
+ r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);}
+const glowT=new THREE.CanvasTexture(gc);
+function glow(color,x,y,z,sx,sy,op=1){const m=new THREE.SpriteMaterial({map:glowT,color:lin(color),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:op,toneMapped:false});
+ const sp=new THREE.Sprite(m);sp.position.set(x,y,z);sp.scale.set(sx,sy||sx,1);scene.add(sp);return sp;}
+
+// materials
+function noiseTex(base,amt,rep){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);
+ const id=g.getImageData(0,0,256,256),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*amt;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.encoding=THREE.sRGBEncoding;return t;}
+const carpet=new THREE.MeshStandardMaterial({map:noiseTex('#1b1414',22,10),roughness:.95});
+const wallM=new THREE.MeshStandardMaterial({color:lin(0x120c0b),roughness:.9});
+const slatM=new THREE.MeshStandardMaterial({color:lin(0x3b2a22),roughness:.55,envMapIntensity:.6});
+const ledWarm=new THREE.MeshBasicMaterial({color:lin(0xffb46b),toneMapped:false});
+const ledBlue=new THREE.MeshBasicMaterial({color:lin(0x4f7bff),toneMapped:false});
+
+// room
+const W=13.8,ROOMZ0=-10.6,ROOMZ1=19;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W*2,ROOMZ1-ROOMZ0),carpet);floor.rotation.x=-Math.PI/2;floor.position.z=(ROOMZ0+ROOMZ1)/2;scene.add(floor);
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W*2,ROOMZ1-ROOMZ0),new THREE.MeshStandardMaterial({color:lin(0x07050a),roughness:1}));ceil.rotation.x=Math.PI/2;ceil.position.set(0,14,(ROOMZ0+ROOMZ1)/2);scene.add(ceil);
+const backW=new THREE.Mesh(new THREE.PlaneGeometry(W*2,14),wallM);backW.position.set(0,7,ROOMZ0);scene.add(backW);
+const rearW=new THREE.Mesh(new THREE.PlaneGeometry(W*2,14),wallM);rearW.position.set(0,7,ROOMZ1);rearW.rotation.y=Math.PI;scene.add(rearW);
+const dummy=new THREE.Object3D();
+{const sides=[-1,1],per=Math.floor((ROOMZ1-ROOMZ0-6)/.55);
+ const slats=new THREE.InstancedMesh(new THREE.BoxGeometry(.28,10,.16),slatM,per*2);slats.frustumCulled=false;let k=0;
+ sides.forEach(sd=>{
+  const w=new THREE.Mesh(new THREE.PlaneGeometry(ROOMZ1-ROOMZ0,14),wallM);w.position.set(sd*W,7,(ROOMZ0+ROOMZ1)/2);w.rotation.y=-sd*Math.PI/2;scene.add(w);
+  for(let i=0;i<per;i++){dummy.position.set(sd*(W-.2),6.2,ROOMZ0+4+i*.55);dummy.rotation.set(0,Math.PI/2,0);dummy.updateMatrix();slats.setMatrixAt(k++,dummy.matrix);}
+  for(let z=-4;z<=16;z+=5){
+   const strip=new THREE.Mesh(new THREE.BoxGeometry(.06,6,.06),ledWarm);strip.position.set(sd*(W-.45),6.4,z);scene.add(strip);
+   glow(0xffa45c,sd*(W-.5),6.4,z,1.6,8,.55);
+   const l=new THREE.PointLight(lin(0xff9a52),.9,9,2);l.position.set(sd*(W-1.2),6.4,z);scene.add(l);
+  }
+ });
+ scene.add(slats);}
+// ceiling downlights
+for(let z=0;z<=16;z+=4)for(const x of[-7,0,7]){const d=new THREE.Mesh(new THREE.CircleGeometry(.14,16),ledWarm);d.rotation.x=Math.PI/2;d.position.set(x,13.98,z);scene.add(d);}
+
+// screen
+const SW=24,SH=10;
+const sc=document.createElement('canvas');sc.width=1280;sc.height=533;const sx=sc.getContext('2d');
+const base=document.createElement('canvas');base.width=sc.width;base.height=sc.height;const bx=base.getContext('2d');
+const stex=new THREE.CanvasTexture(sc);stex.encoding=THREE.sRGBEncoding;
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:stex,toneMapped:false}));
+screen.position.set(0,6.8,-10.3);scene.add(screen);
+const frame=new THREE.Mesh(new THREE.PlaneGeometry(SW+.8,SH+.8),new THREE.MeshBasicMaterial({color:0x000000}));frame.position.set(0,6.8,-10.32);scene.add(frame);
+const sGlow=glow(0xffffff,0,6.8,-10.1,SW*1.5,SH*1.9,.18);
+const spill=new THREE.SpotLight(0xffffff,2.2,48,Math.PI/3.2,1,1.4);spill.position.set(0,7,-9.5);spill.target.position.set(0,0,10);scene.add(spill,spill.target);
+const stageLed=new THREE.Mesh(new THREE.BoxGeometry(SW+1,.05,.05),ledBlue);stageLed.position.set(0,1.45,-10.1);scene.add(stageLed);
+glow(0x4f7bff,0,1.45,-10,SW*1.2,1.2,.5);
+function paintScreen(){
+ const f=FILMS[film],w=base.width,h=base.height,g=bx.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,f.c[1]);g.addColorStop(.55,f.c[0]);g.addColorStop(1,'#050505');bx.fillStyle=g;bx.fillRect(0,0,w,h);
+ const v=bx.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');bx.fillStyle=v;bx.fillRect(0,0,w,h);
+ bx.fillStyle='#fff';bx.textAlign='center';let fs=118;const T=f.t.toUpperCase();
+ do{bx.font=`700 ${fs}px "Inter Tight",Inter,sans-serif`;fs-=4}while(bx.measureText(T).width>w*.82);
+ bx.shadowColor='rgba(0,0,0,.5)';bx.shadowBlur=30;bx.fillText(T,w/2,h*.5);bx.shadowBlur=0;
+ bx.font='500 32px Inter,sans-serif';bx.fillStyle='rgba(255,255,255,.78)';bx.fillText('Wasla Biograf  ·  '+TIMES[time],w/2,h*.5+62);
+ bx.font='700 24px "Inter Tight",sans-serif';bx.fillStyle='rgba(255,255,255,.4)';bx.textAlign='right';bx.fillText('WASLA',w-28,h-24);
+ const col=lin(f.c[1]);spill.color.copy(col);sGlow.material.color.copy(col);drawScreen(0);
+}
+const motes=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.02+Math.random()*.05}));
+function drawScreen(t){
+ const w=sc.width,h=sc.height,f=FILMS[film],T=t/1000,L=20,ph=T%L,c1=f.c[1],c0=f.c[0];
+ const fade=(a,b,x)=>Math.max(0,Math.min(1,Math.min((x-a)/.6,(b-x)/.6)));
+ sx.globalAlpha=1;sx.fillStyle='#000';sx.fillRect(0,0,w,h);
+ if(t===0||ph>=16){ // titelkort
+  sx.globalAlpha=t===0?1:fade(16,L+.6,ph);sx.drawImage(base,0,0);
+ }else if(ph<3.2){ // studiekort
+  sx.globalAlpha=fade(0,3.2,ph);sx.fillStyle='#fff';sx.textAlign='center';
+  sx.font='600 26px Inter,sans-serif';sx.fillStyle='rgba(255,255,255,.7)';sx.fillText('W A S L A   B I O G R A F',w/2,h/2-20);
+  sx.font='500 22px Inter,sans-serif';sx.fillStyle='rgba(255,255,255,.5)';sx.fillText('præsenterer',w/2,h/2+22);
+ }else if(ph<8.5){ // landskab med kamera-fart
+  const k=ph-3.2;sx.globalAlpha=fade(3.2,8.5,ph);
+  const sky=sx.createLinearGradient(0,0,0,h);sky.addColorStop(0,c0);sky.addColorStop(.7,c1);sky.addColorStop(1,'#000');sx.fillStyle=sky;sx.fillRect(0,0,w,h);
+  sx.fillStyle='rgba(255,255,240,.9)';sx.beginPath();sx.arc(w*.68,h*.42,46+k*4,0,7);sx.fill();
+  [[.55,.18,'rgba(0,0,0,.35)',40],[.68,.32,'rgba(0,0,0,.55)',90],[.8,.5,'rgba(0,0,0,.85)',170]].forEach(([y,amp,col,sp],i)=>{
+   sx.fillStyle=col;sx.beginPath();sx.moveTo(0,h);for(let x=0;x<=w;x+=16){const X=x+k*sp;sx.lineTo(x,h*y-amp*h*.5*(Math.sin(X*.004+i)*.6+Math.sin(X*.011+i*2)*.4))}sx.lineTo(w,h);sx.fill()});
+  if(((T*3)|0)%7==0){sx.fillStyle='rgba(255,255,255,.18)';sx.fillRect(0,0,w,h)}
+ }else if(ph<11.5){ // tagline
+  sx.globalAlpha=fade(8.5,11.5,ph);sx.fillStyle='#fff';sx.textAlign='center';sx.font='700 54px "Inter Tight",Inter,sans-serif';
+  sx.fillText(ph<10?'ÉN NAT.':'ÉT LÆRRED.',w/2,h/2+18);
+ }else{ // lysfart / stjerner
+  const k=ph-11.5;sx.globalAlpha=fade(11.5,16,ph);sx.fillStyle=c0;sx.fillRect(0,0,w,h);
+  sx.strokeStyle=c1;sx.lineCap='round';
+  for(const m of motes){const a=m.x*6.283,d=((m.y+k*(.25+m.s*4))%1),r1=d*w*.7,r2=r1+20+d*120;sx.globalAlpha=fade(11.5,16,ph)*d;sx.lineWidth=m.r;sx.beginPath();sx.moveTo(w/2+Math.cos(a)*r1,h/2+Math.sin(a)*r1*.6);sx.lineTo(w/2+Math.cos(a)*r2,h/2+Math.sin(a)*r2*.6);sx.stroke();}
+  sx.globalAlpha=fade(13,16,ph);sx.fillStyle='#fff';sx.textAlign='center';sx.font='600 30px Inter,sans-serif';sx.fillText('KUN I BIOGRAFEN',w/2,h/2+10);
+ }
+ sx.globalAlpha=1;sx.fillStyle='#000';sx.fillRect(0,0,w,26);sx.fillRect(0,h-26,w,26);
+ sx.fillStyle='rgba(255,255,255,.035)';for(let i=0;i<60;i++)sx.fillRect(Math.random()*w,Math.random()*h,2,2);
+ stex.needsUpdate=true;
+}
+
+// seats
+const ROWS=13,PER=20,N=ROWS*PER,seats=[];
+const COL={free:0x8e1d2a,prem:0xc98a34,taken:0x26262b,sel:0x2fe0a0,wc:0x3d7bff};
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+const ex=(w,h,r,d,b)=>{const g=new THREE.ExtrudeGeometry(rr(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:6});g.center();return g;};
+const gBack=ex(.74,.92,.16,.12,.07),gSeat=ex(.74,.62,.14,.08,.07);gSeat.rotateX(-Math.PI/2);
+const gArm=ex(.12,.82,.06,.14,.04);gArm.rotateX(-Math.PI/2);
+const gBase=new THREE.BoxGeometry(.72,.34,.6),gCup=new THREE.TorusGeometry(.055,.014,8,20);gCup.rotateX(-Math.PI/2);
+const leather=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.42,metalness:0,envMapIntensity:.9});
+const dark=new THREE.MeshStandardMaterial({color:lin(0x151012),roughness:.5,envMapIntensity:.5});
+const chrome=new THREE.MeshStandardMaterial({color:lin(0xb8b8c0),roughness:.25,metalness:1,envMapIntensity:1});
+const IM=(g,m,n)=>{const i=new THREE.InstancedMesh(g,m,n);i.frustumCulled=false;scene.add(i);return i;};
+const iBack=IM(gBack,leather,N),iSeat=IM(gSeat,leather,N),iBase=IM(gBase,dark,N),iArm=IM(gArm,dark,N+ROWS*2),iCup=IM(gCup,chrome,N);
+const stepM=new THREE.MeshStandardMaterial({map:noiseTex('#161012',18,6),roughness:.95});
+let ai=0;const SP=1.08,AISLE=1.1;
+const sx0=c=>(c-(PER-1)/2)*SP+(c>=PER/2?AISLE/2:-AISLE/2);
+const put=(im,i,x,y,z,rx=0)=>{dummy.position.set(x,y,z);dummy.rotation.set(rx,0,0);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);};
+for(let r=0;r<ROWS;r++){
+ const y=r*.42,z=-3+r*1.35;
+ const st=new THREE.Mesh(new THREE.BoxGeometry(W*2,y+.01,1.35),stepM);st.position.set(0,y/2,z);scene.add(st);
+ if(r>0){const l=new THREE.Mesh(new THREE.BoxGeometry(W*2-.4,.025,.025),ledWarm);l.position.set(0,y-.03,z-.69);scene.add(l);}
+ {const d=new THREE.Mesh(new THREE.BoxGeometry(.5,.03,.03),ledBlue);d.position.set(0,y+.02,z-.66);scene.add(d);}
+ for(let c=0;c<PER;c++){
+  const i=r*PER+c,x=sx0(c);
+  const prem=r>=5&&r<=8&&c>=4&&c<=15;
+  put(iBase,i,x,y+.17,z+.05);put(iSeat,i,x,y+.5,z+.02);put(iBack,i,x,y+1.0,z+.36,.2);put(iCup,i,x+.54,y+.76,z-.28);
+  put(iArm,ai++,x-.54,y+.66,z);
+  if(c==PER/2-1||c==PER-1)put(iArm,ai++,x+.54,y+.66,z);
+  const wc=r==0&&(c<2||c>=PER-2);
+  const dz=z+10.3,dist=Math.hypot(x,dz),ang=Math.abs(Math.atan2(x,dz))*57.3;
+  const score=Math.round(Math.max(45,Math.min(99,100-Math.abs(dist-15.5)*2.6-ang*1.1)));
+  seats.push({id:`Række ${r+1}, plads ${c+1}`,short:`R${r+1}·${c+1}`,row:r,num:c+1,prem,wc,score,i,x,y,z,taken:false,sel:false});
+ }
+}
+for(;ai<N+ROWS*2;ai++){dummy.position.set(0,-50,0);dummy.updateMatrix();iArm.setMatrixAt(ai,dummy.matrix);}
+// selection markers
+const marks=Array.from({length:8},()=>{const g=glow(0x2fe0a0,0,-50,0,.9,.9,.9);return g;});
+let hover=-1;const tmpC=new THREE.Color();
+function paint(){
+ seats.forEach(s=>{tmpC.copy(lin(s.sel?COL.sel:s.taken?COL.taken:s.wc?COL.wc:s.prem?COL.prem:COL.free));
+  if(s.i===hover&&!s.taken&&!s.sel)tmpC.multiplyScalar(1.7);
+  iBack.setColorAt(s.i,tmpC);iSeat.setColorAt(s.i,tmpC);});
+ iBack.instanceColor.needsUpdate=iSeat.instanceColor.needsUpdate=true;
+ const sel=seats.filter(s=>s.sel);marks.forEach((m,k)=>{const s=sel[k];m.position.set(s?s.x:0,s?s.y+1.9:-50,s?s.z+.3:0);});
+ if(typeof paintMap2=='function')paintMap2();
+}
+[iBase,iSeat,iBack,iCup,iArm].forEach(i=>i.instanceMatrix.needsUpdate=true);
+// 2D sædekort
+(function(){let h='';for(let r=0;r<ROWS;r++){h+=`<div class="srow"><span class="rn">${r+1}</span>`;for(let c=0;c<PER;c++){if(c==PER/2)h+='<span class="ai"></span>';const s=seats[r*PER+c];h+=`<button class="sb" data-i="${s.i}" aria-label="${s.id}">${c+1}</button>`;}h+=`<span class="rn">${r+1}</span></div>`;}$('#smap').innerHTML=h;})();
+var sbs=[...document.querySelectorAll('#smap .sb')];
+{const w=$('#smw');requestAnimationFrame(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});}
+function paintMap2(){if(!sbs)return;seats.forEach(s=>{const b=sbs[s.i];b.className='sb'+(s.sel?' s':s.wc?' w':s.prem?' p':'');b.disabled=s.taken;b.setAttribute('aria-pressed',s.sel);});
+ const sel=seats.filter(s=>s.sel),si=$('#sinfo');
+ si.innerHTML=sel.length?`<span>Valgt: <b>${sel.map(s=>s.short).join(', ')}</b> · udsigt ${Math.round(sel.reduce((a,s)=>a+s.score,0)/sel.length)}/100</span><button type="button" id="seeview">Se udsigten fra pladsen ↑</button>`:'<span style="color:var(--mut)">Ingen pladser valgt endnu.</span>';
+ const sv=$('#seeview');if(sv)sv.onclick=()=>{goSeat(sel[0]);if(innerWidth>600)stage.scrollIntoView({behavior:'smooth',block:'center'});};}
+$('#smap').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||b.disabled)return;tapSeat(seats[+b.dataset.i],true);});
+const hits=[iBack,iSeat];
+function rand(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6d2b79f5)>>>0)/4294967296;}
+function layout(){const R=rand(film*31+time*7+day*101+3);seats.forEach(s=>{s.taken=R()<.32;s.sel=false;});paint();cart();}
+
+// camera: eased flights, orbit with inertia, look-around from the seat
+const C=new THREE.Vector3(0,2.6,4.5);
+const C0=C.clone(),st={mode:'over',yaw:Math.PI,pitch:.42,dist:15.5,eye:new THREE.Vector3(),ly:Math.PI,lp:.12,pf:1};
+const look=new THREE.Vector3();let fl=null,vy=0,vp=0,dragging=false,idle=0;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function pose(){
+ if(st.mode=='over'){const cp=Math.cos(st.pitch);
+  return{p:new THREE.Vector3(C.x+st.dist*Math.sin(st.yaw)*cp,C.y+st.dist*Math.sin(st.pitch),C.z+st.dist*Math.cos(st.yaw)*cp),l:C.clone(),f:baseFov};}
+ const cp=Math.cos(st.lp);
+ return{p:st.eye.clone(),l:st.eye.clone().add(new THREE.Vector3(Math.sin(st.ly)*cp,Math.sin(st.lp),Math.cos(st.ly)*cp)),f:Math.min(90,Math.max(22,baseFov*.86*st.pf))};
+}
+function flyTo(dur){if(still){fl=null;return;}fl={p:cam.position.clone(),l:look.clone(),f:cam.fov,t0:performance.now(),d:dur};}
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1400);}
+function seatCard(s){
+ $('#seatinfo').textContent=`${s.id} · ${s.wc?'Kørestolsplads':s.prem?'Premium':'Standard'}${s.sel?' · valgt ✓':''}`;
+ $('#scnum').textContent=s.score+'/100';$('#scbar').style.width=s.score+'%';
+ const alt=!s.prem&&seats.filter(x=>x.prem&&!x.taken&&!x.sel).sort((a,b)=>b.score-a.score)[0];
+ const u=$('#upsell');u.classList.toggle('on',!!alt);
+ if(alt){u.textContent=`Se fra premium ${alt.short} · udsigt ${alt.score}/100 (+20 kr.)`;u.onclick=()=>{s.sel=false;alt.sel=true;paint();cart();goSeat(alt);toast('Opgraderet til premium');};}
+}
+function sizeStage(){if(innerWidth>600){stage.style.height='';return}stage.style.setProperty('height',Math.max(380,innerHeight-document.querySelector('.cart').offsetHeight)+'px','important');}
+sizeStage();addEventListener('resize',sizeStage);
+function fitStage(){if(innerWidth>600)return;const go=b=>{const r=stage.getBoundingClientRect();if(Math.abs(r.top)>2)scrollTo({top:scrollY+r.top,behavior:b})};go('smooth');setTimeout(()=>go('auto'),700);}
+function goSeat(s,noScroll){
+ seatCard(s);st.pf=1;if(!noScroll)fitStage();
+ st.eye.set(s.x,s.y+1.42,s.z+.12);
+ const d=new THREE.Vector3(0,6.6,-10.3).sub(st.eye);
+ st.ly=Math.atan2(d.x,d.z);st.lp=Math.atan2(d.y,Math.hypot(d.x,d.z));
+ st.mode='pov';vy=vp=0;flyTo(1600);stage.classList.add('pov');
+}
+function goOver(){if(st.mode=='over')return;st.pf=1;st.mode='over';vy=vp=0;flyTo(1400);stage.classList.remove('pov');}
+$('#back').onclick=goOver;
+
+// input
+const cv=renderer.domElement,ray=new THREE.Raycaster(),v=new THREE.Vector2();
+const pts=new Map();let moved=0,pinch=0;
+const pick=e=>{const r=cv.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(v,cam);const h=ray.intersectObjects(hits)[0];return h&&h.instanceId!=null?seats[h.instanceId]:null;};
+let panBtn=false,mid=null;
+function pan(dx,dy){if(st.mode!='over')return;const k=st.dist*.0016,sy=Math.sin(st.yaw),cy=Math.cos(st.yaw);
+ C.x=Math.min(9,Math.max(-9,C.x-(cy*dx)*k-(sy*dy)*k));C.z=Math.min(13,Math.max(-5,C.z+(sy*dx)*k-(cy*dy)*k));idle=0;}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;dragging=true;idle=0;fl=null;
+ panBtn=e.button==2||e.shiftKey;
+ if(pts.size==2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];}});
+cv.addEventListener('pointermove',e=>{
+ const p=pts.get(e.pointerId);
+ if(!p){if(e.pointerType=='mouse'&&!fl){const s=pick(e),h=s?s.i:-1;if(h!==hover){hover=h;paint();cv.style.cursor=s&&!s.taken?'pointer':'grab';}}return;}
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+ moved+=Math.abs(dx)+Math.abs(dy);idle=0;
+ if(pts.size==2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  zoom(pinch/d);pinch=d;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(mid)pan(m[0]-mid[0],m[1]-mid[1]);mid=m;return;}
+ if(moved<4)return;
+ fl=null;
+ if(panBtn&&st.mode=='over'){pan(dx,dy);return;}
+ if(st.mode=='over'){vy=-dx*.0055;vp=dy*.0045;st.yaw+=vy;st.pitch=Math.min(1.3,Math.max(.06,st.pitch+vp));}
+ else{vy=dx*.0045;vp=dy*.0035;st.ly+=vy;st.lp=Math.min(.7,Math.max(-.6,st.lp+vp));}
+});
+function up(e){
+ const was=pts.size;pts.delete(e.pointerId);if(!pts.size){dragging=false;mid=null;}
+ if(was>1||moved>8)return;
+ vy=vp=0;
+ const s=pick(e);if(!s)return;tapSeat(s);
+}
+function tapSeat(s,fromMap){
+ if(s.taken){toast('Pladsen er optaget');return;}
+ if(!s.sel&&seats.filter(x=>x.sel).length>=8){toast('Højst 8 billetter pr. køb');return;}
+ s.sel=!s.sel;paint();cart();if(s.sel&&s.wc)toast('Kørestolsplads – ledsager sidder ved siden af');
+ if(s.sel)goSeat(s,fromMap);else{toast(`${s.short} fjernet`);if(st.mode=='pov')goOver();}
+}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)dragging=false;});
+cv.addEventListener('pointerleave',()=>{if(hover>=0){hover=-1;paint();}});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(1+Math.max(-.25,Math.min(.25,e.deltaY*(e.ctrlKey?.01:.0015))));},{passive:false});
+function zoom(f){if(st.mode=='over')st.dist=Math.min(28,Math.max(5,st.dist*f));else st.pf=Math.min(1.25,Math.max(.4,st.pf*f));idle=0;}
+cv.addEventListener('dblclick',e=>{if(!pick(e))zoom(.7);});
+cv.tabIndex=0;cv.setAttribute('aria-label','3D-sal. Træk for at dreje, scroll eller knib for at zoome.');
+cv.addEventListener('keydown',e=>{const k=e.key;if(k=='+'||k=='=')zoom(.85);else if(k=='-')zoom(1.18);
+ else if(k=='ArrowLeft'||k=='ArrowRight'){const d=k=='ArrowLeft'?.06:-.06;if(st.mode=='over')st.yaw+=d;else st.ly-=d;}
+ else if(k=='ArrowUp'||k=='ArrowDown'){const d=k=='ArrowUp'?-.05:.05;if(st.mode=='over')st.pitch=Math.min(1.3,Math.max(.06,st.pitch+d));else st.lp=Math.min(.7,Math.max(-.6,st.lp-d));}
+ else if(k=='Escape')goOver();else return;e.preventDefault();idle=0;});
+function resetView(){C.copy(C0);Object.assign(st,{yaw:Math.PI,pitch:.42,dist:15.5,pf:1});if(st.mode=='pov'){st.mode='over';stage.classList.remove('pov');}flyTo(1200);}
+$('#zin').onclick=()=>zoom(.8);$('#zout').onclick=()=>zoom(1.25);$('#reset').onclick=resetView;
+let qty=2;
+const setQ=n=>{qty=Math.min(8,Math.max(1,n));$('#qn').textContent=qty;$('#best').textContent=qty==1?'Find bedste plads':`Find ${qty} pladser`;};
+$('#qm').onclick=()=>setQ(qty-1);$('#qp').onclick=()=>setQ(qty+1);
+$('#best').onclick=()=>{
+ let best=null,bs=1e9;
+ for(let r=0;r<ROWS;r++)for(const[lo,hi]of[[0,PER/2],[PER/2,PER]])for(let c=lo;c+qty<=hi;c++){
+  const blk=seats.slice(r*PER+c,r*PER+c+qty);if(blk.some(x=>x.taken))continue;
+  const mid=c+(qty-1)/2+.5,sc=Math.abs(r-7)*1.3+Math.abs(mid-PER/2)*.8+(blk.every(x=>x.prem)?-.5:0);
+  if(sc<bs){bs=sc;best=blk;}
+ }
+ if(!best){toast(`Ingen ${qty} pladser side om side – vælg selv`);return;}
+ seats.forEach(x=>x.sel=false);best.forEach(x=>x.sel=true);paint();cart();
+ goSeat(best[Math.floor((qty-1)/2)]);
+ toast(qty>1?`${qty} pladser side om side valgt`:'Bedste plads valgt');
+ stage.scrollIntoView({behavior:still?'auto':'smooth',block:'end'});};
+
+let baseFov=58;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+ baseFov=w<600?74:56;if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+// intro: glide in from high above the back rows
+{const o=pose();cam.position.set(9,15,22);look.copy(C);cam.fov=o.f;if(!still){fl={p:cam.position.clone(),l:C.clone(),f:o.f,t0:performance.now()+200,d:2600};}else{cam.position.copy(o.p);}}
+let last=performance.now(),fr=0;
+function loop(now){
+ requestAnimationFrame(loop);
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!dragging&&!fl){
+  if(Math.abs(vy)+Math.abs(vp)>1e-5){if(st.mode=='over'){st.yaw+=vy;st.pitch=Math.min(1.3,Math.max(.06,st.pitch+vp));}else{st.ly+=vy;st.lp=Math.min(.7,Math.max(-.6,st.lp+vp));}vy*=.9;vp*=.9;}
+  idle+=dt;
+  if(st.mode=='over'&&idle>4&&!still)st.yaw+=Math.sin(now*.00025)*.0009;
+ }
+ const P=pose();
+ if(fl){
+  const k=Math.min(1,Math.max(0,(now-fl.t0)/fl.d)),e=ease(k);
+  cam.position.lerpVectors(fl.p,P.p,e);cam.position.y+=Math.sin(Math.PI*e)*1.6;
+  look.lerpVectors(fl.l,P.l,e);cam.fov=fl.f+(P.f-fl.f)*e;
+  if(k>=1)fl=null;
+ }else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
+ cam.updateProjectionMatrix();cam.lookAt(look);
+ if(!still&&(fr++&1)==0)drawScreen(now);
+ marks.forEach((m,i)=>{if(m.position.y>-40){m.material.opacity=.65+.3*Math.sin(now*.004+i);}});
+ renderer.render(scene,cam);
+}
+requestAnimationFrame(loop);
+
+// cart
+let holdEnd=0,holdT=null;
+function cart(){
+ const sel=seats.filter(s=>s.sel);
+ const sum=sel.reduce((a,s)=>a+(s.prem?145:125),0);
+ $('#ctitle').textContent=sel.length?`${sel.length} ${sel.length>1?'billetter':'billet'} · fra ${sum} kr.`:'Vælg dine sæder';
+ const when=`${day==0?'I dag':day==1?'I morgen':wd[DAYS[day].getDay()]+' '+DAYS[day].getDate()+'/'+(DAYS[day].getMonth()+1)} kl. ${TIMES[time]}`;
+ $('#cseats').textContent=sel.length?`${FILMS[film].t} · ${when} · ${sel.length==1?sel[0].id:new Set(sel.map(s=>s.row)).size==1?`Række ${sel[0].row+1}, plads ${sel.map(s=>s.num).join(', ')}`:'Pladser '+sel.map(s=>s.short).join(', ')}`:`${FILMS[film].t} · ${when} · Standard 125 kr. · Premium 145 kr.`;
+ $('#pay').disabled=!sel.length;$('#clr').hidden=!sel.length;
+ if(sel.length&&!holdEnd){holdEnd=Date.now()+600000;tick();holdT=setInterval(tick,1000);}
+ if(!sel.length){holdEnd=0;clearInterval(holdT);$('#hold').textContent='';}
+}
+function tick(){const l=Math.max(0,holdEnd-Date.now());$('#hold').textContent=`Holdt ${String(Math.floor(l/60000)).padStart(2,'0')}:${String(Math.floor(l/1000)%60).padStart(2,'0')}`;
+ if(!l){seats.forEach(x=>x.sel=false);paint();cart();toast('Tiden udløb – pladserne er frigivet');}}
+$('#clr').onclick=()=>{seats.forEach(x=>x.sel=false);paint();cart();goOver();toast('Valg ryddet');};
+
+// checkout
+const TYPES=[['Voksen',125],['Barn under 12',95],['Pensionist',105]];
+const SNACKS=[['Popcornmenu','Stor popcorn + 2 sodavand',119],['Popcorn, mellem','',59],['Sodavand 0,5 l','',35],['Nachos med dip','',55],['Slik efter vægt','ca. 200 g',39]];
+let step=0,tq=[],sq=[],paid=false;
+const kr=n=>n.toLocaleString('da-DK')+' kr.';
+function totals(){const sel=seats.filter(s=>s.sel),prem=sel.filter(s=>s.prem).length;
+ const t=tq.reduce((a,n,i)=>a+n*TYPES[i][1],0)+prem*20,sn=sq.reduce((a,n,i)=>a+n*SNACKS[i][2],0);return{n:sel.length,prem,t,sn,all:t+sn};}
+function stepper(id,i,n){return `<div class="step"><button data-k="${id}" data-i="${i}" data-d="-1" aria-label="Færre">−</button><b>${n}</b><button data-k="${id}" data-i="${i}" data-d="1" aria-label="Flere">+</button></div>`;}
+function sheet(){
+ const T=totals(),sp=$('#steps').children;[...sp].forEach((e,i)=>e.classList.toggle('on',i<=step));
+ const body=$('#mbody'),nx=$('#mnext'),bk=$('#mback');nx.style.display='';bk.style.visibility=step&&!paid?'visible':'hidden';
+ if(paid){$('#mt').textContent='Tak for dit køb';$('#steps').style.display='none';
+  body.innerHTML=`<div class="tix"><small>DEMO – ikke en gyldig billet</small><b>${FILMS[film].t}</b>${$('#cseats').textContent.split(' · ').slice(1).join(' · ')}<br>Wasla Biograf · ${FILMS[film].sal.split(' · ')[0]}</div><p class="demo">I den rigtige løsning sendes billetten på mail og ligger i appen, klar til at blive scannet ved indgangen.</p>`;
+  nx.textContent='Luk';nx.disabled=false;$('#mtotal').textContent=kr(T.all);return;}
+ $('#steps').style.display='';
+ if(step==0){$('#mt').textContent='Hvem skal med?';
+  body.innerHTML=TYPES.map((t,i)=>`<div class="line"><div>${t[0]}<small>${kr(t[1])}</small></div>${stepper('t',i,tq[i])}</div>`).join('')+
+   (T.prem?`<p class="demo">${T.prem} premiumplads${T.prem>1?'er':''}: +20 kr. pr. stk.</p>`:'')+
+   (tq.reduce((a,b)=>a+b,0)!=T.n?`<p class="warn">Fordel ${T.n} billet${T.n>1?'ter':''} – du har valgt ${tq.reduce((a,b)=>a+b,0)}.</p>`:'');
+  nx.disabled=tq.reduce((a,b)=>a+b,0)!=T.n;nx.textContent='Videre til snacks';}
+ if(step==1){$('#mt').textContent='Snacks til salen';
+  body.innerHTML=SNACKS.map((t,i)=>`<div class="line"><div>${t[0]}<small>${t[1]?t[1]+' · ':''}${kr(t[2])}</small></div>${stepper('s',i,sq[i])}</div>`).join('')+'<p class="demo">Hentes ved kiosken uden kø – vis billetten.</p>';
+  nx.disabled=false;nx.textContent=sq.some(n=>n)?'Videre til betaling':'Spring over';}
+ if(step==2){$('#mt').textContent='Betaling';
+  body.innerHTML=`<div class="line"><div>Billetter<small>${$('#cseats').textContent}</small></div><b>${kr(T.t)}</b></div>`+
+   (T.sn?`<div class="line"><div>Snacks</div><b>${kr(T.sn)}</b></div>`:'')+
+   `<div class="payg">${['MobilePay','Apple Pay','Kort','Gavekort'].map(m=>`<button class="payb" data-pay="${m}">${m}</button>`).join('')}</div>`;
+  nx.style.display='none';}
+ $('#mtotal').textContent='I alt '+kr(T.all);
+}
+$('#mbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pay){paid=true;clearInterval(holdT);sheet();return;}
+ const arr=b.dataset.k=='t'?tq:sq,i=+b.dataset.i,n=Math.max(0,arr[i]+ +b.dataset.d);
+ if(b.dataset.k=='t'&&b.dataset.d>0&&tq.reduce((a,c)=>a+c,0)>=totals().n)return;arr[i]=Math.min(9,n);sheet();});
+function finish(){seats.forEach(x=>{if(x.sel){x.sel=false;x.taken=true;}});paid=false;paint();cart();goOver();toast('Billetter købt (demo)');}
+$('#mnext').onclick=()=>{if(paid){closeM();return;}step=Math.min(2,step+1);sheet();};
+$('#mback').onclick=()=>{step=Math.max(0,step-1);sheet();};
+$('#pay').onclick=()=>{const n=seats.filter(s=>s.sel).length;step=0;paid=false;tq=[n,0,0];sq=SNACKS.map(()=>0);sheet();$('#modal').classList.add('on');setTimeout(()=>$('#mnext').focus(),0);};
+const closeM=()=>{$('#modal').classList.remove('on');if(paid)finish();};
+$('#modal').onclick=e=>{if(e.target.id=='modal')closeM();};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#modal').classList.contains('on'))closeM();});
+
+$('#dates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;drawDates();layout();goOver();});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;time=+b.dataset.t;drawTimes();paintScreen();layout();goOver();});
+$('#posters').addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;film=+b.dataset.i;
+ document.querySelectorAll('.poster').forEach(p=>p.setAttribute('aria-pressed',p===b));
+ $('#ftitle').textContent=FILMS[film].t;$('#fsal').textContent=FILMS[film].sal;$('#fmeta').textContent=FILMS[film].m;paintScreen();layout();goOver();
+ stage.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});});
+
+document.fonts.ready.then(paintScreen);paintScreen();layout();
+}
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>
