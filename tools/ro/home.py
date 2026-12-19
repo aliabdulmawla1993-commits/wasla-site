@@ -41,7 +41,7 @@ CASES = [
  ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 106 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
  ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
  ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img(33920550, 800)),
- ('cases/butik-3d.html', 'Tøjbutik i 3D', 'Gå ind i butikken, tag en jakke ned og læg den i kurven.', '3D-demo', img(5490970, 700)),
+ ('cases/butik-3d.html', 'Tøjbutik i 3D', 'Gå rundt i butikken, se ægte 3D-tøj fra alle sider og læg det i kurven.', '3D-demo', img(5490970, 700)),
  ('cases/maegler.html', 'Boliger på 3 måder', 'Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside.', 'Demo til mæglere', '/media/villa/ude-1200.webp'),
  ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Eget projekt', img(12940608, 800)),
  ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'Eget projekt', img(31538377, 800)),
