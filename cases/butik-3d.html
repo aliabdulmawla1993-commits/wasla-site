@@ -156,7 +156,8 @@ var mobile=matchMedia('(max-width: 760px)').matches;
 var DPR=Math.min(window.devicePixelRatio||1, mobile?1.6:1.75);
 
 /* ---------- renderers: baggrund (sløres) + forgrund (valgt vare) ---------- */
-var R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,powerPreference:'high-performance'});
+var R;try{R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){R=null;}
+if(!R){$('load').innerHTML='<div style="max-width:420px;padding:24px;text-align:center"><span style="animation:none;display:block;margin-bottom:12px">3D kan ikke vises på denne enhed.</span><p style="margin:0;color:rgba(255,247,234,.75)">Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="/#kontakt" style="color:#ffb547">kontakt Wasla</a> for en gennemgang.</p></div>';return;}
 R.setPixelRatio(DPR);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0x000000,0);
 var snap=$('snap'),sctx=snap.getContext('2d');
