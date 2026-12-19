@@ -74,6 +74,8 @@ T = {
 'Vælg sæde og se lærredet fra netop den plads, før du køber.': ('Pick a seat and see the screen from that exact seat before you buy.', 'اختر مقعدك وشاهد الشاشة من مكانه قبل الشراء.'),
 'Stadion': ('Stadium', 'ملعب'),
 'Drej arenaen og se banen fra jeres plads.': ('Rotate the arena and see the pitch from your seat.', 'أدر الملعب وشاهد أرض الملعب من مقعدك.'),
+'Tøjbutik i 3D': ('3D clothing store', 'متجر ملابس ثلاثي الأبعاد'),
+'Gå ind i butikken, tag en jakke ned og læg den i kurven.': ('Walk into the store, take a jacket off the rack and add it to the bag.', 'ادخل المتجر، خذ سترة من الرف وأضفها إلى السلة.'),
 'Boliger på 3 måder': ('Homes shown 3 ways', 'العقارات بثلاث طرق'),
 'Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside.': ('Property film, 3D dollhouse and the agent\'s own website.', 'فيلم العقار، بيت دمية ثلاثي الأبعاد وموقع الوسيط الخاص.'),
 'Villa Solhav': ('Villa Solhav', 'فيلا سولهاف'),
