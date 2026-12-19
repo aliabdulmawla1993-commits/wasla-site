@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etagevælger i 3D – demo til projektsalg | Wasla</title>
+<meta name="description" content="Køberen drejer bygningen, trækker en etage ud og ser hvilke lejligheder der er ledige. Demo fra Wasla til ejendomsmæglere og projektsalg.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="canonical" href="https://wasla.dk/cases/etage.html">
+<meta property="og:title" content="Etagevælger i 3D – Wasla">
+<meta property="og:description" content="Drej bygningen, træk en etage ud, se ledige lejligheder. Demo til projektsalg.">
+<meta property="og:url" content="https://wasla.dk/cases/etage.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/media/villa/ude-1200.webp">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0d0b09;--ink:#f4efe7;--mute:rgba(244,239,231,.72);--line:rgba(244,239,231,.2);--gold:#d9b98a;--free:#7fc8a0;--res:#e8c46a;--sold:#c96a5a;--W:min(40vmin,360px);--D:calc(var(--W)*.62);--H:calc(var(--W)*.17)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(1200px 700px at 30% 40%,#2a2017 0,var(--bg) 60%)}
+a{color:inherit}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) clamp(20px,5vw,72px) 10px;position:relative;z-index:5}
+.logo{text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.42em}
+.back{font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+.back:hover{color:var(--ink)}
+.intro{padding:10px clamp(20px,5vw,72px) 0;max-width:1380px;margin:0 auto}
+.intro .cap{color:var(--gold);display:flex;gap:12px;align-items:center}
+.intro .cap:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-weight:200;font-size:clamp(36px,6vw,84px);line-height:.98;letter-spacing:-.035em;margin-top:14px}
+.lead{margin-top:14px;max-width:56ch;color:var(--mute);font-weight:300;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.app{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(16px,3vw,40px);max-width:1380px;margin:0 auto;padding:clamp(10px,2vw,24px) clamp(20px,5vw,72px) 40px;align-items:center}
+.stage{position:relative;z-index:1;height:min(78vh,720px);perspective:1800px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(var(--rx,58deg)) rotateZ(var(--rz,-38deg));transition:transform .2s}
+.ground{position:absolute;width:calc(var(--W)*1.9);height:calc(var(--W)*1.5);left:calc(var(--W)*-.95);top:calc(var(--W)*-.75);border-radius:50%;background:radial-gradient(closest-side,rgba(217,185,138,.18),transparent);transform:translateZ(-2px)}
+.fl{position:absolute;width:var(--W);height:var(--D);left:calc(var(--W)/-2);top:calc(var(--D)/-2);transform-style:preserve-3d;transform:translateZ(calc(var(--i)*var(--H))) translate(var(--ox,0),var(--oy,0));transition:transform .9s cubic-bezier(.2,.75,.15,1),opacity .6s,filter .6s;cursor:pointer}
+.fl .top{position:absolute;inset:0;transform:translateZ(var(--H));background:#e9e1d4;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr .3fr 1fr;gap:3px;padding:6px;border-radius:3px;box-shadow:inset 0 0 0 2px #cfc3b0}
+.fl .roof{background:linear-gradient(135deg,#3a332b,#2a241e);box-shadow:inset 0 0 0 2px #4a4036}
+.fl .roof *{display:none}
+.u{border-radius:2px;position:relative;transition:filter .3s,transform .3s}
+.u.free{background:color-mix(in srgb,var(--free) 70%,#fff)}
+.u.res{background:color-mix(in srgb,var(--res) 70%,#fff)}
+.u.sold{background:color-mix(in srgb,var(--sold) 55%,#fff)}
+.u.hl{filter:brightness(1.15);transform:translateZ(6px);box-shadow:0 0 0 2px #fff}
+.u span{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(8px,1.2vmin,12px)/1 'Inter Tight',sans-serif;color:#221b14}
+.hall{grid-column:1/3;background:#d8cdbb;border-radius:2px}
+.side{position:absolute;transform-origin:0 0;background:#c9bba6}
+.s1{width:var(--W);height:var(--H);top:var(--D);left:0;transform:rotateX(-90deg) translateY(calc(var(--H)*-1));background:linear-gradient(#b9a68d,#a8957c);transform-origin:0 0}
+.s2{width:var(--D);height:var(--H);left:var(--W);top:0;transform:rotateZ(90deg) rotateX(-90deg) translateY(calc(var(--H)*-1));background:linear-gradient(#cdbca4,#bba98f)}
+.s1:after,.s2:after{content:"";position:absolute;inset:22% 4%;background:repeating-linear-gradient(90deg,rgba(30,40,50,.75) 0 7%,transparent 7% 12.5%);border-radius:1px}
+.fl.dim{opacity:.28;filter:saturate(.4)}
+.fl.out{--ox:calc(var(--W)*-.08);--oy:calc(var(--D)*.62)}
+.fl.out .top{box-shadow:inset 0 0 0 2px #fff,0 30px 60px rgba(0,0,0,.5)}
+.fl:not(.roofed):hover .top{box-shadow:inset 0 0 0 2px var(--gold)}
+.lbl{position:absolute;right:calc(var(--W)*-.3);top:50%;transform:translateZ(calc(var(--H)*1.2)) rotateZ(38deg) rotateX(-58deg);font:500 11px/1 'Inter Tight';letter-spacing:.16em;color:var(--mute);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}.fl.out .lbl{opacity:1;color:var(--gold)}
+.panel{position:relative;z-index:3;background:#17130f;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,30px)}
+.panel h2{font-weight:200;font-size:clamp(28px,3vw,42px);letter-spacing:-.02em}
+.panel .sub{color:var(--mute);font-size:14px;margin-top:6px}
+.floors{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.floors button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px 'Inter Tight';cursor:pointer;padding:0 12px}
+.floors button[aria-pressed=true]{background:var(--gold);color:#1b140c;border-color:var(--gold)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none;display:grid;gap:8px}
+.list li button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:rgba(244,239,231,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:400 14px 'Inter Tight';cursor:pointer;min-height:52px}
+.list li button:hover,.list li button:focus-visible{border-color:var(--gold)}
+.list .dot{width:10px;height:10px;border-radius:50%}
+.list b{font-weight:500}
+.list small{color:var(--mute);display:block;font-size:12px;margin-top:2px}
+.list .st{font-size:12px;letter-spacing:.06em}
+.detail{margin-top:16px;padding:16px;border-radius:14px;background:rgba(217,185,138,.08);border:1px solid rgba(217,185,138,.35);display:none}
+.detail.on{display:block}
+.detail h3{font-weight:400;font-size:20px}
+.detail p{color:var(--mute);font-size:14px;margin-top:6px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:#1b140c;font:500 14px 'Inter Tight';text-decoration:none;margin-top:12px;border:0;cursor:pointer}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.08em;pointer-events:none}
+.fic{font-size:12px;color:var(--mute);margin-top:14px}
+.cta{max-width:1380px;margin:0 auto;padding:10px clamp(20px,5vw,72px) 70px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta p{color:var(--mute);flex:1 1 320px;font-size:15px;line-height:1.6}
+.cta .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+@media (max-width:860px){.app{grid-template-columns:1fr}.stage{height:min(52vh,420px)}:root{--W:min(56vw,300px)}}
+@media (prefers-reduced-motion:reduce){.fl,.world{transition:none}}
+</style>
+<script src="/config.js?v=4"></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Etagevælger i 3D – demo til projektsalg | Wasla", "description": "Køberen drejer bygningen, trækker en etage ud og ser hvilke lejligheder der er ledige. Demo fra Wasla til ejendomsmæglere og projektsalg.", "url": "https://wasla.dk/cases/etage.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Etagevælger i 3D", "item": "https://wasla.dk/cases/etage.html"}]}]</script>
+</head>
+<body>
+<header><a class="logo" href="/">WASLA</a><a class="back" href="/cases/maegler.html">← Alle bolig-demoer</a></header>
+<section class="intro">
+  <p class="cap">Demo · Projektsalg</p>
+  <h1>Vælg etage.<br>Se hvad der er ledigt.</h1>
+  <p class="lead">Køberen drejer bygningen, trækker en etage ud og ser med det samme, hvilke lejligheder der er ledige, reserverede eller solgt. Perfekt til nybyggeri og projektsalg.</p>
+</section>
+<main class="app">
+  <div class="stage" id="stage" aria-label="3D-model af bygningen. Vælg en etage for at trække den ud.">
+    <div class="world" id="world"><div class="ground"></div></div>
+    <p class="hint">Træk for at dreje · Tryk på en etage</p>
+  </div>
+  <aside class="panel" aria-live="polite">
+    <p class="cap" style="color:var(--gold)">Strandparken · Hus A</p>
+    <h2 id="ttl">Vælg en etage</h2>
+    <p class="sub" id="sum">5 etager · 20 lejligheder</p>
+    <div class="floors" id="floors" role="group" aria-label="Etager"></div>
+    <div class="legend"><span><i style="background:var(--free)"></i>Ledig</span><span><i style="background:var(--res)"></i>Reserveret</span><span><i style="background:var(--sold)"></i>Solgt</span></div>
+    <ul class="list" id="list"></ul>
+    <div class="detail" id="det"><h3 id="dt"></h3><p id="dp"></p><a class="btn" href="tel:+4560484470">Book fremvisning</a></div>
+    <p class="fic">Fiktivt eksempel. Navne, priser og status er opdigtede.</p>
+  </aside>
+</main>
+<section class="cta">
+  <p>Vil I have en etagevælger til jeres næste projekt? Vi bygger den med jeres egne plantegninger og priser, og I kan selv opdatere status. Ring til Ali på 60 48 44 70.</p>
+  <a class="btn" href="tel:+4560484470">Ring til Ali</a>
+  <a class="btn ghost" href="https://wa.me/4560484470">WhatsApp</a>
+</section>
+<script>
+(function(){
+var F=['Stue','1. sal','2. sal','3. sal','4. sal'],ST={free:'Ledig',res:'Reserveret',sold:'Solgt'},COL={free:'var(--free)',res:'var(--res)',sold:'var(--sold)'};
+var seed=[['sold','free','res','free'],['free','sold','free','free'],['res','free','sold','free'],['free','free','res','sold'],['sold','res','free','free']];
+var M2=[68,94,82,112],RUM=[2,4,3,4];
+var D=F.map(function(n,i){return seed[i].map(function(s,j){var m=M2[j]+i*2;return{id:'A'+(i)+(j+1),st:s,m2:m,rum:RUM[j],pris:Math.round((m*52000+i*150000)/5000)*5000}})});
+var world=document.getElementById('world'),floors=document.getElementById('floors'),list=document.getElementById('list'),ttl=document.getElementById('ttl'),sum=document.getElementById('sum'),det=document.getElementById('det');
+var els=[],cur=-1,fmt=function(n){return n.toLocaleString('da-DK')+' kr.'};
+F.forEach(function(name,i){
+  var f=document.createElement('div');f.className='fl';f.style.setProperty('--i',i);f.setAttribute('role','button');f.tabIndex=-1;
+  var units=D[i].map(function(u,j){return '<div class="u '+u.st+'" data-u="'+j+'"><span>'+u.id+'</span></div>'});
+  f.innerHTML='<div class="side s1"></div><div class="side s2"></div><div class="top">'+units[0]+units[1]+'<div class="hall"></div>'+units[2]+units[3]+'</div><span class="lbl">'+name.toUpperCase()+'</span>';
+  f.addEventListener('click',function(e){var u=e.target.closest('.u');pick(i,u?+u.dataset.u:null)});
+  world.appendChild(f);els.push(f);
+  var b=document.createElement('button');b.textContent=i===0?'St':i;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed','false');b.onclick=function(){pick(i)};floors.appendChild(b);
+});
+var roof=document.createElement('div');roof.className='fl roofed';roof.style.setProperty('--i',F.length);roof.innerHTML='<div class="side s1" style="height:calc(var(--H)*.35)"></div><div class="top roof" style="transform:translateZ(calc(var(--H)*.35))"></div>';world.appendChild(roof);
+function pick(i,u){
+  if(cur===i&&u==null){cur=-1;els.forEach(function(e){e.classList.remove('out','dim')});roof.classList.remove('dim');[].forEach.call(floors.children,function(b){b.setAttribute('aria-pressed','false')});ttl.textContent='Vælg en etage';sum.textContent='5 etager · 20 lejligheder';list.innerHTML='';det.classList.remove('on');return}
+  cur=i;els.forEach(function(e,k){e.classList.toggle('out',k===i);e.classList.toggle('dim',k>i)});roof.classList.add('dim');
+  [].forEach.call(floors.children,function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+  var fr=D[i].filter(function(x){return x.st==='free'}).length;ttl.textContent=F[i];sum.textContent=fr+' af 4 lejligheder ledige';
+  list.innerHTML='';D[i].forEach(function(x,j){var li=document.createElement('li');li.innerHTML='<button><i class="dot" style="background:'+COL[x.st]+'"></i><span><b>Lejlighed '+x.id+'</b><small>'+x.rum+' vær. · '+x.m2+' m²</small></span><span class="st">'+(x.st==='sold'?ST[x.st]:fmt(x.pris))+'</span></button>';li.firstChild.onclick=function(){show(i,j)};li.firstChild.onmouseenter=function(){hl(i,j)};list.appendChild(li)});
+  if(u!=null)show(i,u);else det.classList.remove('on');
+}
+function hl(i,j){els[i].querySelectorAll('.u').forEach(function(e){e.classList.toggle('hl',+e.dataset.u===j)})}
+function show(i,j){var x=D[i][j];hl(i,j);document.getElementById('dt').textContent='Lejlighed '+x.id+' · '+ST[x.st];document.getElementById('dp').textContent=x.rum+' værelser · '+x.m2+' m² · '+F[i]+(x.st==='sold'?'. Solgt.':'. Pris '+fmt(x.pris)+'. Altan mod vest og elevator i opgangen.');det.classList.add('on')}
+/* drej med træk / mus */
+var st=document.getElementById('stage'),rz=-38,rx=58,dn=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ap(){world.style.setProperty('--rz',rz+'deg');world.style.setProperty('--rx',rx+'deg')}
+st.addEventListener('pointerdown',function(e){if(e.target.closest('.fl'))return;dn={x:e.clientX,y:e.clientY,rz:rz,rx:rx};st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',function(e){if(!dn)return;rz=dn.rz+(e.clientX-dn.x)*.35;rx=Math.max(35,Math.min(72,dn.rx-(e.clientY-dn.y)*.2));ap()});
+st.addEventListener('pointerup',function(){dn=null});st.addEventListener('pointercancel',function(){dn=null});
+if(!still){var t0=performance.now(),idle=true;st.addEventListener('pointerdown',function(){idle=false});(function spin(t){if(idle&&cur<0){rz=-38+Math.sin((t-t0)/3200)*10;ap()}requestAnimationFrame(spin)})(t0)}
+setTimeout(function(){if(cur<0)pick(2)},1400);
+})();
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>

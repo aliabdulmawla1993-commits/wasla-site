@@ -133,7 +133,7 @@ P += [
   ['husmodel', 'nybyggeri', 'mobler', 'bil'],
   [('Hvordan ser det ud?', 'Prøv de tre demoer på wasla.dk/cases/maegler.html på din mobil.'), ('Hvad koster det?', '1.995 kr. ekskl. moms pr. bolig. Har I 10 sager eller flere om måneden, er prisen 1.495 kr. pr. bolig. Ingen binding. Prisen er med jeres egne fotos og plantegning. Skal vi selv fotografere boligen, giver vi en pris oveni.'), ('Virker det på alle telefoner?', 'Ja. Det kører i browseren uden app.')],
   pris0='<div><span>3D-bolig</span><b>1.995 kr.</b><span>pr. bolig · 1.495 kr. ved 10+ sager/md.</span></div>',
-  extra='<section class="sec dark"><div class="wrap shead"><p class="kick">Prøv demoen</p><h2>Gå rundt i en bolig<br><em>lige nu.</em></h2><p class="mut">Åbn den på mobilen, og tryk på et rum.</p><div class="lbtns"><a class="btn" href="/cases/maegler.html">Se de 3 bolig-demoer</a></div></div></section>'),
+  extra='<section class="sec dark"><div class="wrap shead"><p class="kick">Prøv demoen</p><h2>Gå rundt i en bolig<br><em>lige nu.</em></h2><p class="mut">Åbn den på mobilen, og tryk på et rum.</p><div class="lbtns"><a class="btn" href="/cases/maegler.html">Se de 4 bolig-demoer</a></div></div></section>'),
  branch('hjemmeside-til-koereskole/', 'Hjemmeside til køreskole', 'Til køreskoler og kursuscentre', 'til køreskoler og kurser',
   'Hjemmeside til køreskole og kursuscenter | Wasla', 'Hjemmeside til køreskoler og kursuscentre med holdstart, priser og booking. Lavet af en, der selv er kørelærer. Ring 60 48 44 70.',
   'Hjemmeside til køreskoler, <em>lavet af en kørelærer.</em>', 'Ali er selv kørelærer hos SikkerTrafikant i Lyngby. Han ved, hvad elever og forældre leder efter: pris, holdstart, og hvor hurtigt man kan få kørekort.',
@@ -241,7 +241,7 @@ def read_also(p):
         links += [('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?'), ('case-sikkertrafikant/', 'Case: SikkerTrafikant')]
     elif kind == 'branch':
         links += [(f"webdesigner-{o['slug']}/", f"Webdesigner i {o['kort']}") for o in P if 'path' not in o]
-        if p['path'] == 'hjemmeside-til-ejendomsmaegler/': links.append(('cases/maegler.html', 'Case: 3 bolig-demoer'))
+        if p['path'] == 'hjemmeside-til-ejendomsmaegler/': links.append(('cases/maegler.html', 'Case: 4 bolig-demoer'))
         links += [('case-sikkertrafikant/', 'Case: SikkerTrafikant'), ('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?')]
     else:
         links += [(o['path'], o['link']) for o in P if o.get('kind') == 'branch'] + [('webdesigner-lyngby/', 'Webdesigner i Lyngby')]
