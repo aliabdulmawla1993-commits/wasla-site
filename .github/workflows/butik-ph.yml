@@ -1,0 +1,22 @@
+name: Butik Poly Haven
+on:
+  push:
+    branches: [butik-assets]
+    paths: ['tools/butik/ph.py', '.github/workflows/butik-ph.yml']
+permissions:
+  contents: write
+jobs:
+  ph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: butik-assets}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm i -g @gltf-transform/cli@4 && pip install -U pillow
+      - run: python3 -u tools/butik/ph.py
+        timeout-minutes: 50
+      - run: |
+          git config user.name "Wasla"; git config user.email "waslakundeservice@gmail.com"
+          git add tools/butik/ph
+          git commit -m "Butik: Poly Haven" && git pull --rebase -q origin butik-assets && git push origin HEAD:butik-assets
