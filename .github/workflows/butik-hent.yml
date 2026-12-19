@@ -1,0 +1,22 @@
+name: Butik hent modeller
+on:
+  push:
+    branches: [butik-assets]
+    paths: ['tools/butik/valg.txt', 'tools/butik/hent.py', '.github/workflows/butik-hent.yml']
+permissions:
+  contents: write
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: butik-assets}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm i -g @gltf-transform/cli@4
+      - run: python3 -u tools/butik/hent.py
+        timeout-minutes: 50
+      - run: |
+          git config user.name "Wasla"; git config user.email "waslakundeservice@gmail.com"
+          git add tools/butik/raw
+          git commit -m "Butik: modeller hentet" && git pull --rebase -q origin butik-assets && git push origin HEAD:butik-assets
