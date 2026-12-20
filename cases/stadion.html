@@ -194,6 +194,30 @@ h1,h2,p{margin:0}
 #choose{background:#fff;color:#0b0d12}
 @media (max-width:380px){.acts button{font-size:12px!important;padding:0 4px!important}.qty button{width:28px!important}}
 .has-sel #choose{display:none}
+
+#fxbar{position:fixed;left:16px;top:78px;display:flex;gap:6px;padding:5px;border-radius:14px;z-index:3}
+#fxbar button{height:38px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#fxbar button[aria-pressed=true]{background:#ffe27a;color:#14120a}
+#goalfx{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;opacity:0;transition:opacity .25s}
+#goalfx.on{opacity:1}
+#goalfx b{font:900 clamp(64px,14vw,190px)/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:0 0 40px rgba(255,226,122,.9),0 10px 60px rgba(0,0,0,.6);transform:scale(.6);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#goalfx.on b{transform:scale(1)}
+.sh2{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}.sh2[hidden]{display:none}.sh2 .box{width:100%;max-width:440px;border-radius:22px;padding:24px;max-height:92vh;overflow:auto}
+.pm{display:grid;gap:8px;margin:14px 0}
+.pm label{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);cursor:pointer;font:500 15px Inter,system-ui,sans-serif}
+.pm input{accent-color:#ffe27a;width:18px;height:18px}
+.pm small{margin-left:auto;opacity:.6;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tk{background:linear-gradient(160deg,#1b2a4a,#0c1222);border-radius:20px;padding:20px;margin-top:12px;border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
+.tk:before{content:"DEMO";position:absolute;right:-34px;top:16px;transform:rotate(35deg);background:#ffe27a;color:#14120a;font:800 11px Inter;padding:4px 40px;letter-spacing:.2em}
+.tk h3{font:700 18px Inter,system-ui;margin:0}
+.tk p{margin:4px 0 0;opacity:.75;font-size:13px}
+.tk .row{display:flex;gap:16px;margin-top:14px}
+.tk .row div{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.1em}
+.tk .row b{display:block;font-size:18px;opacity:1;color:#fff;letter-spacing:0;text-transform:none}
+.tk canvas{display:block;margin:16px auto 0;background:#fff;border-radius:10px;padding:10px;width:170px;height:170px}
+.tk .warn{text-align:center;font-size:11px;opacity:.7;margin-top:8px}
+@media (max-width:860px){#fxbar{top:112px;bottom:auto;left:12px}#fxbar button{height:34px;padding:0 10px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){#goalfx b{transition:none}}
 </style>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
   <div class="box glass">
@@ -229,6 +253,25 @@ h1,h2,p{margin:0}
   <div class="tot"><span>I alt</span><span id="sumT"></span></div>
   <p class="note">Billetterne sendes som QR-kode i app og på mail. Demo – ingen betaling.</p>
   <div class="sbtn"><button id="closeSum" type="button" style="border:1px solid rgba(255,255,255,.25)">Tilbage</button><button id="pay" type="button" style="background:var(--buy);color:#14120a">Gå til betaling</button></div>
+</div></div>
+<div id="fxbar" class="glass" role="group" aria-label="Stemning"><button id="fxWave" type="button">🌊 Lav en bølge</button><button id="fxGoal" type="button">🎆 Fejr mål</button><button id="fxSnd" type="button" aria-pressed="false">🔈 Stadionlyd</button></div>
+<div id="goalfx" aria-live="polite"><b>MÅL!</b></div>
+<div id="pay2" class="sh2" hidden><div class="box glass" role="dialog" aria-modal="true" aria-labelledby="p2H">
+  <h2 id="p2H">Betaling</h2>
+  <p class="meta" id="p2I"></p>
+  <div class="pm">
+    <label><input type="radio" name="pm" value="MobilePay" checked> MobilePay <small>demo</small></label>
+    <label><input type="radio" name="pm" value="Kort"> Betalingskort <small>demo</small></label>
+    <label><input type="radio" name="pm" value="Apple Pay"> Apple Pay / Google Pay <small>demo</small></label>
+  </div>
+  <p class="note">Demo: der trækkes ingen penge, og der indtastes ingen kortdata. Hos en rigtig kunde kobler vi jeres betalingsudbyder på.</p>
+  <div class="sbtn"><button id="p2B" type="button" style="border:1px solid rgba(255,255,255,.25)">Tilbage</button><button id="p2OK" type="button" style="background:var(--buy);color:#14120a">Gennemfør demo-køb</button></div>
+</div></div>
+<div id="tix" class="sh2" hidden><div class="box glass" role="dialog" aria-modal="true" aria-labelledby="tH">
+  <h2 id="tH">Dine billetter 🎉</h2>
+  <p class="meta">Sådan ser billetten ud i app og på mail.</p>
+  <div id="tkL"></div>
+  <div class="sbtn"><button id="tW" type="button" style="border:1px solid rgba(255,255,255,.25)">Tilføj til Wallet</button><button id="tOK" type="button" style="background:#fff;color:#0b0d12">Færdig</button></div>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -470,7 +513,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
         B.lock-=dt;
         if(pause<=0){
           if(Math.abs(B.p.x)>52.5){
-            if(Math.abs(B.p.y)<3.4&&B.y<2.3){const t=B.p.x>0?0:1;score[t]++;B.last=t;pause=3;sb.classList.add('goal');B.v.multiplyScalar(.2)}
+            if(Math.abs(B.p.y)<3.4&&B.y<2.3){const t=B.p.x>0?0:1;score[t]++;B.last=t;pause=3;window.__wGoal&&window.__wGoal(t);sb.classList.add('goal');B.v.multiplyScalar(.2)}
             else{const gk=P.find(p=>p.gk&&Math.sign(p.home.x)===Math.sign(B.p.x));B.p.set(Math.sign(B.p.x)*50,0);B.v.set(0,0);B.owner=gk;B.hold=1.2}
           }else if(Math.abs(B.p.y)>34){B.p.y=Math.sign(B.p.y)*33.5;B.v.set(0,0);const o=chase[1-B.last]||chase[0];B.owner=o;B.hold=.9}
           else if(B.lock<=0&&B.y<1.4){let best=null,bd=1.3;P.forEach(p=>{const d=Math.hypot(p.g.position.x-B.p.x,p.g.position.z-B.p.y)*(p.gk?.7:1);if(d<bd){bd=d;best=p}});if(best){B.owner=best;B.hold=.5+Math.random()*1.1;B.v.set(0,0)}}
@@ -531,6 +574,69 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   const paint=(i,h)=>{mesh.setColorAt(i,col.setHex(h).convertSRGBToLinear());mesh.instanceColor.needsUpdate=true};
   function paintAll(){const G=new Set(grp);for(let i=0;i<seats.length;i++)mesh.setColorAt(i,col.setHex(G.has(i)?SEL:baseC(i)).convertSRGBToLinear());mesh.instanceColor.needsUpdate=true;paintMap()}
   paintAll();
+
+  /* ===== stemning: fans, bølge, lyskegler, fyrværkeri ===== */
+  const FXS=(()=>{
+    const fi=[];seats.forEach((s,i)=>{if(s.sold)fi.push(i)});
+    const N=fi.length,P=new Float32Array(N*3),A=new Float32Array(N),C=new Float32Array(N*3),Rn=new Float32Array(N);
+    const TC=[[.95,.96,.98],[.85,.22,.16],[.1,.25,.6],[1,.82,.3]];
+    fi.forEach((i,k)=>{const q=seats[i];P[k*3]=q.x;P[k*3+1]=q.y+.62;P[k*3+2]=q.z;A[k]=Math.atan2(q.z,q.x);
+      const home=q.x<8,c=TC[Math.random()<.8?(home?0:1):(home?2:3)];C[k*3]=c[0];C[k*3+1]=c[1];C[k*3+2]=c[2];Rn[k]=Math.random()});
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aA',new THREE.BufferAttribute(A,1));g.setAttribute('aC',new THREE.BufferAttribute(C,3));g.setAttribute('aR',new THREE.BufferAttribute(Rn,1));
+    const U={uT:{value:0},uW:{value:0},uWp:{value:0},uJ:{value:0},uS:{value:400}};
+    const fm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+      vertexShader:`attribute float aA;attribute vec3 aC;attribute float aR;uniform float uT,uW,uWp,uJ,uS;varying vec3 vC;varying float vU;
+      void main(){vec3 p=position;float d=abs(mod(aA-uWp+3.14159,6.28318)-3.14159);float w=uW*exp(-d*d*14.);
+      float j=uJ*abs(sin(uT*8.+aR*6.28));p.y+=w*1.05+j*.8+.04*sin(uT*1.7+aR*40.);vU=max(w,uJ*.8);vC=aC;
+      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uS*.95/-mv.z,1.5,60.)*(1.+vU*.25);}`,
+      fragmentShader:`varying vec3 vC;varying float vU;void main(){vec2 c=gl_PointCoord-vec2(.5,.5);
+      float head=length(c-vec2(0.,-.26))<.17?1.:0.;float body=(abs(c.x)<.27-c.y*.08&&c.y>-.08&&c.y<.48)?1.:0.;
+      float arms=vU>.2&&abs(c.x)>.27&&abs(c.x)<.4&&c.y>-.46&&c.y<.05?1.:0.;
+      float a=max(max(head,body),arms);if(a<.5)discard;vec3 col=head>.5?vec3(.78,.6,.48):vC;gl_FragColor=vec4(col*(.75+vU*.5),1.);}`});
+    const fans=new THREE.Points(g,fm);fans.frustumCulled=false;scene.add(fans);
+    /* lyskegler fra lysmasterne */
+    const beamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,
+      uniforms:{uO:{value:.07}},vertexShader:`varying float vY;varying float vF;void main(){vY=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vF=pow(abs(dot(n,normalize(-mv.xyz))),2.2);gl_Position=projectionMatrix*mv;}`,
+      fragmentShader:`uniform float uO;varying float vY;varying float vF;void main(){gl_FragColor=vec4(1.,.96,.86,uO*pow(vY,2.2)*vF);}`});
+    const beams=[];for(let i=0;i<10;i++){const s0=(i+.5)/10,h=pt(30.2,s0),from=new THREE.Vector3(h[0],32,h[1]),to=new THREE.Vector3(h[0]*.18,0,h[1]*.18);
+      const len=from.distanceTo(to),cg=new THREE.ConeGeometry(7,len,28,1,true);cg.translate(0,-len/2,0);
+      const m=new THREE.Mesh(cg,beamM);m.position.copy(from);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),to.clone().sub(from).normalize());m.renderOrder=5;scene.add(m);beams.push(m)}
+    /* fyrværkeri */
+    const FN=1800,fp=new Float32Array(FN*3),fc=new Float32Array(FN*3),fv=new Float32Array(FN*3),fl=new Float32Array(FN);
+    const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));fg.setAttribute('color',new THREE.BufferAttribute(fc,3));
+    const fw=new THREE.Points(fg,new THREE.PointsMaterial({size:1.7,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));fw.frustumCulled=false;scene.add(fw);
+    for(let i=0;i<FN;i++)fp[i*3+1]=-999;
+    let fpos=0;const pal=[[1,.85,.35],[1,.35,.25],[.4,.8,1],[1,1,1],[.55,1,.6]];
+    const burst=()=>{const a=Math.random()*6.283,r=38+Math.random()*10,cx=Math.cos(a)*r*1.35,cz=Math.sin(a)*r,cy=46+Math.random()*16,col=pal[Math.floor(Math.random()*pal.length)];
+      for(let k=0;k<150;k++){const i=fpos;fpos=(fpos+1)%FN;const u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u),sp=9+Math.random()*5;
+        fp[i*3]=cx;fp[i*3+1]=cy;fp[i*3+2]=cz;fv[i*3]=s*Math.cos(t)*sp;fv[i*3+1]=u*sp+3;fv[i*3+2]=s*Math.sin(t)*sp;fl[i]=1.8+Math.random()*1.0;fc.set(col,i*3)}};
+    let jump=0,wave=0,wavePos=0,nextWave=12,bursts=0,bt=0,prevT=0;
+    /* lyd: rolig stadionsus + jubel ved mål (WebAudio, ingen filer) */
+    let ac=null,crowd=null,roarG=null;
+    const sound=on=>{if(on&&!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
+        const len=ac.sampleRate*3,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.2}
+        const src=ac.createBufferSource();src.buffer=b;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;crowd=ac.createGain();crowd.gain.value=0;
+        const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.7;roarG=ac.createGain();roarG.gain.value=0;
+        src.connect(lp).connect(crowd).connect(ac.destination);src.connect(bp).connect(roarG).connect(ac.destination);src.start()}
+      if(!ac)return false;if(on){ac.resume();crowd.gain.setTargetAtTime(.35,ac.currentTime,.4)}else{crowd.gain.setTargetAtTime(0,ac.currentTime,.2);roarG.gain.setTargetAtTime(0,ac.currentTime,.2)}return true};
+    const roar=()=>{if(!ac||ac.state!=='running'||!crowd.gain.value)return;const t=ac.currentTime;roarG.gain.cancelScheduledValues(t);roarG.gain.setValueAtTime(roarG.gain.value,t);roarG.gain.linearRampToValueAtTime(1.6,t+.25);roarG.gain.setTargetAtTime(0,t+2.4,.8)};
+    const goal=()=>{jump=1;bursts=reduce?0:9;bt=0;roar();const o=$('goalfx');o.classList.add('on');clearTimeout(goal.h);goal.h=setTimeout(()=>o.classList.remove('on'),1900)};
+    window.__wGoal=goal;
+    $('fxGoal').onclick=goal;
+    $('fxWave').onclick=()=>{wave=reduce?0:1;wavePos=0};
+    $('fxSnd').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';if(sound(on)){b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 Stadionlyd':'🔈 Stadionlyd'}};
+    const resize=()=>{U.uS.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360))};resize();addEventListener('resize',resize);
+    return now=>{const t=now/1000,dt=Math.min(.05,t-prevT||0);prevT=t;U.uT.value=t;
+      if(!reduce){nextWave-=dt;if(nextWave<=0&&!wave){wave=1;wavePos=0;nextWave=28+Math.random()*12}}
+      if(wave){wavePos+=dt*1.25;U.uWp.value=wavePos;U.uW.value=Math.min(1,wavePos*2,(6.6-wavePos)*2);if(wavePos>6.6){wave=0;U.uW.value=0}}
+      if(jump>0){jump=Math.max(0,jump-dt*.28);U.uJ.value=Math.min(1,jump*1.6)}
+      if(bursts>0){bt-=dt;if(bt<=0){burst();bursts--;bt=.22+Math.random()*.3}}
+      for(let i=0;i<FN;i++){if(fl[i]<=0)continue;fl[i]-=dt;const j=i*3;fv[j+1]-=9.8*dt*.5;fv[j]*=.985;fv[j+1]*=.985;fv[j+2]*=.985;fp[j]+=fv[j]*dt;fp[j+1]+=fv[j+1]*dt;fp[j+2]+=fv[j+2]*dt;
+        const k=Math.max(0,Math.min(1,fl[i]/.9));fc[j]*=k<1?.97:1;fc[j+1]*=k<1?.97:1;fc[j+2]*=k<1?.97:1;if(fl[i]<=0)fp[j+1]=-999}
+      fg.attributes.position.needsUpdate=true;fg.attributes.color.needsUpdate=true;
+      beamM.uniforms.uO.value=.075+.025*Math.sin(t*.7)+(jump>0?.06*Math.abs(Math.sin(t*14)):0);
+    };
+  })();
 
   /* selection marker */
   const glow=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false,transparent:true});
@@ -659,7 +765,19 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   };
   $('closeSum').onclick=()=>{$('sheet').hidden=true};
   $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').hidden=true};
-  $('pay').onclick=()=>{$('sheet').hidden=true;toast('Demo – her kobles betaling (MobilePay/kort) på')};
+  $('pay').onclick=()=>{$('sheet').hidden=true;$('p2I').textContent=$('sumI').textContent+' · '+$('sumT').textContent;$('pay2').hidden=false};
+  $('p2B').onclick=()=>{$('pay2').hidden=true;$('sheet').hidden=false};
+  $('p2OK').onclick=()=>{
+    $('pay2').hidden=true;const s=seats[sel],c=CATS[s.cat];
+    $('tkL').innerHTML=grp.map((j,n)=>`<div class="tk"><h3>Nordhavn FC – Vestby United</h3><p>Lør 14. marts · 18:00 · Wasla Stadion · ${c.n}</p><div class="row"><div>Sektion<b>${s.sec}</b></div><div>Række<b>${s.row}</b></div><div>Sæde<b>${seats[j].num}</b></div><div>Indgang<b>${String.fromCharCode(65+(s.sec%6))}</b></div></div><canvas data-q="${s.sec}-${s.row}-${seats[j].num}" width="170" height="170" aria-label="Demo-QR-kode"></canvas><p class="warn">Demo-billet · ikke gyldig til adgang</p></div>`).join('');
+    $('tkL').querySelectorAll('canvas').forEach(cv=>{const x=cv.getContext('2d'),n=29,z=150/n;let h=0;for(const ch of cv.dataset.q)h=(h*31+ch.charCodeAt(0))>>>0;
+      const r=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296};x.fillStyle='#fff';x.fillRect(0,0,170,170);x.fillStyle='#0b0d12';
+      const fnd=(a,b)=>{x.fillRect(10+a*z,10+b*z,7*z,7*z);x.fillStyle='#fff';x.fillRect(10+(a+1)*z,10+(b+1)*z,5*z,5*z);x.fillStyle='#0b0d12';x.fillRect(10+(a+2)*z,10+(b+2)*z,3*z,3*z)};
+      for(let i=0;i<n;i++)for(let k=0;k<n;k++){const inF=(i<8&&k<8)||(i>n-9&&k<8)||(i<8&&k>n-9);if(!inF&&r()<.5)x.fillRect(10+i*z,10+k*z,z+.3,z+.3)}fnd(0,0);fnd(n-7,0);fnd(0,n-7)});
+    $('tix').hidden=false;if(window.__wGoal&&!reduce){}};
+  $('tOK').onclick=()=>{$('tix').hidden=true;toast('Tak! Sådan ser hele købet ud for jeres kunder.')};
+  $('tW').onclick=()=>toast('Demo – hos en rigtig kunde lægges billetten i Apple/Google Wallet');
+  [$('pay2'),$('tix')].forEach(el=>el.onclick=e=>{if(e.target===el)el.hidden=true});
   const setQ=n=>{qty=Math.max(1,Math.min(8,n));$('qn').textContent=qty;if(sel>=0&&!select(sel,false))select(sel,false)};
   $('qm').onclick=()=>setQ(qty-1);$('qp').onclick=()=>setQ(qty+1);
   $('best').onclick=()=>{
@@ -727,6 +845,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     if(hq){hover(hq);hq=null}
     boards.forEach(t=>t.offset.x=(now*.00004)%1);
     try{live(now)}catch(err){}
+    try{FXS(now)}catch(err){}
     if(mark.visible){pin.position.y=7+Math.sin(now*.003)*.45;const s=1+.35*((now*.0012)%1);halo.scale.setScalar(s);halo.material.opacity=1-((now*.0012)%1)}
     if(anim)anim(now);
     else if(view==='seat'){const t=base.t+yaw,p=base.p+pit;look.set(eye.x+Math.sin(t)*Math.cos(p),eye.y+Math.sin(p),eye.z+Math.cos(t)*Math.cos(p));camera.lookAt(look)}
