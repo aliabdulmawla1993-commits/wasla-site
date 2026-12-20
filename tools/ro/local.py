@@ -241,7 +241,7 @@ def read_also(p):
         links += [('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?'), ('case-sikkertrafikant/', 'Case: SikkerTrafikant')]
     elif kind == 'branch':
         links += [(f"webdesigner-{o['slug']}/", f"Webdesigner i {o['kort']}") for o in P if 'path' not in o]
-        if p['path'] == 'hjemmeside-til-ejendomsmaegler/': links += [('cases/maegler.html', 'Case: 4 bolig-demoer'), ('cases/maegler-side.html', 'Demo: mæglerens hjemmeside')]
+        if p['path'] == 'hjemmeside-til-ejendomsmaegler/': links.append(('cases/maegler.html', 'Case: 4 bolig-demoer'))
         links += [('case-sikkertrafikant/', 'Case: SikkerTrafikant'), ('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?')]
     else:
         links += [(o['path'], o['link']) for o in P if o.get('kind') == 'branch'] + [('webdesigner-lyngby/', 'Webdesigner i Lyngby')]
@@ -253,7 +253,7 @@ def read_also(p):
 def page(p):
     url = 'https://wasla.dk/' + (p['path'] if 'path' in p else f"webdesigner-{p['slug']}/")
     tpls = ''.join(
-        f'<a class="tc" href="{"/cases/maegler-side.html" if i=="husmodel" else f"/skabeloner/{i}.html"}" style="color:inherit"><div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
+        f'<a class="tc" href="/skabeloner/{i}.html" style="color:inherit"><div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
         f'<i>{MODE[by[i]["mode"]]}</i><b style="font-family:\'{S[i][1]}\'">{E(by[i]["name"])}</b><span>{E(by[i]["kind"])}</span></a>' for i in p['tpl'])
     why = ''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in p['why'])
     faqs = list(p['faq'])
