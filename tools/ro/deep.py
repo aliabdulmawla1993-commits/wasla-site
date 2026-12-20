@@ -66,6 +66,7 @@ STEPS = {
  'book': [('Vælg behandling', 'Du kan se pris og varighed med det samme.'), ('Vælg person og tid', 'Kun ledige tider vises.'), ('Få en sms', 'Med bekræftelse og et link til at flytte tiden.')],
  'repair': [('Book eller aflever', 'Vælg en tid eller kom forbi.'), ('Få en fast pris', 'Vi kigger på det og sender prisen på sms.'), ('Følg opgaven', 'Slå dit ordrenummer op her på siden.')],
  'course': [('Vælg hold', 'Se datoer og ledige pladser.'), ('Tilmeld dig', 'Privat eller via din arbejdsgiver.'), ('Mød op', 'Alt det praktiske står i bekræftelsen.')],
+ 'bolig': [('Se boligen hjemmefra', 'Boligfilm, 3D-tur og etagevælger – før du kommer ud.'), ('Book fremvisning', 'Vælg selv en ledig tid, også aften og weekend.'), ('Få salgsopstillingen', 'Den sendes på mail efter fremvisningen.')],
  'contact': [('Skriv eller ring', 'Fortæl kort, hvad du har brug for.'), ('Få et tilbud', 'Med fast pris inden for én hverdag.'), ('Vi går i gang', 'Du ved hele tiden, hvor opgaven er.')],
 }
 
@@ -74,6 +75,7 @@ ST = {
  'order': [('ok', 'Menu, valg af størrelse og tilbehør'), ('ok', 'Kurv med levering og tidspunkt'), ('ok', 'Ordrestatus efter bestilling'), ('int', 'Betaling med MobilePay og kort'), ('int', 'Bestillingen sendes til køkkenets skærm eller printer')],
  'shop': [('ok', 'Filtre, sortering og varianter'), ('ok', 'Lagerstatus og kurv'), ('ok', 'Fragtvalg og ordreoversigt'), ('int', 'Betaling og ordremail'), ('int', 'Lager fra jeres kassesystem')],
  'book': [('ok', 'Behandling, medarbejder og ledige tider'), ('ok', 'Kalenderfil til din egen kalender'), ('int', 'Rigtig kalender og sms-påmindelse'), ('int', 'Depositum og betaling')],
+ 'bolig': [('ok', 'Boligfilm, 3D-tur og etagevælger'), ('ok', 'Boliger til salg med filter, favoritter og prisfilter'), ('ok', 'Booking af fremvisning med kalenderfil'), ('ok', 'Salgsvurdering i tre trin'), ('int', 'Boliger hentes automatisk fra mæglersystemet'), ('int', 'Sms til køberen og besked til mægleren')],
  'contact': [('ok', 'Beregner og formular'), ('int', 'Henvendelsen sendes til jeres mail og CRM')],
 }
 
@@ -117,7 +119,7 @@ FAM = {'restaurant': 'resto', 'jul': 'resto', 'pizza': 'food', 'burger': 'food',
        'frisor': 'beauty', 'skonhed': 'beauty', 'sauna': 'sauna', 'vaskeri': 'laundry', 'skraedder': 'repair', 'smykker': 'repair', 'ur': 'repair', 'cykel': 'repair',
        'dyk': 'course', 'koreskole': 'course', 'kursus': 'course', 'bil': 'bil', 'fodbold': 'klub', 'studie': 'studio', 'bureau': 'agency', 'husmodel': 'bolig', 'nybyggeri': 'bolig'}
 
-STEPK = {'skraedder': 'repair', 'smykker': 'repair', 'ur': 'repair', 'cykel': 'repair', 'vaskeri': 'repair', 'dyk': 'course', 'koreskole': 'course', 'kursus': 'course'}
+STEPK = {'husmodel': 'bolig', 'skraedder': 'repair', 'smykker': 'repair', 'ur': 'repair', 'cykel': 'repair', 'vaskeri': 'repair', 'dyk': 'course', 'koreskole': 'course', 'kursus': 'course'}
 
 # Bestilling: tilvalg pr. ret. Format: {'ret' eller '*': [(overskrift, 'one'|'many', [(valg, merpris), ...])]}
 OPTS = {
@@ -187,6 +189,10 @@ CARX = {'VW ID.3 Pro': ('El', 2022, 38000), 'Toyota Yaris Hybrid': ('Hybrid', 20
 CLUB = [('U6–U8', 4, 8, 'Lørdag 10–11', 450), ('U9–U12', 9, 12, 'Tirsdag og torsdag 17–18', 950), ('U13–U18', 13, 18, 'Mandag og onsdag 18–19.30', 950), ('Senior', 19, 99, 'Tirsdag og torsdag 19–20.30', 1250)]
 HOMES = [('Villa', 'Eksempelvej 3', 162, 5, 5495000, 'Ny'), ('Rækkehus', 'Eksempelvej 11', 118, 4, 3895000, 'Åbent hus søndag'), ('Lejlighed', 'Eksempelvej 27, 2. th.', 84, 3, 2695000, 'Prisændring'),
          ('Villa', 'Eksempelvej 40', 198, 6, 7250000, 'Ny'), ('Lejlighed', 'Eksempelvej 7, st. tv.', 62, 2, 1995000, ''), ('Rækkehus', 'Eksempelvej 19', 132, 4, 4295000, '')]
+HOMEIMG = ['/media/villa/ude-1200.webp', '/media/px/3705529-900.webp', '/media/px/4857757-1400.webp', '/media/px/280229-900.webp', '/media/px/9565782-1400.webp', '/media/px/280222-1200.webp']
+HOMEV = [('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html'), ('', ''), ('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html'), ('', '')]
+WAYS = [('01', 'Boligfilm', 'Scroll gennem huset som en film', '/media/villa/ude-1200.webp', '/cases/bolig.html'), ('02', '3D-tur', 'Drej boligen og gå rundt indeni', '/media/px/3705529-900.webp', '/cases/bolig-3d.html'),
+        ('03', 'Etagevælger', 'Vælg lejlighed i bygningen', '/media/villa/etage-900.webp', '/cases/etage.html'), ('04', 'Fremvisning', 'Book selv en ledig tid', '/media/px/9565782-700.webp', '#book')]
 PLOTS = [('A1', 820, 'solgt', '1/1/2/2'), ('A2', 760, 'res', '1/2/2/3'), ('A3', 905, 'fri', '1/3/2/4'), ('A4', 880, 'fri', '1/4/2/5'),
          ('B1', 740, 'fri', '2/1/3/2'), ('B2', 790, 'solgt', '2/2/3/3'), ('B3', 1010, 'fri', '2/3/3/5'),
          ('C1', 950, 'res', '3/1/4/3'), ('C2', 870, 'fri', '3/3/4/4'), ('C3', 840, 'fri', '3/4/4/5')]
@@ -247,11 +253,12 @@ def build(d, ph, act_id):
             ''.join(f'<label><input type="checkbox" data-p="{p}" data-w="{w}"{" checked" if c else ""}> {E(n)}<span>{_kr(p)}</span></label>' for n, p, w, c in opts) +
             '</div><div><p class="dres" id="dar"></p><p class="dnote">Overslag. I får en fast pris efter første møde.</p><button class="btn" type="submit">Send forespørgsel</button></div></form>'))
     if 'homes' in ex:
-        W['homes'] = [{'t': t, 'a': a, 'm': m2, 'r': r, 'p': p, 's': s, 'img': _img(ph[i % len(ph)], 600)} for i, (t, a, m2, r, p, s) in enumerate(HOMES)]
+        W['homes'] = [{'t': t, 'a': a, 'm': m2, 'r': r, 'p': p, 's': s, 'img': HOMEIMG[i], 'v': HOMEV[i][0], 'u': HOMEV[i][1]} for i, (t, a, m2, r, p, s) in enumerate(HOMES)]
+        blocks.append(('Se boligen på 4 måder', 'Før du kommer ud: se boligen som film, gå rundt i den i 3D, vælg lejlighed i bygningen – og book selv fremvisning.', '<div class="dways">' + ''.join(f'<a href="{u}"><span class="dwi"><img src="{im}" alt="" loading="lazy"></span><span class="dwt"><small>{n} · {E(k)}</small><b>{E(t)}</b></span><i>→</i></a>' for n, k, t, im, u in WAYS) + '</div>'))
         blocks.append(('Boliger til salg', 'Filtrer efter type og antal værelser.', '<div class="dtools"><div class="dchips" id="dhtype">' + ''.join(f'<button type="button" data-t="{t}" aria-pressed="{str(t=="Alle").lower()}">{t}</button>' for t in ('Alle', 'Villa', 'Rækkehus', 'Lejlighed')) +
-            '</div><label style="min-width:200px;font-size:13px">Værelser: <b id="dhrv"></b><input type="range" id="dhr" min="2" max="6" value="2"></label></div><div id="dhomes"></div><p class="dnote">Fiktive boliger og priser.</p>'))
+            '</div><select id="dhp" aria-label="Maks. pris"><option value="0">Alle priser</option><option value="3000000">Op til 3 mio.</option><option value="5000000">Op til 5 mio.</option><option value="8000000">Op til 8 mio.</option></select><button type="button" id="dhfav" aria-pressed="false" class="dfavb">♡ Favoritter</button><label style="min-width:200px;font-size:13px">Værelser: <b id="dhrv"></b><input type="range" id="dhr" min="2" max="6" value="2"></label></div><div id="dhomes"></div><p class="dnote">Fiktive boliger og priser.</p>'))
     if 'valuation' in ex:
-        blocks.append(('Gratis salgsvurdering', 'Skriv adressen, så ringer en mægler og aftaler et besøg.', '<form class="dcardx dform" id="dval"><label for="dva">Adresse</label><input id="dva" autocomplete="street-address"><label for="dvn">Navn</label><input id="dvn" autocomplete="name"><label for="dvp">Telefon</label><input id="dvp" type="tel" autocomplete="tel"><button class="btn" type="submit" style="margin-top:14px">Bestil vurdering</button><div id="dvalr"></div></form>'))
+        blocks.append(('Gratis salgsvurdering', 'Skriv adressen, så ringer en mægler og aftaler et besøg.', '<form class="dcardx dform" id="dval"><label>Boligtype</label><div class="dchips">' + ''.join(f'<label><input type="radio" name="dvt"{" checked" if i==0 else ""}><span>{t}</span></label>' for i, t in enumerate(['Villa', 'Rækkehus', 'Lejlighed', 'Sommerhus'])) + '</div><label for="dvm">Boligareal (m²)</label><input id="dvm" type="number" inputmode="numeric" min="20" max="1000" placeholder="fx 140"><label for="dva">Adresse</label><input id="dva" autocomplete="street-address"><label for="dvn">Navn</label><input id="dvn" autocomplete="name"><label for="dvp">Telefon</label><input id="dvp" type="tel" autocomplete="tel"><button class="btn" type="submit" style="margin-top:14px">Bestil vurdering</button><div id="dvalr"></div></form>'))
     if 'plots' in ex:
         W['plots'] = PLOTS
         blocks.append(('Vælg grund', 'Tryk på en grund for at se størrelse og status. Se også vores etagevælger i 3D.', '<div class="dgrid2"><div id="dplots" aria-label="Kort over grunde"></div><div class="dcardx"><div id="dplotr"><span class="mut">Vælg en grund på kortet.</span></div><p class="dnote">Grøn: ledig · Gul: reserveret · Rød: solgt. Fiktivt eksempel.</p><a class="link" href="https://wasla.dk/cases/etage.html">Se etagevælgeren i 3D →</a></div></div>'))
@@ -313,7 +320,7 @@ def build(d, ph, act_id):
 
     # --- FAQ og status ---
     faq = FAQ.get(fam, FAQ['shop'])
-    stl = ST.get(m, ST['contact'])
+    stl = ST.get(STEPK.get(pid, ''), None) or ST.get(m, ST['contact'])
     out['tail'] = ('<section class="dsec"><div class="wrap dgrid2"><div class="fade"><h2>Spørgsmål og svar</h2><p class="mut mt">De spørgsmål, kunderne oftest stiller – besvaret før de ringer.</p>'
         '<div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden>' + ''.join(f'<li class="{k}">{E(t)}</li>' for k, t in stl) + '<li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div>'
         '<div class="dfaq fade">' + ''.join(f'<button type="button" aria-expanded="false">{E(q)}</button><div hidden>{E(a)}</div>' for q, a in faq) + '</div></div></section>')

@@ -114,7 +114,7 @@ def page(d):
 <link rel="stylesheet" href="../ro.css?v=4">
 <link rel="stylesheet" href="../th.css?v=4">
 <link rel="stylesheet" href="../fx.css?v=5">
-<link rel="stylesheet" href="../deep.css?v=4">
+<link rel="stylesheet" href="../deep.css?v=5">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -151,7 +151,7 @@ def page(d):
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
 <script>window.D={json.dumps(data)};window.W={json.dumps(X["W"], ensure_ascii=False)}</script>
 <script src="../ro.js" defer></script>
-<script src="../deep.js?v=2" defer></script>
+<script src="../deep.js?v=3" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
 </body>
