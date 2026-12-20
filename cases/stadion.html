@@ -216,7 +216,7 @@ h1,h2,p{margin:0}
 .tk .row b{display:block;font-size:18px;opacity:1;color:#fff;letter-spacing:0;text-transform:none}
 .tk canvas{display:block;margin:16px auto 0;background:#fff;border-radius:10px;padding:10px;width:170px;height:170px}
 .tk .warn{text-align:center;font-size:11px;opacity:.7;margin-top:8px}
-@media (max-width:860px){#fxbar{top:112px;bottom:auto;left:12px}#fxbar button{height:34px;padding:0 10px;font-size:12px}}
+@media (max-width:860px){#fxbar{top:226px;bottom:auto;left:auto;right:12px;flex-direction:column;padding:4px}#fxbar button{height:36px;width:40px;padding:0;font-size:0}#fxbar button::first-letter{font-size:18px}}
 @media (prefers-reduced-motion:reduce){#goalfx b{transition:none}}
 </style>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
@@ -694,10 +694,9 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   $('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.4);
   cv.addEventListener('pointerup',e=>{
     endT(e);
-    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||view!=='over')return;
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>(e.pointerType==='touch'?14:6)||view!=='over')return;
     const i=pick(e);if(i<0)return;
-    if(e.pointerType==='touch'||innerWidth<860){if(!seats[i].sold)select(i,false);openPick(seats[i].sec);return}
-    if(seats[i].sold){toast('Pladsen er solgt – vælg en anden');return}
+        if(seats[i].sold){toast('Pladsen er solgt – vælg en anden');return}
     select(i,true);
   });
 
