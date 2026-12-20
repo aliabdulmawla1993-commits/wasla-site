@@ -26,7 +26,7 @@ def _txt(bg, fg):
     return max(['#111111', '#ffffff', fg], key=lambda c: _cr(bg, c))
 
 cards = ''.join(
-    f'<a class="tc" href="skabeloner/{i}.html" style="--cb:{S[i][3]};--ct:{S[i][4]};--ca:{S[i][5]};--cat:{_txt(S[i][5], S[i][6])}">'
+    f'<a class="tc" href="{"cases/maegler-side.html" if i=="husmodel" else f"skabeloner/{i}.html"}" style="--cb:{S[i][3]};--ct:{S[i][4]};--ca:{S[i][5]};--cat:{_txt(S[i][5], S[i][6])}">'
     f'<div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
     f'<i>{MODE[by[i]["mode"]]}</i><b style="font-family:\'{S[i][1]}\'">{E(by[i]["name"])}</b><span>{E(by[i]["kind"])}</span></a>'
     for i in ['pizza','sauna','julelatte','restaurant','frisor','konditori','bil','skonhed','taco','sneaker','dyk','mode','koreskole','smykker','studie','burger','husmodel','vaskeri','hifi','gourmet','bureau','cykel','fodbold','jul','kaffe','kursus','mobler','nybyggeri','parfume','skraedder','sodavand','ur'])
