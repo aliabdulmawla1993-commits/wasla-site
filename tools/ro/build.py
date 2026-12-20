@@ -4,6 +4,7 @@ import json, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import T
 from style import S, fontlink
+import deep
 
 E = html.escape
 def img(i, w=1400):
@@ -36,7 +37,7 @@ def page(d):
         for n, desc_, p in items:
             price = '' if p == 0 else (kr(p))
             add = '<button class="add" type="button">Tilføj</button>' if m in ('order', 'shop') else ''
-            rows.append(f'<div class="row" data-n="{E(n)}" data-p="{p}"><b>{E(n)}</b><span class="p">{price}</span><span class="d">{E(desc_)}</span>{add}</div>')
+            rows.append(f'<div class="row" data-n="{E(n)}" data-p="{p}" data-g="{E(g)}"><b>{E(n)}</b><span class="p">{price}</span><span class="d">{E(desc_)}</span>{add}</div>')
     # action
     if m in ('order', 'shop'):
         pick = '<label for="otime">Hvornår?</label><select id="otime"></select>' if m == 'order' else '<label for="oaddr">Leveringsadresse</label><input id="oaddr" required autocomplete="street-address">'
@@ -53,6 +54,9 @@ def page(d):
     else:
         action = f'''<div><h2 data-n="03">{E(d['cta'])}</h2><p class="mut mt">Skriv et par linjer, så ringer vi dig op inden for én hverdag.</p><p class="mut">Eller ring direkte på <span title="Eksempelnummer">{E(d['phone'])}</span>.</p></div>
 <div class="card"><form id="contactform"><label for="cname">Navn</label><input id="cname" required autocomplete="name"><label for="cphone">Telefon</label><input id="cphone" type="tel" required autocomplete="tel"><label for="cmsg">{E(d.get('ctype','Hvad drejer det sig om?'))}</label><textarea id="cmsg" rows="4"></textarea><button class="btn mt" type="submit" style="width:100%">Send</button></form><div class="done" id="cdone" role="status"></div></div>'''
+    X = deep.build(d, ph, act_id)
+    if X['action']: action = X['action']
+    listhtml = X['priser'] or f'<div class="list fade">{"".join(rows)}</div>'
     facts = ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in d['facts'])
     hours = ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in d['hours'])
     p2 = ph[2] if ph[2] not in (ph[0], ph[1]) else None
@@ -110,6 +114,7 @@ def page(d):
 <link rel="stylesheet" href="../ro.css?v=4">
 <link rel="stylesheet" href="../th.css?v=4">
 <link rel="stylesheet" href="../fx.css?v=5">
+<link rel="stylesheet" href="../deep.css?v=4">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -121,7 +126,7 @@ def page(d):
 
 <section class="sec" id="priser"><div class="wrap">
 <div class="head fade"><h2 data-n="{n1}">{sec_title}</h2><p>{'Priserne er inkl. moms.' if pid not in ('husmodel',) else 'Plantegning og salgsopstilling sendes på mail efter fremvisningen.'}</p></div>
-<div class="list fade">{''.join(rows)}</div>
+{listhtml}
 </div></section>
 
 <section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
@@ -131,20 +136,22 @@ def page(d):
 <div class="bt bt-c photo zoom"><img src="{img(p2 or ph[0],900)}" alt="" loading="lazy" width="900" height="1125"></div>
 <div class="bt bt-t"><span>{E(d['facts'][-1][0])} · {E(d['facts'][-1][1])}</span><a class="btn" href="#{act_id}">{E(d['cta'])} →</a></div>
 </div></div></section>
-
+{X['mid']}
 <section class="sec" id="om"><div class="wrap about fade">
 <div><h2 style="margin-bottom:22px" data-n="{n2}">Om os</h2><p class="note">{E(d['note'])}</p><p class="sig">– {E(d['owner'])}</p></div>
 <div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl>{hours}</dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">{E(d['addr'])}<br><span title="Eksempelnummer">{E(d['phone'])}</span></p></div>
 </div></section>
 
 <section class="sec" id="{act_id}"><div class="wrap action fade">{action}</div></section>
+{X['tail']}
 </main>
 <footer class="foot"><div class="wrap"><div><b>{E(d['name'])}</b><span class="mut">{E(d['kind'])}<br>{E(d['addr'])}</span></div><div><b>Kontakt</b><span title="Eksempelnummer">{E(d['phone'])}</span></div><div><b>Åbent</b><span class="mut">{E(d['hours'][0][0])} {E(d['hours'][0][1])}</span></div>
 <div class="mega" aria-hidden="true">{E(d['name'])}</div><p class="fine">{E(d['name'])} er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
-{mini}
+{X['mini'] or mini}
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
-<script>window.D={json.dumps(data)}</script>
+<script>window.D={json.dumps(data)};window.W={json.dumps(X["W"], ensure_ascii=False)}</script>
 <script src="../ro.js" defer></script>
+<script src="../deep.js?v=2" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
 </body>

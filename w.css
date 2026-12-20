@@ -273,3 +273,7 @@ html:not(.js) .pre{display:none}
 .action>*{min-width:0}@media(max-width:900px){.action{grid-template-columns:minmax(0,1fr)!important}}
 
 h2.kick{line-height:inherit;font-family:inherit}
+
+/* mobil: globus tilbage bag overskriften, telefon følger ikke med over teksten */
+@media(max-width:900px){.hero{position:relative;overflow:hidden}.netwrap{position:absolute!important;inset:30px -30% auto auto!important;width:115vw;height:min(115vw,480px)!important;margin:0!important;opacity:.5;z-index:0}.hero .wrap>div:first-child{position:relative;z-index:1}.sphone{position:relative!important;top:auto!important;background:none!important}}
+@media(max-width:900px){.ss{min-height:0!important;padding:22px 0;opacity:1!important}.ssteps{padding:2vh 0 6vh!important}}

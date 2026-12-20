@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../ro.css?v=4">
 <link rel="stylesheet" href="../th.css?v=4">
 <link rel="stylesheet" href="../fx.css?v=5">
+<link rel="stylesheet" href="../deep.css?v=4">
 <style>:root{--bg:#ffd400;--tx:#111111;--ac:#111111;--ac-tx:#ffd400;--ac2:#1e5eff;--hf:'Archivo Black';--bf:'Archivo';--mut:color-mix(in srgb,#111111 66%,#ffd400);--line:color-mix(in srgb,#111111 18%,#ffd400);--card:color-mix(in srgb,#fff 60%,#ffd400);--field:color-mix(in srgb,#fff 60%,#ffd400)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Grønt Lys Køreskole – køreskole i Herlev · Skabelon fra Wasla", "description": "Teori i små hold, køretimer der passer ind i din hverdag og en plan, du kan følge fra første time til prøven.", "url": "https://wasla.dk/skabeloner/koreskole.html", "image": "https://wasla.dk/media/px/9518018-1200.webp", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/"}}</script>
 </head>
@@ -22,7 +23,7 @@
 
 <section class="sec" id="priser"><div class="wrap">
 <div class="head fade"><h2 data-n="01">Priser</h2><p>Priserne er inkl. moms.</p></div>
-<div class="list fade"><div class="grp">Pakker</div><div class="row" data-n="Kørekort B, komplet" data-p="15995"><b>Kørekort B, komplet</b><span class="p">15.995 kr.</span><span class="d">Teori, køretimer, glat bane og prøver</span></div><div class="row" data-n="Ekstra køretime" data-p="595"><b>Ekstra køretime</b><span class="p">595 kr.</span><span class="d">45 minutter</span></div><div class="row" data-n="Opfriskning" data-p="1650"><b>Opfriskning</b><span class="p">1.650 kr.</span><span class="d">3 timer til dig, der har kørekort</span></div></div>
+<div class="list fade"><div class="grp">Pakker</div><div class="row" data-n="Kørekort B, komplet" data-p="15995" data-g="Pakker"><b>Kørekort B, komplet</b><span class="p">15.995 kr.</span><span class="d">Teori, køretimer, glat bane og prøver</span></div><div class="row" data-n="Ekstra køretime" data-p="595" data-g="Pakker"><b>Ekstra køretime</b><span class="p">595 kr.</span><span class="d">45 minutter</span></div><div class="row" data-n="Opfriskning" data-p="1650" data-g="Pakker"><b>Opfriskning</b><span class="p">1.650 kr.</span><span class="d">3 timer til dig, der har kørekort</span></div></div>
 </div></section>
 
 <section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
@@ -32,21 +33,22 @@
 <div class="bt bt-c photo zoom"><img src="/media/px/9518026-900.webp" alt="" loading="lazy" width="900" height="1125"></div>
 <div class="bt bt-t"><span>Betal i rater · Uden renter</span><a class="btn" href="#book">Book køretime →</a></div>
 </div></div></section>
-
+<section class="dsec"><div class="wrap"><div class="head fade"><h2>Mød os</h2><p>Små virksomheder vælges for menneskene. Her præsenterer I holdet med navn og billede.</p></div><div class="dteam fade"><div><i>A</i><span><b>Ali</b><span>Kørelærer</span></span></div><div><i>O</i><span><b>Omar</b><span>Kørelærer</span></span></div></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Kommende hold</h2><p>Se datoer og ledige pladser. Er holdet fuldt, kan du skrive dig på ventelisten.</p></div><div class="fade"><ul id="dcourses"></ul></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Sådan foregår det</h2></div><div class="dstepsl fade"><div><b>Vælg hold</b><p>Se datoer og ledige pladser.</p></div><div><b>Tilmeld dig</b><p>Privat eller via din arbejdsgiver.</p></div><div><b>Mød op</b><p>Alt det praktiske står i bekræftelsen.</p></div></div></div></section>
 <section class="sec" id="om"><div class="wrap about fade">
 <div><h2 style="margin-bottom:22px" data-n="02">Om os</h2><p class="note">Mange er nervøse, når de starter. Det er helt normalt, og vi tager det i dit tempo. Det vigtigste er, at du kører sikkert, når du er færdig.</p><p class="sig">– Henrik, kørelærer</p></div>
 <div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>8–19</dd><dt>Lørdag</dt><dd>9–14</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Eksempelvej 1, 2730 Herlev<br><span title="Eksempelnummer">12 34 56 78</span></p></div>
 </div></section>
 
-<section class="sec" id="book"><div class="wrap action fade"><div><h2 data-n="03">Book køretime</h2><p class="mut mt">Vælg dag og tid. Du får en sms med bekræftelsen, og du kan altid flytte tiden.</p><p class="mut">Hellere ringe? <span title="Eksempelnummer">12 34 56 78</span></p></div>
-<div class="card"><form id="bookform"><label for="bserv">Hvad vil du booke?</label><select id="bserv"><option>Køretime</option><option>Teorihold</option><option>Opfriskning</option></select><label>Dag</label><div class="chips" id="bdays"></div><label>Tid</label><div class="chips" id="btimes"></div><label for="bname">Navn</label><input id="bname" required autocomplete="name"><label for="bphone">Telefon</label><input id="bphone" type="tel" required autocomplete="tel"><button class="btn mt" type="submit" style="width:100%">Book køretime</button></form><div class="done" id="bdone" role="status"></div></div></div></section>
+<section class="sec" id="book"><div class="wrap action fade"><div><h2>Book køretime</h2><p class="mut mt">Se pris og varighed, vælg person og tid, og få en bekræftelse med det samme.</p><p class="mut">Hellere ringe? <span title="Eksempelnummer">12 34 56 78</span></p></div><div class="dcardx" id="dbook"></div></div></section>
+<section class="dsec"><div class="wrap dgrid2"><div class="fade"><h2>Spørgsmål og svar</h2><p class="mut mt">De spørgsmål, kunderne oftest stiller – besvaret før de ringer.</p><div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden><li class="ok">Behandling, medarbejder og ledige tider</li><li class="ok">Kalenderfil til din egen kalender</li><li class="int">Rigtig kalender og sms-påmindelse</li><li class="int">Depositum og betaling</li><li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div><div class="dfaq fade"><button type="button" aria-expanded="false">Hvordan tilmelder jeg mig?</button><div hidden>Vælg et hold i kalenderen og udfyld dine oplysninger. Du får en bekræftelse med det samme.</div><button type="button" aria-expanded="false">Hvad hvis holdet er fuldt?</button><div hidden>Skriv dig på ventelisten, så kontakter vi dig, hvis der bliver en plads.</div><button type="button" aria-expanded="false">Kan min arbejdsgiver betale?</button><div hidden>Ja. Skriv firmaets navn og CVR, så sender vi faktura til firmaet.</div><button type="button" aria-expanded="false">Hvad skal jeg medbringe?</button><div hidden>Det står i bekræftelsen. Udstyr kan lejes hos os.</div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div><b>Grønt Lys Køreskole</b><span class="mut">Køreskole<br>Eksempelvej 1, 2730 Herlev</span></div><div><b>Kontakt</b><span title="Eksempelnummer">12 34 56 78</span></div><div><b>Åbent</b><span class="mut">Man–fre 8–19</span></div>
 <div class="mega" aria-hidden="true">Grønt Lys Køreskole</div><p class="fine">Grønt Lys Køreskole er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
 
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
-<script>window.D={"open": [8, 19], "closed": [0]}</script>
+<script>window.D={"open": [8, 19], "closed": [0]};window.W={"mode": "book", "cta": "Book køretime", "name": "Grønt Lys Køreskole", "addr": "Eksempelvej 1, 2730 Herlev", "courses": [["Teorihold – kørekort B", 0, 10, 14], ["Køreteknisk anlæg", 0, 1, 10], ["Glatbane", 0, 1, 10]], "svc": [["Køretime", 45, 0], ["Opfriskning", 90, 1650]], "team": [["Ali", "Kørelærer"], ["Omar", "Kørelærer"]]}</script>
 <script src="../ro.js" defer></script>
+<script src="../deep.js?v=2" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
 </body>

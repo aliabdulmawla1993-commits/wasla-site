@@ -110,8 +110,6 @@ out = f'''<!doctype html>
 <div class="ss" data-s="4"><span>05</span><h3>Og I får beskeden</h3><p>SMS til kunden, besked til jer. Ingen telefon, der ringer midt i en klipning.</p></div>
 </div>
 <div class="sphone"><div class="ph big"><iframe id="sframe" src="skabeloner/frisor.html" title="Live eksempel: frisør" loading="lazy" tabindex="-1"></iframe>
-<div class="ov ov0 on"><div class="gbar">frisør valby</div><div class="gres"><small>wasla.dk › salon-klip</small><b>Salon Klip – frisør og barber i Valby</b><span>★★★★★ Eksempel · Åben nu</span><em>Book online på 30 sekunder.</em></div><div class="gres dim"><b>Anden frisør</b><span>★★★☆☆ 3,4</span></div><div class="gres dim"><b>Tredje frisør</b><span>Ingen hjemmeside</span></div></div>
-<div class="ov ov4"><div class="toast"><b>✓ Ny booking</b><span>Herreklip · i morgen kl. 14:00<br>Mads, 20 30 40 50</span></div></div>
 </div><p class="phcap">Live side. Prøv selv: <a href="skabeloner/frisor.html">åbn frisøren</a></p></div>
 </div>
 </section>

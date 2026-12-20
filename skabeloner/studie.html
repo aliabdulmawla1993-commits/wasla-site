@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../ro.css?v=4">
 <link rel="stylesheet" href="../th.css?v=4">
 <link rel="stylesheet" href="../fx.css?v=5">
+<link rel="stylesheet" href="../deep.css?v=4">
 <style>:root{--bg:#0a0a0a;--tx:#f3f3f3;--ac:#c6ff3d;--ac-tx:#0a0a0a;--ac2:#7a7a7a;--hf:'Syne';--bf:'Inter';--mut:color-mix(in srgb,#f3f3f3 66%,#0a0a0a);--line:color-mix(in srgb,#f3f3f3 18%,#0a0a0a);--card:color-mix(in srgb,#fff 7%,#0a0a0a);--field:color-mix(in srgb,#fff 7%,#0a0a0a)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lydstudiet – mix og mastering i Valby · Skabelon fra Wasla", "description": "Send dine spor, så mixer og masterer vi sangen til streaming, radio og vinyl. Du får to rettelser med i prisen.", "url": "https://wasla.dk/skabeloner/studie.html", "image": "https://wasla.dk/media/px/4988128-1200.webp", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/"}}</script>
 </head>
@@ -22,7 +23,7 @@
 
 <section class="sec" id="priser"><div class="wrap">
 <div class="head fade"><h2 data-n="01">Priser</h2><p>Priserne er inkl. moms.</p></div>
-<div class="list fade"><div class="grp">Priser pr. sang</div><div class="row" data-n="Mastering" data-p="495"><b>Mastering</b><span class="p">495 kr.</span><span class="d">Stereo-fil</span></div><div class="row" data-n="Mix og mastering" data-p="1995"><b>Mix og mastering</b><span class="p">1.995 kr.</span><span class="d">Op til 40 spor</span></div><div class="row" data-n="Stem-mastering" data-p="895"><b>Stem-mastering</b><span class="p">895 kr.</span><span class="d">Op til 8 stems</span></div></div>
+<div class="list fade"><div class="grp">Priser pr. sang</div><div class="row" data-n="Mastering" data-p="495" data-g="Priser pr. sang"><b>Mastering</b><span class="p">495 kr.</span><span class="d">Stereo-fil</span></div><div class="row" data-n="Mix og mastering" data-p="1995" data-g="Priser pr. sang"><b>Mix og mastering</b><span class="p">1.995 kr.</span><span class="d">Op til 40 spor</span></div><div class="row" data-n="Stem-mastering" data-p="895" data-g="Priser pr. sang"><b>Stem-mastering</b><span class="p">895 kr.</span><span class="d">Op til 8 stems</span></div></div>
 </div></section>
 
 <section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
@@ -32,7 +33,7 @@
 <div class="bt bt-c photo zoom"><img src="/media/px/7087608-900.webp" alt="" loading="lazy" width="900" height="1125"></div>
 <div class="bt bt-t"><span>Klar til Spotify · Og vinyl</span><a class="btn" href="#kontakt">Send din sang →</a></div>
 </div></div></section>
-
+<section class="dsec"><div class="wrap"><div class="head fade"><h2>Mød os</h2><p>Små virksomheder vælges for menneskene. Her præsenterer I holdet med navn og billede.</p></div><div class="dteam fade"><div><i>L</i><span><b>Lukas</b><span>Mix og mastering</span></span></div><div><i>N</i><span><b>Nadia</b><span>Producer</span></span></div></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Få et tilbud og send filer</h2><p>Vælg ydelse og antal numre. Filerne bliver på din enhed i demoen.</p></div><div class="fade"><form class="dgrid2 dcardx" id="dstudio"><div class="dform"><label>Ydelse</label><div class="dchips"><label><input type="radio" name="dst" data-p="495"><span>Mastering</span></label><label><input type="radio" name="dst" data-p="1995" checked><span>Mix og mastering</span></label><label><input type="radio" name="dst" data-p="895"><span>Stem-mastering</span></label></div><label for="dsn">Antal numre</label><input id="dsn" type="number" min="1" max="20" value="3"><label class="dcheck"><input type="checkbox" id="dsx"> Ekspres – klar på 48 timer (+30 %)</label><label for="dsf">Filer (WAV/AIFF)</label><input id="dsf" type="file" multiple accept=".wav,.aif,.aiff,audio/*"><ul id="dsfl"></ul></div><div><p class="dres" id="dsr"></p><button class="btn" type="submit">Send forespørgsel</button><p class="dnote">Demo – filerne uploades ikke.</p></div></form></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Sådan foregår det</h2></div><div class="dstepsl fade"><div><b>Skriv eller ring</b><p>Fortæl kort, hvad du har brug for.</p></div><div><b>Få et tilbud</b><p>Med fast pris inden for én hverdag.</p></div><div><b>Vi går i gang</b><p>Du ved hele tiden, hvor opgaven er.</p></div></div></div></section>
 <section class="sec" id="om"><div class="wrap about fade">
 <div><h2 style="margin-bottom:22px" data-n="02">Om os</h2><p class="note">Jeg har mixet for danske kunstnere i 15 år. Jeg lytter først til, hvad du vil have sangen til at føles som, og så arbejder vi derfra.</p><p class="sig">– Marcus, lydtekniker</p></div>
 <div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>10–18</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Eksempelvej 1, 2500 Valby<br><span title="Eksempelnummer">12 34 56 78</span></p></div>
@@ -40,13 +41,15 @@
 
 <section class="sec" id="kontakt"><div class="wrap action fade"><div><h2 data-n="03">Send din sang</h2><p class="mut mt">Skriv et par linjer, så ringer vi dig op inden for én hverdag.</p><p class="mut">Eller ring direkte på <span title="Eksempelnummer">12 34 56 78</span>.</p></div>
 <div class="card"><form id="contactform"><label for="cname">Navn</label><input id="cname" required autocomplete="name"><label for="cphone">Telefon</label><input id="cphone" type="tel" required autocomplete="tel"><label for="cmsg">Link til dine filer og hvad du ønsker</label><textarea id="cmsg" rows="4"></textarea><button class="btn mt" type="submit" style="width:100%">Send</button></form><div class="done" id="cdone" role="status"></div></div></div></section>
+<section class="dsec"><div class="wrap dgrid2"><div class="fade"><h2>Spørgsmål og svar</h2><p class="mut mt">De spørgsmål, kunderne oftest stiller – besvaret før de ringer.</p><div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden><li class="ok">Beregner og formular</li><li class="int">Henvendelsen sendes til jeres mail og CRM</li><li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div><div class="dfaq fade"><button type="button" aria-expanded="false">Hvilke filer skal jeg sende?</button><div hidden>WAV eller AIFF i 24 bit uden limiter på master-kanalen.</div><button type="button" aria-expanded="false">Hvor mange rettelser er inkluderet?</button><div hidden>To runder rettelser er med i prisen.</div><button type="button" aria-expanded="false">Hvor hurtigt er det klar?</button><div hidden>Normalt inden for 5 hverdage. Ekspres koster ekstra.</div><button type="button" aria-expanded="false">Kan jeg sidde med i studiet?</button><div hidden>Ja, book en session, så hører vi det igennem sammen.</div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div><b>Lydstudiet</b><span class="mut">Mix og mastering<br>Eksempelvej 1, 2500 Valby</span></div><div><b>Kontakt</b><span title="Eksempelnummer">12 34 56 78</span></div><div><b>Åbent</b><span class="mut">Man–fre 10–18</span></div>
 <div class="mega" aria-hidden="true">Lydstudiet</div><p class="fine">Lydstudiet er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
 
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
-<script>window.D={"open": [10, 18]}</script>
+<script>window.D={"open": [10, 18]};window.W={"mode": "contact", "cta": "Send din sang", "name": "Lydstudiet", "addr": "Eksempelvej 1, 2500 Valby"}</script>
 <script src="../ro.js" defer></script>
+<script src="../deep.js?v=2" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
 </body>
