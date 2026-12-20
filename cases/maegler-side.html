@@ -203,39 +203,6 @@ footer{padding:44px 0 120px;font-size:13px;color:var(--mute);display:flex;justif
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-
-/* 4 ways (same look as the Wasla mæglerdemo) */
-.w4s{background:#0d0b09;color:#f4efe7;padding:110px 0 120px}
-.w4s .cap{color:#d9b98a}
-.w4s h2{font-size:clamp(34px,4.6vw,62px);line-height:1;margin-top:10px}
-.w4s .sh p{color:rgba(244,239,231,.72)}
-.w4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
-.w4 a{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:22px;overflow:hidden;background:#17130f;border:1px solid rgba(244,239,231,.2);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s;color:#f4efe7}
-.w4 a:hover{transform:translateY(-6px);border-color:rgba(244,239,231,.45)}
-.w4 .wp{position:relative;aspect-ratio:4/5;overflow:hidden}
-.w4 .wp img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.w4 a:hover .wp img{transform:scale(1.07)}
-.w4 .wp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 50%,rgba(0,0,0,.78))}
-.w4 .no{position:absolute;top:18px;left:20px;z-index:2;font-size:11px;letter-spacing:.22em}
-.w4 .kd{position:absolute;top:14px;right:16px;z-index:2;padding:7px 12px;border-radius:99px;background:rgba(13,11,9,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(244,239,231,.2);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-.w4 .ov{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
-.w4 .ov h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.02em}
-.w4 .ov span{display:block;margin-top:8px;color:rgba(244,239,231,.72);font-size:13px}
-.w4 .wb{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
-.w4 .wb p{color:rgba(244,239,231,.72);font-weight:300;line-height:1.6;font-size:15px}
-.w4 .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(244,239,231,.2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
-.w4 .go b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f4efe7;color:#0d0b09;font-size:16px;transition:background .3s}
-.w4 a:hover .go b{background:#d9b98a}
-/* drawer tiles */
-.dw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
-.dw a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;color:#fff;display:block}
-.dw img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.dw a:hover img{transform:scale(1.06)}
-.dw a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.75))}
-.dw span{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;font-size:14px;font-weight:600}
-.dw small{display:block;font-weight:400;font-size:11px;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:1100px){.w4{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.w4s{padding:72px 0}.w4{grid-template-columns:1fr}.w4 .wp{aspect-ratio:16/11}}
 .mcta{display:none}
 @media(max-width:980px){
  .links{display:none}
@@ -276,7 +243,7 @@ footer{padding:44px 0 120px;font-size:13px;color:var(--mute);display:flex;justif
 <div class="exbar"><b>Fiktivt eksempel fra Wasla.</b> Mægler, boliger og priser er opdigtet. <a href="https://wasla.dk/#kontakt">Få jeres egen side →</a></div>
 <nav id="nav"><div class="wrap nv">
   <a class="brand" href="#top"><i>A</i>Atrium Bolig</a>
-  <div class="links"><a href="#boliger">Boliger til salg</a><a href="#visning">Se boligen i 3D</a><a href="#nybyg">Nybyggeri</a><a href="#vurdering">Salgsvurdering</a><a href="#proces">Sådan sælger vi</a><a href="#kontakt">Kontakt</a></div>
+  <div class="links"><a href="#boliger">Boliger til salg</a><a href="#nybyg">Nybyggeri</a><a href="#vurdering">Salgsvurdering</a><a href="#proces">Sådan sælger vi</a><a href="#kontakt">Kontakt</a></div>
   <div class="nbtn"><button class="fav" id="favBtn" aria-label="Vis favoritter">♡<b id="favN" hidden>0</b></button><a class="btn bg" href="#vurdering">Gratis salgsvurdering</a></div>
 </div></nav>
 
@@ -294,16 +261,6 @@ footer{padding:44px 0 120px;font-size:13px;color:var(--mute);display:flex;justif
   <div class="hstats"><span><b id="hsN">7</b>boliger til salg</span><span><b>Film · 3D</b>og etagevælger</span><span><b>Søn–lør</b>book fremvisning online</span></div>
  </div>
 </header>
-
-<section class="w4s" id="visning"><div class="wrap">
- <div class="sh rv"><div><div class="cap">Se boligen hjemmefra</div><h2 class="serif">Fire måder at se en bolig</h2></div><p>Hos os ser du ikke bare billeder. Se boligen som film, gå rundt i den i 3D, vælg lejlighed i bygningen – og book selv fremvisning.</p></div>
- <div class="w4 rv">
-  <a href="/cases/bolig.html"><div class="wp"><img src="/media/villa/ude-1200.webp" alt="Villa Solhav ved aftentid" loading="lazy"><span class="no">01</span><span class="kd">Boligfilm</span><div class="ov"><h3>Villa Solhav</h3><span>Luksusvilla ved havet</span></div></div><div class="wb"><p>Scroll fra udsigten, forbi poolen og ind i suiten. Boligen fortalt som en film.</p><span class="go">Se boligfilmen <b>→</b></span></div></a>
-  <a href="/cases/bolig-3d.html"><div class="wp"><img src="/media/px/3705529-900.webp" alt="Lys stue med trappe" loading="lazy"><span class="no">02</span><span class="kd">3D-tur</span><div class="ov"><h3>Dukkehuset</h3><span>Rækkehus i 3D</span></div></div><div class="wb"><p>Drej huset som et dukkehus, tryk på et rum og gå rundt indeni.</p><span class="go">Gå ind i boligen <b>→</b></span></div></a>
-  <a href="/cases/etage.html"><div class="wp"><img src="/media/villa/etage-900.webp" alt="Bygning hvor en etage er trukket ud" loading="lazy"><span class="no">03</span><span class="kd">Etagevælger</span><div class="ov"><h3>Strandparken</h3><span>Nybyggeri i 3D</span></div></div><div class="wb"><p>Træk en etage ud og se ledige, reserverede og solgte lejligheder.</p><span class="go">Vælg en etage <b>→</b></span></div></a>
-  <a href="#" data-open="solhav"><div class="wp"><img src="/media/villa/stue-1200.webp" alt="Stue i Villa Solhav" loading="lazy"><span class="no">04</span><span class="kd">Fremvisning</span><div class="ov"><h3>Book selv</h3><span>Vælg dag og tid online</span></div></div><div class="wb"><p>Vælg et ledigt tidspunkt – også aften og weekend. Mægleren får besked med det samme.</p><span class="go">Book fremvisning <b>→</b></span></div></a>
- </div>
-</div></section>
 
 <section id="ugens"><div class="wrap">
  <div class="sh rv"><div><div class="cap">Ugens bolig</div><h2 class="serif">Villa Solhav</h2></div><p>Arkitekttegnet villa med pool og udsigt. Se den som film, gå rundt i den i 3D – eller book en fremvisning direkte.</p></div>
@@ -395,7 +352,7 @@ const kr=n=>n.toLocaleString('da-DK')+' kr.';
 const P='/media/';
 const H=[
  {id:'solhav',t:'Villa',omr:'Holte',ad:'Eksempelvej 12, 2840 Holte',h:'Villa Solhav',pr:12950000,m2:268,v:6,g:1240,e:'A2015',yr:2016,img:['villa/ude-1200','villa/pool-1200','villa/stue-1200','villa/suite-1200'],film:'/cases/bolig.html',d:'Arkitekttegnet villa med pool, store glaspartier og master suite med egen terrasse.',nyt:1,n:1},
- {id:'bogevej',t:'Villa',omr:'Lyngby',ad:'Eksempelvej 4, 2800 Lyngby',h:'Villa med have mod syd',pr:4295000,m2:142,v:5,g:612,e:'A2020',yr:2019,img:['px/280222-1200','px/280229-900','px/9565782-1400','px/4857757-1400'],d3:'/cases/bolig-3d.html',d:'Lys villa med stort køkken-alrum og direkte udgang til terrassen og haven.',n:2},
+ {id:'bogevej',t:'Villa',omr:'Lyngby',ad:'Eksempelvej 4, 2800 Lyngby',h:'Villa med have mod syd',pr:4295000,m2:142,v:5,g:612,e:'A2020',yr:2019,img:['px/280222-1200','px/280229-900','px/9565782-1400','px/4857757-1400'],d:'Lys villa med stort køkken-alrum og direkte udgang til terrassen og haven.',n:2},
  {id:'dukkehus',t:'Rækkehus',omr:'Hellerup',ad:'Eksempelvej 8, 2900 Hellerup',h:'Rækkehus over to plan',pr:5495000,m2:118,v:4,g:180,e:'B',yr:2008,img:['px/3705529-900','px/9565782-1400','px/4857757-1400'],d3:'/cases/bolig-3d.html',d:'Rækkehus med åben trappe, lys stue og lille have. Gå rundt i det i 3D, før du kommer.',nyt:1,n:3},
  {id:'stuen',t:'Lejlighed',omr:'Lyngby',ad:'Eksempelvej 20, 3. th, 2800 Lyngby',h:'Lejlighed med altan',pr:3195000,m2:86,v:3,e:'C',yr:1962,img:['px/9565782-1400','px/4857757-1400','px/3705529-900'],d:'Velholdt treværelses med altan mod vest og kort til S-tog.',n:4},
  {id:'spisestue',t:'Lejlighed',omr:'Hellerup',ad:'Eksempelvej 31, 1. tv, 2900 Hellerup',h:'Herskabslejlighed',pr:6750000,m2:154,v:5,e:'D',yr:1912,img:['px/4857757-1400','px/9565782-1400','px/13286770-1400'],d:'Stor herskabslejlighed med højt til loftet og spisestue til 12 personer.',n:5},
@@ -443,8 +400,7 @@ function openH(id,book){
  <div class="dbd"><div class="cap">${h.ad}</div><h3>${h.h}</h3><div class="pr">${h.fra?'Fra ':''}${kr(h.pr)}</div>
  <div class="dfx"><div><b>${h.m2} m²</b><span>Boligareal</span></div><div><b>${h.v}</b><span>Værelser</span></div><div><b>${h.g?h.g+' m²':h.yr}</b><span>${h.g?'Grund':'Opført'}</span></div><div><b>${h.e}</b><span>Energimærke</span></div><div><b>${h.yr}</b><span>Opført</span></div><div><b>${h.t}</b><span>Boligtype</span></div></div>
  <p class="d">${h.d}</p>
- ${(()=>{const t=[];if(h.film)t.push(`<a href="${h.film}"><img src="/media/villa/pool-1200.webp" alt=""><span><small>01 · Boligfilm</small>Se filmen</span></a>`);if(h.d3)t.push(`<a href="${h.d3}"><img src="/media/px/3705529-900.webp" alt=""><span><small>02 · 3D-tur</small>Gå rundt i 3D</span></a>`);if(h.etage)t.push(`<a href="${h.etage}"><img src="/media/villa/etage-900.webp" alt=""><span><small>03 · Etagevælger</small>Vælg lejlighed</span></a>`);t.push(`<a href="#bk" data-bk><img src="${P+h.img[h.img.length>1?1:0]}.webp" alt=""><span><small>04 · Fremvisning</small>Book selv tid</span></a>`);return '<div class="dw">'+t.join('')+'</div>'})()}
-</div>
+ <div class="dtools"><a href="${h.film||'#'}" class="${h.film?'':'dis'}"><i>▶</i>Boligfilm</a><a href="${h.d3||'#'}" class="${h.d3?'':'dis'}"><i>◰</i>3D-rundvisning</a><a href="${h.etage||'#'}" class="${h.etage?'':'dis'}"><i>▤</i>Etagevælger</a></div>
  <div class="bk" id="bk"><h4>Book fremvisning</h4><div class="days" id="bd"></div><div class="slots" id="bs"></div>
  <div class="two"><label class="fl"><span>Navn</span><input id="bn" autocomplete="name"></label><label class="fl"><span>Telefon</span><input id="bt" type="tel" inputmode="tel" autocomplete="tel"></label></div>
  <div class="err" id="be"></div><button class="btn bg" id="bok" style="width:100%;justify-content:center">Book fremvisning</button><div class="demo">Demo: der bookes ingen rigtig tid.</div></div>
@@ -457,7 +413,6 @@ function openH(id,book){
  $('#bok').onclick=()=>{const n=$('#bn').value.trim(),t=$('#bt').value.replace(/\D/g,'');if(!bslot){$('#be').textContent='Vælg et tidspunkt';return}if(n.length<2){$('#be').textContent='Skriv dit navn';return}if(t.length!==8){$('#be').textContent='Telefonnummeret skal være 8 cifre';return}
   const d=days()[bday];$('#bk').innerHTML=`<div class="done"><div class="ok">✓</div><h3>Fremvisning booket</h3><p>${DN[d.getDay()]}. ${d.getDate()}. ${MN[d.getMonth()]} kl. ${bslot}<br>${h.ad}</p><p class="demo">Demo: der er ikke booket en rigtig tid.</p></div>`};
  $('#share').onclick=async()=>{const u=location.href.split('#')[0]+'#'+h.id;try{if(navigator.share){await navigator.share({title:h.h,url:u});return}await navigator.clipboard.writeText(u);toast('Link kopieret')}catch(e){toast('Link: '+u)}};
- $$('[data-bk]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#bk').scrollIntoView({behavior:'smooth',block:'start'})});
  if(book)setTimeout(()=>$('#bk').scrollIntoView({behavior:'smooth',block:'start'}),350);
  history.replaceState(null,'','#'+h.id);
 }
