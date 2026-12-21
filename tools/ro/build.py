@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from data import T
 from style import S, fontlink
 import deep
+AMB = {'pizza': 'embers', 'burger': 'embers', 'taco': 'embers', 'restaurant': 'embers', 'sauna': 'steam', 'kaffe': 'steam', 'julelatte': 'steam', 'jul': 'snow', 'konditori': 'flour', 'dyk': 'bubbles', 'sodavand': 'fizz', 'vaskeri': 'soap', 'smykker': 'sparkle', 'ur': 'sparkle', 'skonhed': 'bokeh', 'parfume': 'bokeh', 'mobler': 'bokeh', 'sneaker': 'speed', 'cykel': 'speed', 'fodbold': 'speed', 'bil': 'speed', 'koreskole': 'road', 'kursus': 'road', 'nybyggeri': 'blueprint', 'husmodel': 'blueprint', 'studie': 'eq', 'hifi': 'eq', 'gourmet': 'petals', 'skraedder': 'thread', 'mode': 'thread', 'bureau': 'grid', 'frisor': 'strands'}
 
 E = html.escape
 def img(i, w=1400):
@@ -154,6 +155,7 @@ def page(d):
 <script src="../deep.js?v=3" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
+<script src="../fxamb.js?v=1" data-amb="{AMB.get(pid,'')}" defer></script>
 <script src="../fxpx.js?v=1" data-px="main img:not([fetchpriority])" data-dust=".btn, .dways a" defer></script>
 </body>
 </html>
