@@ -452,7 +452,7 @@ const NAT=/natural|online|neural|premium|enhanced|siri|google|wavenet|multilingu
 function bestVoice(lang){if(!HAS_TTS)return null;const L3={da:'dan',ar:'ara'}[lang];const vs=speechSynthesis.getVoices().filter(v=>{const l=(v.lang||'').toLowerCase().replace('_','-');return l.startsWith(lang+'-')||l===lang||l.startsWith(L3)});
  if(!vs.length)return null;const sc=v=>(NAT.test(v.name)?10:0)+(v.localService?0:3)+(/da-dk|ar-sa|ar-eg/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]}
 const voiceLabel=lang=>{const v=bestVoice(lang);return v?(v.name.replace(/Microsoft |Google |\(.*?\)|Online|Natural|-.*$/g,'').trim()+(NAT.test(v.name)?' · naturlig stemme':' · standardstemme')):null};
-let HUM={};fetch('/cases/nour-lyd/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l=>{(l||[]).forEach(id=>HUM[id]='/cases/nour-lyd/'+id+'.mp3?v=5')}).catch(()=>{});
+let HUM={};fetch('/cases/nour-lyd/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l=>{(l||[]).forEach(id=>HUM[id]='/cases/nour-lyd/'+id+'.mp3?v=6')}).catch(()=>{});
 let TID={};fetch('/cases/nour-lyd/tid.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(t=>TID=t).catch(()=>{});
 async function human(id){return HUM[id]||null}
 let CUR=null;
