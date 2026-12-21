@@ -1,7 +1,7 @@
 /* Nour Biograf – scene og afspiller. Bruger STORIES, HAD, HUM, AUD, play, stopAll, quranSurah, recUrl og LS fra siden. */
-import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor,toon,LINE} from './kit.js?v=3';
-import {L} from './laer.js?v=1';
-import {S} from './scener.js?v=3';
+import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor,toon,LINE} from './kit.js?v=4';
+import {L} from './laer.js?v=2';
+import {S} from './scener.js?v=4';
 export {S,L};
 const PI=Math.PI;
 /* ekstra figurer */
@@ -47,7 +47,7 @@ function sea(w,c,z=0){const g=new T.PlaneGeometry(100,70,64,46);g.rotateX(-PI/2)
 /* tegnefilmshav: to blå toner og hvide skumstreger */
 function seaMat(c){const a=new T.Color(c);const mt=toon({color:'#ffffff'});mt.onBeforeCompile=s=>{s.uniforms.sa={value:a};s.uniforms.tt=mt.userData.tt;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvw=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vw;uniform vec3 sa;uniform float tt;').replace('vec4 diffuseColor = vec4( diffuse, opacity );','float q=sin(vw.x*.9+sin(vw.z*.7+tt*.6)*1.4+tt*.5)*sin(vw.z*1.5+sin(vw.x*.5)*1.6-tt*.8);vec3 k=mix(sa*.86,sa*1.12,step(.1,q));k=mix(k,vec3(.93,.98,1.),smoothstep(.86,.9,q));vec4 diffuseColor=vec4(k,opacity);')};mt.userData.tt={value:0};return mt}
 const wave=(x,z,t)=>Math.sin(x*.55+t*1.1)*.6+Math.sin(z*.7+t*.9)*.5+Math.sin((x+z)*1.3+t*1.7)*.22;
-const DYR=new Set(['camel','sheep','donkey','dog','elephant','ant','bird','dove','hudhud','fish']),FAST=new Set(['room','mihrab','walls','orbit','island','rain','wind','sparks','stream','blades','globe','townlow','bubbles','fishes','flash','light','glowball','caravan','flock','eleven','town']),HIM=new Set(['sun','moon','star','cloud','heart','smile']),STAK={town:.13,eleven:.2,kaaba:.045,pillars:.16,blocks:.2,sacks:.15,flock:.1,caravan:.3,ark:.05};
+const DYR=new Set(['person','camel','sheep','donkey','dog','elephant','ant','bird','dove','hudhud','fish']),FAST=new Set(['room','mihrab','walls','orbit','island','rain','wind','sparks','stream','blades','globe','townlow','bubbles','fishes','flash','light','glowball','caravan','flock','eleven','town']),HIM=new Set(['sun','moon','star','cloud','heart','smile']),STAK={town:.13,eleven:.2,kaaba:.045,pillars:.16,blocks:.2,sacks:.15,flock:.1,caravan:.3,ark:.05};
 const el=q=>q<=0?.001:q>=1?1:1+Math.pow(2,-9*q)*Math.sin((q*9-.75)*(2*PI)/3)*1.05;/* elastisk hop ind */
 function build(sp){const q=TM[sp.t];env.night=!!q.n;env.eyes=[];const sc=new T.Scene(),TK=[],PR=[];
  if(q.top){sc.add(sky(q));const f=new T.Color(q.fog||q.bot).lerp(new T.Color(q.mid),.35);sc.fog=new T.Fog(f,sp.t==='deep'?14:26,sp.t==='deep'?46:78)}
@@ -63,12 +63,12 @@ function build(sp){const q=TM[sp.t];env.night=!!q.n;env.eyes=[];const sc=new T.S
   if(env.still||sp.t==='hero')return;
   const far=z<-7,big=k==='mount'&&far;
   /* fokus til nærbilleder */
-  if(!foc&&!FAST.has(k)&&!HIM.has(k)&&k!=='mount'&&k!=='cloud'&&Math.abs(x)<3.4&&z>-3&&!sp.c?.f)foc=[x,z,k];
+  if(!foc&&!FAST.has(k)&&!HIM.has(k)&&k!=='person'&&k!=='mount'&&k!=='cloud'&&Math.abs(x)<3.4&&z>-3&&!sp.c?.f)foc=[x,z,k];
   if(o.spring){/* hvalen springer */TK.push(t=>{const c=(t+.2)%4.6,u=c/1.9;if(u<1){w.position.set(x-3+u*4.6,y-2.6+Math.sin(u*PI)*5.2,z);w.rotation.z=.75-u*1.5}else w.position.y=-9})}
   if(STAK[k]&&!(k==='kaaba'&&!o.build)&&!(k==='ark'&&!o.build)){const C=g.children.filter(c=>!c.isLight).map(c=>[c,c.scale.clone()]);TK.push(t=>{C.forEach(([c,s0],i)=>{const e=el((t-.25-i*STAK[k])/.75);c.scale.copy(s0).multiplyScalar(e)})})}
   else if(!FAST.has(k)&&!big&&!(k==='sprout'&&o.grow)){const d=.12+(nr++)*.09,hi=HIM.has(k),yy=y;if(k==='sun'&&!o.fast){TK.push(t=>{const u=1-Math.exp(-t*.9);w.position.y=yy-(1-u)*5});return}
    const an=DYR.has(k)||k==='cradle'||k==='gift';
-   TK.push(t=>{const e=el((t-d)/.9);let sx=e,sy=e,jy=0;if(an&&!o.lie&&!o.sit){const p=(t+d*17)%(3.3+(nr*0+d*7)%1.6),h=p/.62;if(t>1.6&&h<1&&k!=='elephant'&&k!=='bird'&&k!=='hudhud'){jy=Math.sin(h*PI)*.55;const q=Math.cos(h*PI*2)*.12;sy*=1-q;sx*=1+q*.6}else{const q=h<1.5&&h>=1&&t>1.6?Math.sin((h-1)*PI*2)*.13:Math.sin(t*3.4+d*9)*.018;sy*=1-q;sx*=1+q*.6}}else if(k==='tree'||k==='palm'||k==='bush'||k==='sprout'){sy*=1+Math.sin(t*2.3+d*9)*.022;sx*=1-Math.sin(t*2.3+d*9)*.014}else if(k==='star'||k==='heart'){const q=Math.sin(t*2.6+d*7)*.06;sx*=1+q;sy*=1+q}
+   TK.push(t=>{const e=el((t-d)/.9);let sx=e,sy=e,jy=0;if(an&&!o.lie&&!o.sit){const p=(t+d*17)%(3.3+(nr*0+d*7)%1.6),h=p/.62;if(t>1.6&&h<1&&k!=='person'&&k!=='elephant'&&k!=='bird'&&k!=='hudhud'){jy=Math.sin(h*PI)*.55;const q=Math.cos(h*PI*2)*.12;sy*=1-q;sx*=1+q*.6}else{const q=h<1.5&&h>=1&&t>1.6?Math.sin((h-1)*PI*2)*.13:Math.sin(t*3.4+d*9)*.018;sy*=1-q;sx*=1+q*.6}}else if(k==='tree'||k==='palm'||k==='bush'||k==='sprout'){sy*=1+Math.sin(t*2.3+d*9)*.022;sx*=1-Math.sin(t*2.3+d*9)*.014}else if(k==='star'||k==='heart'){const q=Math.sin(t*2.6+d*7)*.06;sx*=1+q;sy*=1+q}
     w.scale.set(sx,sy,sx);if(!o.float&&!o.spring)w.position.y=yy+jy*s+(hi?(1-Math.min(1,e))*3:0)})}});
  const EY=env.eyes.map((g,i)=>[g,i*1.7]);if(EY.length)TK.push(t=>EY.forEach(([g,o])=>{const a=(t+o)%3.7;g.scale.y=g.userData.R*(a<.13?.1:1)}));
  return{sc,TK,PR,sp,foc}}
@@ -134,8 +134,11 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length;let vist=0,k=-1
  let segs=[],si=-1;
  let W=[],wi=-1;
  const setCap=i=>{if(i===si)return;si=i;wi=-1;cap.innerHTML='';const p=document.createElement('p');const P=o.parts[k];if(P.ar){p.className='ar';p.textContent=segs[i];W=[]}else{W=segs[i].trim().split(/\s+/).map((w,n)=>{const s=document.createElement('span');s.className='ord';s.textContent=w;p.append(s,' ');return s})}cap.append(p);if(st){st.shot(P.ar?1:i);if(st.ven)st.ven.userData.mood(P.ar?'glad':mood(segs[i]),st.t)}};
+ /* præcise ordtider fra oplæsningen (ms pr. ord) */
+ const tider=()=>{const P=o.parts[k];return P&&!P.ar&&typeof TID!=='undefined'&&HUM[P.id]&&TID[P.id]};
+ const nu=ms=>{const T=tider();let n=0;while(n<T.length-1&&T[n+1]<=ms)n++;let i=0,c=0;for(;i<segs.length;i++){const l=segs[i].trim().split(/\s+/).length;if(n<c+l||i===segs.length-1)break;c+=l}setCap(i);const w=n-c;if(w===wi||!W.length)return;wi=w;W.forEach((e,j)=>e.className='ord'+(j<w?' sagt':j===w?' nu':''))};
  const word=q=>{if(!W.length)return;const L=W.reduce((a,w)=>a+w.textContent.length+2,0);let c=0,n=0;for(;n<W.length-1;n++){c+=W[n].textContent.length+2;if(q*L<c)break}if(n===wi)return;wi=n;W.forEach((w,j)=>w.className='ord'+(j<n?' sagt':j===n?' nu':''))};
- function prog(q){bars.forEach((b,i)=>b.style.width=(i<k?100:i>k?0:Math.min(100,q*100))+'%');if(!segs.length)return;const L=segs.reduce((a,s)=>a+s.length+6,0);let c=0,i=0,c0=0;for(;i<segs.length-1;i++){c0=c;c+=segs[i].length+6;if(q*L<c)break;c0=c}setCap(i);word((q*L-c0)/(segs[i].length+3))}
+ function prog(q){bars.forEach((b,i)=>b.style.width=(i<k?100:i>k?0:Math.min(100,q*100))+'%');if(!segs.length)return;if(tider())return nu(AUD.currentTime*1000+60);const L=segs.reduce((a,s)=>a+s.length+6,0);let c=0,i=0,c0=0;for(;i<segs.length-1;i++){c0=c;c+=segs[i].length+6;if(q*L<c)break;c0=c}setCap(i);word((q*L-c0)/(segs[i].length+3))}
  function loop(){if(dead)return;raf=requestAnimationFrame(loop);if(st&&st.ven){const tl=!AUD.paused&&!AUD.ended&&AUD.currentTime>0&&!stille;const n=performance.now()/1000;st.ven.userData.talk(tl?Math.max(0,.45+.4*Math.sin(n*17)+.3*Math.sin(n*9.3)):0)}if(k<0||k>=N||!playing)return;if(wait){const q=(performance.now()-wait)/dur;prog(q);if(q>=1){wait=0;go(k+1)}}else if(AUD.duration&&HUM[o.parts[k].id])prog(AUD.currentTime/AUD.duration)}
  let dur=0,stille=false;
  const ic=()=>{bt.innerHTML=playing?ICO.pause:ICO.play;bt.setAttribute('aria-label',playing?'Pause':'Afspil')};
