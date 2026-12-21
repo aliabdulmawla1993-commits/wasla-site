@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0;background:#0d1433"><canvas id=c width=720 height=480 style="width:720px;height:480px"></canvas><script>
+const LS={get:(k,d)=>d,set(){}};window.LS=LS</script><script type=module>
+import {Stage,S} from '/nour/film.js';window.S=S;const st=new Stage(document.getElementById('c'),{still:true});st.pr=1;st.size();window.st=st;
+window.snap=(id,k,t=7,w=720,h=480)=>{const c=document.getElementById('c');if(st.w!==w||st.h!==h){c.style.width=w+'px';c.style.height=h+'px';st.size()}st.ss=.97;st.show(S[id][k]);for(let i=0;i<=8;i++)st.b.TK.forEach(f=>f(t*i/8));st.frame(t);return c.toDataURL('image/webp',.8)};window.ok=1</script>
