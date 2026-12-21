@@ -13,18 +13,17 @@ async def one(it):
     fig = it['id'].startswith('laer-') and it['lang'] == 'da'
     rate, pitch = ('+4%', '+38Hz') if fig else (RATE[it['lang']], '+0Hz')
     h = hashlib.sha1((VOICE[it['lang']] + (rate + pitch if fig else RATE[it['lang']]) + it['text']).encode()).hexdigest()[:12]
-    new[it['id']] = h
     f = f"{D}/{it['id']}.mp3"
     if old.get(it['id']) == h and os.path.exists(f):
-        return
-    for a in range(4):
+        new[it['id']] = h; return
+    for a in range(8):
         try:
             await asyncio.wait_for(edge_tts.Communicate(it['text'], VOICE[it['lang']], rate=rate, pitch=pitch).save(f), 45)
-            print('ok', it['id'], os.path.getsize(f), flush=True); return
+            print('ok', it['id'], os.path.getsize(f), flush=True); new[it['id']] = h; return
         except Exception as e:
-            print('retry', it['id'], repr(e)[:200], flush=True); await asyncio.sleep(3 * (a + 1))
-    raise SystemExit('fejl ' + it['id'])
-SEM = asyncio.Semaphore(6)
+            print('retry', it['id'], repr(e)[:200], flush=True); await asyncio.sleep(4 * (a + 1))
+    print('SPRUNGET OVER', it['id'], flush=True)  # prøves igen ved næste kørsel
+SEM = asyncio.Semaphore(3)
 async def lim(it):
     async with SEM:
         await one(it)
