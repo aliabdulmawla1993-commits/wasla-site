@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fra tegning til hjem – 3D-nybyggeri til ejendomsmæglere | Wasla</title>
+<meta name="description" content="Sælg nybyggeri, før det er bygget: køberen scroller, og huset bygger sig selv op – fra plantegning til færdigt hjem med have. Fiktiv demo fra Wasla.">
+<meta name="theme-color" content="#efebe4">
+<link rel="canonical" href="https://wasla.dk/cases/byg.html">
+<meta property="og:title" content="Fra tegning til hjem – Wasla">
+<meta property="og:description" content="Scroll, og huset bygger sig selv op: tegning, konstruktion, materialer, lys og have.">
+<meta property="og:url" content="https://wasla.dk/cases/byg.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wasla.dk/media/case/byg-1200.webp">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--paper:#efebe4;--ink:#1d1a16;--mute:#6f675c;--line:rgba(29,26,22,.14);--gold:#a8834f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;width:100%;height:100%}
+.exbar{position:fixed;left:0;right:0;top:0;z-index:20;background:#1d1a16;color:#efebe4;font-size:12px;text-align:center;padding:7px 12px}
+.exbar a{color:#e3c591;margin-left:6px}
+nav{position:fixed;top:30px;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px)}
+.logo{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;text-decoration:none}
+.links{display:flex;gap:26px;font-size:13px}
+.links a{text-decoration:none;opacity:.75}.links a:hover{opacity:1}
+.head{position:fixed;left:0;right:0;top:calc(30px + 9vh);z-index:10;text-align:center;pointer-events:none;padding:0 16px}
+.head .cap{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.head h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(30px,5.4vw,72px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-top:12px;transition:opacity .5s,transform .6s,filter .6s}
+.head p{max-width:46ch;margin:14px auto 0;color:var(--mute);font-size:clamp(14px,1.25vw,17px);line-height:1.55;transition:opacity .5s}
+.head.sw h1{opacity:0;transform:translateY(14px);filter:blur(6px)}.head.sw p{opacity:0}
+.rail{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:12;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rail button i{width:22px;height:1px;background:currentColor;transition:width .4s}
+.rail button.on{color:var(--ink)}.rail button.on i{width:44px}
+.rail button span{opacity:0;transition:opacity .3s}.rail:hover button span,.rail button.on span{opacity:1}
+.prog{position:fixed;left:0;bottom:0;height:2px;background:var(--ink);z-index:12;width:0}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:11;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.hint:after{content:"";display:block;width:1px;height:34px;background:var(--mute);margin:10px auto 0;animation:hn 1.8s ease-in-out infinite}
+@keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tag{position:fixed;left:clamp(18px,4vw,48px);bottom:26px;z-index:11;font-size:11px;color:var(--mute);letter-spacing:.06em;max-width:40ch;line-height:1.5}
+.tag b{color:var(--ink);font-weight:600}
+#scroll{position:relative;z-index:1;height:620vh;pointer-events:none}
+.end{position:relative;z-index:5;background:var(--paper);padding:110px clamp(20px,5vw,60px) 90px;border-top:1px solid var(--line)}
+.end .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end}
+.end h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-.01em}
+.end p{color:var(--mute);line-height:1.6;margin-top:16px;max-width:48ch}
+.end ul{list-style:none;margin-top:22px;display:grid;gap:8px;font-size:15px}
+.end li:before{content:"— ";color:var(--gold)}
+.btns{display:grid;gap:10px}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border:1px solid var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.btn:hover,.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.pri:hover{background:#3a332b}
+.foot{max-width:1100px;margin:60px auto 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.nogl{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:30px;text-align:center}
+.nogl img{max-width:min(90vw,700px);border-radius:10px;margin-bottom:16px}
+@media(max-width:760px){.links{display:none}.rail{display:none}.head{top:calc(30px + 7vh)}.tag{display:none}.end .in{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hint:after{animation:none}}
+</style>
+<script src="/config.js?v=4"></script>
+</head>
+<body>
+<div class="exbar"><b>Fiktivt eksempel fra Wasla.</b> Huset er tegnet til demoen. <a href="https://wasla.dk/#kontakt">Få det til jeres projekt →</a></div>
+<nav><a class="logo" href="/cases/maegler.html">Søbredden · Hus 07</a><div class="links"><a href="#" data-go="0">Tegning</a><a href="#" data-go="2">Materialer</a><a href="#" data-go="3">Indretning</a><a href="#kontakt">Kontakt</a></div></nav>
+<div id="stage" aria-label="3D-hus, der bygges op, mens du scroller" role="img"></div>
+<div class="nogl" id="nogl"><div><img src="/media/villa/etage-900.webp" alt=""><p>3D kan ikke vises på denne enhed. Prøv i Chrome eller Safari.</p></div></div>
+<header class="head" id="head"><div class="cap" id="hcap">01 · Tegning</div><h1 id="h1">Tegnet til at blive virkeligt.</h1><p id="hp">Plantegningen først – som køberen kender den fra salgsmappen.</p></header>
+<div class="rail" id="rail"></div>
+<div class="prog" id="prog"></div>
+<div class="hint" id="hint">Scroll</div>
+<div class="tag" id="tag"><b>Hus 07 · Søbredden</b><br>162 m² · 5 værelser · 2 plan · fiktivt eksempel</div>
+<div id="scroll"></div>
+<section class="end" id="kontakt"><div class="in">
+ <div><h2>Sælg nybyggeri,<br>før det er bygget.</h2>
+ <p>Køberne kan ikke gå rundt i et hus, der ikke findes endnu. Med en side som denne ser de det blive til – fra tegning til færdigt hjem – på mobilen, når det passer dem.</p>
+ <ul><li>Bygget ud fra arkitektens tegninger og materialeliste</li><li>Kan kobles på etagevælgeren og booking af fremvisning</li><li>Virker på mobil, tablet og computer</li></ul></div>
+ <div class="btns"><a class="btn pri" href="https://wasla.dk/#kontakt">Få det til jeres projekt <span>→</span></a><a class="btn" href="/cases/etage.html">Prøv etagevælgeren <span>→</span></a><a class="btn" href="/cases/maegler.html">Se alle boligdemoer <span>→</span></a></div>
+</div><div class="foot"><span>Fiktivt hus og projekt. Lavet af Wasla.</span><a href="https://wasla.dk/">wasla.dk</a></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const ST=[
+ ['01 · Tegning','Tegnet til at blive virkeligt.','Plantegningen først – som køberen kender den fra salgsmappen.'],
+ ['02 · Konstruktion','Fra streg til konstruktion.','Vægge, søjler og dæk rejser sig, mens man scroller.'],
+ ['03 · Materialer','Form møder materiale.','Træbeklædning og store glaspartier – før der er støbt et fundament.'],
+ ['04 · Lys','Bygget omkring lyset.','Huset skæres op: se stuen, trappen og soveværelset ovenpå.'],
+ ['05 · Hjem','Fra streg til liv.','Det færdige hjem med have og vand. Klar til at blive solgt.']];
+const rail=$('#rail');rail.innerHTML=ST.map((s,i)=>`<button data-go="${i}" aria-label="${s[0]}"><span>${s[0].split(' · ')[1]}</span><i></i></button>`).join('');
+let cur=-1;
+function setStage(i){if(i===cur)return;cur=i;const h=$('#head');h.classList.add('sw');setTimeout(()=>{$('#hcap').textContent=ST[i][0];$('#h1').textContent=ST[i][1];$('#hp').textContent=ST[i][2];h.classList.remove('sw')},280);
+ rail.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+const SEG=[0,.17,.38,.58,.78,1];
+function goStage(i){const sc=$('#scroll'),max=sc.offsetHeight-innerHeight;scrollTo({top:max*(SEG[i]+(SEG[i+1]-SEG[i])*.55),behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();goStage(+b.dataset.go)}});
+setStage(0);
+
+if(!window.THREE||!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}})()){ $('#nogl').style.display='grid';return}
+const T=THREE,mob=innerWidth<760,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new T.WebGLRenderer({antialias:!mob||devicePixelRatio<2,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,mob?1.6:2));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.localClippingEnabled=true;
+$('#stage').appendChild(R.domElement);
+const S=new T.Scene();const PAPER=new T.Color('#efebe4'),SKY=new T.Color('#dfe7ea');S.background=PAPER.clone();
+const C=new T.PerspectiveCamera(mob?50:38,innerWidth/innerHeight,.1,400);
+// lights
+const hemi=new T.HemisphereLight(0xffffff,0xb8ad9c,.6);S.add(hemi);
+const sun=new T.DirectionalLight(0xfff3e2,1.35);sun.position.set(-18,26,14);sun.castShadow=true;sun.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);
+Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:80});sun.shadow.bias=-.0006;S.add(sun);
+// ground
+const ground=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.24}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const grass=new T.Mesh(new T.CircleGeometry(30,64),new T.MeshStandardMaterial({color:'#7d9466',roughness:1,transparent:true,opacity:0}));grass.rotation.x=-Math.PI/2;grass.position.y=.005;grass.receiveShadow=true;S.add(grass);
+// clipping (section cut)
+const cut=new T.Plane(new T.Vector3(0,0,-1),20);const CL=[cut];
+const mat=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0,clippingPlanes:CL,clipShadows:true},o));
+const M={con:mat('#e4dfd6'),con2:mat('#cfc8bd'),wood:mat('#a46d43',{roughness:.7}),glass:new T.MeshStandardMaterial({color:'#bcd2da',roughness:.05,metalness:.2,transparent:true,opacity:0,clippingPlanes:CL,depthWrite:false}),
+ sofa:mat('#8a7e70'),dark:mat('#3a3631'),oak:mat('#b98a5a'),bed:mat('#e6ddd0'),rug:mat('#a08e75'),floor:mat('#c9a57c',{roughness:.6}),green:mat('#6f8a5a'),water:new T.MeshStandardMaterial({color:'#7fb2c2',roughness:.1,metalness:.3,transparent:true,opacity:0}),stone:mat('#d9d3c8')};
+const box=(w,h,d,m,x,y,z,g)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(g||S).add(o);return o};
+// house: 16 x 10 m, floors 3.2 m
+const W=16,D=10,FH=3.2,t=.25;
+const house=new T.Group();S.add(house);
+// wall segments [x1,z1,x2,z2] ground + first floor
+const outer=[[-8,-5,8,-5],[8,-5,8,5],[-8,5,-8,-5]]; // front (z=5) mostly glass
+const innerG=[[-1,-5,-1,1.2],[-1,2.6,-1,5],[3.5,-5,3.5,-1]];
+const innerF=[[-2,-5,-2,5],[3,-5,3,1]];
+// plan lines (stage 0)
+const planPts=[];
+function addSeg(a,y){planPts.push(a[0],y,a[1],a[2],y,a[3])}
+[...outer,[-8,5,8,5],...innerG].forEach(a=>addSeg(a,.02));
+// dimension lines + stair hatch
+addSeg([-8,6.4,8,6.4],.02);addSeg([-8,6.1,-8,6.7],.02);addSeg([8,6.1,8,6.7],.02);addSeg([9.4,-5,9.4,5],.02);addSeg([9.1,-5,9.7,-5],.02);addSeg([9.1,5,9.7,5],.02);
+for(let i=0;i<8;i++)addSeg([-0.9+i*.0, -3.6+i*.32,  1.1, -3.6+i*.32],.02);
+// door swings (arcs)
+function arc(cx,cz,r,a0,a1){let px=cx+r*Math.cos(a0),pz=cz+r*Math.sin(a0);for(let k=1;k<=10;k++){const a=a0+(a1-a0)*k/10,x=cx+r*Math.cos(a),z=cz+r*Math.sin(a);planPts.push(px,.02,pz,x,.02,z);px=x;pz=z}}
+arc(-1,1.2,1.4,Math.PI/2,Math.PI);arc(3.5,-1,1.2,Math.PI,Math.PI*1.5);
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(planPts,3));
+const pm=new T.LineBasicMaterial({color:'#2a241d',transparent:true,opacity:.9});const plan=new T.LineSegments(pg,pm);S.add(plan);
+const planN=planPts.length/3;
+// text labels on plan (canvas sprites)
+function label(txt,x,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='600 30px Inter Tight, sans-serif';g.fillStyle='#2a241d';g.textAlign='center';g.fillText(txt,128,40);
+ const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const m=new T.Mesh(new T.PlaneGeometry(3.2,.8),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);S.add(m);return m}
+const labels=[label('STUE 42 m²',-4.6,1.5),label('KØKKEN',1.3,3.2),label('BAD',5.8,-3),label('16,0 m',0,7.1),label('ENTRÉ',5.6,2.5)];
+// structure: walls rise (scale y)
+const walls=[];
+function wall(a,y0,h,m,g){const dx=a[2]-a[0],dz=a[3]-a[1],L=Math.hypot(dx,dz);const o=box(L+t,h,t,m,(a[0]+a[2])/2,0,(a[1]+a[3])/2,g);o.rotation.y=-Math.atan2(dz,dx);o.geometry.translate(0,h/2,0);o.position.y=y0;o.userData.h=h;walls.push(o);return o}
+outer.forEach(a=>wall(a,0,FH,M.con,house));innerG.forEach(a=>wall(a,0,FH,M.con2,house));
+outer.forEach(a=>wall(a,FH+.3,FH,M.con,house));innerF.forEach(a=>wall(a,FH+.3,FH,M.con2,house));
+// front: low wall + columns
+wall([-8,5,-5,5],0,FH,M.con,house);wall([5.5,5,8,5],FH+.3,FH,M.con,house);
+const cols=[];[[-3,5],[1,5],[5,5],[-8,5],[8,5]].forEach(p=>{const c=box(.35,FH*2+.3,.35,M.con,p[0],0,p[1],house);c.geometry.translate(0,(FH*2+.3)/2,0);c.position.y=0;c.userData.h=1;walls.push(c);cols.push(c)});
+// slabs drop in
+const slabs=[box(W+1.2,.3,D+1.2,M.con,0,.15,0,house),box(W+2.4,.3,D+1.8,M.con,.6,FH+.15,.3,house),box(W+3.4,.34,D+2.6,M.con,.9,FH*2+.47,.4,house)];
+slabs.forEach((s,i)=>{s.userData.y=s.position.y;s.userData.i=i});
+// cantilever balcony + glass rail
+// materials stage: wood slats on west + upper front, glass panes
+const wood=new T.Group();house.add(wood);
+for(let i=0;i<26;i++){box(.12,FH-.2,.18,M.wood,-7.6+i*.18*1.62,FH+.3+(FH-.2)/2+.1,5.25,wood)}
+for(let i=0;i<22;i++){box(.18,FH*2,.12,M.wood,-8.25,FH,-4.6+i*.44,wood)}
+wood.children.forEach(o=>{o.userData.s=o.scale.y;o.scale.y=.001});
+const glass=new T.Group();house.add(glass);
+[[-5,5,-3,5],[-3,5,1,5],[1,5,5,5],[5,5,8,5]].forEach(a=>{const L=a[2]-a[0];const g=box(L-.35,FH-.3,.05,M.glass,(a[0]+a[2])/2,FH/2+.15,5,glass);g.castShadow=false});
+[[-2,5,5.5,5]].forEach(a=>{const L=a[2]-a[0];const g=box(L,FH-.3,.05,M.glass,(a[0]+a[2])/2,FH+.3+FH/2,5,glass);g.castShadow=false});
+// interior (stage 3)
+const intr=new T.Group();house.add(intr);
+box(15.4,.04,9.4,M.floor,0,.32,0,intr);box(15.4,.04,9.4,M.floor,0,FH+.32+.02,0,intr);box(5,.03,3.2,M.rug,-4.6,.36,-2.3,intr);box(3.6,.75,1,M.sofa,-4.6,.72,-3.9,intr);box(3.6,.55,.25,M.sofa,-4.6,1.15,-4.35,intr);box(1,.75,1,M.sofa,-6.9,.72,-2.3,intr);box(1.4,.35,.8,M.oak,-4.6,.52,-2.2,intr);box(.35,2.2,2.6,M.oak,-7.6,1.45,-1.2,intr);box(2.4,.06,1,M.oak,1.6,1.1,-1.7,intr);[0,1,2,3].forEach(k=>box(.45,.95,.45,M.dark,.9+(k%2)*1.4,.8,(k<2?-.9:-2.5),intr));box(4,.95,.7,M.dark,1.6,.8,-4.45,intr);box(4,.06,.75,M.bed,1.6,1.3,-4.45,intr);for(let i=0;i<10;i++)box(1.4,.18,.32,M.oak,-.3,.4+i*.31,-3.4+i*.32,intr); // stairs
+box(2.2,.5,2.4,M.bed,-5,FH+.65,-3,intr);box(2.2,.2,.6,M.oak,-5,FH+.95,-4.3,intr);box(1.6,.8,.5,M.oak,5.6,FH+.7,-3.8,intr);box(2.2,.5,1,M.bed,5.8,.6,-3.6,intr);box(2.6,.7,.9,M.sofa,5.6,FH+.65,-1.6,intr);
+const lamps=[];[[-4.6,2.7,-2.4],[1.6,2.3,-1.7],[-5,FH+2.4,-3]].forEach(p=>{const l=new T.PointLight(0xffc98a,0,9,2);l.position.set(...p);S.add(l);lamps.push(l);const b=new T.Mesh(new T.SphereGeometry(.14,16,12),new T.MeshBasicMaterial({color:'#ffe2b8',clippingPlanes:CL}));b.position.set(...p);intr.add(b)});
+intr.children.forEach(o=>{o.userData.y=o.position.y});
+// landscape (stage 4)
+const land=new T.Group();S.add(land);
+const pool=new T.Mesh(new T.BoxGeometry(12,.05,4),M.water);pool.position.set(1,.03,9.4);land.add(pool);
+for(let i=0;i<7;i++)box(2.4,.12,.9,M.stone,-6+i*.25,.06,6.6+i*1.1,land);
+const trees=[];function tree(x,z,s){const g=new T.Group();g.position.set(x,0,z);land.add(g);
+ const tr=new T.Mesh(new T.CylinderGeometry(.12*s,.18*s,2.2*s,8),M.dark);tr.position.y=1.1*s;tr.castShadow=true;g.add(tr);
+ [[0,2.8,0,1.4],[.7,2.4,.3,1],[-.6,2.5,-.2,1.05],[.1,3.5,.1,.9]].forEach(q=>{const m=new T.Mesh(new T.IcosahedronGeometry(q[3]*s,1),mat(['#4f6b3e','#5d7a47','#44603a'][Math.floor(Math.random()*3)],{flatShading:true}));m.position.set(q[0]*s,q[1]*s,q[2]*s);m.castShadow=true;g.add(m)});
+ g.scale.setScalar(.001);trees.push([g,s]);return g}
+tree(-12.5,6,1);tree(11.5,8.5,.85);tree(-13,-4,1.15);tree(13,-3,.95);tree(7.5,13,.7);tree(-9.5,12.5,.75);
+for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=13+Math.random()*9;const b=new T.Mesh(new T.IcosahedronGeometry(.4+Math.random()*.5,0),M.green);b.position.set(Math.cos(a)*r,.3,Math.sin(a)*r);b.castShadow=true;b.scale.setScalar(.001);land.add(b);trees.push([b,1])}
+// camera keyframes: [pos, target]
+const K=[[[0,40,11],[0,0,-1.5]],[[-31,23,33],[0,4.2,0]],[[29,13,33],[0,4.6,0]],[[3,9.5,29],[0,4.2,0]],[[-27,8.5,35],[0,4.8,2]],[[-27,8.5,35],[0,4.8,2]]];
+const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),seg=(p,a,b)=>cl((p-a)/(b-a));
+let P=0,Pt=0,mx=0,my=0;
+function onScroll(){const sc=$('#scroll'),max=sc.offsetHeight-innerHeight;Pt=cl(scrollY/max);$('#prog').style.width=(Pt*100)+'%';$('#hint').style.opacity=Pt>.02?0:1;
+ let st=0;for(let i=0;i<5;i++)if(Pt>=SEG[i])st=i;setStage(st)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+const v=new T.Vector3(),tg=new T.Vector3();
+function frame(now){
+ P+=(Pt-P)*(red?1:.08);const p=P;
+ // camera along keyframes
+ let i=0;for(let k=0;k<5;k++)if(p>=SEG[k])i=k;const f=ss(seg(p,SEG[i],SEG[i+1]));
+ const a=K[i],b=K[i+1];v.set(lerp(a[0][0],b[0][0],f),lerp(a[0][1],b[0][1],f),lerp(a[0][2],b[0][2],f));tg.set(lerp(a[1][0],b[1][0],f),lerp(a[1][1],b[1][1],f),lerp(a[1][2],b[1][2],f));
+ const orb=red?0:Math.sin(now/9000)*.6;v.x+=mx*3+orb;v.y+=-my*2;if(mob){v.sub(tg).multiplyScalar(1.7).add(tg)}
+ C.position.copy(v);C.lookAt(tg);
+ // 0 plan drawing
+ const pd=ss(seg(p,0,.12));pg.setDrawRange(0,Math.max(2,Math.floor(planN*pd/2)*2));pm.opacity=.85*(1-ss(seg(p,.3,.42)));
+ labels.forEach((l,k)=>l.material.opacity=ss(seg(p,.05+k*.015,.12+k*.015))*(1-ss(seg(p,.2,.28))));
+ // 1 structure
+ const sp=seg(p,.14,.36);
+ walls.forEach((w,k)=>{const d=(k%11)/11*.4;const s=ss(cl((sp-d)/.6));w.scale.y=Math.max(.001,s);w.visible=s>.002});
+ slabs.forEach(s=>{const d=[0,.35,.65][s.userData.i];const s2=ss(cl((sp-d)/.35));s.position.y=s.userData.y+(1-s2)*8;s.visible=s2>.01;s.material.opacity=1});
+ // 2 materials
+ const mp=seg(p,.38,.56);
+ wood.children.forEach((o,k)=>{const s=ss(cl((mp-(k%26)/26*.5)/.5));o.scale.y=Math.max(.001,s);o.visible=s>.002});
+ M.glass.opacity=.38*ss(cl((mp-.3)/.6));
+ // 3 section cut + interior + light
+ const cp=ss(seg(p,.58,.7))*(1-ss(seg(p,.8,.9)));
+ cut.constant=lerp(20,.4,cp);
+ const ip=ss(seg(p,.6,.72));intr.children.forEach((o,k)=>{o.visible=ip>.01;o.position.y=o.userData.y+(1-ss(cl((ip-(k%9)/30)/.7)))*1.5});
+ lamps.forEach(l=>l.intensity=2.4*ip*(1-ss(seg(p,.86,.95))*.6));
+ sun.intensity=lerp(1.35,.95,cp);hemi.intensity=lerp(.75,.55,cp);
+ // 4 landscape
+ const lp=ss(seg(p,.78,.95));grass.material.opacity=lp;M.water.opacity=.85*lp;
+ trees.forEach(([g,s],k)=>{const q=ss(cl((lp-(k%10)/14)/.6));g.scale.setScalar(Math.max(.001,q))});
+ land.children.forEach(o=>{if(o.geometry&&o.geometry.type==='BoxGeometry'&&o!==pool)o.visible=lp>.02});
+ S.background.copy(PAPER).lerp(SKY,lp);
+ R.render(S,C);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+<script src="/site.js?v=4" defer></script>
+</body>
+</html>
