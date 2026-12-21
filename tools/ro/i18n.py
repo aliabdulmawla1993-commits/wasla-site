@@ -1,6 +1,10 @@
 # Oversættelser af forsiden til engelsk og arabisk. Nøglen er den danske tekst, som den står i index.html.
 # Priser og telefonnummer er de samme som på den danske side.
 T = {
+'Hvad leder du efter?': ('What are you looking for?', 'عمّ تبحث؟'),
+'3D-oplevelse': ('3D experience', 'تجربة ثلاثية الأبعاد'),
+'Bogføring': ('Bookkeeping', 'مسك الدفاتر'),
+'Spørg mig om alt …': ('Ask me anything …', 'اسألني عن أي شيء …'),
 '1.795 kr.': ('DKK 1,795', '1.795 كرونة'),
 '2.395 kr.': ('DKK 2,395', '2.395 كرونة'),
 '3.495 kr.': ('DKK 3,495', '3.495 كرونة'),

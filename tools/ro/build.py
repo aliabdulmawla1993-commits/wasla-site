@@ -154,6 +154,7 @@ def page(d):
 <script src="../deep.js?v=3" defer></script>
 <script src="../fx.js?v=3" defer></script>
 <script src="../fx3.js?v=1" defer></script>
+<script src="../fxpx.js?v=1" data-px="main img:not([fetchpriority])" data-dust=".btn, .dways a" defer></script>
 </body>
 </html>
 '''

@@ -80,3 +80,6 @@ function g(k,n){var v=Math.round((c[k]&&c[k].score||0)*100);return '<div class="
 var low=['performance','seo','accessibility'].some(function(k){return c[k]&&c[k].score<.9});
 r.innerHTML='<div class="sc">'+g('performance',AT[2])+g('seo',AT[3])+g('accessibility',AT[4])+'</div><p>'+(low?AT[5]:AT[6])+'</p>'}
 catch(x){var gl='https://pagespeed.web.dev/analysis?url='+encodeURIComponent(u);r.innerHTML='<p>'+AT[7]+'<a href="'+gl+'" target="_blank" rel="noopener">'+AT[8]+'</a>'+AT[9]+'</p>'}})})();
+
+/* "Hvad leder du efter?" fylder formularen */
+(function(){var L=document.querySelector('.tlook');if(!L)return;L.addEventListener('click',function(e){var b=e.target.closest('[data-look]');if(!b)return;L.querySelectorAll('[data-look]').forEach(function(x){x.classList.toggle('on',x===b)});var ta=document.getElementById('b');if(ta){var t=b.textContent.trim();ta.value=(document.documentElement.lang==='en'?'I am looking for: ':document.documentElement.lang==='ar'?'أبحث عن: ':'Jeg leder efter: ')+t+'\n';}var n=document.getElementById('n');if(n)n.focus({preventScroll:false})})})();
