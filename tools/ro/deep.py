@@ -276,7 +276,9 @@ def build(d, ph, act_id):
 
     # --- forløb ---
     sk = STEPK.get(pid, m if m in STEPS else 'contact')
-    out['mid'] += '<section class="dsec"><div class="wrap"><div class="head fade"><h2>Sådan foregår det</h2></div><div class="dstepsl fade">' + ''.join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in STEPS[sk]) + '</div></div></section>'
+    _beh = pid in ('frisor', 'skonhed')
+    _fx = (lambda t: t) if _beh else (lambda t: t.replace('Vælg behandling', 'Vælg ydelse').replace('Behandling, medarbejder', 'Ydelse, medarbejder'))
+    out['mid'] += '<section class="dsec"><div class="wrap"><div class="head fade"><h2>Sådan foregår det</h2></div><div class="dstepsl fade">' + ''.join(f'<div><b>{E(_fx(a))}</b><p>{E(b)}</p></div>' for a, b in STEPS[sk]) + '</div></div></section>'
 
     # --- flows ---
     if m in ('order', 'shop'):
@@ -322,7 +324,7 @@ def build(d, ph, act_id):
     faq = FAQ.get(fam, FAQ['shop'])
     stl = ST.get(STEPK.get(pid, ''), None) or ST.get(m, ST['contact'])
     out['tail'] = ('<section class="dsec"><div class="wrap dgrid2"><div class="fade"><h2>Spørgsmål og svar</h2><p class="mut mt">De spørgsmål, kunderne oftest stiller – besvaret før de ringer.</p>'
-        '<div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden>' + ''.join(f'<li class="{k}">{E(t)}</li>' for k, t in stl) + '<li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div>'
+        '<div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden>' + ''.join(f'<li class="{k}">{E(_fx(t))}</li>' for k, t in stl) + '<li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div>'
         '<div class="dfaq fade">' + ''.join(f'<button type="button" aria-expanded="false">{E(q)}</button><div hidden>{E(a)}</div>' for q, a in faq) + '</div></div></section>')
     out['W'] = W
     return out
