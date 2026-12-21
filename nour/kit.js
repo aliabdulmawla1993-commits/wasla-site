@@ -191,7 +191,7 @@ K.nour=()=>{const g=G(),b=G();g.add(b);const gold={m:1};
  const st={by:0,br:0,open:0,ey:1,arm:.5};
  return tick(g,t=>{const d=(a,b,q=.16)=>a+(b-a)*q,wow=mood==='wow',sad=mood==='trist',th=mood==='tænk',gl=mood==='jubel';
   const h=g.userData.h0!=null?t-g.userData.h0:9,j=h<1.1?Math.abs(Math.sin(h*PI*1.82))*(1-h/1.15):gl?Math.abs(Math.sin(t*6))*.45:0;
-  const sq=h<1.1?Math.cos(h*PI*3.64)*.13*(1-h):gl?Math.cos(t*12)*.09:0;const pop=t-mt<.5?Math.sin((t-mt)*PI*4)*.12*(1-(t-mt)*2):0;
+  const sq=h<1.1?Math.cos(h*PI*3.64)*.13*(1-h):gl?Math.cos(t*12)*.09:0;const pop=t>=mt&&t-mt<.5?Math.sin((t-mt)*PI*4)*.12*(1-(t-mt)*2):0;
   b.position.y=Math.sin(t*2.1)*.07+j*.7;b.scale.set(1-sq-pop*.7+tk*.02,1+sq+pop+Math.sin(t*4.2)*.012+tk*.035,1-sq);b.rotation.z=Math.sin(t*1.5)*.05+(th?.16:0)+tk*Math.sin(t*9)*.03;b.rotation.y=Math.sin(t*.8)*.12+.16;ring.rotation.z=Math.sin(t*3.1)*.28+tk*Math.sin(t*11)*.12;
   st.br=d(st.br,wow||gl?.13:sad?-.02:0);br.forEach((x,i)=>{const k=i?1:-1;x.position.y=.6+st.br+(th&&i?.1:0);x.rotation.z=PI/2+(sad?k*-.42:wow?k*.12:k*.08)});
   const bl=(t%3.4)<.13||((t+1.1)%6.7)<.12;st.ey=d(st.ey,wow?1.2:sad?.78:gl?1.12:1,.25);E.forEach(e=>{e.scale.y=bl?.08:st.ey;e.scale.x=wow?1.1:1;e.userData.p.position.x=Math.sin(t*.7)*.05+(th?.05:.04);e.userData.p.position.y=(th?.1:sad?-.07:.02)+Math.sin(t*.9)*.02});
