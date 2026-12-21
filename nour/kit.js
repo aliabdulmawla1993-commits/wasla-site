@@ -194,7 +194,7 @@ K.nour=()=>{const g=G(),b=G();g.add(b);const gold={m:1};
   const sq=h<1.1?Math.cos(h*PI*3.64)*.13*(1-h):gl?Math.cos(t*12)*.09:0;const pop=t-mt<.5?Math.sin((t-mt)*PI*4)*.12*(1-(t-mt)*2):0;
   b.position.y=Math.sin(t*2.1)*.07+j*.7;b.scale.set(1-sq-pop*.7+tk*.02,1+sq+pop+Math.sin(t*4.2)*.012+tk*.035,1-sq);b.rotation.z=Math.sin(t*1.5)*.05+(th?.16:0)+tk*Math.sin(t*9)*.03;b.rotation.y=Math.sin(t*.8)*.12+.16;ring.rotation.z=Math.sin(t*3.1)*.28+tk*Math.sin(t*11)*.12;
   st.br=d(st.br,wow||gl?.13:sad?-.02:0);br.forEach((x,i)=>{const k=i?1:-1;x.position.y=.6+st.br+(th&&i?.1:0);x.rotation.z=PI/2+(sad?k*-.42:wow?k*.12:k*.08)});
-  const bl=(t%3.4)<.13||((t+1.1)%6.7)<.12;st.ey=d(st.ey,wow?1.2:sad?.78:gl?.25:1,.25);E.forEach(e=>{e.scale.y=bl?.08:st.ey;e.scale.x=wow?1.1:1;e.userData.p.position.x=Math.sin(t*.7)*.05+(th?.05:.04);e.userData.p.position.y=(th?.1:sad?-.07:.02)+Math.sin(t*.9)*.02});
+  const bl=(t%3.4)<.13||((t+1.1)%6.7)<.12;st.ey=d(st.ey,wow?1.2:sad?.78:gl?1.12:1,.25);E.forEach(e=>{e.scale.y=bl?.08:st.ey;e.scale.x=wow?1.1:1;e.userData.p.position.x=Math.sin(t*.7)*.05+(th?.05:.04);e.userData.p.position.y=(th?.1:sad?-.07:.02)+Math.sin(t*.9)*.02});
   st.open=d(st.open,tk,.45);const op=Math.max(st.open,wow?.45:0,gl?.8:0);mu.visible=op>.1;sm.visible=!mu.visible;mu.scale.set(wow?.8:.75+op*.45,.2+op*.95,1);sm.rotation.z=sad?.22:PI+.22;sm.position.y=sad?-.34:-.12;
   A.forEach((a,i)=>{const k=i?1:-1;const up=wow||gl?1.05:th&&i?1.2:sad?-.6:i?.55:-.15;a.rotation.z=k*(up+Math.sin(t*(gl?13:2.6)+i)*(gl?.35:.14)+tk*Math.sin(t*7+i*2)*.4)});F.forEach((f,i)=>f.rotation.x=Math.sin(t*3+i*PI)*.35)})};
 /* faste ting samles, så telefoner kan følge med */
