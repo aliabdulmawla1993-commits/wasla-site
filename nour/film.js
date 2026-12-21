@@ -1,6 +1,6 @@
 /* Nour Biograf – scene og afspiller. Bruger STORIES, HAD, HUM, AUD, play, stopAll, quranSurah, recUrl og LS fra siden. */
-import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor} from './kit.js?v=1';
-import {S} from './scener.js?v=1';
+import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor} from './kit.js?v=2';
+import {S} from './scener.js?v=2';
 export {S};
 const PI=Math.PI;
 /* ekstra figurer */
