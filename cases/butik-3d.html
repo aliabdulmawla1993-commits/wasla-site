@@ -78,6 +78,8 @@ body.viewing .top .logo{color:var(--dark);text-shadow:none}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px solid rgba(0,0,0,.12);padding-top:12px}
 .pay{display:block;text-align:center;padding:14px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 .note{font-size:12.5px;color:#6b5f52;margin:0}
+.bfl{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.bfl input{font:inherit;font-weight:400;padding:10px;border:1px solid #cfc6b8;border-radius:10px;background:#fff;min-height:44px}.bbox{background:#efe9df;border-radius:14px;padding:12px 14px;font-size:14px}.bbox ol{margin:8px 0;padding-left:18px}.bst{display:flex;gap:8px;margin-top:8px}.bst span{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px}.bst b{display:block;font-size:22px}
+@media(max-width:400px){#brandb{padding-left:10px;padding-right:10px}}
 .wcta{border-radius:14px;background:var(--dark);color:#fff;padding:14px 16px;font-size:14px}
 .wcta b{display:block;font-size:16px;margin-bottom:2px}
 .wcta a{color:var(--acc);font-weight:800}
@@ -131,6 +133,7 @@ body.viewing .bub{display:none}
   <nav class="nav" aria-label="Butik">
     <a class="out glass" href="/#cases">Gå udenfor</a>
     <button type="button" class="glass" id="infob">Om butikken</button>
+    <button type="button" class="glass" id="brandb">Jeres varer</button>
     <button type="button" class="glass bag" id="bagbtn" aria-haspopup="dialog">Kurv <b id="bagn">0</b></button>
   </nav>
 </header>
@@ -172,6 +175,19 @@ body.viewing .bub{display:none}
     <p style="margin:0">Kælderen er en demo af en butik, man kan gå rundt i på nettet. Tøj, sko og tasker er rigtige 3D-modeller, så kunderne kan se varen fra alle sider, før de køber.</p>
     <p class="note" style="font-weight:700;color:#2a241e">3D-modeller (CC BY 4.0 og CC0)</p>
     <div class="credits" id="credits"></div>
+  </div>
+  <div id="brandpart" style="display:none;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto">
+    <p style="margin:0"><b>Se jeres egne varer i butikken – lige nu.</b> Alt sker i jeres egen browser. Intet bliver sendt eller gemt.</p>
+    <label class="bfl">1 · Butikkens navn<input id="bname" maxlength="18" placeholder="Fx jeres brand"></label>
+    <label class="bfl">2 · Produktbilleder (op til 4)<input id="bimg" type="file" accept="image/*" multiple></label>
+    <p class="note" style="margin:-6px 0 0">Billederne hænger i vinduerne. Vend jer om, når I står ved indgangen.</p>
+    <label class="bfl">3 · En 3D-fil (.glb)<input id="bglb" type="file" accept=".glb,model/gltf-binary"></label>
+    <p class="note" style="margin:-6px 0 0">Varen står på podiet midt i butikken. Tryk på den, og se den i 3D. Eksport fra CLO3D, Browzwear og Blender virker.</p>
+    <div class="bbox"><b>Sådan kommer hele jeres sortiment ind</b>
+      <ol><li><b>Jeres 3D-filer</b> (CLO3D, Browzwear, glTF/USDZ) – den bedste kvalitet.</li><li><b>Jeres produktfeed og billeder</b> – hurtigst, virker for alle webshops.</li><li><b>AI eller 3D-scanning</b> – godt til sko, tasker og tilbehør.</li></ol>
+      Pris, lager og kurv kobles til jeres nuværende webshop. I skal ikke skifte system.</div>
+    <div class="bbox"><b>Det kan I måle</b> (denne visning)
+      <div class="bst"><span><b id="st1">0</b>varer åbnet</span><span><b id="st2">0</b>set i 3D</span><span><b id="st3">0</b>lagt i kurv</span></div></div>
   </div>
   <div class="wcta"><b>Vil I have en butik som denne?</b>Wasla bygger den med jeres egne varer. Ring til Ali på <a href="tel:+4560484470">60 48 44 70</a> eller <a href="/#kontakt">skriv her</a>.</div>
 </aside>
@@ -265,8 +281,9 @@ function label(lines,w,h){const c=document.createElement('canvas');c.height=192;
   lines.forEach((l,i)=>{g.font=l.f;g.fillText(l.t,22,c.height*(.32+i*.38));});
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
   return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,color:0xd9d4cc}));}
+let SIGN=null;
 {const c=document.createElement('canvas');c.width=1400;c.height=220;const g=c.getContext('2d');g.fillStyle='#1d1915';g.font='900 170px Archivo, "Arial Black", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KÆLDEREN',700,118);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.5),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.5}));s.position.set(0,2.75,BACK+.02);scene.add(s);}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.5),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.5}));s.position.set(0,2.75,BACK+.02);scene.add(s);SIGN=s;}
 // stativ
 const chrome=new THREE.MeshStandardMaterial({color:0xdedad4,metalness:1,roughness:.18});
 function tube(r,len,x,y,z,rx=0,rz=0){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,20),chrome);c.position.set(x,y,z);c.rotation.set(rx,0,rz);c.castShadow=true;scene.add(c);return c;}
@@ -584,6 +601,37 @@ function perfTick(dt){if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<25)retur
   if(ms>20){if(PR>.7){PR=Math.max(.6,+(PR-.2).toFixed(2));R.setPixelRatio(PR);resize();}if(PR<=1)lowQ=true;if(PR<=.8||ms>40)liteLights();pWait=.5;}
   else if(ms<13&&PR<PRMAX){PR=Math.min(PRMAX,+(PR+.25).toFixed(2));R.setPixelRatio(PR);resize();pWait=2;}}
 window.BUTIK={_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
+
+/* ---------- Jeres varer: brand-demo (alt lokalt i browseren) ---------- */
+{const STAT={v:0,d:0,k:0};const ow=window.wTrack;
+ window.wTrack=(e,d)=>{if(e==='butik3d_vare')STAT.v++;else if(e==='butik3d_kurv')STAT.k++;$('st1').textContent=STAT.v;$('st3').textContent=STAT.k;if(ow)try{ow(e,d)}catch(x){}};
+ const _ov=openView;openView=function(){STAT.d++;$('st2').textContent=STAT.d;return _ov.apply(this,arguments)};$('cview').onclick=openView;
+ const _oc=openCard;openCard=function(w){_oc.apply(this,arguments);if(w&&w.userData.p&&w.userData.p.k==='Jeres vare')$('cprice').textContent='Jeres pris fra webshoppen';};
+ const showPart=k=>{$('bagpart').style.display=k==='bag'?'contents':'none';$('infopart').style.display=k==='info'?'flex':'none';$('brandpart').style.display=k==='brand'?'flex':'none';};
+ $('bagbtn').onclick=()=>{openD(true,false);showPart('bag')};$('infob').onclick=()=>{openD(true,true);showPart('info')};
+ $('brandb').onclick=()=>{openD(true,true);showPart('brand');$('dt').textContent='Jeres varer';if(window.wTrack)wTrack('butik3d_brand',{})};
+ const redraw=()=>{R.shadowMap.needsUpdate=true};
+ $('bname').addEventListener('input',e=>{if(!SIGN)return;const t=(e.target.value.trim()||'KÆLDEREN').toUpperCase();const c=document.createElement('canvas');c.width=1400;c.height=220;const g=c.getContext('2d');g.fillStyle='#1d1915';let fs=170;g.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';while(g.measureText(t).width>1340&&fs>40){fs-=10;g.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';}g.textAlign='center';g.textBaseline='middle';g.fillText(t,700,118);
+   const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const old=SIGN.material.map;SIGN.material.map=tx;SIGN.material.needsUpdate=true;if(old)old.dispose();$('maplbl');document.querySelector('.logo').textContent=e.target.value.trim()||'Kælderen';});
+ const posters=[];
+ $('bimg').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,4);posters.forEach(m=>{scene.remove(m);m.material.map&&m.material.map.dispose()});posters.length=0;
+   const xs=[-4.5,-1.5,1.5,4.5];fs.forEach((f,i)=>{const u=URL.createObjectURL(f);new THREE.TextureLoader().load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;const a=t.image.width/t.image.height;let w=1.1,h=w/a;if(h>1.5){h=1.5;w=h*a;}
+     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(xs[i],.35+(H-.95)/2+.1,D/2-.07);m.rotation.y=Math.PI;scene.add(m);posters.push(m);
+     const fr=new THREE.Mesh(new THREE.PlaneGeometry(w+.08,h+.08),new THREE.MeshBasicMaterial({color:0xf7f3ec}));fr.position.set(0,0,-.005);m.add(fr);redraw();URL.revokeObjectURL(u);});});
+   if(fs.length)toast(fs.length+(fs.length>1?' billeder hænger':' billede hænger')+' i vinduerne – vend dig om');});
+ let pod=null,mine=null;
+ $('bglb').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);toast('Henter '+f.name+' …');
+   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(u,g=>{URL.revokeObjectURL(u);
+     if(!pod){pod=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,.22,48),new THREE.MeshStandardMaterial({color:0xf2ede5,roughness:.5}));pod.position.set(0,.11,-1.6);pod.castShadow=pod.receiveShadow=true;scene.add(pod);block(0,-1.6,.95,.95);}
+     if(mine){scene.remove(mine);const i=items.indexOf(mine);if(i>=0)items.splice(i,1);mine.traverse(m=>{if(m.isMesh){const j=pick.indexOf(m);if(j>=0)pick.splice(j,1);}});}
+     prep(g.scene);const nm=f.name.replace(/\.(glb|gltf)$/i,'').replace(/[_-]+/g,' ').slice(0,40)||'Jeres vare';
+     const w=fit(g.scene,{h:1.1,maxW:.9},'bottom',new THREE.Vector3(0,.22,-1.6),0);
+     const p={k:'Jeres vare',n:nm,p:0,d:'Jeres egen 3D-fil, vist direkte i butikken. Pris, størrelser og lager hentes fra jeres webshop.',obj:g.scene,gltf:g};
+     w.userData.p=p;items.push(w);w.traverse(m=>{if(m.isMesh){ROOT.set(m,w);pick.push(m);}});
+     const b=new THREE.Box3().setFromObject(w);w.userData.c=b.getCenter(new THREE.Vector3());w.userData.hh=b.getSize(new THREE.Vector3()).y/2;mine=w;redraw();
+     toast(nm+' står på podiet midt i butikken');openD(false);
+   },undefined,()=>{URL.revokeObjectURL(u);toast('Filen kunne ikke læses. Brug en .glb-fil.')});});
+}
 build().then(()=>{for(const it of items){const b=new THREE.Box3().setFromObject(it);it.userData.c=b.getCenter(new THREE.Vector3());it.userData.hh=b.getSize(new THREE.Vector3()).y/2;}drawMap();move(0);R.compile(scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
