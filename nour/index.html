@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/nour/sprog.js?v=2"></script>
+<script src="/nour/sprog.js?v=3"></script>
 <title>Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -407,7 +407,7 @@ details.fi p{margin:0 20px 12px;line-height:1.6}details.fi p.src{font-size:13px;
 
 <footer><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div><b style="font-family:Fredoka;font-size:20px;color:var(--tx)">🌙 Nour</b><p style="margin:6px 0 0">Gode historier. Ærlig læring. For børn og familier i Danmark.</p></div><div>Bygget af <a href="https://wasla.dk">Wasla</a></div></div>
-<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
+<div class="disc"><b>Vigtigt:</b> Alt har en kilde, og vi arbejder på at få det hele gennemgået af en imam eller islamlærer. Ser du en fejl, så skriv til os via wasla.dk. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
 </div></footer>
 
 <nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a></nav>
@@ -459,8 +459,8 @@ function renderPT(){
  const today=prayTimes(now,la,lo),tom=prayTimes(new Date(now.getTime()+864e5),la,lo);
  const list=PN.filter(p=>p[0]!=='sunrise');
  nextP=null;for(const p of list)if(today[p[0]]>now){nextP={k:p[0],n:p[1],t:today[p[0]]};break}
- if(!nextP)nextP={k:'fajr',n:'Fajr (i morgen)',t:tom.fajr};
- $('#ptl').innerHTML=PN.map(p=>`<div class="pr${nextP.k===p[0]&&today[p[0]]>now?' nx':''}"><div class="nm"><span>${p[1]}</span><span class="ar">${p[2]}</span></div><div class="tm">${fmt(today[p[0]])}</div></div>`).join('');
+ if(!nextP){const T_=x=>(window.NOUR_T&&NOUR_T(x))||x;nextP={k:'fajr',n:T_('Fajr')+' ('+T_('i morgen')+')',t:tom.fajr};}
+ $('#ptl').innerHTML=PN.map(p=>`<div class="pr${nextP.k===p[0]&&today[p[0]]>now?' nx':''}"><div class="nm"><span>${p[1]}</span>${window.NOUR_LANG==='ar'?'':`<span class="ar">${p[2]}</span>`}</div><div class="tm">${fmt(today[p[0]])}</div></div>`).join('');
  $('#ptNote').textContent=`${n} · ${now.toLocaleDateString(window.NOUR_LOC||'da-DK',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Copenhagen'})}. Beregnet efter Muslim World League (Fajr 18°, Isha 17°), Asr efter Shafi'i.`;
  $('#npCity').textContent=n;$('#npName').textContent=nextP.n}
 function tick(){if(!nextP)return;let s=Math.max(0,Math.round((nextP.t-new Date())/1000));if(s===0){renderPT();return}
