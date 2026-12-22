@@ -6,7 +6,10 @@ V={'kaaba':(["Senere byggede Ibrahim og Ismail {} sammen.","Så ville elefanten 
 'nuh':(["Allah sagde til {}, at han skulle bygge en stor båd. {} byggede og byggede.","Hvorfor byggede {} en kæmpe båd?"],["Nuh","Nuuh","Nuuch","Núh"]),
 'haer':(["Så kom {} til byen.","Han stoppede {}."],["hæren","hææren"]),
 'musa':(["{} kastede sin stav."],["Musa","Musaa"])}
-async def g(t,f): await edge_tts.Communicate(t,'da-DK-ChristelNeural',rate='-8%').save(f)
+async def g(t,f):
+    for i in range(8):
+        try: return await asyncio.wait_for(edge_tts.Communicate(t,'da-DK-ChristelNeural',rate='-8%').save(f),20)
+        except Exception as e: print(e,flush=True); await asyncio.sleep(2)
 m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8');ud=[]
 for k,(S,A) in V.items():
     for a in A:
