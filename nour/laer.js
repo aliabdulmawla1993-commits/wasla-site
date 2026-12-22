@@ -26,7 +26,7 @@ isa:{h:'En baby, der kan tale? Hør, hvad han sagde!',q:'Hvad faldt ned fra palm
 muhammad:{h:'Hvorfor kaldte alle ham den pålidelige?',q:'Hvad var det første ord fra Koranen?',v:['Læs!','Løb!','Sov!'],f:'Ja! Læs! Det er dejligt at lære.',o:['رَحْمَة','rahma','barmhjertighed']},
 hulen:{h:'Hvor længe kan man sove i en hule?',q:'Hvor længe sov de unge i hulen?',v:['309 år','Én nat','En uge'],f:'Ja! Men de troede, at det kun var en dag.',o:['كَهْف','kahf','hule']},
 luqman:{h:'Kan du følge en klog fars råd?',q:'Hvordan skal man tale til andre?',v:['Med rolig stemme','Meget højt','Slet ikke'],f:'Ja! Gå roligt, og tal med en rolig stemme.',o:['حِكْمَة','hikma','visdom']},
-elefanten:{h:'Den store elefant ville ikke gå! Hvorfor mon?',q:'Hvem kastede små sten på hæren?',v:['Fuglene','Elefanten','Børnene'],f:'Ja! Flokke af fugle. Allah beskyttede Kaba\'en.',o:['فِيل','fil','elefant']},
+elefanten:{h:'Den store elefant ville ikke gå! Hvorfor mon?',q:'Hvem kastede små sten på hæren?',v:['Fuglene','Elefanten','Børnene'],f:'Ja! Flokke af fugle. Allah beskyttede Kaaba.',o:['فِيل','fil','elefant']},
 'hadith-0':{h:'Hvorfor hjælper du egentlig andre?',o:['نِيَّة','niyya','hensigt']},
 'hadith-1':{h:'Hvilken gave koster ingenting?',o:['اِبْتِسَامَة','ibtisama','smil']},
 'hadith-2':{h:'Kan du glæde dig, når din ven vinder?',o:['أَخ','akh','bror']},

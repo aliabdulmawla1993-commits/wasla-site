@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='3';
+var V='4';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -30,6 +30,7 @@ var DICT=new Map(),REV=new Map();
 function build(){DICT.clear();REV.clear();var D=window.NOUR_DA||[],T=window.NOUR_SPROG[L]||[];
  D.forEach(function(d,i){var t=T[i];if(t)DICT.set(K(d),t);REV.set(K(d),i);if(t)REV.set(K(t),i)})}
 if(L!=='da')build();
+if(L==='ar')DICT.set('Dansk','المعنى');
 var LEAD=/^[\s\u200d\ufe0f\p{Extended_Pictographic}▶⏸⏹↻←→✕·•⭐🎙️]+/u,TRAIL=/[\s\u200d\ufe0f\p{Extended_Pictographic}▶⏸⏹↻←→⭐]+$/u;
 var W={/* ord i kildehenvisninger */
  en:{'Koranen':'Quran','sura':'surah','og':'and','Hulen Hira':'The cave of Hira','Hilsenen':'The greeting','Naboen':'The neighbour','Samtykke':'Consent','vers':'verses'},
@@ -45,6 +46,7 @@ var TPL=[
  [/^Genfortalt\. Kilde: (.+)$/,function(m){return X('Genfortalt.')+' '+X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Kilde: (.+)$/,function(m){return X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Se filmen: (.+)$/,function(m){return X('Se filmen:')+' '+(tr(m[1])||m[1])}],
+ [/^Fajr \(i morgen\)$/,function(){return X('Fajr')+' ('+X('i morgen')+')'}],
  [/^Næste: (.+)$/,function(m){return X('Næste:')+' '+(tr(m[1])||m[1])}],
  [/^Spørgsmål (\d+) af (\d+)$/,function(m){return X('Spørgsmål')+' '+m[1]+' / '+m[2]}],
  [/^(\d+) \/ (\d+) lært$/,function(m){return m[1]+' / '+m[2]+' '+X('lært')}],
@@ -113,7 +115,7 @@ try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
 try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
 try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
 try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
-import('/nour/laer.js?v=2').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+import('/nour/laer.js?v=4').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
 
 /* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];
