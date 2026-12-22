@@ -1,26 +1,23 @@
-name: Nour lyd
+name: Nour lydtjek
 on:
   push:
     branches: ['claude/nour-rettelser']
-    paths: ['cases/nour-lyd/tekster.json', 'tools/**', '.github/workflows/nour-lyd.yml']
+    paths: ['tools/lydtjek.py', '.github/workflows/nour-lyd.yml']
 permissions:
   contents: write
 jobs:
-  lyd:
+  tjek:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {n: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -U edge-tts faster-whisper
-      - run: python -u tools/nour_lyd.py
-        timeout-minutes: 15
+      - run: pip install -U faster-whisper requests
+      - run: python -u tools/lydtjek.py ${{ matrix.n }}
       - run: |
           git config user.name "Wasla"
           git config user.email "waslakundeservice@gmail.com"
-          rm -f cases/nour-lyd/*.tmp; git add cases/nour-lyd
-          git diff --cached --quiet || (git commit -m "Nour: ny oplæsning" && git pull --rebase -q && git push)
-      - run: timeout 2400 python -u tools/lydtjek.py || true
-      - run: |
-          git add lydtjek.json && git commit -m "Nour: lydtjek" && git pull --rebase -q && git push
+          git add lydtjek-*.json && git commit -m "lydtjek ${{ matrix.n }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM%9+2)); done
