@@ -226,7 +226,7 @@ $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]} · <a href="ht
 /* ---------- renderer ---------- */
 let R;
 try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
-const PRMAX=Math.min(devicePixelRatio||1,coarse?1.35:1.5);let PR=PRMAX;R.setPixelRatio(PR);
+const PRMAX=Math.min(devicePixelRatio||1,coarse?1.1:1.35);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e0c0a);
@@ -373,7 +373,7 @@ async function build(){
 /* ---------- bevægelse ---------- */
 const pos=new THREE.Vector2(0,3.1);let yaw=0,pitch=-.08;
 const keys={};let target=null;const joyV=new THREE.Vector2();
-let intro=still?null:{t:0,dur:3.4},bobP=0,bobA=0;
+let intro=still?null:{t:0,dur:2.2},bobP=0,bobA=0;
 addEventListener('keydown',e=>{keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){document.body.classList.add('moved');target=null;ring.visible=false;if(e.code.startsWith('Arrow'))e.preventDefault();}
   if(e.code==='Escape'){if($('drawer').classList.contains('open'))openD(false);else if(viewing)closeView();else closeCard();}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
@@ -381,7 +381,8 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 function collide(x,z){x=Math.max(LEFT+pad+.2,Math.min(RIGHT-pad-.2,x));z=Math.max(BACK+pad+.2,Math.min(D/2-pad,z));
   for(const o of OB){const a=o[0]-pad,b=o[1]+pad,c=o[2]-pad,d=o[3]+pad;if(x>a&&x<b&&z>c&&z<d){const m=[x-a,b-x,z-c,d-z],i=m.indexOf(Math.min(...m));if(i===0)x=a;else if(i===1)x=b;else if(i===2)z=c;else z=d;}}
   return[x,z];}
-const SPEED=2.7;
+const SPEED=3.3;
+const vel=new THREE.Vector2();
 function move(dt){
   let f=0,s=0;
   if(intro){if(down||target||joyV.lengthSq()>0||Object.values(keys).some(Boolean))intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
@@ -394,6 +395,7 @@ function move(dt){
   let dx=0,dz=0;
   if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}if(target){target=null;ring.visible=false;}}
   else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<.04){target=null;ring.visible=false;}else{const k=Math.min(1,dd*2.5)/dd;dx=vx*k;dz=vz*k;}}
+  vel.x+=(dx-vel.x)*Math.min(1,dt*9);vel.y+=(dz-vel.y)*Math.min(1,dt*9);if(!dx&&!dz&&vel.lengthSq()<1e-4)vel.set(0,0);dx=vel.x;dz=vel.y;
   if(dx||dz){const[x,z]=collide(pos.x+dx*SPEED*dt,pos.y+dz*SPEED*dt);if(target&&Math.hypot(x-pos.x,z-pos.y)<1e-4){target=null;ring.visible=false;}pos.set(x,z);}
   const sp=dt>0?Math.hypot(pos.x-px,pos.y-pz)/dt:0;bobA+=((still?0:Math.min(1,sp/1.6))-bobA)*Math.min(1,dt*8);bobP+=dt*sp*4.2;
   cam.position.set(pos.x,EYE+Math.sin(bobP)*.016*bobA,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');
@@ -536,7 +538,7 @@ addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 function frame(){
   requestAnimationFrame(frame);if(document.hidden)return;
-  const dt=Math.min(clock.getDelta(),.05);
+  const dt=Math.min(clock.getDelta(),.1);
   if(viewing){vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
   move(dt);if(!lowQ)dustTick(clock.elapsedTime);nearTick();staffTick(dt);perfTick(dt);if((fc++&1)===0)drawMap();R.render(scene,cam);
@@ -576,9 +578,10 @@ function staffTick(dt){if(!staff)return;mixer.update(still?0:dt);
     bub.style.display=vis?'':'none';if(vis){bub.style.left=((bubv.x+1)/2*innerWidth)+'px';bub.style.top=((1-bubv.y)/2*innerHeight)+'px';}}
 }
 /* ---------- tilpas kvaliteten til enheden ---------- */
-let lowQ=false,pAcc=0,pN=0,pWait=1.5;
-function perfTick(dt){if(intro&&intro.t<.5)return;if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<40)return;const ms=pAcc/pN*1000;pAcc=0;pN=0;
-  if(ms>24&&PR>.75){PR=Math.max(.75,+(PR-.25).toFixed(2));R.setPixelRatio(PR);resize();if(PR<=1)lowQ=true;pWait=.6;}
+let lowQ=false,liteL=false,pAcc=0,pN=0,pWait=.8;
+function liteLights(){if(liteL)return;liteL=true;const off=[];scene.traverse(o=>{if((o.isSpotLight&&!o.castShadow)||o.isPointLight)off.push(o)});off.forEach(l=>l.visible=false);scene.traverse(o=>{if(o.isSpotLight&&o.castShadow)o.intensity*=1.35;if(o.isHemisphereLight)o.intensity*=2.2});}
+function perfTick(dt){if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<25)return;const ms=pAcc/pN*1000;pAcc=0;pN=0;
+  if(ms>20){if(PR>.7){PR=Math.max(.6,+(PR-.2).toFixed(2));R.setPixelRatio(PR);resize();}if(PR<=1)lowQ=true;if(PR<=.8||ms>40)liteLights();pWait=.5;}
   else if(ms<13&&PR<PRMAX){PR=Math.min(PRMAX,+(PR+.25).toFixed(2));R.setPixelRatio(PR);resize();pWait=2;}}
 window.BUTIK={_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
 build().then(()=>{for(const it of items){const b=new THREE.Box3().setFromObject(it);it.userData.c=b.getCenter(new THREE.Vector3());it.userData.hh=b.getSize(new THREE.Vector3()).y/2;}drawMap();move(0);R.compile(scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
