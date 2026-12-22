@@ -107,6 +107,12 @@ body.viewing .map,body.viewing .maplbl,body.viewing .near{display:none}
 @media(max-width:640px){body.carding .map,body.carding .near{display:none}}
 .near{position:fixed;z-index:6;left:0;top:0;display:none;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .near.on{display:inline-flex}
+.bub{position:fixed;z-index:6;left:0;top:0;display:none;flex-direction:column;align-items:flex-start;gap:2px;max-width:240px;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;font-weight:600;line-height:1.35;text-align:left;transform:translate(-10%,-100%);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bubin .35s ease-out}
+.bub b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.bub.on{display:flex}
+@keyframes bubin{from{opacity:0;transform:translate(-10%,-88%)}}
+body.viewing .bub{display:none}
+@media(max-width:640px){body.carding .bub{display:none}}
 .near i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(255,181,71,.7);animation:np 1.6s infinite}
 .near span{font-weight:500;color:var(--mute)}
 @keyframes np{70%{box-shadow:0 0 0 9px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
@@ -132,7 +138,7 @@ body.viewing .map,body.viewing .maplbl,body.viewing .near{display:none}
 <div class="help glass" id="help">Gå med <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller piletasterne · træk for at kigge · tryk på en vare</div>
 <div class="tip glass" id="tip"></div>
 <canvas class="map glass" id="map" width="352" height="236" role="button" aria-label="Kort over butikken. Tryk et sted for at gå derhen."></canvas><div class="maplbl" id="maplbl">Tryk på kortet for at gå derhen</div>
-<button type="button" class="near glass" id="near"><i></i><b id="nearn"></b><span id="nearp"></span></button>
+<button type="button" class="bub glass" id="bub" aria-live="polite"><b>Jonas</b><span id="bubt"></span></button> <button type="button" class="near glass" id="near"><i></i><b id="nearn"></b><span id="nearp"></span></button>
 <div class="joy glass" id="joy" aria-hidden="true"><i id="knob"></i></div>
 
 <section class="card" id="card" aria-live="polite">
@@ -220,7 +226,7 @@ $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]} · <a href="ht
 /* ---------- renderer ---------- */
 let R;
 try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
-R.setPixelRatio(Math.min(devicePixelRatio||1,coarse?1.5:1.75));
+const PRMAX=Math.min(devicePixelRatio||1,coarse?1.35:1.5);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e0c0a);
@@ -375,7 +381,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 function collide(x,z){x=Math.max(LEFT+pad+.2,Math.min(RIGHT-pad-.2,x));z=Math.max(BACK+pad+.2,Math.min(D/2-pad,z));
   for(const o of OB){const a=o[0]-pad,b=o[1]+pad,c=o[2]-pad,d=o[3]+pad;if(x>a&&x<b&&z>c&&z<d){const m=[x-a,b-x,z-c,d-z],i=m.indexOf(Math.min(...m));if(i===0)x=a;else if(i===1)x=b;else if(i===2)z=c;else z=d;}}
   return[x,z];}
-const SPEED=2.1;
+const SPEED=2.7;
 function move(dt){
   let f=0,s=0;
   if(intro){if(down||target||joyV.lengthSq()>0||Object.values(keys).some(Boolean))intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
@@ -398,6 +404,7 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.16,.2,40),new THREE.MeshBasicM
 const cv=$('gl'),rc=new THREE.Raycaster(),ndc=new THREE.Vector2();
 let down=null;
 function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(ndc,cam);
+  if(staff){const sh=rc.intersectObject(staff,true);if(sh.length)return{staff:true};}
   const hs=rc.intersectObjects(pick.concat([floor]),false);if(!hs.length)return null;const h=hs[0];return h.object===floor?{floor:h.point}:{item:ROOT.get(h.object)};}
 cv.addEventListener('pointerdown',e=>{intro=null;if(viewing)return vDown(e);down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{
@@ -415,7 +422,7 @@ cv.addEventListener('pointerup',e=>{
   if(viewing)return vUp(e);
   if(!down)return;cv.classList.remove('drag');
   if(down.m<=6){const h=hit(e);
-    if(h&&h.item)openCard(h.item);
+    if(h&&h.staff)staffTalk(true);else if(h&&h.item)openCard(h.item);
     else if(h&&h.floor){closeCard();const[x,z]=collide(h.floor.x,h.floor.z);target=new THREE.Vector2(x,z);ring.position.set(x,.01,z);ring.visible=true;document.body.classList.add('moved');}}
   down=null;});
 cv.addEventListener('pointercancel',e=>{down=null;cv.classList.remove('drag');if(viewing)vUp(e);});
@@ -530,13 +537,51 @@ const clock=new THREE.Clock();
 function frame(){
   requestAnimationFrame(frame);if(document.hidden)return;
   const dt=Math.min(clock.getDelta(),.05);
-  if(viewing){vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.render(vScene,vCam);return;}
+  if(viewing){vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
-  move(dt);dustTick(clock.elapsedTime);nearTick();if((fc++&1)===0)drawMap();R.render(scene,cam);
+  move(dt);if(!lowQ)dustTick(clock.elapsedTime);nearTick();staffTick(dt);perfTick(dt);if((fc++&1)===0)drawMap();R.render(scene,cam);
 }
 let fc=0;
-window.BUTIK={get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
-build().then(()=>{for(const it of items){const b=new THREE.Box3().setFromObject(it);it.userData.c=b.getCenter(new THREE.Vector3());it.userData.hh=b.getSize(new THREE.Vector3()).y/2;}drawMap();move(0);R.compile(scene,cam);R.render(scene,cam);$('load').classList.add('done');frame();window.BUTIK_OK=true;})
+
+/* ---------- medarbejder ---------- */
+let staff=null,staffW=null,mixer=null,acts={},bubOn=false,bubI=0,bubAt=0,greeted=false;
+const STAFF={x:4.72,z:2.45,ry:-Math.PI/2};
+const LINES=['Hej og velkommen i Kælderen! 👋','Tryk på en jakke, så kan du se den helt tæt på.','Brug kortet, hvis du vil hen til en bestemt afdeling.','Sig til, hvis du vil have hjælp til størrelsen.'];
+const bub=$('bub'),bubv=new THREE.Vector3();
+bub.onclick=()=>staffTalk(true);
+async function loadStaff(){
+  const [g,aj]=await Promise.all([load('medarbejder'),fetch(M+'medarbejder-anim.json').then(r=>r.json())]);
+  staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{x.envMapIntensity=.9;if(x.map)x.map.anisotropy=4;});}});
+  staffW=fit(staff,{h:1.8},'bottom',new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);block(STAFF.x,STAFF.z,.55,.55);
+  // blød skygge under fødderne
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(STAFF.x,.012,STAFF.z);scene.add(sh);
+  mixer=new THREE.AnimationMixer(staff);
+  aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>{acts[cl.name]=mixer.clipAction(cl);});
+  if(acts.idle){acts.idle.play();acts.idle.time=Math.random()*2;}
+  if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);acts.agree.clampWhenFinished=false;}
+  mixer.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});
+  drawMap();
+}
+function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
+function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(force||bubI===0)nod();}
+function staffTick(dt){if(!staff)return;mixer.update(still?0:dt);
+  const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);
+  // drej roligt mod kunden, når man er tæt på
+  let want=STAFF.ry;if(d<4.5&&!intro){const a=Math.atan2(dx,dz);let rel=Math.atan2(Math.sin(a-STAFF.ry),Math.cos(a-STAFF.ry));rel=Math.max(-1.1,Math.min(1.1,rel));want=STAFF.ry+rel;}
+  let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);
+  if(d<2.6&&!intro&&!viewing){if(!bubOn||clock.elapsedTime-bubAt>9)staffTalk(false);}
+  else if(bubOn&&d>3.2){bubOn=false;bub.classList.remove('on');}
+  if(bubOn){bubv.set(STAFF.x,2.0,STAFF.z).project(cam);const vis=bubv.z<1&&Math.abs(bubv.x)<1.1&&Math.abs(bubv.y)<1.1&&!$('card').classList.contains('on');
+    bub.style.display=vis?'':'none';if(vis){bub.style.left=((bubv.x+1)/2*innerWidth)+'px';bub.style.top=((1-bubv.y)/2*innerHeight)+'px';}}
+}
+/* ---------- tilpas kvaliteten til enheden ---------- */
+let lowQ=false,pAcc=0,pN=0,pWait=1.5;
+function perfTick(dt){if(intro&&intro.t<.5)return;if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<40)return;const ms=pAcc/pN*1000;pAcc=0;pN=0;
+  if(ms>24&&PR>.75){PR=Math.max(.75,+(PR-.25).toFixed(2));R.setPixelRatio(PR);resize();if(PR<=1)lowQ=true;pWait=.6;}
+  else if(ms<13&&PR<PRMAX){PR=Math.min(PRMAX,+(PR+.25).toFixed(2));R.setPixelRatio(PR);resize();pWait=2;}}
+window.BUTIK={_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
+build().then(()=>{for(const it of items){const b=new THREE.Box3().setFromObject(it);it.userData.c=b.getCenter(new THREE.Vector3());it.userData.hh=b.getSize(new THREE.Vector3()).y/2;}drawMap();move(0);R.compile(scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
 <script src="/site.js?v=4" defer></script>
