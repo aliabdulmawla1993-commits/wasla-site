@@ -1,0 +1,141 @@
+/* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
+(function(){
+var V='1';
+var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
+var RTL={ar:1,ur:1,fa:1};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1];
+var L=q||get('nour_lang');
+if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr'})[n.slice(0,2)]||'da'}
+if(!LANGS.some(function(x){return x[0]===L}))L='da';
+if(q)set('nour_lang',q);
+window.NOUR_LANG=L;window.NOUR_LOC=({da:'da-DK',en:'en-GB',ar:'ar',ur:'ur-PK',fa:'fa-IR',ku:'ku',tr:'tr-TR'})[L];window.NOUR_LANGS=LANGS;window.NOUR_RTL=RTL;
+document.documentElement.lang=L;
+if(RTL[L])document.documentElement.dir='rtl';
+document.documentElement.classList.add('sp-'+L);
+window.NOUR_SPROG=window.NOUR_SPROG||{};
+if(L!=='da'){document.write('<script src="/nour/sprog/da.js?v='+V+'"><\/script><script src="/nour/sprog/'+L+'.js?v='+V+'"><\/script>')}
+window.NOUR_LOADLANG=function(c){return new Promise(function(ok,no){
+ var need=[];if(!window.NOUR_DA)need.push('da');if(c!=='da'&&!window.NOUR_SPROG[c])need.push(c);
+ var left=need.length;if(!left)return ok();
+ need.forEach(function(x){var s=document.createElement('script');s.src='/nour/sprog/'+x+'.js?v='+V;s.onload=function(){if(!--left)ok()};s.onerror=no;document.head.appendChild(s)})})};
+})();
+
+/* oversættelse – alt herunder kører først, når siden er indlæst */
+document.addEventListener('DOMContentLoaded',function(){
+var L=window.NOUR_LANG,LANGS=window.NOUR_LANGS;
+var K=function(s){return String(s).replace(/\s+/g,' ').trim()};
+var DICT=new Map(),REV=new Map();
+function build(){DICT.clear();REV.clear();var D=window.NOUR_DA||[],T=window.NOUR_SPROG[L]||[];
+ D.forEach(function(d,i){var t=T[i];if(t)DICT.set(K(d),t);REV.set(K(d),i);if(t)REV.set(K(t),i)})}
+if(L!=='da')build();
+var LEAD=/^[\s\u200d\ufe0f\p{Extended_Pictographic}▶⏸⏹↻←→✕·•⭐🎙️]+/u,TRAIL=/[\s\u200d\ufe0f\p{Extended_Pictographic}▶⏸⏹↻←→⭐]+$/u;
+var W={/* ord i kildehenvisninger */
+ en:{'Koranen':'Quran','sura':'surah','og':'and','Hulen Hira':'The cave of Hira','Hilsenen':'The greeting','Naboen':'The neighbour','Samtykke':'Consent','vers':'verses'},
+ tr:{'Koranen':"Kur'an",'sura':'sure','og':'ve','Hulen Hira':'Hira mağarası','vers':'ayet'},
+ ar:{'Koranen':'القرآن','sura':'سورة','og':'و','Hulen Hira':'غار حراء','vers':'آية'},
+ ur:{'Koranen':'قرآن','sura':'سورۂ','og':'اور','Hulen Hira':'غارِ حرا','vers':'آیات'},
+ fa:{'Koranen':'قرآن','sura':'سوره','og':'و','Hulen Hira':'غار حرا','vers':'آیه'},
+ ku:{'Koranen':'Quran','sura':'sûreya','og':'û','Hulen Hira':'Şikefta Hira','vers':'ayet'}}[L]||{};
+function words(s){return s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilsenen|Naboen|Samtykke/g,function(m){return W[m]||m})}
+var X=function(d){var t=DICT.get(K(d));return t||d};
+/* skabeloner med tal og navne */
+var TPL=[
+ [/^Genfortalt\. Kilde: (.+)$/,function(m){return X('Genfortalt.')+' '+X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
+ [/^Kilde: (.+)$/,function(m){return X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
+ [/^Se filmen: (.+)$/,function(m){return X('Se filmen:')+' '+(tr(m[1])||m[1])}],
+ [/^Næste: (.+)$/,function(m){return X('Næste:')+' '+(tr(m[1])||m[1])}],
+ [/^Spørgsmål (\d+) af (\d+)$/,function(m){return X('Spørgsmål')+' '+m[1]+' / '+m[2]}],
+ [/^(\d+) \/ (\d+) lært$/,function(m){return m[1]+' / '+m[2]+' '+X('lært')}],
+ [/^(\d+) point$/,function(m){return m[1]+' '+X('point')}],
+ [/^Du fik (\d+) ud af (\d+)(.*)$/,function(m){return m[1]+' / '+m[2]+(tr(m[3])||m[3])}],
+ [/^([\d.,]+) km til Kaaba fra din position$/,function(m){return m[1]+' '+X('km til Kaaba fra din position')}],
+ [/^([\d.,]+) km til Kaaba fra (.+)$/,function(m){return m[1]+' '+X('km til Kaaba fra')+' '+m[2]}],
+ [/^(\d+)° fra nord$/,function(m){return m[1]+'° '+X('fra nord')}],
+ [/^(\d+) min( · profet)?$/,function(m){return m[1]+' '+X('min')+(m[2]?' · '+X('profet'):'')}],
+ [/^Hvad hedder (.+) på arabisk\?$/,function(m){return X('Hvad hedder')+' «'+(tr(m[1])||m[1])+'» '+X('på arabisk?')}],
+ [/^Sura (\d+) · (\d+) vers$/,function(m){return (W.sura||'Sura')+' '+m[1]+' · '+m[2]+' '+(W.vers||'vers')}],
+ [/^(\d+) vers · (Makkah|Madinah)(?: · ⭐ (\d+)\/(\d+) udenad)?$/,function(m){return m[2]+' · '+m[1]+' '+(W.vers||'vers')+(m[3]?' · ⭐ '+m[3]+'/'+m[4]:'')}],
+ [/^Fortsæt: (.+) vers (\d+)$/,function(m){return '▶ '+m[1]+' · '+m[2]}],
+ [/^Du fandt (\d+) af (\d+) (.+)$/,function(m){return X('Du fandt')+' '+m[1]+'/'+m[2]+' '+(tr(m[3])||m[3])}],
+ [/^(\d+) \/ (\d+) udenad$/,function(m){return '⭐ '+m[1]+'/'+m[2]}],
+ [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
+ [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],
+ [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\), Asr efter Shafi'i\.$/,function(m){return m[1]+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°), Asr according to Shafi'i.",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°), ikindi Şafii'ye göre.",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°)، والعصر على المذهب الشافعي.',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)، عصر شافعی کے مطابق۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°)، عصر به مذهب شافعی.',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°), esr li gorî Şafiî."})[L]}]
+];
+function tr(s){if(L==='da'||s==null)return null;var k=K(s);if(!k)return null;
+ var t=DICT.get(k);if(t)return t;
+ var a=(k.match(LEAD)||[''])[0],b=(k.slice(a.length).match(TRAIL)||[''])[0],c=k.slice(a.length,k.length-b.length);
+ if(c&&(a||b)){t=DICT.get(c)||DICT.get(c.replace(/[:.]$/,''));if(t)return a+t+b}
+ if(c&&/^["“»«].*["”«»]$/.test(c)){t=DICT.get(c.slice(1,-1));if(t)return a+'"'+t+'"'+b}
+ for(var i=0;i<TPL.length;i++){var m=c.match(TPL[i][0]);if(m)return a+TPL[i][1](m)+b}
+ var sp=c.match(/^([^\sA-Za-zÆØÅæøå]+) (.+)$/);if(sp){t=DICT.get(sp[2]);if(t)return a+sp[1]+' '+t+b}
+ if(c.indexOf(' · ')>0){var ps=c.split(' · '),hit=0;ps=ps.map(function(p){var x=DICT.get(K(p));if(x){hit++;return x}return p});if(hit)return a+ps.join(' · ')+b}
+ return null}
+window.NOUR_T=tr;
+
+/* sprogvælger i toppen */
+var hd=document.querySelector('header .hd');
+if(hd){var box=document.createElement('div');box.className='lng';
+ var cur=LANGS.filter(function(x){return x[0]===L})[0];
+ box.innerHTML='<button class="lngb" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b></b></button><div class="lngm" role="menu" data-nt hidden></div>';
+ box.querySelector('b').textContent=cur[1];box.querySelector('.lngb').setAttribute('aria-label',(L==='da'?'Sprog':(tr('Sprog')||'Sprog'))+': '+cur[1]);
+ var menu=box.querySelector('.lngm');
+ LANGS.forEach(function(x){var b=document.createElement('button');b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',x[0]===L);b.lang=x[0];b.dir=window.NOUR_RTL[x[0]]?'rtl':'ltr';b.textContent=x[1];b.onclick=function(){try{localStorage.setItem('nour_lang',x[0])}catch(e){}var u=location.href.replace(/([?&])sprog=[a-z]{2}&?/,'$1').replace(/[?&]$/,'');if(u!==location.href)location.replace(u);else location.reload()};menu.appendChild(b)});
+ var bt=box.querySelector('.lngb');bt.onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;bt.setAttribute('aria-expanded',!menu.hidden)};
+ document.addEventListener('click',function(){menu.hidden=true;bt.setAttribute('aria-expanded','false')});
+ var go=hd.querySelector('a.btn');hd.insertBefore(box,go||null)}
+
+/* undertekster i filmene */
+var SUBK='nour_sub';
+window.NOUR_SUBLANG=(function(){try{return localStorage.getItem(SUBK)||'auto'}catch(e){return 'auto'}})();
+window.NOUR_SUBT=function(text){var s=window.NOUR_SUBLANG;if(s==='off')return '';if(s==='auto'||s===L)return null;
+ var i=REV.get(K(text));if(i==null)return null;var t=s==='da'?(window.NOUR_DA||[])[i]:(window.NOUR_SPROG[s]||[])[i];return t||null};
+window.NOUR_SUBRTL=function(){var s=window.NOUR_SUBLANG;return !!window.NOUR_RTL[s==='auto'?L:s]};
+function subMenu(btn){var f=btn.closest('#film');var old=f.querySelector('.fsm');if(old){old.remove();return}
+ var m=document.createElement('div');m.className='fsm';m.setAttribute('data-nt','');m.setAttribute('role','menu');
+ var opts=[['auto',(L==='da'?'Dansk':LANGS.filter(function(x){return x[0]===L})[0][1])],['off',L==='da'?'Fra':(tr('Fra')||'Off')]].concat(LANGS.filter(function(x){return x[0]!==L}).map(function(x){return [x[0],x[1]]}));
+ opts.forEach(function(o){var b=document.createElement('button');b.textContent=o[1];if(window.NOUR_RTL[o[0]])b.dir='rtl';b.className=window.NOUR_SUBLANG===o[0]?'on':'';
+  b.onclick=function(e){e.stopPropagation();window.NOUR_LOADLANG(o[0]==='auto'||o[0]==='off'?L:o[0]).then(function(){if(!REV.size){(window.NOUR_DA||[]).forEach(function(d,i){REV.set(K(d),i)})}
+   window.NOUR_SUBLANG=o[0];try{localStorage.setItem(SUBK,o[0])}catch(e){}m.remove();f.dispatchEvent(new Event('nour-sub'));btn.classList.toggle('off',o[0]==='off')}).catch(function(){m.remove()})};
+  m.appendChild(b)});
+ f.appendChild(m)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#film .fsub');if(b){e.stopPropagation();subMenu(b);return}var m=document.querySelector('#film .fsm');if(m&&!e.target.closest('.fsm'))m.remove()},true);
+if(L==='da'||!window.NOUR_SPROG[L])return;
+
+/* data i siden */
+var D=function(o,k){if(o&&typeof o[k]==='string'){var t=tr(o[k]);if(t)o[k]=t}};
+var A=function(a){if(Array.isArray(a))a.forEach(function(x,i){if(typeof x==='string'){var t=tr(x);if(t)a[i]=t}})};
+try{STORIES.forEach(function(s){D(s,'t');A(s.p);s.src=tr(s.src)||words(s.src)})}catch(e){}
+try{DUAS.forEach(function(d){D(d,'w');D(d,'da')})}catch(e){}
+try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
+try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
+try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
+try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
+import('/nour/laer.js?v=2').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+
+/* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
+var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];
+if(typeof window.play==='function'){var P0=window.play;window.play=function(ids,parts,lang,cb){
+ if(lang&&/^da/.test(lang)&&parts){if(!Array.isArray(ids))ids=parts.map(function(_,k){return parts.length>1?ids+'-'+k:ids});
+  parts=parts.map(function(t){return tr(t)||t});
+  var v=typeof bestVoice==='function'&&bestVoice(L);
+  if(v){ids=ids.map(function(x){return 'L-'+x});lang=BCP}
+  else if(!ids.every(function(x){return HUM[x]}))lang=BCP}
+ return P0.call(this,ids,parts,lang,cb)}}
+
+/* tekst i siden */
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:1,NOSCRIPT:1,SVG:1};
+var ATTR=['placeholder','aria-label','title','alt'];
+function node(n){var v=n.nodeValue;if(!v||!/[A-Za-zÆØÅæøå]/.test(v))return;var pe=n.parentElement;if(pe&&pe.closest('[data-nt]'))return;var t=tr(v);if(t&&t!==K(v)){var a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];n.nodeValue=a+t+b}}
+function el(e){if(SKIP[e.tagName]||e.closest&&e.closest('[data-nt]'))return;ATTR.forEach(function(k){var v=e.getAttribute&&e.getAttribute(k);if(v){var t=tr(v);if(t&&t!==v)e.setAttribute(k,t)}})}
+function walk(root){if(root.nodeType===3){if(root.parentNode&&!SKIP[root.parentNode.tagName])node(root);return}
+ if(root.nodeType!==1||SKIP[root.tagName])return;el(root);
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.nodeType===1)return SKIP[n.tagName]?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;return NodeFilter.FILTER_ACCEPT}});
+ var x;while(x=w.nextNode()){if(x.nodeType===3)node(x);else el(x)}}
+['renderStories','renderDuas','renderWords','renderSurs','renderQ'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});
+walk(document.body);
+document.title=tr(document.title)||document.title;
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')el(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+});
