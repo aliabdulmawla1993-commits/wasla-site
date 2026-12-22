@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='4';
+var V='5';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -46,7 +46,6 @@ var TPL=[
  [/^Genfortalt\. Kilde: (.+)$/,function(m){return X('Genfortalt.')+' '+X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Kilde: (.+)$/,function(m){return X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Se filmen: (.+)$/,function(m){return X('Se filmen:')+' '+(tr(m[1])||m[1])}],
- [/^Fajr \(i morgen\)$/,function(){return X('Fajr')+' ('+X('i morgen')+')'}],
  [/^Næste: (.+)$/,function(m){return X('Næste:')+' '+(tr(m[1])||m[1])}],
  [/^Spørgsmål (\d+) af (\d+)$/,function(m){return X('Spørgsmål')+' '+m[1]+' / '+m[2]}],
  [/^(\d+) \/ (\d+) lært$/,function(m){return m[1]+' / '+m[2]+' '+X('lært')}],
@@ -61,6 +60,7 @@ var TPL=[
  [/^(\d+) vers · (Makkah|Madinah)(?: · ⭐ (\d+)\/(\d+) udenad)?$/,function(m){return m[2]+' · '+m[1]+' '+(W.vers||'vers')+(m[3]?' · ⭐ '+m[3]+'/'+m[4]:'')}],
  [/^Fortsæt: (.+) vers (\d+)$/,function(m){return '▶ '+m[1]+' · '+m[2]}],
  [/^Du fandt (\d+) af (\d+) (.+)$/,function(m){return X('Du fandt')+' '+m[1]+'/'+m[2]+' '+(tr(m[3])||m[3])}],
+ [/^(.+) \(i morgen\)$/,function(m){return (tr(m[1])||m[1])+' ('+(tr('i morgen')||'i morgen')+')'}],
  [/^(\d+) \/ (\d+) udenad$/,function(m){return '⭐ '+m[1]+'/'+m[2]}],
  [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
  [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/nour/sprog.js?v=4"></script>
+<script src="/nour/sprog.js?v=5"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -33,6 +33,7 @@ nav.top a:hover{background:rgba(255,255,255,.07);color:var(--tx)}
 .mnav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:none;justify-content:space-around;background:rgba(13,20,51,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .mnav a{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);text-decoration:none;font-weight:700;gap:2px;min-width:56px}
 .mnav a span{font-size:20px}
+#mereSheet a{color:var(--tx);text-decoration:none;font-weight:700;padding:12px;border-radius:12px;background:rgba(255,255,255,.06)}#mereSheet[hidden]{display:none!important}
 @media(max-width:860px){.mnav{display:flex}body{padding-bottom:70px}}
 /* hero */
 .hero{position:relative;overflow:hidden;padding:64px 0 40px}
@@ -419,10 +420,12 @@ details.fi p{margin:0 20px 12px;line-height:1.6}details.fi p.src{font-size:13px;
 <footer><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div><b style="font-family:Fredoka;font-size:20px;color:var(--tx)">🌙 Nour</b><p style="margin:6px 0 0">Gode historier. Ærlig læring. For børn og familier i Danmark.</p></div><div>Bygget af <a href="https://wasla.dk">Wasla</a></div></div>
 <p style="margin:16px 0 0"><a href="https://wasla.dk/#kontakt">Fandt du en fejl, eller mangler du noget? Skriv til os.</a></p>
-<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
+<div class="disc" id="privatliv"><b>Privatliv og kontakt</b><br>Nour har ingen konto, ingen reklamer og ingen sporing. Sprog og fremgang gemmes kun på din egen enhed. Optager du lyd, bliver filen kun gemt på din enhed. Skriv til os via wasla.dk eller ring 60 48 44 70.</div>
+<div class="disc"><b>Vigtigt:</b> Alt har en kilde, og vi arbejder på at få det hele gennemgået af en imam eller islamlærer. Ser du en fejl, så skriv til os via wasla.dk. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
 </div></footer>
 
-<nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a></nav>
+<nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a><a href="#mere" id="mereBtn" aria-haspopup="true"><span>☰</span>Mere</a></nav>
+<div id="mereSheet" hidden style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:41;background:rgba(13,20,51,.98);border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#historier">🌙 Godnat</a><a href="#duaer">🤲 Duaer</a><a href="#hadith">📜 Hadith</a><a href="#bon">🧭 Qibla</a><a href="#start">🌱 Start her</a><a href="#ordbog">🔤 Ordbog</a><a href="#islam">💡 Forstå islam</a><a href="#foraeldre">👪 Forældre</a><a href="#privatliv">🔒 Privatliv og kontakt</a></div>
 
 <div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mb" id="mbody"></div></div>
 <div class="dim" id="dim"></div>
@@ -471,8 +474,8 @@ function renderPT(){
  const today=prayTimes(now,la,lo),tom=prayTimes(new Date(now.getTime()+864e5),la,lo);
  const list=PN.filter(p=>p[0]!=='sunrise');
  nextP=null;for(const p of list)if(today[p[0]]>now){nextP={k:p[0],n:p[1],t:today[p[0]]};break}
- if(!nextP)nextP={k:'fajr',n:'Fajr (i morgen)',t:tom.fajr};
- $('#ptl').innerHTML=PN.map(p=>`<div class="pr${nextP.k===p[0]&&today[p[0]]>now?' nx':''}"><div class="nm"><span>${p[1]}</span><span class="ar">${p[2]}</span></div><div class="tm">${fmt(today[p[0]])}</div></div>`).join('');
+ if(!nextP){const T_=x=>(window.NOUR_T&&NOUR_T(x))||x;nextP={k:'fajr',n:T_('Fajr')+' ('+T_('i morgen')+')',t:tom.fajr};}
+ $('#ptl').innerHTML=PN.map(p=>`<div class="pr${nextP.k===p[0]&&today[p[0]]>now?' nx':''}"><div class="nm"><span>${p[1]}</span>${window.NOUR_LANG==='ar'?'':`<span class="ar">${p[2]}</span>`}</div><div class="tm">${fmt(today[p[0]])}</div></div>`).join('');
  $('#ptNote').textContent=`${n} · ${now.toLocaleDateString(window.NOUR_LOC||'da-DK',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Copenhagen'})}. Beregnet efter Muslim World League (Fajr 18°, Isha 17°), Asr efter Shafi'i.`;
  $('#npCity').textContent=n;$('#npName').textContent=nextP.n}
 function tick(){if(!nextP)return;let s=Math.max(0,Math.round((nextP.t-new Date())/1000));if(s===0){renderPT();return}
@@ -824,5 +827,6 @@ $('#idDel').onclick=async()=>{const u='https://mitnour.com/';try{if(navigator.sh
  try{await navigator.clipboard.writeText(u)}catch(e){}toast2($('#idDel'),'Linket er kopieret')};
 }catch(e){const x=document.getElementById('idag');if(x)x.hidden=true}})();
 </script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/nour/sw.js").catch(()=>{}));</script></body>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/nour/sw.js").catch(()=>{}));</script><script>(function(){var b=document.getElementById("mereBtn"),m=document.getElementById("mereSheet");if(!b||!m)return;b.addEventListener("click",function(e){e.preventDefault();m.hidden=!m.hidden});m.addEventListener("click",function(e){if(e.target.closest("a"))m.hidden=true});})();</script>
+</body>
 </html>
