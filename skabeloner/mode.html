@@ -17,7 +17,7 @@
 </head>
 <body class="t-editorial">
 <div class="exbar" role="note"><span><b>Eksempel fra Wasla.</b> Din side bygges med dine egne data.</span><a href="https://wasla.dk/#kontakt">Få din egen side →</a></div>
-<div class="prog" aria-hidden="true"></div><header class="top"><div class="wrap"><a class="brand" href="#">Søm</a><nav class="menu" aria-label="Menu"><a href="#priser">Udvalg</a><a href="#om">Om os</a><a href="#bestil">Shop tøjet</a></nav><span class="tel" title="Eksempelnummer">12 34 56 78</span></div></header>
+<div class="prog" aria-hidden="true"></div><header class="top"><div class="wrap"><a class="brand" href="#">Søm</a><nav class="menu" aria-label="Menu"><a href="#priser">Udvalg</a><a href="#tre-d">Se i 3D</a><a href="#om">Om os</a><a href="#bestil">Shop tøjet</a></nav><span class="tel" title="Eksempelnummer">12 34 56 78</span></div></header>
 <main>
 <section class="hero hx-full"><div class="photo bgp"><img srcset="/media/px/5490970-600.webp 600w, /media/px/5490970-700.webp 700w, /media/px/5490970-1200.webp 1200w, /media/px/5490970-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/5490970-1400.webp" alt="Tøjbutik hos Søm" width="1400" height="1400" fetchpriority="high"></div><div class="wrap"><div class="kick">Tøjbutik · Aalborg</div><h1>Tøj i gode materialer, syet <em>i Europa</em>.</h1><p class="lead">Vi har et lille udvalg af basistøj i uld, hør og bomuld. Færre ting, der holder længere.</p><div class="act"><a class="btn" href="#bestil">Shop tøjet</a><a class="link" href="#priser">Se udvalg</a></div></div></section><div class="edfacts wrap" style="padding:0"><div><b>Syet i Europa</b><span>Portugal og Italien</span></div><div><b>Gratis bytte</b><span>I 30 dage</span></div><div><b>Reparation</b><span>Vi syr knapper i gratis</span></div></div>
 
@@ -26,9 +26,61 @@
 <div class="dtools fade"><div class="dchips" id="dcats"><button type="button" data-c="Alle" aria-pressed="true">Alle</button><button type="button" data-c="Nyheder" aria-pressed="false">Nyheder</button></div><select id="dsort" aria-label="Sorter"><option value="pop">Populære</option><option value="asc">Pris: lav til høj</option><option value="desc">Pris: høj til lav</option></select></div><div id="dgrid" class="fade"></div>
 </div></section>
 
+
+<section class="sec" id="tre-d"><div class="wrap">
+<div class="head fade"><h2 data-n="II">Se tøjet i 3D</h2><p>Drej varen med fingeren eller musen, og zoom ind på stof og syninger.</p></div>
+<div class="v3d fade">
+<div class="v3d-stage"><canvas id="v3dc" aria-label="Vare i 3D – træk for at dreje"></canvas><div class="v3d-load" id="v3dl">Indlæser 3D …</div></div>
+<div class="v3d-side">
+<div class="v3d-list" id="v3dlist" role="tablist" aria-label="Vælg vare"></div>
+<div class="v3d-info"><b id="v3dn"></b><span id="v3dp"></span><p id="v3dd"></p><a class="btn" href="#bestil">Læg i kurv</a></div>
+<a class="link" href="/cases/butik-3d.html">Gå rundt i hele butikken i 3D →</a>
+</div></div>
+<p class="v3d-cred">3D-modeller: „Denim Jacket“ af k_Helferty99, „Hoodie“ af virtualpandora, „Leather Jacket“ af KendellRummage, „sneakers“ af abazibiz, „Leather Bag“ af maestronoov, „Beanie Hat“ af shedmon · Sketchfab · CC BY 4.0</p>
+</div></section>
+<style>
+.v3d{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch}
+.v3d-stage{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#f6f2ea,#e4ddd0);min-height:420px}
+.v3d-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.v3d-load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;opacity:.7;text-align:center;padding:20px}
+.v3d-side{display:flex;flex-direction:column;gap:16px}
+.v3d-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v3d-list button{padding:10px 8px;border-radius:12px;border:1px solid currentColor;background:transparent;font:inherit;font-size:14px;cursor:pointer;opacity:.75}
+.v3d-list button[aria-selected=true]{opacity:1;background:#1c1a17;color:#f6f2ea;border-color:#1c1a17}
+.v3d-info b{display:block;font-size:22px}.v3d-info span{display:block;margin:4px 0 8px;font-weight:600}.v3d-info p{margin:0 0 14px;opacity:.8}
+.v3d-cred{font-size:11px;opacity:.55;margin-top:14px}
+@media(max-width:800px){.v3d{grid-template-columns:1fr}.v3d-stage{min-height:340px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const V=[{f:'1f11ec52bd',n:'Denimjakke',p:'1.099 kr.',d:'Klassisk denim med knapper i metal.'},{f:'97611a53e3',n:'Hættetrøje',p:'649 kr.',d:'Blød bomuld med børstet inderside.'},{f:'2173363329',n:'Læderjakke',p:'2.499 kr.',d:'Blødt lammeskind, foret.'},{f:'689c29ec3a',n:'Sneakers',p:'899 kr.',d:'Høje sneakers i kanvas med gummisål.'},{f:'c196937797',n:'Lædertaske',p:'1.299 kr.',d:'Vegetabilsk garvet læder.'},{f:'25cb3b0549',n:'Hue',p:'199 kr.',d:'Ribstrik, en størrelse.'}];
+const $=id=>document.getElementById(id),st=$('v3dc').parentElement,ld=$('v3dl');
+const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+let cur=0,R,S,C,O,obj,THREE,loader,started=false;
+const list=$('v3dlist');list.innerHTML=V.map((v,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${v.n}</button>`).join('');
+function info(i){const v=V[i];$('v3dn').textContent=v.n;$('v3dp').textContent=v.p;$('v3dd').textContent=v.d;list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i))}
+info(0);
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;info(cur);if(started)show(cur)});
+if(!ok){ld.innerHTML='Din telefon eller browser kan ikke vise 3D.<br><a href="#bestil">Se varerne i shoppen</a>';}
+async function start(){if(started||!ok)return;started=true;
+ try{THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+ R=new THREE.WebGLRenderer({canvas:$('v3dc'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;
+ S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ C=new THREE.PerspectiveCamera(35,1,.01,50);C.position.set(0,.2,2.6);O=new OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;O.minDistance=1.2;O.maxDistance=4.5;O.autoRotate=true;O.autoRotateSpeed=1.2;O.addEventListener('start',()=>O.autoRotate=false);
+ loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+ (function loop(){requestAnimationFrame(loop);if(!R)return;O.update();R.render(S,C)})();
+ show(cur);}catch(e){ld.innerHTML='3D kunne ikke indlæses.<br><a href="#bestil">Se varerne i shoppen</a>';}}
+const cache={};
+function show(i){ld.style.display='grid';ld.textContent='Indlæser 3D …';const f=V[i].f;
+ const put=g=>{if(i!==cur)return;if(obj)S.remove(obj);obj=g;S.add(g);ld.style.display='none';O.autoRotate=true};
+ if(cache[f])return put(cache[f]);
+ loader.load('/media/butik/'+f+'.glb',gl=>{const g=gl.scene;const b=new THREE.Box3().setFromObject(g),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=1.4/Math.max(s.x,s.y,s.z);g.scale.setScalar(k);g.position.sub(c.multiplyScalar(k));const w=new THREE.Group();w.add(g);cache[f]=w;put(w)},undefined,()=>{ld.textContent='Varen kunne ikke indlæses.'})}
+if(ok){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'300px'});io.observe(st)}
+</script>
 <section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
 <div class="bt bt-a photo zoom"><img src="/media/px/4940756-1400.webp" alt="" loading="lazy" width="1400" height="933"></div>
-<div class="bt bt-q"><span class="qm">“</span><p>Butikken ligger i en gammel skomagerbutik fra 1920.</p><b>– Julie, indehaver</b></div>
+<div class="bt bt-q"><span class="qm">“</span><p>Butikken ligger i en gammel skomagerbutik fra 1920.</p><b>– Signe, indehaver</b></div>
 <div class="bt bt-s"><b class="cnt">Syet i Europa</b><span>Portugal og Italien</span></div>
 <div class="bt bt-c photo zoom"><img src="/media/px/7024954-900.webp" alt="" loading="lazy" width="900" height="1125"></div>
 <div class="bt bt-t"><span>Reparation · Vi syr knapper i gratis</span><a class="btn" href="#bestil">Shop tøjet →</a></div>
