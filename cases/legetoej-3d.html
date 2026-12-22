@@ -194,7 +194,7 @@ const $=id=>document.getElementById(id);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
 const M='../media/legetoej/';
-if(coarse)$('help').textContent='Gå med joysticket · træk for at kigge · tryk på gulvet for at gå derhen · tryk på en vare';
+if(coarse)$('help').textContent='Gå og drej med knappen · tryk på en vare for at se den';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 
 /* ---------- renderer ---------- */
@@ -416,7 +416,7 @@ function move(dt){let f=0,s=0;
  if(intro){if(down||target||joyV.lengthSq()>0)intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;pos.set(Math.sin(e*Math.PI)*.4,9.4-e*1.6);yaw=.5*(1-e);pitch=-.02-e*.06;if(u>=1)intro=null;cam.position.set(pos.x,EYE,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');return;}}
  const px=pos.x,pz=pos.y;
  if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD)s+=1;if(keys.KeyA)s-=1;if(keys.ArrowLeft)yaw+=dt*1.9;if(keys.ArrowRight)yaw-=dt*1.9;
- f+=-joyV.y;s+=joyV.x;let dx=0,dz=0;
+ f+=-joyV.y;yaw-=joyV.x*dt*1.9;let dx=0,dz=0;
  if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}if(target){target=null;ring.visible=false;}}
  else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<.05){target=null;ring.visible=false;}else{const k=Math.min(1,dd*2.2)/dd;dx=vx*k;dz=vz*k;}}
  vel.x+=(dx-vel.x)*Math.min(1,dt*9);vel.y+=(dz-vel.y)*Math.min(1,dt*9);if(!dx&&!dz&&vel.lengthSq()<1e-4)vel.set(0,0);
@@ -431,11 +431,11 @@ function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);r
  if(staff){const sh=rc.intersectObject(staff,true);if(sh.length&&sh[0].distance<12)return{staff:true};}
  const hs=rc.intersectObjects(pick.concat([floor]),false);if(!hs.length)return null;const h=hs[0];return h.object===floor?{floor:h.point}:{item:ROOT.get(h.object)};}
 cv.addEventListener('pointerdown',e=>{intro=null;down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};cv.setPointerCapture(e.pointerId);$('find').classList.remove('on');});
-cv.addEventListener('pointermove',e=>{if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6){cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
+cv.addEventListener('pointermove',e=>{if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6&&!coarse){cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
  if(coarse)return;const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item){const t=$('tip');t.textContent=h.item.userData.p.n+' · '+fmt(h.item.userData.p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
-cv.addEventListener('pointerup',e=>{if(!down)return;cv.classList.remove('drag');if(down.m<=6){const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item)openCard(h.item);else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
+cv.addEventListener('pointerup',e=>{if(!down)return;cv.classList.remove('drag');if(down.m<=6){const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item)openCard(h.item);else if(h&&h.floor){closeCard();}}down=null;});
 cv.addEventListener('pointercancel',()=>{down=null;cv.classList.remove('drag');});
-cv.addEventListener('wheel',e=>{e.preventDefault();const st=-Math.sign(e.deltaY)*.4;const[x,z]=collide(pos.x-Math.sin(yaw)*st,pos.y-Math.cos(yaw)*st);pos.set(x,z);target=null;ring.visible=false;document.body.classList.add('moved');},{passive:false});
+cv.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 function goTo(x,z,face){const[a,b]=collide(x,z);target=new THREE.Vector2(a,b);ring.position.set(a,.01,b);ring.visible=true;document.body.classList.add('moved');if(face)turnTo=Math.atan2(-(face.x-a),-(face.z-b));}
 {const j=$('joy'),k=$('knob');let id=null,cx=0,cy=0;
  j.addEventListener('pointerdown',e=>{id=e.pointerId;j.setPointerCapture(id);const r=j.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;mv(e);document.body.classList.add('moved');intro=null;});
