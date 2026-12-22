@@ -29,6 +29,7 @@ h1,h2,p{margin:0}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Stadion – 3D billetvælger", "description": "Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/stadion.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Stadion", "item": "https://wasla.dk/cases/stadion.html"}]}]</script>
+<script src="/nogl.js?v=1"></script>
 </head>
 <body>
 
@@ -330,7 +331,7 @@ function start(){
   const stage=$('stage');
   const W0=innerWidth<760;
   const Lc=h=>new THREE.Color(h).convertSRGBToLinear();
-  if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
+  if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){window.waslaNoGL&&waslaNoGL({title:'Wasla Stadion – se banen fra din plads',text:'Fans drejer arenaen i 3D, vælger sektion og ser udsigten fra sædet, før de køber billet.',links:[]});throw new Error('WebGL mangler');}
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(W0?1.5:2,devicePixelRatio));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;

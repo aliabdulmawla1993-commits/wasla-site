@@ -123,6 +123,7 @@ body.viewing .bub{display:none}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Butik – gå rundt i en 3D-tøjbutik", "description": "Gå rundt i butikken på nettet: ægte 3D-tøj og sko, kig tæt på, se pris og læg i kurven. En demo til tøj- og skobutikker fra Wasla.", "url": "https://wasla.dk/cases/butik-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Butik", "item": "https://wasla.dk/cases/butik-3d.html"}]}]</script>
+<script src="/nogl.js?v=1"></script>
 </head>
 <body>
 <div class="load" id="load"><div><b>Kælderen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
@@ -206,7 +207,7 @@ const M='../media/butik/';
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
 if(coarse)$('help').textContent='Gå med joysticket · træk for at kigge · tryk på gulvet for at gå derhen · tryk på en vare';
-function fail(){$('load').querySelector('div').innerHTML='<b>Kælderen</b><p>3D kan ikke vises på denne enhed. Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="/#kontakt">kontakt Wasla</a> for en gennemgang.</p>';}
+function fail(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/butik-3d.webp',title:'Kælderen – tøjbutik i 3D',text:'Kunden går rundt i butikken, ser varerne fra alle sider og lægger dem i kurven. Billedet viser, hvordan det ser ud på en telefon med 3D.',links:[]});}
 
 /* ---------- varer ---------- */
 const BACK=-4,LEFT=-6,RIGHT=6;

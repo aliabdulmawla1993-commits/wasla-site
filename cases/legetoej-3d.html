@@ -130,6 +130,7 @@ body.viewing .bub{display:none}
 .card .stock{font-size:13px;color:#1f7a45;font-weight:700;margin:-4px 0 10px}
 
 </style>
+<script src="/nogl.js?v=1"></script>
 </head>
 <body>
 <div class="load" id="load"><div><b>Klodsen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
@@ -199,7 +200,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 
 /* ---------- renderer ---------- */
 let R;
-try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:!coarse,powerPreference:'high-performance'});}catch(e){$('lp').textContent='3D kan ikke vises på denne enhed. Prøv Chrome eller Safari på en nyere telefon eller computer.';throw e;}
+try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:!coarse,powerPreference:'high-performance'});}catch(e){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/legetoej-3d.webp',title:'Klodsen – legetøjsbutik i 3D',text:'Kunden går rundt mellem reolerne, finder varer på kortet og lægger dem i kurven. Billedet viser, hvordan det ser ud på en telefon med 3D.',links:[]});throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.1:1.35);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
