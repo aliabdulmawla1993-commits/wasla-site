@@ -1,0 +1,26 @@
+name: Nour lyd
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['cases/nour-lyd/tekster.json', 'tools/**', '.github/workflows/nour-lyd.yml']
+permissions:
+  contents: write
+jobs:
+  lyd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -U edge-tts faster-whisper
+      - run: python -u tools/nour_lyd.py
+        timeout-minutes: 15
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          rm -f cases/nour-lyd/*.tmp; git add cases/nour-lyd
+          git diff --cached --quiet || (git commit -m "Nour: ny oplæsning" && git pull --rebase -q && git push)
+      - run: timeout 2400 python -u tools/lydtjek.py || true
+      - run: |
+          git add lydtjek.json && git commit -m "Nour: lydtjek" && git pull --rebase -q && git push
