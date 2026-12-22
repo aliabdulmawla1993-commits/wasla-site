@@ -1,0 +1,15 @@
+import asyncio,json,edge_tts
+from faster_whisper import WhisperModel
+V={'kaaba':(["Senere byggede Ibrahim og Ismail {} sammen.","Så ville elefanten ikke gå mod {}. Allah beskyttede {}."],["Kaaba","Kaba","Kaabah","Kaabaen","Kába"]),
+'farao':(["Allah sendte Musa til {}.","Bag dem kom {} med sin store hær.","{} var en grusom konge."],["Farao","Faarao","Fa-ra-o","Farrao","Fárao","Faraó"]),
+'hajar':(["Ibrahim efterlod sin hustru {} i en tør dal. {} løb frem og tilbage."],["Hadjar","Haadjar","Hájar","Haa-djar"]),
+'nuh':(["Allah sagde til {}, at han skulle bygge en stor båd. {} byggede og byggede.","Hvorfor byggede {} en kæmpe båd?"],["Nuh","Nuuh","Nuuch","Núh"]),
+'haer':(["Så kom {} til byen.","Han stoppede {}."],["hæren","hææren"]),
+'musa':(["{} kastede sin stav."],["Musa","Musaa"])}
+async def g(t,f): await edge_tts.Communicate(t,'da-DK-ChristelNeural',rate='-8%').save(f)
+m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8');ud=[]
+for k,(S,A) in V.items():
+    for a in A:
+        for s in S:
+            asyncio.run(g(s.replace('{}',a),'/tmp/a.mp3')); r,_=m.transcribe('/tmp/a.mp3',language='da',beam_size=3); ud.append([k,a,' '.join(x.text.strip() for x in r)])
+json.dump(ud,open('prov.json','w'),ensure_ascii=False,indent=0)
