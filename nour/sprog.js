@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='5';
+var V='6';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -115,13 +115,13 @@ try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
 try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
 try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
 try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
-import('/nour/laer.js?v=4').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+import('/nour/laer.js?v=5').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
 
 /* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];
 if(typeof window.play==='function'){var P0=window.play;window.play=function(ids,parts,lang,cb){
  if(lang&&/^da/.test(lang)&&parts){if(!Array.isArray(ids))ids=parts.map(function(_,k){return parts.length>1?ids+'-'+k:ids});
-  parts=parts.map(function(t){return tr(t)||t});
+  parts=parts.map(function(t){return (tr(t)||t).replace(/\(AS\)/g,{en:'peace be upon him',tr:'aleyhisselam',ku:'silav lê be'}[L]||'')});
   var v=typeof bestVoice==='function'&&bestVoice(L);
   if(v){ids=ids.map(function(x){return 'L-'+x});lang=BCP}
   else if(!ids.every(function(x){return HUM[x]}))lang=BCP}

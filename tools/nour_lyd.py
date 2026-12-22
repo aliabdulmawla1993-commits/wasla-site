@@ -9,7 +9,7 @@ hp = f'{D}/hash.json'
 old = json.load(open(hp)) if os.path.exists(hp) else {}
 new = {}
 # Udtale: arabiske navne staves, så den danske stemme siger dem rigtigt. Teksten på siden ændres ikke.
-SAY = [("Yaqub","Jakub"),("Yusuf","Jusuf"),("Yunus","Junus"),("Yahya","Jahja"),("Ayyub","Ajjub"),("Sulayman","Sulejman"),("Zakariya","Sakarija"),("Ilyas","Iljas"),
+SAY = [("(AS)","alejhi salaam"),("Yaqub","Jakub"),("Yusuf","Jusuf"),("Yunus","Junus"),("Yahya","Jahja"),("Ayyub","Ajjub"),("Sulayman","Sulejman"),("Zakariya","Sakarija"),("Ilyas","Iljas"),
  ("Shu'ayb","Sjuajb"),("Hudhud","Huudhuud"),("Hud","Huud"),("Lut","Luut"),("Ishaq","Ishaak"),("Al-Yasa'","Al-Jasa"),("Dhul-Kifl","Dul-Kifl"),("Jalut","Djaluut"),("Jibril","Djibriil"),
  ("Hajar","Haadjar"),("Kaaba","Kaba"),("Farao","Faarao"),("Nuh","Nuuh"),("Ba'l","Baal"),("Madyan","Madjan"),("al-Judi","al-Djudi"),("'Ad","Aad"),("Shaytan","Sjejtan"),("Qibla","Kibla"),("Luqman","Lukmaan"),
  ("Dawud","Dauud"),("Makkah","Makka"),("Madinah","Madina"),("alayhi","alejhi"),("SubhanAllah","Subhaan-Allah"),("Eid","Iid"),("jinn","djinn"),("ishrah","isjrah"),("Nour","Nuur"),("\ufdfa","salla Allahu alejhi wa sallam")]
