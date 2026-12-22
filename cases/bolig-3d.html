@@ -510,7 +510,7 @@ let down=null;
 cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,m:0};if(mode==='walk')cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{
   if(down){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;down.m+=Math.abs(dx)+Math.abs(dy);
-    if(mode==='walk'&&!tw){yaw+=dx*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.004))}$('tip').style.display='none';return}
+    if(mode==='walk'&&!tw){yaw-=dx*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch-dy*.004))}$('tip').style.display='none';return}
   const p=pick(e),tip=$('tip');
   if(p&&!tw){tip.textContent=(mode==='walk'?'Gå til ':'Gå ind: ')+SCENES[p.i].n;tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';cv.style.cursor='pointer'}
   else{tip.style.display='none';cv.style.cursor=mode==='walk'?'grab':''}

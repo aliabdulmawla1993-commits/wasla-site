@@ -100,7 +100,17 @@ body.carding .badge,body.viewing .badge,body.viewing .joy,body.viewing .help,bod
 .load i::after{content:'';display:block;height:100%;width:var(--p,0%);background:var(--acc);transition:width .2s}
 .load p{margin:12px 0 0;color:var(--mute);font-size:13px}
 .load a{color:var(--acc)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.map{position:fixed;left:clamp(14px,3vw,30px);top:calc(66px + env(safe-area-inset-top));z-index:5;width:176px;height:118px;border-radius:14px;cursor:pointer;touch-action:none}
+.maplbl{position:fixed;left:clamp(14px,3vw,30px);top:calc(188px + env(safe-area-inset-top));z-index:5;font-size:11px;font-weight:600;color:var(--mute);pointer-events:none}
+@media(max-width:640px){.map{width:132px;height:89px;top:calc(60px + env(safe-area-inset-top))}.maplbl{display:none}}
+body.viewing .map,body.viewing .maplbl,body.viewing .near{display:none}
+@media(max-width:640px){body.carding .map,body.carding .near{display:none}}
+.near{position:fixed;z-index:6;left:0;top:0;display:none;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.near.on{display:inline-flex}
+.near i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(255,181,71,.7);animation:np 1.6s infinite}
+.near span{font-weight:500;color:var(--mute)}
+@keyframes np{70%{box-shadow:0 0 0 9px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.near i{animation:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
@@ -121,6 +131,8 @@ body.carding .badge,body.viewing .badge,body.viewing .joy,body.viewing .help,bod
 
 <div class="help glass" id="help">Gå med <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller piletasterne · træk for at kigge · tryk på en vare</div>
 <div class="tip glass" id="tip"></div>
+<canvas class="map glass" id="map" width="352" height="236" role="button" aria-label="Kort over butikken. Tryk et sted for at gå derhen."></canvas><div class="maplbl" id="maplbl">Tryk på kortet for at gå derhen</div>
+<button type="button" class="near glass" id="near"><i></i><b id="nearn"></b><span id="nearp"></span></button>
 <div class="joy glass" id="joy" aria-hidden="true"><i id="knob"></i></div>
 
 <section class="card" id="card" aria-live="polite">
@@ -169,7 +181,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=id=>document.getElementById(id);
 const M='../media/butik/';
-const coarse=matchMedia('(pointer:coarse)').matches;
+const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
 if(coarse)$('help').textContent='Gå med joysticket · træk for at kigge · tryk på gulvet for at gå derhen · tryk på en vare';
 function fail(){$('load').querySelector('div').innerHTML='<b>Kælderen</b><p>3D kan ikke vises på denne enhed. Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="/#kontakt">kontakt Wasla</a> for en gennemgang.</p>';}
@@ -280,6 +292,24 @@ for(const z of[-1.7,.3])spot(4.3,H-.12,z,RIGHT,1,z,60,.55,z===-1.7);
 spot(-1.8,H-.12,1.9,RACK.x,1.2,RACK.z,70,.6,true);
 spot(1.9,H-.12,1.8,1.9,.8,.6,40,.6);
 
+/* ---------- lyskegler og støv i luften ---------- */
+const beamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{c:{value:new THREE.Color(0xffe6c4)},a:{value:.3}},
+  vertexShader:'varying float vy;varying vec3 vn,vv;void main(){vy=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vv=-mv.xyz;vn=normalMatrix*normal;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform vec3 c;uniform float a;varying float vy;varying vec3 vn,vv;void main(){float e=abs(dot(normalize(vn),normalize(vv)));float k=pow(vy,1.6)*pow(e,2.2)*a;gl_FragColor=vec4(c*k,k);}'});
+function beam(x,y,z,tx,ty,tz,ang){const a=new THREE.Vector3(x,y-.08,z),d=new THREE.Vector3(tx,ty,tz).sub(a),L=d.length()*.92;d.normalize();
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.045,Math.tan(ang)*L*.62,L,28,1,true),beamM);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),d);m.position.copy(a).addScaledVector(d,L/2);m.renderOrder=5;scene.add(m);}
+for(const x of[-4.5,-2.7,-.9,.9,2.7,4.5])beam(x*.92,H-.12,-2.6,x,1.6,BACK,.42);
+for(const z of[-2.6,-.85,.9,2.6])beam(-4.3,H-.12,z,LEFT,1.6,z,.42);
+beam(-1.8,H-.12,1.9,RACK.x,1.2,RACK.z,.6);
+const dust=(()=>{const N=coarse?220:480,g=new THREE.BufferGeometry(),p=new Float32Array(N*3),s=new Float32Array(N);
+  for(let i=0;i<N;i++){p[i*3]=LEFT+.3+Math.random()*(W-.6);p[i*3+1]=.3+Math.random()*2.7;p[i*3+2]=BACK+.3+Math.random()*(D-.8);s[i]=Math.random()*6.28;}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,240,215,1)');r.addColorStop(1,'rgba(255,240,215,0)');x.fillStyle=r;x.fillRect(0,0,32,32);
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.02,map:new THREE.CanvasTexture(c),transparent:true,opacity:.38,depthWrite:false,blending:THREE.AdditiveBlending,color:0xfff1dc}));
+  pts.renderOrder=6;scene.add(pts);return{g,p,s,N};})();
+function dustTick(t){if(still)return;const{p,s,N}=dust;for(let i=0;i<N;i++){const k=i*3;p[k]+=Math.sin(t*.21+s[i])*.0009;p[k+1]+=Math.sin(t*.13+s[i]*1.7)*.0006-.00012;p[k+2]+=Math.cos(t*.17+s[i])*.0009;if(p[k+1]<.2)p[k+1]=3;}dust.g.attributes.position.needsUpdate=true;}
+
 /* ---------- indlæsning ---------- */
 const items=[],pick=[],ROOT=new WeakMap(),ORIG=new WeakMap();
 const load=f=>new Promise((res,rej)=>gl.load(M+f+'.glb',res,undefined,rej));
@@ -337,6 +367,7 @@ async function build(){
 /* ---------- bevægelse ---------- */
 const pos=new THREE.Vector2(0,3.1);let yaw=0,pitch=-.08;
 const keys={};let target=null;const joyV=new THREE.Vector2();
+let intro=still?null:{t:0,dur:3.4},bobP=0,bobA=0;
 addEventListener('keydown',e=>{keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){document.body.classList.add('moved');target=null;ring.visible=false;if(e.code.startsWith('Arrow'))e.preventDefault();}
   if(e.code==='Escape'){if($('drawer').classList.contains('open'))openD(false);else if(viewing)closeView();else closeCard();}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
@@ -347,6 +378,9 @@ function collide(x,z){x=Math.max(LEFT+pad+.2,Math.min(RIGHT-pad-.2,x));z=Math.ma
 const SPEED=2.1;
 function move(dt){
   let f=0,s=0;
+  if(intro){if(down||target||joyV.lengthSq()>0||Object.values(keys).some(Boolean))intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+    pos.set(Math.sin(e*Math.PI)*.35,3.62-e*.62);yaw=.62*(1-e)-Math.sin(e*Math.PI)*.12;pitch=-.02-e*.06;if(u>=1)intro=null;cam.position.set(pos.x,EYE,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');return;}}
+  const px=pos.x,pz=pos.y;
   if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;
   if(keys.KeyD)s+=1;if(keys.KeyA)s-=1;
   if(keys.ArrowLeft)yaw+=dt*1.8;if(keys.ArrowRight)yaw-=dt*1.8;
@@ -355,7 +389,8 @@ function move(dt){
   if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}if(target){target=null;ring.visible=false;}}
   else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<.04){target=null;ring.visible=false;}else{const k=Math.min(1,dd*2.5)/dd;dx=vx*k;dz=vz*k;}}
   if(dx||dz){const[x,z]=collide(pos.x+dx*SPEED*dt,pos.y+dz*SPEED*dt);if(target&&Math.hypot(x-pos.x,z-pos.y)<1e-4){target=null;ring.visible=false;}pos.set(x,z);}
-  cam.position.set(pos.x,EYE,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');
+  const sp=dt>0?Math.hypot(pos.x-px,pos.y-pz)/dt:0;bobA+=((still?0:Math.min(1,sp/1.6))-bobA)*Math.min(1,dt*8);bobP+=dt*sp*4.2;
+  cam.position.set(pos.x,EYE+Math.sin(bobP)*.016*bobA,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');
 }
 const ring=new THREE.Mesh(new THREE.RingGeometry(.16,.2,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.visible=false;scene.add(ring);
 
@@ -364,11 +399,11 @@ const cv=$('gl'),rc=new THREE.Raycaster(),ndc=new THREE.Vector2();
 let down=null;
 function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(ndc,cam);
   const hs=rc.intersectObjects(pick.concat([floor]),false);if(!hs.length)return null;const h=hs[0];return h.object===floor?{floor:h.point}:{item:ROOT.get(h.object)};}
-cv.addEventListener('pointerdown',e=>{if(viewing)return vDown(e);down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerdown',e=>{intro=null;if(viewing)return vDown(e);down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{
   if(viewing)return vMove(e);
   if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.abs(dx)+Math.abs(dy));
-    if(down.m>6){cv.classList.add('drag');document.body.classList.add('moved');const k=coarse?.006:.0042;yaw=down.yaw+dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch+dy*k));}
+    if(down.m>6){cv.classList.add('drag');document.body.classList.add('moved');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}
     tipOff();return;}
   if(e.pointerType!=='mouse'||!items.length)return;
   const h=hit(e);
@@ -384,7 +419,7 @@ cv.addEventListener('pointerup',e=>{
     else if(h&&h.floor){closeCard();const[x,z]=collide(h.floor.x,h.floor.z);target=new THREE.Vector2(x,z);ring.position.set(x,.01,z);ring.visible=true;document.body.classList.add('moved');}}
   down=null;});
 cv.addEventListener('pointercancel',e=>{down=null;cv.classList.remove('drag');if(viewing)vUp(e);});
-cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing){vZoom(e.deltaY);return;}const st=-Math.sign(e.deltaY)*.35;const[x,z]=collide(pos.x-Math.sin(yaw)*st,pos.y-Math.cos(yaw)*st);pos.set(x,z);target=null;ring.visible=false;document.body.classList.add('moved');},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();intro=null;if(viewing){vZoom(e.deltaY);return;}const st=-Math.sign(e.deltaY)*.35;const[x,z]=collide(pos.x-Math.sin(yaw)*st,pos.y-Math.cos(yaw)*st);pos.set(x,z);target=null;ring.visible=false;document.body.classList.add('moved');},{passive:false});
 {const j=$('joy'),k=$('knob');let id=null,cx=0,cy=0;
  j.addEventListener('pointerdown',e=>{id=e.pointerId;j.setPointerCapture(id);const r=j.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;mv(e);document.body.classList.add('moved');});
  function mv(e){if(e.pointerId!==id)return;let x=(e.clientX-cx)/44,y=(e.clientY-cy)/44;const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}joyV.set(x,y);k.style.transform=`translate(${x*36}px,${y*36}px)`;}
@@ -456,6 +491,38 @@ $('close').onclick=$('scrim').onclick=()=>openD(false);
 $('pay').onclick=e=>{e.preventDefault();toast(bag.length?'Her kobles jeres betaling på':'Kurven er tom');};
 renderBag();
 
+/* ---------- kort over butikken ---------- */
+const mapC=$('map'),mx=mapC.getContext('2d');
+const ZONES=[['Jakker',0,-3.35],['Jakker',-5.3,0,1],['Stativ',RACK.x,RACK.z-.7],['Sko',5.3,-.7,1],['Tasker',1.9,1.45],['Lounge',-4.2,2.6]];
+function m2c(x,z){const r=mapC.getBoundingClientRect();return[(x-LEFT)/W*r.width,(z-BACK)/D*r.height];}
+function drawMap(){const w=mapC.width,h=mapC.height,sx=w/W,sz=h/D,X=x=>(x-LEFT)*sx,Z=z=>(z-BACK)*sz;
+  mx.clearRect(0,0,w,h);mx.fillStyle='rgba(255,255,255,.05)';mx.fillRect(0,0,w,h);
+  mx.strokeStyle='rgba(251,246,238,.35)';mx.lineWidth=2;mx.strokeRect(1,1,w-2,h-2);
+  mx.fillStyle='rgba(251,246,238,.14)';for(const o of OB)mx.fillRect(X(o[0]),Z(o[2]),(o[1]-o[0])*sx,(o[3]-o[2])*sz);
+  mx.fillStyle='rgba(255,181,71,.85)';for(const it of items){const c=it.userData.c;if(!c)continue;mx.beginPath();mx.arc(X(c.x),Z(c.z),3.2,0,7);mx.fill();}
+  mx.font='700 17px Archivo, sans-serif';mx.fillStyle='rgba(251,246,238,.75)';mx.textAlign='center';mx.textBaseline='middle';
+  for(const z of ZONES){mx.save();mx.translate(X(z[1]),Z(z[2]));if(z[3])mx.rotate(z[1]<0?-Math.PI/2:Math.PI/2);mx.fillText(z[0],0,0);mx.restore();}
+  if(ring.visible){mx.strokeStyle='#fff';mx.lineWidth=2;mx.beginPath();mx.arc(X(ring.position.x),Z(ring.position.z),6,0,7);mx.stroke();}
+  const ux=X(pos.x),uz=Z(pos.y),fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  const g=mx.createRadialGradient(ux,uz,0,ux,uz,46);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');
+  mx.fillStyle=g;mx.beginPath();mx.moveTo(ux,uz);const a0=Math.atan2(fz,fx);mx.arc(ux,uz,46,a0-.55,a0+.55);mx.closePath();mx.fill();
+  mx.fillStyle='#fff';mx.beginPath();mx.arc(ux,uz,6,0,7);mx.fill();mx.fillStyle='#16130f';mx.beginPath();mx.arc(ux,uz,2.6,0,7);mx.fill();}
+mapC.addEventListener('pointerdown',e=>{e.preventDefault();intro=null;const r=mapC.getBoundingClientRect();const x=LEFT+(e.clientX-r.left)/r.width*W,z=BACK+(e.clientY-r.top)/r.height*D;
+  closeCard();const[cx,cz]=collide(x,z);target=new THREE.Vector2(cx,cz);ring.position.set(cx,.01,cz);ring.visible=true;document.body.classList.add('moved');
+  const a=Math.atan2(-(cx-pos.x),-(cz-pos.y));if(Math.hypot(cx-pos.x,cz-pos.y)>.4)turnTo=a;});
+let turnTo=null;
+/* ---------- nærmeste vare ---------- */
+const nearB=$('near'),tv=new THREE.Vector3();let nearW=null;
+nearB.onclick=()=>{if(nearW)openCard(nearW);};
+function nearTick(){let best=null,bd=2.7;if(!viewing&&!down&&!$('card').classList.contains('on')&&!intro){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  for(const it of items){const c=it.userData.c;if(!c)continue;const dx=c.x-pos.x,dz=c.z-pos.y,d=Math.hypot(dx,dz);if(d>bd||d<.2)continue;if((dx*fx+dz*fz)/d<.8)continue;best=it;bd=d;}}
+  if(best!==nearW){nearW=best;if(best){const p=best.userData.p;$('nearn').textContent=p.n;$('nearp').textContent=fmt(p.p);}}
+  if(!best){nearB.classList.remove('on');return;}
+  const c=best.userData.c;tv.set(c.x,c.y+best.userData.hh+.06,c.z).project(cam);
+  if(tv.z>1){nearB.classList.remove('on');return;}
+  const x=Math.max(90,Math.min(innerWidth-90,(tv.x+1)/2*innerWidth)),y=Math.max(110,Math.min(innerHeight-90,(1-tv.y)/2*innerHeight));
+  nearB.style.left=x+'px';nearB.style.top=y+'px';nearB.classList.add('on');}
+
 /* ---------- loop ---------- */
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?72:62;cam.updateProjectionMatrix();vCam.aspect=w/h;vCam.fov=w/h<.8?45:35;vCam.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
@@ -464,10 +531,12 @@ function frame(){
   requestAnimationFrame(frame);if(document.hidden)return;
   const dt=Math.min(clock.getDelta(),.05);
   if(viewing){vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.render(vScene,vCam);return;}
-  move(dt);R.render(scene,cam);
+  if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
+  move(dt);dustTick(clock.elapsedTime);nearTick();if((fc++&1)===0)drawMap();R.render(scene,cam);
 }
-window.BUTIK={get pos(){return pos},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
-build().then(()=>{move(0);R.compile(scene,cam);R.render(scene,cam);$('load').classList.add('done');frame();window.BUTIK_OK=true;})
+let fc=0;
+window.BUTIK={get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
+build().then(()=>{for(const it of items){const b=new THREE.Box3().setFromObject(it);it.userData.c=b.getCenter(new THREE.Vector3());it.userData.hh=b.getSize(new THREE.Vector3()).y/2;}drawMap();move(0);R.compile(scene,cam);R.render(scene,cam);$('load').classList.add('done');frame();window.BUTIK_OK=true;})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
 <script src="/site.js?v=4" defer></script>

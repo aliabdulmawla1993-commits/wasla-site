@@ -525,7 +525,7 @@ cv.addEventListener('pointermove',e=>{
  fl=null;
  if(panBtn&&st.mode=='over'){pan(dx,dy);return;}
  if(st.mode=='over'){vy=-dx*.0055;vp=dy*.0045;st.yaw+=vy;st.pitch=Math.min(1.3,Math.max(.06,st.pitch+vp));}
- else{vy=dx*.0045;vp=dy*.0035;st.ly+=vy;st.lp=Math.min(.7,Math.max(-.6,st.lp+vp));}
+ else{vy=-dx*.0045;vp=-dy*.0035;st.ly+=vy;st.lp=Math.min(.7,Math.max(-.6,st.lp+vp));}
 });
 function up(e){
  const was=pts.size;pts.delete(e.pointerId);if(!pts.size){dragging=false;mid=null;}
@@ -546,7 +546,7 @@ function zoom(f){if(st.mode=='over')st.dist=Math.min(28,Math.max(5,st.dist*f));e
 cv.addEventListener('dblclick',e=>{if(!pick(e))zoom(.7);});
 cv.tabIndex=0;cv.setAttribute('aria-label','3D-sal. Træk for at dreje, scroll eller knib for at zoome.');
 cv.addEventListener('keydown',e=>{const k=e.key;if(k=='+'||k=='=')zoom(.85);else if(k=='-')zoom(1.18);
- else if(k=='ArrowLeft'||k=='ArrowRight'){const d=k=='ArrowLeft'?.06:-.06;if(st.mode=='over')st.yaw+=d;else st.ly-=d;}
+ else if(k=='ArrowLeft'||k=='ArrowRight'){const d=k=='ArrowLeft'?.06:-.06;if(st.mode=='over')st.yaw+=d;else st.ly+=d;}
  else if(k=='ArrowUp'||k=='ArrowDown'){const d=k=='ArrowUp'?-.05:.05;if(st.mode=='over')st.pitch=Math.min(1.3,Math.max(.06,st.pitch+d));else st.lp=Math.min(.7,Math.max(-.6,st.lp-d));}
  else if(k=='Escape')goOver();else return;e.preventDefault();idle=0;});
 function resetView(){C.copy(C0);Object.assign(st,{yaw:Math.PI,pitch:.42,dist:15.5,pf:1});if(st.mode=='pov'){st.mode='over';stage.classList.remove('pov');}flyTo(1200);}

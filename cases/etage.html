@@ -147,7 +147,7 @@ function show(i,j){var x=D[i][j];hl(i,j);document.getElementById('dt').textConte
 var st=document.getElementById('stage'),rz=-38,rx=58,dn=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ap(){world.style.setProperty('--rz',rz+'deg');world.style.setProperty('--rx',rx+'deg')}
 st.addEventListener('pointerdown',function(e){if(e.target.closest('.fl'))return;dn={x:e.clientX,y:e.clientY,rz:rz,rx:rx};st.setPointerCapture(e.pointerId)});
-st.addEventListener('pointermove',function(e){if(!dn)return;rz=dn.rz+(e.clientX-dn.x)*.35;rx=Math.max(35,Math.min(72,dn.rx-(e.clientY-dn.y)*.2));ap()});
+st.addEventListener('pointermove',function(e){if(!dn)return;rz=dn.rz-(e.clientX-dn.x)*.35;rx=Math.max(35,Math.min(72,dn.rx-(e.clientY-dn.y)*.2));ap()});
 st.addEventListener('pointerup',function(){dn=null});st.addEventListener('pointercancel',function(){dn=null});
 if(!still){var t0=performance.now(),idle=true;st.addEventListener('pointerdown',function(){idle=false});(function spin(t){if(idle&&cur<0){rz=-38+Math.sin((t-t0)/3200)*10;ap()}requestAnimationFrame(spin)})(t0)}
 setTimeout(function(){if(cur<0)pick(2)},1400);

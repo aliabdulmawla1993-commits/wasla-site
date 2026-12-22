@@ -564,7 +564,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
     if(view==='over'&&touches.size===2){const [p,q]=[...touches.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch)zoomAt((p[0]+q[0])/2,(p[1]+q[1])/2,pinch/d);pinch=d;down=null;return}
     if(view==='seat'&&touches.size===2){const [p,q]=[...touches.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch)fovZoom(pinch/d);pinch=d;return}
-    if(view==='seat'&&e.buttons&&last){yaw-=(e.clientX-last[0])*.004;pit=Math.max(-.45,Math.min(.35,pit+(e.clientY-last[1])*.0035));last=[e.clientX,e.clientY];return}
+    if(view==='seat'&&e.buttons&&last){yaw-=(e.clientX-last[0])*.004;pit=Math.max(-.45,Math.min(.35,pit-(e.clientY-last[1])*.0035));last=[e.clientX,e.clientY];return}
     if(e.pointerType!=='mouse'||view!=='over'||e.buttons)return;
     hq=e;
   });
