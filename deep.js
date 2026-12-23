@@ -54,7 +54,7 @@ function initOrder(){
     var b=$('.add',r);if(b){b.classList.remove('add');b.classList.add('dadd');b.onclick=function(){optSheet(n,p,g)}}
   });
   // tider
-  var sel=$('#dtime');if(sel){var o=D.open||[11,21],t=new Date(),m=Math.max(o[0]*60,Math.ceil((t.getHours()*60+t.getMinutes()+20)/15)*15),opts=['<option>Hurtigst muligt (ca. 20 min.)</option>'];
+  var sel=$('#dtime');if(sel){var o=D.open||[11,21],t=new Date(),m=Math.max(o[0]*60,Math.ceil((t.getHours()*60+t.getMinutes()+20)/15)*15),opts=['<option>Hurtigst muligt</option>'];
     for(;m<=o[1]*60-15;m+=15)opts.push('<option>I dag kl. '+hm(m)+'</option>');if(opts.length<3)opts.push('<option>I morgen kl. '+hm(o[0]*60+30)+'</option>');sel.innerHTML=opts.join('')}
   $$('input[name=dship]').forEach(function(i){i.onchange=function(){var a=$('#daddrw');if(a)a.hidden=i.dataset.fee==='0'||!i.checked&&true;var any=$('input[name=dship]:checked');if(a)a.hidden=!any||any.dataset.addr!=='1';renderCart()}});
   renderCart();

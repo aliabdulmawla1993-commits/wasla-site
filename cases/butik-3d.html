@@ -32,6 +32,7 @@ a{color:inherit}
 .nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
 .nav .bag b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--dark);font-size:12px}
 @media(max-width:640px){.nav .out{display:none}}
+.nav button{white-space:nowrap}@media(max-width:480px){.nav .lg{display:none}.nav{gap:5px}.nav button{font-size:12.5px;padding:0 10px}}
 .help{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:opacity .4s}
 .help kbd{font:700 11px/1 'Archivo';padding:3px 5px;border-radius:4px;background:rgba(255,255,255,.16)}
 body.moved .help{opacity:0;pointer-events:none}
@@ -94,8 +95,8 @@ body.viewing .top .logo{color:var(--dark);text-shadow:none}
 body.carding .badge,body.viewing .badge,body.viewing .joy,body.viewing .help,body.carding .help{display:none}
 @media(max-width:640px){body.carding .joy{display:none}}
 .load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--dark);transition:opacity .3s}
-.strm{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:4;padding:7px 14px;border-radius:999px;background:rgba(22,19,15,.72);color:#fbf6ee;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}.strm.on{opacity:1;transform:translate(-50%,0)}body.viewing .strm,body.carding .strm{opacity:0}
-.load.done{opacity:0;pointer-events:none}
+.strm{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:4;padding:7px 14px;border-radius:999px;background:rgba(22,19,15,.72);color:#fbf6ee;font-size:12.5px;font-weight:600;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}.strm.on{opacity:1;visibility:visible;transition-delay:0s;transform:translate(-50%,0)}body.viewing .strm,body.carding .strm{opacity:0}
+.load.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
 .load div{width:min(320px,80vw);text-align:center}
 .load b{display:block;font:900 30px/1 'Archivo';letter-spacing:-.03em;margin-bottom:16px}
 .load i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
@@ -134,7 +135,7 @@ body.viewing .bub{display:none}
   <a class="logo" href="#" onclick="return false">Kælderen</a>
   <nav class="nav" aria-label="Butik">
     <a class="out glass" href="/#cases">Gå udenfor</a>
-    <button type="button" class="glass" id="infob">Om butikken</button>
+    <button type="button" class="glass" id="infob" aria-label="Om butikken">Om<span class="lg">butikken</span></button>
     <button type="button" class="glass" id="brandb">Jeres varer</button>
     <button type="button" class="glass bag" id="bagbtn" aria-haspopup="dialog">Kurv <b id="bagn">0</b></button>
   </nav>
