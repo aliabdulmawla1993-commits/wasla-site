@@ -1,7 +1,7 @@
 /* Nour Biograf – scene og afspiller. Bruger STORIES, HAD, HUM, AUD, play, stopAll, quranSurah, recUrl og LS fra siden. */
-import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor,toon,LINE} from './kit.js?v=5';
+import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,rbox,tor,toon,LINE} from './kit.js?v=6';
 import {L} from './laer.js?v=5';
-import {S} from './scener.js?v=5';
+import {S} from './scener.js?v=6';
 export {S,L};
 const PI=Math.PI;
 /* ekstra figurer */
@@ -108,7 +108,8 @@ export class Stage{
 /* ---------- naturlyde (ingen musik) – laves live med støj ---------- */
 let AC=null,bus=null,nodes=[],tm=[];
 const lyd=()=>LS.get('nour_natur',true);
-function ding(){if(!AC||!lyd())return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(1150,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)}
+function tap(f,v,d){if(!AC||!lyd())return;const s=AC.createBufferSource();s.buffer=noise();const b=AC.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=.8;const g=AC.createGain(),t=AC.currentTime;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(g).connect(AC.destination);s.start(t,Math.random()*2);s.stop(t+d)}
+function ding(){tap(2600,.3,.09)}
 let NB;function noise(){if(NB)return NB;const n=AC.sampleRate*4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.03*w)/1.03;d[i]=w*.25+l*2.4}return NB=b}
 function layer(type,f,q,vol,lfo,dep){const s=AC.createBufferSource();s.buffer=noise();s.loop=true;const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=AC.createGain();g.gain.value=vol;s.connect(b).connect(g).connect(bus);s.start(0,Math.random()*3);nodes.push(s);if(lfo){const o=AC.createOscillator(),k=AC.createGain();o.frequency.value=lfo;k.gain.value=vol*dep;o.connect(k).connect(g.gain);o.start();nodes.push(o)}}
 const rep=(f,a,b)=>{let id;const go=()=>{id=setTimeout(()=>{if(AC&&bus)f();go()},a+Math.random()*(b-a))};go();tm.push(()=>clearTimeout(id))};
@@ -124,7 +125,7 @@ const ICO={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',p
 /* o: {id,title,parts:[{t,img}],scenes,src,ref,ids:[lyd-id pr del],titleId,hadith} · AC1: lydkontekst lavet i klikket */
 /* stemning ud fra teksten */
 export const mood=t=>/\?["”]?\s*$/.test(t)?'tænk':/bange|ked af|vrede|vred |syg|mistede|jaloux|grusom|straf|storm|fanger|døde|nægtede|brød deres|snød|slugte ham|ondt/i.test(t)?'trist':/!|kæmpe|sprang|delte sig|stor|smuk|flammer|slange|mirakl|forbløff|tændt/i.test(t)?'wow':'glad';
-const blip=(f=520,f2=900,v=.05,d=.12)=>{if(!AC||!lyd())return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d+.05);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.06)};
+const blip=(f=520,f2=900)=>tap(f+f2,.22,.07);
 export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length;let vist=0,k=-1,playing=true,tok=null,raf=0,dead=false,wait=0,st=null,found=new Set((LS.get('nour_film',{})[o.id])||[]);
  const $f=s=>ui.querySelector(s),cv=$f('canvas'),cap=$f('.fcap'),bt=$f('.fpl');
  $f('.fbars').innerHTML=o.parts.map(()=>'<i><b></b></i>').join('');const bars=[...ui.querySelectorAll('.fbars b')];

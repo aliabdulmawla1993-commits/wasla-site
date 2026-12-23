@@ -1,0 +1,24 @@
+<?php
+// Tager imod bedømmelser og ønsker. Gemmes uden for det offentlige område. Ingen navne, ingen IP-adresser i svarene.
+header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
+function ud($k,$o){http_response_code($k);echo json_encode($o);exit;}
+if(($_SERVER['REQUEST_METHOD']??'')!=='POST') ud(405,['ok'=>false]);
+$o=$_SERVER['HTTP_ORIGIN']??''; if($o!==''&&!in_array(parse_url($o,PHP_URL_HOST),['mitnour.com','www.mitnour.com'],true)) ud(403,['ok'=>false]);
+$raa=file_get_contents('php://input',false,null,0,9000); $d=json_decode($raa,true);
+if(!is_array($d)) ud(400,['ok'=>false]);
+if(($d['website']??'')!=='') ud(200,['ok'=>true]); // robotfælde
+$s=$d['s']??0; $s=is_int($s)?$s:0; $t=is_string($d['t']??null)?$d['t']:''; $l=$d['l']??'da';
+if(!mb_check_encoding($t,'UTF-8')) ud(400,['ok'=>false]);
+$t=trim(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/u','',$t)); $t=mb_substr($t,0,1500);
+if($s<0||$s>5||($s===0&&mb_strlen($t)<3)) ud(400,['ok'=>false]);
+if(!in_array($l,['da','en','ar','ur','fa','ku','tr'],true)) $l='da';
+$m=getenv('NOUR_DATA')?:dirname($_SERVER['DOCUMENT_ROOT']).'/nour-data';
+if(!is_dir($m)&&!@mkdir($m,0700,true)) ud(500,['ok'=>false]);
+// højst 5 svar pr. dag pr. forbindelse: kun et tilfældigt saltet aftryk, som slettes næste dag
+$dag=date('Y-m-d'); $gf="$m/graense.json"; $h=fopen($gf,'c+'); if(!$h||!flock($h,LOCK_EX)) ud(500,['ok'=>false]);
+$g=json_decode(stream_get_contents($h),true); if(!is_array($g)||($g['dag']??'')!==$dag) $g=['dag'=>$dag,'salt'=>bin2hex(random_bytes(16)),'n'=>[],'alt'=>0];
+$a=substr(hash('sha256',$g['salt'].($_SERVER['REMOTE_ADDR']??'')),0,16); $n=$g['n'][$a]??0;
+if($n>=5||$g['alt']>=2000){flock($h,LOCK_UN);ud(429,['ok'=>false]);}
+$g['n'][$a]=$n+1; $g['alt']++; ftruncate($h,0); rewind($h); fwrite($h,json_encode($g)); fflush($h); flock($h,LOCK_UN); fclose($h);
+$r=file_put_contents("$m/svar.jsonl",json_encode(['tid'=>date('c'),'stjerner'=>$s,'sprog'=>$l,'tekst'=>$t],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND|LOCK_EX);
+ud($r?200:500,['ok'=>(bool)$r]);

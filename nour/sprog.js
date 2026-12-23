@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='6';
+var V='8';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -138,6 +138,7 @@ function walk(root){if(root.nodeType===3){if(root.parentNode&&!SKIP[root.parentN
  var x;while(x=w.nextNode()){if(x.nodeType===3)node(x);else el(x)}}
 ['renderStories','renderDuas','renderWords','renderSurs','renderQ'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});
 walk(document.body);
+document.querySelectorAll('textarea[placeholder]').forEach(function(e){var t=tr(e.placeholder);if(t)e.placeholder=t});
 document.title=tr(document.title)||document.title;
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')el(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
 });
