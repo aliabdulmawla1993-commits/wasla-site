@@ -176,27 +176,19 @@ pets(){/* to og to */const g=G();[[K.camel({walk:1}),-4.2,.6,.62],[K.camel({walk
 };
 function geoM(r,o){const g=new T.ConeGeometry(3.4,o.h||5,o.n||9,6,true);const p=g.attributes.position,h=o.h||5,C=[],a=new T.Color(o.c||'#a88467'),b=new T.Color(o.top||'#d8bfa2'),x=new T.Color();const S={};for(let i=0;i<p.count;i++){const y=p.getY(i),k=[p.getX(i),y,p.getZ(i)].map(v=>Math.round(v*50)).join();const d=S[k]??(S[k]=[(r()-.5),(r()-.5),(r()-.5)]);const q=(y+h/2)/h;if(q<.98)p.setXYZ(i,p.getX(i)*(1+d[0]*.35),y+(q>.02?d[1]*.55:0),p.getZ(i)*(1+d[2]*.35));x.copy(a).lerp(b,Math.pow(Math.min(1,Math.max(0,q)),1.5));C.push(x.r,x.g,x.b)}g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.translate(0,h/2-.1,0);const q=g.toNonIndexed();q.computeVertexNormals();return q}
 /* fortælleren: lygten Nour – vores egen figur */
-K.nour=()=>{const g=G(),b=G();g.add(b);const gold={m:1};
- const glas=m(sph(1,30),'#ffd05e',[0,0,0],null,[.92,.98,.86],{e:'#ffb02e',i:.62});b.add(glas,glow('#ffb03a',5.2,.5,[0,0,-.6]));
+K.nour=()=>{const g=G(),b=G();g.add(b);
+ /* lygten er en ren lampe: intet ansigt, ingen arme eller ben. Når den fortæller, lyser og svinger den */
+ const gl=glow('#ffb03a',5.2,.5,[0,0,-.6]),fl=G(m(sph(1,18),'#fff6cf',[0,0,0],null,[.2,.36,.2],{e:'#ffffff',i:.9,nl:1}),m(cone(.17,.34,16),'#fff6cf',[0,.42,0],null,null,{e:'#ffffff',i:.9,nl:1}));fl.position.set(0,-.12,.86);
+ b.add(m(sph(1,30),'#ffd05e',[0,0,0],null,[.92,.98,.86],{e:'#ffb02e',i:.62}),gl,fl);
+ for(let i=0;i<4;i++)b.add(m(tor(1,.035),'#b87314',[0,0,0],[0,PI/8+i*PI/4,0],[.94,.99,.94]));
+ b.add(m(tor(.93,.045),'#e8a02a',[0,0,0],[PI/2,0,0],[1,.95,1]));
  b.add(m(cyl(.62,.72,.24,24),'#e8a02a',[0,-.98,0],null,null,{e:'#c06a08',i:.4}),m(cyl(.5,.62,.12,24),'#b87314',[0,-1.13,0]),m(lathe([[0,0],[.72,0],[.64,.16],[.32,.4],[.16,.56],[0,.62]],26),'#e8a02a',[0,.8,0],null,null,{e:'#c06a08',i:.4}));
  const ring=G(m(tor(.24,.07),'#b87314',[0,.24,0]));ring.position.y=1.42;b.add(ring);
- const E=[-1,1].map(k=>{const e=G(m(sph(1,24),'#ffffff',[0,0,0],null,[.29,.37,.14],{e:'#ffffff',i:.62}));const p=G(m(sph(1,18),'#2a1742',[0,0,0],null,[.155,.2,.08],{nl:1}),m(sph(1,10),'#ffffff',[.05,.085,.07],null,.055,{e:1,nl:1}),m(sph(1,10),'#ffffff',[-.045,-.06,.07],null,.028,{e:1,nl:1}));p.position.z=.1;e.add(p);e.position.set(k*.33,.17,.79);e.rotation.y=k*.24;e.userData.p=p;b.add(e);return e});
- const br=[-1,1].map(k=>{const x=m(cap(.035,.2),'#8a4a12',[k*.33,.6,.79],[0,0,PI/2],null,{nl:1});b.add(x);return x});
- const ch=[-1,1].map(k=>m(sph(1,14),'#ff8a5c',[k*.6,-.16,.62],[0,k*.6,0],[.14,.09,.05],{nl:1,e:'#ff6a3c',i:.35}));b.add(...ch);
- const mu=G(m(sph(1,20),'#7a1d2e',[0,0,0],null,[.2,.2,.09],{nl:1}),m(sph(1,14),'#ff7d86',[0,-.09,.05],null,[.12,.08,.05],{nl:1}));mu.position.set(0,-.24,.82);b.add(mu);
- const sm=m(tor(.17,.032,PI*.86),'#7a1d2e',[0,-.12,.85],[0,0,PI+.22],null,{nl:1});b.add(sm);
- const A=[-1,1].map(k=>{const a=G(m(cap(.085,.34),'#e8a02a',[k*.24,0,0],[0,0,PI/2]),m(sph(.21,16),'#ffd878',[k*.56,0,0],null,null,{e:'#ffb02e',i:.5}),m(sph(.09,10),'#ffd878',[k*.5,.19,.03],null,[.8,1.3,.8]));a.position.set(k*.86,-.28,.12);b.add(a);return a});
- const F=[-1,1].map(k=>{const f=m(sph(1,14),'#b87314',[k*.3,-1.26,.12],null,[.2,.12,.27]);b.add(f);return f});
- let mood='glad',mt=-9,tk=0;g.userData.mood=(m,t)=>{if(m!==mood){mood=m;mt=t}};g.userData.talk=v=>tk=v;g.userData.hop=t=>g.userData.h0=t;
- const st={by:0,br:0,open:0,ey:1,arm:.5};
- return tick(g,t=>{const d=(a,b,q=.16)=>a+(b-a)*q,wow=mood==='wow',sad=mood==='trist',th=mood==='tænk',gl=mood==='jubel';
-  const h=g.userData.h0!=null?t-g.userData.h0:9,j=h<1.1?Math.abs(Math.sin(h*PI*1.82))*(1-h/1.15):gl?Math.abs(Math.sin(t*6))*.45:0;
-  const sq=h<1.1?Math.cos(h*PI*3.64)*.13*(1-h):gl?Math.cos(t*12)*.09:0;const pop=t>=mt&&t-mt<.5?Math.sin((t-mt)*PI*4)*.12*(1-(t-mt)*2):0;
-  b.position.y=Math.sin(t*2.1)*.07+j*.7;b.scale.set(1-sq-pop*.7+tk*.02,1+sq+pop+Math.sin(t*4.2)*.012+tk*.035,1-sq);b.rotation.z=Math.sin(t*1.5)*.05+(th?.16:0)+tk*Math.sin(t*9)*.03;b.rotation.y=Math.sin(t*.8)*.12+.16;ring.rotation.z=Math.sin(t*3.1)*.28+tk*Math.sin(t*11)*.12;
-  st.br=d(st.br,wow||gl?.13:sad?-.02:0);br.forEach((x,i)=>{const k=i?1:-1;x.position.y=.6+st.br+(th&&i?.1:0);x.rotation.z=PI/2+(sad?k*-.42:wow?k*.12:k*.08)});
-  const bl=(t%3.4)<.13||((t+1.1)%6.7)<.12;st.ey=d(st.ey,wow?1.2:sad?.78:gl?1.12:1,.25);E.forEach(e=>{e.scale.y=bl?.08:st.ey;e.scale.x=wow?1.1:1;e.userData.p.position.x=Math.sin(t*.7)*.05+(th?.05:.04);e.userData.p.position.y=(th?.1:sad?-.07:.02)+Math.sin(t*.9)*.02});
-  st.open=d(st.open,tk,.45);const op=Math.max(st.open,wow?.45:0,gl?.8:0);mu.visible=op>.1;sm.visible=!mu.visible;mu.scale.set(wow?.8:.75+op*.45,.2+op*.95,1);sm.rotation.z=sad?.22:PI+.22;sm.position.y=sad?-.34:-.12;
-  A.forEach((a,i)=>{const k=i?1:-1;const up=wow||gl?1.05:th&&i?1.2:sad?-.6:i?.55:-.15;a.rotation.z=k*(up+Math.sin(t*(gl?13:2.6)+i)*(gl?.35:.14)+tk*Math.sin(t*7+i*2)*.4)});F.forEach((f,i)=>f.rotation.x=Math.sin(t*3+i*PI)*.35)})};
+ let mood='glad',tk=0,lys=1;g.userData.mood=m=>{mood=m};g.userData.talk=v=>tk=v;g.userData.hop=t=>g.userData.h0=t;
+ return tick(g,t=>{const h=g.userData.h0!=null?t-g.userData.h0:9,j=h<1.1&&h>=0?Math.sin(h*PI/1.1)*.3:0;
+  lys+=((mood==='trist'?.8:mood==='wow'||mood==='jubel'?1.25:1)-lys)*.08;
+  b.position.y=Math.sin(t*2.1)*.07+j;b.rotation.z=Math.sin(t*1.5)*.06+tk*Math.sin(t*5)*.03;b.rotation.y=Math.sin(t*.6)*.2;ring.rotation.z=Math.sin(t*3.1)*.28;
+  const k=lys*(1+tk*.22+Math.sin(t*7)*.03);fl.scale.set(.9+k*.1,k,1);gl.scale.copy(gl.userData.s??=gl.scale.clone()).multiplyScalar(.75+k*.25)})};
 /* mennesker – altid UDEN ansigtstræk. Bruges til folket, soldater, købmænd og børn; aldrig til profeter eller engle.
    h: hovedbeklædning (tørklæde|turban|slør|hjelm|krone|hætte|hår), a: handling (stå|peg|grin|wow|bange|gå|dua|bærer|vink|korslagt|smed|sover) */
 K.person=(o={})=>{const g=G(),b=G();g.add(b);const c=o.c||'#4f8fb0',sk=o.sk||'#d9a06c',k2=o.c2||'#f3e6cc',A=o.a||'stå',barn=o.barn,hv=o.h||'tørklæde';
