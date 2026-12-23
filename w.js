@@ -36,14 +36,17 @@ var g=Math.PI*(3-Math.sqrt(5));for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.s
 for(var k=0;k<L.length;k++)P[Math.floor((k+.5)*N/L.length)].h=k;
 for(i=0;i<N;i++){var ds=[];for(var j=0;j<N;j++)if(j!==i){var a=P[i],b=P[j];ds.push([(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z),j])}ds.sort(function(m,n){return m[0]-n[0]});for(k=0;k<3;k++)if(i<ds[k][1])E.push([i,ds[k][1]])}
 var pulses=[];function spawn(){var e=E[Math.random()*E.length|0];pulses.push({e:e,t:0,s:.006+Math.random()*.012})}
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();window.addEventListener('resize',size);
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();window.addEventListener('resize',function(){size();if(still)start()});
 var mx=0,my=0,tx=0,ty=0,rot=0,vis=true;window.addEventListener('mousemove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;start()}).observe(cv);
+document.addEventListener('visibilitychange',function(){start()});
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches,Q=[];
 function proj(p,cy,sy,cx,sx){var X=p.x*cy-p.z*sy,Z=p.x*sy+p.z*cy,Y=p.y*cx-Z*sx;Z=p.y*sx+Z*cx;var f=2.6/(2.6+Z),R=Math.min(W,H)*.42;return{x:W/2+X*R*f,y:H/2+Y*R*f,z:Z,f:f}}
 /* tegnes 20-30 gange i sekundet med samme fart som før; streger og prikker samles efter styrke, så telefonen ikke arbejder i ro */
 function bundt(m,fn){for(var b in m){x.beginPath();fn(b,m[b])}}
-function frame(k){requestAnimationFrame(frame);if(!vis||document.hidden)return;k=k||performance.now();if(k-sidst<gap-4)return;var st=Math.min(6,(k-sidst)/16.7);sidst=k;if(!still)rot+=.0016*st;var fo=1-Math.pow(.96,st);mx+=(tx-mx)*fo;my+=(ty-my)*fo;
+/* løkken stopper helt, når netværket ikke ses, fanen er skjult, eller brugeren har valgt mindre bevægelse */
+var kører=0;function start(){if(!kører&&vis&&!document.hidden){kører=1;sidst=0;requestAnimationFrame(frame)}}
+function frame(k){if(!vis||document.hidden){kører=0;return}if(still)kører=0;else requestAnimationFrame(frame);if(sidst&&k-sidst<gap-4)return;if(!sidst)sidst=k-16.7;var st=Math.min(6,(k-sidst)/16.7);sidst=k;if(!still)rot+=.0016*st;var fo=1-Math.pow(.96,st);mx+=(tx-mx)*fo;my+=(ty-my)*fo;
 var ay=rot+mx*.9,ax=-.25+my*.6,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);x.clearRect(0,0,W,H);
 for(i=0;i<N;i++)Q[i]=proj(P[i],cy,sy,cx,sx);
 var A,B,al,m={};x.lineWidth=1;for(i=0;i<E.length;i++){A=Q[E[i][0]];B=Q[E[i][1]];al=Math.round(Math.max(0,.5-(A.z+B.z)*.35)*.55*16);if(al)(m[al]=m[al]||[]).push(A,B)}
@@ -57,7 +60,7 @@ for(i=0;i<N;i++){if(P[i].h<0)continue;q=Q[i];if(q.z>.35)continue;var lab=L[P[i].
 x.globalAlpha=a2;x.fillStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.beginPath();x.arc(q.x,q.y,4.5*q.f,0,7);x.fill();
 x.fillStyle='rgba(22,42,160,.85)';var bx=q.x+10,by=q.y-13;x.beginPath();x.roundRect?x.roundRect(bx,by,tw+20,26,13):x.rect(bx,by,tw+20,26);x.fill();x.strokeStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.stroke();
 x.fillStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.fillText(lab,bx+10,q.y);x.globalAlpha=1}}
-frame()})();
+start()})();
 
 /* Scrollytelling: telefonen følger historien */
 (function(){var steps=document.querySelectorAll('.ss'),fr=document.getElementById('sframe');if(!steps.length||!fr)return;
