@@ -117,7 +117,7 @@ dialog{border:3px solid var(--b);background:#eef3f4;color:var(--b);padding:28px;
 <footer><div class="w"><span>Halvtone er et opdigtet studie og et eksempel fra Wasla. Musik og lyde er lavet til siden.</span><span><a href="studie.html">Se det andet studie</a> · <a href="https://wasla.dk/#kontakt">Få sådan en side</a></span></div></footer>
 <dialog id="eksd"><h3>Eksportér</h3><label for="eh">Hvad</label><select id="eh"><option value="master">Færdig master (stereo)</option><option value="spor">Alle spor hver for sig (zip)</option></select><label for="es">Samplerate</label><select id="es"><option value="48000">48 kHz</option><option value="44100">44,1 kHz</option><option value="96000">96 kHz</option></select><label for="eb">Opløsning</label><select id="eb"><option value="24">24 bit</option><option value="16">16 bit med dither</option><option value="32">32 bit float</option></select><button class="ind" type="button" id="ek">Lav filen</button> <button class="uden" type="button" id="el">Luk</button><div class="stat" id="est" role="status"></div></dialog>
 <div class="info" id="info"></div><div class="bes" id="bes" role="status"></div>
-<script src="studie/motor.js?v=4"></script><script src="studie/flader.js?v=4"></script><script src="studie/sange.js?v=4"></script><script src="studie/auto.js?v=4"></script>
+<script src="studie/motor.js?v=5"></script><script src="studie/flader.js?v=5"></script><script src="studie/sange.js?v=5"></script><script src="studie/auto.js?v=5"></script>
 <script>
 'use strict';
 const W=Studie,F=Flade,$=i=>document.getElementById(i),B='#14224d',R='#d7301c',G='#ffd52e',L='#adbdc4',M='#4e5d7c',H='#eef3f4';W.S=W.gemt()||W.sangB();W.S.spor=W.S.spor.filter(s=>s.type!=='lyd');

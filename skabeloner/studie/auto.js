@@ -93,8 +93,9 @@ A.producer=function(v={}){
 /* nyt bud på ét spor: samme akkorder og tempo, resten af sangen røres ikke */
 A.nytBud=function(id){const o=W.S.opsk;if(!o)return false;const n=A.producer({...o,frø:(Math.random()*2**31)|0,frit:1}).S;let ramt=0;Object.keys(W.S.mønstre).forEach(b=>{const m=n.mønstre[b]&&n.mønstre[b][id];if(m&&W.S.mønstre[b][id]){W.S.mønstre[b][id]=m;ramt++}});if(ramt){W.varm(W.S);W.nuGem();W.sig('tegn')}return !!ramt};
 /* det, der er rørt med hånden, vinder altid over automatikken */
-const lås=(id,p,gl,ej=[])=>{const h=(W.S.hånd||{})[id]||{};let n=0;Object.keys(h).forEach(k=>{if(!ej.includes(k)&&gl[k]!=null){p[k]=gl[k];n++}});return n};
-const rørt=(id,k)=>!!((W.S.hånd||{})[id]||{})[k];
+const selv=id=>!!(W.S.selv||{})[id];
+const lås=(id,p,gl,ej=[])=>{const h=selv(id)?gl:(W.S.hånd||{})[id]||{};let n=0;Object.keys(h).forEach(k=>{if(!ej.includes(k)&&gl[k]!=null){p[k]=gl[k];n++}});return n};
+const rørt=(id,k)=>selv(id)||!!((W.S.hånd||{})[id]||{})[k];
 /* ---------- måling ---------- */
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=l){let r=1,q=0;for(let k=0;k<l/2;k++){const u=i+k,v=u+l/2,x=re[v]*r-im[v]*q,y=re[v]*q+im[v]*r;re[v]=re[u]-x;im[v]=im[u]-y;re[u]+=x;im[u]+=y;const t=r*wr-q*wi;q=r*wi+q*wr;r=t}}}}
 const N=8192;
@@ -146,7 +147,7 @@ A.mix=async function(o={}){
   if(g.pump&&['tangent','flade'].includes(r)&&stor)p.key=1;
   const [dyb,ra,at,no]=R.k,kr=a.top-a.p50;p.ratio=ra;p.att=p.key?1:at;p.rel=Math.round(kl(60000/S.bpm*no,50,320));p.thr=Math.round(p.key?-28:kl(a.p90+p.trim-dyb*(kr>20?1:.7),-50,-3));p.mk=p.key?0:Math.round(dyb*(1-1/ra)*.45*2)/2;p.knee=6;ord.push(`presses ${k1(ra)}:1`);
   p.pan=har.filter(q=>I[q.id]&&I[q.id].r===r).length>1&&s.type==='lyd'&&r!=='bas'&&r!=='stor'?(har.indexOf(s)%2?28:-28):PAN[r]||0;
-  p.rum=R.rum;p.eko=r==='melodi'?-18:r==='stemme'?-22:-60;x.ord=ord;x.mål=mål[r]??R.l;s.auto0={...p};x.egne=lås(s.id,p,W.S.spor.find(y=>y.id===s.id).p);if(x.egne)ord.push(`${x.egne} af dine egne indstillinger er bevaret`)}
+  p.rum=R.rum;p.eko=r==='melodi'?-18:r==='stemme'?-22:-60;x.ord=ord;x.mål=mål[r]??R.l;s.auto0={...p};x.egne=lås(s.id,p,W.S.spor.find(y=>y.id===s.id).p);if(selv(s.id))x.ord=['du styrer selv, så intet er ændret'];else if(x.egne)ord.push(`${x.egne} af dine egne indstillinger er bevaret`)}
  /* anden lytning: niveauet sættes efter det, der kommer ud */
  const før={};await samtidig(har.filter(s=>I[s.id]),async s=>{const x=I[s.id];if(rørt(s.id,'vol')){s.auto0.vol=før[s.id]=W.S.spor.find(y=>y.id===s.id).p.vol;i++;return}frem('Sætter niveau på '+s.navn.toLowerCase(),i++/alt);før[s.id]=W.S.spor.find(y=>y.id===s.id).p.vol;const r=await lyt(s,{...s.p,vol:0,pan:0,rum:-60,eko:-60,key:0});const l=r?A.lufs(r):-99;s.p.vol=l<-90?-60:x.mål-l;x.l=l});
  /* højeste fader lander på -3, så der er plads til masteren */{const L=har.filter(s=>I[s.id]&&s.p.vol>-60&&!rørt(s.id,'vol')),h=Math.max(...L.map(s=>s.p.vol));if(L.length&&h>-3)L.forEach(s=>s.p.vol=Math.round((s.p.vol-h-3)*10)/10)}
@@ -177,7 +178,7 @@ A.master=async function(o={}){
  const navne=['Bund','Lav mellemtone','Nærvær','Luft'];ret.forEach((r,i)=>{if(Math.abs(r)>=.5)log.push(`${navne[i]} ${dB(r)}. Målt ${k1(Math.abs(er[i]-V[i]))} dB ${er[i]<V[i]?'under':'over'} målet`)});if(!log.length)log.push('Klangen lå rigtigt. Ingen eq nødvendig');
  /* kompressor: 1,5-2 dB på de høje steder */
  p.thr=Math.round(kl(a.p90-4.5,-40,-2));p.mk=.5;log.push(`Lim: 1,5:1 fra ${k1(p.thr,0)} dB, release ${p.rel} ms efter tempoet`);
- const valgt={...p},nE=lås('master',p,gl,['ind','loft']);if(nE)log.push(`${nE} af dine egne indstillinger på masteren er bevaret`);
+ const valgt={...p},nE=lås('master',p,gl,['ind','loft']);if(selv('master')){log.length=0;log.push('Du styrer selv masteren. Kun løftet ind i limiteren er sat, så styrken passer')}else if(nE)log.push(`${nE} af dine egne indstillinger på masteren er bevaret`);
  frem('Regner hele sangen',.3);const U=JSON.parse(JSON.stringify(S));U.master.til.lim=false;U.master.p.ind=0;if(!egne)vælg(U,unik);let før=await W.gengiv({S:U,hale:egne?2:0});await pause();const maal=u=>A.lufs(u,egne?null:sek,ps);let l0=maal(før);
  if(l0<-90)throw new Error('Der er ingen lyd at mastere.');if(mål.l-l0>12){/* svagt mix: løft før limiteren, ellers når den ikke op */p.mk=kl(p.mk+mål.l-l0-8,-12,18);U.master.p.mk=p.mk;før=await W.gengiv({S:U,hale:egne?2:0});l0=maal(før)}
  let ind=kl(mål.l-l0,-24,18),bedst=ind,u=null,I=0;for(let i=0;i<6;i++){frem('Rammer '+k1(mål.l)+' LUFS, runde '+(i+1),.7+i*.05);u=await W.limit(før,ind,mål.loft,p.limrel);I=maal(u);await pause();bedst=ind;if(Math.abs(I-mål.l)<.1||(ind>=18&&I<mål.l))break;ind=kl(ind+(mål.l-I)*1.15,-24,18)}
