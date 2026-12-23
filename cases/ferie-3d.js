@@ -189,12 +189,12 @@ const LAND=[];
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return g;})();mk(bg,S({roughness:.9,side:2}),BU,o=>{const s=.9+hash(o[0],o[2])*1.5;return[s,s*(.7+hash(o[2],7)*.7),0];});}
 
 /* ---------- vand ---------- */
-const SZ=440,HN=coarse?384:512;
+const SZ=620,HN=coarse?448:640;
 const hTex=(()=>{const d=new Uint16Array(HN*HN*4),f=THREE.DataUtils.toHalfFloat,sh=new Float32Array(HN*HN),lt=new Float32Array(HN*HN),px=SZ/HN;
  const blot=(A,x,z,r,k)=>{const cx=(x+SZ/2)/px,cz=(z+SZ/2)/px,R2=r/px;for(let j=Math.max(0,cz-R2|0);j<Math.min(HN,cz+R2+1);j++)for(let i=Math.max(0,cx-R2|0);i<Math.min(HN,cx+R2+1);i++){const q=Math.hypot(i-cx,j-cz)/R2;if(q<1)A[j*HN+i]+=k*(1-q)*(1-q);}};
  for(const v of VIL)if(v.k!=='s')for(let x=-5;x<=5;x+=1.2)for(let z=-6;z<=7;z+=1.2){const w=v.w(V(x,0,z));blot(sh,w.x-1.2,w.z+.4,2.2,.16);}
  for(const v of VIL)if(v.k!=='s'){const w=v.w(V(0,0,8));blot(lt,w.x,w.z,17,1);}for(const q of window.__lp)blot(lt,q[0],q[1],6,.35);
- for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){const x=(i+.5)*px-SZ/2,z=(j+.5)*px-SZ/2,h=H(x,z),k=(j*HN+i)*4;const co=sm(.52,.68,fbm(x*.055+20,z*.055))*sm(-1.3,-2.2,h);d[k]=f(h);d[k+1]=f(Math.min(1,sh[j*HN+i]));d[k+2]=f(co);d[k+3]=f(Math.min(1.2,lt[j*HN+i]));}
+ for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){const x=(i+.5)*px-SZ/2,z=(j+.5)*px-SZ/2,h=H(x,z),k=(j*HN+i)*4;const co=sm(.52,.68,fbm(x*.055+20,z*.055))*sm(-1.3,-2.2,h)*sm(-11,-5,h);d[k]=f(h);d[k+1]=f(Math.min(1,sh[j*HN+i]));d[k+2]=f(co);d[k+3]=f(Math.min(1.2,lt[j*HN+i]));}
  const x=new THREE.DataTexture(d,HN,HN,THREE.RGBAFormat,THREE.HalfFloatType);x.magFilter=x.minFilter=THREE.LinearFilter;x.needsUpdate=true;return x;})();
 const U0=0;Object.assign(U,{uT:U.uT,uH:{value:hTex},uN:{value:tN},uSun:{value:V(0,1,0)},uSunC:{value:new THREE.Color()},uZ:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uLit:{value:1},uNight:{value:0},uTint:{value:new THREE.Color(1,1,1)}});
 const sea=new THREE.Mesh(new THREE.RingGeometry(.01,3600,96,40).rotateX(-Math.PI/2),new THREE.ShaderMaterial({uniforms:U,transparent:true,
