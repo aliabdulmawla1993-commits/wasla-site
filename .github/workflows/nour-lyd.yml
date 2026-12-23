@@ -1,0 +1,22 @@
+name: Nour lyd
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['cases/nour-lyd/tekster.json']
+permissions:
+  contents: write
+jobs:
+  lyd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install edge-tts
+      - run: python -u tools/nour_lyd.py
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          rm -f cases/nour-lyd/*.tmp; git add cases/nour-lyd
+          git commit -qm "Nour: lyd" && git pull --rebase -q && git push
