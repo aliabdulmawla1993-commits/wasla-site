@@ -34,9 +34,9 @@ export function m(g,c,p=[0,0,0],r,s,o={}){const x=new T.Mesh(g,c.isMaterial?c:ma
 export function G(...c){const g=new T.Group();c.flat().forEach(x=>x&&g.add(x));return g}
 const at=(g,p,r=0,s=1)=>{g.position.set(...p);g.rotation.y=r;g.scale.setScalar(s);return g};
 const tick=(g,f)=>{g.userData.tick=f;return g};
-/* store tegnefilmsøjne, der blinker */
+/* dyr har ingen øjne: gruppen er tom, så rækkefølgen af figurens dele er uændret */
 env.eyes=[];
-export function eye(R,p){const k=Math.sign(p[2])||1,g=new T.Group(),w=m(sph(1,18),'#ffffff',[0,0,0],null,[1,1.12,.62],{e:'#ffffff',i:.35}),b=m(sph(1,14),'#17142e',[.26,-.02,.4*k],null,[.56,.68,.36],{nl:1}),h=m(sph(1,8),'#ffffff',[.4,.26,.66*k],null,.2,{e:1,nl:1});g.add(w,b,h);g.position.set(p[0],p[1],p[2]*1.04);g.scale.setScalar(R*2.35);g.userData.R=R*2.35;env.eyes.push(g);return g}
+export function eye(){return new T.Group()}
 export function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const lerp=(a,b,t)=>a+(b-a)*t,PI=Math.PI;
 /* bløde lys-sprites */
