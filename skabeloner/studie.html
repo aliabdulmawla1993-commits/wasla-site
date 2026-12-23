@@ -1,59 +1,252 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lydstudiet – mix og mastering i Valby · Skabelon fra Wasla</title>
-<meta name="description" content="Send dine spor, så mixer og masterer vi sangen til streaming, radio og vinyl. Du får to rettelser med i prisen.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Nord – et helt lydstudie på hjemmesiden · Skabelon fra Wasla</title>
+<meta name="description" content="Eksempel fra Wasla: en hjemmeside til et lydstudie, hvor man kan producere, mixe og mastere direkte på siden. Rigtig lyd, rigtige målinger, eksport til WAV.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/studie.html">
-<meta property="og:title" content="Lydstudiet – Mix og mastering, så din sang kan spilles overalt."><meta property="og:description" content="Send dine spor, så mixer og masterer vi sangen til streaming, radio og vinyl. Du får to rettelser med i prisen."><meta property="og:image" content="https://wasla.dk/media/px/4988128-1200.webp"><meta property="og:url" content="https://wasla.dk/skabeloner/studie.html">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ro.css?v=4">
-<link rel="stylesheet" href="../th.css?v=4">
-<link rel="stylesheet" href="../fx.css?v=5">
-<link rel="stylesheet" href="../deep.css?v=5">
-<style>:root{--bg:#0a0a0a;--tx:#f3f3f3;--ac:#c6ff3d;--ac-tx:#0a0a0a;--ac2:#7a7a7a;--hf:'Syne';--bf:'Inter';--mut:color-mix(in srgb,#f3f3f3 66%,#0a0a0a);--line:color-mix(in srgb,#f3f3f3 18%,#0a0a0a);--card:color-mix(in srgb,#fff 7%,#0a0a0a);--field:color-mix(in srgb,#fff 7%,#0a0a0a)}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lydstudiet – mix og mastering i Valby · Skabelon fra Wasla", "description": "Send dine spor, så mixer og masterer vi sangen til streaming, radio og vinyl. Du får to rettelser med i prisen.", "url": "https://wasla.dk/skabeloner/studie.html", "image": "https://wasla.dk/media/px/4988128-1200.webp", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/"}}</script>
+<meta property="og:title" content="Studio Nord – et helt lydstudie på hjemmesiden"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="studie/skrift/bc600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BC;src:url(studie/skrift/bc500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:BC;src:url(studie/skrift/bc600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:BB;src:url(studie/skrift/b400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:BB;src:url(studie/skrift/b600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Tus;src:url(studie/skrift/pm.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lak:#49605f;--lak2:#3d5251;--lak3:#567070;--dyb:#24312f;--ben:#e9e4d4;--mut:#b9c5bf;--rød:#b5382b;--okker:#d39a2d;--blå:#3b6f9c;--sort:#161b1a;--tape:#eee8d2}
+html{background:#121615;scroll-behavior:smooth}
+body{font:400 16px/1.55 BB,system-ui,sans-serif;color:var(--ben);background:#121615;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--okker);outline-offset:2px}
+/* døren */
+#dør{position:fixed;inset:0;z-index:100;background:#0b0e0d;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1.5s ease .1s,visibility 0s 1.7s}
+#dør.væk{opacity:0;visibility:hidden}
+#dør svg{width:74px;height:74px;margin-bottom:26px}
+#dør h1{font:600 clamp(46px,8.4vw,118px)/.92 BC,sans-serif;letter-spacing:-.01em}
+#dør p{color:#9fb0a9;max-width:31em;margin:22px auto 34px}
+#dør .ind{background:var(--ben);color:#14201d;border:0;border-radius:3px;padding:17px 34px;font-weight:600;font-size:18px}
+#dør .ind:hover{background:#fff}
+#dør .uden{display:block;margin:18px auto 0;background:none;border:0;color:#9fb0a9;text-decoration:underline;text-underline-offset:4px;padding:8px}
+/* rummet før og efter lyset tændes */
+.rum{transition:filter 1.6s ease .3s}
+.sluk .rum{filter:brightness(.18) saturate(.5)}
+.skilt{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:46px 28px 26px;max-width:1720px;margin:0 auto}
+.skilt h2{font:600 clamp(54px,8vw,124px)/.86 BC,sans-serif;letter-spacing:-.015em}
+.skilt p{max-width:27em;color:#b6c4be;font-size:18px}
+.skilt nav{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}.skilt nav a{color:var(--ben);text-underline-offset:4px}
+/* pulten */
+.pult{max-width:1720px;margin:0 auto;background:var(--lak);border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #7d9592,inset 0 -3px 0 #2c3c3b,0 40px 90px #000;position:relative;overflow:hidden}
+.pult:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pult>*{position:relative}
+.kant{height:26px;max-width:1720px;margin:0 auto;border-radius:0 0 12px 12px;background:linear-gradient(#7a4a2c,#5b351e 70%,#40240f);box-shadow:0 30px 50px #000a}
+.bro{display:grid;grid-template-columns:auto auto 1fr auto;gap:22px;align-items:center;padding:16px 20px;border-bottom:3px solid #324443;box-shadow:0 1px 0 #6b8482}
+.tr{display:flex;gap:7px}
+.tk{min-width:56px;height:50px;border:0;border-radius:4px;background:#e4dfcf;color:#1b2422;font:600 15px BC;letter-spacing:.02em;box-shadow:0 4px 0 #a49d88,0 6px 8px #0006;padding:0 12px;transition:transform .05s,box-shadow .05s}
+.tk:active,.tk.på{transform:translateY(3px);box-shadow:0 1px 0 #a49d88}
+.tk.rec{background:var(--rød);color:#fff;box-shadow:0 4px 0 #7a2219,0 6px 8px #0006}.tk.rec.på{background:#ff4b39}
+.tk.på:not(.rec){background:var(--okker)}
+.tæl{background:#101413;border-radius:4px;padding:7px 14px 5px;box-shadow:inset 0 2px 6px #000,0 1px 0 #6b8482;font:600 34px/1 BC;font-variant-numeric:tabular-nums;color:#f0c66a;min-width:168px;display:flex;justify-content:space-between;gap:14px}
+.tæl small{font:500 12px/1 BC;color:#8d8366;display:block;margin-top:3px}
+.felter{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:500 15px BC}
+.felter label{display:flex;gap:7px;align-items:center;color:var(--mut)}
+.felter input[type=number]{width:62px}.felter input,.felter select,.vælg{background:#2b3a39;border:1px solid #223130;border-radius:3px;padding:7px 8px;color:var(--ben);font:500 16px BC}
+.lille{background:#2b3a39;border:1px solid #223130;border-radius:3px;padding:8px 13px;font:500 15px BC;color:var(--ben)}
+.lille:hover{background:#1f2c2b}.lille.på{background:var(--okker);color:#1b1608;border-color:var(--okker)}
+.info{font:500 17px BC;color:var(--ben);text-align:right;min-width:260px}
+.dæk{padding:14px 20px 18px;border-bottom:3px solid #324443;box-shadow:0 1px 0 #6b8482}
+.dækhoved{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.dækhoved h3{font:600 20px BC;margin-right:6px}
+.dækhoved .plads{flex:1}
+canvas{display:block;width:100%}
+.papir{background:#e9e4d4;border-radius:3px;box-shadow:inset 0 0 0 1px #0003,0 2px 6px #0005;overflow-x:auto;overscroll-behavior-x:contain}
+#ark{height:330px;min-width:820px;touch-action:pan-x}
+.noder{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.navne{display:grid;grid-template-columns:86px 1fr}
+.navne .n{display:grid;font:500 14px BC;color:var(--ben)}.navne .n button{background:none;border:0;text-align:left;font:inherit;padding:0 6px 0 0;overflow:hidden;white-space:nowrap}
+.navne .n button:hover{color:var(--okker)}
+#tromme{height:228px;min-width:620px;touch-action:pan-x}#rulle{height:228px;min-width:620px;touch-action:pan-x}
+/* kanaler */
+.bord{display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.kanaler{display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#24312f #49605f}
+.k{flex:1 0 92px;width:92px;max-width:124px;border-right:2px solid #35494a;box-shadow:1px 0 0 #63807d;padding:10px 7px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative}
+.k.gr{background:#3f5454}.k.valgt{background:#526b6a}
+.sek{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px 2px;justify-items:center;padding-bottom:8px;border-bottom:1px solid #35494a}
+.sek>b{grid-column:1/-1;font:500 13px/1 BC;color:var(--mut);display:flex;justify-content:space-between;width:100%;align-items:center}
+.sek>b button{background:#2b3a39;border:0;border-radius:2px;width:26px;height:13px;position:relative;padding:0}.sek>b button:after{content:"";position:absolute;left:2px;top:2px;width:10px;height:9px;border-radius:1px;background:#6f7f7b;transition:left .1s}.sek>b button.på:after{left:14px;background:#f3cf73}
+.kn{width:34px;text-align:center;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.kn i{display:block;width:32px;height:32px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--hat,#d8d2c0) 0 9px,#2a2f2d 9.6px 100%);box-shadow:0 3px 5px #0008,0 0 0 1px #1a1f1e;position:relative;transform:rotate(var(--v,0deg))}
+.kn i:after{content:"";position:absolute;left:50%;top:1px;width:2.4px;height:14px;margin-left:-1.2px;background:#f5f1e4;border-radius:1px}
+.kn{min-width:0}.kn span{font:500 12px/1.1 BC;color:var(--ben);display:block;margin-top:4px;white-space:nowrap}
+.kn.greb i,.fd.greb s{filter:brightness(1.15)}
+.gr-led{grid-column:1/-1;display:flex;gap:2px;width:100%;flex-direction:row-reverse}.gr-led u{flex:1;height:5px;background:#26201c;border-radius:1px}.gr-led u.t{background:#e0672c}
+.ms{display:flex;gap:4px;width:100%}.ms button{flex:1;height:26px;border:0;border-radius:3px;background:#d8d2c0;color:#1b2422;font:600 13px BC;box-shadow:0 2px 0 #948d79}.ms button.på{transform:translateY(1px);box-shadow:none}.ms .m.på{background:var(--rød);color:#fff}.ms .s.på{background:#f0c23a}
+.fbane{display:grid;grid-template-columns:20px 34px 12px;gap:3px;height:244px;margin-top:auto;width:100%;justify-content:center}
+.sk{position:relative;font:500 11px/1 BC;color:var(--mut)}.sk i{position:absolute;right:0;font-style:normal;transform:translateY(-50%)}
+.fd{position:relative;cursor:ns-resize}.fd:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;border-radius:3px;background:#121716;box-shadow:inset 0 1px 3px #000,1px 0 0 #6b8482}
+.fd s{position:absolute;left:0;right:0;height:42px;margin-top:-21px;border-radius:3px;background:linear-gradient(#8b8778,#d9d4c4 12%,#c9c3b1 44%,#22211d 47% 53%,#c9c3b1 56%,#e4dfcf 88%,#7d7868);box-shadow:0 5px 7px #0009}
+.gr .fd s{background:linear-gradient(#6b2a20,#c14a3b 12%,#a93a2c 44%,#f3e9d8 47% 53%,#a93a2c 56%,#c95848 88%,#5c221a)}
+.flyv .fd s{transition:top 1.1s cubic-bezier(.3,.1,.2,1)}
+.mt{background:#0e1211;border-radius:2px;height:100%}
+.tape{width:100%;background:var(--tape);color:#1d1c18;font:12.5px/1.2 Tus,cursive;text-align:center;padding:7px 2px 6px;border:0;border-radius:1px;box-shadow:0 1px 2px #0006;transform:rotate(-.6deg);overflow:hidden;white-space:nowrap;min-height:29px}
+.k:nth-child(3n) .tape{transform:rotate(.7deg)}
+.mst{height:100%;border-left:3px solid #324443;padding:12px 18px 14px;background:#33474680;display:flex;flex-direction:column;gap:12px}
+.mst h3{font:600 20px BC;display:flex;justify-content:space-between;align-items:center}
+.mst .rk{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.mst .rk>b{width:100%;font:500 14px/1 BC;color:var(--mut);display:flex;gap:10px;align-items:center}
+.mst .rk>b button{background:#1f2c2b;border:0;border-radius:2px;width:26px;height:13px;position:relative}.mst .rk>b button:after{content:"";position:absolute;left:2px;top:2px;width:10px;height:9px;background:#6f7f7b;border-radius:1px}.mst .rk>b button.på:after{left:14px;background:#f3cf73}
+.mst .kn{width:52px}.mst .kn i{width:40px;height:40px;background:radial-gradient(circle,var(--hat,#d8d2c0) 0 12px,#2a2f2d 12.6px)}.mst .kn i:after{height:16px}.mst .kn span{white-space:normal}
+.vind{background:#0e1211;border-radius:4px;box-shadow:inset 0 2px 8px #000}
+#spek{height:150px}
+.tal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#0e1211;border-radius:4px;overflow:hidden}
+.tal div{padding:9px 10px 7px;background:#151b1a}.tal b{display:block;font:600 27px/1 BC;color:#f0c66a;font-variant-numeric:tabular-nums}.tal span{font:500 13px BC;color:#9aa8a2}
+.tal .over b{color:#ff6b57}
+.ab{display:flex;gap:6px}.ab button{flex:1}
+dialog{border:0;border-radius:6px;padding:28px;max-width:460px;width:calc(100% - 32px);margin:auto;background:var(--tape);color:#1d2422;box-shadow:0 40px 90px #000}dialog::backdrop{background:#000a}
+dialog h3{font:600 32px/1 BC;margin-bottom:14px}dialog label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}dialog select,dialog input,dialog textarea,.form input,.form select,.form textarea{width:100%;background:#fff;color:#1d2422;border:1px solid #b9b29b;border-radius:3px;padding:11px;font:400 16px BB}
+.stor{background:var(--dyb);color:var(--ben);border:0;border-radius:3px;padding:14px 22px;font-weight:600;margin-top:18px}.stor:hover{background:#101a18}dialog .luk{background:none;color:#1d2422;text-decoration:underline;margin-left:8px}
+.stat{margin-top:14px;min-height:1.5em;font-size:15px}
+.besked{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--tape);color:#1d2422;padding:14px 20px;border-radius:4px;z-index:60;transition:transform .3s;max-width:calc(100% - 32px);box-shadow:0 14px 40px #000a}.besked.på{transform:translate(-50%,0)}
+.slip{position:fixed;inset:14px;border:3px dashed var(--okker);background:#121615e8;z-index:70;display:none;place-items:center;font:600 clamp(30px,5vw,64px) BC;text-align:center}.slip.på{display:grid}
+/* resten af siden */
+.efter{max-width:1240px;margin:0 auto;padding:110px 28px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.efter h2{font:600 clamp(40px,5vw,68px)/.95 BC;margin-bottom:22px}.efter p{color:#b6c4be;max-width:32em}
+.pris{list-style:none;margin-top:28px;border-top:1px solid #33433f}.pris li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #33433f;font-size:18px}.pris b{font:600 22px BC;white-space:nowrap}
+.form{background:var(--tape);color:#1d2422;padding:28px;border-radius:4px}.form label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}.form p{color:#4a534f;font-size:14px;margin-top:12px}.form label.hk{display:flex;gap:9px;font-weight:400;font-size:15px}.form label.hk input{width:auto}
+footer{border-top:1px solid #263230;padding:28px;max-width:1720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8fa099;font-size:14px}footer a{color:var(--ben)}
+@media(max-width:1100px){.bord{grid-template-columns:minmax(0,1fr)}.bro{grid-template-columns:1fr 1fr}.info{text-align:left;min-width:0}.noder{grid-template-columns:1fr}.efter{grid-template-columns:1fr;gap:50px;padding-top:70px}.skilt{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){.bro{grid-template-columns:1fr;gap:12px;padding:12px}.dæk{padding:12px}.skilt{padding:30px 16px 20px}.pult{border-radius:0}.tk{flex:1;min-width:0;padding:0 6px}.tr,.tæl{width:100%}.navne{grid-template-columns:70px 1fr}.mst{border-left:0;border-top:3px solid #324443}.info{height:26px;overflow:hidden}.efter{padding-left:16px;padding-right:16px}.k{flex-basis:88px}}
+@media(prefers-reduced-motion:reduce){.rum,#dør,.flyv .fd s{transition:none}}
+</style>
 </head>
-<body class="t-dark">
-<div class="exbar" role="note"><span><b>Eksempel fra Wasla.</b> Din side bygges med dine egne data.</span><a href="https://wasla.dk/#kontakt">Få din egen side →</a></div>
-<div class="prog" aria-hidden="true"></div><header class="top"><div class="wrap"><a class="brand" href="#">Lydstudiet</a><nav class="menu" aria-label="Menu"><a href="#priser">Priser</a><a href="#om">Om os</a><a href="#kontakt">Send din sang</a></nav><span class="tel" title="Eksempelnummer">12 34 56 78</span></div></header>
+<body data-studie="A" class="sluk">
+<div id="dør"><div>
+ <svg viewBox="0 0 64 64" fill="none" stroke="#e9e4d4" stroke-width="2.4" aria-hidden="true"><path d="M10 40v-8a22 22 0 0 1 44 0v8"/><rect x="7" y="37" width="11" height="19" rx="2"/><rect x="46" y="37" width="11" height="19" rx="2"/></svg>
+ <h1>Tag høretelefoner på.</h1>
+ <p>Bag døren står en pult, der virker. Sangen ligger klar på sporene, og alt kan flyttes.</p>
+ <button class="ind" type="button" id="ind">Tænd pulten</button>
+ <button class="uden" type="button" id="uden">Fortsæt uden lyd</button>
+</div></div>
+
+<div class="rum">
+<header class="skilt"><div><h2>Studio Nord</h2></div><div><p>Producer, mix og master din sang her på siden. Når du vil have ører, der har gjort det i tyve år, sender du den videre til os.</p><nav aria-label="Menu"><a href="#pult">Pulten</a><a href="#priser">Priser</a><a href="#send">Send din sang</a></nav></div></header>
+
 <main>
-<section class="hero hx-dark"><div class="glow"></div><div class="wrap"><div class="txt"><div class="kick">Mix og mastering · Valby</div><h1>Mix og mastering, så din sang kan spilles overalt.</h1><p class="lead">Send dine spor, så mixer og masterer vi sangen til streaming, radio og vinyl. Du får to rettelser med i prisen.</p><div class="act"><a class="btn" href="#kontakt">Send din sang</a><a class="link" href="#priser">Se priser</a></div></div><div class="photo"><img srcset="/media/px/4988128-600.webp 600w, /media/px/4988128-700.webp 700w, /media/px/4988128-900.webp 900w, /media/px/4988128-1200.webp 1200w, /media/px/4988128-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/4988128-1400.webp" alt="Mix og mastering hos Lydstudiet" width="1400" height="1400" fetchpriority="high"></div></div></section><div class="wrap"><div class="facts" style="margin-top:0"><div><b>Svar på 24 timer</b><span>Hverdage</span></div><div><b>2 rettelser</b><span>Med i prisen</span></div><div><b>Klar til Spotify</b><span>Og vinyl</span></div></div></div>
+<section class="pult" id="pult" aria-label="Lydstudie">
+ <div class="bro">
+  <div class="tr"><button class="tk" type="button" id="hjem" aria-label="Til start">|◀</button><button class="tk" type="button" id="spil" aria-label="Afspil eller stop">Spil</button><button class="tk rec" type="button" id="rec">Optag</button><button class="tk" type="button" id="løkke" aria-pressed="false">Løkke</button></div>
+  <div class="tæl"><div><span id="takt">1.1</span><small>takt</small></div><div><span id="tid">0:00,0</span><small>tid</small></div></div>
+  <div class="felter"><label>Tempo <input type="number" id="bpm" min="50" max="200" step="1"></label><label>Swing <input type="number" id="swing" min="50" max="72" step="1"> %</label><button class="lille" type="button" id="klik" aria-pressed="false">Klik</button><button class="lille" type="button" id="fort">Fortryd</button><button class="lille" type="button" id="igen">Gentag</button><label class="lille" style="cursor:pointer">Hent egne spor<input type="file" id="fil" accept="audio/*,.wav,.aif,.aiff,.flac" multiple hidden></label><button class="lille" type="button" id="eks">Eksportér</button><button class="lille" type="button" id="forfra">Start forfra</button></div>
+  <div class="info" id="info" aria-live="off">Dobbelttryk nulstiller en knap</div>
+ </div>
+ <div class="dæk">
+  <div class="dækhoved"><h3>Sangen</h3><button class="lille på" type="button" data-ark="klip">Klip</button><button class="lille" type="button" data-ark="auto">Niveau over tid</button><span class="plads"></span><button class="lille" type="button" id="plusdel">Tilføj del</button><button class="lille" type="button" id="minusdel">Fjern sidste del</button></div>
+  <div class="papir"><canvas id="ark" aria-label="Sangens opbygning. Tryk øverst for at vælge del, tryk i et felt for at slå sporet til eller fra."></canvas></div>
+ </div>
+ <div class="dæk">
+  <div class="dækhoved"><h3>Noder i del</h3><span id="dele" style="display:flex;gap:6px"></span><span class="plads"></span><label class="felter">Rulle <select id="tsp"></select></label><label class="felter">Lyd <select id="tlyd"></select></label></div>
+  <div class="noder"><div class="navne"><div class="n" id="tnavne"></div><div class="papir"><canvas id="tromme" aria-label="Trommer. Tryk for slag, træk op og ned for anslag."></canvas></div></div><div class="papir"><canvas id="rulle" aria-label="Noder. Tryk for at sætte, træk for at flytte, tryk igen for at slette."></canvas></div></div>
+ </div>
+ <div class="bord"><div class="kanaler" id="kanaler"></div><div id="mst"></div></div>
+</section>
+<div class="kant"></div>
 
-<section class="sec" id="priser"><div class="wrap">
-<div class="head fade"><h2 data-n="01">Priser</h2><p>Priserne er inkl. moms.</p></div>
-<div class="list fade"><div class="grp">Priser pr. sang</div><div class="row" data-n="Mastering" data-p="495" data-g="Priser pr. sang"><b>Mastering</b><span class="p">495 kr.</span><span class="d">Stereo-fil</span></div><div class="row" data-n="Mix og mastering" data-p="1995" data-g="Priser pr. sang"><b>Mix og mastering</b><span class="p">1.995 kr.</span><span class="d">Op til 40 spor</span></div><div class="row" data-n="Stem-mastering" data-p="895" data-g="Priser pr. sang"><b>Stem-mastering</b><span class="p">895 kr.</span><span class="d">Op til 8 stems</span></div></div>
-</div></section>
-
-<section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
-<div class="bt bt-a photo zoom"><img src="/media/px/4988139-1400.webp" alt="" loading="lazy" width="1400" height="933"></div>
-<div class="bt bt-q"><span class="qm">“</span><p>Kontrolrummet er akustisk reguleret og målt.</p><b>– Marcus, lydtekniker</b></div>
-<div class="bt bt-s"><b class="cnt">Svar på 24 timer</b><span>Hverdage</span></div>
-<div class="bt bt-c photo zoom"><img src="/media/px/7087608-900.webp" alt="" loading="lazy" width="900" height="1125"></div>
-<div class="bt bt-t"><span>Klar til Spotify · Og vinyl</span><a class="btn" href="#kontakt">Send din sang →</a></div>
-</div></div></section>
-<section class="dsec"><div class="wrap"><div class="head fade"><h2>Mød os</h2><p>Små virksomheder vælges for menneskene. Her er dem, du møder, når du kommer.</p></div><div class="dteam fade"><div><i>L</i><span><b>Lukas</b><span>Mix og mastering</span></span></div><div><i>N</i><span><b>Nadia</b><span>Producer</span></span></div></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Få et tilbud og send filer</h2><p>Vælg ydelse og antal numre. Filerne bliver på din enhed i demoen.</p></div><div class="fade"><form class="dgrid2 dcardx" id="dstudio"><div class="dform"><label>Ydelse</label><div class="dchips"><label><input type="radio" name="dst" data-p="495"><span>Mastering</span></label><label><input type="radio" name="dst" data-p="1995" checked><span>Mix og mastering</span></label><label><input type="radio" name="dst" data-p="895"><span>Stem-mastering</span></label></div><label for="dsn">Antal numre</label><input id="dsn" type="number" min="1" max="20" value="3"><label class="dcheck"><input type="checkbox" id="dsx"> Ekspres – klar på 48 timer (+30 %)</label><label for="dsf">Filer (WAV/AIFF)</label><input id="dsf" type="file" multiple accept=".wav,.aif,.aiff,audio/*"><ul id="dsfl"></ul></div><div><p class="dres" id="dsr"></p><button class="btn" type="submit">Send forespørgsel</button><p class="dnote">Demo – filerne uploades ikke.</p></div></form></div></div></section><section class="dsec"><div class="wrap"><div class="head fade"><h2>Sådan foregår det</h2></div><div class="dstepsl fade"><div><b>Skriv eller ring</b><p>Fortæl kort, hvad du har brug for.</p></div><div><b>Få et tilbud</b><p>Med fast pris inden for én hverdag.</p></div><div><b>Vi går i gang</b><p>Du ved hele tiden, hvor opgaven er.</p></div></div></div></section>
-<section class="sec" id="om"><div class="wrap about fade">
-<div><h2 style="margin-bottom:22px" data-n="02">Om os</h2><p class="note">Jeg har mixet for danske kunstnere i 15 år. Jeg lytter først til, hvad du vil have sangen til at føles som, og så arbejder vi derfra.</p><p class="sig">– Marcus, lydtekniker</p></div>
-<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>10–18</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Eksempelvej 1, 2500 Valby<br><span title="Eksempelnummer">12 34 56 78</span></p></div>
-</div></section>
-
-<section class="sec" id="kontakt"><div class="wrap action fade"><div><h2 data-n="03">Send din sang</h2><p class="mut mt">Skriv et par linjer, så ringer vi dig op inden for én hverdag.</p><p class="mut">Eller ring direkte på <span title="Eksempelnummer">12 34 56 78</span>.</p></div>
-<div class="card"><form id="contactform"><label for="cname">Navn</label><input id="cname" required autocomplete="name"><label for="cphone">Telefon</label><input id="cphone" type="tel" required autocomplete="tel"><label for="cmsg">Link til dine filer og hvad du ønsker</label><textarea id="cmsg" rows="4"></textarea><button class="btn mt" type="submit" style="width:100%">Send</button></form><div class="done" id="cdone" role="status"></div></div></div></section>
-<section class="dsec"><div class="wrap dgrid2"><div class="fade"><h2>Spørgsmål og svar</h2><p class="mut mt">De spørgsmål, kunderne oftest stiller – besvaret før de ringer.</p><div class="dstatus"><button type="button" id="dstat" aria-expanded="false" aria-controls="dstatp">ⓘ Hvad virker i denne demo?</button><ul id="dstatp" hidden><li class="ok">Beregner og formular</li><li class="int">Henvendelsen sendes til jeres mail og CRM</li><li class="int">Alt er fiktivt: navne, priser og tider</li></ul></div></div><div class="dfaq fade"><button type="button" aria-expanded="false">Hvilke filer skal jeg sende?</button><div hidden>WAV eller AIFF i 24 bit uden limiter på master-kanalen.</div><button type="button" aria-expanded="false">Hvor mange rettelser er inkluderet?</button><div hidden>To runder rettelser er med i prisen.</div><button type="button" aria-expanded="false">Hvor hurtigt er det klar?</button><div hidden>Normalt inden for 5 hverdage. Ekspres koster ekstra.</div><button type="button" aria-expanded="false">Kan jeg sidde med i studiet?</button><div hidden>Ja, book en session, så hører vi det igennem sammen.</div></div></div></section>
+<section class="efter"><div id="priser"><h2>Når du vil have os på den</h2><p>Vi arbejder på den samme pult, bare med rigtige rum, bånd og højttalere omkring. Du hører en prøve på din egen sang, før du betaler.</p>
+<ul class="pris"><li>Mastering af én sang <b>fra 1.495 kr.</b></li><li>Ep, op til 6 sange <b>fra 6.995 kr.</b></li><li>Album <b>fra 11.995 kr.</b></li><li>Mix og master, pr. sang <b>fra 4.995 kr.</b></li><li>Vinylmaster, pr. side <b>fra 995 kr.</b></li></ul><p style="margin-top:14px;font-size:14px">Priserne er eksempler og ekskl. moms.</p></div>
+<form class="form" id="send"><h2 style="color:#1d2422">Send din sang</h2><label for="fn">Navn</label><input id="fn" required autocomplete="name"><label for="fm">Mail</label><input id="fm" type="email" required autocomplete="email"><label for="fh">Hvad skal vi lave?</label><select id="fh"><option>Mastering</option><option>Mix og master</option><option>Ep eller album</option><option>Vinyl</option></select><label for="ft">Link til filer, og hvad du hører for dig</label><textarea id="ft" rows="4"></textarea><label class="hk"><input type="checkbox" id="fk" checked> Tag mine indstillinger fra pulten med</label><button class="stor" type="submit">Send</button><p id="fs">Eksempel: der bliver ikke sendt noget herfra.</p></form></section>
 </main>
-<footer class="foot"><div class="wrap"><div><b>Lydstudiet</b><span class="mut">Mix og mastering<br>Eksempelvej 1, 2500 Valby</span></div><div><b>Kontakt</b><span title="Eksempelnummer">12 34 56 78</span></div><div><b>Åbent</b><span class="mut">Man–fre 10–18</span></div>
-<div class="mega" aria-hidden="true">Lydstudiet</div><p class="fine">Lydstudiet er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+<footer><span>Studio Nord er et opdigtet studie og et eksempel fra Wasla. Musik og lyde er lavet til siden.</span><span><a href="studie-2.html">Se det andet studie</a> · <a href="https://wasla.dk/#kontakt">Få sådan en side</a></span></footer>
+</div>
 
-<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
-<script>window.D={"open": [10, 18]};window.W={"mode": "contact", "cta": "Send din sang", "name": "Lydstudiet", "addr": "Eksempelvej 1, 2500 Valby"}</script>
-<script src="../ro.js" defer></script>
-<script src="../deep.js?v=3" defer></script>
-<script src="../fx.js?v=3" defer></script>
-<script src="../fx3.js?v=1" defer></script>
-<script src="../fxamb.js?v=1" data-amb="eq" defer></script>
-<script src="../fxpx.js?v=1" data-px="main img:not([fetchpriority])" data-dust=".btn, .dways a" defer></script>
-<script src="/mikro.js?v=1" data-m="trace" defer></script>
+<dialog id="eksd"><h3>Eksportér</h3><label for="eh">Hvad</label><select id="eh"><option value="master">Færdig master (stereo)</option><option value="spor">Alle spor hver for sig (zip)</option></select><label for="es">Samplerate</label><select id="es"><option value="48000">48 kHz</option><option value="44100">44,1 kHz</option><option value="96000">96 kHz</option></select><label for="eb">Opløsning</label><select id="eb"><option value="24">24 bit</option><option value="16">16 bit med dither</option><option value="32">32 bit float</option></select><button class="stor" type="button" id="ek">Lav filen</button><button class="stor luk" type="button" id="el">Luk</button><div class="stat" id="est" role="status"></div></dialog>
+<div class="besked" id="besked" role="status"></div><div class="slip" id="slip">Slip dine spor her</div>
+<script src="studie/motor.js"></script><script src="studie/flader.js"></script><script src="studie/sange.js"></script>
+<script>
+'use strict';
+const W=Studie,F=Flade,$=i=>document.getElementById(i);W.S=W.gemt()||W.sangA();
+W.S.spor=W.S.spor.filter(s=>s.type!=='lyd');
+let del='B',ark='klip',tone='tangent',valgt=null,tænder=[];F.info($('info'));
+const FARVE={trommer:'#a8412f',musik:'#2f5f86',stemme:'#8a6a1c'};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+function knap(id,k,navn,hat){const e=el('div','kn');e.innerHTML='<i></i><span></span>';e.lastChild.textContent=navn;e.firstChild.style.setProperty('--hat',hat);F.træk(e,id,k,{tegn:n=>e.firstChild.style.setProperty('--v',(-140+n*280)+'deg')});return e}
+function sek(id,navn,mod,ks,hat){const s=el('div','sek'),b=el('b','',navn);if(mod){const d=W.find(id),t=el('button',d.til[mod]?'på':'');t.type='button';t.setAttribute('aria-label',navn+' til eller fra');t.onclick=()=>{d.til[mod]=!d.til[mod];t.classList.toggle('på',d.til[mod]);W.omkobl(id)};b.append(t)}s.append(b);ks.forEach(([k,n])=>s.append(knap(id,k,n,hat)));return s}
+const HAT={ben:'#d8d2c0',rød:'#b5382b',blå:'#4b82b3',okker:'#d39a2d',grå:'#83918c',grøn:'#5d8a55'};
+let strips={};
+function byg(){const K=$('kanaler'),sx=K.scrollLeft;K.textContent='';strips={};[...W.S.spor,...W.S.grupper].forEach(s=>{const gr=s.type==='gruppe',k=el('div','k'+(gr?' gr':''));
+ const t=el('button','tape');t.type='button';t.textContent=s.navn;t.title='Tryk for at vælge sporet';t.onclick=()=>{if(s.type==='tone'){tone=s.id;valgSpor()}if(s.type==='lyd'&&confirm('Slet sporet '+s.navn+'?'))W.slet(s.id)};k.append(t);
+ const si=sek(s.id,'Ind','',[['trim','Styrke'],['hpf','Lavt snit']],HAT.rød),fa=el('button',s.p.fase?'på':'');fa.type='button';fa.title='Vend fasen';fa.setAttribute('aria-label','Vend fasen på '+s.navn);fa.onclick=()=>{s.p.fase=s.p.fase?0:1;fa.classList.toggle('på',!!s.p.fase);W.opd(s.id)};si.firstChild.textContent='Ind / fase';si.firstChild.append(fa);k.append(si);
+ k.append(sek(s.id,'Eq','eq',[['hi','Top'],['hiF','Hz'],['m2','Høj mid'],['m2F','Hz'],['m1','Lav mid'],['m1F','Hz'],['lo','Bund'],['loF','Hz']],HAT.blå));
+ const c=sek(s.id,'Kompressor','komp',[['thr','Tærskel'],['ratio','Forhold'],['att','Attack'],['rel','Release'],['mk','Løft'],['drev','Mætning']],HAT.okker);const led=el('div','gr-led','<u></u>'.repeat(9));c.append(led);if(!gr&&s.id!=='stor'){const b=el('b','','Styres af stortromme'),x=el('button',s.p.key?'på':'');x.type='button';x.setAttribute('aria-label','Lad stortrommen styre kompressoren');x.onclick=()=>{s.p.key=s.p.key?0:1;x.classList.toggle('på',!!s.p.key);W.opd(s.id)};b.append(x);c.append(b)}k.append(c);
+ k.append(sek(s.id,'Send og pan','',[['rum','Rum'],['eko','Ekko'],['pan','Pan']],HAT.grå));
+ const ms=el('div','ms'),m=el('button','m'+(s.mute?' på':''),'Mute'),so=el('button','s'+(s.solo?' på':''),'Solo');m.type=so.type='button';m.onclick=()=>{s.mute=!s.mute;m.classList.toggle('på',s.mute);W.graf.lydhør();W.gem()};so.onclick=()=>{s.solo=!s.solo;so.classList.toggle('på',s.solo);W.graf.lydhør();W.gem()};ms.append(m);if(!gr)ms.append(so);k.append(ms);
+ const fb=el('div','fbane'),sk=el('div','sk');[10,5,0,-5,-10,-20,-30,-60].forEach(v=>{const i=el('i','',v===-60?'∞':Math.abs(v));i.style.top=(1-F.volPos(v,10))*100+'%';sk.append(i)});const fd=el('div','fd','<s></s>'),mt=el('canvas','mt');fb.append(sk,fd,mt);k.append(fb);F.træk(fd,s.id,'vol',{lod:true,vej:()=>fd.clientHeight,tegn:n=>fd.firstChild.style.top=(1-n)*100+'%'});
+ K.append(k);strips[s.id]={mt,led:[...led.children],top:0,hold:0,t:0}});$('mst').replaceChildren(master());K.scrollLeft=sx}
+function rk(navn,mod,ks,hat){const r=el('div','rk'),b=el('b','',navn);if(mod){const d=W.S.master,t=el('button',d.til[mod]?'på':'');t.type='button';t.setAttribute('aria-label',navn+' til eller fra');t.onclick=()=>{d.til[mod]=!d.til[mod];t.classList.toggle('på',d.til[mod]);W.omkobl('master')};b.prepend(t)}r.append(b);ks.forEach(([k,n])=>r.append(knap('master',k,n,hat)));return r}
+function master(){const m=el('div','mst');const h=el('h3','','<span>Master</span>'),ab=el('div','ab');const a=el('button','lille','Rå mix'),b=el('button','lille på','Master');a.type=b.type='button';a.title='Rå mix i samme lydstyrke som masteren';const sæt=r=>{W.ab(r);a.classList.toggle('på',r);b.classList.toggle('på',!r)};a.onclick=()=>sæt(true);b.onclick=()=>sæt(false);ab.append(a,b);h.append(ab);m.append(h);
+ const v=el('div','vind','<canvas id="spek"></canvas>');m.append(v);m.append(el('div','tal','<div id="dI"><b>–</b><span>LUFS samlet</span></div><div id="dS"><b>–</b><span>LUFS 3 sek.</span></div><div id="dT"><b>–</b><span>true peak</span></div><div id="dG"><b>–</b><span>limiter</span></div><div id="dM"><b>–</b><span>LUFS nu</span></div><div id="dL"><b>–</b><span>LRA</span></div><div id="dK"><b>–</b><span>korrelation</span></div><div id="dC"><b>–</b><span>kompressor</span></div>'));
+ const ly=el('div','ab');[['stereo','Stereo'],['mono','Mono'],['side','Kun side']].forEach(([k,n])=>{const b=el('button','lille'+((W.lytter||'stereo')===k?' på':''),n);b.type='button';b.onclick=()=>{if(!W.lyt)return;W.lyt(k);[...ly.children].forEach(x=>x.classList.toggle('på',x===b))};ly.append(b)});m.append(ly);const nul=el('button','lille','Nulstil måling');nul.type='button';nul.onclick=()=>W.graf.M.maaler.port.postMessage('nul');
+ m.append(rk('Eq','eq',[['hpf','Lavt snit'],['lo','Bund'],['loF','Hz'],['m1','Lav mid'],['m1F','Hz'],['m2','Høj mid'],['m2F','Hz'],['hi','Top'],['hiF','Hz']],HAT.blå),rk('Kompressor','komp',[['thr','Tærskel'],['ratio','Forhold'],['att','Attack'],['rel','Release'],['sc','Detektor snit'],['mk','Løft']],HAT.okker),rk('Bånd og bredde','drev',[['drev','Mætning'],['bredde','Bredde']],HAT.grøn),rk('Limiter','lim',[['ind','Løft'],['loft','Loft'],['limrel','Release']],HAT.rød));
+ const r=el('div','rk');r.append(el('b','','Rum og ekko'));const R=W.S.rum;const lab=(t,x)=>{const l=el('label','felter',t+' ');l.append(x);r.append(l)};const s1=el('select');[[.7,'Lille rum'],[1.2,'Stue'],[1.7,'Sal'],[2.4,'Hal'],[3.6,'Kirke']].forEach(([v,n])=>s1.append(new Option(n,v,false,R.tid===v)));s1.onchange=()=>{R.tid=+s1.value;W.graf.sætRum();W.gem()};lab('Rum',s1);const s2=el('select');[[.5,'1/8'],[.75,'1/8 punkteret'],[1,'1/4'],[.25,'1/16']].forEach(([v,n])=>s2.append(new Option(n,v,false,R.eko===v)));s2.onchange=()=>{R.eko=+s2.value;W.graf.sætRum();W.gem()};lab('Ekko',s2);r.append(nul);m.append(r);return m}
+
+/* sangens ark */
+const arkCv=$('ark'),NV=96,TOP=30;
+function tegnArk(){const [g,w,h]=F.lærred(arkCv),S=W.S,n=S.sang.length,cw=(w-NV)/n,rh=(h-TOP)/S.spor.length,p=W.pos();g.fillStyle='#e9e4d4';g.fillRect(0,0,w,h);
+ S.sang.forEach((b,i)=>{const x=NV+i*cw;g.fillStyle=i===p.plads?'#d39a2d':(i%2?'#d9d3bf':'#cfc8b2');g.fillRect(x,0,cw-1,TOP-2);g.fillStyle='#1d2422';g.font='600 17px BC';g.fillText(b,x+7,20);g.font='500 12px BC';g.fillStyle='#5c5a4c';if(cw>42)g.fillText(i*2+1,x+cw-20,19)});
+ S.spor.forEach((s,j)=>{const y=TOP+j*rh;g.strokeStyle='#c4bda6';g.beginPath();g.moveTo(0,y+.5);g.lineTo(w,y+.5);g.stroke();g.fillStyle='#1d2422';g.font='500 '+Math.min(15,rh*.62)+'px BC';g.fillText(s.navn,8,y+rh*.68);const f=FARVE[s.gruppe];
+  if(s.type==='lyd')(s.klipLyd||[]).forEach(k=>{const b=W.lyde[k.buf];if(!b)return;const px=(w-NV)/W.sangSek(),x=NV+k.start*px,bw=k.len*px;g.fillStyle='#8a6a1c33';g.fillRect(x,y+2,bw,rh-4);const N=Math.max(20,Math.min(900,Math.round(bw/2))),t=F.bølge(b,N);g.fillStyle=f;for(let i=0;i<N;i++){const a=Math.max(.5,t[i]*(rh-6)/2);g.fillRect(x+i/N*bw,y+rh/2-a,Math.max(1,bw/N*.7),a*2)}});
+  else S.sang.forEach((b,i)=>{const m=(S.mønstre[b]||{})[s.id];if(!m||!(s.type==='tromme'?m.some(v=>v):m.length))return;const x=NV+i*cw,fra=s.klip[i]===0;g.globalAlpha=fra?.18:1;g.fillStyle=f+'2e';g.fillRect(x,y+2,cw-2,rh-4);g.fillStyle=f;const st=(cw-6)/32;if(s.type==='tromme')m.forEach((v,q)=>{if(v)g.fillRect(x+3+q*st,y+rh-4-v*(rh-9),Math.max(1.2,st*.6),v*(rh-9))});else{const ns=m.map(n=>n[1]),a=Math.min(...ns),z=Math.max(...ns)-a+1;m.forEach(n=>g.fillRect(x+3+n[0]*st,y+4+(1-(n[1]-a+1)/z)*(rh-10),Math.max(2,n[2]*st-1),Math.max(1.6,(rh-10)/z)))}g.globalAlpha=1});
+  if(ark==='auto'){g.strokeStyle='#1d2422';g.lineWidth=2;g.beginPath();S.sang.forEach((_,i)=>{const v=s.auto[i]??0,yy=y+4+(1-(v+18)/24)*(rh-8);g.lineTo(NV+i*cw,yy);g.lineTo(NV+(i+1)*cw,yy)});g.stroke();g.lineWidth=1}});
+ if(W.sløjfe){g.fillStyle='#a8412f';g.fillRect(NV+W.sløjfe[0]*cw,TOP-5,(W.sløjfe[1]-W.sløjfe[0]+1)*cw-1,4)}
+ const x=NV+(p.plads+p.trin/32)*cw;g.fillStyle='#b5382b';g.fillRect(x,0,2,h)}
+let ag=null;const ap=e=>{const r=arkCv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,S=W.S,cw=(r.width-NV)/S.sang.length,rh=(r.height-TOP)/S.spor.length;return {i:Math.floor((x-NV)/cw),j:Math.floor((y-TOP)/rh),x,y,s:S.spor[Math.floor((y-TOP)/rh)],px:(r.width-NV)/W.sangSek()}};
+arkCv.addEventListener('pointerdown',e=>{const p=ap(e),S=W.S;ag={...p,y0:e.clientY,x0:e.clientX};if(p.i>=0&&p.y<TOP){if(W.pos().plads===p.i&&!W.spiller){const N=Object.keys(S.mønstre).sort();S.sang[p.i]=N[(N.indexOf(S.sang[p.i])+1)%N.length];W.gem()}else{W.spiller?W.spil(p.i):W.pladsNu=p.i}if(S.mønstre[S.sang[p.i]]){del=S.sang[p.i];tegnDele()}ag=null}
+ else if(p.s&&p.i<0){if(p.s.type==='tone'){tone=p.s.id;valgSpor()}ag=null}else if(p.s&&ark==='auto'){ag.v=p.s.auto[p.i]??0;arkCv.setPointerCapture(e.pointerId)}else if(p.s&&p.s.type==='lyd'){const t=(p.x-NV)/p.px;ag.k=(p.s.klipLyd||[]).find(k=>t>=k.start&&t<=k.start+k.len);if(ag.k){ag.st=ag.k.start;arkCv.setPointerCapture(e.pointerId)}}});
+arkCv.addEventListener('pointermove',e=>{if(!ag)return;if(ag.v!==undefined){ag.s.auto[ag.i]=Math.max(-18,Math.min(6,ag.v+(ag.y0-e.clientY)/4));$('info').textContent=ag.s.navn+' · takt '+(ag.i*2+1)+'  '+F.d1(ag.s.auto[ag.i])}if(ag.k)ag.k.start=Math.max(0,ag.st+(e.clientX-ag.x0)/ag.px)});
+addEventListener('pointerup',e=>{if(!ag)return;if(ag.v===undefined&&!ag.k&&ag.s&&ag.s.type!=='lyd'&&ark==='klip'&&Math.abs(e.clientX-ag.x0)<6){ag.s.klip[ag.i]=ag.s.klip[ag.i]===0?1:0}W.gem();ag=null});
+document.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>{ark=b.dataset.ark;document.querySelectorAll('[data-ark]').forEach(x=>x.classList.toggle('på',x===b))});
+$('plusdel').onclick=()=>{W.S.sang.push(del);W.gem()};$('minusdel').onclick=()=>{if(W.S.sang.length>1){W.S.sang.pop();W.pladsNu=Math.min(W.pladsNu||0,W.S.sang.length-1);W.gem()}};
+
+/* noder */
+const net=(g,w,h,bw)=>{for(let i=0;i<=32;i++){g.fillStyle=i%16===0?'#1d2422':i%4===0?'#a39c85':'#d4cdb8';g.fillRect(i*bw,0,i%16===0?1.5:1,h)}};
+const tTromme=F.trommer($('tromme'),{mønster:()=>del,tegn(g,w,h,bw,bh,R,m,nu){for(let i=0;i<32;i+=8){g.fillStyle='#dfd9c5';g.fillRect(i*bw,0,4*bw,h)}net(g,w,h,bw);R.forEach((s,j)=>{g.fillStyle='#c4bda6';g.fillRect(0,j*bh,w,1);m(s).forEach((v,i)=>{if(!v)return;const hh=(bh-8)*(.3+.7*v);g.fillStyle=i===nu?'#1d2422':'#a8412f';g.beginPath();g.roundRect(i*bw+3,j*bh+bh-4-hh,bw-5,hh,2);g.fill()})});if(nu>=0){g.fillStyle='#d39a2d55';g.fillRect(nu*bw,0,bw,h)}}});
+const tRulle=F.rulle($('rulle'),{mønster:()=>del,spor:()=>tone,tegn(g,w,h,vh,lav,høj,N,nu){const bw=w/32,rh=h/(høj-lav),NA=['C','','D','','E','F','','G','','A','','H'];for(let m=lav+1;m<=høj;m++){const y=(høj-m)*rh,s=[1,3,6,8,10].includes(m%12);g.fillStyle=s?'#dcd6c2':'#e9e4d4';g.fillRect(0,y,w,rh)}net(g,w,h+vh,bw);for(let m=lav+1;m<=høj;m++)if(m%12===0){g.fillStyle='#1d2422';g.font='500 12px BC';g.fillText('C'+(m/12-1),4,(høj-m)*rh+rh-1)}g.fillStyle='#1d2422';g.fillRect(0,h,w,1.5);N.forEach(n=>{const y=(høj-n[1])*rh;g.fillStyle=nu>=n[0]&&nu<n[0]+n[2]?'#1d2422':'#2f5f86';g.globalAlpha=.45+.55*n[3];g.beginPath();g.roundRect(n[0]*bw+1,y+.5,n[2]*bw-2,Math.max(3,rh-1),2);g.fill();g.globalAlpha=1;g.fillRect(n[0]*bw+2,h+vh-4-n[3]*(vh-10),4,n[3]*(vh-10))});if(nu>=0){g.fillStyle='#b5382b';g.fillRect(nu*bw,0,2,h+vh)}}});
+function tegnDele(){const d=$('dele');d.textContent='';Object.keys(W.S.mønstre).sort().forEach(k=>{const b=el('button','lille'+(k===del?' på':''),k);b.type='button';b.onclick=()=>{del=k;tegnDele()};d.append(b)});const ny=el('button','lille','Ny kopi');ny.type='button';ny.onclick=()=>{const k='ABCDEFGHIJKLMNOP'.split('').find(x=>!W.S.mønstre[x]);if(!k)return;W.S.mønstre[k]=JSON.parse(JSON.stringify(W.S.mønstre[del]));del=k;W.gem();tegnDele()};d.append(ny)}
+const LYDE={elpiano:'El-klaver',streng:'Guitar',flade:'Flade',stab:'Stab',pluk:'Pluk',basrund:'Rund bas',basmørk:'Mørk bas'};
+function valgSpor(){const T=W.S.spor.filter(s=>s.type==='tone');if(!T.some(s=>s.id===tone))tone=T[0].id;$('tsp').innerHTML=T.map(s=>`<option value="${s.id}" ${s.id===tone?'selected':''}>${s.navn}</option>`).join('');const s=W.find(tone);$('tlyd').innerHTML=Object.entries(LYDE).map(([k,n])=>`<option value="${k}" ${k===s.lyd?'selected':''}>${n}</option>`).join('');tRulle.ramme();
+ const n=$('tnavne');n.textContent='';W.S.spor.filter(s=>s.type==='tromme').forEach(s=>{const b=el('button','',s.navn);b.type='button';b.onclick=()=>W.graf&&W.prøv(s,0,.85);n.append(b)})}
+$('tsp').onchange=e=>{tone=e.target.value;valgSpor()};$('tlyd').onchange=e=>{W.find(tone).lyd=e.target.value;W.varm(W.S);W.gem()};
+
+/* transport */
+$('spil').onclick=()=>W.graf&&(W.spiller?(W.optager?W.optag():W.stop()):W.spil());$('hjem').onclick=()=>{W.spiller?W.spil(0):W.pladsNu=0};$('rec').onclick=()=>W.graf&&W.optag();
+$('løkke').onclick=e=>{const p=W.pos().plads;W.sløjfe=W.sløjfe?null:[p,Math.min(p+1,W.S.sang.length-1)];e.target.classList.toggle('på',!!W.sløjfe);e.target.setAttribute('aria-pressed',!!W.sløjfe)};$('klik').onclick=e=>{W.klik=!W.klik;e.target.classList.toggle('på',W.klik)};$('fort').onclick=()=>W.fortryd(-1);$('igen').onclick=()=>W.fortryd(1);
+$('bpm').onchange=e=>{W.S.bpm=W.kl(+e.target.value||84,50,200);e.target.value=W.S.bpm;const sp=W.spiller;if(sp)W.spil(W.pos().plads);W.graf.sætRum();W.gem()};$('swing').onchange=e=>{W.S.swing=W.kl(+e.target.value||50,50,72);e.target.value=W.S.swing;W.gem()};
+$('fil').onchange=e=>{W.importér(e.target.files);e.target.value=''};let dn=0;addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dn++;$('slip').classList.add('på')}});addEventListener('dragleave',()=>{if(--dn<=0){dn=0;$('slip').classList.remove('på')}});addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dn=0;$('slip').classList.remove('på');if(W.graf&&e.dataTransfer.files.length)W.importér(e.dataTransfer.files)});
+$('forfra').onclick=()=>{if(confirm('Hent demosangen igen? Dine ændringer forsvinder.')){W.glem();W.indlæs(W.sangA())}};
+$('eks').onclick=()=>$('eksd').showModal();$('el').onclick=()=>$('eksd').close();$('ek').onclick=async e=>{e.target.disabled=true;await F.eksport($('eh').value,+$('es').value,+$('eb').value,t=>$('est').textContent=t);e.target.disabled=false};
+let bt;W.på('besked',t=>{$('besked').textContent=t;$('besked').classList.add('på');clearTimeout(bt);bt=setTimeout(()=>$('besked').classList.remove('på'),4200)});
+W.på('transport',()=>{$('spil').textContent=W.spiller?'Stop':'Spil';$('spil').classList.toggle('på',W.spiller);$('rec').classList.toggle('på',!!W.optager)});
+const alt=()=>{byg();tegnDele();valgSpor();$('bpm').value=W.S.bpm;$('swing').value=W.S.swing};W.på('tegn',alt);
+$('send').onsubmit=e=>{e.preventDefault();$('fs').textContent='Sådan ser kvitteringen ud. I dette eksempel bliver intet sendt.'};
+const tk=(v,n=1)=>v<-90?'–':v.toFixed(n).replace('.',',').replace('-','−');
+W.på('måling',d=>{const s=(i,t,o)=>{const e=$(i);if(!e)return;e.firstChild.textContent=t;e.classList.toggle('over',!!o)};s('dI',tk(d.I));s('dS',tk(d.S));s('dM',tk(d.M));s('dT',tk(d.tp),d.tp>-.5);s('dL',d.LRA?tk(d.LRA):'–');s('dK',d.M>-60?tk(d.kor,2):'–',d.kor<0&&d.M>-60);s('dG',tk(-W.graf.M.lgr));s('dC',tk(-W.graf.M.gr))});
+
+/* tegneløkke */
+const fd=new Float32Array(2048);let sp0=null;
+function måler(st,v){const [g,w,h]=F.lærred(st.mt),d=20*Math.log10(v+1e-6);st.top=Math.max(d,st.top-1.1);if(d>st.hold){st.hold=d;st.t=60}else if(--st.t<0)st.hold-=.8;const y=x=>Math.max(0,Math.min(1,(x+54)/56));g.clearRect(0,0,w,h);const n=34;for(let i=0;i<n;i++){const l=(i+1)/n,db=l*56-54,on=l<=y(st.top)+.001||Math.abs(l-y(st.hold))<.5/n;g.fillStyle=db>-1?(on?'#ff5b45':'#33130f'):db>-9?(on?'#f0c23a':'#2f280f'):(on?'#7fb069':'#17231a');g.fillRect(2,h-l*h+1,w-4,h/n-1.6)}}
+function spektrum(){const cv=$('spek');if(!cv||!synlig(cv))return;const [g,w,h]=F.lærred(cv);g.clearRect(0,0,w,h);const X=f=>Math.log10(f/20)/3*w,Y=d=>h/2-d/18*h/2;g.font='500 12px BC';[50,100,200,500,1000,2000,5000,10000].forEach(f=>{g.fillStyle='#1f2826';g.fillRect(X(f),0,1,h);g.fillStyle='#6f7f7a';g.fillText(f>=1000?f/1000+'k':f,X(f)+3,h-4)});g.fillStyle='#1f2826';g.fillRect(0,h/2,w,1);
+ if(W.graf){const a=W.graf.M.aUd;a.getFloatFrequencyData(fd);g.beginPath();g.moveTo(0,h);const sr=W.c.sampleRate/4096;for(let x=0;x<=w;x+=2){const f0=20*Math.pow(1000,x/w),f1=20*Math.pow(1000,(x+2)/w);let m=-140;for(let i=Math.floor(f0/sr);i<=Math.ceil(f1/sr);i++)m=Math.max(m,fd[i]||-140);g.lineTo(x,h-Math.max(0,(m+4*Math.log2(f0/1000)+96)/84)*h)}g.lineTo(w,h);g.fillStyle='#4b82b355';g.fill()}
+ const k=W.eqKurve(W.S.master.til.eq?W.S.master.p:W.MASTERSTD,F.FREK);g.strokeStyle='#f0c66a';g.lineWidth=2;g.beginPath();k.forEach((v,i)=>g.lineTo(i/239*w,Y(v)));g.stroke();g.lineWidth=1}
+const synlig=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+let sb=0;function løb(){requestAnimationFrame(løb);const p=W.pos(),nu=W.spiller&&W.S.sang[p.plads]===del?Math.floor(p.trin):-1;$('takt').textContent=(p.plads*2+Math.floor(p.trin/16)+1)+'.'+(Math.floor(p.trin%16/4)+1);const t=p.sek;$('tid').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+','+Math.floor(t*10%10);
+ if(synlig(arkCv))tegnArk();if(synlig($('tromme')))tTromme(nu);if(synlig($('rulle')))tRulle(nu);if(++sb%2)spektrum();if(!synlig($('kanaler')))return;if(W.graf)for(const id in strips){const k=W.graf.K[id]||W.graf.G[id];if(!k)continue;måler(strips[id],W.top(k.a));const n=[1,2,3,4,6,8,10,14,20],q=W.find(id).til.komp?k.gr:0;strips[id].led.forEach((u,i)=>u.classList.toggle('t',q>=n[i]))}}
+alt();løb();
+/* faderne ligger nede, til pulten tændes */
+document.querySelectorAll('.fd s').forEach(s=>{s.dataset.t=s.style.top;s.style.top='100%'});
+async function ind(lyd){$('ind').disabled=$('uden').disabled=true;$('ind').textContent='Varmer op …';try{await W.start(W.S)}catch(e){console.error(e);$('ind').textContent='Din browser er for gammel til pulten';return}W.gem();$('dør').classList.add('væk');document.body.classList.remove('sluk');const p=$('pult');p.classList.add('flyv');document.querySelectorAll('.fd s').forEach((s,i)=>setTimeout(()=>s.style.top=s.dataset.t,500+i*55));setTimeout(()=>p.classList.remove('flyv'),2600);if(lyd){W.hoved.gain.value=.0001;W.hoved.gain.setTargetAtTime(1,W.c.currentTime+.4,.35);setTimeout(()=>W.spil(2),350)}else W.pladsNu=2}
+$('ind').onclick=()=>ind(true);$('uden').onclick=()=>ind(false);
+</script>
 </body>
 </html>

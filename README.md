@@ -141,3 +141,7 @@ Alle sider og skabeloner bruger `mikro.js`. Nye skabeloner skal have linjen før
 `<script src="/mikro.js?v=1" data-m="fill" defer></script>`
 
 Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen-understregning, plus til kryds, hop ved valg, markørring og "Sendt" er altid med. `mkSent(knap)` må kun kaldes, når noget faktisk er sendt.
+
+## De to lydstudier
+
+`skabeloner/studie.html` (Studio Nord, pult) og `skabeloner/studie-2.html` (Halvtone, ét signal ad gangen) er rettet i hånden og må ikke bygges af `tools/`. De deler `skabeloner/studie/`: `motor.js` (lydmotor og eksport), `lyd-worklet.js` (kompressor, limiter, loudness), `flader.js` (betjening) og `sange.js` (demosange). De bruger med vilje ikke `mikro.js`, fordi ringen om markøren generer, når man drejer på knapper.
