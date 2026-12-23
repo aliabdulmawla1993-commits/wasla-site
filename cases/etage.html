@@ -86,6 +86,7 @@ h1{font-weight:200;font-size:clamp(36px,6vw,84px);line-height:.98;letter-spacing
 </style>
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Etagevælger i 3D – demo til projektsalg | Wasla", "description": "Køberen drejer bygningen, trækker en etage ud og ser hvilke lejligheder der er ledige. Demo fra Wasla til ejendomsmæglere og projektsalg.", "url": "https://wasla.dk/cases/etage.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Etagevælger i 3D", "item": "https://wasla.dk/cases/etage.html"}]}]</script>
+<script>window.WASLA_DEMO=1</script>
 </head>
 <body>
 <header><a class="logo" href="/">WASLA</a><a class="back" href="/cases/maegler.html">← Alle bolig-demoer</a></header>
@@ -141,7 +142,7 @@ function pick(i,u){
   if(u!=null)show(i,u);else det.classList.remove('on');
 }
 function hl(i,j){els[i].querySelectorAll('.u').forEach(function(e){e.classList.toggle('hl',+e.dataset.u===j)})}
-function show(i,j){var x=D[i][j];hl(i,j);document.getElementById('dt').textContent='Lejlighed '+x.id+' · '+ST[x.st];document.getElementById('dp').textContent=x.rum+' værelser · '+x.m2+' m² · '+F[i]+(x.st==='sold'?'. Solgt.':'. Pris '+fmt(x.pris)+'. Altan mod vest og elevator i opgangen.');det.classList.add('on')}
+function show(i,j){var x=D[i][j];hl(i,j);document.getElementById('dt').textContent='Lejlighed '+x.id+' · '+ST[x.st];document.getElementById('dp').textContent=x.rum+' værelser · '+x.m2+' m² · '+F[i]+(x.st==='sold'?'. Solgt.':'. Pris '+fmt(x.pris)+' Altan mod vest og elevator i opgangen.');det.classList.add('on')}
 /* drej med træk / mus */
 var st=document.getElementById('stage'),rz=-38,rx=58,dn=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ap(){world.style.setProperty('--rz',rz+'deg');world.style.setProperty('--rx',rx+'deg')}
@@ -152,6 +153,6 @@ if(!still){var t0=performance.now(),idle=true;st.addEventListener('pointerdown',
 setTimeout(function(){if(cur<0)pick(2)},1400);
 })();
 </script>
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>
