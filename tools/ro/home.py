@@ -121,12 +121,12 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec dark" id="cases">
-<div class="wrap shead fade"><p class="kick">Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
+<div class="wrap shead fade"><p class="kick">Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde og Alis egen køreskole. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
 <div class="wrap cgrid">{caserows}</div>
 </section>
 
 <section class="sec" id="ydelser">
-<div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Engangskøb har ingen binding. Løbende ydelser kan opsiges med 1 måned. Månedspakkerne har 12 måneders binding.</p></div>
+<div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Engangskøb har ingen binding. Drift, sociale medier, AI-telefon og AI-assistent kan opsiges med 1 måned. Andre månedlige ydelser og månedspakkerne har 12 måneders binding.</p></div>
 <div class="wrap grid8">
 <div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, og I ejer den selv.</p><a href="skabeloner.html">Se eksempler →</a></div>
 <div class="sv fade"><span class="sn">Har I allerede en side?</span><b class="sp">drift fra 245 kr./md.</b><p>Langsom side, spam i formularen, ingen backup eller nyt domæne? Vi flytter, retter og passer jeres side. Også WordPress, Shopify og WooCommerce.</p><a href="#kontakt">Få den tjekket →</a></div>
@@ -182,7 +182,7 @@ out = f'''<!doctype html>
 <div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
-<div><b class="cnt">106</b><span>anmeldelser på Google, 5,0 i snit</span></div>
+<div><b class="cnt">106</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
 <div><b class="cnt">14</b><span>dage til en færdig hjemmeside</span></div>
 <div><b class="cnt">5</b><span>sprog: dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
 </div>

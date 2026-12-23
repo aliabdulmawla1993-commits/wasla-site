@@ -204,7 +204,7 @@ def overview():
 <section class="sec" style="border:0"><div class="wrap">{''.join(sec)}</div></section>
 <section class="sec"><div class="wrap action fade"><div><h2>Klar på cirka 14 dage</h2><p class="mut mt">En hjemmeside som disse koster fra 9.495 kr. ekskl. moms. Du ejer den selv, og der er ingen binding.</p></div><div class="card"><p style="margin:0 0 14px">Ring eller skriv til Ali, så finder vi det eksempel, der passer til jer.</p><a class="btn" href="tel:+4560484470" style="width:100%">Ring 60 48 44 70</a><p class="mt" style="margin-bottom:0"><a class="link" href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></p></div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><div><b>Wasla</b><span class="mut">Hjemmeside, Google og sociale medier til små virksomheder.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a></div><div><b>Mere</b><a href="index.html">Forside</a></div><p class="fine">Virksomhederne i eksemplerne er fiktive. Fotos fra Pexels.</p></div></footer>
+<footer class="foot"><div class="wrap"><div><b>Wasla</b><span class="mut">Hjemmeside, Google og sociale medier til små virksomheder.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a></div><div><b>Mere</b><a href="index.html">Forside</a><br><a href="/handelsbetingelser.html">Handelsbetingelser</a><br><a href="/privatliv.html">Privatlivspolitik</a></div><p class="fine">Virksomhederne i eksemplerne er fiktive. Fotos fra Pexels.</p></div></footer>
 <script src="ro.js" defer></script>
 </body>
 </html>

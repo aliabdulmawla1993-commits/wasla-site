@@ -186,7 +186,7 @@ P += [
   'SikkerTrafikant: <em>106 anmeldelser og 5,0.</em>', 'SikkerTrafikant er en køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
   [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Hver anmeldelse får et svar.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
   ['koreskole', 'kursus', 'frisor', 'restaurant'],
-  [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Ali, der står bag Wasla, er også kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
+  [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Det er Alis egen køreskole. Han står bag Wasla og er selv kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
   extra=CASE),
 ]
 
@@ -339,7 +339,7 @@ def page(p):
 </section>
 </main>
 <footer class="foot dark"><div class="wrap">
-<div class="fcols"><div><b>Wasla</b><span class="mut">Wasla er arabisk og betyder forbindelse.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">WhatsApp</a></div><div><b>Mere</b><a href="/">Forsiden</a><a href="/skabeloner.html">Alle skabeloner</a><a href="/privatliv.html">Privatlivspolitik</a></div></div>
+<div class="fcols"><div><b>Wasla</b><span class="mut">Wasla er arabisk og betyder forbindelse.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">WhatsApp</a></div><div><b>Mere</b><a href="/">Forsiden</a><a href="/skabeloner.html">Alle skabeloner</a><a href="/handelsbetingelser.html">Handelsbetingelser</a><a href="/privatliv.html">Privatlivspolitik</a></div></div>
 <div class="lother">{other}</div>
 <p class="fine">© 2026 Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.</p>
 </div></footer>

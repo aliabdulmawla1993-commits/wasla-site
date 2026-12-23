@@ -112,6 +112,8 @@ Flere sider er genereret af Python-scripts. Ret i scriptet, ikke i HTML-filen, e
 | `webdesigner-*/`, `hjemmeside-til-*/`, `hvad-koster-en-hjemmeside/`, `case-sikkertrafikant/` | `tools/ro/local.py` |
 | `skabeloner.html`, `skabeloner/*.html` | `tools/ro/build.py` |
 
+> **Vigtigt (23. dec. 2026):** Flere sider er siden rettet i hånden. Kører man scripterne nu, forsvinder omkring 800 linjer, især i `skabeloner/`. Ret derfor teksten både i scriptet og i HTML-filen, og tjek `git diff`, før noget udgives.
+
 Kør i rækkefølge:
 
 ```
