@@ -409,4 +409,5 @@
 [data-s=skonhed]{--ac:#8f5a4b}[data-s=skonhed] .btn{background:#8f5a4b;border-color:#8f5a4b}
 [data-s=sneaker]{--card:#122ac4;--field:#122ac4}
 [data-s] .dstock.in,[data-s] .dpr em.in{color:color-mix(in srgb,#2e9b63 52%,var(--tx))}[data-s] .low{color:color-mix(in srgb,#c7821a 50%,var(--tx))}[data-s] .out{color:color-mix(in srgb,#c24a3a 55%,var(--tx))}
-[data-s] .dsteps span{color:color-mix(in srgb,var(--tx) 88%,transparent)}
+[data-s] .dsteps span:not(.on){color:color-mix(in srgb,var(--tx) 88%,transparent)}
+[data-s=taco]{--mut:#d8d4bf}[data-s=julelatte]{--mut:#ffe3d6}
