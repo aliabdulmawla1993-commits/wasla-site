@@ -156,3 +156,5 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 - Wasla: kobolt `#1b36c8`, abrikos `#ffb07c`, lys baggrund `#eef2fa`, blæk `#131b4a`. Kontaktsektionen er abrikos. Ingen kursiv serif, ingen lysende pletter.
 - Skabeloner: hver side har `<body data-s="navn">` og sin egen verden i `egen.css`. Efter rettelser: `npm i --no-save esbuild && node tools/hurtig/byg.mjs`.
 - Lydstudierne: `skabeloner/studie/auto.js` skriver sangen (`Auto.producer`), mixer (`Auto.mix`) og masterer (`Auto.master`) ud fra målinger og faste regler. Alt kan fortrydes.
+- Studio Nord har kontakten Automatisk/Manuelt, og hvert spor kan stå på Auto eller Selv. Knapper, der er rørt med hånden, bliver aldrig ændret af automatikken.
+- `skabeloner/studie/stemme.js` er teknikeren til stemmen: støj, jævnt niveau, s-lyde, tone, dublering, harmoni. Kører i en baggrundstråd. Originalen gemmes.
