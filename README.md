@@ -161,3 +161,8 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 
 ### Chatten i Studio Nord (`skabeloner/studie/spar.js`)
 Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver handlinger, `Spar.gør(handling)` udfører dem og fortæller hvad der blev ændret. Kan den ikke noget, siger den det (`type:'nej'`). Ny sætning, den misforstår: ret ordlisterne øverst, og kør de gamle prøvesætninger igen, så intet andet går i stykker.
+
+## Byggeri i 3D (23.12.2026)
+- `cases/byggeri-3d.html` er Mågekaj (tidsplan, sol, kollisioner). `cases/byggeri-fil.html` åbner kundens egen IFC-fil og har seks eksempler. De deler `byggeri-regn.js` (kollisioner, snit, mængder), `byggeri-plan.js` (2D) og `byggeri-gem.js` (skriver IFC4).
+- IFC læses i en baggrundstråd (`byggeri-ifc.js`) med `lib/ifc81.*`. Filen forlader aldrig kundens browser; det står på siden, så det skal blive ved med at passe. Biblioteket hentes først, når en fil åbnes (ca. 1 MB). Licensen ligger i `lib/ifc81-licens.txt`.
+- Test: gem et eksempel som IFC, og åbn det igen. Antal dele og kollisioner skal være ens (Mågekaj: 100 kollisioner).
