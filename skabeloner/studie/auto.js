@@ -53,7 +53,7 @@ const G=A.GENRE={
 const tr=s=>[...s.replace(/ /g,'')].map(c=>c==='-'?0:+c/9);
 A.producer=function(v={}){
  const R=terning(v.frø||Date.now()),g=G[v.genre]||G.pop,st=STEM[v.stemning]||STEM[g.stem]||STEM.mørk,rod=v.tone==null||v.tone<0?Math.floor(R()*12):+v.tone,sk=st.sk;
- const bpm=Math.round((g.bpm[0]+R()*(g.bpm[1]-g.bpm[0]))*st.tempo),trin=t=>sk[((t%7)+7)%7]+12*Math.floor(t/7);
+ const bpm=v.bpm||Math.round((g.bpm[0]+R()*(g.bpm[1]-g.bpm[0]))*st.tempo),trin=t=>sk[((t%7)+7)%7]+12*Math.floor(t/7);
  const omk=x=>Array.isArray(x)?x:[x,x];
  /* akkorder med korteste vej fra den ene til den næste */
  let forrige=null;const akkord=t=>{const n=[0,2,4].concat(st.sept?[6]:[]).map(i=>(rod+trin(t+i))%12);let bedst=null,b=1e9;for(let inv=0;inv<n.length;inv++)for(let o=52;o<=58;o++){if(o%12!==n[inv])continue;const a=[o];for(let j=1;j<n.length;j++){let x=a[j-1]+1;while(x%12!==n[(inv+j)%n.length])x++;a.push(x)}const m=a.reduce((p,x)=>p+x,0)/a.length,pris=forrige?a.reduce((p,x)=>p+Math.min(...forrige.map(y=>Math.abs(x-y))),0)+Math.abs(m-60)*.25:Math.abs(m-60);if(pris<b){b=pris;bedst=a}}forrige=bedst;return bedst};
@@ -65,12 +65,12 @@ A.producer=function(v={}){
  const melodi=(mo,ak4,takt0,høj,svar)=>{const ud=[];[0,1].forEach(b=>{const t=ak4[takt0+b],N=[0,2,4].map(i=>t+i);mo.forEach(([s,p],i)=>{let q=p+(b&&svar?R.af([0,-1,0]):0);if(s%8===0||i===mo.length-1){/* tunge slag lander i akkorden */let bd=q,m=99;for(let x=q-3;x<=q+3;x++)if(N.some(n=>((x-n)%7+7)%7===0)&&Math.abs(x-q)<m){m=Math.abs(x-q);bd=x}q=bd}
    if(b&&takt0===2&&i===mo.length-1)q=Math.round(q/7)*7;const nx=mo[i+1]?mo[i+1][0]:16,len=Math.max(1,Math.min(nx-s,6)-(R()<.3?1:0)),m=60+rod+trin(q)+(rod>6?-12:0)+(høj?0:0);ud.push([b*16+s,kl(m,55,86),len,men(s%4===0?.68:.56),ms()]);if(g.pynt&&len>2&&R()<.35)ud.push([b*16+s+len-1,kl(m+(R()<.5?1:-2),55,86),1,.36,ms()])})});return ud};
  const M={},ny=(id,forløb,niv,o={})=>{/* to mønstre pr. forløb = 4 takter */[0,1].forEach(h=>{const m={},a4=forløb,c=omk;
-   if(o.trommer!==0){['stor','lille','klap','hat','åben','shaker'].forEach(n=>{const x=c(g[n])[niv>1?1:0];if(!x||(o.kun&&!o.kun.includes(n)))return;m[n]=slag(tr(x),n==='hat'&&niv>1?.12:0);if(h&&o.fyld&&(n==='lille'||n==='klap')&&n===(omk(g.lille)[1]?'lille':'klap'))[26,28,29,30,31].forEach((i,j)=>{if(R()<.75)m[n][i]=.45+j*.11})})}
+   if(o.trommer!==0){['stor','lille','klap','hat','åben','shaker'].forEach(n=>{const x=c(g[n])[niv>1?1:0];if(!x||(o.kun&&!o.kun.includes(n)))return;let ty=tr(x);if(v.frit){/* nyt bud: flyt de svage slag, lad de tunge ligge */ty=ty.map((a,i)=>i%8===0||n==='klap'||n==='lille'&&a>.8?a:a&&R()<.4?0:!a&&i%2===0&&R()<(n==='hat'||n==='shaker'?.45:.12)?.55:a)}m[n]=slag(ty,n==='hat'&&niv>1?.12:0);if(h&&o.fyld&&(n==='lille'||n==='klap')&&n===(omk(g.lille)[1]?'lille':'klap'))[26,28,29,30,31].forEach((i,j)=>{if(R()<.75)m[n][i]=.45+j*.11})})}
    m.tangent=[];m.flade=[];m.bas=[];[0,1].forEach(b=>{const t=a4[h*2+b],A2=akkord(t);if(o.akk!==0)g.akk.forEach(([s,l,v0])=>{if(niv<1&&s>7&&R()<.5)return;A2.forEach((n,i)=>m.tangent.push([b*16+s,n,l,men(v0*(niv>1?1.08:.94)*(i?.92:1)),g.doven?i*3+ms():ms()>>1]))});
      if(o.flade)A2.slice(0,3).forEach(n=>m.flade.push([b*16,n+(o.flade>1?12:0),16,.42]));
      if(o.bas!==0){let r=36+((rod+trin(t))%12+12)%12;if(r>43)r-=12;if(r<28)r+=12;g.bas.forEach(([s,l,v0],i)=>{const sidst=i===g.bas.length-1,n2=((rod+trin(a4[(h*2+b+1)%4]))%12+12)%12;let n=r;if(sidst&&l<3&&R()<.6){/* gå mod næste grundtone */let z=24+n2;while(z<r-6)z+=12;n=z+(R()<.5?2:-1);if(!sk.includes(((n-rod)%12+12)%12))n=z}else if(i&&R()<.22)n=r+(R()<.5?7:12);m.bas.push([b*16+s,kl(n,26,52),l,men(v0),ms()>>1])})}});
    if(o.mel)m.melodi=melodi(o.mel,a4,h*2,o.høj,h);Object.keys(m).forEach(n=>{if(!m[n].length)delete m[n]});M[id[h]]=m})};
- const ve=R.af(st.vers),om=R.af(st.omk),br=R.af(st.bro),mV=motiv(false,.62),mO=motiv(true,.9);
+ const ve=v.ve||R.af(st.vers),om=v.om||R.af(st.omk),br=v.br||R.af(st.bro),mV=motiv(false,.62),mO=motiv(true,.9);
  ny('AB',ve,0,{trommer:0,bas:0,flade:1});                               /* intro */
  if(M.B&&g.hat){const h=omk(g.hat)[1];if(h){M.B.hat=slag(tr(h),0).map((x,i)=>x*(.3+.6*i/31))}}
  ny('CD',ve,1,{mel:mV});ny('EF',ve,1,{mel:mV,fyld:1,flade:1});           /* vers, og vers der løfter */
@@ -79,7 +79,7 @@ A.producer=function(v={}){
  const sang={trap:'ABCDEFGHIJCDEFGHIJKLGHIJAB',house:'ABCDCDEFGHIJKLGHIJGHIJCDAB'}[v.genre]||'ABCDEFGHIJCDEFGHIJKLGHIJIJA';
  const L=g.lyde,d=g.doven||0,spor=[K('stor','Stortromme','tromme',L.stor,'trommer'),K('lille','Lilletromme','tromme',L.lille||'lille','trommer',{},{skub:d}),K('klap','Klap','tromme','klap','trommer',{},{skub:Math.round(d/2)}),K('hat','Hihat','tromme','hat','trommer',{},{skub:Math.round(d/3)}),K('åben','Åben hat','tromme','åben','trommer'),K('shaker','Shaker','tromme','shaker','trommer',{},{skub:Math.round(d/2)}),
   K('bas','Bas','tone',L.bas,'musik',{},{skub:Math.round(d/3)}),K('tangent','Akkorder','tone',L.tangent,'musik'),K('melodi','Melodi','tone',L.melodi,'musik'),K('flade','Flade','tone','flade','musik')].filter(s=>s.id==='stor'||Object.values(M).some(m=>m[s.id]));
- const S={navn:g.navn+' i '+TONER[rod]+(st.sk[2]===3?'-mol':st===STEM.orient?' hijaz':'-dur'),bpm,swing:g.swing,latens:W.S?W.S.latens||0:0,sang:[...sang],mønstre:M,spor,grupper:[K('trommer','Trommer','gruppe','',''),K('musik','Musik','gruppe','',''),K('stemme','Stemmer','gruppe','','')],rum:{tid:g.rum[0],mørk:g.rum[1],niveau:0,eko:.75,tilbage:34},master:{kæde:['eq','komp','drev'],til:{eq:true,komp:true,drev:true,lim:true},p:{...W.MASTERSTD}},genre:v.genre||'pop',
+ const S={navn:g.navn+' i '+TONER[rod]+(st.sk[2]===3?'-mol':st===STEM.orient?' hijaz':'-dur'),bpm,swing:g.swing,latens:W.S?W.S.latens||0:0,sang:[...sang],mønstre:M,spor,grupper:[K('trommer','Trommer','gruppe','',''),K('musik','Musik','gruppe','',''),K('stemme','Stemmer','gruppe','','')],rum:{tid:g.rum[0],mørk:g.rum[1],niveau:0,eko:.75,tilbage:34},master:{kæde:['eq','komp','drev'],til:{eq:true,komp:true,drev:true,lim:true},p:{...W.MASTERSTD}},genre:v.genre||'pop',opsk:{genre:v.genre||'pop',stemning:Object.keys(STEM).find(k=>STEM[k]===st),tone:rod,bpm,ve,om,br},
   dele:{A:'Intro',C:'Vers',E:'Vers',G:'Omkvæd',I:'Omkvæd',K:'Bro'}};
  /* rå startbalance, så den kan høres før mixet er lavet */
  const start={stor:-11,lille:-11,klap:-14,hat:-19,åben:-19,shaker:-20,bas:-13,tangent:-13,melodi:-11,flade:-22};spor.forEach(s=>s.p.vol=start[s.id]);
@@ -90,6 +90,11 @@ A.producer=function(v={}){
  const na=f=>f.map(t=>{const r=((rod+trin(t))%12+12)%12,t3=((trin(t+2)-trin(t))),kv=trin(t+4)-trin(t);return TN[r]+(t3===3?(kv===6?'dim':'m'):'')+(st.sept?(trin(t+6)-trin(t)===11?'maj7':'7'):'')}).join(' – ');
  return {S,log:[`${S.navn}, ${bpm} slag i minuttet, ${Math.floor(Math.round(min)/60)}:${String(Math.round(min)%60).padStart(2,'0')} lang`,`Vers: ${na(ve)}`,`Omkvæd: ${na(om)}`,`Melodien bruger ét motiv i verset og ét højere i omkvædet`,`Anslag og timing er flyttet op til 12 % og 6 ms, så det ikke lyder mekanisk`+(d?`. Lilletrommen ligger ${d} ms bagud`:''),`${tal(m=>m.stor&&m.tangent&&m.melodi&&m.flade)*2} takter med fuldt band, ${tal(m=>!m.stor)*2} takter uden stortromme`]}};
 
+/* nyt bud på ét spor: samme akkorder og tempo, resten af sangen røres ikke */
+A.nytBud=function(id){const o=W.S.opsk;if(!o)return false;const n=A.producer({...o,frø:(Math.random()*2**31)|0,frit:1}).S;let ramt=0;Object.keys(W.S.mønstre).forEach(b=>{const m=n.mønstre[b]&&n.mønstre[b][id];if(m&&W.S.mønstre[b][id]){W.S.mønstre[b][id]=m;ramt++}});if(ramt){W.varm(W.S);W.nuGem();W.sig('tegn')}return !!ramt};
+/* det, der er rørt med hånden, vinder altid over automatikken */
+const lås=(id,p,gl,ej=[])=>{const h=(W.S.hånd||{})[id]||{};let n=0;Object.keys(h).forEach(k=>{if(!ej.includes(k)&&gl[k]!=null){p[k]=gl[k];n++}});return n};
+const rørt=(id,k)=>!!((W.S.hånd||{})[id]||{})[k];
 /* ---------- måling ---------- */
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=l){let r=1,q=0;for(let k=0;k<l/2;k++){const u=i+k,v=u+l/2,x=re[v]*r-im[v]*q,y=re[v]*q+im[v]*r;re[v]=re[u]-x;im[v]=im[u]-y;re[u]+=x;im[u]+=y;const t=r*wr-q*wi;q=r*wi+q*wr;r=t}}}}
 const N=8192;
@@ -141,12 +146,13 @@ A.mix=async function(o={}){
   if(g.pump&&['tangent','flade'].includes(r)&&stor)p.key=1;
   const [dyb,ra,at,no]=R.k,kr=a.top-a.p50;p.ratio=ra;p.att=p.key?1:at;p.rel=Math.round(kl(60000/S.bpm*no,50,320));p.thr=Math.round(p.key?-28:kl(a.p90+p.trim-dyb*(kr>20?1:.7),-50,-3));p.mk=p.key?0:Math.round(dyb*(1-1/ra)*.45*2)/2;p.knee=6;ord.push(`presses ${k1(ra)}:1`);
   p.pan=har.filter(q=>I[q.id]&&I[q.id].r===r).length>1&&s.type==='lyd'&&r!=='bas'&&r!=='stor'?(har.indexOf(s)%2?28:-28):PAN[r]||0;
-  p.rum=R.rum;p.eko=r==='melodi'?-18:r==='stemme'?-22:-60;x.ord=ord;x.mål=mål[r]??R.l}
+  p.rum=R.rum;p.eko=r==='melodi'?-18:r==='stemme'?-22:-60;x.ord=ord;x.mål=mål[r]??R.l;s.auto0={...p};x.egne=lås(s.id,p,W.S.spor.find(y=>y.id===s.id).p);if(x.egne)ord.push(`${x.egne} af dine egne indstillinger er bevaret`)}
  /* anden lytning: niveauet sættes efter det, der kommer ud */
- const før={};await samtidig(har.filter(s=>I[s.id]),async s=>{const x=I[s.id];frem('Sætter niveau på '+s.navn.toLowerCase(),i++/alt);før[s.id]=W.S.spor.find(y=>y.id===s.id).p.vol;const r=await lyt(s,{...s.p,vol:0,pan:0,rum:-60,eko:-60,key:0});const l=r?A.lufs(r):-99;s.p.vol=l<-90?-60:x.mål-l;x.l=l});
- /* højeste fader lander på -3, så der er plads til masteren */{const L=har.filter(s=>I[s.id]&&s.p.vol>-60),h=Math.max(...L.map(s=>s.p.vol));if(L.length&&h>-3)L.forEach(s=>s.p.vol=Math.round((s.p.vol-h-3)*10)/10)}
+ const før={};await samtidig(har.filter(s=>I[s.id]),async s=>{const x=I[s.id];if(rørt(s.id,'vol')){s.auto0.vol=før[s.id]=W.S.spor.find(y=>y.id===s.id).p.vol;i++;return}frem('Sætter niveau på '+s.navn.toLowerCase(),i++/alt);før[s.id]=W.S.spor.find(y=>y.id===s.id).p.vol;const r=await lyt(s,{...s.p,vol:0,pan:0,rum:-60,eko:-60,key:0});const l=r?A.lufs(r):-99;s.p.vol=l<-90?-60:x.mål-l;x.l=l});
+ /* højeste fader lander på -3, så der er plads til masteren */{const L=har.filter(s=>I[s.id]&&s.p.vol>-60&&!rørt(s.id,'vol')),h=Math.max(...L.map(s=>s.p.vol));if(L.length&&h>-3)L.forEach(s=>s.p.vol=Math.round((s.p.vol-h-3)*10)/10)}
  /* grupper: måles med alt i, og trykkes 1-3 dB */
- for(const gr of S.grupper){const T=tyst(JSON.parse(JSON.stringify(S)));T.spor=T.spor.filter(s=>s.gruppe===gr.id&&I[s.id]);if(!T.spor.length)continue;frem('Samler '+gr.navn.toLowerCase(),i++/alt);T.spor.forEach(s=>{s.solo=false;s.auto=[]});const e=b=>Object.keys(S.mønstre[b]||{}).filter(n=>T.spor.some(s=>s.id===n)).length;T.sang=[...new Set(S.sang)].sort((a,b)=>e(b)-e(a)).slice(0,2);const r=await W.gengiv({S:T,hale:.1,sr:24000,maks:ps*2,fra:T.spor.every(s=>s.type==='lyd')?Math.min(...T.spor.map(s=>s.klipLyd[0]?s.klipLyd[0].start:0)):0}),a=A.analyse(r);if(a.tavs)continue;gr.p={...W.KANALSTD,thr:Math.round(kl(a.p90-4,-40,-3)),ratio:gr.id==='musik'?1.5:2,att:30,rel:Math.round(kl(60000/S.bpm*.5,80,300)),mk:1};gr.til={eq:true,komp:true,drev:true}}
+ for(const gr of S.grupper){const T=tyst(JSON.parse(JSON.stringify(S)));T.spor=T.spor.filter(s=>s.gruppe===gr.id&&I[s.id]);if(!T.spor.length)continue;frem('Samler '+gr.navn.toLowerCase(),i++/alt);T.spor.forEach(s=>{s.solo=false;s.auto=[]});const e=b=>Object.keys(S.mønstre[b]||{}).filter(n=>T.spor.some(s=>s.id===n)).length;T.sang=[...new Set(S.sang)].sort((a,b)=>e(b)-e(a)).slice(0,2);const r=await W.gengiv({S:T,hale:.1,sr:24000,maks:ps*2,fra:T.spor.every(s=>s.type==='lyd')?Math.min(...T.spor.map(s=>s.klipLyd[0]?s.klipLyd[0].start:0)):0}),a=A.analyse(r);if(a.tavs)continue;gr.p={...W.KANALSTD,thr:Math.round(kl(a.p90-4,-40,-3)),ratio:gr.id==='musik'?1.5:2,att:30,rel:Math.round(kl(60000/S.bpm*.5,80,300)),mk:1};(S.auto||(S.auto={}))[gr.id]={...gr.p};lås(gr.id,gr.p,W.S.grupper.find(q=>q.id===gr.id).p);gr.til={eq:true,komp:true,drev:true}}
+ S.auto=S.auto||{};S.spor.forEach(s=>{if(s.auto0){S.auto[s.id]={...s.auto0,vol:s.p.vol};delete s.auto0}});
  /* niveau over tid: lidt ned i vers, op i omkvæd */
  if(S.dele)S.spor.forEach(s=>{if(I[s.id]&&s.type==='tone'&&s.id!=='bas')s.auto=S.sang.map(b=>'CDEF'.includes(b)?-1.5:0)});
  const n=['stor','lille','klap','hat','shaker','bas','tangent','melodi','flade','stemme'];
@@ -159,7 +165,7 @@ const KLANG={std:[5,2,-4,-10],house:[7,1,-4,-9],trap:[9,1,-4,-9],lofi:[5,3,-7,-1
 A.MÅL={stream:{navn:'Spotify og YouTube',l:-14,loft:-1},apple:{navn:'Apple Music',l:-16,loft:-1},høj:{navn:'Høj og tæt',l:-10,loft:-1},klub:{navn:'Klub',l:-8.5,loft:-.8},radio:{navn:'Radio og tv (EBU R128)',l:-23,loft:-1}};
 A.master=async function(o={}){
  const frem=o.frem||(()=>{}),mål=A.MÅL[o.mål]||A.MÅL.stream,S=JSON.parse(JSON.stringify(W.S)),log=[],M=S.master,ps=60/S.bpm/4*W.T;
- M.kæde=['eq','komp','drev'];M.til={eq:true,komp:true,drev:true,lim:true};
+ if(!S.masteret){M.kæde=['eq','komp','drev'];M.til={eq:true,komp:true,drev:true,lim:true}}M.til.lim=true;const gl={...M.p};
  /* ens dele regnes kun én gang; optagelser går på tværs, så dér regnes hele sangen */
  const nø=i=>S.sang[i]+S.spor.map(s=>(s.auto[i]??0)+(s.klip[i]===0?'x':'')).join(),egne=S.spor.some(s=>s.type==='lyd'&&!s.mute),unik=[],kort={},sek=S.sang.map((_,i)=>{const n=egne?i:nø(i);if(kort[n]==null){kort[n]=unik.length;unik.push(i)}return kort[n]});
  const vælg=(T,U)=>{T.sang=U.map(i=>S.sang[i]);T.spor.forEach(s=>{const a=s.auto,k=s.klip;s.auto=U.map(i=>a[i]??0);s.klip=U.map(i=>k[i]===0?0:1)});return T};
@@ -171,6 +177,7 @@ A.master=async function(o={}){
  const navne=['Bund','Lav mellemtone','Nærvær','Luft'];ret.forEach((r,i)=>{if(Math.abs(r)>=.5)log.push(`${navne[i]} ${dB(r)}. Målt ${k1(Math.abs(er[i]-V[i]))} dB ${er[i]<V[i]?'under':'over'} målet`)});if(!log.length)log.push('Klangen lå rigtigt. Ingen eq nødvendig');
  /* kompressor: 1,5-2 dB på de høje steder */
  p.thr=Math.round(kl(a.p90-4.5,-40,-2));p.mk=.5;log.push(`Lim: 1,5:1 fra ${k1(p.thr,0)} dB, release ${p.rel} ms efter tempoet`);
+ const valgt={...p},nE=lås('master',p,gl,['ind','loft']);if(nE)log.push(`${nE} af dine egne indstillinger på masteren er bevaret`);
  frem('Regner hele sangen',.3);const U=JSON.parse(JSON.stringify(S));U.master.til.lim=false;U.master.p.ind=0;if(!egne)vælg(U,unik);let før=await W.gengiv({S:U,hale:egne?2:0});await pause();const maal=u=>A.lufs(u,egne?null:sek,ps);let l0=maal(før);
  if(l0<-90)throw new Error('Der er ingen lyd at mastere.');if(mål.l-l0>12){/* svagt mix: løft før limiteren, ellers når den ikke op */p.mk=kl(p.mk+mål.l-l0-8,-12,18);U.master.p.mk=p.mk;før=await W.gengiv({S:U,hale:egne?2:0});l0=maal(før)}
  let ind=kl(mål.l-l0,-24,18),bedst=ind,u=null,I=0;for(let i=0;i<6;i++){frem('Rammer '+k1(mål.l)+' LUFS, runde '+(i+1),.7+i*.05);u=await W.limit(før,ind,mål.loft,p.limrel);I=maal(u);await pause();bedst=ind;if(Math.abs(I-mål.l)<.1||(ind>=18&&I<mål.l))break;ind=kl(ind+(mål.l-I)*1.15,-24,18)}
@@ -178,26 +185,36 @@ A.master=async function(o={}){
  ind=bedst;/* under limiterens område skrues selve mixet ned */if(ind<-6){p.mk+=ind+6;ind=-6}p.ind=Math.round(ind*100)/100;
  log.push(`Løft ${dB(ind)} ind i limiteren, loft ${k1(mål.loft)} dBTP`);if(d.tp>mål.loft+.05){p.loft=mål.loft-(d.tp-mål.loft)}
  const plr=d.tp-d.I;log.push(`Resultat: ${k1(d.I)} LUFS, ${k1(d.tp)} dBTP, dynamik ${k1(plr)} dB`);if(Math.abs(d.I-mål.l)>.5)log.push('Målet er for højt til dette mix. Jeg stoppede, før det blev fladt');else if(plr<7.5)log.push('Meget tæt. Vælg et lavere mål, hvis trommerne mister slaget');
+ S.auto=S.auto||{};S.auto.master={...p};Object.keys((W.S.hånd||{}).master||{}).forEach(k=>{if(k!=='ind'&&k!=='loft')S.auto.master[k]=valgt[k]});if(S.hånd&&S.hånd.master){delete S.hånd.master.ind;delete S.hånd.master.loft}
  S.masteret=mål.navn;frem('Færdig',1);return {S,log,d}};
 
+/* ---------- 4. RET TIL ---------- */
+/* hvert ord flytter rigtige knapper, og de bliver stående ved næste mix */
+const RET=[['Mere bas',()=>[['bas','vol',1.5]]],['Mindre bas',()=>[['bas','vol',-1.5]]],['Hårdere trommer',()=>[['stor','vol',1.2],['lille','vol',1.2],['klap','vol',1.2]]],['Blødere trommer',()=>[['stor','vol',-1.2],['lille','vol',-1.2],['klap','vol',-1.2],['hat','vol',-1.5]]],
+ ['Stemmen frem',()=>{const l=W.S.spor.filter(s=>s.type==='lyd');return [...(l.length?l.map(s=>[s.id,'vol',1.5]):[['melodi','vol',1.5]]),['tangent','vol',-.8],['flade','vol',-.8]]}],['Lysere',()=>[['master','hi',1]]],['Varmere',()=>[['master','hi',-1],['master','lo',.7]]],
+ ['Mere rum',()=>W.S.spor.filter(s=>s.p.rum>-45).map(s=>[s.id,'rum',3])],['Mindre rum',()=>W.S.spor.filter(s=>s.p.rum>-45).map(s=>[s.id,'rum',-3])],['Højere',()=>[['master','ind',1]]],['Mere luft',()=>[['master','ind',-1.5]]]];
+A.ret=function(i){const F=window.Flade,ud=[];W.nuGem();RET[i][1]().forEach(([id,k,d])=>{const o=W.find(id);if(!o)return;const P=F.P[k],n=kl(Math.round((o.p[k]+d)*100)/100,P[1],P[2]);if(n===o.p[k])return;o.p[k]=n;if(k!=='ind')F.hånd(id,k);W.opd(id);ud.push(`${id==='master'?'Master':o.navn}: ${P[0].toLowerCase()} ${F.fmt(k,n)}`)});W.nuGem();W.sig('tegn');return ud};
 /* ---------- betjening, fælles for begge studier ---------- */
 A.panel=function(rod){
  const opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${x.navn}</option>`).join('');
- rod.innerHTML=`<div class="au-trin"><h3>Producer</h3><p>Skriver en ny sang med trommer, bas, akkorder, melodi og opbygning.</p><div class="au-valg"><label>Genre <select id="au-g">${opt(G,rod.dataset.genre)}</select></label><label>Stemning <select id="au-s">${opt(STEM,'mørk')}</select></label><label>Toneart <select id="au-t"><option value="-1">Vælg for mig</option>${TONER.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label></div><button type="button" id="au-p">Skriv en ny sang</button></div>
+ const ret=`<div class="au-ret"><b>Ikke helt rigtigt?</b>${RET.map((r,i)=>`<button type="button" data-ret="${i}">${r[0]}</button>`).join('')}</div>`,valg=(n,i,o)=>`<label>${n} <select id="au-${i}">${o}</select></label>`,toner=`<option value="-1">Vælg for mig</option>${TONER.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}`;
+ if(rod.dataset.smal!=null)rod.innerHTML=`<div class="au-rk"><button type="button" id="au-alt">Lav det hele</button><div class="au-valg">${valg('Genre','g',opt(G,rod.dataset.genre))}${valg('Stemning','s',opt(STEM,'mørk'))}${valg('Toneart','t',toner)}${valg('Skal bruges til','l',opt(A.MÅL,'stream'))}</div><div class="au-en"><button type="button" id="au-p">Ny sang</button><button type="button" id="au-m">Mix</button><button type="button" id="au-a">Master</button><button type="button" id="au-f">Fortryd</button></div><span id="au-st" role="status" aria-live="polite"></span></div>${ret}<details id="au-d" hidden><summary>Det gjorde pulten</summary><ol id="au-log"></ol></details><div class="au-bar"><i></i></div>`;
+ else rod.innerHTML=`<div class="au-trin"><h3>Producer</h3><p>Skriver en ny sang med trommer, bas, akkorder, melodi og opbygning.</p><div class="au-valg"><label>Genre <select id="au-g">${opt(G,rod.dataset.genre)}</select></label><label>Stemning <select id="au-s">${opt(STEM,'mørk')}</select></label><label>Toneart <select id="au-t"><option value="-1">Vælg for mig</option>${TONER.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label></div><button type="button" id="au-p">Skriv en ny sang</button></div>
  <div class="au-trin"><h3>Mix</h3><p>Lytter til hvert spor alene og sætter niveau, eq, kompressor, rum og plads. Virker også på dine egne spor.</p><button type="button" id="au-m">Mix sangen</button></div>
  <div class="au-trin"><h3>Master</h3><p>Hører hele sangen, retter klangen og rammer styrken på en tiendedel.</p><div class="au-valg"><label>Skal bruges til <select id="au-l">${opt(A.MÅL,'stream')}</select></label></div><button type="button" id="au-a">Master sangen</button></div>
- <div class="au-alt"><button type="button" id="au-alt">Lav det hele</button><button type="button" id="au-f">Fortryd</button><span id="au-st" role="status" aria-live="polite"></span><div class="au-bar"><i></i></div></div>
+ <div class="au-alt"><button type="button" id="au-alt">Lav det hele</button><button type="button" id="au-f">Fortryd</button><span id="au-st" role="status" aria-live="polite"></span><div class="au-bar"><i></i></div></div>${ret}
  <ol id="au-log" aria-label="Det blev gjort"></ol>`;
  const $=i=>rod.querySelector('#au-'+i),bar=rod.querySelector('.au-bar i'),kn=[...rod.querySelectorAll('button')];let igang=false;
  $('g').onchange=()=>{const g=G[$('g').value];$('s').value=g.stem||({pop:'lys',soul:'varm',lofi:'varm',ballade:'vemodig',afro:'lys'})[$('g').value]||'mørk'};if(rod.dataset.genre)$('g').onchange();
  const frem=(t,v)=>{$('st').textContent=t;bar.style.width=Math.round(v*100)+'%'};
  const skriv=(t,L)=>{const h=document.createElement('li');h.className='au-h';h.textContent=t;$('log').append(h);L.forEach(x=>{const l=document.createElement('li');l.textContent=x;$('log').append(l)})};
  const sæt=S=>{W.nuGem();W.indlæs(S);W.nuGem()};
- const kør=async trin=>{if(igang||!W.graf)return;if(W.optager){W.sig('besked','Stop optagelsen først.');return}igang=true;kn.forEach(b=>b.disabled=true);$('log').textContent='';const spillede=W.spiller;try{W.nuGem();
+ const kør=async trin=>{if(igang||!W.graf)return;if(W.optager){W.sig('besked','Stop optagelsen først.');return}igang=true;kn.forEach(b=>b.disabled=true);$('log').textContent='';if($('d'))$('d').hidden=false;const spillede=W.spiller;try{W.nuGem();
    if(trin.includes('p')){frem('Skriver',.1);await pause();if(W.spiller)W.stop();const r=A.producer({genre:$('g').value,stemning:$('s').value,tone:$('t').value,frø:(Math.random()*2**31)|0});sæt(r.S);W.pladsNu=2;skriv('Producer',r.log);await pause()}
    if(trin.includes('m')){const r=await A.mix({frem});r.S.sang=W.S.sang.slice();r.S.mønstre=JSON.parse(JSON.stringify(W.S.mønstre));sæt(r.S);skriv('Mix',r.log)}
-   if(trin.includes('a')){const r=await A.master({frem,mål:$('l').value});sæt({...JSON.parse(JSON.stringify(W.S)),master:r.S.master,masteret:r.S.masteret});if(W.graf.M.maaler)W.graf.M.maaler.port.postMessage('nul');skriv('Master',r.log)}
+   if(trin.includes('a')){const r=await A.master({frem,mål:$('l').value});sæt({...JSON.parse(JSON.stringify(W.S)),master:r.S.master,masteret:r.S.masteret,auto:r.S.auto,hånd:r.S.hånd||{}});if(W.graf.M.maaler)W.graf.M.maaler.port.postMessage('nul');skriv('Master',r.log)}
    frem(trin.length>1?'Sangen er klar':'Færdig',1);if(!W.spiller&&(trin.includes('p')||spillede))W.spil(trin.includes('p')?4:undefined)
   }catch(e){console.error(e);frem(e.message&&/ingen lyd/.test(e.message)?e.message:'Det gik ikke. Prøv igen, eller luk andre faner.',0)}igang=false;kn.forEach(b=>b.disabled=false)};
- $('p').onclick=()=>kør('p');$('m').onclick=()=>kør('m');$('a').onclick=()=>kør('a');$('alt').onclick=()=>kør('pma');$('f').onclick=()=>{W.fortryd(-1);$('log').textContent='';frem('Sidste skridt er taget tilbage',0)}};
+ $('p').onclick=()=>kør('p');$('m').onclick=()=>kør('m');$('a').onclick=()=>kør('a');$('alt').onclick=()=>kør('pma');rod.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>{if(igang||!W.graf)return;const u=A.ret(+b.dataset.ret);frem(u.length?u.slice(0,2).join(' · '):'Der er ikke mere at give af',0)});
+ $('f').onclick=()=>{if(igang)return;W.fortryd(-1);$('log').textContent='';frem('Sidste skridt er taget tilbage',0)}};
 })();

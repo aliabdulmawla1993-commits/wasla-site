@@ -10,17 +10,19 @@ F.unorm=(k,n)=>{const p=F.P[k];n=kl(n,0,1);if(k==='vol'||k==='rum'||k==='eko')re
 /* fadertaper: finest omkring 0 */
 F.volPos=(d,top)=>d<=-60?0:d<-30?(d+60)/30*.16:d<-10?.16+(d+30)/20*.32:.48+(d+10)/(top+10)*.52;F.volVal=(n,top)=>n<=.004?-60:n<.16?n/.16*30-60:n<.48?(n-.16)/.32*20-30:(n-.48)/.52*(top+10)-10;
 F.fmt=(k,v)=>F.P[k][4](v);
-F.std=(id,k)=>(id==='master'?W.MASTERSTD:W.KANALSTD)[k];
+/* dobbelttryk går tilbage til det, automatikken valgte, ellers til nul */
+F.hånd=(id,k)=>{const h=W.S.hånd||(W.S.hånd={});(h[id]||(h[id]={}))[k]=1};
+F.std=(id,k)=>W.S.auto&&W.S.auto[id]&&W.S.auto[id][k]!=null?W.S.auto[id][k]:(id==='master'?W.MASTERSTD:W.KANALSTD)[k];
 let info=null;F.info=el=>info=el;const vis=(navn,k,v)=>{if(info){info.textContent=navn+' · '+F.P[k][0]+'  '+F.fmt(k,v)}W.sig('rør',{navn,k,v})};
 /* fælles drej/træk på et element. rod: hvor mange pixels fuld vej er */
-F.træk=function(el,id,k,opt={}){const get=()=>W.find(id).p[k],navn=()=>id==='master'?'Master':W.find(id).navn,sæt=v=>{const p=F.P[k];W.find(id).p[k]=kl(v,p[1],p[2]);W.opd(id);tegn();vis(navn(),k,W.find(id).p[k]);opt.efter&&opt.efter()};
- const tegn=()=>{const o=W.find(id);if(!o)return;const v=o.p[k];opt.tegn(F.norm(k,v),v);el.setAttribute('aria-valuenow',(+v).toFixed(1));el.setAttribute('aria-valuetext',F.fmt(k,v))};
+F.træk=function(el,id,k,opt={}){const get=()=>W.find(id).p[k],navn=()=>id==='master'?'Master':W.find(id).navn,sæt=(v,auto)=>{const p=F.P[k];W.find(id).p[k]=kl(v,p[1],p[2]);if(!auto)F.hånd(id,k);else if(W.S.hånd&&W.S.hånd[id])delete W.S.hånd[id][k];W.opd(id);tegn();vis(navn(),k,W.find(id).p[k]);opt.efter&&opt.efter()};
+ const tegn=()=>{const o=W.find(id);if(!o)return;const v=o.p[k];opt.tegn(F.norm(k,v),v);el.classList.toggle('egen',!!(W.S.hånd&&W.S.hånd[id]&&W.S.hånd[id][k]));el.setAttribute('aria-valuenow',(+v).toFixed(1));el.setAttribute('aria-valuetext',F.fmt(k,v))};
  el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label',(id==='master'?'Master':navn())+' '+F.P[k][0]);el.setAttribute('aria-valuemin',F.P[k][1]);el.setAttribute('aria-valuemax',F.P[k][2]);el.style.touchAction='none';
- let y,x,n0,sidst=0;el.addEventListener('pointerdown',e=>{if(e.button)return;const nu=Date.now();if(nu-sidst<300){sæt(F.std(id,k));sidst=0;return}sidst=nu;y=e.clientY;x=e.clientX;n0=F.norm(k,get());el.setPointerCapture(e.pointerId);el.classList.add('greb');vis(navn(),k,get());e.preventDefault();el.focus({preventScroll:true})});
+ let y,x,n0,sidst=0;el.addEventListener('pointerdown',e=>{if(e.button)return;const nu=Date.now();if(nu-sidst<300){sæt(F.std(id,k),true);sidst=0;y=null;return}sidst=nu;y=e.clientY;x=e.clientX;n0=F.norm(k,get());el.setPointerCapture(e.pointerId);el.classList.add('greb');vis(navn(),k,get());e.preventDefault();el.focus({preventScroll:true})});
  el.addEventListener('pointermove',e=>{if(y==null)return;const fin=e.shiftKey?.2:1,d=((y-e.clientY)+(opt.lod?0:(e.clientX-x)*.6))/(opt.vej?opt.vej():170)*fin;n0+=d;y=e.clientY;x=e.clientX;sæt(F.unorm(k,n0));n0=kl(n0,-.05,1.05)});
  const op=()=>{y=null;el.classList.remove('greb')};el.addEventListener('pointerup',op);el.addEventListener('pointercancel',op);
  el.addEventListener('wheel',e=>{if(document.activeElement!==el)return;e.preventDefault();sæt(F.unorm(k,F.norm(k,get())-e.deltaY/2500))},{passive:false});
- el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.08,PageDown:-.08}[e.key];if(s){e.preventDefault();e.stopPropagation();sæt(F.unorm(k,F.norm(k,get())+s*(e.shiftKey?.2:1)))}if(e.key==='Home'){e.preventDefault();sæt(F.std(id,k))}});tegn();return tegn};
+ el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.08,PageDown:-.08}[e.key];if(s){e.preventDefault();e.stopPropagation();sæt(F.unorm(k,F.norm(k,get())+s*(e.shiftKey?.2:1)))}if(e.key==='Home'){e.preventDefault();sæt(F.std(id,k),true)}});tegn();return tegn};
 F.lærred=function(cv){const r=cv.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*DPR)),h=Math.max(1,Math.round(r.height*DPR));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);return [g,w/DPR,h/DPR]};
 const punkt=(cv,e)=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 /* trommeflade: tryk = slag, træk op/ned = anslag */
