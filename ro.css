@@ -97,3 +97,4 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 @media(max-width:420px){.top .wrap{gap:12px}.top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:17px}.top .tel{flex-shrink:0}}
 
 .exbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;background:#1d1c1a;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center}.exbar b{font-weight:600}.exbar a{color:#fff;text-decoration:underline;min-height:24px;display:inline-flex;align-items:center}
+main{overflow-x:clip}

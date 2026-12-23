@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biograf – 3D billetkøb · Wasla case</title>
 <meta name="description" content="Wasla Biograf: vælg film og sæde i en 3D-sal og se lærredet fra netop din plads, før du køber billetten. En demo fra Wasla.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{color-scheme:dark;--bg:#0d0807;--ink:#f6ece6;--mut:#b9a59b;--red:#9e1b24;--amber:#ffb347;--card:#1a110f;--line:#2e211d}
 *{box-sizing:border-box;min-width:0}
@@ -265,7 +264,8 @@ footer b{color:var(--amber);letter-spacing:.12em}
  <p class="demo">Priser, snacks og betaling er eksempler i denne demo.</p>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/lib/three128.js"></script>
+<script src="/lib/tempo.js?v=ced14b"></script>
 <script>
 {
 const FILMS=[
@@ -355,8 +355,8 @@ for(let z=0;z<=16;z+=4)for(const x of[-7,0,7]){const d=new THREE.Mesh(new THREE.
 
 // screen
 const SW=24,SH=10;
-const sc=document.createElement('canvas');sc.width=1280;sc.height=533;const sx=sc.getContext('2d');
-const base=document.createElement('canvas');base.width=sc.width;base.height=sc.height;const bx=base.getContext('2d');
+const sc=document.createElement('canvas');sc.width=innerWidth<760?640:960;sc.height=Math.round(sc.width*.41640625);const sx=sc.getContext('2d');sx.scale(sc.width/1280,sc.width/1280); /* lærredet tegnes i 1280x533-mål, men sendes mindre til grafikkortet */
+const base=document.createElement('canvas');base.width=1280;base.height=533;const bx=base.getContext('2d');
 const stex=new THREE.CanvasTexture(sc);stex.encoding=THREE.sRGBEncoding;
 const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:stex,toneMapped:false}));
 screen.position.set(0,6.8,-10.3);scene.add(screen);
@@ -378,7 +378,7 @@ function paintScreen(){
 }
 const motes=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.02+Math.random()*.05}));
 function drawScreen(t){
- const w=sc.width,h=sc.height,f=FILMS[film],T=t/1000,L=20,ph=T%L,c1=f.c[1],c0=f.c[0];
+ const w=1280,h=533,f=FILMS[film],T=t/1000,L=20,ph=T%L,c1=f.c[1],c0=f.c[0];
  const fade=(a,b,x)=>Math.max(0,Math.min(1,Math.min((x-a)/.6,(b-x)/.6)));
  sx.globalAlpha=1;sx.fillStyle='#000';sx.fillRect(0,0,w,h);
  if(t===0||ph>=16){ // titelkort
@@ -574,9 +574,10 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();
 
 // intro: glide in from high above the back rows
 {const o=pose();cam.position.set(9,15,22);look.copy(C);cam.fov=o.f;if(!still){fl={p:cam.position.clone(),l:C.clone(),f:o.f,t0:performance.now()+200,d:2600};}else{cam.position.copy(o.p);}}
-let last=performance.now(),fr=0;
+let last=performance.now(),fr=0;const tp=waslaTempo(renderer,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage});let inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now()},{passive:true});
 function loop(now){
  requestAnimationFrame(loop);
+ const busy=dragging||!!fl||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300;if(!tp(now,busy))return;
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!dragging&&!fl){
   if(Math.abs(vy)+Math.abs(vp)>1e-5){if(st.mode=='over'){st.yaw+=vy;st.pitch=Math.min(1.3,Math.max(.06,st.pitch+vp));}else{st.ly+=vy;st.lp=Math.min(.7,Math.max(-.6,st.lp+vp));}vy*=.9;vp*=.9;}
@@ -591,7 +592,7 @@ function loop(now){
   if(k>=1)fl=null;
  }else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
  cam.updateProjectionMatrix();cam.lookAt(look);
- if(!still&&(fr++&1)==0)drawScreen(now);
+ if(!still&&(!busy||(fr++&1)==0))drawScreen(now);
  marks.forEach((m,i)=>{if(m.position.y>-40){m.material.opacity=.65+.3*Math.sin(now*.004+i);}});
  renderer.render(scene,cam);
 }

@@ -6,8 +6,7 @@
 <title>Klodsen – gå rundt i en stor 3D-legetøjsbutik · Wasla</title>
 <meta name="description" content="Gå rundt i en stor legetøjsbutik på nettet: gange med varer, nyheder på podier, boldbassin, tog under loftet og en medarbejder ved kassen. En demo fra Wasla.">
 <meta name="theme-color" content="#161c40">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <link rel="canonical" href="https://wasla.dk/cases/legetoej-3d.html">
 <meta property="og:title" content="Klodsen – gå rundt i en stor 3D-legetøjsbutik">
 <meta property="og:description" content="Gange med varer, nyheder på podier, boldbassin og tog under loftet. Tryk på en vare og læg den i kurven.">
@@ -184,7 +183,7 @@ body.viewing .bub{display:none}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/loaders/GLTFLoader.js":"/lib/three160.js?v=745530","three/addons/loaders/RGBELoader.js":"/lib/three160.js?v=745530","three/addons/libs/meshopt_decoder.module.js":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/environments/RoomEnvironment.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -497,7 +496,8 @@ function staffTick(dt){if(!staff)return;smix.update(still?0:dt);const dx=pos.x-S
  let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);
  if(d<3&&!intro){if(!bubOn||clock.elapsedTime-bubAt>9)staffTalk(false);}else if(bubOn&&d>3.6){bubOn=false;bub.classList.remove('on');}
  if(bubOn){bubv.set(STAFF.x,2.0,STAFF.z).project(cam);const vis=bubv.z<1&&Math.abs(bubv.x)<1.1&&Math.abs(bubv.y)<1.1&&!$('card').classList.contains('on');bub.style.display=vis?'':'none';if(vis){bub.style.left=((bubv.x+1)/2*innerWidth)+'px';bub.style.top=((1-bubv.y)/2*innerHeight)+'px';}}}
-function frame(){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
+let halv=false,sidst=0;['pointerdown','pointermove','wheel','keydown'].forEach(k=>addEventListener(k,()=>{sidst=performance.now()},{passive:true}));
+function frame(){requestAnimationFrame(frame);if(document.hidden)return;if(performance.now()-sidst>1500&&!intro){pWait=Math.max(pWait,.3);if((halv=!halv))return;}const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
  move(dt);
  if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.duck){s.duck.position.y=.45+Math.sin(t*1.6+s.duck.userData.bob)*.012;s.duck.rotation.z=Math.sin(t*1.3+s.duck.userData.bob)*.06;}else if(s.uro)s.uro.rotation.y+=dt*.25;}
   train.t+=dt*.9;train.cars.forEach((c,i)=>{const[x,z,r]=train.at(train.t-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});

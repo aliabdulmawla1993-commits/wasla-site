@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla Stadion – 3D billetvælger</title>
 <meta name="description" content="Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-arabic-wght-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{color-scheme:dark;--bg:#070a0f;--ink:#f4f5f7;--mute:#9aa3b2;--glass:rgba(12,16,23,.72);--line:rgba(255,255,255,.1);--acc:#ff5a3c;--buy:#ffd43b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -30,6 +29,7 @@ h1,h2,p{margin:0}
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Stadion – 3D billetvælger", "description": "Wasla Stadion: drej arenaen i 3D, vælg sektion og se banen fra din plads, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/stadion.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Stadion", "item": "https://wasla.dk/cases/stadion.html"}]}]</script>
 <script src="/nogl.js?v=1"></script>
+<script src="/lib/tempo.js?v=ced14b"></script>
 </head>
 <body>
 
@@ -192,6 +192,8 @@ h1,h2,p{margin:0}
  #zoom{top:110px!important}
 }
 #choose{background:#fff;color:#0b0d12}
+/* tablet: teksten får sin egen linje over knapperne, og zoom flytter op */
+@media (min-width:861px) and (max-width:1240px){#bar{flex-wrap:wrap;row-gap:10px;justify-content:space-between}#info,#empty{flex:1 0 100%!important}#zoom{bottom:auto!important;top:76px;left:16px;right:auto!important}}
 @media (max-width:380px){.acts button{font-size:12px!important;padding:0 4px!important}.qty button{width:28px!important}}
 .has-sel #choose{display:none}
 </style>
@@ -230,17 +232,8 @@ h1,h2,p{margin:0}
   <p class="note">Billetterne sendes som QR-kode i app og på mail. Demo – ingen betaling.</p>
   <div class="sbtn"><button id="closeSum" type="button" style="border:1px solid rgba(255,255,255,.25)">Tilbage</button><button id="pay" type="button" style="background:var(--buy);color:#14120a">Gå til betaling</button></div>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-
+<script src="/lib/three128.js"></script>
+<script src="/lib/three128-stadion.js?v=f3bcb1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -734,7 +727,12 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   $('load').classList.add('gone');setTimeout(()=>$('load').remove(),900);
 
   const look=new THREE.Vector3();
+  /* skyggerne opdateres hvert 3. billede; stadion står stille, og spillerne er små */
+  renderer.shadowMap.autoUpdate=false;let sk=0,inp=performance.now()+4000;['pointerdown','pointermove','wheel'].forEach(k=>stage.addEventListener(k,()=>{inp=performance.now()},{passive:true}));
+  const tp=waslaTempo(renderer,{max:Math.min(W0?1.25:1.5,devicePixelRatio),min:.75,set:size,el:stage});
   renderer.setAnimationLoop(now=>{
+    if(!tp(now,!!anim||!!zd||now-inp<500))return;
+    if(sk++%3===0)renderer.shadowMap.needsUpdate=true;
     if(hq){hover(hq);hq=null}
     boards.forEach(t=>t.offset.x=(now*.00004)%1);
     try{live(now)}catch(err){}

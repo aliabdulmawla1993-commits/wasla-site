@@ -445,7 +445,11 @@ const tv=V();function pins(){if(pT>0&&p>.3)return;cam.updateMatrixWorld();const 
 let last=0,acc=0,cnt=0,wait=1.5,T0=0;
 function perf(dt){if((wait-=dt)>0)return;acc+=dt;if(++cnt<30)return;const ms=acc/cnt*1000;acc=cnt=0;if(ms>24&&PR>.7){PR=Math.max(.7,PR-.2);resize();wait=.6;}else if(ms<12&&PR<PRMAX){PR=Math.min(PRMAX,PR+.15);resize();wait=3;}}
 function step(dt,skip){if(!still)T0+=dt;U.uT.value=T0;M.pool.normalMap.offset.set(0,0);if(intro<1)intro=Math.min(1,intro+dt/5);if(auto&&pT===0)az+=dt*.022;tourStep(dt);if(mT<1){mT=Math.min(1,mT+dt/1.6);lerpMode(sm(0,1,mT));}camera(dt);life(dt);pins();if(!skip)R.render(scene,cam);}
-function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return;}const d=last?Math.min((n-last)/1000,.1):.016;last=n;perf(d);step(d);}
+let halv=false,sidst=performance.now()+6000;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(k=>addEventListener(k,()=>{sidst=performance.now();},{passive:true}));
+function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return;}
+ /* i ro: hvert andet billede. Alt bevæger sig stadig, men telefonen bliver ikke varm */
+ if(n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1){wait=Math.max(wait,.3);if((halv=!halv))return;}
+ const d=last?Math.min((n-last)/1000,.1):.016;last=n;perf(d);step(d);}
 applyLight();env();resize();lang();lights();reef();deep();shadowFor(true);
 window.SOLVIG={tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();reef();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,get p(){return p}};
 step(.016);$('load').classList.add('done');

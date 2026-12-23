@@ -6,8 +6,7 @@
 <title>Solvig – vælg din ferievilla i 3D og se udsigten først · Wasla</title>
 <meta name="description" content="Flyv ned over øen, gå ind i villaen, se udsigten fra terrassen og dyk ned i lagunen, før du booker. En demo til hoteller og ferieudlejning fra Wasla.">
 <meta name="theme-color" content="#063a44">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <link rel="canonical" href="https://wasla.dk/cases/ferie-3d.html">
 <meta property="og:title" content="Solvig – vælg din ferievilla i 3D">
 <meta property="og:description" content="Flyv ned over øen, gå ind i villaen og se udsigten, før du booker.">
@@ -141,8 +140,8 @@ dialog dt:last-of-type,dialog dd:last-of-type{border-top:1px solid var(--line);p
  <div class="cft"><div><b id="ct"></b><span id="ctn"></span></div><button type="button" class="cta" id="cok" data-t="done">Vis villaen</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><button type="button" class="x" id="dx">×</button><h2 id="dh"></h2><dl id="dd"></dl><p class="demo" data-t="demo"></p><div class="lnk"><a href="tel:+4560484470" data-t="call"></a><a href="/#kontakt" data-t="write"></a></div></dialog>
 <script src="/nogl.js?v=1"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="/cases/ferie-3d.js?v=3"></script>
+<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/loaders/GLTFLoader.js":"/lib/three160.js?v=745530","three/addons/loaders/RGBELoader.js":"/lib/three160.js?v=745530","three/addons/libs/meshopt_decoder.module.js":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/environments/RoomEnvironment.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
+<script type="module" src="/cases/ferie-3d.js?v=4"></script>
 <script src="/site.js?v=4" defer></script>
 </body>
 </html>
