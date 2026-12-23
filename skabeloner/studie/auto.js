@@ -177,7 +177,7 @@ A.mix=async function(o={}){
 
 /* ---------- 3. MASTER ---------- */
 /* mål for klang: niveau pr. oktav i forhold til 500-2000 Hz */
-const KLANG={std:[5,2,-4,-10],house:[7,1,-4,-9],trap:[9,1,-4,-9],lofi:[5,3,-7,-16],ballade:[2,2,-5,-12],arab:[4,2,-3,-9],afro:[6,2,-4,-9]};
+const KLANG=A.KLANG={std:[5,2,-4,-10],house:[7,1,-4,-9],trap:[9,1,-4,-9],lofi:[5,3,-7,-16],ballade:[2,2,-5,-12],arab:[4,2,-3,-9],afro:[6,2,-4,-9]};
 A.MÅL={stream:{navn:'Spotify og YouTube',l:-14,loft:-1},apple:{navn:'Apple Music',l:-16,loft:-1},høj:{navn:'Høj og tæt',l:-10,loft:-1},klub:{navn:'Klub',l:-8.5,loft:-.8},radio:{navn:'Radio og tv (EBU R128)',l:-23,loft:-1}};
 A.master=async function(o={}){
  const frem=o.frem||(()=>{}),mål=A.MÅL[o.mål]||A.MÅL.stream,S=JSON.parse(JSON.stringify(W.S)),log=[],M=S.master,ps=60/S.bpm/4*W.T;
@@ -226,7 +226,7 @@ A.panel=function(rod){
  const frem=(t,v)=>{$('st').textContent=t;bar.style.width=Math.round(v*100)+'%'};
  const skriv=(t,L)=>{const h=document.createElement('li');h.className='au-h';h.textContent=t;$('log').append(h);L.forEach(x=>{const l=document.createElement('li');l.textContent=x;$('log').append(l)})};
  const sæt=S=>{W.nuGem();W.indlæs(S);W.nuGem()};
- const kør=async trin=>{if(igang||!W.graf)return;if(W.optager){W.sig('besked','Stop optagelsen først.');return}igang=true;kn.forEach(b=>b.disabled=true);$('log').textContent='';if($('d'))$('d').hidden=false;const spillede=W.spiller;try{W.nuGem();
+ const kør=A.kør=async(trin,v)=>{if(v){/* valg fra chatten vises også i menuerne */if(v.genre&&G[v.genre])$('g').value=v.genre;if(v.stemning&&STEM[v.stemning])$('s').value=v.stemning;if(v.tone!=null)$('t').value=v.tone;if(v.mål)$('l').value=v.mål}if(igang||!W.graf)return;if(W.optager){W.sig('besked','Stop optagelsen først.');return}igang=true;kn.forEach(b=>b.disabled=true);$('log').textContent='';if($('d'))$('d').hidden=false;const spillede=W.spiller;try{W.nuGem();
    if(trin.includes('p')){frem('Skriver',.1);await pause();if(W.spiller)W.stop();let tone=+$('t').value;const egen=tone<0?A.stemmensToneart($('s').value):null;if(egen!=null)tone=egen;const r=A.producer({genre:$('g').value,stemning:$('s').value,tone,frø:(Math.random()*2**31)|0});if(egen!=null)r.log.unshift('Tonearten er valgt efter din stemme');sæt(r.S);W.pladsNu=2;skriv('Producer',r.log);await pause()}
    if(trin.includes('m')){const L=[];for(const s of W.S.spor.filter(s=>A.erStemme(s)&&!s.ren&&!s.mute&&!selv(s.id)))L.push(...await A.stemme(s,{rens:.8,jævn:1,sss:1,tone:.75},frem));if(L.length)skriv('Stemmen',L);const r=await A.mix({frem});r.S.sang=W.S.sang.slice();r.S.mønstre=JSON.parse(JSON.stringify(W.S.mønstre));sæt(r.S);skriv('Mix',r.log)}
    if(trin.includes('a')){const r=await A.master({frem,mål:$('l').value});sæt({...JSON.parse(JSON.stringify(W.S)),master:r.S.master,masteret:r.S.masteret,auto:r.S.auto,hånd:r.S.hånd||{}});if(W.graf.M.maaler)W.graf.M.maaler.port.postMessage('nul');skriv('Master',r.log)}

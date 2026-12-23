@@ -158,3 +158,6 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 - Lydstudierne: `skabeloner/studie/auto.js` skriver sangen (`Auto.producer`), mixer (`Auto.mix`) og masterer (`Auto.master`) ud fra målinger og faste regler. Alt kan fortrydes.
 - Studio Nord har kontakten Automatisk/Manuelt, og hvert spor kan stå på Auto eller Selv. Knapper, der er rørt med hånden, bliver aldrig ændret af automatikken.
 - `skabeloner/studie/stemme.js` er teknikeren til stemmen: støj, jævnt niveau, s-lyde, tone, dublering, harmoni. Kører i en baggrundstråd. Originalen gemmes.
+
+### Chatten i Studio Nord (`skabeloner/studie/spar.js`)
+Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver handlinger, `Spar.gør(handling)` udfører dem og fortæller hvad der blev ændret. Kan den ikke noget, siger den det (`type:'nej'`). Ny sætning, den misforstår: ret ordlisterne øverst, og kør de gamle prøvesætninger igen, så intet andet går i stykker.
