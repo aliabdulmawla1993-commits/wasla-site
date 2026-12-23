@@ -45,8 +45,8 @@ function proj(p,cy,sy,cx,sx){var X=p.x*cy-p.z*sy,Z=p.x*sy+p.z*cy,Y=p.y*cx-Z*sx;Z
 /* tegnes 20-30 gange i sekundet med samme fart som før; streger og prikker samles efter styrke, så telefonen ikke arbejder i ro */
 function bundt(m,fn){for(var b in m){x.beginPath();fn(b,m[b])}}
 /* løkken stopper helt, når netværket ikke ses, fanen er skjult, eller brugeren har valgt mindre bevægelse */
-var kører=0;function start(){if(!kører&&vis&&!document.hidden){kører=1;sidst=0;requestAnimationFrame(frame)}}
-function frame(k){if(!vis||document.hidden){kører=0;return}if(still)kører=0;else requestAnimationFrame(frame);if(sidst&&k-sidst<gap-4)return;if(!sidst)sidst=k-16.7;var st=Math.min(6,(k-sidst)/16.7);sidst=k;if(!still)rot+=.0016*st;var fo=1-Math.pow(.96,st);mx+=(tx-mx)*fo;my+=(ty-my)*fo;
+var kører=0;function start(){cancelAnimationFrame(kører);kører=0;if(vis&&!document.hidden){sidst=0;kører=requestAnimationFrame(frame)}}
+function frame(k){if(!vis||document.hidden){kører=0;return}kører=still?0:requestAnimationFrame(frame);if(sidst&&k-sidst<gap-4)return;if(!sidst)sidst=k-16.7;var st=Math.min(6,(k-sidst)/16.7);sidst=k;if(!still)rot+=.0016*st;var fo=1-Math.pow(.96,st);mx+=(tx-mx)*fo;my+=(ty-my)*fo;
 var ay=rot+mx*.9,ax=-.25+my*.6,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);x.clearRect(0,0,W,H);
 for(i=0;i<N;i++)Q[i]=proj(P[i],cy,sy,cx,sx);
 var A,B,al,m={};x.lineWidth=1;for(i=0;i<E.length;i++){A=Q[E[i][0]];B=Q[E[i][1]];al=Math.round(Math.max(0,.5-(A.z+B.z)*.35)*.55*16);if(al)(m[al]=m[al]||[]).push(A,B)}
