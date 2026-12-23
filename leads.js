@@ -46,12 +46,12 @@
     var navn = v('n'), tlf = v('t'), besked = v('b');
     var wa = '<a href="https://wa.me/4560484470?text=' + encodeURIComponent(T.hi + navn + ' (' + tlf + '). ' + besked) + '" target="_blank" rel="noopener">' + T.wa + '</a>';
     var tel = '<a href="tel:+4560484470">60 48 44 70</a>';
-    var btn = f.querySelector('button[type="submit"]'), bt = btn && btn.textContent;
+    var btn = f.querySelector('button[type="submit"]'), bt = btn && btn.textContent, sent = false;
     if (btn) { btn.disabled = true; btn.textContent = T.sending; }
     send({ type: 'kontakt', navn: navn, telefon: tlf, besked: besked }).then(function (r) {
-      if (r.confirmed) { show(T.ok(esc(navn.split(' ')[0] || '')) + wa + '.'); f.reset(); if (window.wTrack) wTrack('generate_lead', { method: 'kontaktformular' }); }
+      if (r.confirmed) { sent = true; show(T.ok(esc(navn.split(' ')[0] || '')) + wa + '.'); f.reset(); if (window.wTrack) wTrack('generate_lead', { method: 'kontaktformular' }); }
       else show(T.unconf + wa + T.or + tel + '.');
     }, function () { show(T.err + wa + T.or + tel + '.', true); })
-    .then(function () { if (btn) { btn.disabled = false; btn.textContent = bt; } });
+    .then(function () { if (btn) { btn.disabled = false; btn.textContent = bt; if (sent && window.mkSent) setTimeout(function () { mkSent(btn); }, 60); } });
   });
 })();

@@ -133,3 +133,11 @@ Svar i FAQ'erne med tal eller løfter er markeret med `<!-- REDAKTØR: bekræft 
 - GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
 - Search Console: https://wasla.dk/ verificeret med google5b2a791a93759f8d.html (slet ikke filen). sitemap.xml indsendt, 62 sider.
 - PSI_KEY: Google Cloud-projekt "wasla-hjemmeside", nøgle kun til PageSpeed API og wasla.dk/*. "Tjek min side" testet live.
+
+## Små bevægelser (mikro.js)
+
+Alle sider og skabeloner bruger `mikro.js`. Nye skabeloner skal have linjen før `</body>` med deres egen stil, så de ikke ligner hinanden:
+
+`<script src="/mikro.js?v=1" data-m="fill" defer></script>`
+
+Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen-understregning, plus til kryds, hop ved valg, markørring og "Sendt" er altid med. `mkSent(knap)` må kun kaldes, når noget faktisk er sendt.
