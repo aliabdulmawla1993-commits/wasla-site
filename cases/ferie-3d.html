@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solvig – vælg din ferievilla i 3D og se udsigten først · Wasla</title>
-<meta name="description" content="Flyv ned over øen, vælg en villa, gå indenfor og se udsigten fra terrassen, før du booker. En demo til hoteller og ferieudlejning fra Wasla.">
+<meta name="description" content="Flyv ned over øen, gå ind i villaen, se udsigten fra terrassen og dyk ned i lagunen, før du booker. En demo til hoteller og ferieudlejning fra Wasla.">
 <meta name="theme-color" content="#063a44">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
@@ -26,11 +26,11 @@ a{color:inherit}
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0;pointer-events:none}
 .top>*{pointer-events:auto}
 .logo{font-weight:800;font-size:26px;letter-spacing:-.04em;color:#fff;text-shadow:0 1px 14px rgba(0,40,50,.45);line-height:1}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{transition:opacity .4s;display:flex;gap:8px;align-items:center}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px}
 .seg button{min-height:38px;min-width:40px;padding:0 12px;border-radius:9px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.back{background:var(--paper);border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;text-decoration:none}
+.unused{background:var(--paper);border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;text-decoration:none}
 .pins{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:opacity .3s}
 .pins.off{opacity:0;visibility:hidden}
 .pin{position:absolute;left:0;top:0;pointer-events:auto;background:var(--paper);border-radius:10px;min-width:34px;height:34px;padding:0 9px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,50,60,.28);will-change:transform}
@@ -69,44 +69,80 @@ dialog .demo{background:var(--foam);border-radius:14px;padding:14px;margin:0 0 1
 dialog .lnk{display:flex;gap:8px;flex-wrap:wrap}.lnk a{flex:1 1 150px;min-height:48px;border-radius:14px;display:grid;place-items:center;text-decoration:none;font-weight:700;background:var(--coral);color:#fff}.lnk a+a{background:var(--foam);color:var(--ink)}
 .load{position:fixed;inset:0;z-index:20;background:#0b5a68;color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}.load.done{opacity:0;visibility:hidden}
 .load b{display:block;font-size:clamp(48px,11vw,96px);letter-spacing:-.06em;line-height:1;font-weight:800}
+.panel{transition:opacity .4s,transform .4s}
+.mb{width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-content:center;gap:6px}.mb i{width:19px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s}.mb[aria-expanded=true] i:first-child{transform:translateY(4.2px) rotate(45deg)}.mb[aria-expanded=true] i:last-child{transform:translateY(-4.2px) rotate(-45deg)}
+.menu{position:absolute;top:calc(68px + env(safe-area-inset-top));right:var(--pad);width:300px;max-height:calc(100dvh - 90px);overflow:auto;background:var(--paper);border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,45,55,.35);display:grid;gap:6px;z-index:9}.menu[hidden]{display:none}
+.ml{font-size:13px;color:var(--mute)}.menu .seg{background:var(--foam);margin-bottom:8px}.menu .seg button{flex:1;padding:0 6px}
+.menu input{height:46px;border:1.5px solid #86a5a7;border-radius:12px;padding:0 12px;font-weight:600;font-size:16px;width:100%;background:#fff}.menu small{color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:6px}
+.mi{min-height:46px;border-radius:12px;background:var(--foam);padding:0 13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;text-decoration:none;text-align:start;font-size:15px}.mi:hover{background:#d3ebe8}
+#snd em{width:40px;height:24px;border-radius:12px;background:#8fa9ab;position:relative;transition:background .2s}#snd em::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}#snd[aria-pressed=true] em{background:var(--coral)}#snd[aria-pressed=true] em::after{transform:translateX(16px)}
+.plan{width:100%;text-align:start;border:1.5px solid #9bb7b8;border-radius:13px;padding:9px 13px;margin-top:14px;min-height:58px}.plan:hover{background:var(--foam)}.plan>span{display:block;font-size:13px;color:var(--mute)}.plan b{display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
+.br{position:fixed;z-index:3;right:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));display:flex;gap:8px}.br .wasla{position:static}.play{background:var(--paper);border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}.play::before{content:'';display:inline-block;border:6px solid transparent;border-inline-start:9px solid var(--coral);border-inline-end:0;margin-inline-end:9px;vertical-align:-1px}
+.capw{position:fixed;z-index:6;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;gap:16px;padding:0 20px;text-align:center}.capw p{margin:0;color:#fff;font-weight:700;font-size:clamp(24px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;max-width:20ch;min-height:2.2em;display:grid;align-items:end;text-wrap:balance;text-shadow:0 2px 26px rgba(0,30,40,.75),0 0 3px rgba(0,30,40,.5)}.capw button{background:var(--paper);border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+.tour .capw{display:flex}.tour :is(.panel,.rail,.br,.hint,.pins,.tools){opacity:0;visibility:hidden}
+.splash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(#eafffb,#3cc7c4 60%,#0f8d98)}.splash.go{animation:sp .7s ease-out}@keyframes sp{0%{opacity:.95}100%{opacity:0}}
+#cal{width:min(430px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:22px;overflow:auto}#cal h2{margin-bottom:2px;font-size:26px}.cv{margin:0;color:var(--mute)}
+.cmh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}.cmh button{width:44px;height:44px;border-radius:12px;background:var(--foam);font-size:22px}.cmh button:disabled,.stp button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;text-align:center;font-variant-numeric:tabular-nums}.grid .wd{font-size:13px;color:var(--mute);padding:4px 0}.grid button{height:42px;font-weight:600;border-radius:11px}.grid button:not(:disabled):hover{background:var(--foam)}.grid button:disabled{color:#6f898c;font-weight:400;cursor:default}.grid .tk:disabled{text-decoration:line-through}
+.grid .in{background:#cdeae6!important;border-radius:0}.grid .a,.grid .b{background:var(--coral)!important;color:#fff!important}
+.tip{margin:6px 0 10px;color:var(--mute);font-size:14px;min-height:1.4em}.row{display:flex;align-items:center;justify-content:space-between;font-weight:600;border-top:1px solid var(--line);padding:9px 0}.row .stp{width:124px;height:40px}.row .stp button{width:40px;height:40px;margin:0}
+#cal fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:10px 0 4px}#cal legend{float:left;width:100%;font-weight:600;padding:0 0 4px}#exs{clear:both}#exs label{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}#exs input{width:22px;height:22px;accent-color:var(--coral);flex:none;margin:0}#exs span{display:flex;flex:1;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}#exs b{font-weight:500}#exs small{color:var(--mute);font-size:13px}
+.cft{position:sticky;bottom:-22px;margin:8px -22px -22px;padding:12px 22px 20px;background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.cft b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.1}.cft span{color:var(--mute);font-size:13px}.cft .cta{width:auto;padding:0 20px;flex:none}
+dialog dt:last-of-type,dialog dd:last-of-type{border-top:1px solid var(--line);padding-top:8px;font-weight:700;color:var(--ink)}dialog dl{gap:7px 0}dialog dt{padding-inline-end:18px}dialog dd{text-align:end}
+[dir=rtl] .arr,[dir=rtl] .cmh{direction:ltr}[dir=rtl] body{font-family:'Bricolage Grotesque','Segoe UI','Geeza Pro',Tahoma,sans-serif;letter-spacing:0}[dir=rtl] :is(h1,h2,b,.capw p){letter-spacing:0!important}[dir=rtl] dialog h2{margin:0 0 12px 44px}[dir=rtl] dialog .x{right:auto;left:14px}[dir=rtl] .hint{text-align:right}
 @media(max-width:760px){
  .logo{font-size:23px}.back{display:none}.seg button{padding:0 9px;font-size:13px;min-width:38px}
  .panel{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));padding:14px;border-radius:18px}
  .desc{display:none}.phead h1{font-size:23px}.phead p{font-size:13px;margin-top:2px}.form{margin-top:10px}.sum{margin:9px 0 8px}
- .rail{flex-direction:row;top:calc(68px + env(safe-area-inset-top));left:10px;right:10px;transform:none;justify-content:space-between;gap:0;padding:3px}.rail button{padding:0 5px;font-size:13px;flex:1;text-align:center}
- .hint{display:none}.wasla{bottom:auto;top:calc(124px + env(safe-area-inset-top));right:10px;min-height:36px;font-size:12px;padding:0 10px;border-radius:10px}
+ .rail{flex-direction:row;top:calc(68px + env(safe-area-inset-top));left:10px;right:10px;transform:none;justify-content:space-between;gap:0;padding:3px}.rail button{padding:0 6px;font-size:13px;flex:1 0 auto;text-align:center}
+ .hint{display:none}.br{bottom:auto;top:calc(126px + env(safe-area-inset-top));right:10px;left:10px;justify-content:space-between}.wasla,.play{min-height:40px;font-size:13px;padding:0 12px}.plan{margin-top:10px;min-height:54px;padding:7px 12px}.menu{right:10px;left:10px;width:auto}.capw p{max-width:16ch}#cal{padding:18px}.cft{margin:8px -18px -18px;padding:12px 18px 16px;bottom:-18px}.grid button{height:40px}
  .pin{height:30px;min-width:30px;font-size:13px;padding:0 8px}}
-@media(max-height:560px) and (min-width:761px){.desc{display:none}.panel{padding:14px;width:320px}.phead h1{font-size:23px}.form{margin-top:8px}.sum{margin:8px 0}.hint{display:none}}
+@media(max-height:560px) and (min-width:761px){.desc{display:none}.panel{padding:14px;width:320px}.phead h1{font-size:23px}.form{margin-top:8px}.sum{margin:8px 0}.hint{display:none}.plan{min-height:50px;margin-top:8px;padding:5px 12px}.rail{top:calc(64px + env(safe-area-inset-top));transform:none;gap:0;padding:3px}.rail button{min-height:36px;font-size:14px}.menu{top:62px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="load" id="load"><div><b>Solvig</b><span id="lp">Gør øen klar …</span></div></div>
+<div class="load" id="load"><div><b>Solvig</b><span data-t="load">Gør øen klar …</span></div></div>
 <canvas id="gl" tabindex="0" aria-label="3D-visning af ferieøen Solvig. Træk for at kigge rundt. Rul for at komme tættere på."></canvas>
+<div class="splash" id="splash"></div>
 <header class="top">
- <div class="logo">Solvig</div>
+ <div class="logo" id="logo">Solvig</div>
  <div class="tools">
-  <a class="back" href="/#cases" data-t="back">Alle cases</a>
   <div class="seg" id="tod" role="group" aria-label="Tidspunkt"><button type="button" data-m="0" aria-pressed="true" data-t="day">Dag</button><button type="button" data-m="1" aria-pressed="false" data-t="eve">Solnedgang</button><button type="button" data-m="2" aria-pressed="false" data-t="night">Nat</button></div>
-  <div class="seg" id="lang" role="group" aria-label="Sprog"><button type="button" id="lb" aria-pressed="false" aria-label="Switch to English">EN</button></div>
+  <button type="button" class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+ </div>
+ <div class="menu" id="menu" hidden>
+  <span class="ml" data-t="lng">Sprog</span>
+  <div class="seg" id="lang"><button type="button" data-l="da" aria-pressed="true">Dansk</button><button type="button" data-l="en" aria-pressed="false" lang="en">English</button><button type="button" data-l="ar" aria-pressed="false" lang="ar">العربية</button></div>
+  <label class="ml" for="bn" data-t="brand">Prøv med jeres navn</label>
+  <input id="bn" type="text" maxlength="24" autocomplete="off" placeholder="Hotel …"><small data-t="bh"></small>
+  <button type="button" class="mi" id="snd" aria-pressed="false"><span data-t="snd">Havlyd</span><em></em></button>
+  <button type="button" class="mi" id="share" data-t="share"></button>
+  <a class="mi" href="/#cases" data-t="back">Alle cases</a>
  </div>
 </header>
 <div class="pins" id="pins"></div>
 <nav class="rail" id="rail" aria-label="Gå gennem villaen"></nav>
-<section class="panel" aria-label="Villa og booking">
- <div class="phead"><div><h1 id="vn"></h1><p id="vf"></p></div><div class="arr"><button type="button" id="prev" aria-label="Forrige villa">←</button><button type="button" id="next" aria-label="Næste villa">→</button></div></div>
+<section class="panel">
+ <div class="phead"><div><h1 id="vn"></h1><p id="vf"></p></div><div class="arr"><button type="button" id="prev">←</button><button type="button" id="next">→</button></div></div>
  <p class="desc" id="vd"></p>
- <div class="form"><div class="fld"><label for="date" data-t="arr">Ankomst</label><input type="date" id="date"></div>
- <div class="fld"><span class="l" data-t="nights">Nætter</span><div class="stp"><button type="button" id="nm" aria-label="Færre nætter">−</button><span id="nn" aria-live="polite">7</span><button type="button" id="np" aria-label="Flere nætter">+</button></div></div></div>
+ <button type="button" class="plan" id="plan"><span data-t="plan">Dato, gæster og tilvalg</span><b><span id="pd"></span><span id="pg"></span></b></button>
  <div class="sum" id="sum" aria-live="polite"><b id="tot"></b><span id="pn"></span></div>
  <button type="button" class="cta" id="cta"></button>
 </section>
 <div class="hint" id="hint"></div>
-<a class="wasla" href="/#cases"><span data-t="by">Demo fra</span><b>Wasla</b></a>
-<dialog id="dlg" aria-labelledby="dh"><button type="button" class="x" id="dx" aria-label="Luk">×</button><h2 id="dh"></h2><dl id="dd"></dl><p class="demo" data-t="demo"></p><div class="lnk"><a href="tel:+4560484470" data-t="call"></a><a href="/#kontakt" data-t="write"></a></div></dialog>
+<div class="br"><button type="button" class="play" id="play" data-t="tour">Se turen</button><a class="wasla" href="/#cases"><span data-t="by">Demo fra</span><b>Wasla</b></a></div>
+<div class="capw"><p id="cap" aria-live="polite"></p><button type="button" id="stop" data-t="stop">Stop turen</button></div>
+<dialog id="cal" aria-labelledby="chh"><button type="button" class="x" id="cx">×</button><h2 id="chh" data-t="ch"></h2><p class="cv" id="cv"></p>
+ <div class="cmh"><button type="button" id="pm">‹</button><b id="cmn" aria-live="polite"></b><button type="button" id="nmo">›</button></div>
+ <div class="grid" id="grid"></div><p class="tip" id="ctip" aria-live="polite"></p>
+ <div class="row"><span data-t="guests">Gæster</span><div class="stp"><button type="button" id="gm">−</button><span id="gn" aria-live="polite">2</span><button type="button" id="gp">+</button></div></div>
+ <fieldset><legend data-t="extras">Tilvalg</legend><div id="exs"><label><input type="checkbox"><span><b></b><small></small></span></label><label><input type="checkbox"><span><b></b><small></small></span></label><label><input type="checkbox"><span><b></b><small></small></span></label></div></fieldset>
+ <div class="cft"><div><b id="ct"></b><span id="ctn"></span></div><button type="button" class="cta" id="cok" data-t="done">Vis villaen</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dh"><button type="button" class="x" id="dx">×</button><h2 id="dh"></h2><dl id="dd"></dl><p class="demo" data-t="demo"></p><div class="lnk"><a href="tel:+4560484470" data-t="call"></a><a href="/#kontakt" data-t="write"></a></div></dialog>
 <script src="/nogl.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="/cases/ferie-3d.js?v=1"></script>
+<script type="module" src="/cases/ferie-3d.js?v=2"></script>
 <script src="/site.js?v=4" defer></script>
 </body>
 </html>
