@@ -4,7 +4,7 @@ import os, re, glob
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 os.chdir(ROOT)
 SKIP = re.compile(r'^(skabeloner/|nour/|_includes/|node_modules/)')
-V = {"site": 4, 'leads': 2, 'config': 4, 'wchat': 3, 'w.js': 8, 'w.css': 14}
+V = {"site": 4, 'leads': 2, 'config': 4, 'wchat': 3, 'w.js': 8, 'w.css': 21}
 FAV = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 CFG = f'<script src="/config.js?v={V["config"]}"></script>'
 pages = sorted(set(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/index.html')))
