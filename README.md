@@ -151,3 +151,8 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 - Skrifttyper ligger i `/fonts` og 3D-biblioteket i `/lib`. Brug ikke Google Fonts, cdnjs eller jsdelivr i skabeloner og cases.
 - `lib/tempo.js` sænker opløsningen, hvis en 3D-side hakker, og halverer tempoet, når kunden ikke rører noget.
 - 3D-modeller: højst ca. 18.000 trekanter, farvebillede 1024 px, øvrige 512 px, meshopt-pakket. Tøjbutikken åbner, når rummet er klar, og henter varerne bagefter.
+
+## Farver og egne temaer (23.12.2026)
+- Wasla: kobolt `#1b36c8`, abrikos `#ffb07c`, lys baggrund `#eef2fa`, blæk `#131b4a`. Kontaktsektionen er abrikos. Ingen kursiv serif, ingen lysende pletter.
+- Skabeloner: hver side har `<body data-s="navn">` og sin egen verden i `egen.css`. Efter rettelser: `npm i --no-save esbuild && node tools/hurtig/byg.mjs`.
+- Lydstudierne: `skabeloner/studie/auto.js` skriver sangen (`Auto.producer`), mixer (`Auto.mix`) og masterer (`Auto.master`) ud fra målinger og faste regler. Alt kan fortrydes.

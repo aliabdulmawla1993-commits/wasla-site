@@ -401,3 +401,12 @@
 @media(max-width:860px){[data-s=taco] .hx-poster .wrap{grid-template-columns:1fr;gap:36px}[data-s=jul] .hx-warm .arches{gap:10px}[data-s=gourmet] .hx-full .wrap{padding:44px 26px 36px}}
 @media(max-width:700px){[data-s=jul] .hx-warm .arches{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){[data-s=bureau] .hx-grid .wrap{grid-template-columns:1fr 1fr}[data-s=bureau] .hx-grid .c-tel{grid-column:auto}[data-s=restaurant] .hx-full{min-height:0}}
+/* læsbarhed */
+[data-s=bureau],[data-s=taco]{--ac-tx:#111}
+[data-s=cykel]{--ac-tx:#14213d}
+[data-s=taco] .grp{color:#111}
+[data-s=julelatte] .row .p{color:#3a0d0a}[data-s=julelatte] .row .d,[data-s=julelatte] .head p{color:#ffe9dc}
+[data-s=skonhed]{--ac:#8f5a4b}[data-s=skonhed] .btn{background:#8f5a4b;border-color:#8f5a4b}
+[data-s=sneaker]{--card:#122ac4;--field:#122ac4}
+[data-s] .dstock.in,[data-s] .dpr em.in{color:color-mix(in srgb,#2e9b63 52%,var(--tx))}[data-s] .low{color:color-mix(in srgb,#c7821a 50%,var(--tx))}[data-s] .out{color:color-mix(in srgb,#c24a3a 55%,var(--tx))}
+[data-s] .dsteps span{color:color-mix(in srgb,var(--tx) 88%,transparent)}

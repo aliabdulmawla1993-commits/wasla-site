@@ -117,6 +117,18 @@ dialog h3{font:600 32px/1 BC;margin-bottom:14px}dialog label{display:block;margi
 .pris{list-style:none;margin-top:28px;border-top:1px solid #33433f}.pris li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #33433f;font-size:18px}.pris b{font:600 22px BC;white-space:nowrap}
 .form{background:var(--tape);color:#1d2422;padding:28px;border-radius:4px}.form label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}.form p{color:#4a534f;font-size:14px;margin-top:12px}.form label.hk{display:flex;gap:9px;font-weight:400;font-size:15px}.form label.hk input{width:auto}
 footer{border-top:1px solid #263230;padding:28px;max-width:1720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8fa099;font-size:14px}footer a{color:var(--ben)}
+/* tre knapper, der gør arbejdet */
+#auto{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0;border-bottom:3px solid #324443;background:#3a4e4d}
+.au-trin{padding:20px 22px 22px;border-right:2px solid #2f4140;display:flex;flex-direction:column;gap:10px}
+.au-trin h3{font:600 40px/1 BC}.au-trin p{color:var(--mut);max-width:32em;flex:1}
+.au-valg{display:flex;gap:12px;flex-wrap:wrap;font:500 15px BC}.au-valg label{color:var(--mut);display:grid;gap:4px}.au-valg select{background:#2b3a39;border:1px solid #223130;border-radius:3px;padding:9px 8px;color:var(--ben);font:500 17px BC}
+#auto button{border:0;border-radius:4px;background:#e4dfcf;color:#1b2422;font:600 18px BC;box-shadow:0 5px 0 #a49d88,0 8px 10px #0006;padding:14px 18px;align-self:flex-start}
+#auto button:active{transform:translateY(4px);box-shadow:0 1px 0 #a49d88}#auto button:disabled{opacity:.55;cursor:wait}
+.au-alt{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 22px 20px;border-top:2px solid #2f4140;position:relative}
+#auto #au-alt{background:var(--rød);color:#fff;box-shadow:0 5px 0 #6f2119,0 8px 10px #0006;font-size:24px;padding:16px 30px}#auto #au-f{align-self:center;background:none;box-shadow:none;color:var(--ben);text-decoration:underline;text-underline-offset:4px}
+#au-st{font:500 20px BC;color:#f0c66a}.au-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:#1d2827}.au-bar i{display:block;height:100%;width:0;background:var(--okker);transition:width .3s}
+#au-log{grid-column:1/-1;list-style:none;background:var(--tape);color:#1d2422;columns:2;column-gap:44px;padding:22px 26px;font-size:15.5px}#au-log:empty{display:none}#au-log li{break-inside:avoid;padding:4px 0;border-bottom:1px solid #cfc7ad}#au-log .au-h{font:600 24px BC;border:0;padding-top:10px;break-after:avoid}
+@media(max-width:900px){#auto{grid-template-columns:1fr}.au-trin{border-right:0;border-bottom:2px solid #2f4140}#au-log{columns:1;padding:18px 14px}}
 @media(max-width:1100px){.bord{grid-template-columns:minmax(0,1fr)}.bro{grid-template-columns:1fr 1fr}.info{text-align:left;min-width:0}.noder{grid-template-columns:1fr}.efter{grid-template-columns:1fr;gap:50px;padding-top:70px}.skilt{flex-direction:column;align-items:flex-start}}
 @media(max-width:640px){.bro{grid-template-columns:1fr;gap:12px;padding:12px}.dæk{padding:12px}.skilt{padding:30px 16px 20px}.pult{border-radius:0}.tk{flex:1;min-width:0;padding:0 6px}.tr,.tæl{width:100%}.navne{grid-template-columns:70px 1fr}.mst{border-left:0;border-top:3px solid #324443}.info{height:26px;overflow:hidden}.efter{padding-left:16px;padding-right:16px}.k{flex-basis:88px}}
 @media(prefers-reduced-motion:reduce){.rum,#dør,.flyv .fd s{transition:none}}
@@ -126,16 +138,17 @@ footer{border-top:1px solid #263230;padding:28px;max-width:1720px;margin:0 auto;
 <div id="dør"><div>
  <svg viewBox="0 0 64 64" fill="none" stroke="#e9e4d4" stroke-width="2.4" aria-hidden="true"><path d="M10 40v-8a22 22 0 0 1 44 0v8"/><rect x="7" y="37" width="11" height="19" rx="2"/><rect x="46" y="37" width="11" height="19" rx="2"/></svg>
  <h1>Tag høretelefoner på.</h1>
- <p>Bag døren står en pult, der virker. Sangen ligger klar på sporene, og alt kan flyttes.</p>
+ <p>Bag døren står en pult, der skriver, mixer og masterer selv. Du bestemmer, hvad den skal lave.</p>
  <button class="ind" type="button" id="ind">Tænd pulten</button>
  <button class="uden" type="button" id="uden">Fortsæt uden lyd</button>
 </div></div>
 
 <div class="rum">
-<header class="skilt"><div><h2>Studio Nord</h2></div><div><p>Producer, mix og master din sang her på siden. Når du vil have ører, der har gjort det i tyve år, sender du den videre til os.</p><nav aria-label="Menu"><a href="#pult">Pulten</a><a href="#priser">Priser</a><a href="#send">Send din sang</a></nav></div></header>
+<header class="skilt"><div><h2>Studio Nord</h2></div><div><p>Vælg en genre, og pulten skriver, mixer og masterer sangen selv. Du kan også lægge dine egne spor ind og flytte hver eneste knap bagefter.</p><nav aria-label="Menu"><a href="#pult">Pulten</a><a href="#priser">Priser</a><a href="#send">Send din sang</a></nav></div></header>
 
 <main>
 <section class="pult" id="pult" aria-label="Lydstudie">
+ <div id="auto" data-genre="soul" aria-label="Automatisk producer, mix og master"></div>
  <div class="bro">
   <div class="tr"><button class="tk" type="button" id="hjem" aria-label="Til start">|◀</button><button class="tk" type="button" id="spil" aria-label="Afspil eller stop">Spil</button><button class="tk rec" type="button" id="rec">Optag</button><button class="tk" type="button" id="løkke" aria-pressed="false">Løkke</button></div>
   <div class="tæl"><div><span id="takt">1.1</span><small>takt</small></div><div><span id="tid">0:00,0</span><small>tid</small></div></div>
@@ -163,7 +176,7 @@ footer{border-top:1px solid #263230;padding:28px;max-width:1720px;margin:0 auto;
 
 <dialog id="eksd"><h3>Eksportér</h3><label for="eh">Hvad</label><select id="eh"><option value="master">Færdig master (stereo)</option><option value="spor">Alle spor hver for sig (zip)</option></select><label for="es">Samplerate</label><select id="es"><option value="48000">48 kHz</option><option value="44100">44,1 kHz</option><option value="96000">96 kHz</option></select><label for="eb">Opløsning</label><select id="eb"><option value="24">24 bit</option><option value="16">16 bit med dither</option><option value="32">32 bit float</option></select><button class="stor" type="button" id="ek">Lav filen</button><button class="stor luk" type="button" id="el">Luk</button><div class="stat" id="est" role="status"></div></dialog>
 <div class="besked" id="besked" role="status"></div><div class="slip" id="slip">Slip dine spor her</div>
-<script src="studie/motor.js"></script><script src="studie/flader.js"></script><script src="studie/sange.js"></script>
+<script src="studie/motor.js?v=3"></script><script src="studie/flader.js?v=3"></script><script src="studie/sange.js?v=3"></script><script src="studie/auto.js?v=3"></script>
 <script>
 'use strict';
 const W=Studie,F=Flade,$=i=>document.getElementById(i);W.S=W.gemt()||W.sangA();
@@ -228,7 +241,8 @@ $('forfra').onclick=()=>{if(confirm('Hent demosangen igen? Dine ændringer forsv
 $('eks').onclick=()=>$('eksd').showModal();$('el').onclick=()=>$('eksd').close();$('ek').onclick=async e=>{e.target.disabled=true;await F.eksport($('eh').value,+$('es').value,+$('eb').value,t=>$('est').textContent=t);e.target.disabled=false};
 let bt;W.på('besked',t=>{$('besked').textContent=t;$('besked').classList.add('på');clearTimeout(bt);bt=setTimeout(()=>$('besked').classList.remove('på'),4200)});
 W.på('transport',()=>{$('spil').textContent=W.spiller?'Stop':'Spil';$('spil').classList.toggle('på',W.spiller);$('rec').classList.toggle('på',!!W.optager)});
-const alt=()=>{byg();tegnDele();valgSpor();$('bpm').value=W.S.bpm;$('swing').value=W.S.swing};W.på('tegn',alt);
+Auto.panel($('auto'));
+const alt=()=>{if(!W.S.mønstre[del])del='A';byg();tegnDele();valgSpor();$('bpm').value=W.S.bpm;$('swing').value=W.S.swing};W.på('tegn',alt);
 $('send').onsubmit=e=>{e.preventDefault();$('fs').textContent='Sådan ser kvitteringen ud. I dette eksempel bliver intet sendt.'};
 const tk=(v,n=1)=>v<-90?'–':v.toFixed(n).replace('.',',').replace('-','−');
 W.på('måling',d=>{const s=(i,t,o)=>{const e=$(i);if(!e)return;e.firstChild.textContent=t;e.classList.toggle('over',!!o)};s('dI',tk(d.I));s('dS',tk(d.S));s('dM',tk(d.M));s('dT',tk(d.tp),d.tp>-.5);s('dL',d.LRA?tk(d.LRA):'–');s('dK',d.M>-60?tk(d.kor,2):'–',d.kor<0&&d.M>-60);s('dG',tk(-W.graf.M.lgr));s('dC',tk(-W.graf.M.gr))});

@@ -129,7 +129,7 @@ body.viewing .bub{display:none}
 .card .stock{font-size:13px;color:#1f7a45;font-weight:700;margin:-4px 0 10px}
 
 </style>
-<script src="/nogl.js?v=1"></script>
+<script src="/nogl.js?v=2"></script>
 </head>
 <body>
 <div class="load" id="load"><div><b>Klodsen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
@@ -508,6 +508,6 @@ flushBoxes();
 features().then(()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();R.compile(scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
-<script src="/site.js?v=4" defer></script>
+<script src="/site.js?v=5" defer></script>
 </body>
 </html>
