@@ -44,15 +44,15 @@ function proj(p,cy,sy,cx,sx){var X=p.x*cy-p.z*sy,Z=p.x*sy+p.z*cy,Y=p.y*cx-Z*sx;Z
 function frame(){requestAnimationFrame(frame);if(!vis)return;if(!still)rot+=.0016;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
 var ay=rot+mx*.9,ax=-.25+my*.6,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);x.clearRect(0,0,W,H);
 for(i=0;i<N;i++)Q[i]=proj(P[i],cy,sy,cx,sx);
-x.lineWidth=1;for(i=0;i<E.length;i++){var A=Q[E[i][0]],B=Q[E[i][1]],al=Math.max(0,.5-(A.z+B.z)*.35)*.55;x.strokeStyle='rgba(159,240,196,'+al.toFixed(3)+')';x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()}
+x.lineWidth=1;for(i=0;i<E.length;i++){var A=Q[E[i][0]],B=Q[E[i][1]],al=Math.max(0,.5-(A.z+B.z)*.35)*.55;x.strokeStyle='rgba(255,176,124,'+al.toFixed(3)+')';x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()}
 if(!still&&Math.random()<.35&&pulses.length<60)spawn();
-for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.t+=pu.s;if(pu.t>=1){pulses.splice(i,1);continue}A=Q[pu.e[0]];B=Q[pu.e[1]];var px=A.x+(B.x-A.x)*pu.t,py=A.y+(B.y-A.y)*pu.t,fr=(A.f+B.f)/2;x.fillStyle='rgba(220,255,236,'+(.9*Math.min(1,fr)).toFixed(2)+')';x.beginPath();x.arc(px,py,2.2*fr,0,7);x.fill()}
-for(i=0;i<N;i++){var q=Q[i],o=Math.max(.15,.85-q.z*.6);if(P[i].h>=0)continue;x.fillStyle='rgba(243,239,230,'+o.toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,1.6*q.f,0,7);x.fill()}
+for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.t+=pu.s;if(pu.t>=1){pulses.splice(i,1);continue}A=Q[pu.e[0]];B=Q[pu.e[1]];var px=A.x+(B.x-A.x)*pu.t,py=A.y+(B.y-A.y)*pu.t,fr=(A.f+B.f)/2;x.fillStyle='rgba(255,226,206,'+(.9*Math.min(1,fr)).toFixed(2)+')';x.beginPath();x.arc(px,py,2.2*fr,0,7);x.fill()}
+for(i=0;i<N;i++){var q=Q[i],o=Math.max(.15,.85-q.z*.6);if(P[i].h>=0)continue;x.fillStyle='rgba(238,242,250,'+o.toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,1.6*q.f,0,7);x.fill()}
 if(W<560||innerWidth<860)return;x.font='600 13px "Schibsted Grotesk",system-ui,sans-serif';x.textBaseline='middle';
 for(i=0;i<N;i++){if(P[i].h<0)continue;q=Q[i];if(q.z>.35)continue;var lab=L[P[i].h],tw=x.measureText(lab).width,a2=Math.min(1,(.35-q.z)*1.6);
-x.globalAlpha=a2;x.fillStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.beginPath();x.arc(q.x,q.y,4.5*q.f,0,7);x.fill();
-x.fillStyle='rgba(14,19,17,.85)';var bx=q.x+10,by=q.y-13;x.beginPath();x.roundRect?x.roundRect(bx,by,tw+20,26,13):x.rect(bx,by,tw+20,26);x.fill();x.strokeStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.stroke();
-x.fillStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.fillText(lab,bx+10,q.y);x.globalAlpha=1}}
+x.globalAlpha=a2;x.fillStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.beginPath();x.arc(q.x,q.y,4.5*q.f,0,7);x.fill();
+x.fillStyle='rgba(22,42,160,.85)';var bx=q.x+10,by=q.y-13;x.beginPath();x.roundRect?x.roundRect(bx,by,tw+20,26,13):x.rect(bx,by,tw+20,26);x.fill();x.strokeStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.stroke();
+x.fillStyle=lab==='Kunde'?'#eef2fa':'#ffb07c';x.fillText(lab,bx+10,q.y);x.globalAlpha=1}}
 frame()})();
 
 /* Scrollytelling: telefonen følger historien */

@@ -1,5 +1,5 @@
 /* Wasla – rolig skandinavisk stil. Én skrifttype, lys baggrund, rigtige fotos. */
-:root{--bg:#f6f3ee;--card:#fffdf9;--tx:#1d1c1a;--mut:#6c6860;--line:#e2dcd2;--ac:#2f5d50;--ac-tx:#fff;--max:1180px}
+:root{--bg:#eef2fa;--card:#ffffff;--tx:#131b4a;--mut:#545e86;--line:#cdd7ea;--ac:#1b36c8;--ac-tx:#fff;--max:1180px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 'Schibsted Grotesk',system-ui,-apple-system,sans-serif}
@@ -14,7 +14,7 @@ p{margin:0 0 1em}
 .mut{color:var(--mut)}
 .sm{font-size:14px}
 /* header */
-.top{position:sticky;top:0;z-index:30;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:rgba(238,242,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .brand{font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .menu{display:flex;gap:26px;font-size:15px}.menu a{text-decoration:none;color:var(--mut)}.menu a:hover{color:var(--tx)}
@@ -29,9 +29,9 @@ p{margin:0 0 1em}
 .hero{padding:56px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.hero .wrap+.wrap{display:block}
 .hero .kick{font-size:15px;color:var(--mut);margin-bottom:18px}
-.hero p.lead{font-size:19px;color:#3d3a35;max-width:30em;margin:22px 0 28px}
+.hero p.lead{font-size:19px;color:#38426f;max-width:30em;margin:22px 0 28px}
 .hero .act{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.photo{background:#e6e0d6;overflow:hidden;border-radius:2px}
+.photo{background:#dde5f3;overflow:hidden;border-radius:2px}
 .photo img{width:100%;height:100%;object-fit:cover}
 .hero .photo{aspect-ratio:4/5}
 @media(max-width:860px){.hero{padding:28px 0 24px}.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .photo{aspect-ratio:4/3;order:-1}}
@@ -96,5 +96,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 
 @media(max-width:420px){.top .wrap{gap:12px}.top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:17px}.top .tel{flex-shrink:0}}
 
-.exbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;background:#1d1c1a;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center}.exbar b{font-weight:600}.exbar a{color:#fff;text-decoration:underline;min-height:24px;display:inline-flex;align-items:center}
+.exbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;background:#131b4a;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center}.exbar b{font-weight:600}.exbar a{color:#fff;text-decoration:underline;min-height:24px;display:inline-flex;align-items:center}
 main{overflow-x:clip}

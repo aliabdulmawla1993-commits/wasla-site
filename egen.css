@@ -1,0 +1,403 @@
+/* Wasla skabeloner – hver side sin egen verden. Vælges med <body data-s="navn">. Bygges med i skab.css (tools/hurtig/byg.mjs) */
+
+/* ---- PIZZA: stenovnens mund og ternet dug ---- */
+[data-s=pizza]{
+ .hero .photo{transform:none;border:0;box-shadow:none;border-radius:50% 50% 0 0/62% 62% 0 0;aspect-ratio:1/1.02;outline:0}
+ .pf{padding:26px 26px 0;border-radius:50% 50% 0 0/60% 60% 0 0;background:repeating-conic-gradient(from 0deg at 50% 62%,#a5482c 0 7deg,#7d3220 7deg 7.7deg,#b9583a 7.7deg 15deg,#7d3220 15deg 15.7deg)}
+ .pf:after{content:"";position:absolute;left:-14px;right:-14px;bottom:-22px;height:22px;background:#3a2a22}
+ .hx-poster{padding-bottom:78px}
+ #priser{background:conic-gradient(from 90deg at 50% 50%,#0000 0 0) , repeating-linear-gradient(0deg,rgba(210,50,31,.32) 0 34px,#0000 34px 68px),repeating-linear-gradient(90deg,rgba(210,50,31,.32) 0 34px,#0000 34px 68px),#fffaf0}
+ #priser .wrap{background:#fffaf0;border:2px solid var(--tx);padding-block:44px}
+}
+@media(max-width:1230px){[data-s=pizza] #priser .wrap{width:calc(100% - 32px)}}
+
+/* ---- BURGER: markise og kasseboner ---- */
+[data-s=burger]{
+ .hx-poster{padding-top:92px;position:relative}
+ .hx-poster:before{content:"";position:absolute;inset:0 0 auto;height:58px;background:repeating-linear-gradient(90deg,#e63b2e 0 58px,#fff 58px 116px);-webkit-mask:radial-gradient(29px at 29px 29px,#000 98%,#0000) 0 0/58px 58px,linear-gradient(#000 0 0) 0 0/100% 30px no-repeat;mask:radial-gradient(29px at 29px 29px,#000 98%,#0000) 0 0/58px 58px,linear-gradient(#000 0 0) 0 0/100% 30px no-repeat}
+ .hero .photo{transform:none;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 14px #fff,0 0 0 17px var(--tx)}
+ .hx-poster .sticker{left:auto;right:-8px;top:-8px}
+ .list{background:#fff;padding:34px 34px 46px;gap:0 46px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 51% repeat-x,linear-gradient(#000 0 0) top/100% 52% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 51% repeat-x,linear-gradient(#000 0 0) top/100% 52% no-repeat}
+ .row{border-bottom:2px dashed #111}
+ .row .d,.row .add{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+}
+
+/* ---- FODBOLD: slåede baner og kridtstreger ---- */
+[data-s=fodbold]{
+ background:repeating-linear-gradient(90deg,#0d5a32 0 120px,#0f6539 120px 240px);
+ .hx-poster{position:relative;overflow:hidden}
+ .hx-poster:before{content:"";position:absolute;width:460px;height:460px;border:4px solid rgba(255,255,255,.28);border-radius:50%;left:50%;top:50%;translate:-50% -50%}
+ .hx-poster:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid rgba(255,255,255,.28)}
+ .hx-poster .wrap{position:relative;z-index:1}
+ .hx-poster .wrap>div:first-child{background:#0d5a32;padding:14px 26px 26px 0}
+ .hero .photo{transform:none;border:6px solid #fff;box-shadow:none;aspect-ratio:1/1.1;border-radius:0}
+ .list{counter-reset:n}.row{counter-increment:n;padding-left:70px;position:relative}
+ .row:before{content:counter(n);position:absolute;left:0;top:14px;width:50px;height:48px;display:grid;place-items:center;background:#f2c230;color:#0d5a32;font:400 28px/1 var(--hf);clip-path:polygon(22% 0,38% 10%,62% 10%,78% 0,100% 22%,86% 40%,80% 34%,80% 100%,20% 100%,20% 34%,14% 40%,0 22%)}
+}
+
+/* ---- SNEAKER: skoæske, stregkode og skrå fart ---- */
+[data-s=sneaker]{
+ .hx-poster{padding:0;overflow:hidden}
+ .hx-poster .wrap{grid-template-columns:1.1fr 1fr;align-items:stretch;gap:0}
+ .hx-poster .wrap>div:first-child{padding:64px 30px 64px 0}
+ .pf{margin:0}
+ .hero .photo{transform:skewX(-9deg);height:100%;min-height:560px;aspect-ratio:auto;border:0;border-left:16px solid var(--ac);box-shadow:none;margin-right:-18vw;margin-left:30px}
+ .hero .photo img{transform:skewX(9deg) scale(1.22)}
+ .hx-poster .sticker{left:6px;top:40px;border-radius:0;transform:rotate(-9deg);box-shadow:none}
+ .sec .head h2,h1{transform:skewX(-9deg);transform-origin:0 100%}
+ .btn{transform:skewX(-9deg);box-shadow:none}
+ .shop>*,.pcard,.row{border-radius:0!important}
+ #om:before,#bestil:before{content:"";display:block;height:46px;max-width:240px;margin:0 0 26px max(24px,calc((100vw - 1180px)/2 + 24px));background:repeating-linear-gradient(90deg,#fff 0 3px,#0000 3px 6px,#fff 6px 7px,#0000 7px 12px,#fff 12px 17px,#0000 17px 19px)}
+}
+@media(max-width:860px){[data-s=sneaker]{.hx-poster .wrap{grid-template-columns:1fr}.hx-poster .wrap>div:first-child{padding:26px 0 44px}.hero .photo{min-height:0;aspect-ratio:4/3;margin:0 -8vw 0 10px}}}
+
+/* ---- TACO: papel picado og flettet kant ---- */
+[data-s=taco]{
+ .hx-poster{padding-top:118px;position:relative}
+ .hx-poster:before{content:"";position:absolute;inset:0 0 auto;height:86px;background:repeating-linear-gradient(90deg,#ff7aa8 0 110px,#ffc93c 110px 220px,#fbe9d2 220px 330px,#ff5a3c 330px 440px);-webkit-mask:var(--pp) 0 0/110px 86px;mask:var(--pp) 0 0/110px 86px;--pp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 86'%3E%3Cpath fill-rule='evenodd' d='M4 0h102v66l-10 14-10-14-10 14-10-14-11 18-11-18-10 14-10-14-10 14L4 66zM55 16l8 10-8 10-8-10zM26 14a6 6 0 1 0 .1 0zM84 14a6 6 0 1 0 .1 0zM40 44h30l-6 8H46zM20 36l6 8-6 8-6-8zM90 36l6 8-6 8-6-8z'/%3E%3C/svg%3E")}
+ .hero .photo{transform:none;border:0;box-shadow:none;aspect-ratio:1;border-radius:50% 50% 26px 26px;outline:10px dotted #ffc93c;outline-offset:8px}
+ .hx-poster .sticker{border-radius:0;clip-path:polygon(50% 0,61% 18%,80% 8%,80% 29%,100% 34%,86% 50%,100% 66%,80% 71%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,20% 71%,0 66%,14% 50%,0 34%,20% 29%,20% 8%,39% 18%);width:160px;height:160px;box-shadow:none;font-size:18px}
+ .row{border-bottom:6px dotted color-mix(in srgb,#ffc93c 55%,transparent)}
+ .grp{background:#ff7aa8;color:#1f3d32;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%);padding-right:30px}
+}
+
+/* ---- CYKEL: fotoet er hjulet, prislisten er værkstedssedler ---- */
+[data-s=cykel]{
+ .hero .photo{border-radius:50%;border:14px solid #14213d;box-shadow:0 0 0 5px #fff3e3,0 0 0 8px #14213d}
+ .pf:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.75) 0 .5deg,#0000 .5deg 15deg);-webkit-mask:radial-gradient(#0000 47%,#000 47.5% 66%,#0000 66.5%);mask:radial-gradient(#0000 47%,#000 47.5% 66%,#0000 66.5%);animation:hjul 40s linear infinite}
+ .row{border-width:2px;border-radius:4px 22px 22px 4px;padding-left:52px;position:relative;transform:none!important}
+ .row:before{content:"";position:absolute;left:18px;top:50%;width:14px;height:14px;margin-top:-8px;border-radius:50%;border:2px solid #14213d;background:#fff3e3}
+ .facts div{border-radius:4px}
+ .sec .head{border-bottom:6px dotted #14213d;padding-bottom:18px}
+}
+@keyframes hjul{to{transform:rotate(1turn)}}
+
+/* ---- JULELATTE: strikket kant og stempelkort ---- */
+[data-s=julelatte]{
+ --strik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' fill='%23fff6ea'%3E%3Cpath d='M0 0h8l4 6 4-6h8l-12 14zM24 0h8l4 6 4-6h8L36 14zM48 0h8l4 6 4-6h8L60 14zM72 0h8l4 6 4-6h8L84 14z'/%3E%3Cpath d='M48 18l6 8-6 8-6-8zM34 24l5 2-5 2zM62 24l-5 2 5 2zM0 18l6 8-6 8zM96 18l-6 8 6 8zM22 20h4v4h4v4h-4v4h-4v-4h-4v-4h4zM70 20h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3Cpath d='M0 48h8l4-6 4 6h8L12 36zM24 48h8l4-6 4 6h8L36 36zM48 48h8l4-6 4 6h8L60 36zM72 48h8l4-6 4 6h8L84 36z'/%3E%3C/svg%3E");
+ .hx-play{padding-bottom:104px;position:relative}
+ .hx-play:after,.foot:before{content:"";position:absolute;inset:auto 0 0;height:48px;background:var(--strik)}
+ .foot{position:relative;padding-top:90px}.foot:before{inset:0 0 auto}
+ .hero .photo{border-radius:38px 38px 120px 120px;aspect-ratio:1/1.08;border-width:6px}
+ .pf:after{content:"";position:absolute;z-index:-1;right:-54px;top:22%;width:120px;height:46%;border:22px solid #fff6ea;border-radius:0 90px 90px 0}
+ .pf{margin-right:54px;z-index:0}
+ .hx-play .sticker{right:auto;left:-20px}
+ .row{border-style:dashed;border-width:2px;border-radius:12px;transform:none!important}
+}
+
+/* ---- KØRESKOLE: færdselstavler og kørebane ---- */
+[data-s=koreskole]{
+ .hero .photo{border-radius:44px;transform:rotate(45deg) scale(.72);border:10px solid #111;outline:12px solid #fff;overflow:hidden}
+ .hero .photo img{transform:rotate(-45deg) scale(1.45)}
+ .hx-play .sticker{border-radius:14px;width:112px;height:112px;background:#1e5eff;color:#fff;border-color:#fff;box-shadow:0 0 0 4px #1e5eff}
+ .hx-play{padding-bottom:96px;position:relative}
+ .hx-play:after{content:"";position:absolute;inset:auto 0 0;height:54px;background:repeating-linear-gradient(90deg,#fff 0 70px,#0000 70px 130px) 0 50%/130px 6px repeat-x,#2b2b2e}
+ .row{background:#1e5eff;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #1e5eff;border-radius:12px;transform:none!important}
+ .row .d{color:#e2eaff}.row .p{background:#fff;color:#111;border-color:#fff;border-radius:8px}.row .add{border-color:#fff;border-radius:8px}
+ .list{gap:22px}
+ .grp{background:#fff;border:4px solid #111;border-radius:10px;padding:8px 18px;justify-self:start}
+}
+
+/* ---- SODAVAND: kapslen og bølgen ---- */
+[data-s=sodavand]{
+ --kap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg id='a'%3E%3Ccircle r='43'/%3E%3C/g%3E%3Cg fill='none' stroke='%23000' stroke-width='11' stroke-linecap='round' stroke-dasharray='.1 12.86'%3E%3Ccircle r='43'/%3E%3C/g%3E%3C/svg%3E");
+ .hero .photo{border:0;border-radius:0;-webkit-mask:var(--kap) center/100% 100%;mask:var(--kap) center/100% 100%}
+ .pf:before{content:"";position:absolute;inset:-22px;background:#6c3bff;-webkit-mask:var(--kap) center/100% 100%;mask:var(--kap) center/100% 100%;animation:hjul 60s linear infinite}
+ .hx-play{padding-bottom:130px;position:relative}
+ .hx-play:after{content:"";position:absolute;inset:auto 0 -1px;height:70px;background:#ff5fa2;-webkit-mask:radial-gradient(60px at 50% 84px,#0000 98%,#000) 0 0/120px 100%;mask:radial-gradient(60px at 50% 84px,#0000 98%,#000) 0 0/120px 100%}
+ #om{background:#ff5fa2}
+ .facts div{border-radius:99px;text-align:center}
+}
+
+/* ---- VASKERI: lugen og tøjsnoren ---- */
+[data-s=vaskeri]{
+ .hero .photo{border-radius:50%;border:0;box-shadow:0 0 0 16px #fff,0 0 0 20px #0d2a4a,0 0 0 48px #c9d8e6,0 0 0 52px #0d2a4a}
+ .hero .photo:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 60% at 30% 12%,rgba(255,255,255,.55),#0000 45%),linear-gradient(#0000 62%,rgba(31,111,255,.42) 62.5%)}
+ .pf{padding:52px}
+ .hx-play .sticker{right:0;top:0}
+ .list{gap:34px 18px;grid-template-columns:repeat(3,1fr)}
+ .row{border:0;border-radius:2px 2px 14px 14px;position:relative;transform:none!important;box-shadow:0 10px 0 -4px rgba(13,42,74,.08)}
+ .row:before{content:"";position:absolute;left:-18px;right:-18px;top:-8px;border-top:3px solid #0d2a4a}
+ .row:after{content:"";position:absolute;top:-18px;left:22px;right:22px;height:30px;background:linear-gradient(#ffd34d 0 0) left/9px 100% no-repeat,linear-gradient(#ffd34d 0 0) right/9px 100% no-repeat;pointer-events:none}
+ .grp{margin-bottom:12px}
+}
+@media(max-width:860px){[data-s=vaskeri] .list{grid-template-columns:1fr}[data-s=vaskeri] .pf{padding:50px}}
+
+/* ---- JUL: vinduer med sprosser og kalenderlåger ---- */
+[data-s=jul]{
+ .hx-warm .arches{gap:26px;align-items:start;grid-template-columns:repeat(3,1fr)}
+ .hx-warm .arches .photo{border-radius:8px;border:10px solid #f6eedd;aspect-ratio:3/4;margin:0!important;position:relative}
+ .hx-warm .arches .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(#f6eedd 0 0) center/8px 100% no-repeat,linear-gradient(#f6eedd 0 0) 0 38%/100% 8px no-repeat;box-shadow:inset 0 -26px 0 -8px #fff}
+ .hx-warm{padding-bottom:0}
+ .list{counter-reset:n;gap:12px}
+ .row{counter-increment:n;border-radius:4px;border:2px dashed #d7a742;background:#16503c;padding-top:58px;position:relative}
+ .row:nth-of-type(3n+1){background:#8f2b22}.row:nth-of-type(4n){background:#0a2a20}
+ .row:before{content:counter(n);position:absolute;right:16px;top:8px;font:400 42px/1 var(--hf);color:#d7a742}
+}
+
+/* ---- KAFFE: kaffesæk, stempel og kraftpapir ---- */
+[data-s=kaffe]{
+ background:repeating-linear-gradient(0deg,rgba(107,63,38,.05) 0 2px,#0000 2px 5px),repeating-linear-gradient(90deg,rgba(107,63,38,.05) 0 2px,#0000 2px 5px),#e4d3ba;
+ .hx-warm{text-align:left}
+ .hx-warm .wrap{max-width:var(--max);display:grid!important;grid-template-columns:1fr 1.1fr;gap:20px 56px;align-items:center}
+ .hx-warm .wrap>*:not(.arches){grid-column:1}
+ .hx-warm h1{margin:0;font-size:clamp(40px,4.8vw,70px)}.hx-warm p.lead{margin:0!important}.hx-warm .act{justify-content:flex-start}
+ .hx-warm .arches{grid-column:2;grid-row:1/9;margin:0;grid-template-columns:1fr 1fr;gap:14px}
+ .hx-warm .arches .photo{border-radius:2px;aspect-ratio:1!important;margin:0!important}
+ .hx-warm .arches .photo:nth-child(2){grid-column:1/3;grid-row:1;aspect-ratio:4/3!important}
+ .facts{max-width:none;margin:10px 0 0;text-align:left}
+ .row,.pcard{background:#c9a477;border-radius:2px;border-top:14px solid #6b3f26}
+ .row .p{border-radius:2px}
+ .sec .head h2{display:inline-block;border:5px solid #6b3f26;color:#6b3f26;padding:8px 26px 12px;transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.02em}
+}
+@media(max-width:860px){[data-s=kaffe] .hx-warm .wrap{grid-template-columns:1fr}[data-s=kaffe] .hx-warm .arches{grid-column:1;grid-row:auto}[data-s=kaffe] .hx-warm .arches .photo:nth-child(3){display:block}}
+
+/* ---- KONDITORI: blondekant og stribet æske ---- */
+[data-s=konditori]{
+ --bl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M0 0h40v6a20 20 0 0 1-40 0zM20 9a4 4 0 1 0 .1 0zM9 5a2 2 0 1 0 .1 0zM31 5a2 2 0 1 0 .1 0z'/%3E%3C/svg%3E");
+ .hx-warm{background:repeating-linear-gradient(90deg,#fbeef0 0 44px,#f6d3da 44px 88px);padding-bottom:90px;position:relative}
+ .hx-warm:after{content:"";position:absolute;inset:auto 0 -25px;height:26px;background:var(--bl);z-index:2}
+ .hx-warm .wrap{background:#fff;padding:48px 48px 40px;outline:2px solid #c2566f;outline-offset:-14px;max-width:1040px}
+ .hx-warm .arches .photo{border-radius:50%;aspect-ratio:1!important;margin:0!important}
+ .hx-warm .arches{align-items:center}
+ .row{background:#fff;border-radius:0 0 14px 14px;position:relative;margin-top:14px;padding-top:34px}
+ .row:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#c2566f 0 12px,#fff 12px 24px)}
+}
+@media(max-width:860px){[data-s=konditori] .hx-warm .wrap{width:calc(100% - 28px);padding:40px 26px}}
+
+/* ---- MØBLER: værksted, årringe og tommestok ---- */
+[data-s=mobler]{
+ .hx-warm{text-align:left;position:relative;overflow:hidden}
+ .hx-warm:before{content:"";position:absolute;width:1100px;height:1100px;right:-420px;top:-420px;border-radius:47% 53% 51% 49%;background:repeating-radial-gradient(circle at 46% 52%,#0000 0 17px,rgba(176,100,60,.3) 18px 19px)}
+ .hx-warm .wrap{max-width:var(--max);position:relative}
+ .hx-warm h1{margin:0;max-width:11em}.hx-warm p.lead{margin:22px 0 28px!important}.hx-warm .act{justify-content:flex-start}
+ .hx-warm .arches{grid-template-columns:2.2fr 1fr 1fr;gap:10px;align-items:end}
+ .hx-warm .arches .photo{border-radius:0;margin:0!important;aspect-ratio:1/1.3!important}
+ .hx-warm .arches .photo:nth-child(1){order:2}.hx-warm .arches .photo:nth-child(2){aspect-ratio:16/10!important;order:1}.hx-warm .arches .photo:nth-child(3){order:3;aspect-ratio:1!important}
+ .facts{max-width:none;text-align:left;position:relative;padding-top:34px;margin-top:0}
+ .facts:before{content:"";position:absolute;inset:0 0 auto;height:26px;background:repeating-linear-gradient(90deg,#2d2a24 0 1px,#0000 1px 10px) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,#2d2a24 0 1.5px,#0000 1.5px 100px) 0 0/100% 20px no-repeat,#e8c35a}
+ .row,.pcard{border-radius:0}.row .p{border-radius:0}
+ .sec .head{text-align:left;margin-left:0;max-width:none}.sec .head p{margin-left:0}
+}
+@media(max-width:700px){[data-s=mobler] .hx-warm .arches{grid-template-columns:1fr 1fr}[data-s=mobler] .hx-warm .arches .photo:nth-child(2){grid-column:1/3}[data-s=mobler] .hx-warm .arches .photo:nth-child(3){display:block}}
+
+/* ---- GOURMET: etiketten på glasset ---- */
+[data-s=gourmet]{
+ .hx-full{align-items:center;justify-content:center}
+ .hx-full .wrap{background:#ece4d6;color:#14120f;width:min(620px,calc(100% - 40px));max-width:none;margin:70px auto;padding:54px 48px 46px;text-align:center;outline:1px solid #7d6a4a;outline-offset:-12px;border-radius:300px 300px 6px 6px/120px 120px 6px 6px}
+ .hx-full h1{color:#14120f;font-size:clamp(38px,4.4vw,62px)}.hx-full p.lead{color:#3a342b;margin-inline:auto}.hx-full .kick{color:#6a5732!important}
+ .hx-full .act{justify-content:center}.hx-full .btn{background:#14120f;color:#ece4d6;border-color:#14120f}.hx-full .link{color:#14120f}
+ .hx-full .bgp:after{background:rgba(20,18,15,.3)}
+}
+
+/* ---- HUSMODEL: salgsopstilling oven på huset ---- */
+[data-s=husmodel]{
+ .hx-full{display:block;min-height:0;color:var(--tx);padding-bottom:0}
+ .hx-full .bgp{position:relative;height:min(64vh,600px)}.hx-full .bgp:after{display:none}
+ .hx-full .wrap{background:var(--bg);width:min(960px,calc(100% - 40px));max-width:none;margin:-150px auto 0;padding:44px 52px 40px;border-top:10px solid #b48a5a}
+ .hx-full h1,.hx-full p.lead{color:var(--tx)}.hx-full .kick{color:#80592c!important}.hx-full .link{color:var(--tx)}
+ .hx-full h1{font-size:clamp(38px,5vw,72px)}
+ .hx-full .btn{background:#2f4a52;color:#fff;border-color:#2f4a52}
+ .edfacts{max-width:960px;margin:0 auto;border:0;background:#2f4a52;color:#fff}.edfacts span{color:#d5e0e3}.edfacts div{border-color:#4c6a73}.edfacts i{color:#e6c79f}
+ .sec{background:linear-gradient(rgba(47,74,82,.07) 1px,#0000 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(47,74,82,.07) 1px,#0000 1px) 0 0/28px 28px}
+}
+
+/* ---- MODE: magasinforside ---- */
+[data-s=mode]{
+ .hx-full{display:grid;grid-template-columns:1.25fr 1fr;color:#111;align-items:stretch;min-height:min(86vh,780px)}
+ .hx-full .bgp{position:relative;grid-column:1;inset:auto}.hx-full .bgp:after{display:none}
+ .hx-full .wrap{grid-column:2;display:flex;flex-direction:column;justify-content:flex-end;padding:60px 6vw 48px 0;margin-left:0;pointer-events:none;width:auto;padding-left:48px}
+ .hx-full .wrap>*{pointer-events:auto}
+ .hx-full h1{color:#111;font-size:clamp(46px,5.6vw,96px);line-height:.94;letter-spacing:-.03em}
+ .hx-full h1 em{color:#d43c2c}
+ .hx-full p.lead{color:#111}.hx-full .kick{color:#111!important;order:-1;margin-bottom:auto}
+ .hx-full .btn{background:#d43c2c;border-color:#d43c2c;color:#fff}.hx-full .link{color:#111}
+ .hx-full .wrap{text-shadow:none}
+ .edfacts{background:#111;color:#fff}.edfacts span{color:#ddd}.edfacts i{color:#ff9c8f}
+ .sec .head{text-align:left;max-width:none}.sec .head p{margin-left:0}.sec .head h2{font-size:clamp(60px,10vw,160px);line-height:.85;letter-spacing:-.05em}
+ .sec .head h2:before{display:none}
+}
+@media(max-width:860px){[data-s=mode] .hx-full{grid-template-columns:1fr}[data-s=mode] .hx-full .bgp{height:62vh;grid-column:1}[data-s=mode] .hx-full .wrap{grid-column:1;margin:0;padding:26px 24px 36px}}
+
+/* ---- NYBYGGERI: kort med højdekurver ---- */
+[data-s=nybyggeri]{
+ --kurve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420' fill='none' stroke='%233b6b4a' stroke-opacity='.28' stroke-width='1.4'%3E%3Cpath d='M0 60c90-60 180 40 300 0s210-50 300 0M0 110c80-50 190 50 300 10s200-60 300-10M0 170c110-60 160 60 300 20s180-70 300-20M0 240c100-70 200 60 300 20s210-70 300-20M0 300c90-50 210 50 300 20s190-60 300-20M0 370c120-60 180 40 300 10s200-50 300-10'/%3E%3C/svg%3E");
+ background-image:var(--kurve);background-size:900px;
+ .hx-full{display:grid;grid-template-columns:1fr 1.15fr;color:var(--tx);align-items:center;min-height:min(84vh,760px)}
+ .hx-full .bgp{position:relative;grid-column:2;grid-row:1;inset:auto;height:86%;align-self:end;border-radius:140px 0 0 0;border-left:12px solid #c9a26b}.hx-full .bgp:after{display:none}
+ .hx-full .wrap{grid-column:1;grid-row:1;padding:50px 40px 50px max(24px,calc((100vw - 1180px)/2 + 24px))}
+ .hx-full h1{color:var(--tx);font-size:clamp(38px,4.7vw,70px)}.hx-full p.lead{color:var(--tx)}.hx-full .kick{color:#3b6b4a!important}
+ .hx-full .btn{background:#3b6b4a;border-color:#3b6b4a;color:#fff}.hx-full .link{color:var(--tx)}
+ .edfacts{background:#3b6b4a;color:#fff}.edfacts span{color:#dcebdf}.edfacts i{color:#f1d6ab}.edfacts div{border-color:#5a8a69}
+ .row{border:1px solid #3b6b4a!important;background:#fff;padding:16px 18px!important;margin-top:8px}.row:after{display:none}
+}
+@media(max-width:860px){[data-s=nybyggeri] .hx-full{grid-template-columns:1fr}[data-s=nybyggeri] .hx-full .bgp{grid-column:1;height:44vh;border-radius:80px 0 0 0;margin-left:24px}[data-s=nybyggeri] .hx-full .wrap{grid-row:2;padding:26px 24px 36px}}
+
+/* ---- RESTAURANT: libanesiske fliser og fade ---- */
+[data-s=restaurant]{
+ --fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath fill='%239c3d1c' d='M0 0h72v72H0z'/%3E%3Cpath fill='%23f3ebe0' d='M36 8l8 9 12-1-1 12 9 8-9 8 1 12-12-1-8 9-8-9-12 1 1-12-9-8 9-8-1-12 12 1z'/%3E%3Cpath fill='%232c5f63' d='M36 22l5 9 9 5-9 5-5 9-5-9-9-5 9-5z'/%3E%3Cpath fill='%23d9a441' d='M0 0h12L0 12zM72 0v12L60 0zM0 72V60l12 12zM72 72H60l12-12z'/%3E%3C/svg%3E");
+ .hx-full{display:grid;grid-template-columns:1fr 1fr;color:var(--tx);min-height:min(86vh,800px);align-items:center;background:var(--fl) right 0 top 0/72px;}
+ .hx-full:before{content:"";position:absolute;inset:0 42% 0 0;background:var(--bg);border-right:8px solid #d9a441}
+ .hx-full .bgp{position:relative;grid-column:2;grid-row:1;inset:auto;height:auto;aspect-ratio:1!important;width:min(560px,44vw);border-radius:50%;box-shadow:0 0 0 12px #f3ebe0,0 0 0 16px #9c3d1c,0 24px 60px rgba(0,0,0,.35);justify-self:center}.hx-full .bgp:after{display:none}
+ .hx-full .wrap{grid-column:1;grid-row:1;padding:60px 20px 60px max(24px,calc((100vw - 1180px)/2 + 24px))}
+ .hx-full h1{color:var(--tx);font-size:clamp(40px,4.9vw,74px)}.hx-full p.lead{color:var(--tx)}.hx-full .kick{color:#9c3d1c!important}
+ .hx-full .btn{background:#9c3d1c;border-color:#9c3d1c;color:#fff}.hx-full .link{color:var(--tx)}
+ #om{border-top:36px solid;border-image:var(--fl) 36 round}
+ .foot{border-top:36px solid;border-image:var(--fl) 36 round}
+}
+@media(max-width:860px){[data-s=restaurant] .hx-full{grid-template-columns:1fr;background-position:0 0}[data-s=restaurant] .hx-full:before{inset:300px 0 0;border:0;border-top:8px solid #d9a441}[data-s=restaurant] .hx-full .bgp{grid-column:1;width:min(330px,78vw);margin:40px 0 0}[data-s=restaurant] .hx-full .wrap{grid-row:2;padding:34px 24px 40px}}
+
+/* ---- SKRÆDDER: sting og kridt ---- */
+[data-s=skraedder]{
+ .hx-full{margin:22px;min-height:min(82vh,760px)}
+ .hx-full:after{content:"";position:absolute;inset:14px;border:3px dashed #f1eee8;pointer-events:none;border-radius:4px}
+ .hx-full .wrap{padding-left:max(56px,calc((100vw - 1180px)/2))}
+ .hx-full .btn{background:#a3342b;border-color:#a3342b;color:#fff}
+ #priser{background:repeating-linear-gradient(90deg,#1d2433 0 22px,#242c3e 22px 23px);color:#f1eee8;--mut:#c3c9d6;--tx:#f1eee8;--ac:#e7b4a9;--field:#1d2433;--line:#4a556d}
+ #priser .row .d,#priser .head p{color:#c3c9d6}
+ #om .about{border:3px dashed #a3342b;padding:44px;max-width:900px}
+ .edfacts{border-bottom:3px dashed #1d2433}
+}
+
+/* ---- PARFUME: flakon i profil, duftnoter i lag ---- */
+[data-s=parfume]{
+ .hx-luxe{text-align:left;padding:0;background:linear-gradient(90deg,#f6e6e4 0 50%,#8e3b4e 50%)}
+ .hx-luxe .wrap{max-width:var(--max);display:grid!important;grid-template-columns:1fr 1fr;column-gap:72px;align-content:center;min-height:min(84vh,760px)}
+ .hx-luxe .wrap>*:not(.photo){grid-column:1}
+ .hx-luxe .photo{grid-column:2;grid-row:1/9;width:100%;margin:0;border-radius:0;height:100%;aspect-ratio:auto;min-height:560px}
+ .hx-luxe .kick{padding-top:48px}
+ .hx-luxe p.lead{margin:22px 0 28px!important}.hx-luxe .act{justify-content:flex-start}
+ .hx-luxe h1{font-size:clamp(44px,5.2vw,80px)}
+ .facts{margin:44px 0 48px;text-align:left;max-width:none}
+ #om{background:#8e3b4e;color:#fbeceb;--mut:#f0ccd0;--tx:#fbeceb;--line:#b0687a}
+}
+@media(max-width:860px){[data-s=parfume] .hx-luxe{background:none}[data-s=parfume] .hx-luxe .wrap{grid-template-columns:1fr}[data-s=parfume] .hx-luxe .photo{grid-column:1;grid-row:1;min-height:0;aspect-ratio:1;margin:0 0 6px}[data-s=parfume] .hx-luxe .kick{padding-top:20px}}
+
+/* ---- SKØNHED: spejlet og bløde lag ---- */
+[data-s=skonhed]{
+ .hx-luxe{text-align:left;padding:56px 0 70px;position:relative;overflow:hidden}
+ .hx-luxe:before{content:"";position:absolute;left:-12vw;top:18%;width:70vw;height:90%;background:#e6cfc4;border-radius:50% 50% 0 0/40% 40% 0 0}
+ .hx-luxe .wrap{max-width:var(--max);position:relative;display:grid!important;grid-template-columns:1fr 1.25fr;column-gap:64px;align-content:center}
+ .hx-luxe .wrap>*:not(.photo){grid-column:2}
+ .hx-luxe .photo{grid-column:1;grid-row:1/9;width:100%;margin:0;border-radius:999px;aspect-ratio:3/4.6;box-shadow:0 0 0 10px #f4ebe6,0 0 0 11px #a26b5b}
+ .hx-luxe .kick{align-self:end}
+ .hx-luxe p.lead{margin:22px 0 28px!important}.hx-luxe .act{justify-content:flex-start}.facts{margin:34px 0 0;text-align:left}
+ .hx-luxe h1{font-size:clamp(42px,5vw,78px)}
+ .btn{border-radius:99px;background:#a26b5b;color:#fff;border-color:#a26b5b}
+ .list{max-width:940px;grid-template-columns:1fr 1fr;gap:14px}.grp{grid-column:1/-1}
+ .row{background:#fff8f4;border:0;border-radius:60px;padding:24px}
+}
+@media(max-width:860px){[data-s=skonhed] .hx-luxe .wrap{grid-template-columns:1fr}[data-s=skonhed] .hx-luxe .wrap>*:not(.photo){grid-column:1}[data-s=skonhed] .hx-luxe .photo{grid-row:auto;width:64%;margin:10px auto 26px;aspect-ratio:3/4}[data-s=skonhed] .list{grid-template-columns:1fr}}
+
+/* ---- SMYKKER: ringen ---- */
+[data-s=smykker]{
+ .hx-luxe{background:#1a1a1a;color:#faf7f2;padding:80px 0 0;overflow:hidden;--tx:#faf7f2;--mut:#cfc7b8;--line:#4a4338}
+ .hx-luxe .kick,.hx-luxe .facts span{color:#d8bb8a!important}
+ .hx-luxe .btn{border-color:#d8bb8a;color:#faf7f2}.hx-luxe .btn:hover{background:#d8bb8a;color:#1a1a1a}
+ .hx-luxe .photo{border-radius:50%;aspect-ratio:1;width:min(560px,84%);box-shadow:0 0 0 14px #1a1a1a,0 0 0 26px #b8925a,0 0 0 28px #f0d9ae,0 0 0 40px #8d6a3b}
+ .hx-luxe{padding-bottom:70px}.facts{margin-top:90px;border:0}
+ .row b{font-size:30px}.row{border-bottom:1px solid #b8925a}
+}
+
+/* ---- BIL: nummerplader og vejgreb ---- */
+[data-s=bil]{
+ .hx-dark .wrap{grid-template-columns:1fr;min-height:0;position:relative}
+ .hx-dark .photo{order:-1;aspect-ratio:21/9;height:auto}.hx-dark .photo:after{background:linear-gradient(0deg,#0b0b0c 2%,#0000 60%)}
+ .hx-dark .txt{margin-top:-170px;position:relative;z-index:1;padding-top:0}
+ .hx-dark .kick{color:#fff!important}.hx-dark .glow{display:none}.hx-dark h1{max-width:11em;font-size:clamp(48px,8vw,128px);line-height:.86}
+ .hx-dark:after{content:"";display:block;height:14px;background:repeating-linear-gradient(115deg,#e10600 0 34px,#f2f2f2 34px 68px)}
+ .row{display:grid;background:#fff;color:#111;border:0;border-left:34px solid #0a3aa8;border-radius:7px;padding:16px 18px;margin-top:12px;grid-template-columns:1fr auto;box-shadow:inset 0 0 0 3px #111}
+ .row:before{display:none}.row b{grid-column:1;font-size:26px;letter-spacing:.04em;text-transform:uppercase}.row .d{grid-column:1;color:#444}.row .p{grid-column:2;color:#b80500;font-size:24px}.row .add{grid-column:2}
+}
+@media(max-width:860px){[data-s=bil] .hx-dark .photo{aspect-ratio:4/3}[data-s=bil] .hx-dark .txt{margin-top:-60px}}
+
+/* ---- DYK: koøje og dybdeskala, siden bliver dybere ---- */
+[data-s=dyk]{
+ background:linear-gradient(#0b6a80,#08475c 18%,#062a3a 46%,#02131c 80%);
+ main:before{content:"";position:absolute;left:14px;top:140px;bottom:300px;width:26px;background:repeating-linear-gradient(#8fd8ff 0 2px,#0000 2px 40px) 0 0/12px 100% no-repeat,repeating-linear-gradient(#8fd8ff 0 3px,#0000 3px 200px) 0 0/26px 100% no-repeat;opacity:.5;pointer-events:none}
+ main{position:relative}.top{background:rgba(8,71,92,.92)}
+ .hx-dark .wrap{align-items:center}
+ .hx-dark .photo{width:min(480px,34vw);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;box-shadow:0 0 0 18px #c98f3d,0 0 0 22px #6d4817,0 0 0 44px #d9a552,0 0 0 48px #6d4817}
+ .hx-dark .photo:after{background:radial-gradient(90% 50% at 32% 14%,rgba(255,255,255,.4),#0000 50%);border-radius:50%}
+ .hx-dark .glow{display:none}
+ .hx-dark h1{font-size:clamp(36px,4.2vw,62px)}
+}
+@media(max-width:1240px){[data-s=dyk] main:before{display:none}}
+@media(max-width:860px){[data-s=dyk] .hx-dark .photo{width:66vw;margin:64px auto 50px}}
+
+/* ---- HI-FI: pladen drejer, prislisten er pladerygge ---- */
+[data-s=hifi]{
+ .hx-dark .wrap{align-items:center}
+ .hx-dark .photo{width:min(620px,46vw);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:repeating-radial-gradient(circle,#0c0a08 0 2px,#221d17 2px 4px);animation:hjul 24s linear infinite}
+ .hx-dark .photo img{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;border:8px solid #f2a93b}
+ .hx-dark .photo:after{background:radial-gradient(circle,#1a1713 0 1.6%,#0000 1.8%),conic-gradient(from 20deg,rgba(255,255,255,.16),#0000 24deg 160deg,rgba(255,255,255,.13) 190deg,#0000 215deg);border-radius:50%}
+ .row{background:linear-gradient(90deg,#efe3cc 0 100%);color:#1a1713;border:0;margin-top:5px;padding:13px 18px;border-radius:1px}
+ .row:nth-of-type(3n){background:#c7502f;color:#fff}.row:nth-of-type(3n+1){background:#f2a93b}
+ .row .d,.row:before{color:inherit}
+}
+@media(max-width:860px){[data-s=hifi] .hx-dark .photo{width:84vw;margin:26px auto}}
+@media(prefers-reduced-motion:reduce){[data-s=hifi] .hx-dark .photo,[data-s=cykel] .pf:after,[data-s=sodavand] .pf:before{animation:none}}
+
+/* ---- SAUNA: brædder og glød nedefra ---- */
+[data-s=sauna]{
+ --br:repeating-linear-gradient(0deg,#2a1c12 0 2px,#4a3120 2px 5px,#573a26 5px 72px,#3c2719 72px 76px);
+ .hx-dark{background:var(--br)}
+ .hx-dark .wrap{grid-template-columns:.9fr 1.1fr;gap:0}
+ .hx-dark .photo{margin:54px 54px 54px 0;height:auto;border-radius:260px 260px 0 0;border:12px solid #1a110b}.hx-dark .photo:after{background:linear-gradient(0deg,rgba(255,122,61,.4),#0000 40%)}
+ .hx-dark .glow{left:auto;right:-200px;top:auto;bottom:-520px;opacity:.4}
+ .hx-dark .kick{color:#ffc089!important}
+ .list{gap:10px 40px}.row{background:#573a26;border:0;border-bottom:4px solid #2a1c12;padding:18px 20px}
+ .row .d{color:#f0dfca}.row:before,.row .p{color:#ffc089}
+ #om{background:var(--br)}
+}
+@media(max-width:860px){[data-s=sauna] .hx-dark .wrap{grid-template-columns:1fr}[data-s=sauna] .hx-dark .photo{margin:24px 24px 16px;aspect-ratio:1}}
+
+/* ---- UR: urskiven ---- */
+[data-s=ur]{
+ .hx-dark .wrap{align-items:center}
+ .hx-dark .photo{width:min(500px,40vw);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;overflow:visible}
+ .hx-dark .photo img{border-radius:50%}
+ .hx-dark .photo:after{inset:-58px;border-radius:50%;background:repeating-conic-gradient(from -.7deg,#c8a35a 0 1.4deg,#0000 1.4deg 30deg),repeating-conic-gradient(from -.25deg,#7f93ad 0 .5deg,#0000 .5deg 6deg);-webkit-mask:radial-gradient(closest-side,#0000 88%,#000 88.3%);mask:radial-gradient(closest-side,#0000 88%,#000 88.3%)}
+ .hx-dark .photo:before{content:"";position:absolute;z-index:2;left:50%;top:50%;width:3px;height:60%;margin-left:-1.5px;background:linear-gradient(#e9e2d0,#c8a35a);transform-origin:50% 0;animation:viser 60s steps(60) infinite}
+ .hx-dark .glow{display:none}
+ .hx-dark h1{font-weight:400}h2{font-weight:400!important}
+ .row:before{font-weight:400;content:counter(n,upper-roman)}
+}
+@keyframes viser{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
+@media(max-width:860px){[data-s=ur] .hx-dark .photo{width:62vw;margin:78px auto 70px}[data-s=ur] .hx-dark .photo:after{inset:-40px}}
+@media(prefers-reduced-motion:reduce){[data-s=ur] .hx-dark .photo:before{animation:none}}
+
+/* ---- FRISØR: barberstangen ---- */
+[data-s=frisor]{
+ .hx-grid{position:relative;padding-left:74px}
+ .hx-grid:before,.foot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:50px;background:repeating-linear-gradient(-45deg,#c22a1c 0 22px,#fff 22px 44px,#1b3f8f 44px 66px,#fff 66px 88px);background-size:100% 124.45px;animation:stang 5s linear infinite;border-right:2px solid var(--tx)}
+ .foot{position:relative;padding-left:60px}
+ .hx-grid .c-p .photo{filter:grayscale(1) contrast(1.2)}
+ .row b{text-transform:uppercase}
+}
+@keyframes stang{to{background-position:0 124.45px}}
+@media(max-width:860px){[data-s=frisor] .hx-grid{padding-left:22px}[data-s=frisor] .hx-grid:before,[data-s=frisor] .foot:before{width:20px}[data-s=frisor] .foot{padding-left:22px}}
+@media(prefers-reduced-motion:reduce){[data-s=frisor] .hx-grid:before,[data-s=frisor] .foot:before{animation:none}}
+
+/* ---- BUREAU: schweizisk plakat ---- */
+[data-s=bureau]{
+ .hx-grid{background:#ff4d2e}
+ .hx-grid .wrap{border:0;grid-template-columns:repeat(4,1fr)}
+ .hx-grid .c{border:0}
+ .hx-grid .c-h{grid-column:1/5;padding:56px 24px 10px}
+ .hx-grid .c-h h1{font-size:clamp(50px,9.4vw,150px);line-height:.84;letter-spacing:-.06em}
+ .hx-grid .c-p{grid-column:3/5;grid-row:2/4;min-height:380px}.hx-grid .c-p .photo{filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
+ .hx-grid .c-l{grid-column:1/3;align-self:end}
+ .hx-grid .c-f,.hx-grid .c-tel{border-top:2px solid #111}.hx-grid .c-f span,.hx-grid .kick{color:#111}
+ .hx-grid .c-f:first-of-type{background:none;color:#111}.hx-grid .kick:before{color:#111}
+ .hx-grid .btn{background:#111;color:#fff;border-color:#111}
+ #om{background:#111;color:#fff;--tx:#fff;--mut:#cfcfcf;--line:#555}
+}
+@media(max-width:860px){[data-s=bureau] .hx-grid .c-p{grid-column:1/-1;grid-row:auto;min-height:0}[data-s=bureau] .hx-grid .c-l{grid-column:1/-1}}
+
+[data-s=taco] .hx-poster h1{font-size:clamp(34px,5vw,74px);line-height:1}
+[data-s=taco] .hx-poster .wrap{grid-template-columns:1.2fr 1fr;gap:64px}
+[data-s=gourmet] .hx-full h1{font-size:clamp(34px,3.7vw,52px)}
+@media(max-width:860px){[data-s=taco] .hx-poster .wrap{grid-template-columns:1fr;gap:36px}[data-s=jul] .hx-warm .arches{gap:10px}[data-s=gourmet] .hx-full .wrap{padding:44px 26px 36px}}
+@media(max-width:700px){[data-s=jul] .hx-warm .arches{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){[data-s=bureau] .hx-grid .wrap{grid-template-columns:1fr 1fr}[data-s=bureau] .hx-grid .c-tel{grid-column:auto}[data-s=restaurant] .hx-full{min-height:0}}

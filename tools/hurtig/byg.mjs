@@ -3,7 +3,7 @@
 // 1) skab.css og skab.js = alle skabelonernes CSS- og JS-filer i én  2) sætter ny version (?v=) i skabeloner/*.html  Idempotent.
 import fs from 'fs';import crypto from 'crypto';import {createRequire} from 'module';
 const {transformSync}=createRequire(process.cwd()+'/x.js')('esbuild');
-const CSS=['ro.css','th.css','fx.css','deep.css'],JS=['ro.js','deep.js','fx.js','fx3.js','fxamb.js','fxpx.js','mikro.js'];
+const CSS=['ro.css','th.css','fx.css','deep.css','egen.css'],JS=['ro.js','deep.js','fx.js','fx3.js','fxamb.js','fxpx.js','mikro.js'];
 const h=s=>crypto.createHash('md5').update(s).digest('hex').slice(0,8);
 const css=transformSync(CSS.map(f=>fs.readFileSync(f,'utf8')).join('\n'),{loader:'css',minify:true,target:['chrome100','safari15.4']}).code;
 // hver fil i sin egen try, så én fejl ikke stopper resten

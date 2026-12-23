@@ -40,10 +40,10 @@
     if (v === 'yes') return loadGA();
     if (v === 'no') return;
     var css = document.createElement('style');
-    css.textContent = '.wcons{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483600;max-width:520px;margin:0 auto;background:#0e1311;color:#f3efe6;border:1px solid rgba(243,239,230,.18);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
-      '.wcons p{margin:0 0 12px}.wcons a{color:#9ff0c4}.wcons div{display:flex;gap:10px;flex-wrap:wrap}' +
-      '.wcons button{min-height:44px;padding:0 18px;border-radius:99px;font:600 15px system-ui,sans-serif;cursor:pointer;border:1px solid rgba(243,239,230,.35);background:none;color:inherit}' +
-      '.wcons button.y{background:#9ff0c4;color:#0e1311;border-color:#9ff0c4}' +
+    css.textContent = '.wcons{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483600;max-width:520px;margin:0 auto;background:#1b36c8;color:#eef2fa;border:1px solid rgba(238,242,250,.18);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+      '.wcons p{margin:0 0 12px}.wcons a{color:#ffb07c}.wcons div{display:flex;gap:10px;flex-wrap:wrap}' +
+      '.wcons button{min-height:44px;padding:0 18px;border-radius:99px;font:600 15px system-ui,sans-serif;cursor:pointer;border:1px solid rgba(238,242,250,.35);background:none;color:inherit}' +
+      '.wcons button.y{background:#ffb07c;color:#1b36c8;border-color:#ffb07c}' +
       'html.has-bbar .wcons{bottom:calc(76px + env(safe-area-inset-bottom))}';
     document.head.appendChild(css);
     var box = document.createElement('div'); box.className = 'wcons'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookies');
@@ -67,19 +67,19 @@
     '.burger{flex-direction:column;gap:7px}.burger span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}' +
     '.burger[aria-expanded="true"] span:first-child{transform:translateY(4.5px) rotate(45deg)}.burger[aria-expanded="true"] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}' +
     '.htel{border:1.5px solid currentColor}.htel svg{width:20px;height:20px}' +
-    '.mnav{position:fixed;inset:0;z-index:2147482500;background:rgba(8,12,10,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.mnav.open{opacity:1;visibility:visible}' +
-    '.mnav .sheet{background:#0e1311;color:#f3efe6;padding:92px 24px 28px;display:flex;flex-direction:column;transform:translateY(-16px);transition:transform .35s cubic-bezier(.2,.75,.15,1);border-radius:0 0 26px 26px;max-height:100dvh;overflow:auto}' +
-    '.mnav.open .sheet{transform:none}.mnav .sheet a{font:700 28px/1.15 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(243,239,230,.12)}' +
-    '.mnav .sheet a.cta{margin-top:22px;border:0;background:#9ff0c4;color:#0e1311;border-radius:99px;text-align:center;font-size:18px;padding:16px}' +
-    '.mnav .sheet a:focus-visible,.burger:focus-visible,.htel:focus-visible{outline:2px solid #9ff0c4;outline-offset:3px}' +
+    '.mnav{position:fixed;inset:0;z-index:2147482500;background:rgba(19,27,74,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.mnav.open{opacity:1;visibility:visible}' +
+    '.mnav .sheet{background:#1b36c8;color:#eef2fa;padding:92px 24px 28px;display:flex;flex-direction:column;transform:translateY(-16px);transition:transform .35s cubic-bezier(.2,.75,.15,1);border-radius:0 0 26px 26px;max-height:100dvh;overflow:auto}' +
+    '.mnav.open .sheet{transform:none}.mnav .sheet a{font:700 28px/1.15 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(238,242,250,.12)}' +
+    '.mnav .sheet a.cta{margin-top:22px;border:0;background:#ffb07c;color:#1b36c8;border-radius:99px;text-align:center;font-size:18px;padding:16px}' +
+    '.mnav .sheet a:focus-visible,.burger:focus-visible,.htel:focus-visible{outline:2px solid #ffb07c;outline-offset:3px}' +
     'header.top.navopen{z-index:2147482600!important;transform:none!important;background:transparent!important;box-shadow:none!important}' +
-    'header.top.navopen,header.top.navopen a,header.top.navopen .logo,header.top.navopen .brand{color:#f3efe6!important}' +
+    'header.top.navopen,header.top.navopen a,header.top.navopen .logo,header.top.navopen .brand{color:#eef2fa!important}' +
     'html.navlock,html.navlock body{overflow:hidden!important}html.navlock .bbar,html.navlock #wc-b,html.navlock .wcons{display:none!important}' +
     '.bbar{display:none}' +
     '@media(max-width:860px){.burger,.htel{display:flex}.burger{margin-inline-start:4px}.htel{margin-inline-start:auto}header.top .wrap{gap:10px!important}header.top .wrap>.pill{display:none}header.top .wrap>.tel{display:none}' +
-    'html.has-bbar .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,19,17,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(243,239,230,.12)}' +
-    '.bbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;font:700 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;color:#f3efe6;border:1.5px solid rgba(243,239,230,.4)}' +
-    '.bbar a.b{background:#9ff0c4;color:#0e1311;border-color:#9ff0c4}.bbar svg{width:18px;height:18px}' +
+    'html.has-bbar .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,42,160,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(238,242,250,.12)}' +
+    '.bbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;font:700 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;color:#eef2fa;border:1.5px solid rgba(238,242,250,.4)}' +
+    '.bbar a.b{background:#ffb07c;color:#1b36c8;border-color:#ffb07c}.bbar svg{width:18px;height:18px}' +
     'html.has-bbar body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}html.has-bbar #wc-b{display:none!important}}';
   document.head.appendChild(css);
   var PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';

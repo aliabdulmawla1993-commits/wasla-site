@@ -8,27 +8,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050b09;--bg2:#0b1311;--bg3:#111c19;--ink:#eef7f2;--soft:#9fb3aa;--g:#0faf6a;--g2:#3ee39a;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--ai:#8ab4ff}
+:root{color-scheme:dark;--bg:#1b36c8;--bg2:#14237f;--bg3:#2845d8;--ink:#ffffff;--soft:#c7d0ff;--g:#ffb07c;--g2:#ffb07c;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--ai:#8ab4ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Readex Pro',system-ui,sans-serif;height:100svh;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--glass);text-decoration:none}
-.btn.g{background:var(--g);color:#03130b;border-color:transparent;font-weight:600}
+.btn.g{background:var(--g);color:#131b4a;border-color:transparent;font-weight:600}
 .btn.s{min-height:36px;padding:0 12px;font-size:14px}
 input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
 label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em}
 .logo small{color:var(--g2);letter-spacing:0;font-weight:500}
 /* login */
-.login{height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 60% at 50% 30%,rgba(15,175,106,.22),transparent 70%)}
+.login{height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 60% at 50% 30%,rgba(255,176,124,.22),transparent 70%)}
 .lbox{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:30px}
 .lbox h1{font-size:26px;margin:18px 0 4px;font-weight:600}
 .lbox p{color:var(--soft);margin:0 0 6px}
 .tabs{display:flex;gap:6px;margin:18px 0 4px}
 .tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:none}
-.tabs button.on{background:var(--g);color:#03130b;border-color:transparent;font-weight:600}
+.tabs button.on{background:var(--g);color:#131b4a;border-color:transparent;font-weight:600}
 .err{color:#ff8f7a;font-size:14px;min-height:20px;margin-top:10px}
 .demo{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
 .demo small{color:var(--soft)}
@@ -37,13 +37,13 @@ label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
 .side{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .side .hd{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
 .who{display:flex;align-items:center;gap:10px;font-size:14px}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--g2));color:#03130b;font-weight:700;flex:none}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--g2));color:#131b4a;font-weight:700;flex:none}
 .av.ai{background:linear-gradient(135deg,#4f7bff,#8ab4ff)}
 .who small{display:block;color:var(--soft)}
 .list{flex:1;overflow:auto;padding:8px}
 .fi{width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:0;background:none}
 .fi:hover{background:var(--glass)}
-.fi.on{background:rgba(15,175,106,.15)}
+.fi.on{background:rgba(255,176,124,.15)}
 .fi b{display:block;font-weight:500}
 .fi small{display:block;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi .dot{width:10px;height:10px;border-radius:50%;background:var(--g2);margin-left:auto;flex:none;box-shadow:0 0 10px var(--g2)}
@@ -67,7 +67,7 @@ label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
 .m .b{padding:10px 14px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);white-space:pre-wrap}
 .m .b small{display:block;font-size:12px;color:var(--soft);margin-bottom:2px}
 .m.me{align-self:flex-end;flex-direction:row-reverse}
-.m.me .b{background:rgba(15,175,106,.2);border-color:rgba(62,227,154,.35)}
+.m.me .b{background:rgba(255,176,124,.2);border-color:rgba(255,176,124,.35)}
 .m.ai .b{background:rgba(79,123,255,.14);border-color:rgba(138,180,255,.35)}
 .typing{color:var(--soft);font-size:14px;padding:0 20px 8px}
 .comp{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:var(--bg2)}
@@ -81,7 +81,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}
 td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
 th{color:var(--soft);font-weight:500}
 .tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;background:var(--glass);border:1px solid var(--line)}
-.tag.ok{background:rgba(15,175,106,.2);border-color:rgba(62,227,154,.4)}
+.tag.ok{background:rgba(255,176,124,.2);border-color:rgba(255,176,124,.4)}
 .tag.w{background:rgba(255,200,61,.15);border-color:rgba(255,200,61,.4)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
 .row>div{flex:1;min-width:160px}
@@ -167,7 +167,7 @@ const typing=v=>{const e=$('#typing');if(e)e.textContent=v?'Wasla AI skriver …
 
 /* ---------- LOGIN ---------- */
 function loginView(mode='ind'){
- root.innerHTML=`<div class="login"><div class="lbox"><div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA</div>
+ root.innerHTML=`<div class="login"><div class="lbox"><div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#ffb07c" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#ffb07c"/></svg>WASLA</div>
  <h1>Kundeportal</h1><p>Chat med Wasla, se jeres opgaver og send bilag.</p>
  ${LIVE?`<div class="tabs"><button class="${mode=='ind'?'on':''}" data-m="ind">Log ind</button><button class="${mode=='ny'?'on':''}" data-m="ny">Opret bruger</button></div>
  <form id="lf">${mode=='ny'?'<label for="ln">Navn</label><input id="ln" required autocomplete="name">':''}<label for="le">E-mail</label><input id="le" type="email" required autocomplete="email"><label for="lp">Adgangskode</label><input id="lp" type="password" required minlength="8" autocomplete="${mode=='ny'?'new-password':'current-password'}"><div class="err" id="lerr" role="alert"></div><button class="btn g" style="width:100%">${mode=='ny'?'Opret bruger':'Log ind'}</button></form>`
@@ -182,7 +182,7 @@ async function boot(){
  const adm=ME.rolle=='admin';const fs=await API.firmaer();const last=await API.seneste();
  if(!adm&&!fs.length){root.innerHTML=`<div class="login"><div class="lbox"><h1>Velkommen, ${esc(ME.navn)}</h1><p>Din bruger er oprettet. Ali kobler den til jeres virksomhed, og så kan du chatte, se opgaver og sende bilag her.</p><button class="btn" id="lo" style="margin-top:16px">Log ud</button></div></div>`;$('#lo').onclick=API.logout;return}
  if(!CUR||!fs.find(f=>f.id==CUR))CUR=fs[0]?.id;
- root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="hd"><div class="logo"><svg width="30" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small>${adm?'Admin':'Kundeportal'}</small></div>
+ root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="hd"><div class="logo"><svg width="30" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#ffb07c" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#ffb07c"/></svg>WASLA <small>${adm?'Admin':'Kundeportal'}</small></div>
  <div class="who"><span class="av">${esc(ME.navn[0])}</span><div>${esc(ME.navn)}<small>${adm?'Administrator':esc(fs[0].navn)}</small></div></div></div>
  <div class="list" id="flist">${adm?fs.map(f=>{const l=last[f.id];return `<button class="fi${f.id==CUR?' on':''}" data-f="${f.id}"><span class="av">${esc(f.navn[0])}</span><span style="min-width:0;flex:1"><b>${esc(f.navn)}</b><small>${l?esc((l.fra=='ai'?'AI: ':l.fra=='admin'?'Du: ':'')+l.tekst):esc(f.pakke||'')}</small></span>${l&&l.fra=='kunde'?'<i class="dot" title="Venter på svar"></i>':''}</button>`}).join(''):''}
  ${adm?'':`<button class="fi on"><span class="av">${esc(fs[0].navn[0])}</span><span><b>${esc(fs[0].navn)}</b><small>${esc(fs[0].pakke||'')}</small></span></button>`}</div>
