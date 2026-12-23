@@ -5,7 +5,7 @@
   var cfg={px:me.getAttribute('data-px'),dust:me.getAttribute('data-dust'),glow:me.getAttribute('data-glow')};
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var st=document.createElement('style');
-  st.textContent='.pxc{position:absolute;pointer-events:none;z-index:2;transition:opacity .45s ease}'+
+  st.textContent='.pxc{position:absolute;pointer-events:none;z-index:2;transition:opacity .2s ease}'+
   '.pxglow{position:relative;isolation:isolate}.pxglow:before{content:"";position:absolute;inset:-6px;border-radius:inherit;z-index:-1;background:radial-gradient(60% 90% at 50% 100%,rgba(142,240,196,.55),rgba(142,240,196,0) 70%);filter:blur(10px);opacity:.55;animation:pxg 3.2s ease-in-out infinite}'+
   '.pxglow:after{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;box-shadow:0 0 0 1px rgba(142,240,196,.45),0 0 22px rgba(142,240,196,.35);opacity:.8}'+
   '@keyframes pxg{50%{opacity:1;transform:scale(1.04)}}'+
@@ -22,23 +22,23 @@
       var par=img.parentElement;if(!par)return;var w=img.offsetWidth,h=img.offsetHeight;if(w<40||h<40)return;
       var src=cover(img,w,h);if(!src)return;
       if(getComputedStyle(par).position==='static')par.style.position='relative';
-      var dpr=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');c.className='pxc';c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+      var dpr=1,c=document.createElement('canvas');c.className='pxc';c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
       c.style.cssText='left:'+img.offsetLeft+'px;top:'+img.offsetTop+'px;width:'+w+'px;height:'+h+'px;border-radius:'+getComputedStyle(img).borderRadius;
       par.appendChild(c);var x=c.getContext('2d'),o=document.createElement('canvas'),ox=o.getContext('2d');
-      var steps=[64,40,26,16,10,6,3],i=0,W=c.width,H=c.height;
+      var steps=[40,18,8],i=0,W=c.width,H=c.height;
       var draw=function(){
         var b=steps[i]*dpr,cw=Math.max(1,Math.round(W/b)),ch=Math.max(1,Math.round(H/b));o.width=cw;o.height=ch;
         try{ox.drawImage(img,src[0],src[1],src[2],src[3],0,0,cw,ch)}catch(e){c.remove();return}
         x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);x.drawImage(o,0,0,cw,ch,0,0,W,H);
         /* små glitch-striber som i en digital overgang */
         if(i<steps.length-2){for(var k=0;k<3;k++){var sy=Math.floor(Math.random()*ch)*b,sh=b*(1+Math.floor(Math.random()*2)),dx=(Math.random()-.5)*b*3;x.drawImage(c,0,sy,W,sh,dx,sy,W,sh)}}
-        i++;if(i<steps.length)setTimeout(draw,75);else{c.style.opacity='0';setTimeout(function(){c.remove()},500)}
+        i++;if(i<steps.length)setTimeout(draw,55);else{c.style.opacity='0';setTimeout(function(){c.remove()},220)}
       };draw();
     };
     if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
   }
   if(cfg.px&&'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var im=e.target;if(im.loading==='lazy')im.loading='eager';reveal(im)}})},{threshold:.25});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var im=e.target;if(im.loading==='lazy')im.loading='eager';reveal(im)}})},{threshold:.05});
     var seen=function(){document.querySelectorAll(cfg.px).forEach(function(im){if(!im.__pxo){im.__pxo=1;io.observe(im)}})};
     seen();setTimeout(seen,1500);
   }

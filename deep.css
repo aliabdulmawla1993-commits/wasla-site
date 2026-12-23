@@ -80,7 +80,7 @@
 .dprod b{font-size:16px;padding:0 4px}.dprod .mut{font-size:13px;padding:0 4px}
 .dpr{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:0 4px;margin-top:4px}
 .dpr em,.dstock{font-style:normal;font-size:12px;font-weight:600}
-.in{color:#2e9b63}.low{color:#c7821a}.out{color:#c24a3a}
+.dstock.in,.dpr em.in{color:#2e9b63}.low{color:#c7821a}.out{color:#c24a3a}
 .dpm{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .dbig{font-size:26px;font-weight:700;margin:6px 0 14px}
 .dnotify{display:flex;gap:8px;margin-top:10px}.dnotify input{flex:1}

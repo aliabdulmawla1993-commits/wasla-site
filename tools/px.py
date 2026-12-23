@@ -2,7 +2,7 @@
 #   python3 tools/px.py fetch    -> henter alle Pexels-billeder sitet bruger og gemmer dem som WebP i media/px/
 #                                   (kræver internet; køres af GitHub Actions: .github/workflows/billeder.yml)
 #   python3 tools/px.py rewrite  -> skifter Pexels-adresser ud med /media/px/... når filen findes lokalt
-# Begge er idempotente.
+# Begge er idempotente. Hent altid billederne hjem, før en side udgives – fremmede servere gør siden langsom.
 import os, re, sys, glob, io, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 os.chdir(ROOT)

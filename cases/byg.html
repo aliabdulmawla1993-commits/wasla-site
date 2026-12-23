@@ -14,8 +14,7 @@
 <meta property="og:image" content="https://wasla.dk/media/case/byg-1200.webp">
 <meta property="og:locale" content="da_DK">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--paper:#efebe4;--ink:#1d1a16;--mute:#6f675c;--line:rgba(29,26,22,.14);--gold:#a8834f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -82,8 +81,8 @@ nav{position:fixed;top:30px;left:0;right:0;z-index:15;display:flex;justify-conte
  <div class="btns"><a class="btn pri" href="https://wasla.dk/#kontakt">Få det til jeres projekt <span>→</span></a><a class="btn" href="/cases/etage.html">Prøv etagevælgeren <span>→</span></a><a class="btn" href="/cases/maegler.html">Se alle boligdemoer <span>→</span></a></div>
 </div><div class="foot"><span>Fiktivt hus og projekt. Lavet af Wasla.</span><a href="https://wasla.dk/">wasla.dk</a></div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="/lib/three128.js"></script>
+<script src="/lib/tempo.js?v=ced14b"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -105,7 +104,7 @@ setStage(0);
 if(!window.THREE||!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}})()){ $('#nogl').style.display='grid';return}
 const T=THREE,mob=innerWidth<760,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({antialias:!mob||devicePixelRatio<2,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,mob?1.6:2));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,mob?1.6:2));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;let Ps=-1,ld=performance.now();
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.localClippingEnabled=true;
 $('#stage').appendChild(R.domElement);
 const S=new T.Scene();const PAPER=new T.Color('#efebe4'),SKY=new T.Color('#dfe7ea');S.background=PAPER.clone();
@@ -193,7 +192,10 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
 const v=new T.Vector3(),tg=new T.Vector3();
+const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,mob?1.4:1.6),min:.8,el:$('#stage')});let ox=9,oy=9;
 function frame(now){
+ requestAnimationFrame(frame);
+ const aktiv=Math.abs(Pt-P)>.0004||Math.abs(ox-mx)+Math.abs(oy-my)>.0005||now-ld<2500;if(!tp(now,aktiv))return;ox=mx;oy=my;if(Math.abs(P-Ps)>.0004||now-ld<2500){Ps=P;R.shadowMap.needsUpdate=true}
  P+=(Pt-P)*(red?1:.08);const p=P;
  // camera along keyframes
  let i=0;for(let k=0;k<5;k++)if(p>=SEG[k])i=k;const f=ss(seg(p,SEG[i],SEG[i+1]));
@@ -222,7 +224,7 @@ function frame(now){
  trees.forEach(([g,s],k)=>{const q=ss(cl((lp-(k%10)/14)/.6));g.scale.setScalar(Math.max(.001,q))});
  land.children.forEach(o=>{if(o.geometry&&o.geometry.type==='BoxGeometry'&&o!==pool)o.visible=lp>.02});
  S.background.copy(PAPER).lerp(SKY,lp);
- R.render(S,C);requestAnimationFrame(frame)}
+ R.render(S,C)}
 requestAnimationFrame(frame);
 })();
 </script>

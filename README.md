@@ -11,7 +11,7 @@ window.WASLA_CONFIG = {
 ```
 
 Ret filen direkte på GitHub (blyanten), tryk "Commit changes", og siden er opdateret efter ca. 1 minut.
-Når du har ændret `config.js`, så hæv tallet i `?v=1` i `tools/post.py` (V['config']) og kør trinnene under "Byg siden", eller bed Claude om det, så browsere henter den nye fil.
+Når du har ændret `config.js`, så hæv tallet i `?v=1` i `tools/post.py` (V['config']) og kør trinnene under "Byg siden", eller bed os om det, så browsere henter den nye fil.
 
 ---
 
@@ -145,3 +145,9 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 ## De to lydstudier
 
 `skabeloner/studie.html` (Studio Nord, pult) og `skabeloner/studie-2.html` (Halvtone, ét signal ad gangen) er rettet i hånden og må ikke bygges af `tools/`. De deler `skabeloner/studie/`: `motor.js` (lydmotor og eksport), `lyd-worklet.js` (kompressor, limiter, loudness), `flader.js` (betjening) og `sange.js` (demosange). De bruger med vilje ikke `mikro.js`, fordi ringen om markøren generer, når man drejer på knapper.
+## Hastighed
+
+- Skabelonerne henter én CSS-fil (`skab.css`) og én JS-fil (`skab.js`). Ret i kildefilerne (`ro`, `th`, `deep`, `fx`, `fx3`, `fxamb`, `fxpx`, `mikro`), og kør derefter `npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Ellers ses ændringen ikke.
+- Skrifttyper ligger i `/fonts` og 3D-biblioteket i `/lib`. Brug ikke Google Fonts, cdnjs eller jsdelivr i skabeloner og cases.
+- `lib/tempo.js` sænker opløsningen, hvis en 3D-side hakker, og halverer tempoet, når kunden ikke rører noget.
+- 3D-modeller: højst ca. 18.000 trekanter, farvebillede 1024 px, øvrige 512 px, meshopt-pakket. Tøjbutikken åbner, når rummet er klar, og henter varerne bagefter.

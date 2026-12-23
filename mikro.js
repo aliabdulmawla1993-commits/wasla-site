@@ -95,7 +95,7 @@
   d.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || still) return; var b = e.target.closest && e.target.closest('.mk'); if (b) play(b); }, { passive: true });
 
   function links() {
-    $$('.menu a,nav.nav a,footer a,.link').forEach(function (a) { if (a._p || a.closest('.wtag') || a.classList.contains('btn')) return; a._p = 1; if (a.querySelector('img,svg') || a.classList.contains('pill')) return; if (a.classList.contains('link') && !d.querySelector('link[href*="fx.css"]') && getComputedStyle(a).textDecorationLine !== 'none') return; if (a.closest('footer') && getComputedStyle(a).textDecorationLine !== 'none') return; if (solid(getComputedStyle(a).backgroundColor)) return; a.classList.add('mk-pen'); });
+    $$('.menu a,nav.nav a,footer a,.link').forEach(function (a) { if (a._p || a.closest('.wtag') || a.classList.contains('btn')) return; a._p = 1; if (a.querySelector('img,svg') || a.classList.contains('pill')) return; if (a.classList.contains('link') && !d.querySelector('link[href*="fx.css"],link[href*="skab.css"]') && getComputedStyle(a).textDecorationLine !== 'none') return; if (a.closest('footer') && getComputedStyle(a).textDecorationLine !== 'none') return; if (solid(getComputedStyle(a).backgroundColor)) return; a.classList.add('mk-pen'); });
     $$('.dfaq>button,details>summary').forEach(function (q) { if (!q.closest('.nomk')) q.classList.add('mk-q'); });
   }
   function run() { $$('.btn').forEach(deco); links(); }

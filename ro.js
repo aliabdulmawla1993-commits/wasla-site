@@ -5,7 +5,7 @@ var kr=function(n){return n.toLocaleString('da-DK')+' kr.'};
 var DN=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'],DS=['søn','man','tir','ons','tor','fre','lør'],MN=['jan.','feb.','mar.','apr.','maj','jun.','jul.','aug.','sep.','okt.','nov.','dec.'];
 var now=new Date();
 /* fade in */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});$$('.fade').forEach(function(el){io.observe(el)})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px 8% 0px"});$$('.fade').forEach(function(el){io.observe(el)})}
 else $$('.fade').forEach(function(el){el.classList.add('in')});
 /* days and times */
 var open=D.open||[10,18],closed=D.closed||[],step=D.step||60;

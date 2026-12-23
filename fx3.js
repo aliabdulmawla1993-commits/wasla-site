@@ -35,11 +35,11 @@ if(hero&&!hero.classList.contains('hx-full')){
       gl.uniform3fv(gl.getUniformLocation(pr,'a'),AC);gl.uniform3fv(gl.getUniformLocation(pr,'b'),BG);
       gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
       var mx=.75,my=.6,tx=.75,ty=.6,vis=true,last=0,t0=performance.now();
-      function size(){var s=.5,W=Math.max(1,hero.clientWidth*s|0),H=Math.max(1,hero.clientHeight*s|0);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H);gl.uniform2f(ur,W,H)}}
+      function size(){var s=.25,W=Math.max(1,hero.clientWidth*s|0),H=Math.max(1,hero.clientHeight*s|0);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H);gl.uniform2f(ur,W,H)}}
       size();w.addEventListener('resize',size);
       if(fine)hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=1-(e.clientY-b.top)/b.height});
       if('IntersectionObserver' in w)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(f)}).observe(hero);
-      function f(now){if(!vis||d.hidden)return;requestAnimationFrame(f);if(now-last<33)return;last=now;
+      function f(now){if(!vis||d.hidden)return;requestAnimationFrame(f);if(now-last<(fine?40:80))return;last=now;
         mx+=(tx-mx)*.06;my+=(ty-my)*.06;if(!fine){tx=.5+.3*Math.sin(now/3200);ty=.55+.2*Math.cos(now/4100)}
         gl.uniform1f(ut,(now-t0)/1000);gl.uniform2f(um,mx,my);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
       d.addEventListener('visibilitychange',function(){if(!d.hidden&&vis)requestAnimationFrame(f)});
@@ -68,7 +68,7 @@ tilt.forEach(function(el){
 /* 3. Dybde ved scroll: sektioner vipper ind, hero-foto i lag */
 var secs=$$('main .sec');
 secs.forEach(function(s){s.classList.add('fx3-s')});
-if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fx3-in');io.unobserve(e.target)}})},{threshold:.08});secs.forEach(function(s){io.observe(s)})}
+if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fx3-in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 8% 0px'});secs.forEach(function(s){io.observe(s)})}
 else secs.forEach(function(s){s.classList.add('fx3-in')});
 var hp=d.querySelector('.hero .photo img, .hero.hx-full img'),tk=0;
 if(hp)w.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=Math.min(w.scrollY,900);hp.style.setProperty('--fx3y',(y*.12)+'px')})},{passive:true});

@@ -136,7 +136,7 @@ input,select,textarea,.chips button,.basket .q button,.row .add{background:var(-
 .hx-dark .photo{border-radius:0;height:100%;position:relative;aspect-ratio:auto}
 .hx-dark .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 35%)}
 .hx-dark .kick{color:var(--ac)!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.hx-dark .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--ac);filter:blur(140px);opacity:.18;left:-160px;top:-120px;pointer-events:none}
+.hx-dark .glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,var(--ac),color-mix(in srgb,var(--ac) 45%,transparent) 45%,transparent);opacity:.16;left:-350px;top:-310px;pointer-events:none}
 @media(max-width:860px){.hx-dark .wrap{grid-template-columns:1fr;min-height:0}.hx-dark .photo{aspect-ratio:4/3;order:-1;height:auto}.hx-dark .photo:after{background:linear-gradient(0deg,var(--bg),transparent 45%)}.hx-dark .txt{padding:8px 24px 40px}}
 .t-dark .facts{border-color:var(--line)}
 .t-dark .facts b{font:700 28px var(--hf);color:var(--ac)}

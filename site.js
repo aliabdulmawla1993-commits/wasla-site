@@ -4,11 +4,11 @@
   var lang = (document.documentElement.lang || 'da').slice(0, 2);
   var X = {
     da: { m: ['Eksempler', 'Cases', 'Ydelser', 'Priser', 'Om Ali'], book: 'Book en snak', ring: 'Ring', menu: 'Menu', close: 'Luk menu', call: 'Ring til Wasla',
-      cTxt: 'Må vi bruge cookies til anonym statistik (Google Analytics)? Så kan vi se, hvad der virker på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', priv: '/privatliv.html' },
+      cTxt: 'Må vi bruge cookies til statistik (Google Analytics)? Så kan vi se, hvad der virker på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', priv: '/privatliv.html' },
     en: { m: ['Examples', 'Cases', 'Services', 'Prices', 'About Ali'], book: 'Book a chat', ring: 'Call', menu: 'Menu', close: 'Close menu', call: 'Call Wasla',
-      cTxt: 'May we use cookies for anonymous statistics (Google Analytics)? It shows us what works on the site.', yes: 'Yes', no: 'No thanks', more: 'Read more', priv: '/privatliv.html' },
+      cTxt: 'May we use cookies for statistics (Google Analytics)? It shows us what works on the site.', yes: 'Yes', no: 'No thanks', more: 'Read more', priv: '/privatliv.html' },
     ar: { m: ['أمثلة', 'أعمالنا', 'الخدمات', 'الأسعار', 'عن علي'], book: 'احجز محادثة', ring: 'اتصل', menu: 'القائمة', close: 'إغلاق القائمة', call: 'اتصل بوصلة',
-      cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط لإحصاءات مجهولة (Google Analytics)؟ تساعدنا على معرفة ما ينجح في الموقع.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', priv: '/privatliv.html' }
+      cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط للإحصاءات (Google Analytics)؟ تساعدنا على معرفة ما ينجح في الموقع.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', priv: '/privatliv.html' }
   }[lang] || null;
   if (!X) return;
   var TEL = 'tel:+4560484470';
