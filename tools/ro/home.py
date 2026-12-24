@@ -38,11 +38,11 @@ CARDFONT_URL = _re.search(r'href="(https://fonts.googleapis.com/css2[^"]+)"', _c
 fonts = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
 
 CASES = [
- ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 106 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
+ ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 107 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
  ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
  ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img(33920550, 800)),
  ('cases/butik-3d.html', 'Tøjbutik i 3D', 'Gå rundt i butikken, se ægte 3D-tøj fra alle sider og læg det i kurven.', '3D-demo', img(5490970, 700)),
- ('cases/maegler.html', 'Boliger på 4 måder', 'Boligfilm, 3D, etagevælger og mæglerens egen side.', 'Demo til mæglere', '/media/villa/ude-1200.webp'),
+ ('cases/maegler.html', 'Boliger på 5 måder', 'Boligfilm, 3D, etagevælger og mæglerens egen side.', 'Demo til mæglere', '/media/villa/ude-1200.webp'),
  ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Eget projekt', img(12940608, 800)),
  ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'Eget projekt', img(31538377, 800)),
  ('nour/', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Eget projekt', img(7494466, 800)),
@@ -89,7 +89,7 @@ out = f'''<!doctype html>
 <h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
-<div class="proof"><b>5,0 ★</b><span>106 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
+<div class="proof"><b>5,0 ★</b><span>107 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
 
@@ -182,7 +182,7 @@ out = f'''<!doctype html>
 <div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
-<div><b class="cnt">106</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
+<div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
 <div><b class="cnt">14</b><span>dage til en færdig hjemmeside</span></div>
 <div><b class="cnt">5</b><span>sprog: dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
 </div>
