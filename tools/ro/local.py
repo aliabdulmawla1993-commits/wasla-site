@@ -16,7 +16,7 @@ P = [
   h1='Hjemmeside til virksomheder i <em>Kongens Lyngby.</em>',
   lead='Wasla holder til i Lyngby. Ali er selv kørelærer i byen, så du får en, der kender gaderne, kunderne og konkurrencen, og som kan komme forbi.',
   why=[('Vi sidder i Lyngby', 'Mød Ali på en café ved Lyngby Hovedgade eller hos dig i butikken. Du behøver ikke køre til København for at tale med dit bureau.'),
-       ('En rigtig kunde fra byen', 'Køreskolen SikkerTrafikant i Lyngby har 106 anmeldelser og 5,0 på Google. Hjemmesiden, Google-profilen og opslagene laver vi.'),
+       ('En rigtig kunde fra byen', 'Køreskolen SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google. Hjemmesiden, Google-profilen og opslagene laver vi.'),
        ('Kunder, der søger lokalt', 'Når folk skriver "frisør Lyngby" eller "pizza nær mig", er det Google-profilen og en hurtig mobilside, der afgør, hvem de ringer til.')],
   tpl=['frisor', 'restaurant', 'koreskole', 'konditori'],
   faq=[('Kan vi mødes i Lyngby?', 'Ja. Ali bor og arbejder i Lyngby, så et møde hos dig eller på en café i byen er det nemmeste.'),
@@ -139,7 +139,7 @@ P += [
   'Hjemmeside til køreskoler, <em>lavet af en kørelærer.</em>', 'Ali er selv kørelærer hos SikkerTrafikant i Lyngby. Han ved, hvad elever og forældre leder efter: pris, holdstart, og hvor hurtigt man kan få kørekort.',
   [('Priserne står tydeligt', 'Lovpakker, ekstra timer og køreprøve. Ingen skal ringe for at få en pris.'), ('Holdstart og booking', 'Næste holdstart vises øverst, og eleven kan tilmelde sig med det samme.'), ('Flere sprog', 'Mange elever taler andre sprog. Siden kan være på dansk og et sprog mere.')],
   ['koreskole', 'kursus', 'dyk', 'fodbold'],
-  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 106 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
+  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
 ]
 
 
@@ -168,7 +168,7 @@ GUIDE = """<section class="sec"><div class="wrap" style="max-width:820px">
 
 CASE = """<section class="sec dark"><div class="wrap lpris">
 <div><span>Google</span><b>5,0 ★</b><span>i snit på Google</span></div>
-<div><span>Anmeldelser</span><b>106</b><span>på Google</span></div>
+<div><span>Anmeldelser</span><b>107</b><span>på Google</span></div>
 <div><span>Sprog</span><b>3</b><span>undervisning på dansk, engelsk og arabisk</span></div>
 <div><span>Kanaler</span><b>4</b><span>TikTok, Instagram, Facebook og YouTube</span></div>
 </div><div class="wrap"><p class="mut" style="margin-top:20px">Tallene er fra december 2026. Besøg skolen på <a href="https://sikkertrafikant.dk" target="_blank" rel="noopener">sikkertrafikant.dk</a>.</p></div></section>"""
@@ -182,8 +182,8 @@ P += [
   [('Hvad koster en simpel hjemmeside?', 'Fra få hundrede kroner om måneden, hvis du bygger den selv, til titusinder hos et bureau. Hos Wasla fra 9.495 kr. ekskl. moms.'), ('Hvad koster drift af en hjemmeside?', 'Typisk et fast beløb om måneden til hosting, opdateringer og backup. Hos Wasla fra 245 kr. om måneden.'), ('Skal jeg betale moms?', 'Priser til virksomheder står normalt ekskl. moms. Det gør Waslas også.')],
   extra=GUIDE),
  branch('case-sikkertrafikant/', 'Case: SikkerTrafikant', 'Case · rigtig kunde', 'til køreskoler',
-  'Case: SikkerTrafikant køreskole i Lyngby | Wasla', 'Sådan arbejder Wasla med køreskolen SikkerTrafikant i Lyngby: hjemmeside, Google-profil med 106 anmeldelser og 5,0, og sociale medier.',
-  'SikkerTrafikant: <em>106 anmeldelser og 5,0.</em>', 'SikkerTrafikant er en køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
+  'Case: SikkerTrafikant køreskole i Lyngby | Wasla', 'Sådan arbejder Wasla med køreskolen SikkerTrafikant i Lyngby: hjemmeside, Google-profil med 107 anmeldelser og 5,0, og sociale medier.',
+  'SikkerTrafikant: <em>107 anmeldelser og 5,0.</em>', 'SikkerTrafikant er en køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
   [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Hver anmeldelse får et svar.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
   ['koreskole', 'kursus', 'frisor', 'restaurant'],
   [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Det er Alis egen køreskole. Han står bag Wasla og er selv kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
