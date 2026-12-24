@@ -161,3 +161,9 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 
 ### Chatten i Studio Nord (`skabeloner/studie/spar.js`)
 Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver handlinger, `Spar.gør(handling)` udfører dem og fortæller hvad der blev ændret. Kan den ikke noget, siger den det (`type:'nej'`). Ny sætning, den misforstår: ret ordlisterne øverst, og kør de gamle prøvesætninger igen, så intet andet går i stykker.
+
+## Skobutikken og tøjstativet (24. dec. 2026)
+
+- `cases/sneaker-3d.html` + `.js` ("Trin"): skoens farver ligger i `PRE` (overdel, stropper, striber, sål, snørebånd, hælkappe). `media/sko/zone-a.webp` og `zone-b.webp` fortæller, hvilken del af skoen et punkt hører til. Skoen er ændret fra Khronos/Shopify-modellen (CC BY 4.0), uden logo.
+- `cases/stativ-3d.html` + `.js` ("Bøjle"): varerne ligger i `V`. `arm` drejer ærmerne ned, så en jakke i T-stilling hænger rigtigt på bøjlen. `media/toej/t-*.webp` og `saet-*.webp` er færdige billeder af varerne.
+- Begge kan åbnes med kundens navn: `#n=Navn&l=en`.
