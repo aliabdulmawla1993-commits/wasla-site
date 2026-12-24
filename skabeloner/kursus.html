@@ -487,7 +487,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const priceJob=c=>Math.ceil(c.days/5)*UGE;
 function priceFor(c,a){if(a==='ledig')return c.ledig?0:null;if(a==='job')return priceJob(c);return c.full}
 let AUD='job';
-function seatsInfo(h){if(!h)return['',u('noh')];if(h.free===0)return['r',u('full')];if(h.free<=3)return['y',u('few')+' · '+h.free+' '+u('free')];return['g',h.free+' '+u('free')]}
+function seatsInfo(h){if(!h)return['',u('noh')];if(h.free===0)return['r',u('full')];if(h.free<=3)return['y',u('few')+' · '+h.free+' '+(h.free===1&&L==='da'?'ledig':u('free'))];return['g',h.free+' '+(h.free===1&&L==='da'?'ledig':u('free'))]}
 const nextHold=(c,f={})=>HOLDS.find(h=>h.c===c&&h.d>=today&&(!f.br||h.b===f.br)&&(!f.lang||h.lang===f.lang||(f.lang==='ar'&&c.langs.includes('ar')))&&(!f.mon||h.d.getMonth()+'-'+h.d.getFullYear()===f.mon)&&(!f.seat||h.free>0));
 
 /* ---------- oversæt statisk tekst ---------- */

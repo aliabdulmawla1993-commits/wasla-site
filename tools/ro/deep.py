@@ -72,7 +72,7 @@ STEPS = {
 
 # funktionsstatus: ('ok', tekst) virker i demoen · ('int', tekst) kobles på hos rigtig kunde
 ST = {
- 'order': [('ok', 'Menu, valg af størrelse og tilbehør'), ('ok', 'Kurv med levering og tidspunkt'), ('ok', 'Ordrestatus efter bestilling'), ('int', 'Betaling med MobilePay og kort'), ('int', 'Bestillingen sendes til køkkenets skærm eller printer')],
+ 'order': [('ok', 'Menu, valg af størrelse og tilbehør'), ('ok', 'Kurv med levering og tidspunkt'), ('ok', 'Ordrestatus efter bestilling'), ('int', 'Betaling med MobilePay og kort'), ('int', 'I en rigtig version sendes bestillingen til køkkenets skærm eller printer')],
  'shop': [('ok', 'Filtre, sortering og varianter'), ('ok', 'Lagerstatus og kurv'), ('ok', 'Fragtvalg og ordreoversigt'), ('int', 'Betaling og ordremail'), ('int', 'Lager fra jeres kassesystem')],
  'book': [('ok', 'Behandling, medarbejder og ledige tider'), ('ok', 'Kalenderfil til din egen kalender'), ('int', 'Rigtig kalender og sms-påmindelse'), ('int', 'Depositum og betaling')],
  'bolig': [('ok', 'Boligfilm, 3D-tur og etagevælger'), ('ok', 'Boliger til salg med filter, favoritter og prisfilter'), ('ok', 'Booking af fremvisning med kalenderfil'), ('ok', 'Salgsvurdering med boligtype og m²'), ('int', 'Boliger hentes automatisk fra mæglersystemet'), ('int', 'Sms til køberen og besked til mægleren')],
