@@ -102,7 +102,9 @@ loaded.catch(()=>{$('load').textContent='Skoen kunne ikke hentes. Genindlæs sid
 /* ---------- opstilling pr. afsnit: x,y i skærmhøjder, s = skoens længde ---------- */
 function poses(){const a=W/H,m=W<=760;return m?{
  stage:{x:0,y:.075,s:Math.min(a*.93,.6),rx:.2,ry:-.42,sh:1},knit:{x:.02,y:.17,s:a*1.6,rx:.95,ry:-1.05,sh:0},sole:{x:0,y:.17,s:a*.88,rx:-1.25,ry:-.3,sh:0},heel:{x:-.02,y:.17,s:a*.95,rx:.12,ry:HEEL,sh:.8},mix:{x:0,y:MY(),s:Math.min(a*.86,.42),rx:.24,ry:-.5,sh:1}}
- :{stage:{x:0,y:-.005,s:Math.min(a*.56,.98),rx:.2,ry:-.42,sh:1},knit:{x:a*.24,y:0,s:Math.min(a*.95,1.5),rx:.9,ry:-1.05,sh:0},sole:{x:a*.2,y:0,s:Math.min(a*.52,.95),rx:-1.25,ry:-.3,sh:0},heel:{x:a*.19,y:-.03,s:Math.min(a*.56,1),rx:.14,ry:HEEL,sh:.9},mix:{x:-a*.19,y:-.02,s:Math.min(a*.5,.92),rx:.24,ry:-.5,sh:1}};}
+ :{stage:{x:-BUY().x,y:-.005+BUY().y,s:Math.min(a*.56,.98),rx:.2,ry:-.42,sh:1},knit:{x:a*.24,y:0,s:Math.min(a*.95,1.5),rx:.9,ry:-1.05,sh:0},sole:{x:a*.2,y:0,s:Math.min(a*.52,.95),rx:-1.25,ry:-.3,sh:0},heel:{x:a*.19,y:-.03,s:Math.min(a*.56,1),rx:.14,ry:HEEL,sh:.9},mix:{x:-a*.19,y:-.02,s:Math.min(a*.5,.92),rx:.24,ry:-.5,sh:1}};}
+/* lave skærme: ryk skoen fri af størrelserne */
+const BUY=()=>{if(H>=860)return{x:0,y:0};const o=(W/2+Math.min(W/H*.56,.98)*H/2+14-document.querySelector('.buy').getBoundingClientRect().left)/H;return o>0?{x:Math.min(o,.12),y:.04}:{x:0,y:0};};
 const HEEL=2.45,MY=()=>{const r=$('grab').offsetHeight/2+$('grab').offsetTop;return .5-r/H;};
 const secs=[...document.querySelectorAll('[data-pose]')];let PS,P={},SCR=0;
 function pose(){const mid=scrollY+innerHeight/2,c=secs.map(s=>{return s.offsetTop+Math.min(s.offsetHeight,innerHeight)/2;});let i=0;while(i<c.length-1&&mid>c[i+1])i++;
