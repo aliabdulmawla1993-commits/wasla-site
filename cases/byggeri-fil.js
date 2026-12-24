@@ -1,7 +1,7 @@
 /* Åbn jeres egen bygning: IFC-filer og seks eksempler i 3D og 2D med lag, etager, kollisioner og snit. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {T} from './byggeri-fil-tekst.js?v=1';
+import {T} from './byggeri-fil-tekst.js?v=2';
 import {SVC,TR,clashes,amounts,loops,cutY} from './byggeri-regn.js?v=1';
 import {TYPER,byg as hus} from './byggeri-huse.js?v=1';
 import {Plan} from './byggeri-plan.js?v=1';
@@ -108,8 +108,8 @@ $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(p==='ck'){S.cut=+b.dataset.i;U.snit();show();view(1);}else if(b.dataset.v)near(+b.dataset.v);});
 function near(i){sel=i;const c=CL[i],p=V(...c.p);document.querySelectorAll('.ci').forEach((d,j)=>d.classList.toggle('on',j===i));const out=V(p.x-(BB[0]+BB[1])/2,0,p.z-(BB[4]+BB[5])/2);out.lengthSq()<.5?out.set(-.5,0,1):out.normalize();const d=clamp(maal*.16,2.2,9)*(wide()?1:1.5);S.tab==='ror'&&go(p.clone().add(V(out.x*d*.7+d*.3,d*.95,out.z*d*.7+d*.25)),p,1.4);idle=false;show();}
 const tal=(n,d)=>{const s=n.toFixed(d);return L==='da'?s.replace('.',','):s;},gemCsv=(r,f)=>{const q=x=>/[;"\n]/.test(x)?`"${x.replace(/"/g,'""')}"`:/^[=+@-]/.test(x)&&isNaN(+x.replace(',','.'))?"'"+x:x;hent('\ufeff'+r.map(x=>x.map(y=>q(String(y))).join(';')).join('\r\n'),f,'text/csv');},fnavn=()=>(S.fil||S.type).replace(/\.ifc$/i,'').replace(/[^\p{L}\p{N}_-]+/gu,'-');
-function csv(){gemCsv([t().ch,...AM.rows.map(r=>[t().fag[r.tr],r.cls.replace(/^Ifc/,''),r.n,r.len?tal(r.len,1):'',tal(r.vol,2)])],fnavn()+'-maengder.csv');}
-function rapport(){gemCsv([t().kh,...CL.map((c,i)=>{const a=M.el[c.a],b=M.el[c.b];return[i+1,sName(c.st),eName(a),t().fag[a.tr],eName(b),t().fag[b.tr],tal(c.o*100,1)];})],fnavn()+'-kollisioner.csv');}
+function csv(){gemCsv([t().ch,...AM.rows.map(r=>[t().fag[r.tr],r.cls.replace(/^Ifc/,''),r.n,r.len?tal(r.len,1):'',tal(r.vol,2)]),[t().vejl]],fnavn()+'-maengder.csv');}
+function rapport(){gemCsv([t().kh,...CL.map((c,i)=>{const a=M.el[c.a],b=M.el[c.b];return[i+1,sName(c.st),eName(a),t().fag[a.tr],eName(b),t().fag[b.tr],tal(c.o*100,1)];}),[t().vejl]],fnavn()+'-kollisioner.csv');}
 
 /* ================= filer ================= */
 function eks(k){S.type=k;S.fil='';fejl='';const m=hus(k);load(m,clashes(m));}
