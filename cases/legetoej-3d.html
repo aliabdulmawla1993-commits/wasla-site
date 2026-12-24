@@ -132,7 +132,7 @@ body.viewing .bub{display:none}
 .card .stock{font-size:13px;color:#1f7a45;font-weight:700;margin:-4px 0 10px}
 
 </style>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=1"></script><script src="/lib/varm.js?v=3"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=4"></script>
 </head>
 <body>
 <div class="load" id="load"><div><b>Klodsen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
@@ -508,7 +508,7 @@ function staffTick(dt){if(!staff)return;smix.update(still?0:dt);const dx=pos.x-S
  if(d<3&&!intro){if(!bubOn||clock.elapsedTime-bubAt>9)staffTalk(false);}else if(bubOn&&d>3.6){bubOn=false;bub.classList.remove('on');}
  if(bubOn){bubv.set(STAFF.x,2.0,STAFF.z).project(cam);const vis=bubv.z<1&&Math.abs(bubv.x)<1.1&&Math.abs(bubv.y)<1.1&&!$('card').classList.contains('on');bub.style.display=vis?'':'none';if(vis){bub.style.left=((bubv.x+1)/2*innerWidth)+'px';bub.style.top=((1-bubv.y)/2*innerHeight)+'px';}}}
 let halv=false,sidst=0;['pointerdown','pointermove','wheel','keydown'].forEach(k=>addEventListener(k,()=>{sidst=performance.now()},{passive:true}));
-function frame(){requestAnimationFrame(frame);if(document.hidden)return;if(performance.now()-sidst>1500&&!intro){pWait=Math.max(pWait,.3);if((halv=!halv))return;}const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
+function frame(){if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);if(performance.now()-sidst>1500&&!intro){pWait=Math.max(pWait,.3);if((halv=!halv))return;}const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
  move(dt);
  if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.duck){s.duck.position.y=.45+Math.sin(t*1.6+s.duck.userData.bob)*.012;s.duck.rotation.z=Math.sin(t*1.3+s.duck.userData.bob)*.06;}else if(s.uro)s.uro.rotation.y+=dt*.25;}
   train.t+=dt*.9;train.cars.forEach((c,i)=>{const[x,z,r]=train.at(train.t-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});
