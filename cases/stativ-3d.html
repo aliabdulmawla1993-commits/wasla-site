@@ -33,6 +33,7 @@ h2,h3{letter-spacing:-.035em;line-height:.98;text-wrap:balance}[lang=ar] :is(h1,
 .low{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(24px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none;transition:opacity .3s,visibility .3s}.low>*{pointer-events:auto}
 .low h1{font-size:clamp(25px,2.6vw,38px);letter-spacing:-.035em;line-height:1.04;max-width:15ch;pointer-events:none}.arr{display:flex;gap:7px;direction:ltr;position:absolute;left:50%;bottom:0;transform:translateX(-50%)}.arr .b{width:52px;height:52px;padding:0}
 .det .low{opacity:0;visibility:hidden}
+#pn:focus{outline:none}
 /* posen hænger altid til højre, så overskriften bliver til venstre, også på arabisk */
 [dir=rtl] .low{direction:ltr}[dir=rtl] .low h1{direction:rtl;text-align:right}
 .tag{position:absolute;left:0;top:0;z-index:2;background:#fff;border-radius:7px;padding:5px 10px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.tag.on{opacity:1}
