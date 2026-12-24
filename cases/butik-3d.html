@@ -126,7 +126,7 @@ body.viewing .bub{display:none}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Butik – gå rundt i en 3D-tøjbutik", "description": "Gå rundt i butikken på nettet: ægte 3D-tøj og sko, kig tæt på, se pris og læg i kurven. En demo til tøj- og skobutikker fra Wasla.", "url": "https://wasla.dk/cases/butik-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Butik", "item": "https://wasla.dk/cases/butik-3d.html"}]}]</script>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=1"></script><script src="/lib/varm.js?v=1"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=1"></script><script src="/lib/varm.js?v=3"></script>
 </head>
 <body>
 <div class="strm" id="strm" role="status">Hænger varer op …</div>
@@ -657,7 +657,7 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
      toast(nm+' står på podiet midt i butikken');openD(false);
    },undefined,()=>{URL.revokeObjectURL(u);toast('Filen kunne ikke læses. Brug en .glb-fil.')});});
 }
-build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
+build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
 <script src="/site.js?v=6" defer></script>

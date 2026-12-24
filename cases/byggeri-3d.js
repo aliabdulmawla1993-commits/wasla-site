@@ -352,7 +352,7 @@ function loop(now){requestAnimationFrame(loop);if(document.hidden)return;const d
 
 S.week=WEEKS;setSun(2,570,true);const q0=TABS.includes(Q.get('v'))?Q.get('v'):'byg';S.tab=q0;S.min=Math.round((span[0][0]+span[0][1])/2/5)*5;lang(L);tab(q0,true);size();
 {const v=VIEW[q0],a=typeof v==='function'?v():v,d=a[0].clone().sub(a[1]).multiplyScalar(wide()?1:innerWidth<innerHeight?1.55:1.1);cam.position.copy(a[1]).add(d);ctl.target.copy(a[1]);ctl.update();}
-build();await waslaVarm(R,scene,cam);draw();document.body.classList.add('klar');requestAnimationFrame(n=>{last=n;loop(n);});
+build();await waslaVarm(R,scene,cam,THREE);draw();document.body.classList.add('klar');requestAnimationFrame(n=>{last=n;loop(n);});
 /* første gang: byggeriet rejser sig af sig selv */
 if(!still&&q0==='byg'&&!Q.has('stil')){S.week=0;touch();setTimeout(()=>{if(S.tab==='byg'&&!S.play&&S.week===0){S.play=true;U.byg();}},500);U.byg();}
 if(Q.has('stil')){idle=false;window.__b={S,E,GR,cam,ctl,fly,go,tab,build,touch,step,draw,clashes,QTY,sunAt,span,sunHours,V,R,fv,fix,get CL(){return CL;}};}

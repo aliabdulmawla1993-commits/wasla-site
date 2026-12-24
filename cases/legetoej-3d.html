@@ -132,7 +132,7 @@ body.viewing .bub{display:none}
 .card .stock{font-size:13px;color:#1f7a45;font-weight:700;margin:-4px 0 10px}
 
 </style>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=1"></script><script src="/lib/varm.js?v=1"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=1"></script><script src="/lib/varm.js?v=3"></script>
 </head>
 <body>
 <div class="load" id="load"><div><b>Klodsen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
@@ -402,7 +402,7 @@ let staff=null,staffW=null,smix=null,acts={},bubOn=false,bubI=0,bubAt=0,greeted=
 const LINES=['Hej og velkommen i Klodsen! 👋','Leder du efter noget? Tryk på “Find vare” øverst.','Har du set boldbassinet? Der er bolde i seks farver.','Toget oppe under loftet kan også købes.','Gaveindpakning er gratis ved kassen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();bub.onclick=()=>staffTalk(true);
 async function loadStaff(){const [g,aj]=await Promise.all([new Promise((res,rej)=>gl.load('../media/butik/medarbejder.glb',res,undefined,rej)),fetch('../media/butik/medarbejder-anim.json').then(r=>r.json())]);
- staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=true;}});staffW=fit(staff,1.8,new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);
+ const sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=true;}});await waslaVarm(R,sg,cam,THREE,scene);staff=sg;staffW=fit(staff,1.8,new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);
  smix=new THREE.AnimationMixer(staff);aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>acts[cl.name]=smix.clipAction(cl));if(acts.idle)acts.idle.play();if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);}
  smix.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});}
 function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
@@ -516,7 +516,7 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;if(perfo
  nearTick();staffTick(dt);perfTick(dt);if((fc++&1)===0)drawMap();R.render(scene,cam);}
 window.TOY={goTo,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,_R:()=>R,_S:()=>scene};
 flushBoxes();
-features().then(async()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();await waslaVarm(R,scene,cam);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
+features().then(async()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
 <script src="/site.js?v=6" defer></script>
