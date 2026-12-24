@@ -160,7 +160,7 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT
 
 /* ---------- tag ned, vend, læg i posen ---------- */
 const sizes=V.map(()=>'');let from=null;
-function pick(i){const o=I[i];if(!o.ok||sel>=0)return;sel=i;size=sizes[i];o.st='det';o.a=0;rot=rotT=0;rv=0;zm=zT=0;py=0;from=document.activeElement;tag(null);const c=wrap(i*SP-s);sT=s+c;sv=0;stage.classList.add('det');panel();$('pn').focus({preventScroll:true});dirty();}
+function pick(i){const o=I[i];if(!o.ok||sel>=0)return;sel=i;size=sizes[i];o.st='det';o.a=0;rot=rotT=0;rv=0;zm=zT=0;py=0;from=document.activeElement;tag(null);const c=wrap(i*SP-s);sT=s+c;sv=0;stage.classList.add('det');panel();(function f(n){if(sel!==i)return;$('pn').focus({preventScroll:true});if(document.activeElement!==$('pn')&&n)setTimeout(f,60,n-1);})(12);dirty();}
 function close(){if(sel<0)return;const o=I[sel];o.st='rail';rot=Math.atan2(Math.sin(rot),Math.cos(rot));rotT=rot;zT=0;sel=-1;stage.classList.remove('det');(from&&from.focus?from:cv).focus({preventScroll:true});dirty();}
 $('px').onclick=close;
 $('back').onclick=()=>{const b=Math.cos(rotT)>0;rv=0;const base=Math.round((rotT-(b?0:Math.PI))/(2*Math.PI))*2*Math.PI;rotT=b?base+Math.PI:base+2*Math.PI;panel();dirty();};
