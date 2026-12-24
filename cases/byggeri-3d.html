@@ -61,6 +61,8 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 @media(max-width:380px){.lays small{display:none}.seg button{font-size:14px;padding:0 4px}}
 @media(max-height:520px) and (min-width:600px){.name h1{display:none}#panel{width:min(400px,54vw);inset-inline:14px auto;bottom:10px;border-radius:10px}.cl{max-height:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hs{display:flex;gap:4px;margin-top:10px;pointer-events:auto}.name .hs a{margin:0;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none;padding:7px 11px;min-height:36px;border-radius:6px;background:#eef0ee}.name .hs a[aria-current]{background:var(--ink);color:#fff}.name .hs a:hover{color:var(--ink)}.name .hs a[aria-current]:hover{color:#fff}
+@media(max-width:820px){.hs{margin-top:8px}.name .hs a{padding:7px 9px;font-size:13px}}
 </style>
 <script>window.WASLA_DEMO=1</script>
 </head>
@@ -70,7 +72,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 <div class="load" id="load">Mågekaj</div>
 <div id="ui">
 <header class="top">
- <div class="name"><b>Mågekaj <a href="/#cases"><span data-t="by">Demo fra</span> Wasla</a></b><h1 data-t="h1">Se hele bygningen, før den bygges.</h1></div>
+ <div class="name"><b>Mågekaj <a href="/#cases"><span data-t="by">Demo fra</span> Wasla</a></b><h1 data-t="h1">Se hele bygningen, før den bygges.</h1><nav class="hs" id="hs" aria-label="Bygninger"><a href="/cases/byggeri-3d.html" aria-current="page" data-t="boliger">Boligtårne</a><a href="/cases/resort-3d.html" data-h="/cases/resort-3d.html" data-t="resort">Resort</a></nav></div>
  <div class="rt"><a class="cta" href="/#kontakt" data-t="cta">Få jeres byggeri i 3D</a>
   <button type="button" class="ic" id="home" title="Nulstil kameraet" aria-label="Nulstil kameraet"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
   <button type="button" class="ic" id="mb" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -83,6 +85,6 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 <script src="/nogl.js?v=2"></script><script src="/lib/varm.js?v=5"></script>
 <script src="/lib/tempo.js"></script>
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
-<script type="module" src="/cases/byggeri-3d.js?v=4"></script>
+<script type="module" src="/cases/byggeri-3d.js?v=5"></script>
 </body>
 </html>

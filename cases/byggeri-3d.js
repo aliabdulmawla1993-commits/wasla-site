@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {T} from './byggeri-3d-tekst.js?v=2';
+import {T} from './byggeri-3d-tekst.js?v=3';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=1';
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -339,7 +339,7 @@ function gem(){const N1={vand:'Vandrør',vent:'Ventilationskanal',el:'Kabelbakke
 let dn=null;R.domElement.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];});R.domElement.addEventListener('pointerup',e=>{if(!dn||S.tab!=='sol'||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const d=V((e.clientX/innerWidth)*2-1,1-(e.clientY/innerHeight)*2,.5).unproject(cam).sub(cam.position).normalize(),o=cam.position;let best=d.y<0?-o.y/d.y:1e9;for(const b of AABB){const h=hit(o,d,b,2000);if(h&&h<best)best=h;}if(best>900)return;const p=o.clone().addScaledVector(d,best-.05);S.pt.copy(p);ring.position.copy(p);U.sol();$('hint').classList.add('off');});
 
 /* sprog og menu */
-function lang(l){L=l;try{localStorage.setItem('maagekaj-lang',l);}catch(e){}document.documentElement.lang=l;$('ui').dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]:not([role=tab])').forEach(e=>{const v=t()[e.dataset.t];if(v)e.textContent=v;});document.querySelectorAll('[data-l]').forEach(e=>e.href='/cases/byggeri-fil.html#l='+l);to2();$('tabs').innerHTML=TABS.map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-controls="body" aria-selected="${S.tab===k}" tabindex="${S.tab===k?0:-1}">${t().tabs[k]}</button>`).join('');$('tabs').setAttribute('aria-label',t().visn);$('gl').setAttribute('aria-label',t().desc);$('mb').setAttribute('aria-label',t().menu);press('lang',l);panel();}
+function lang(l){L=l;try{localStorage.setItem('maagekaj-lang',l);}catch(e){}document.documentElement.lang=l;$('ui').dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]:not([role=tab])').forEach(e=>{const v=t()[e.dataset.t];if(v)e.textContent=v;});document.querySelectorAll('[data-l]').forEach(e=>e.href='/cases/byggeri-fil.html#l='+l);document.querySelectorAll('[data-h]').forEach(e=>e.href=e.dataset.h+'#l='+l);$('hs').setAttribute('aria-label',t().valg);to2();$('tabs').innerHTML=TABS.map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-controls="body" aria-selected="${S.tab===k}" tabindex="${S.tab===k?0:-1}">${t().tabs[k]}</button>`).join('');$('tabs').setAttribute('aria-label',t().visn);$('gl').setAttribute('aria-label',t().desc);$('mb').setAttribute('aria-label',t().menu);press('lang',l);panel();}
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');b&&lang(b.dataset.i);});
 const menu=o=>{$('menu').hidden=!o;$('mb').setAttribute('aria-expanded',o);};$('mb').onclick=()=>menu($('menu').hidden);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('mb').focus();}});R.domElement.addEventListener('pointerdown',()=>menu(false));
 $('home').onclick=()=>S.tab==='etage'&&S.d2?P2.fit():view();
