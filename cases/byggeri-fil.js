@@ -1,7 +1,7 @@
 /* Åbn jeres egen bygning: IFC-filer og seks eksempler i 3D og 2D med lag, etager, kollisioner og snit. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {T} from './byggeri-fil-tekst.js?v=2';
+import {T} from './byggeri-fil-tekst.js?v=3';
 import {SVC,TR,clashes,amounts,loops,cutY} from './byggeri-regn.js?v=1';
 import {TYPER,byg as hus} from './byggeri-huse.js?v=1';
 import {Plan} from './byggeri-plan.js?v=1';
