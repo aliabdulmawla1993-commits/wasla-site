@@ -28,7 +28,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .name{max-width:330px;pointer-events:none!important;background:var(--paper);border-radius:10px;padding:14px 18px 16px;box-shadow:0 10px 34px rgba(28,34,38,.1)}.name b{display:block;font-size:19px;font-weight:700;line-height:1.1}
 .name a{pointer-events:auto;font-size:14px;font-weight:500;color:var(--mute);text-underline-offset:3px;margin-inline-start:6px;white-space:nowrap}
 .name h1{font-size:30px;line-height:1.06;font-weight:700;letter-spacing:-.012em;margin:5px 0 0;text-wrap:balance}
-:is([data-v=etage],[data-v=ror],[data-v=snit],[data-v=lag]) .name h1{display:none}:is([data-v=etage],[data-v=ror],[data-v=snit],[data-v=lag]) .name{padding:12px 16px}
+body:not([data-v=byg]) .name h1{display:none}body:not([data-v=byg]) .name{padding:12px 16px}
 .rt{display:flex;gap:8px;position:relative}
 .cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;border-radius:6px;transition:background .2s}.cta:hover{background:#000}
 .ic{width:46px;height:46px;border-radius:6px;background:var(--paper);display:grid;place-items:center}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -69,6 +69,8 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 @media(max-width:380px){.lays small{display:none}.seg button{font-size:14px;padding:0 4px}}
 @media(max-height:520px) and (min-width:600px){.name h1{display:none}#panel{width:min(400px,54vw);inset-inline:14px auto;bottom:10px;border-radius:10px}.cl{max-height:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:42px;padding:0 13px;border-radius:6px;background:#eef0ee;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chips button:hover{background:#e0e4e1}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}.chips i{width:11px;height:11px;border-radius:3px}
+@media(min-width:821px){#tabs{display:grid;grid-template-columns:repeat(4,auto)}#tabs button{min-height:42px}}
 </style>
 </head>
 <body>
@@ -93,6 +95,6 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 <script src="/nogl.js?v=2"></script>
 <script src="/lib/tempo.js"></script>
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
-<script type="module" src="/cases/byggeri-fil.js?v=3"></script>
+<script type="module" src="/cases/byggeri-fil.js?v=4"></script>
 </body>
 </html>
