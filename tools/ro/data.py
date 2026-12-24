@@ -153,7 +153,7 @@ t(id='ur', name='Hora', kind='Urmager', town='Kolding', addr='Jernbanegade 22, 6
   facts=[('Fast pris', 'Før vi starter'), ('2 års garanti', 'På service'), ('Batteri', 'Mens du venter')],
   groups=[('Service', [('Batteriskift', 'Inkl. tæthedstest', 195), ('Service af automatur', 'Rens, smøring og justering', 1950), ('Service af lommeur', 'Efter vurdering', 2400)]),
           ('Andet', [('Nyt glas', 'Mineral eller safir', 450), ('Rem', 'Læder, med montering', 395)])],
-  note='Jeg er tredje generation i forretningen. Min farfar reparerede ure for halvdelen af byen, og nogle af dem kommer stadig ind til mig.', owner='Niels, urmager',
+  note='Jeg er tredje generation i forretningen. Min farfar reparerede ure for halvdelen af byen, og nogle af dem kommer stadig ind til mig.', owner='Erik, urmager',
   hours=[('Man–fre', '10–17.30'), ('Lørdag', '10–13')], open=[10, 17], closed=[0], services=['Batteriskift', 'Service af ur', 'Vurdering'])
 
 t(id='cykel', name='Tråd Cykler', kind='Cykelværksted', town='Nørrebro, København', addr='Jægersborggade 14, 2200 København N', phone='35 85 14 14', ac='#2f5d50',
