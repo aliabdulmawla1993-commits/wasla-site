@@ -38,7 +38,11 @@ const t=()=>T[L];
 /* ---------- øens form ---------- */
 const coast=a=>64+13*Math.sin(2*a+.5)+6*Math.sin(3*a+2.2)+2.5*Math.sin(7*a+1);
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
-const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(0,1,x-i),v=sm(0,1,y-j);return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v);};
+/* gitterets tilfældige tal gemmes, så hvert kun regnes ud én gang – samme ø, men hurtigere */
+const gem=new Float64Array(512*512).fill(-1),gi=(i,j)=>{const a=i+256,b=j+256;if(a<0||b<0||a>511||b>511)return hash(i,j);const k=b*512+a;let v=gem[k];if(v<0)v=gem[k]=hash(i,j);return v;};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(0,1,x-i),v=sm(0,1,y-j);return mix(mix(gi(i,j),gi(i+1,j),u),mix(gi(i,j+1),gi(i+1,j+1),u),v);};
+/* pause: giver skærmen lov at tegne midt i det tunge arbejde */
+let pT0=performance.now();const pause=async()=>{if(performance.now()-pT0<14)return;await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0);});pT0=performance.now();};
 const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1+9,y*2.1)*.3+noise(x*4.3,y*4.3+5)*.15;
 const ISL=[[-150,-105,17],[135,-128,12],[-178,40,9]];
 function H(x,z){const d=Math.hypot(x,z),a=Math.atan2(z,x);
@@ -190,11 +194,12 @@ const LAND=[];
 
 /* ---------- vand ---------- */
 const SZ=620,HN=coarse?448:640;
-const hTex=(()=>{const d=new Uint16Array(HN*HN*4),f=THREE.DataUtils.toHalfFloat,sh=new Float32Array(HN*HN),lt=new Float32Array(HN*HN),px=SZ/HN;
+await pause();
+const hTex=await(async()=>{const d=new Uint16Array(HN*HN*4),f=THREE.DataUtils.toHalfFloat,sh=new Float32Array(HN*HN),lt=new Float32Array(HN*HN),px=SZ/HN;
  const blot=(A,x,z,r,k)=>{const cx=(x+SZ/2)/px,cz=(z+SZ/2)/px,R2=r/px;for(let j=Math.max(0,cz-R2|0);j<Math.min(HN,cz+R2+1);j++)for(let i=Math.max(0,cx-R2|0);i<Math.min(HN,cx+R2+1);i++){const q=Math.hypot(i-cx,j-cz)/R2;if(q<1)A[j*HN+i]+=k*(1-q)*(1-q);}};
  for(const v of VIL)if(v.k!=='s')for(let x=-5;x<=5;x+=1.2)for(let z=-6;z<=7;z+=1.2){const w=v.w(V(x,0,z));blot(sh,w.x-1.2,w.z+.4,2.2,.16);}
  for(const v of VIL)if(v.k!=='s'){const w=v.w(V(0,0,8));blot(lt,w.x,w.z,17,1);}for(const q of window.__lp)blot(lt,q[0],q[1],6,.35);
- for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){const x=(i+.5)*px-SZ/2,z=(j+.5)*px-SZ/2,h=H(x,z),k=(j*HN+i)*4;const co=sm(.52,.68,fbm(x*.055+20,z*.055))*sm(-1.3,-2.2,h)*sm(-11,-5,h);d[k]=f(h);d[k+1]=f(Math.min(1,sh[j*HN+i]));d[k+2]=f(co);d[k+3]=f(Math.min(1.2,lt[j*HN+i]));}
+ for(let j=0;j<HN;j++){await pause();for(let i=0;i<HN;i++){const x=(i+.5)*px-SZ/2,z=(j+.5)*px-SZ/2,h=H(x,z),k=(j*HN+i)*4;const co=sm(.52,.68,fbm(x*.055+20,z*.055))*sm(-1.3,-2.2,h)*sm(-11,-5,h);d[k]=f(h);d[k+1]=f(Math.min(1,sh[j*HN+i]));d[k+2]=f(co);d[k+3]=f(Math.min(1.2,lt[j*HN+i]));}}
  const x=new THREE.DataTexture(d,HN,HN,THREE.RGBAFormat,THREE.HalfFloatType);x.magFilter=x.minFilter=THREE.LinearFilter;x.needsUpdate=true;return x;})();
 const U0=0;Object.assign(U,{uT:U.uT,uH:{value:hTex},uN:{value:tN},uSun:{value:V(0,1,0)},uSunC:{value:new THREE.Color()},uZ:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uLit:{value:1},uNight:{value:0},uTint:{value:new THREE.Color(1,1,1)}});
 const sea=new THREE.Mesh(new THREE.RingGeometry(.01,3600,96,40).rotateX(-Math.PI/2),new THREE.ShaderMaterial({uniforms:U,transparent:true,
@@ -450,7 +455,7 @@ function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return
  /* i ro: hvert andet billede. Alt bevæger sig stadig, men telefonen bliver ikke varm */
  if(n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1){wait=Math.max(wait,.3);if((halv=!halv))return;}
  const d=last?Math.min((n-last)/1000,.1):.016;last=n;perf(d);step(d);}
-applyLight();env();resize();lang();lights();reef();deep();shadowFor(true);
+pT0=0;await pause();applyLight();env();pT0=0;await pause();resize();lang();lights();reef();deep();shadowFor(true);
 window.SOLVIG={tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();reef();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,get p(){return p}};
 await waslaVarm(R,scene,cam,THREE);step(.016);$('load').classList.add('done');
 if(!window.SOLVIG_STOP)requestAnimationFrame(frame);window.SOLVIG_OK=true;
