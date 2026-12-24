@@ -25,7 +25,7 @@ h1,h2,h3,p{margin:0}
 <meta property="og:description" content="Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.">
 <meta property="og:url" content="https://wasla.dk/cases/bolig-3d.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta property="og:image" content="https://wasla.dk/media/og/bolig-3d.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="da_DK">
 
@@ -33,15 +33,16 @@ h1,h2,h3,p{margin:0}
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Bolig – 3D fremvisning", "description": "Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.", "url": "https://wasla.dk/cases/bolig-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Bolig", "item": "https://wasla.dk/cases/bolig-3d.html"}]}]</script>
 <script src="/nogl.js?v=2"></script>
+<script>window.WASLA_DEMO=1</script>
 </head>
 <body>
 
 <style>
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#load{position:fixed;inset:0;z-index:30;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s}
-#load.gone{opacity:0;pointer-events:none}
-#load svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
+#load{position:fixed;inset:0;z-index:30;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s,visibility 0s .8s}
+#load.gone{opacity:0;visibility:hidden;pointer-events:none}
+#load:not(.gone) svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
 #wm{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA%3C/text%3E%3C/svg%3E")}
 #top{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;z-index:4}
 #top b{font-size:18px;font-weight:800;letter-spacing:.04em}
@@ -65,7 +66,7 @@ h1,h2,h3,p{margin:0}
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-boligfremvisning – demo fra Wasla</h1>
 <a id="top" class="glass" href="/cases/maegler.html" title="Se alle 3 bolig-eksempler" style="color:inherit;text-decoration:none">
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
-  <b>WASLA</b><i>← Alle 3 eksempler</i>
+  <b>WASLA</b><i>← Alle boligdemoer</i>
 </a>
 <p id="hint" class="glass">Tryk på en orange prik for at gå ind i boligen</p>
 <button id="infobtn" class="glass btn" type="button">Bolig &amp; plan</button>
@@ -548,6 +549,6 @@ function loop(now){
 ui();requestAnimationFrame(loop);
 }
 </script>
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>

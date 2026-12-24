@@ -12,7 +12,7 @@
 <meta property="og:description" content="Ægte 3D-tøj og sko. Gå rundt, kig tæt på og læg i kurven.">
 <meta property="og:url" content="https://wasla.dk/cases/butik-3d.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta property="og:image" content="https://wasla.dk/media/og/butik-3d.jpg">
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -31,8 +31,10 @@ a{color:inherit}
 .nav{display:flex;gap:6px}
 .nav a,.nav button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
 .nav .bag b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--dark);font-size:12px}
-@media(max-width:640px){.nav .out{display:none}}
-.nav button{white-space:nowrap}@media(max-width:480px){.nav .lg{display:none}.nav{gap:5px}.nav button{font-size:12.5px;padding:0 10px}}
+.drawer{visibility:hidden;transition:transform .35s ease,visibility 0s .35s}.drawer.open{visibility:visible;transition:transform .35s ease}
+.ant{display:flex;align-items:center;gap:2px}.ant i{font-style:normal;font-weight:800;min-width:20px;text-align:center;color:#2a241e}.line .ant button{width:36px;height:36px;border-radius:50%;padding:0;background:rgba(0,0,0,.05)}
+.out .pil{display:none}@media(max-width:640px){.nav .out .ud{display:none}.nav .out .pil{display:inline}.nav .out{min-width:40px;justify-content:center}}.nav button .lg{margin-left:-2px}
+.nav button{white-space:nowrap}@media(max-width:480px){.nav .lg{display:none}.nav{gap:4px}.nav button{font-size:12px;padding:0 9px}.logo{font-size:17px}}
 .help{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:opacity .4s}
 .help kbd{font:700 11px/1 'Archivo';padding:3px 5px;border-radius:4px;background:rgba(255,255,255,.16)}
 body.moved .help{opacity:0;pointer-events:none}
@@ -78,7 +80,7 @@ body.viewing .top .logo{color:var(--dark);text-shadow:none}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px solid rgba(0,0,0,.12);padding-top:12px}
 .pay{display:block;text-align:center;padding:14px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 .note{font-size:12.5px;color:#6b5f52;margin:0}
-.bfl{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.bfl input{font:inherit;font-weight:400;padding:10px;border:1px solid #cfc6b8;border-radius:10px;background:#fff;min-height:44px}.bbox{background:#efe9df;border-radius:14px;padding:12px 14px;font-size:14px}.bbox ol{margin:8px 0;padding-left:18px}.bst{display:flex;gap:8px;margin-top:8px}.bst span{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px}.bst b{display:block;font-size:22px}
+.bfl{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.bfl input::placeholder{color:#8a7b69}.drawer{color-scheme:light}.maplbl{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}.bfl input{color:#16130f;font:inherit;font-weight:400;padding:10px;border:1px solid #cfc6b8;border-radius:10px;background:#fff;min-height:44px}.bbox{background:#efe9df;border-radius:14px;padding:12px 14px;font-size:14px}.bbox ol{margin:8px 0;padding-left:18px}.bst{display:flex;gap:8px;margin-top:8px}.bst span{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px}.bst b{display:block;font-size:22px}
 @media(max-width:400px){#brandb{padding-left:10px;padding-right:10px}}
 .wcta{border-radius:14px;background:var(--dark);color:#fff;padding:14px 16px;font-size:14px}
 .wcta b{display:block;font-size:16px;margin-bottom:2px}
@@ -124,7 +126,7 @@ body.viewing .bub{display:none}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Butik – gå rundt i en 3D-tøjbutik", "description": "Gå rundt i butikken på nettet: ægte 3D-tøj og sko, kig tæt på, se pris og læg i kurven. En demo til tøj- og skobutikker fra Wasla.", "url": "https://wasla.dk/cases/butik-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Butik", "item": "https://wasla.dk/cases/butik-3d.html"}]}]</script>
-<script src="/nogl.js?v=2"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=5"></script>
 </head>
 <body>
 <div class="strm" id="strm" role="status">Hænger varer op …</div>
@@ -134,14 +136,14 @@ body.viewing .bub{display:none}
 <header class="top">
   <a class="logo" href="#" onclick="return false">Kælderen</a>
   <nav class="nav" aria-label="Butik">
-    <a class="out glass" href="/#cases">Gå udenfor</a>
+    <a class="out glass" href="/#cases" aria-label="Gå udenfor, tilbage til Waslas cases"><span class="ud">Gå udenfor</span><span class="pil" aria-hidden="true">←</span></a>
     <button type="button" class="glass" id="infob" aria-label="Om butikken">Om<span class="lg">butikken</span></button>
     <button type="button" class="glass" id="brandb">Jeres varer</button>
     <button type="button" class="glass bag" id="bagbtn" aria-haspopup="dialog">Kurv <b id="bagn">0</b></button>
   </nav>
 </header>
 
-<div class="help glass" id="help">Gå med <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller piletasterne · træk for at kigge · tryk på en vare</div>
+<div class="help glass" id="help">Gå med <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller piletasterne · træk for at kigge · tryk på gulvet eller en vare</div>
 <div class="tip glass" id="tip"></div>
 <canvas class="map glass" id="map" width="352" height="236" role="button" aria-label="Kort over butikken. Tryk et sted for at gå derhen."></canvas><div class="maplbl" id="maplbl">Tryk på kortet for at gå derhen</div>
 <button type="button" class="bub glass" id="bub" aria-live="polite"><b>Jonas</b><span id="bubt"></span></button> <button type="button" class="near glass" id="near"><i></i><b id="nearn"></b><span id="nearp"></span></button>
@@ -208,19 +210,19 @@ const $=id=>document.getElementById(id);
 const M='../media/butik/';
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
-if(coarse)$('help').textContent='Gå med joysticket · træk for at kigge · tryk på gulvet for at gå derhen · tryk på en vare';
+if(coarse)$('help').textContent='Gå med knappen · træk for at kigge · tryk på gulvet for at gå derhen · tryk på en vare';
 function fail(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/butik-3d.webp',title:'Kælderen – tøjbutik i 3D',text:'Kunden går rundt i butikken, ser varerne fra alle sider og lægger dem i kurven. Billedet viser, hvordan det ser ud på en telefon med 3D.',links:[]});}
 
 /* ---------- varer ---------- */
 const BACK=-4,LEFT=-6,RIGHT=6;
 const P=[
- {f:'25711a832a',k:'Jakke',n:'Biker med nitter',p:2499,d:'Kraftigt læder med nitter, lynlåse og bælte.',at:'wall',w:'back',x:-4.5},
- {f:'73237e73f8',k:'Jakke',n:'Læderjakke med hætte',p:2299,d:'Blødt brunt læder. Hætten kan tages af.',at:'wall',w:'back',x:-2.7},
+ {f:'25711a832a',k:'Jakke',n:'Bikerjakke med nitter',p:2499,d:'Kraftigt læder med nitter, lynlåse og bælte.',at:'wall',w:'back',x:-4.5},
+ {f:'73237e73f8',k:'Jakke',n:'Brun læderjakke',p:2299,d:'Blødt brunt læder med lynlås og sort for.',at:'wall',w:'back',x:-2.7},
  {f:'2c940d298d',k:'Jakke',n:'Feltjakke',p:1599,d:'Bomuld med snøre i taljen og masser af lommer.',at:'wall',w:'back',x:-.9},
  {f:'f880b45cde',k:'Jakke',n:'Rosa jakke',p:899,d:'Let jakke i bomuldstwill til foråret.',at:'wall',w:'back',x:.9},
- {f:'6f1504578f',k:'Frakke',n:'Trenchcoat',p:1899,d:'Dobbeltradet med bælte og skulderstropper.',at:'wall',w:'back',x:2.7,h:1.18},
+ {f:'6f1504578f',k:'Frakke',n:'Hvid frakke',p:1899,d:'Let frakke med reverskrave og taljeret snit.',at:'wall',w:'back',x:2.7,h:1.18},
  {f:'dfdeb2523f',k:'Jakke',n:'Fløjlsjakke',p:1099,d:'Orange fløjl med knapper og brystlommer.',at:'wall',w:'back',x:4.5},
- {f:'2173363329',k:'Jakke',n:'Læderjakke',p:1999,d:'Sort læder med strikhætte.',at:'wall',w:'left',z:-2.6},
+ {f:'2173363329',k:'Jakke',n:'Læderjakke med hætte',p:1999,d:'Sort læder med lynlås og hætte.',at:'wall',w:'left',z:-2.6},
  {f:'1f11ec52bd',k:'Jakke',n:'Denimjakke',p:799,d:'Mørk denim, lige snit.',at:'wall',w:'left',z:-.85},
  {f:'97611a53e3',k:'Hættetrøje',n:'Hættetrøje',p:549,d:'Tung bomuld med kænguru-lomme.',at:'wall',w:'left',z:.9},
  {f:'26e7c5710c',k:'Jakke',n:'Fleecejakke',p:699,d:'Varm fleece med høj krave.',at:'wall',w:'left',z:2.6},
@@ -239,7 +241,7 @@ const P=[
  {f:'25cb3b0549',k:'Hovedbeklædning',n:'Hue',p:199,d:'Ribstrik, en størrelse.',at:'cab',dz:.15,h:.2,ry:1.4},
 ];
 const CRED=[['Rock Jacket','Teliri','25711a832a344c2dbe0b592c9d98707b'],['Jacket (Final)','CMenaTabuada','73237e73f8c34eaab22194b4c594df34'],['Jacket','nancythompson','2c940d298d7e417fabbb0bea3324f7b7'],['Cloth Jacket','ravenkumquat','f880b45cde9f41cf9b4afbfe25ce9887'],['Coat','Lovric','6f1504578f9343d088643cdbce38903e'],['Corduroy Jacket','AutumnTullis','dfdeb2523f9548efa39981aec119233d'],['Leather Jacket','KendellRummage','2173363329634b739acc74150889dc16'],['Denim Jacket','k_Helferty99','1f11ec52bd8c4421abc18f45197c198e'],['Hoodie','virtualpandora','97611a53e3b846f69e0655b210f72b2f'],['Fleece Jacket','jonathanmillhauser','26e7c5710ca5471d9f5f977dd1499ea0'],['Cheap Shearling Jacket','nebulousflynn','7a83e42df056449cae4465039a73a691'],['Jeans Jacket','Sircher','4348be24475c45dd9a5bdf6e62ba7ebc'],['Checkered Jacket','artyomtarakanov','796531a764284083803f6f8d6030d249'],['Leather shoes','tranhongdiep','8dccfbfa736a4368932b856d45f40f69'],['Military Shoes Scan','petar.gachev','bf94969c3cbd4a828c06771ca523dcea'],['Photocatch Shoe','mosheca','6c79df0acb6d44c8b7616ce9e048ea75'],['Shoes','Cyril43','08158fa3333a4b288bd2746a6ba6f9e5'],['sneakers','abazibiz','689c29ec3a8a4f44b32f616bcb97cfaa'],['Leather Bag','maestronoov','c1969377971847a5aa98aab13613d424'],['Canvas Bag','RatATatKat','3316c1f3fc4e4f95adf05b1ee5478813'],['Baseball Cap','vanart','1c1d34d73fd94e6b9e8f82b1eb7194a0'],['Beanie Hat','shedmon','25cb3b0549d049dfb4f180c81e43be90'],['Hanger','CakeTheSnake','71b4be37340f411ba1b59b011f029e70']];
-$('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]} · <a href="https://sketchfab.com/3d-models/${c[2]}" target="_blank" rel="noopener">Sketchfab</a> · CC BY 4.0</div>`).join('')+
+$('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]}${/^(25711a|4348be|689c29|6c79df|796531|7a83e4|73237e)/.test(c[2])?' (mærker fjernet)':''} · <a href="https://sketchfab.com/3d-models/${c[2]}" target="_blank" rel="noopener">Sketchfab</a> · CC BY 4.0</div>`).join('')+
  '<div>„Materials Variants Shoe“ · Khronos Group · CC BY 4.0</div><div>Møbler, planter, lamper, gulv, vægge og lys: Poly Haven · CC0</div>';
 
 /* ---------- renderer ---------- */
@@ -342,9 +344,9 @@ const load=f=>new Promise((res,rej)=>gl.load(M+f+'.glb',res,undefined,rej));
 function prep(o){o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.map)x.map.anisotropy=8;x.envMapIntensity=.9;});}});}
 function fit(o,{h,maxW,len},anchor,pos,ry=0){
   const wrap=new THREE.Group();wrap.add(o);o.position.set(0,0,0);o.updateMatrixWorld(true);
-  const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());
+  const b=new THREE.Box3().setFromObject(o,true),s=b.getSize(new THREE.Vector3());
   let k=h?h/s.y:len/Math.max(s.x,s.z);if(maxW&&s.x*k>maxW)k=maxW/s.x;
-  o.scale.multiplyScalar(k);o.updateMatrixWorld(true);b.setFromObject(o);const c=b.getCenter(new THREE.Vector3());
+  o.scale.multiplyScalar(k);o.updateMatrixWorld(true);b.setFromObject(o,true);const c=b.getCenter(new THREE.Vector3());
   o.position.sub(new THREE.Vector3(c.x,anchor==='bottom'?b.min.y:anchor==='top'?b.max.y:c.y,c.z));
   wrap.position.copy(pos);wrap.rotation.y=ry;scene.add(wrap);wrap.updateMatrixWorld(true);return wrap;}
 function surfaces(obj,x,z){const r=new THREE.Raycaster(new THREE.Vector3(x,5,z),new THREE.Vector3(0,-1,0));obj.updateMatrixWorld(true);
@@ -408,7 +410,7 @@ async function stock(){
 
 /* ---------- bevægelse ---------- */
 const pos=new THREE.Vector2(0,3.1);let yaw=0,pitch=-.08;
-const keys={};let target=null;const joyV=new THREE.Vector2();
+const keys={};let target=null,rute=[],turnTo=null,VEJ=null;const joyV=new THREE.Vector2();
 let intro=still?null:{t:0,dur:2.2},bobP=0,bobA=0;
 addEventListener('keydown',e=>{keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){document.body.classList.add('moved');target=null;ring.visible=false;if(e.code.startsWith('Arrow'))e.preventDefault();}
   if(e.code==='Escape'){if($('drawer').classList.contains('open'))openD(false);else if(viewing)closeView();else closeCard();}});
@@ -418,6 +420,8 @@ function collide(x,z){x=Math.max(LEFT+pad+.2,Math.min(RIGHT-pad-.2,x));z=Math.ma
   for(const o of OB){const a=o[0]-pad,b=o[1]+pad,c=o[2]-pad,d=o[3]+pad;if(x>a&&x<b&&z>c&&z<d){const m=[x-a,b-x,z-c,d-z],i=m.indexOf(Math.min(...m));if(i===0)x=a;else if(i===1)x=b;else if(i===2)z=c;else z=d;}}
   return[x,z];}
 const SPEED=3.3;
+function naeste(){const s=rute.shift();if(!s){target=null;ring.visible=false;return;}target=new THREE.Vector2(s[0],s[1]);if(Math.hypot(s[0]-pos.x,s[1]-pos.y)>.6)turnTo=Math.atan2(-(s[0]-pos.x),-(s[1]-pos.y));}
+function gaaTil(x,z){VEJ=VEJ||waslaVej(LEFT,RIGHT,BACK,D/2,OB,.36);const[a,b]=collide(x,z);rute=VEJ(pos.x,pos.y,a,b);const e=rute[rute.length-1];ring.position.set(e[0],.01,e[1]);ring.visible=true;document.body.classList.add('moved');naeste();}
 const vel=new THREE.Vector2();
 function move(dt){
   let f=0,s=0;
@@ -430,7 +434,7 @@ function move(dt){
   f+=-joyV.y;s+=joyV.x;
   let dx=0,dz=0;
   if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}if(target){target=null;ring.visible=false;}}
-  else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<.04){target=null;ring.visible=false;}else{const k=Math.min(1,dd*2.5)/dd;dx=vx*k;dz=vz*k;}}
+  else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<(rute.length?.25:.04)){naeste();}else{const k=(rute.length?1:Math.min(1,dd*2.5+.12))/dd;dx=vx*k;dz=vz*k;}}
   vel.x+=(dx-vel.x)*Math.min(1,dt*9);vel.y+=(dz-vel.y)*Math.min(1,dt*9);if(!dx&&!dz&&vel.lengthSq()<1e-4)vel.set(0,0);dx=vel.x;dz=vel.y;
   if(dx||dz){const[x,z]=collide(pos.x+dx*SPEED*dt,pos.y+dz*SPEED*dt);if(target&&Math.hypot(x-pos.x,z-pos.y)<1e-4){target=null;ring.visible=false;}pos.set(x,z);}
   const sp=dt>0?Math.hypot(pos.x-px,pos.y-pz)/dt:0;bobA+=((still?0:Math.min(1,sp/1.6))-bobA)*Math.min(1,dt*8);bobP+=dt*sp*4.2;
@@ -461,7 +465,7 @@ cv.addEventListener('pointerup',e=>{
   if(!down)return;cv.classList.remove('drag');
   if(down.m<=6){const h=hit(e);
     if(h&&h.staff)staffTalk(true);else if(h&&h.item)openCard(h.item);
-    else if(h&&h.floor){closeCard();const[x,z]=collide(h.floor.x,h.floor.z);target=new THREE.Vector2(x,z);ring.position.set(x,.01,z);ring.visible=true;document.body.classList.add('moved');}}
+    else if(h&&h.floor){closeCard();gaaTil(h.floor.x,h.floor.z);}}
   down=null;});
 cv.addEventListener('pointercancel',e=>{down=null;cv.classList.remove('drag');if(viewing)vUp(e);});
 cv.addEventListener('wheel',e=>{e.preventDefault();intro=null;if(viewing){vZoom(e.deltaY);return;}const st=-Math.sign(e.deltaY)*.35;const[x,z]=collide(pos.x-Math.sin(yaw)*st,pos.y-Math.cos(yaw)*st);pos.set(x,z);target=null;ring.visible=false;document.body.classList.add('moved');},{passive:false});
@@ -479,7 +483,7 @@ async function selVar(g,root,vi){const ps=[];vKeyL='';vHold=60;root.traverse(o=>
   if(!m){o.material=ORIG.get(o);return;}ps.push(g.parser.getDependency('material',m.material).then(mat=>{o.material=mat;mat.envMapIntensity=.9;}));});await Promise.all(ps);}
 function openCard(w){cur=w;const p=w.userData.p;tipOff();
   $('ckind').textContent=p.k;$('cname').textContent=p.n;$('cdesc').textContent=p.d;$('cprice').textContent=fmt(p.p);
-  const sizes=p.k==='Sko'?['39','40','41','42','43','44','45']:(p.k==='Taske'||p.k==='Hovedbeklædning')?['One size']:['XS','S','M','L','XL'];
+  const sizes=p.k==='Sko'?['39','40','41','42','43','44','45']:(p.k==='Taske'||p.k==='Hovedbeklædning')?['En størrelse']:['XS','S','M','L','XL'];
   size=sizes.length===1?sizes[0]:null;
   const sz=$('csz');sz.innerHTML='';sizes.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-pressed',s===size);b.onclick=()=>{size=s;[...sz.children].forEach(c=>c.setAttribute('aria-pressed',c===b));};sz.appendChild(b);});
   const sw=$('csw');sw.innerHTML='';sw.hidden=!p.vars;
@@ -503,7 +507,7 @@ vScene.add(new THREE.HemisphereLight(0xffffff,0xb8a890,.5));
 function openView(){if(!cur)return;vKeyL='';const p=cur.userData.p;viewing=true;$('card').classList.remove('on');document.body.classList.remove('carding');
   if(vObj)vScene.remove(vObj);
   const o=p.obj.clone(true);o.position.set(0,0,0);o.scale.set(1,1,1);o.rotation.set(0,0,0);o.updateMatrixWorld(true);
-  const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
+  const b=new THREE.Box3().setFromObject(o,true),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
   const k=(p.k==='Sko'?.32:p.k==='Taske'?.45:p.k==='Hovedbeklædning'?.3:.95)/Math.max(s.x,s.y,s.z);
   o.scale.setScalar(k);o.position.set(-c.x*k,-b.min.y*k,-c.z*k);
   vObj=new THREE.Group();vObj.add(o);vScene.add(vObj);
@@ -527,7 +531,8 @@ const bag=[];
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove('on'),1700);}
 function renderBag(){$('bagn').textContent=bag.length;const L=$('lines');L.innerHTML='';
   if(!bag.length)L.innerHTML='<p class="empty">Kurven er tom. Gå rundt og tryk på en vare.</p>';
-  bag.forEach((b,i)=>{const d=document.createElement('div');d.className='line';d.innerHTML='<div><b></b><span></span></div><button type="button" aria-label="Fjern">×</button>';d.querySelector('b').textContent=b.n;d.querySelector('span').textContent=[b.v,'Str. '+b.s,fmt(b.p)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>{bag.splice(i,1);renderBag();};L.appendChild(d);});
+  const ens={};bag.forEach(b=>{const k=[b.n,b.s,b.v].join();(ens[k]=ens[k]||{b,n:0}).n++;});
+ Object.values(ens).forEach(({b,n})=>{const d=document.createElement('div');d.className='line';d.innerHTML='<div><b></b><span></span></div><span class="ant"><button type="button">−</button><i></i><button type="button">+</button></span>';d.querySelector('b').textContent=b.n;d.querySelector('div span').textContent=[b.v,b.s==='En størrelse'?b.s:'Str. '+b.s,b.p?fmt(b.p):'Jeres pris'].filter(Boolean).join(' · ');d.querySelector('i').textContent=n;const[m,p]=d.querySelectorAll('button');m.setAttribute('aria-label','Fjern én '+b.n);p.setAttribute('aria-label','Tilføj én '+b.n);m.onclick=()=>{bag.splice(bag.findIndex(q=>[q.n,q.s,q.v].join()===[b.n,b.s,b.v].join()),1);renderBag();};p.onclick=()=>{bag.push(b);renderBag();};L.appendChild(d);});
   $('total').textContent=fmt(bag.reduce((a,b)=>a+b.p,0));}
 function openD(o,info){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('open',o);
   if(o){$('bagpart').style.display=info?'none':'contents';$('infopart').style.display=info?'flex':'none';$('dt').textContent=info?'Om butikken':'Kurv';$('close').focus();}}
@@ -553,9 +558,7 @@ function drawMap(){const w=mapC.width,h=mapC.height,sx=w/W,sz=h/D,X=x=>(x-LEFT)*
   mx.fillStyle=g;mx.beginPath();mx.moveTo(ux,uz);const a0=Math.atan2(fz,fx);mx.arc(ux,uz,46,a0-.55,a0+.55);mx.closePath();mx.fill();
   mx.fillStyle='#fff';mx.beginPath();mx.arc(ux,uz,6,0,7);mx.fill();mx.fillStyle='#16130f';mx.beginPath();mx.arc(ux,uz,2.6,0,7);mx.fill();}
 mapC.addEventListener('pointerdown',e=>{e.preventDefault();intro=null;const r=mapC.getBoundingClientRect();const x=LEFT+(e.clientX-r.left)/r.width*W,z=BACK+(e.clientY-r.top)/r.height*D;
-  closeCard();const[cx,cz]=collide(x,z);target=new THREE.Vector2(cx,cz);ring.position.set(cx,.01,cz);ring.visible=true;document.body.classList.add('moved');
-  const a=Math.atan2(-(cx-pos.x),-(cz-pos.y));if(Math.hypot(cx-pos.x,cz-pos.y)>.4)turnTo=a;});
-let turnTo=null;
+  closeCard();gaaTil(x,z);});
 /* ---------- nærmeste vare ---------- */
 const nearB=$('near'),tv=new THREE.Vector3();let nearW=null;
 nearB.onclick=()=>{if(nearW)openCard(nearW);};
@@ -565,7 +568,7 @@ function nearTick(){let best=null,bd=2.7;if(!viewing&&!down&&!$('card').classLis
   if(!best){nearB.classList.remove('on');return;}
   const c=best.userData.c;tv.set(c.x,c.y+best.userData.hh+.06,c.z).project(cam);
   if(tv.z>1){nearB.classList.remove('on');return;}
-  const x=Math.max(90,Math.min(innerWidth-90,(tv.x+1)/2*innerWidth)),y=Math.max(110,Math.min(innerHeight-90,(1-tv.y)/2*innerHeight));
+  nearB.classList.add('on');const hb=nearB.offsetWidth/2+10,x=Math.max(hb,Math.min(innerWidth-hb,(tv.x+1)/2*innerWidth)),y=Math.max(110,Math.min(innerHeight-90,(1-tv.y)/2*innerHeight));
   nearB.style.left=x+'px';nearB.style.top=y+'px';nearB.classList.add('on');}
 
 /* ---------- loop ---------- */
@@ -573,7 +576,7 @@ function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspe
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 function frame(){
-  requestAnimationFrame(frame);if(document.hidden)return;
+  if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
   /* står kunden stille, tegnes hvert andet billede – det sparer strøm og varme */
   const rolig=!viewing&&!down&&!intro&&!target&&turnTo==null&&vel.lengthSq()===0&&joyV.lengthSq()===0&&!Object.values(keys).some(Boolean)&&performance.now()-lastIn>400;
   if(rolig){pWait=Math.max(pWait,.3);if((rc2=!rc2))return;}
@@ -622,7 +625,7 @@ function liteLights(){if(liteL)return;liteL=true;const off=[];scene.traverse(o=>
 function perfTick(dt){if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<25)return;const ms=pAcc/pN*1000;pAcc=0;pN=0;
   if(ms>20){if(PR>.7){PR=Math.max(.6,+(PR-.2).toFixed(2));R.setPixelRatio(PR);resize();}if(PR<=1)lowQ=true;if(PR<=.8||ms>40)liteLights();pWait=.5;}
   else if(ms<13&&PR<PRMAX){PR=Math.min(PRMAX,+(PR+.25).toFixed(2));R.setPixelRatio(PR);resize();pWait=2;}}
-window.BUTIK={_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
+window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++){move(1/60);}},_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
 
 /* ---------- Jeres varer: brand-demo (alt lokalt i browseren) ---------- */
 {const STAT={v:0,d:0,k:0};const ow=window.wTrack;
@@ -654,9 +657,9 @@ window.BUTIK={_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},
      toast(nm+' står på podiet midt i butikken');openD(false);
    },undefined,()=>{URL.revokeObjectURL(u);toast('Filen kunne ikke læses. Brug en .glb-fil.')});});
 }
-build().then(()=>{drawMap();move(0);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
+build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>

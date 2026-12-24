@@ -38,6 +38,7 @@
     if (!C.GA_ID) return;
     var v = read();
     if (v === 'yes') return loadGA();
+    if (window.WASLA_DEMO) return; /* 3D-demoerne viser ingen boks: uden et tidligere ja er der ingen statistik */
     if (v === 'no') return;
     var css = document.createElement('style');
     css.textContent = '.wcons{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483600;max-width:520px;margin:0 auto;background:#1b36c8;color:#eef2fa;border:1px solid rgba(238,242,250,.18);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
