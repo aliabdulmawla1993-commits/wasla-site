@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {T} from './byggeri-3d-tekst.js?v=2';
+import {T} from './byggeri-3d-tekst.js?v=3';
+import {bygninger,skift} from './byggeri-valg.js?v=1';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=1';
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -234,31 +235,38 @@ const ring=new THREE.Group();ring.add(new THREE.Mesh(new THREE.RingGeometry(1.5,
 TW.forEach(w=>AABB.push([w.x-W/2,w.x+W/2,9,ROOF+1.1,w.z-D/2,w.z+D/2],[w.x-4.5,w.x+4.5,ROOF,ROOF+3.3,w.z-3.4,w.z+3.4]));AABB.push([-PX,PX,0,9.3,PZ0,PZ1]);
 
 /* ================= tilstand ================= */
-const S={tab:'byg',week:WEEKS,play:false,lay:{bet:1,fac:1,ind:1,vand:1,vent:1,el:1,spr:1},f:9,only:false,day:0,min:0,cut:1,cv:{1:.5,2:.62,3:.45},pt:V(0,9.4,3)};
-const TABS=['byg','lag','etage','ror','sol','snit'];let dirty=true,shadow=true;const touch=()=>{dirty=true;shadow=true;};
+const S={tab:'byg',week:WEEKS,play:false,lay:{bet:1,fac:1,ind:1,vand:1,vent:1,el:1,spr:1},f:9,only:false,lo:false,lv:.6,sys:'alle',day:0,min:0,cut:1,cv:{1:.5,2:.62,3:.45},pt:V(0,9.4,3)};
+const TABS=['byg','lag','etage','ins','ror','sol','snit'];let ex=0;let dirty=true,shadow=true;const touch=()=>{dirty=true;shadow=true;};
 const fv=new Float32Array(NF).fill(1);          /* 1 = etagen er synlig, 0 = løftet væk */
 const CUT={1:[4,PZ0-6,PZ1+6],2:[0,-PX-6,PX+6],3:[2,-4,ROOF+5]};
 const cutAt=()=>{const c=CUT[S.cut];return c?mix(c[1],c[2],S.cv[S.cut]):0;};
 const capC=new THREE.Color(0xe04e2f),hot=new THREE.Color(0xff2d55),tmpC=new THREE.Color();
 function put(m,i,x0,x1,y0,y1,z0,z1,c){const a=m.instanceMatrix.array,o=i*16;a[o]=x1-x0;a[o+1]=a[o+2]=a[o+3]=a[o+4]=0;a[o+5]=y1-y0;a[o+6]=a[o+7]=a[o+8]=a[o+9]=0;a[o+10]=z1-z0;a[o+11]=0;a[o+12]=(x0+x1)/2;a[o+13]=(y0+y1)/2;a[o+14]=(z0+z1)/2;a[o+15]=1;m.instanceColor.array.set([c.r,c.g,c.b],i*3);}
-function build(){const n={solid:0,glas:0,ghost:0,b:0,x:0,y:0,z:0},tb=S.tab,ror=tb==='ror',wkOn=tb==='byg',cut=tb==='snit'&&S.cut?CUT[S.cut][0]:-1,cv=cutAt(),selC=ror&&sel>=0?GR[sel]:null;
+function build(){const n={solid:0,glas:0,ghost:0,b:0,x:0,y:0,z:0},tb=S.tab,ins=tb==='ins',ror=tb==='ror'||ins,wkOn=tb==='byg',cut=tb==='snit'&&S.cut?CUT[S.cut][0]:-1,cv=cutAt(),selC=tb==='ror'&&sel>=0?GR[sel]:null;
  for(let i=0;i<E.length;i++){const e=E[i],svc=isS(e.s);if(e.s!=='jord'){if(ror){if(e.s==='fac'||e.s==='ind')continue;}else if(!S.lay[e.s]&&tb==='lag')continue;}
-  if(svc&&tb==='etage'&&e.f===S.f)continue;const vis=fv[e.f];if(vis<.01&&e.s!=='jord')continue;
+  if(svc&&tb==='etage'&&!S.lo&&e.f===S.f)continue;if(ins&&!svc&&e.s!=='bet')continue;if(ins&&svc&&S.sys!=='alle'&&S.sys!==e.s)continue;const vis=fv[e.f];if(vis<.01&&e.s!=='jord')continue;
   let x0=e.b[0],x1=e.b[1],y0=e.b[2]+e.dy,y1=e.b[3]+e.dy,z0=e.b[4],z1=e.b[5];
   if(wkOn&&S.week<WEEKS){const k=clamp((S.week-e.st)/.9,0,1);if(k<=0)continue;if(k<1){if(e.up)y1=mix(y0,y1,k);else{const l=(1-k)*(1-k)*2.6;y0+=l;y1+=l;}}}
   if(vis<1&&e.s!=='jord'){const l=S.tab==='etage'&&e.f<S.f?0:(1-vis)*(1-vis)*46;y0+=l;y1+=l;const s=Math.min(1,vis*3),mx=e.w?e.w.x:0,mz=e.w?e.w.z:0;if(s<1){x0=mix(mx,x0,s);x1=mix(mx,x1,s);z0=mix(mz,z0,s);z1=mix(mz,z1,s);}}
+  if(ex&&e.s!=='jord'){const l=e.f*ex*FH;y0+=l;y1+=l;}
   let cap=0;
   if(cut===4){if(z0>=cv)continue;if(z1>cv){if(svc&&e.g!=='z'&&e.g!=='b')continue;z1=cv;cap=1;}}else if(cut===0){if(x0>=cv)continue;if(x1>cv){if(svc&&e.g!=='x'&&e.g!=='b')continue;x1=cv;cap=1;}}else if(cut===2){if(y0>=cv)continue;if(y1>cv){if(svc&&e.g!=='y'&&e.g!=='b')continue;y1=cv;cap=1;}}
   const c=selC&&e.grp===selC?hot:e.c;
   if(svc)put(M[e.g],n[e.g]++,x0,x1,y0,y1,z0,z1,c);else if(e.gl)put(M.glas,n.glas++,x0,x1,y0,y1,z0,z1,c);else if(ror&&e.s==='bet')put(M.ghost,n.ghost++,x0,x1,y0,y1,z0,z1,c);
   else{put(M.solid,n.solid++,x0,x1,y0,y1,z0,z1,c);if(cap&&e.s==='bet'){if(cut===4)put(M.solid,n.solid++,x0,x1,y0,y1,cv,cv+.05,capC);else if(cut===0)put(M.solid,n.solid++,cv,cv+.05,y0,y1,z0,z1,capC);else put(M.solid,n.solid++,x0,x1,cv,cv+.05,z0,z1,capC);}}}
  for(const k in M){const m=M[k];m.count=n[k];m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;}
- const l=ror?CL:[];mark.count=l.length;l.forEach((c,i)=>{const r=(selC&&(c.a.grp===selC||c.b.grp===selC))?.2:.5,a=mark.instanceMatrix.array,o=i*16;a.fill(0,o,o+16);a[o]=a[o+5]=a[o+10]=r;a[o+12]=c.p[0];a[o+13]=c.p[1];a[o+14]=c.p[2];a[o+15]=1;});mark.instanceMatrix.needsUpdate=true;
- const tv=(!wkOn||S.week>70)&&tb!=='ror'&&(tb!=='lag'||S.lay.fac)&&!(cut===4&&cv<17)&&!(cut===0&&cv<34)&&!(cut===2&&cv<13)&&fv[2]>.9;tT.forEach(o=>o.visible=tv);
- lid.visible=fv[0]<.4;
+ const l=tb==='ror'?CL:[];mark.count=l.length;l.forEach((c,i)=>{const r=(selC&&(c.a.grp===selC||c.b.grp===selC))?.2:.5,a=mark.instanceMatrix.array,o=i*16;a.fill(0,o,o+16);a[o]=a[o+5]=a[o+10]=r;a[o+12]=c.p[0];a[o+13]=c.p[1];a[o+14]=c.p[2];a[o+15]=1;});mark.instanceMatrix.needsUpdate=true;
+ const tv=!ex&&(!wkOn||S.week>70)&&!ror&&(tb!=='lag'||S.lay.fac)&&!(cut===4&&cv<17)&&!(cut===0&&cv<34)&&!(cut===2&&cv<13)&&fv[2]>.9;tT.forEach(o=>o.visible=tv);
+ lid.visible=fv[0]<.4&&!ins;
  crane.visible=wkOn&&S.week>4&&S.week<62;if(crane.visible){const top=Math.min(1,.42+S.week/70);crane.children[0].scale.y=top;crane.userData.jib.position.y=84*top;}
  dirty=false;}
 
+/* gennemlyst: byen slukkes, bygningen bliver glas, og ledningerne lyser */
+const mGlans=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'varying vec3 n,v;void main(){\n#include <beginnormal_vertex>\n#include <defaultnormal_vertex>\n#include <begin_vertex>\n#include <project_vertex>\nn=normalize(transformedNormal);v=-mvPosition.xyz;}',fragmentShader:'varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(.36,.68,1.,.012+.06*f*f);\n#include <colorspace_fragment>\n}'});
+const mLys=new THREE.MeshBasicMaterial({toneMapped:false,fog:false});mLys.onBeforeCompile=s=>{s.uniforms.T=WU.T;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(instanceMatrix*vec4(transformed,1.)).xyz;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform float T;').replace('#include <color_fragment>','#include <color_fragment>\nfloat w=fract((vW.x+vW.z*.8+vW.y*1.3)*.06-T*.25);diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.8))*(.85+.6*smoothstep(.8,.96,w)*(1.-smoothstep(.96,1.,w)));');};
+const egne=new Set([...Object.values(M),mark,crane,ring,lid,...tT,sunL,sunL.target,hemi]),byen=scene.children.filter(o=>!egne.has(o)),moerk=new THREE.Color(0x0b1d38),mSp=M.ghost.material;
+function gennemlys(on){byen.forEach(o=>o.visible=!on);scene.background=on?moerk:null;for(const k of['b','x','y','z'])M[k].material=on?mLys:svcM;M.ghost.material=on?mGlans:mSp;}
+const LEN={};for(const k of SVC)LEN[k]=[E.reduce((a,e)=>a+(e.s===k?e.len||0:0),0),E.reduce((a,e)=>a+(e.s===k),0)];
 /* ---------- solen over København ---------- */
 const DAYS=[[12,21,1],[3,21,1],[6,21,2]],LAT=55.69*Math.PI/180,LON=12.6;
 function sunAt(d,min){const[m,dd,tz]=DAYS[d],n=Math.floor(275*m/9)-Math.floor((m+9)/12)*2+dd-30,g=2*Math.PI/365*(n-1+(min/60-tz-12)/24);
@@ -277,7 +285,7 @@ function setSun(d,min,now){const s=sunAt(d,min),h=clamp(Math.sin(s.al),0,1),lo=1
 /* ================= kamera ================= */
 const wide=()=>innerWidth>820,fly={on:false,t:0,d:1,p0:V(0,0,0),p1:V(0,0,0),t0:V(0,0,0),t1:V(0,0,0)};
 function go(p,tg,s=1.5){fly.p0.copy(cam.position);fly.t0.copy(ctl.target);fly.t1.copy(tg);const d=p.clone().sub(tg);if(!wide())d.multiplyScalar(innerWidth<innerHeight?1.55:1.1);fly.p1.copy(tg).add(d);fly.t=0;fly.d=still?.01:s;fly.on=true;idle=false;}
-const VIEW={byg:[V(-104,64,122),V(0,27,0)],lag:[V(-92,58,112),V(0,29,0)],etage:()=>{const y=F[S.f].y;return wide()?[V(-34,y+62,66),V(-4,y-4,4)]:[V(-52,y+34,40),V(-21,y-1,-4)];},ror:()=>wide()?[V(66,54,92),V(-4,31,-4)]:[V(-66,56,72),V(-21,31,-5)],sol:[V(-84,112,104),V(0,14,0)],snit:()=>S.cut===2?[V(118,46,58),V(0,27,0)]:S.cut===3?[V(-56,96,78),V(0,cutAt()*.8,0)]:[V(-52,40,128),V(0,26,0)]};
+const VIEW={byg:[V(-104,64,122),V(0,27,0)],lag:[V(-92,58,112),V(0,29,0)],ins:()=>VIEW.ror(),etage:()=>{if(S.lo)return[V(-112,52+S.lv*52,146+S.lv*50),V(0,29+S.lv*32,0)];const y=F[S.f].y;return wide()?[V(-34,y+62,66),V(-4,y-4,4)]:[V(-52,y+34,40),V(-21,y-1,-4)];},ror:()=>wide()?[V(66,54,92),V(-4,31,-4)]:[V(-66,56,72),V(-21,31,-5)],sol:[V(-84,112,104),V(0,14,0)],snit:()=>S.cut===2?[V(118,46,58),V(0,27,0)]:S.cut===3?[V(-56,96,78),V(0,cutAt()*.8,0)]:[V(-52,40,128),V(0,26,0)]};
 let idle=!still;ctl.addEventListener('start',()=>{idle=false;fly.on=false;$('hint').classList.add('off');});
 function view(s){const v=VIEW[S.tab],a=typeof v==='function'?v():v;go(a[0],a[1],s);}
 
@@ -293,14 +301,16 @@ function status(){const w=S.week;if(w>=WEEKS)return t().klar;let top=-1;for(let 
 const P={
  byg(){return`<div class="line"><button type="button" class="play" id="pl"></button><div class="grow"><div class="big"><b id="wk"></b><span id="ws"></span></div>${rng('wr',0,WEEKS,.1,S.week,t().uge)}</div></div><div class="bars" id="bars">${['bet','fac','ind','inst'].map(k=>`<div><span>${t().fag[k]}</span><i><em data-k="${k}"></em></i></div>`).join('')}</div>`;},
  lag(){return`<div class="lays" id="ly">${Object.keys(S.lay).map(k=>`<button type="button" data-k="${k}" aria-pressed="${!!S.lay[k]}" style="--c:${{bet:'#a9a69c',fac:'#b5573a',ind:'#c79b69',vand:'#2277d8',vent:'#35b6a4',el:'#f0a51e',spr:'#e2352b'}[k]}"><i></i><span>${t().fag[k]}</span><small>${num(QTY[k][0])} ${k==='spr'?t().dyser:QTY[k][1]}</small></button>`).join('')}</div><div class="two"><button type="button" class="txt" id="csv">${t().csvk}</button><button type="button" class="txt" id="gem">${t().ifc}</button></div>`;},
- etage(){return`<div class="line"><button type="button" class="rnd" id="fd" aria-label="${t().ned}">↓</button><div class="grow"><div class="big"><b id="fn"></b><span id="fi"></span></div>${rng('fr',1,NF-1,1,S.f,t().etage)}</div><button type="button" class="rnd" id="fu" aria-label="${t().op}">↑</button></div>${segs('fo',[[0,t().til],[1,t().kun],[2,t().plan]],S.d2?2:S.only?1:0)}`;},
+ etage(){const vs=segs('fo',[[0,t().til],[1,t().kun],[3,t().loft],[2,t().plan]],S.lo?3:S.d2?2:S.only?1:0);if(S.lo)return`<div><div class="big"><b>${t().alleE}</b><span>${t().etn(NF)}</span></div>${rng('lr',0,1,.01,S.lv,t().loft)}</div>${vs}`;return`<div class="line"><button type="button" class="rnd" id="fd" aria-label="${t().ned}">↓</button><div class="grow"><div class="big"><b id="fn"></b><span id="fi"></span></div>${rng('fr',1,NF-1,1,S.f,t().etage)}</div><button type="button" class="rnd" id="fu" aria-label="${t().op}">↑</button></div>${vs}`;},
+ ins(){return`<div class="chips" id="sy" role="group">${['alle',...SVC].map(k=>`<button type="button" data-i="${k}" aria-pressed="${S.sys===k}">${k==='alle'?t().alle:`<i style="background:${{vand:'#2277d8',vent:'#35b6a4',el:'#f0a51e',spr:'#e2352b'}[k]}"></i>${t().fag[k]}`}</button>`).join('')}</div><div class="big"><b id="sm"></b><span id="si"></span></div>`;},
  ror(){return`<div class="big"><b id="cn"></b><span id="ci"></span></div><div class="cl" id="cl"></div>`;},
  sol(){const[a,b]=span[S.day];return`<div class="line"><div class="grow"><div class="big"><b id="sk"></b><span id="sh"></span></div>${rng('sr',a,b,5,S.min,t().tid)}</div></div>${segs('sd',t().dage.map((x,i)=>[i,x]),S.day)}<p class="sun"><i></i><span id="su"></span></p>`;},
  snit(){return`${segs('ck',t().snit.map((x,i)=>[i,x]),S.cut)}<div class="cw" id="cw"><span id="ct"></span>${rng('cr',0,1,.002,S.cv[S.cut]||.5,t().flyt)}</div>`;}};
 const U={
  byg(){const r=$('wr');if(document.activeElement!==r||S.play)r.value=S.week;fill(r);$('wk').textContent=S.week>=WEEKS?t().faerdig:`${t().uge} ${Math.max(1,Math.ceil(S.week))}`;$('ws').textContent=status();$('pl').textContent=S.play?t().pause:t().spil;$('bars').querySelectorAll('em').forEach(e=>{const k=e.dataset.k;e.style.width=100*(k==='inst'?SVC.reduce((a,s)=>a+tradeP(s),0)/4:tradeP(k))+'%';});},
  lag(){},
- etage(){$('fr').value=S.f;fill($('fr'));$('fn').textContent=fName(S.f);$('fi').textContent=S.f<3?t().erhv(num((PX*2)*(PZ1-PZ0))):t().bolig(8,num(12*D/2-12));press('fo',S.d2?2:S.only?1:0);if(S.d2)plan();},
+ ins(){const l=S.sys==='alle'?SVC:[S.sys];press('sy',S.sys);$('sm').textContent=t().mled(num(l.reduce((a,k)=>a+LEN[k][0],0)));$('si').textContent=t().dled(num(l.reduce((a,k)=>a+LEN[k][1],0)));},
+ etage(){if(S.lo){fill($('lr'));return;}$('fr').value=S.f;fill($('fr'));$('fn').textContent=fName(S.f);$('fi').textContent=S.f<3?t().erhv(num((PX*2)*(PZ1-PZ0))):t().bolig(8,num(12*D/2-12));press('fo',S.d2?2:S.only?1:0);if(S.d2)plan();},
  ror(){$('cn').textContent=CL.length?t().fundet(CL.length):t().ingen;$('ci').textContent=CL.length?t().ftxt:t().rettet(CL0);
   $('cl').innerHTML=GR.map((g,i)=>{const l=CL.filter(c=>c.a.grp===g||c.b.grp===g);const done=!l.length;return`<div class="ci${sel===i?' on':''}${done?' ok':''}"><button type="button" data-v="${i}"><b>${t().taarn} ${g.w.n}, ${fName(g.f)}</b><span>${done?t().fri:t().ram(t().led[g.s],l.length)}</span></button>${done?'<em>✓</em>':`<button type="button" class="fix" data-x="${i}">${t().ret(Math.round(g.up*100))}</button>`}</div>`;}).join('');},
  sol(){fill($('sr'));const s=sunAt(S.day,S.min);$('sk').textContent=(L==='da'?'kl. ':'')+hm(S.min);$('sh').textContent=t().sol(Math.max(0,Math.round(s.al*57.3)),t().hjoerne[Math.round(s.az/(Math.PI/4))%8]);const h=sunHours(S.pt,S.day);$('su').textContent=t().timer(Math.floor(h/60),h%60);},
@@ -308,16 +318,19 @@ const U={
 function refresh(){U[S.tab]();}
 function panel(){$('body').innerHTML=P[S.tab]();$('ttl').textContent=t().om[S.tab];refresh();}
 function tab(k,first){if(S.tab===k&&!first)return;S.tab=k;S.play=false;sel=-1;document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&!first)b.scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'});});$('body').setAttribute('aria-labelledby','t-'+k);
- document.body.dataset.v=k;ring.visible=k==='sol';if(k==='sol'&&!S.min)S.min=k==='sol'?Math.round((span[S.day][0]+span[S.day][1])/2/5)*5:0;light();if(k==='sol')ring.position.copy(S.pt);panel();if(!first)view();to2();touch();}
+ document.body.dataset.v=k;gennemlys(k==='ins');ring.visible=k==='sol';if(k==='sol'&&!S.min)S.min=k==='sol'?Math.round((span[S.day][0]+span[S.day][1])/2/5)*5:0;light();if(k==='sol')ring.position.copy(S.pt);panel();if(!first)view();to2();touch();}
 function light(){S.tab==='sol'?setSun(S.day,S.min):setSun(2,S.tab==='snit'||S.tab==='ror'?660:570);}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');b&&tab(b.dataset.t);});
-$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(TABS.indexOf(S.tab)+(L==='ar'?-d:d)+6)%6;tab(TABS[i]);$('t-'+TABS[i]).focus();});
-$('body').addEventListener('input',e=>{const r=e.target,v=+r.value;fill(r);if(r.id==='wr'){S.week=v;S.play=false;touch();U.byg();}if(r.id==='fr'){floor(v);}if(r.id==='sr'){S.min=v;setSun(S.day,v);U.sol();}if(r.id==='cr'){S.cv[S.cut]=v;touch();U.snit();}});
+$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(TABS.indexOf(S.tab)+(L==='ar'?-d:d)+TABS.length)%TABS.length;tab(TABS[i]);$('t-'+TABS[i]).focus();});
+$('body').addEventListener('input',e=>{const r=e.target,v=+r.value;fill(r);if(r.id==='wr'){S.week=v;S.play=false;touch();U.byg();}if(r.id==='fr'){floor(v);}if(r.id==='lr'){S.lv=v;touch();}if(r.id==='sr'){S.min=v;setSun(S.day,v);U.sol();}if(r.id==='cr'){S.cv[S.cut]=v;touch();U.snit();}});
 function floor(v){S.f=clamp(v,1,NF-1);U.etage();const y=F[S.f].y,dy=y-(fly.on?fly.t1.y:ctl.target.y);const p=(fly.on?fly.p1:cam.position).clone(),g=(fly.on?fly.t1:ctl.target).clone();p.y+=dy;g.y+=dy;fly.p0.copy(cam.position);fly.t0.copy(ctl.target);fly.p1.copy(p);fly.t1.copy(g);fly.t=0;fly.d=still?.01:.7;fly.on=true;}
+$('body').addEventListener('change',e=>{if(e.target.id==='lr')view(.9);});
 $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id,p=b.parentElement.id;
  if(id==='pl'){if(S.play)S.play=false;else{if(S.week>=WEEKS)S.week=0;S.play=true;}touch();U.byg();}
  else if(p==='ly'){S.lay[b.dataset.k]^=1;b.setAttribute('aria-pressed',!!S.lay[b.dataset.k]);touch();}
- else if(id==='csv')csv();else if(id==='fd')floor(S.f-1);else if(id==='fu')floor(S.f+1);else if(id==='gem')gem();else if(p==='fo'){S.d2=b.dataset.i==2;if(!S.d2)S.only=b.dataset.i==1;to2();U.etage();if(S.d2)P2.fit();}
+ else if(id==='csv')csv();else if(id==='fd')floor(S.f-1);else if(id==='fu')floor(S.f+1);else if(id==='gem')gem();else if(p==='sy'){S.sys=b.dataset.i;U.ins();touch();}
+ else if(p==='fo'&&(b.dataset.i==3||S.lo)){const i=+b.dataset.i;S.lo=i===3;S.d2=i===2;S.only=i===1;if(!S.lo)ex=0;panel();to2();$('fo').querySelector('[aria-pressed=true]').focus();if(S.d2)P2.fit();else view(1.1);touch();}
+ else if(p==='fo'){S.d2=b.dataset.i==2;if(!S.d2)S.only=b.dataset.i==1;to2();U.etage();if(S.d2)P2.fit();}
  else if(p==='sd'){const[a,c]=span[S.day],k=(S.min-a)/(c-a);S.day=+b.dataset.i;const[u,v]=span[S.day];S.min=Math.round(mix(u,v,k)/5)*5;setSun(S.day,S.min);panel();}
  else if(p==='ck'){S.cut=+b.dataset.i;U.snit();view(1.2);touch();}
  else if(b.dataset.v){show(+b.dataset.v);}else if(b.dataset.x){fix(+b.dataset.x);}});
@@ -339,9 +352,10 @@ function gem(){const N1={vand:'Vandrør',vent:'Ventilationskanal',el:'Kabelbakke
 let dn=null;R.domElement.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];});R.domElement.addEventListener('pointerup',e=>{if(!dn||S.tab!=='sol'||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const d=V((e.clientX/innerWidth)*2-1,1-(e.clientY/innerHeight)*2,.5).unproject(cam).sub(cam.position).normalize(),o=cam.position;let best=d.y<0?-o.y/d.y:1e9;for(const b of AABB){const h=hit(o,d,b,2000);if(h&&h<best)best=h;}if(best>900)return;const p=o.clone().addScaledVector(d,best-.05);S.pt.copy(p);ring.position.copy(p);U.sol();$('hint').classList.add('off');});
 
 /* sprog og menu */
-function lang(l){L=l;try{localStorage.setItem('maagekaj-lang',l);}catch(e){}document.documentElement.lang=l;$('ui').dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]:not([role=tab])').forEach(e=>{const v=t()[e.dataset.t];if(v)e.textContent=v;});document.querySelectorAll('[data-l]').forEach(e=>e.href='/cases/byggeri-fil.html#l='+l);to2();$('tabs').innerHTML=TABS.map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-controls="body" aria-selected="${S.tab===k}" tabindex="${S.tab===k?0:-1}">${t().tabs[k]}</button>`).join('');$('tabs').setAttribute('aria-label',t().visn);$('gl').setAttribute('aria-label',t().desc);$('mb').setAttribute('aria-label',t().menu);press('lang',l);panel();}
+function lang(l){L=l;try{localStorage.setItem('maagekaj-lang',l);}catch(e){}document.documentElement.lang=l;$('ui').dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]:not([role=tab])').forEach(e=>{const v=t()[e.dataset.t];if(v)e.textContent=v;});document.querySelectorAll('[data-l]').forEach(e=>e.href=$('vb').dataset.fil+'#fil=1&l='+l);bygninger($('vb'),l,'taarn');to2();$('tabs').innerHTML=TABS.map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-controls="body" aria-selected="${S.tab===k}" tabindex="${S.tab===k?0:-1}">${t().tabs[k]}</button>`).join('');$('tabs').setAttribute('aria-label',t().visn);$('gl').setAttribute('aria-label',t().desc);$('mb').setAttribute('aria-label',t().menu);press('lang',l);panel();}
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');b&&lang(b.dataset.i);});
 const menu=o=>{$('menu').hidden=!o;$('mb').setAttribute('aria-expanded',o);};$('mb').onclick=()=>menu($('menu').hidden);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('mb').focus();}});R.domElement.addEventListener('pointerdown',()=>menu(false));
+skift($('vb'),k=>{location.href=$('vb').dataset.fil+'#'+(k==='fil'?'fil=1':'b='+k+'&v='+(S.tab==='byg'?'tid':S.tab))+'&l='+L;});
 $('home').onclick=()=>S.tab==='etage'&&S.d2?P2.fit():view();
 
 /* ================= løkke ================= */
@@ -351,7 +365,8 @@ const tempo=window.waslaTempo?waslaTempo(R,{max:Math.min(devicePixelRatio||1,coa
 let last=0,ui=0;
 function step(dt,now){let act=false;
  if(S.play){S.week=Math.min(WEEKS,S.week+dt*(WEEKS/17));if(S.week>=WEEKS)S.play=false;touch();act=true;if((ui+=dt)>.07||!S.play){ui=0;U.byg();}}
- const et=S.tab==='etage';for(let f=0;f<NF;f++){const g=et&&(f>S.f||(S.only&&f!==S.f))?0:1;if(fv[f]!==g){const s=still?1:dt*3.2;fv[f]=g>fv[f]?Math.min(g,fv[f]+s):Math.max(g,fv[f]-s);touch();act=true;}}
+ const et=S.tab==='etage';for(let f=0;f<NF;f++){const g=et&&!S.lo&&(f>S.f||(S.only&&f!==S.f))?0:1;if(fv[f]!==g){const s=still?1:dt*3.2;fv[f]=g>fv[f]?Math.min(g,fv[f]+s):Math.max(g,fv[f]-s);touch();act=true;}}
+ {const m=et&&S.lo?S.lv:0;if(!et||!S.lo){if(ex){ex=0;touch();}}else if(ex!==m){ex=still||Math.abs(ex-m)<.004?m:mix(ex,m,1-Math.exp(-dt*7));touch();act=true;}}
  for(const g of GR)if(g.now!==g.to){const s=dt*.22;g.now=still?g.to:Math.max(g.to,g.now-s);for(const e of g.els)e.dy=g.now;if(g.now===g.to){CL=clashes();S.tab==='ror'&&U.ror();}touch();act=true;}
  if(fly.on){fly.t=Math.min(1,fly.t+dt/fly.d);const k=ease(fly.t);cam.position.lerpVectors(fly.p0,fly.p1,k);ctl.target.lerpVectors(fly.t0,fly.t1,k);if(fly.t>=1)fly.on=false;act=true;}
  if(idle){const a=dt*.035,p=cam.position,c=ctl.target,x=p.x-c.x,z=p.z-c.z;p.x=c.x+x*Math.cos(a)+z*Math.sin(a);p.z=c.z-x*Math.sin(a)+z*Math.cos(a);act=true;}
@@ -360,7 +375,7 @@ function step(dt,now){let act=false;
  if(dirty)build();if(envWait&&!--envWait)envUpdate();return act;}
 let sh=0;function draw(){if(shadow||(crane.visible&&++sh%3===0)){R.shadowMap.needsUpdate=true;shadow=false;}R.render(scene,cam);}
 let moved=0;ctl.addEventListener('change',()=>moved=performance.now());
-function loop(now){requestAnimationFrame(loop);if(document.hidden||!$('plan').hidden)return;const dt=Math.min(.05,(now-last)/1000||.016);const busy=S.play||fly.on||idle||dirty||now-moved<300;if(!tempo(now,busy)&&!busy)return;last=now;step(dt,now);draw();}
+function loop(now){requestAnimationFrame(loop);if(document.hidden||!$('plan').hidden)return;const dt=Math.min(.05,(now-last)/1000||.016);const busy=S.play||(S.tab==='ins'&&!still)||fly.on||idle||dirty||now-moved<300;if(!tempo(now,busy)&&!busy)return;last=now;step(dt,now);draw();}
 
 S.week=WEEKS;setSun(2,570,true);const q0=TABS.includes(Q.get('v'))?Q.get('v'):'byg';S.tab=q0;S.min=Math.round((span[0][0]+span[0][1])/2/5)*5;lang(L);tab(q0,true);size();
 {const v=VIEW[q0],a=typeof v==='function'?v():v,d=a[0].clone().sub(a[1]).multiplyScalar(wide()?1:innerWidth<innerHeight?1.55:1.1);cam.position.copy(a[1]).add(d);ctl.target.copy(a[1]);ctl.update();}

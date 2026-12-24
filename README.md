@@ -168,6 +168,7 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 - `cases/stativ-3d.html` + `.js` ("Bøjle"): varerne ligger i `V`. `arm` drejer ærmerne ned, så en jakke i T-stilling hænger rigtigt på bøjlen. `media/toej/t-*.webp` og `saet-*.webp` er færdige billeder af varerne.
 - Begge kan åbnes med kundens navn: `#n=Navn&l=en`.
 ## Byggeri i 3D (23.12.2026)
+- De to sider skal føles som én: `byggeri-valg.js` er den fælles bygningsvælger øverst i panelet, og fanerne har samme navne og rækkefølge begge steder. `byggeri-3d.html` er indgangen. Valgt bygning, fane og sprog står i adressen (`#b=hotel&v=lag&l=da`, `#fil=1` for egen fil).
 - `cases/byggeri-3d.html` er Mågekaj (tidsplan, sol, kollisioner). `cases/byggeri-fil.html` åbner kundens egen IFC-fil og har seks eksempler. De deler `byggeri-regn.js` (kollisioner, snit, mængder), `byggeri-plan.js` (2D) og `byggeri-gem.js` (skriver IFC4).
 - IFC læses i en baggrundstråd (`byggeri-ifc.js`) med `lib/ifc81.*`. Filen forlader aldrig kundens browser; det står på siden, så det skal blive ved med at passe. Biblioteket hentes først, når en fil åbnes (ca. 1 MB). Licensen ligger i `lib/ifc81-licens.txt`.
 - Fremviseren har otte visninger: Bygning, Tidsplan, Lag, Etager (også løft og 2D), Ledninger (gennemlyst), Kollisioner, Sol og Snit. Tidsplanens rækkefølge regnes ud fra etagerne og er et eksempel. Grund, vej og træer (`anlaeg`) vises kun ved eksemplerne, ikke ved kundens egen fil.
