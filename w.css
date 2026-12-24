@@ -220,9 +220,8 @@ html:not(.js) .pre{display:none}
 
 /* v6: Waslas egen stil – rund fed skrift + grøn kursiv */
 .hbg{position:absolute;inset:0;overflow:hidden}
-.hbg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform;animation:kb 24s ease-in-out infinite alternate}
+.hbg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(22,42,160,.55) 60%,rgba(22,42,160,.35)),linear-gradient(0deg,var(--ink),transparent 40%)}
-@keyframes kb{to{transform:scale(1.18) translate(-2%,-1%)}}
 #net{opacity:.85}
 .hero{min-height:100vh}
 .htxt{padding-top:4vh}
