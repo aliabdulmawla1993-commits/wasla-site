@@ -16,6 +16,7 @@
   function cover(img,w,h){var iw=img.naturalWidth,ih=img.naturalHeight;if(!iw||!ih)return null;var s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;
     var pos=(getComputedStyle(img).objectPosition||'50% 50%').split(' '),px=parseFloat(pos[0])/100,py=parseFloat(pos[1]||'50%')/100;if(isNaN(px))px=.5;if(isNaN(py))py=.5;
     return [(iw-sw)*px,(ih-sh)*py,sw,sh]}
+  var ko=[],kt=0;function naeste(){kt=0;var g=ko.shift();if(g)g();if(ko.length)kt=requestAnimationFrame(naeste)}
   function reveal(img){
     if(img.__px)return;img.__px=1;
     var go=function(){
@@ -35,7 +36,9 @@
         i++;if(i<steps.length)setTimeout(draw,55);else{c.style.opacity='0';setTimeout(function(){c.remove()},220)}
       };draw();
     };
-    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
+    /* billedet pakkes ud i baggrunden, og der afsløres højst ét pr. billedopdatering, så rulningen ikke hakker */
+    var klar=function(){(img.decode?img.decode():Promise.resolve()).then(function(){ko.push(go);if(!kt)kt=requestAnimationFrame(naeste)},function(){})};
+    if(img.complete&&img.naturalWidth)klar();else img.addEventListener('load',klar,{once:true});
   }
   if(cfg.px&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var im=e.target;if(im.loading==='lazy')im.loading='eager';reveal(im)}})},{threshold:.05});

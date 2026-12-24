@@ -15,19 +15,14 @@ if(rail){
 }
 /* Tråden i "Sådan foregår det" tegnes, når man scroller */
 var wire=d.querySelector('.wire path'),steps=d.querySelector('.steps');
-function draw(){if(!wire)return;var r=steps.getBoundingClientRect(),vh=w.innerHeight;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));wire.style.setProperty('--draw',1-p)}
+var tr=0;function draw(){if(!wire||tr)return;tr=requestAnimationFrame(tegn)}
+function tegn(){tr=0;var r=steps.getBoundingClientRect(),vh=w.innerHeight;if(r.top>vh*1.3||r.bottom<-vh)return;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));wire.style.setProperty('--draw',1-p)}
 w.addEventListener('scroll',draw,{passive:true});draw();
 /* Tal tæller op */
 var nums=d.querySelectorAll('.nums .cnt');
 if('IntersectionObserver' in w&&nums.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,n=+el.textContent,t0=null;
   function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.4});nums.forEach(function(n){io.observe(n)})}
 })();
-
-/* Preloader */
-(function(){var p=document.getElementById('pre'),c=document.getElementById('prec');if(!p)return;
-if(sessionStorage&&(function(){try{return sessionStorage.getItem('wpre')}catch(e){return 0}})()){p.classList.add('out');return}
-try{sessionStorage.setItem('wpre',1)}catch(e){}
-var t0=performance.now();function st(t){var k=Math.min(1,(t-t0)/1100);c.textContent=Math.round(100*(1-Math.pow(1-k,2)));if(k<1)requestAnimationFrame(st);else setTimeout(function(){p.classList.add('out')},150)}requestAnimationFrame(st)})();
 
 /* Netværk: virksomheder og kunder, der forbindes */
 (function(){var cv=document.getElementById('net');if(!cv||!cv.getContext)return;var x=cv.getContext('2d'),W,H,mob,dpr,gap,sidst=0;
@@ -63,14 +58,11 @@ x.fillStyle=lab===KU?'#eef2fa':'#ffb07c';x.fillText(lab,bx+10,q.y);x.globalAlpha
 start()})();
 
 /* Scrollytelling: telefonen følger historien */
-(function(){var steps=document.querySelectorAll('.ss'),fr=document.getElementById('sframe');if(!steps.length||!fr)return;
+(function(){var steps=document.querySelectorAll('.ss'),fr=document.querySelectorAll('.ptlf img');if(!steps.length||!fr.length)return;
 var ov0=document.querySelector('.ov0'),ov4=document.querySelector('.ov4'),cur=-1;
 function go(n){if(n===cur)return;cur=n;steps.forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});
 if(ov0)ov0.classList.toggle('on',n===0);if(ov4)ov4.classList.toggle('on',n===4);
-try{var w=fr.contentWindow,d=w.document,top=0;
- if(n===2){var e=d.getElementById('priser');top=e?e.offsetTop-60:0}
- if(n>=3){e=d.getElementById('btimes');var r0=e?e.getBoundingClientRect().top+w.scrollY:0;top=Math.max(0,r0-260);var c=d.querySelectorAll('#btimes button:not([disabled])');if(c[1])c[1].click()}
- w.scrollTo({top:top,behavior:'smooth'})}catch(e){}}
+var k=n<2?0:n===2?1:2;fr.forEach(function(m,i){if(i===Math.min(2,k+1))m.loading='eager';m.classList.toggle('on',i===k)})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});steps.forEach(function(s){io.observe(s)})}
 else go(0)})();
 

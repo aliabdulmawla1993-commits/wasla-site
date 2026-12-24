@@ -452,5 +452,5 @@ function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return
  const d=last?Math.min((n-last)/1000,.1):.016;last=n;perf(d);step(d);}
 applyLight();env();resize();lang();lights();reef();deep();shadowFor(true);
 window.SOLVIG={tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();reef();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,get p(){return p}};
-step(.016);$('load').classList.add('done');
+await waslaVarm(R,scene,cam);step(.016);$('load').classList.add('done');
 if(!window.SOLVIG_STOP)requestAnimationFrame(frame);window.SOLVIG_OK=true;
