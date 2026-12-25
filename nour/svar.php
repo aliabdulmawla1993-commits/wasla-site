@@ -11,6 +11,8 @@ $s=$d['s']??0; $s=is_int($s)?$s:0; $t=is_string($d['t']??null)?$d['t']:''; $l=$d
 if(!mb_check_encoding($t,'UTF-8')) ud(400,['ok'=>false]);
 $t=trim(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/u','',$t)); $t=mb_substr($t,0,1500);
 if($s<0||$s>5||($s===0&&mb_strlen($t)<3)) ud(400,['ok'=>false]);
+$k=$d['k']??''; if(!in_array($k,['ros','forbedring','kritik','fejl','oenske','andet'],true)) $k='andet';
+$hv=$d['h']??''; if(!in_array($hv,['alt','historier','koran','duaer','hadith','arabisk','quiz','bon','islam','foraeldre','lyd','sprog'],true)) $hv='alt';
 if(!in_array($l,['da','en','ar','ur','fa','ku','tr'],true)) $l='da';
 $m=getenv('NOUR_DATA')?:dirname($_SERVER['DOCUMENT_ROOT']).'/nour-data';
 if(!is_dir($m)&&!@mkdir($m,0700,true)) ud(500,['ok'=>false]);
@@ -20,5 +22,5 @@ $g=json_decode(stream_get_contents($h),true); if(!is_array($g)||($g['dag']??'')!
 $a=substr(hash('sha256',$g['salt'].($_SERVER['REMOTE_ADDR']??'')),0,16); $n=$g['n'][$a]??0;
 if($n>=20||$g['alt']>=2000){flock($h,LOCK_UN);ud(429,['ok'=>false]);}
 $g['n'][$a]=$n+1; $g['alt']++; ftruncate($h,0); rewind($h); fwrite($h,json_encode($g)); fflush($h); flock($h,LOCK_UN); fclose($h);
-$r=file_put_contents("$m/svar.jsonl",json_encode(['tid'=>date('c'),'stjerner'=>$s,'sprog'=>$l,'tekst'=>$t],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND|LOCK_EX);
+$r=file_put_contents("$m/svar.jsonl",json_encode(['tid'=>date('c'),'stjerner'=>$s,'sprog'=>$l,'type'=>$k,'hvor'=>$hv,'tekst'=>$t],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND|LOCK_EX);
 ud($r?200:500,['ok'=>(bool)$r]);
