@@ -1,12 +1,12 @@
 /* Åbn jeres egen bygning: IFC-filer og seks eksempler i 3D og 2D med lag, etager, kollisioner og snit. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {T} from './byggeri-fil-tekst.js?v=6';
+import {T} from './byggeri-fil-tekst.js?v=7';
 import {SVC,TR,clashes,amounts,loops,cutY} from './byggeri-regn.js?v=1';
 import {TYPER,byg as hus} from './byggeri-huse.js?v=1';
 import {bygninger,skift} from './byggeri-valg.js?v=2';
-import {nyt,tom,laes,bygEgen,tilItems,etager,laengde,kasseHus,autoLed,nyEtage,MOEB,FARVER} from './byggeri-egen.js?v=1';
-import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=2';
+import {nyt,tom,laes,bygEgen,tilItems,etager,laengde,kasseHus,autoLed,nyEtage,MOEB,FARVER} from './byggeri-egen.js?v=2';
+import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=3';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=2';
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -148,7 +148,7 @@ $('body').addEventListener('input',e=>{const r=e.target,v=+r.value;fill(r);if(r.
 function floor(v){v=clamp(v,0,M.st.length-1);const dy=M.st[v].y-M.st[S.f].y;S.f=v;pick=-1;U.etage();show();const p=(fly.on?fly.p1:cam.position).clone(),g=(fly.on?fly.t1:ctl.target).clone();p.y+=dy;g.y+=dy;go(p,g,.5);}
 $('body').addEventListener('change',e=>{if(e.target.id==='lr')view(.9);});
 $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id,p=b.parentElement.id;
- if(id==='aabn')$('fil').click();else if(id==='stop')stop();else if(id==='csv')csv();else if(id==='gem'){if(vent)genbyg();hent(toIFC({name:egen()?PROJ.navn||t().mit:S.fil||'Eksempel '+T.da.typer[S.type],storeys:M.st,items:tilItems(M)}),egen()||S.fil?fnavn()+(S.fil?'-rettet':'')+'.ifc':`eksempel-${S.type}.ifc`);}else if(id==='nytt')vaelg('nyt');else if(id==='rap')rapport();
+ if(id==='aabn')$('fil').click();else if(id==='stop')stop();else if(id==='csv')csv();else if(id==='gem'){if(vent)genbyg();if(PROJ)GEMT=hist[hp];hent(toIFC({name:egen()?PROJ.navn||t().mit:S.fil||'Eksempel '+T.da.typer[S.type],storeys:M.st,items:tilItems(M)}),egen()||S.fil?fnavn()+(S.fil?'-rettet':'')+'.ifc':`eksempel-${S.type}.ifc`);}else if(id==='nytt')vaelg('nyt');else if(id==='rap')rapport();
  else if(id==='spil'){S.spil=!S.spil;if(S.spil&&S.uge>=UGER)S.uge=0;U.tid();show();}else if(p==='sy'){S.sys=b.dataset.i;U.ins();show();}else if(p==='sd'){const[a,c]=span[S.day],k=(S.min-a)/(c-a);S.day=+b.dataset.i;const[u,v]=span[S.day];S.min=Math.round(mix(u,v,k)/5)*5;panel();show();}
  else if(p==='ly'){S.lay[b.dataset.k]=!S.lay[b.dataset.k];b.setAttribute('aria-pressed',S.lay[b.dataset.k]);if(pick>=0&&!S.lay[M.el[pick].tr])pick=-1;show();}
  else if(id==='fd')floor(S.f-1);else if(id==='fu')floor(S.f+1);else if(p==='fo'){const gl=S.vis;S.vis=+b.dataset.i;if(gl===3||S.vis===3){panel();$('fo').querySelector('[aria-pressed=true]').focus();view(1);}else U.etage();show();if(S.vis===2)P2.fit();}
@@ -162,16 +162,23 @@ function rapport(){gemCsv([t().kh,...CL.map((c,i)=>{const a=M.el[c.a],b=M.el[c.b
 /* PROJ er brugerens tegning. BASE er bygningen nedenunder, når man retter i et eksempel eller en åbnet fil */
 let PROJ=null,BASE=null,BCL=[],hist=[],hp=-1,UND=[],vt='',nyForm=false,msg='',form={l:12,b:8,n:2,h:3,tag:'sadel'},vent=0,kvent=0,koll=true,fri=true;
 const tri=(l,q)=>THREE.ShapeUtils.triangulateShape(l.map(p=>new THREE.Vector2(p[0],p[1])),q.map(h=>h.map(p=>new THREE.Vector2(p[0],p[1])))),egen=()=>S.type==='nyt'&&!S.fil,nogle=()=>'wasla-byg-'+S.type;
-const hentGemt=()=>{try{return laes(JSON.parse(localStorage.getItem(nogle())));}catch(e){return null;}},gemLok=()=>{if(S.fil||!PROJ)return;try{tom(PROJ)?localStorage.removeItem(nogle()):localStorage.setItem(nogle(),JSON.stringify(PROJ));}catch(e){}};
+const hentGemt=()=>{try{return laes(JSON.parse(localStorage.getItem(nogle())));}catch(e){return null;}},gemLok=()=>{if(S.fil||!PROJ)return;try{tom(PROJ)?localStorage.removeItem(nogle()):localStorage.setItem(nogle(),JSON.stringify(PROJ));lokFejl=false;}catch(e){lokFejl=true;}};
 const under=()=>UND[S.f]||null,hoejder=()=>etager(PROJ,BASE);
 const TG=Tegner($('ed'),{under,m:(v,s)=>(s&&v>=1?num(v):num(v,2))+' m',m2:v=>num(v,1)+' m²',pad:()=>{const p=$('panel'),w=wide()?p.offsetWidth+44:12;return wide()?(L==='ar'?[96,w,40,24]:[96,24,40,w]):[176,14,p.offsetHeight+12,14];},dirty:aendret,valgt:()=>{msg='';if(TG.sel&&TG.t!=='vaelg'&&TG.sel.k!=='o')opt=1;panel();},sig:k=>{msg=t().sig[k];panel();},maalt:()=>{panel();const i=$('fmaal');i&&i.focus();}});let opt=0;
+/* arbejde, som kun findes på skærmen: rettelser i en åbnet fil, tegninger lagt under, eller hvis browseren ikke vil gemme */
+let GEMT='',lokFejl=false,frit=false,UH={h:null,a:[]};
+const ugemt=()=>!!PROJ&&!nyForm&&((S.fil||lokFejl)&&!tom(PROJ)&&hist[hp]!==GEMT||UND.some(u=>u&&!u.gemt)),uh=()=>{if(UH.h!==hist)UH={h:hist,a:[]};return UH.a;};
+function spoerg(k){const d=$('spg'),x=t().spg[k];if(d.open)return Promise.resolve(false);d.innerHTML=`<p>${x[0]}</p><div class="two"><button type="button" class="knap" value="0" autofocus>${x[1]}</button><button type="button" class="knap ja" value="1">${x[2]}</button></div>`;d.returnValue='0';d.showModal();
+ return new Promise(r=>{d.onclick=e=>{const b=e.target.closest('button');if(b)d.close(b.value);};d.oncancel=()=>{d.returnValue='0';};d.onclose=()=>r(d.returnValue==='1');});}
+const maa=async()=>!ugemt()||spoerg('tab');
+addEventListener('beforeunload',e=>{if(!frit&&ugemt())e.preventDefault();});
 function klarProj(){if(!PROJ){PROJ=nyt();if(BASE)PROJ.et=BASE.st.map(()=>({h:3,el:[]}));hist=[JSON.stringify(PROJ)];hp=0;}}
 const kopiRet=()=>PROJ&&!tom(PROJ);
 function byg1(){if(nyForm&&!BASE)return bygEgen(kasseHus(nyt(),{...form}),null,tri);return BASE&&!kopiRet()?BASE:bygEgen(PROJ,BASE,tri);}
 function kollNu(){clearTimeout(kvent);if(koll)return;koll=true;CL=M===BASE?BCL:clashes(M);planKey='';}
 function genbyg(){clearTimeout(vent);vent=0;const f=S.f;koll=false;load(byg1(),[],true);S.f=Math.min(f,M.st.length-1);show();clearTimeout(kvent);kvent=setTimeout(()=>{kollNu();if(S.tab==='ror'){panel();show();}},450);if(fri&&S.tab==='tegn')view(.45);planTil();}
-function aendret(tavs){msg='';const j=JSON.stringify(PROJ);if(j!==hist[hp]){hist.splice(hp+1);hist.push(j);if(hist.length>150)hist.shift();hp=hist.length-1;gemLok();}clearTimeout(vent);vent=setTimeout(genbyg,25);if(!tavs){bar();if(TG.sel)panel();}}
-function spring(d){if(hp+d<0||hp+d>=hist.length)return;hp+=d;PROJ=JSON.parse(hist[hp]);S.f=Math.min(S.f,PROJ.et.length-1);UND.length=Math.min(UND.length,Math.max(PROJ.et.length,1));gemLok();planTil();genbyg();panel();bar();}
+function aendret(tavs){msg='';const j=JSON.stringify(PROJ);if(j!==hist[hp]){const a=uh();hist.splice(hp+1);a.length=Math.min(a.length,hp+1);hist.push(j);if(hist.length>150){hist.shift();a.shift();}hp=hist.length-1;gemLok();}clearTimeout(vent);vent=setTimeout(genbyg,25);if(!tavs){bar();if(TG.sel)panel();}}
+function spring(d){if(hp+d<0||hp+d>=hist.length)return;const a=uh(),n=PROJ.et.length;a[hp]=UND.slice();hp+=d;PROJ=JSON.parse(hist[hp]);S.f=Math.min(S.f,PROJ.et.length-1);if(PROJ.et.length!==n)UND=a[hp]?a[hp].slice():UND.slice(0,Math.max(PROJ.et.length,1));gemLok();planTil();genbyg();panel();bar();}
 /* giv tegnebordet den rigtige etage, med den gamle bygning som svag baggrund */
 let bk='';function planTil(){if(!PROJ||S.tab!=='tegn')return;let b=null;if(BASE){const k=S.type+S.fil+S.f+PROJ.skjul.length;b=bk===k?planTil.b:planLag(PROJ.skjul.length?{...BASE,el:BASE.el.map((e,i)=>PROJ.skjul.includes(i)?{...e,tr:'jord'}:e)}:BASE,S.f);bk=k;planTil.b=b;}const h=hoejder()[S.f];TG.saet(PROJ,S.f,b,h.yt-h.ys);}
 const vis3=()=>vt==='3d',begge=()=>vt==='begge'&&innerWidth>=1100,W3=()=>Math.round(clamp(innerWidth*.31,340,640));
@@ -180,7 +187,7 @@ const ik=d=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="${d
 function bar(){if(S.tab!=='tegn'||!PROJ)return;const b=(id,d,n,x='')=>`<button type="button" id="${id}" aria-label="${n}" title="${n}" ${x}>${d}</button>`,A=document.activeElement&&document.activeElement.id,en=!BASE;
  $('bar').innerHTML=`<div>${b('bu',ik('M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-3'),t().fortryd,hp<1?'disabled':'')}${b('br',ik('M15 7l5 5-5 5M20 12H9a5 5 0 000 10h3'),t().igen,hp>=hist.length-1?'disabled':'')}</div><div>${b('bn','↓',t().ned,S.f<1?'disabled':'')}<span>${esc(BASE?sName(S.f):t().etg(S.f))}</span>${b('bo','↑',t().op,S.f>=PROJ.et.length-1?'disabled':'')}${en?b('bp','+',t().nyet):''}${en&&PROJ.et.length>1?b('bm','−',t().sletet):''}</div><div role="group" aria-label="${t().visn}">${[['plan','2D'],...(innerWidth>=1100?[['begge','2D + 3D']]:[]),['3d','3D']].map(([k,n])=>`<button type="button" data-vt="${k}" aria-pressed="${(vt==='begge'&&!begge()?'plan':vt)===k}">${n}</button>`).join('')}</div><div>${b('bf',ik('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),t().helt2)}</div>`;if(A&&$(A))$(A).focus();}
 $('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.id;if(b.dataset.vt){vt=b.dataset.vt;bar();layout();size();show();TG.fit();view(.6);}else if(i==='bu')spring(-1);else if(i==='br')spring(1);else if(i==='bn'||i==='bo')etage2(S.f+(i==='bo'?1:-1));else if(i==='bf'){TG.fit();view();fri=true;}
- else if(i==='bp'){nyEtage(PROJ);const n=PROJ.et.length-1;if(UND[n-1])UND[n]={...UND[n-1]};S.f=n;aendret();genbyg();panel();bar();}else if(i==='bm'){PROJ.et.splice(S.f,1);UND.splice(S.f,1);S.f=Math.max(0,S.f-1);aendret();genbyg();panel();bar();}});
+ else if(i==='bp'){uh()[hp]=UND.slice();nyEtage(PROJ);const n=PROJ.et.length-1;if(UND[n-1])UND[n]={...UND[n-1]};S.f=n;aendret();genbyg();panel();bar();}else if(i==='bm'){uh()[hp]=UND.slice();PROJ.et.splice(S.f,1);UND.splice(S.f,1);S.f=Math.max(0,S.f-1);aendret();genbyg();panel();bar();}});
 function etage2(f){S.f=clamp(f,0,PROJ.et.length-1);TG.sel=null;pick=-1;planTil();show();panel();bar();if(fri)view(.5);}
 /* ---------- panelet ---------- */
 const IK={vaelg:'M5 3l14 8-6 2-2 6z',yder:'M3 20V6h4v10h14v4z',skille:'M4 20V8M4 14h16M20 14v6',rum:'M4 5h16v14H4z',doer:'M5 21V4M5 4a15 15 0 0114 14M3 21h18',vindue:'M4 4h16v16H4zM12 4v16M4 12h16',trappe:'M3 20h4v-4h4v-4h4V8h4V4',soejle:'M8 4h8v16H8zM5 4h14M5 20h14',bjaelke:'M3 9h18v5H3zM6 14v6M18 14v6',moebel:'M4 18v-6a2 2 0 012-2h12a2 2 0 012 2v6M4 15h16M7 10V6h10v4M5 18v2M19 18v2',led:'M3 8h8a3 3 0 013 3v2a3 3 0 003 3h4M3 6v4M21 14v4',slet:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'};
@@ -225,7 +232,7 @@ $('body').addEventListener('click',async e=>{const b=e.target.closest('button');
  else if(p==='fy'){s.y=+i;s.t=+i?.35:.12;aendret();}else if(p==='fr2'){s.tr=i;aendret();}else if(p==='or'){TG.opt.rumY=+i;press('or',i);}else if(p==='om'){TG.opt.m=i;press('om',i);}else if(p==='ot'){TG.opt.tr=i;press('ot',i);TG.tool('led');}else if(p==='ol'){TG.opt.lod=i==='1';press('ol',i);TG.tool('led');}
  else if(id==='auto'){const h=hoejder()[S.f],n=autoLed(PROJ,S.f,null,h.yt-h.ys);if(n){aendret();msg='';}else{msg=t().sig.omrids;}panel();}
  else if(p==='pt'){PROJ.tag=i;press('pt',i);aendret(1);bar();}else if(p==='pf'){PROJ.farve=i;press('pf',i);aendret(1);bar();}
- else if(id==='gemp'){const und=[];UND.forEach((u,f)=>{if(u)und[f]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,j:u.b.toDataURL('image/jpeg',.72)};});hent(JSON.stringify({...PROJ,base:S.type,und}),fnavn()+'.json','application/json');}
+ else if(id==='gemp'){const und=[];UND.forEach((u,f)=>{if(u)und[f]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,j:u.b.toDataURL('image/jpeg',.72)};});hent(JSON.stringify({...PROJ,base:S.type,und}),fnavn()+'.json','application/json');GEMT=hist[hp];UND.forEach(u=>{if(u)u.gemt=1;});}
  else if(id==='forfra'){if(b.dataset.ja){if(BASE){PROJ=null;klarProj();gemLok();UND=[];TG.sel=null;genbyg();panel();bar();}else{PROJ=nyt();gemLok();UND=[];nyForm=true;TG.tool('vaelg');S.f=0;genbyg();layout();panel();size();}}else{b.dataset.ja=1;b.textContent=t().sikker;}}
  else if(id==='ukal'){vaerk(TG.t==='maal'?'vaelg':'maal');}else if(id==='ufl')vaerk(TG.t==='flytu'?'vaelg':'flytu');else if(id==='udr'){U.r=(U.r+Math.PI/2)%(Math.PI*2);TG.ask();}else if(id==='uvk'){UND[S.f]=null;vaerk('vaelg');TG.ask();}
  else if(id==='mok'){const v=les($('fmaal').value),m=TG.maal;if(!v||v<=0||!m)return;const l=Math.hypot(m[0][0]-m[1][0],m[0][1]-m[1][1]),q=v/l;if(l<.01)return;U.x=m[0][0]+(U.x-m[0][0])*q;U.z=m[0][1]+(U.z-m[0][1])*q;U.s*=q;U.maal=0;TG.maalSlut();vaerk('vaelg');TG.fit();}
@@ -233,11 +240,13 @@ $('body').addEventListener('click',async e=>{const b=e.target.closest('button');
 async function side(U){const g=U.s,m=U.maal;try{const r=await pdfSide(U.pdf,U.n,m||100);U.b=r.b;U.s=m?r.s:g*(U.pz||r.pz)/r.pz;U.pz=r.pz;}catch(e){msg=t().fejl.tegn;}panel();TG.ask();}
 function ind(v){nyForm=false;fri=true;S.f=clamp(S.f,0,PROJ.et.length-1);TG.tool(v||'vaelg');genbyg();layout();bar();panel();size();planTil();TG.fit();view(.01);}
 /* tegning under: billede, PDF eller DXF */
-async function laegUnder(f){const n=f.name.toLowerCase();let u;msg=t().venter;if(S.tab==='tegn')panel();try{if(/\.pdf$/.test(n)||f.type==='application/pdf'){const d=await pdf(f),r=await pdfSide(d,1,100);u={pdf:d,n:1,maal:100,b:r.b,s:r.s,pz:r.pz};}else if(/\.dxf$/.test(n)){const r=dxf(await f.text());if(!r)throw 0;u=r;}else u=await billede(f);}catch(e){console.warn(e);msg='';return fejlVis('tegn');}
+async function laegUnder(f){if(S.tab!=='tegn'&&!await maa())return;const n=f.name.toLowerCase();let u;msg=t().venter;if(S.tab==='tegn')panel();try{if(/\.pdf$/.test(n)||f.type==='application/pdf'){const d=await pdf(f),r=await pdfSide(d,1,100);u={pdf:d,n:1,maal:100,b:r.b,s:r.s,pz:r.pz};}else if(/\.dxf$/.test(n)){const r=dxf(await f.text());if(!r)throw 0;u=r;}else u=await billede(f);}catch(e){console.warn(e);msg='';return fejlVis('tegn');}
  msg='';if(!PROJ||!(S.tab==='tegn')){tilNyt(true);}if(nyForm){PROJ=nyt();hist=[JSON.stringify(PROJ)];hp=0;nyForm=false;}UND[S.f]={x:0,z:0,r:0,a:.6,...u};if(vt==='3d')vt='begge';ind('vaelg');}
 function fejlVis(k){if(S.tab==='tegn'){msg=t().fejl[k];panel();}else{fejl=k;S.tab==='byg'?panel():tab('byg');}}
-async function aabnProj(f){let o,q;try{o=JSON.parse(await f.text());q=laes(o);}catch(e){}if(!q)return fejlVis('proj');const base=TYPER[o.base]?o.base:'nyt';S.fil='';S.type=base;BASE=null;if(base!=='nyt'){BASE=hus(base);BCL=clashes(BASE);if(q.et.length!==BASE.st.length)return fejlVis('proj');q.skjul=(Array.isArray(o.skjul)?o.skjul:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<BASE.el.length);}
- PROJ=q;hist=[JSON.stringify(q)];hp=0;UND=[];if(Array.isArray(o.und))await Promise.all(o.und.slice(0,60).map(async(u,i)=>{if(!u||typeof u.j!=='string'||!/^data:image\/jpeg;base64,/.test(u.j)||![u.x,u.z,u.r,u.s,u.a].every(Number.isFinite))return;try{const r=await billede(await(await fetch(u.j)).blob());UND[i]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,b:r.b};}catch(e){}}));gemLok();S.f=0;nyForm=false;if(S.tab==='tegn'){ind();}else{load(byg1(),[],true);koll=false;tab('tegn');}lang(L);TG.fit();}
+async function aabnProj(f){let o,q;try{o=JSON.parse(await f.text());q=laes(o);}catch(e){}if(!q)return fejlVis('proj');const base=TYPER[o.base]?o.base:'nyt';if(!await maa())return;
+ {let g=null;try{g=laes(JSON.parse(localStorage.getItem('wasla-byg-'+base)));}catch(e){}if(g&&!tom(g)&&JSON.stringify(g.et)!==JSON.stringify(q.et)&&!await spoerg('erstat'))return;}
+ S.fil='';S.type=base;BASE=null;if(base!=='nyt'){BASE=hus(base);BCL=clashes(BASE);if(q.et.length!==BASE.st.length)return fejlVis('proj');q.skjul=(Array.isArray(o.skjul)?o.skjul:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<BASE.el.length);}
+ PROJ=q;hist=[JSON.stringify(q)];hp=0;UND=[];if(Array.isArray(o.und))await Promise.all(o.und.slice(0,60).map(async(u,i)=>{if(!u||typeof u.j!=='string'||!/^data:image\/jpeg;base64,/.test(u.j)||![u.x,u.z,u.r,u.s,u.a].every(Number.isFinite))return;try{const r=await billede(await(await fetch(u.j)).blob());UND[i]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,b:r.b,gemt:1};}catch(e){}}));gemLok();S.f=0;nyForm=false;if(S.tab==='tegn'){ind();}else{load(byg1(),[],true);koll=false;tab('tegn');}lang(L);TG.fit();}
 /* skift til egen bygning */
 function tilNyt(tavs){stop();fri=true;S.type='nyt';S.fil='';BASE=null;UND=[];S.f=0;const g=hentGemt();PROJ=g||nyt();hist=[JSON.stringify(PROJ)];hp=0;nyForm=!g;koll=false;TG.tool('vaelg');load(byg1(),[],true);if(S.tab==='tegn'){if(!tavs)ind2();}else tab('tegn');}
 function ind2(){faner();layout();bar();panel();size();show();planTil();TG.fit();view(.01);}
@@ -251,10 +260,10 @@ function eks(k){S.type=k;S.fil='';fejl='';BASE=hus(k);BCL=clashes(BASE);UND=[];b
 /* adressen følger med, så siden kan deles og genindlæses */
 function adr(){if(Q.has('stil'))return;try{history.replaceState(null,'','#'+(S.tab==='byg'||S.fil?'fil=1':egen()?'nyt=1&v='+S.tab:'b='+S.type+'&v='+S.tab)+'&l='+L);}catch(e){}}
 function start(){if(!still&&S.tab==='tid'&&!Q.has('stil')){S.uge=0;S.spil=true;U.tid();show();}}
-function vaelg(k){if(k==='taarn'){location.href=$('vb').dataset.taarn+'#v='+(S.tab==='tid'||S.tab==='byg'?'byg':S.tab)+'&l='+L;return;}if(k==='fil')return tab('byg');if(k==='nyt')return tilNyt();stop();if(S.tab==='tegn')S.tab='tid';if(S.tab==='byg'){eks(k);tab('tid');}else{eks(k);document.body.dataset.v=S.tab;faner();layout();size();panel();}start();}
+async function vaelg(k){if(k!=='fil'&&!await maa()){$('vb').value=$('vb').dataset.nu;return;}if(k==='taarn'){frit=true;location.href=$('vb').dataset.taarn+'#v='+(S.tab==='tid'||S.tab==='byg'?'byg':S.tab)+'&l='+L;return;}if(k==='fil')return tab('byg');if(k==='nyt')return tilNyt();stop();if(S.tab==='tegn')S.tab='tid';if(S.tab==='byg'){eks(k);tab('tid');}else{eks(k);document.body.dataset.v=S.tab;faner();layout();size();panel();}start();}
 skift($('vb'),vaelg);$('egen').onclick=()=>tab('byg');
 function stop(){if(!job)return;job.w.terminate();job=null;panel();}
-async function aabn(f){if(!f)return;const n=f.name.toLowerCase();if(/\.(dwg|rvt|pln|skp)$/.test(n))return fejlVis(/dwg$/.test(n)?'dwg':'type');if(/\.(pdf|dxf|png|jpe?g|webp|gif|bmp|heic|avif)$/.test(n)||/^image\/|^application\/pdf$/.test(f.type))return laegUnder(f);if(/\.json$/.test(n))return aabnProj(f);stop();fejl='';if(S.tab!=='byg')tab('byg');if(f.size>(coarse?120:400)*1e6){fejl='stor';return panel();}
+async function aabn(f){if(!f)return;const n=f.name.toLowerCase();if(/\.(dwg|rvt|pln|skp)$/.test(n))return fejlVis(/dwg$/.test(n)?'dwg':'type');if(/\.(pdf|dxf|png|jpe?g|webp|gif|bmp|heic|avif)$/.test(n)||/^image\/|^application\/pdf$/.test(f.type))return laegUnder(f);if(/\.json$/.test(n))return aabnProj(f);if(!await maa())return;stop();fejl='';if(S.tab!=='byg')tab('byg');if(f.size>(coarse?120:400)*1e6){fejl='stor';return panel();}
  const w=new Worker(new URL('./byggeri-ifc.js?v=2',import.meta.url),{type:'module'}),j=job={w,navn:f.name,k:0,f:0};panel();
  const slut=k=>{if(job!==j)return;w.terminate();job=null;fejl=k;panel();};
  w.onerror=()=>slut('laes');w.onmessage=e=>{if(job!==j)return;const d=e.data;if(d.k==='trin'){j.k=d.v[0];j.f=d.v[1];prog();}else if(d.k==='fejl')slut(d.v);else if(d.k==='klar'){w.terminate();job=null;S.fil=f.name.replace(/\.ifc$/i,'');idle=false;PROJ=null;UND=[];bk='';BASE=d.M;BCL=d.CL;koll=true;nyForm=false;try{load(d.M,d.CL);tab('lag');}catch(x){console.error(x);S.fil='';fejl='stor';eksRet();}}};

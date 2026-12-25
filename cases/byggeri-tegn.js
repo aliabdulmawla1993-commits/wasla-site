@@ -1,6 +1,6 @@
 /* Tegnebordet: brugeren tegner vægge, døre, trapper, møbler og ledninger på planen med mus eller finger.
    o: {pad(),rul(),dirty(live),valgt(),sig(kode),T()} – siden selv står for paneler og 3D */
-import {til,paaVaeg,laengde,stribe,kasse,drej,indeni,rum,omrids,skub,MOEB,LED,LOEB,TRIN,DAEK} from './byggeri-egen.js?v=1';
+import {til,paaVaeg,laengde,stribe,kasse,drej,indeni,rum,omrids,skub,MOEB,LED,LOEB,TRIN,DAEK} from './byggeri-egen.js?v=2';
 const SF={vand:'#2277d8',vent:'#35b6a4',el:'#f0a51e',spr:'#e2352b'},R1=x=>Math.round(x*1000)/1000,INK='#1c2226',GUL='#ffd21f';
 export function Tegner(cv,o){const g=cv.getContext('2d');let P=null,f=0,k=40,ox=0,oy=0,on=false,q=0,bund=null,H=2.78,tool='vaelg',sel=null,A=null,mus=null,drag=null,hint=null,skjul=null,maal=null,akse=null;const opt={tr:'vent',m:'seng',rumY:1,lod:false},pts=new Map();let mv=0,pd=0,dn=null,touch=false,mel=null;
  const el=()=>(P.et[f]||P.et[P.et.length-1]).el,find=i=>el().find(e=>e.i===i),W=p=>[p[0]*k+ox,p[1]*k+oy],I=(x,y)=>[(x-ox)/k,(y-oy)/k],ask=()=>{if(!q&&on)q=requestAnimationFrame(()=>{q=0;draw();});};
