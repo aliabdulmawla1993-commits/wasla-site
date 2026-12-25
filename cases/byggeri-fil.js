@@ -50,7 +50,9 @@ const S={tab:'byg',type:'kontor',fil:'',lay:{},f:0,vis:0,cut:1,cv:{1:.5,2:.5,3:.
 const sName=i=>{const s=M.st[i];return s.f!==undefined?t().etg(s.f):s.n||t().unavn(i);},eName=e=>t().navne[e.nm]||e.nm||e.cls.replace(/^Ifc/,'').replace(/([a-z])([A-Z])/g,'$1 $2');
 const mName=()=>S.fil||(egen()?PROJ&&PROJ.navn||t().mit:t().typer[S.type]+(kopiRet()?' '+t().rettet:''));
 
-function load(m,cl,bliv){for(const g of[grp,hi]){g.children.slice().forEach(o=>{o.geometry.dispose();g.remove(o);});}M=m;CL=cl;AM=amounts(M);sel=pick=-1;if(!bliv){S.f=0;KEYS.forEach(k=>S.lay[k]=k!=='jord');}
+/* åbnede filer har ofte fundament nederst: start på den første etage med rigtige vægge */
+function foerste(m){const n=m.st.map(()=>0);for(const e of m.el)if(/Wall|Door|Window/.test(e.cls)&&n[e.st]!==undefined)n[e.st]++;const x=Math.max(...n,0);return x?n.findIndex(v=>v>=x*.4):0;}
+function load(m,cl,bliv){for(const g of[grp,hi]){g.children.slice().forEach(o=>{o.geometry.dispose();g.remove(o);});}M=m;CL=cl;AM=amounts(M);sel=pick=-1;if(!bliv){S.f=foerste(m);KEYS.forEach(k=>S.lay[k]=k!=='jord');}
  /* fælles punkter og farver, ét indeks pr. etage og lag */
  const pos=new THREE.BufferAttribute(M.pos,3),col=new Uint8Array(M.pos.length),tc=new THREE.Color(),G=new Map();
  for(const p of M.part){const e=M.el[p.e];if(ror_(e))tc.set(FARVE[e.tr]);else tc.setRGB(p.c[0],p.c[1],p.c[2],THREE.SRGBColorSpace);const r=tc.r*255,g=tc.g*255,b=tc.b*255;for(let i=p.i0;i<p.i1;i++){const o=M.idx[i]*3;col[o]=r;col[o+1]=g;col[o+2]=b;}
@@ -253,7 +255,7 @@ function vaelg(k){if(k==='taarn'){location.href=$('vb').dataset.taarn+'#v='+(S.t
 skift($('vb'),vaelg);$('egen').onclick=()=>tab('byg');
 function stop(){if(!job)return;job.w.terminate();job=null;panel();}
 async function aabn(f){if(!f)return;const n=f.name.toLowerCase();if(/\.(dwg|rvt|pln|skp)$/.test(n))return fejlVis(/dwg$/.test(n)?'dwg':'type');if(/\.(pdf|dxf|png|jpe?g|webp|gif|bmp|heic|avif)$/.test(n)||/^image\/|^application\/pdf$/.test(f.type))return laegUnder(f);if(/\.json$/.test(n))return aabnProj(f);stop();fejl='';if(S.tab!=='byg')tab('byg');if(f.size>(coarse?120:400)*1e6){fejl='stor';return panel();}
- const w=new Worker(new URL('./byggeri-ifc.js?v=1',import.meta.url),{type:'module'}),j=job={w,navn:f.name,k:0,f:0};panel();
+ const w=new Worker(new URL('./byggeri-ifc.js?v=2',import.meta.url),{type:'module'}),j=job={w,navn:f.name,k:0,f:0};panel();
  const slut=k=>{if(job!==j)return;w.terminate();job=null;fejl=k;panel();};
  w.onerror=()=>slut('laes');w.onmessage=e=>{if(job!==j)return;const d=e.data;if(d.k==='trin'){j.k=d.v[0];j.f=d.v[1];prog();}else if(d.k==='fejl')slut(d.v);else if(d.k==='klar'){w.terminate();job=null;S.fil=f.name.replace(/\.ifc$/i,'');idle=false;PROJ=null;UND=[];bk='';BASE=d.M;BCL=d.CL;koll=true;nyForm=false;try{load(d.M,d.CL);tab('lag');}catch(x){console.error(x);S.fil='';fejl='stor';eksRet();}}};
  try{const b=await f.arrayBuffer();if(job===j)w.postMessage({buf:b},[b]);}catch(e){slut('stor');}}

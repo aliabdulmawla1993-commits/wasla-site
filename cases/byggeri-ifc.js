@@ -15,11 +15,12 @@ function trade(cls,pre,txt){
  if(/^IfcWall/.test(cls)&&pre==='PARTITIONING')return'ind';
  if(/^Ifc(Slab|Wall|Column|Beam|Footing|Pile|Stair|Ramp|Member|Plate|Roof|Reinf|Tendon|Chimney|DeepFoundation|Bearing)/.test(cls))return'bet';
  return'andet';}
+const FARV=[[/tree|træ(er)?\b|plant|shrub|hedge/i,[.45,.56,.38]],[/^IfcSite|Geographic|topo/i,[.6,.66,.48]],[/^IfcWindow|glaz|glas/i,[.55,.74,.82],.45],[/^IfcDoor/,[.62,.45,.3]],[/^IfcPlate/,[.55,.74,.82],.45],[/^Ifc(Member|Railing)/,[.36,.39,.42]],[/^Ifc(Roof)|roof|tag/i,[.44,.42,.41]],[/^Ifc(Slab|Footing|Pile|Stair|Ramp)/,[.7,.69,.66]],[/^Ifc(Column|Beam)/,[.6,.58,.54]],[/^IfcWall/,[.86,.82,.75]],[/^IfcFurni/,[.74,.58,.42]],[/^IfcCovering/,[.9,.89,.86]]];
 const val=x=>x==null?'':typeof x==='object'?String(x.value??''):String(x);
 
 onmessage=async ev=>{try{const{buf}=ev.data,head=new TextDecoder().decode(new Uint8Array(buf,0,Math.min(buf.byteLength,400)));if(!/ISO-10303-21/.test(head))return say('fejl','type');
  say('trin',[0,0]);const{IfcAPI}=await import('/lib/ifc81.js?v=1');const api=new IfcAPI();await api.Init(p=>p.endsWith('.wasm')?'/lib/ifc81.wasm?v=1':p,true);try{api.SetLogLevel(6);}catch(e){}
- say('trin',[1,0]);const m=api.OpenModel(new Uint8Array(buf),{COORDINATE_TO_ORIGIN:false,CIRCLE_SEGMENTS:10});if(m<0)return say('fejl','type');
+ say('trin',[1,0]);const m=api.OpenModel(new Uint8Array(buf),{COORDINATE_TO_ORIGIN:false,CIRCLE_SEGMENTS:10});if(m<0)return say('fejl','tom');
  const code=n=>api.GetTypeCodeFromName?api.GetTypeCodeFromName(n):0,ids=n=>{const c=code(n);if(!c)return[];try{const v=api.GetLineIDsWithType(m,c,true),o=[];for(let i=0;i<v.size();i++)o.push(v.get(i));return o;}catch(e){return[];}};
  const line=id=>{try{return api.GetLine(m,id);}catch(e){return null;}},ref=x=>x==null?0:typeof x==='object'?(x.value??x.expressID??0):x;
  /* hvem hører til hvad */
@@ -47,6 +48,9 @@ onmessage=async ev=>{try{const{buf}=ev.data,head=new TextDecoder().decode(new Ui
   e.i1=nx;if(e.i1>e.i0)el.push(e);});
  let navn='';for(const k of['IFCBUILDING','IFCPROJECT']){const i=ids(k)[0];if(i&&!navn){const l=line(i)||{};navn=val(l.LongName)||val(l.Name);}}
  api.CloseModel(m);if(!el.length)return say('fejl','tom');
+ /* filer uden farver bliver ellers helt hvide: giv delene rolige farver efter slags */
+ {const n=new Map(),kf=p=>p.c.map(v=>v.toFixed(2)).join();for(const p of part)n.set(kf(p),(n.get(kf(p))||0)+p.i1-p.i0);const[k,v]=[...n].sort((x,y)=>y[1]-x[1])[0];
+  if(v>nx*.9&&Math.min(...k.split(',').map(Number))>.7)for(const p of part)if(kf(p)===k){const e=el[p.e],f=FARV.find(f=>f[0].test(e.cls+' '+e.nm));if(f){p.c=f[1];if(f[2])p.a=f[2];}}}
  const pos=new Float32Array(np*3),idx=new Uint32Array(nx);let o=0;for(const w of P){pos.set(w,o);o+=w.length;}o=0;for(const w of X){idx.set(w,o);o+=w.length;}P.length=X.length=0;
  const M=finish({name:navn,st:[],el,part,pos,idx});
  /* midten af bygningen i nul; terræn tæller ikke med */
