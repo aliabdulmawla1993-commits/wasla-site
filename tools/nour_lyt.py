@@ -9,3 +9,4 @@ for x in json.load(open(D+'tekster.json')):
     ud.append((difflib.SequenceMatcher(None,n(x['text']),n(h),autojunk=False).ratio(),x['id'],round(i.duration,1),x['text'],h))
 ud.sort();print('snit',sum(u[0] for u in ud)/len(ud))
 for u in ud[:45]:print(f'{u[0]:.2f} {u[1]} {u[2]}s\n   T: {u[3]}\n   H: {u[4]}')
+# v2
