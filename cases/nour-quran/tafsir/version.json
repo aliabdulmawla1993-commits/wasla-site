@@ -1,0 +1,38 @@
+{
+ "ar": {
+  "key": "arabic_mokhtasar",
+  "version": [
+   "1.0.0"
+  ],
+  "alle": [
+   "1.0.0"
+  ]
+ },
+ "tr": {
+  "key": "turkish_mokhtasar",
+  "version": [
+   "1.1.0"
+  ],
+  "alle": [
+   "1.1.0"
+  ]
+ },
+ "fa": {
+  "key": "persian_mokhtasar",
+  "version": [
+   "1.0.0"
+  ],
+  "alle": [
+   "1.0.0"
+  ]
+ },
+ "ku": {
+  "key": "kurdish_mokhtasar",
+  "version": [
+   "1.0.0"
+  ],
+  "alle": [
+   "1.0.0"
+  ]
+ }
+}
