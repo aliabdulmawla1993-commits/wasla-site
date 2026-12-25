@@ -1,0 +1,18 @@
+name: Nour lyt
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['tools/nour_lyt.py']
+jobs:
+  lyt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {sprog: [en, ar, ur, fa, tr]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper
+      - run: python -u tools/nour_lyt.py ${{ matrix.sprog }}
