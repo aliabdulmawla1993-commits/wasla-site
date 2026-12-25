@@ -74,13 +74,31 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
 .vb{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:700}.vb select{flex:1;min-width:0;min-height:46px;font:inherit;font-weight:700;font-size:17px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 40px 0 13px;cursor:pointer;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c2226' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/19px}.vb select:hover{border-color:var(--ink)}.vb select:focus-visible{outline:3px solid #1b5fd1;outline-offset:2px}[dir=rtl] .vb select{padding:0 13px 0 40px;background-position:left 11px center}
 @media(max-width:820px){.vb{padding:8px 14px}.vb select{min-height:44px;font-size:16px}}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0 0 10px}.pb .hd h2{margin:0}.hd button{flex:none;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0;margin:-6px 0}[data-v=byg] .hd button{display:none}
+.to{display:flex;gap:14px;flex:none}[data-v=byg] .hd .to,[data-v=byg] #tabs,.egen #selv,[data-v=tegn] .hd .to{display:none}
+#ed{position:fixed;top:0;bottom:0;height:100%;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none}[data-v=tegn] .name h1{display:none}[data-v=tegn] .name{padding:12px 16px}[data-v=tegn] #hint{display:none}
+#bar{position:fixed;z-index:3;top:calc(18px + env(safe-area-inset-top));inset-inline-start:474px;display:flex;flex-wrap:wrap;gap:8px}#bar>div{display:flex;background:var(--paper);border-radius:8px;box-shadow:0 8px 26px rgba(28,34,38,.12);padding:3px}#bar button{min-width:42px;height:42px;border-radius:6px;font-weight:700;display:grid;place-items:center;padding:0 9px}#bar button:hover:not(:disabled){background:#eef0ee}#bar button:disabled{opacity:.3;cursor:default}#bar button[aria-pressed=true]{background:var(--ink);color:#fff}#bar span{align-self:center;font-weight:700;min-width:58px;text-align:center;white-space:nowrap}
+.sv{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tools button{min-height:58px;border-radius:7px;background:#f1f3f1;font-size:13px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:3px;line-height:1.1;padding:4px 2px}.tools button:hover{background:#e2e6e3}.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.fl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.fl .ind{display:flex;align-items:center;border:1px solid #b9c0bd;border-radius:6px;background:#fff}.fl .ind:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.fl input{width:100%;min-width:0;border:0;background:none;height:42px;padding:0 0 0 12px;font-weight:700;font-size:16px;color:var(--ink);outline:0}.fl em{font-style:normal;padding:0 10px 0 4px}[dir=rtl] .fl input{padding:0 12px 0 0}
+.knap{min-height:44px;border-radius:6px;background:#eef0ee;font-weight:700;padding:0 16px}.knap:hover{background:#e0e4e1}.knap.m{background:var(--ink);color:#fff}.knap.m:hover{background:#000}.del{color:var(--roed);font-weight:700}#pick .del{width:auto;font-size:15px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}.knap.del{background:#fbe9e5}
+.farv{display:flex;gap:8px;flex-wrap:wrap}.farv button{width:38px;height:38px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(28,34,38,.25)}.farv button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.op{display:grid;gap:14px}.sk{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}.lb{font-size:14px;color:var(--mute);margin:0 0 6px}.msg{color:var(--roed)!important}
+#panel{display:flex;flex-direction:column;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}#panel>*{flex:none}#panel>.pb{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
+@media(max-width:1180px) and (min-width:821px){#bar{top:80px}}
+@media(max-width:820px){#bar{inset-inline:10px;top:calc(70px + env(safe-area-inset-top));gap:6px}#bar button{height:42px;min-width:40px;padding:0 7px}#bar span{min-width:50px}.tools{display:flex;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.tools button{flex:0 0 66px;min-height:56px}#panel{max-height:64dvh}[data-v=tegn] #panel{max-height:47dvh}}
+.ft{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}.ft b,.ft span{display:block;line-height:1.3}.ft span{color:var(--mute);font-size:14px}
+.nyf #tabs{display:none}.sk.u{border:0;padding:0}.fl.nv{grid-template-columns:2fr 1fr}[data-v=tegn] .pb .hd h2{min-height:21px}
+@media(max-width:820px){[data-v=tegn].nyf #panel{max-height:62dvh}}
+.fl.to2{grid-template-columns:1fr 1fr}#bar{pointer-events:none}#bar>div{pointer-events:auto}@media(max-width:1440px) and (min-width:821px){[dir=rtl] #bar{top:80px}}
+@media(max-width:820px){[data-v=tegn] .name a{display:none}}
 </style>
 </head>
 <body>
 <canvas id="gl" role="img"></canvas>
 <canvas id="pl" role="img" hidden></canvas>
+<canvas id="ed" role="img" hidden></canvas>
 <div class="load" id="load">Byggeri i 3D</div>
-<input type="file" id="fil" accept=".ifc,application/x-step" hidden>
+<input type="file" id="fil" accept=".ifc,.json,.pdf,.dxf,.dwg,.png,.jpg,.jpeg,.webp,application/x-step,application/pdf,image/*" hidden>
 <div id="ui">
 <header class="top">
  <div class="name"><b><span id="mn">Byggeri i 3D</span> <a href="/#cases"><span data-t="by">Demo fra</span> Wasla</a></b><h1 id="h1">Se hele bygningen, før den bygges.</h1></div>
@@ -88,16 +106,17 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#d5d
   <button type="button" class="ic" id="home" title="Nulstil kameraet" aria-label="Nulstil kameraet"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
   <button type="button" class="ic" id="mb" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div id="menu" hidden><div class="seg" id="lang" role="group" aria-label="Sprog"><button type="button" data-i="da">Dansk</button><button type="button" data-i="en" lang="en">English</button><button type="button" data-i="ar" lang="ar">العربية</button></div>
-   <p data-t="demo"></p><a href="/cases/byggeri-3d.html" id="til" data-t="maage"></a><a class="cta" href="/#kontakt" data-t="cta"></a><a href="tel:+4560484470" data-t="call"></a><a href="/#cases" data-t="back"></a><p style="font-size:12px"><a href="/lib/ifc81-licens.txt" data-t="lib" style="color:inherit"></a></p></div></div>
+   <p data-t="demo"></p><a href="/cases/byggeri-3d.html" id="til" data-t="maage"></a><a class="cta" href="/#kontakt" data-t="cta"></a><a href="tel:+4560484470" data-t="call"></a><a href="/#cases" data-t="back"></a><p style="font-size:12px"><a href="/lib/ifc81-licens.txt" data-t="lib" style="color:inherit"></a> · <a href="/lib/pdf410-licens.txt" data-t="lib2" style="color:inherit"></a></p></div></div>
 </header>
-<section id="panel"><label class="vb"><span data-t="valg"></span><select id="vb" data-fil="/cases/byggeri-fil.html" data-taarn="/cases/byggeri-3d.html"></select></label><div id="tabs" role="tablist"></div><div class="pb"><div class="hd"><h2 id="ttl"></h2><button type="button" id="egen" data-t="egen"></button></div><div id="body" role="tabpanel"></div></div></section>
-<div id="pick" role="status" hidden><div class="grow"><b id="pn"></b><span id="ps"></span></div><button type="button" id="px">×</button></div>
+<section id="panel"><label class="vb"><span data-t="valg"></span><select id="vb" data-fil="/cases/byggeri-fil.html" data-taarn="/cases/byggeri-3d.html"></select></label><div id="tabs" role="tablist"></div><div class="pb"><div class="hd"><h2 id="ttl"></h2><span class="to"><button type="button" id="selv" data-t="selv"></button><button type="button" id="egen" data-t="egen"></button></span></div><div id="body" role="tabpanel"></div></div></section>
+<div id="bar" role="toolbar" hidden></div>
+<div id="pick" role="status" hidden><div class="grow"><b id="pn"></b><span id="ps"></span></div><button type="button" id="ps2" class="del" hidden></button><button type="button" id="px">×</button></div>
 <p id="hint" data-t="hint"></p>
 <div id="drop" data-t="slip" hidden></div>
 </div>
 <script src="/nogl.js?v=2"></script>
 <script src="/lib/tempo.js"></script>
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
-<script type="module" src="/cases/byggeri-fil.js?v=5"></script>
+<script type="module" src="/cases/byggeri-fil.js?v=6"></script>
 </body>
 </html>
