@@ -411,3 +411,6 @@
 [data-s] .dstock.in,[data-s] .dpr em.in{color:color-mix(in srgb,#2e9b63 52%,var(--tx))}[data-s] .low{color:color-mix(in srgb,#c7821a 50%,var(--tx))}[data-s] .out{color:color-mix(in srgb,#c24a3a 55%,var(--tx))}
 [data-s] .dsteps span:not(.on){color:color-mix(in srgb,var(--tx) 88%,transparent)}
 [data-s=taco]{--mut:#d8d4bf}[data-s=julelatte]{--mut:#ffe3d6}
+
+/* plads til ringen over Å i store bogstaver */
+.t-poster h1,.t-poster .uh h1,[data-s=bil] h1,[data-s=sneaker] h1{line-height:1.06}
