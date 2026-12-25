@@ -34,3 +34,32 @@ elefanten:{h:'Den store elefant ville ikke gå! Hvorfor mon?',q:'Hvem kastede sm
 'hadith-4':{h:'Stop! Før du trykker send, så hør den her.',o:['خَيْر','khayr','noget godt']},
 'hadith-5':{h:'Kan man være stærk og mild på samme tid?',o:['رِفْق','rifq','mildhed']}
 };
+/* Spørgsmål og svar til at snakke om. Alt svares der på i selve historien. */
+export const SNAK={
+"adam":[["Hvorfor ville Iblis ikke bøje sig for Adam (AS)?","Han var stolt og syntes, at han var bedre end Adam (AS)."],["Hvad kan vi lære, når vi selv laver en fejl?","At vi skal sige undskyld, bede Allah om tilgivelse og prøve igen."]],
+"tre":[["Hvilke tre profeter handler historien om?","Idris (AS), Al-Yasa' (AS) og Dhul-Kifl (AS)."],["Skal man være kendt for at være et godt menneske?","Nej. Allah kender alt det gode, vi gør, også når ingen andre ser det."]],
+"nuh":[["Hvem kom med om bord på båden?","Nuh (AS), de troende og et par af hver slags dyr."],["Hvor lagde båden til?","På bjerget al-Judi."]],
+"hud":[["Hvad troede folket 'Ad om sig selv?","At de var så stærke, at ingen kunne slå dem."],["Hvorfor var Hud (AS) ikke bange?","Fordi han stolede på Allah."]],
+"salih":[["Hvordan skulle folket og kamelen dele vandet?","De skulle have hver sin dag ved vandet."],["Hvad kan vi lære af historien?","At vi skal passe godt på dyr og holde vores løfter."]],
+"ibrahim-stjerner":[["Hvem tilbad Ibrahim (AS)?","Kun Allah, som har skabt himlene og jorden."],["Hvorfor kan en stjerne ikke være Gud?","Fordi den er skabt og forsvinder igen. Allah forsvinder aldrig."]],
+"ibrahim-ild":[["Hvorfor lod Ibrahim (AS) den største statue stå?","For at vise folk, at statuer hverken kan tale eller hjælpe."],["Hvem passede på Ibrahim (AS) i ilden?","Allah. Han gjorde ilden kølig og fredfyldt."]],
+"lut":[["Hvad sagde englene, at Lut (AS) skulle gøre?","Han skulle tage sin familie med ud af byen om natten og ikke se sig tilbage."],["Hvornår kræver det mod at gøre det rigtige?","Når alle andre gør noget forkert, og man selv siger nej."]],
+"ismail":[["Mellem hvilke to bakker løb Hajar?","Safa og Marwa."],["Hvem byggede Kaaba sammen?","Ibrahim (AS) og hans søn Ismail (AS)."]],
+"ishaq-yaqub":[["Hvorfor blev Sarah så overrasket?","Hun var gammel og skulle alligevel have en søn."],["Hvad spurgte Yaqub (AS) sine sønner om?","Hvem de ville tilbede efter ham. De svarede: Én Gud."]],
+"yusuf":[["Hvad gjorde Yusuf (AS), da han mødte sine brødre igen?","Han tilgav dem."],["Hvilken særlig evne gav Allah Yusuf (AS)?","Han kunne forklare drømme."]],
+"ayyub":[["Hvad gjorde Ayyub (AS), da han havde det svært?","Han var tålmodig og bad til Allah."],["Hvad gav Allah ham til sidst?","Han blev rask og fik sin familie og endnu mere tilbage."]],
+"shuayb":[["Hvordan snød købmændene?","De vejede for lidt, men tog fuld pris."],["Hvorfor er det vigtigt at være ærlig, når ingen ser det?","Fordi Allah altid ser det, og fordi andre kan stole på os."]],
+"musa-kurv":[["Hvor endte kurven?","Ved Faraos palads."],["Hvilket løfte gav Allah Musas (AS) mor?","At hun ville få sin søn tilbage. Og Allah holdt sit løfte."]],
+"musa-farao":[["Hvem fik Musa (AS) med som hjælper?","Sin bror Harun (AS)."],["Hvorfor troede tryllekunstnerne på Allah?","De kunne se, at det ikke var trylleri, men et tegn fra Allah."]],
+"musa-hav":[["Hvad sagde Musa (AS), da folket blev bange?","At hans Herre var med ham og ville vise ham vejen."],["Hvordan kom de over havet?","Allah delte havet, så der blev en tør vej."]],
+"dawud":[["Hvem besejrede kæmpen Jalut?","Dawud (AS), med Allahs hjælp."],["Hvad hedder bogen, som Allah gav Dawud (AS)?","Zabur."]],
+"sulayman":[["Hvad råbte den lille myre?","At de andre myrer skulle gå ind i deres huller, så ingen trådte på dem."],["Hvad fortalte fuglen Hudhud om?","En dronning i landet Saba, som tilbad solen."]],
+"ilyas":[["Hvad hed afguden, som folket tilbad?","Ba'l."],["Hvem kan skabe og hjælpe?","Kun Allah."]],
+"yunus":[["Hvorfor gik Yunus (AS) sin vej?","Han blev ked af det, fordi hans folk ikke ville lytte."],["Hvad lod Allah vokse for at give Yunus (AS) skygge?","En plante."]],
+"zakariya":[["Hvad bad Zakariya (AS) Allah om?","Et godt barn."],["Hvilket tegn fik Zakariya (AS)?","Han kunne ikke tale i tre dage."]],
+"isa":[["Hvad sagde baby Isa (AS) fra vuggen?","At han var Allahs tjener, og at Allah havde gjort ham til profet."],["Hvem hjalp Maryam, da hun var alene?","Allah. Han gav hende dadler og vand."]],
+"muhammad":[["Hvad betyder al-Amin?","Den pålidelige."],["Hvem rejste med Profeten ﷺ til Madinah?","Hans ven Abu Bakr."]],
+"hulen":[["Hvorfor flygtede de unge?","Kongen ville tvinge dem til at tilbede andre end Allah."],["Hvem lå ved indgangen til hulen?","Deres hund."]],
+"luqman":[["Hvem skal man være god mod, siger Luqman?","Sin mor og far."],["Hvor små ting kan Allah se?","Selv et lille sennepsfrø i en klippe."]],
+"elefanten":[["Hvad ville kong Abraha?","Han ville ødelægge Kaaba."],["Hvem beskyttede Kaaba?","Allah."]]
+};
