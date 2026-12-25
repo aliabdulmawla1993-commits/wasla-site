@@ -126,7 +126,7 @@ body.viewing .bub{display:none}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Butik – gå rundt i en 3D-tøjbutik", "description": "Gå rundt i butikken på nettet: ægte 3D-tøj og sko, kig tæt på, se pris og læg i kurven. En demo til tøj- og skobutikker fra Wasla.", "url": "https://wasla.dk/cases/butik-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Butik", "item": "https://wasla.dk/cases/butik-3d.html"}]}]</script>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=5"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=5"></script><script src="/lib/skarp.js?v=1"></script>
 </head>
 <body>
 <div class="strm" id="strm" role="status">Hænger varer op …</div>
@@ -247,7 +247,7 @@ $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]}${/^(25711a|434
 /* ---------- renderer ---------- */
 let R;
 try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
-const PRMAX=Math.min(devicePixelRatio||1,coarse?1.1:1.35);let PR=PRMAX;R.setPixelRatio(PR);
+const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e0c0a);
@@ -572,18 +572,19 @@ function nearTick(){let best=null,bd=2.7;if(!viewing&&!down&&!$('card').classLis
   nearB.style.left=x+'px';nearB.style.top=y+'px';nearB.classList.add('on');}
 
 /* ---------- loop ---------- */
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?72:62;cam.updateProjectionMatrix();vCam.aspect=w/h;vCam.fov=w/h<.8?45:35;vCam.updateProjectionMatrix();}
+let nyt=false; /* ny størrelse tømmer lærredet: tegn altid med det samme, ellers blinker det sort */
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?72:62;cam.updateProjectionMatrix();vCam.aspect=w/h;vCam.fov=w/h<.8?45:35;vCam.updateProjectionMatrix();nyt=true;}
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 function frame(){
   if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
   /* står kunden stille, tegnes hvert andet billede – det sparer strøm og varme */
   const rolig=!viewing&&!down&&!intro&&!target&&turnTo==null&&vel.lengthSq()===0&&joyV.lengthSq()===0&&!Object.values(keys).some(Boolean)&&performance.now()-lastIn>400;
-  if(rolig){pWait=Math.max(pWait,.3);if((rc2=!rc2))return;}
+  if(rolig&&!nyt&&(rc2=!rc2))return;
   const dt=Math.min(clock.getDelta(),.1);
-  if(viewing){pWait=.5;const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0)return;if(vk!==vKeyL){vKeyL=vk;vHold=40;}vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
+  if(viewing){const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0&&!nyt)return;nyt=false;if(vk!==vKeyL){vKeyL=vk;vHold=40;}vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
-  move(dt);if(!lowQ)dustTick(clock.elapsedTime);nearTick();staffTick(dt);perfTick(dt);if((fc++&1)===0)drawMap();R.render(scene,cam);
+  move(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
 }
 let fc=0,rc2=false;
 
@@ -619,12 +620,8 @@ function staffTick(dt){if(!staff)return;mixer.update(still?0:dt);
   if(bubOn){bubv.set(STAFF.x,2.0,STAFF.z).project(cam);const vis=bubv.z<1&&Math.abs(bubv.x)<1.1&&Math.abs(bubv.y)<1.1&&!$('card').classList.contains('on');
     bub.style.display=vis?'':'none';if(vis){bub.style.left=((bubv.x+1)/2*innerWidth)+'px';bub.style.top=((1-bubv.y)/2*innerHeight)+'px';}}
 }
-/* ---------- tilpas kvaliteten til enheden ---------- */
-let lowQ=false,liteL=false,pAcc=0,pN=0,pWait=.8;
-function liteLights(){if(liteL)return;liteL=true;const off=[];scene.traverse(o=>{if((o.isSpotLight&&!o.castShadow)||o.isPointLight)off.push(o)});off.forEach(l=>l.visible=false);scene.traverse(o=>{if(o.isSpotLight&&o.castShadow)o.intensity*=1.35;if(o.isHemisphereLight)o.intensity*=2.2});}
-function perfTick(dt){if(pWait>0){pWait-=dt;return;}pAcc+=dt;pN++;if(pN<25)return;const ms=pAcc/pN*1000;pAcc=0;pN=0;
-  if(ms>20){if(PR>.7){PR=Math.max(.6,+(PR-.2).toFixed(2));R.setPixelRatio(PR);resize();}if(PR<=1)lowQ=true;if(PR<=.8||ms>40)liteLights();pWait=.5;}
-  else if(ms<13&&PR<PRMAX){PR=Math.min(PRMAX,+(PR+.25).toFixed(2));R.setPixelRatio(PR);resize();pWait=2;}}
+/* ---------- tilpas skarpheden til enheden (lamperne røres aldrig) ---------- */
+const skarp=waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>!!window.BUTIK_ALL,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
 window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++){move(1/60);}},_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
 
 /* ---------- Jeres varer: brand-demo (alt lokalt i browseren) ---------- */

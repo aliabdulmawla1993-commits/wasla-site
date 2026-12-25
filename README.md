@@ -150,6 +150,7 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 - Skabelonerne henter én CSS-fil (`skab.css`) og én JS-fil (`skab.js`). Ret i kildefilerne (`ro`, `th`, `deep`, `fx`, `fx3`, `fxamb`, `fxpx`, `mikro`), og kør derefter `npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Ellers ses ændringen ikke.
 - Skrifttyper ligger i `/fonts` og 3D-biblioteket i `/lib`. Brug ikke Google Fonts, cdnjs eller jsdelivr i skabeloner og cases.
 - `lib/tempo.js` sænker opløsningen, hvis en 3D-side hakker, og halverer tempoet, når kunden ikke rører noget.
+- `lib/skarp.js` styrer skarpheden i tøjbutikken, legetøjsbutikken og ferievillaen. Sluk aldrig lamper for at spare: det ændrer udseendet, mens kunden går rundt. Målingen starter først, når alt er hentet, og opløsningen sænkes kun, hvis det hjælper.
 - 3D-modeller: højst ca. 18.000 trekanter, farvebillede 1024 px, øvrige 512 px, meshopt-pakket. Tøjbutikken åbner, når rummet er klar, og henter varerne bagefter.
 
 ## Farver og egne temaer (23.12.2026)
