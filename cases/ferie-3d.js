@@ -64,8 +64,9 @@ VIL.forEach((v,i)=>{v.no=i+1;v.q=new THREE.Quaternion().setFromAxisAngle(V(0,1,0
 
 /* ---------- renderer ---------- */
 let R;
+function fejl3d(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/ferie-3d.webp',title:'Solvig – ferievilla i 3D',text:'Gæsten flyver ned over øen, går ind i villaen og ser udsigten, før der bookes.',links:[]});}
 try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}
-catch(e){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/ferie-3d.webp',title:'Solvig – ferievilla i 3D',text:'Gæsten flyver ned over øen, går ind i villaen og ser udsigten, før der bookes.',links:[]});throw e;}
+catch(e){fejl3d();throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.12,4000);
@@ -443,18 +444,19 @@ $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);for(const b 
  const st=n('s',0,5),m=n('m',0,2);if(st){p=pT=st;intro=1;auto=false;}if(m)setTimeout(()=>setMode(m),0);}
 
 /* ---------- løkke ---------- */
-function resize(){const w=innerWidth,h=innerHeight;R.setPixelRatio(PR);R.setSize(w,h,false);cam.aspect=w/h;
+let nyt=false;
+function resize(){nyt=true;const w=innerWidth,h=innerHeight;R.setPixelRatio(PR);R.setSize(w,h,false);cam.aspect=w/h;
  if(w>760)cam.setViewOffset(w,h,-Math.min(170,w*.065),0,w,h);else cam.setViewOffset(w,h,0,h*.1,w,h);cam.updateProjectionMatrix();}
 addEventListener('resize',resize);
 const tv=V();function pins(){if(pT>0&&p>.3)return;cam.updateMatrixWorld();const w=innerWidth,h=innerHeight;VIL.forEach((v,i)=>{tv.set(v.x,v.y+8,v.z).project(cam);PIN[i].style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;PIN[i].style.display=tv.z<1?'':'none';});}
-let last=0,acc=0,cnt=0,wait=1.5,T0=0;
-function perf(dt){if((wait-=dt)>0)return;acc+=dt;if(++cnt<30)return;const ms=acc/cnt*1000;acc=cnt=0;if(ms>24&&PR>.7){PR=Math.max(.7,PR-.2);resize();wait=.6;}else if(ms<12&&PR<PRMAX){PR=Math.min(PRMAX,PR+.15);resize();wait=3;}}
+let last=0,T0=0;
+const skarp=waslaSkarp(R,{max:PRMAX,min:.8,klar:()=>!!window.SOLVIG_OK,fejl:fejl3d,set:v=>{PR=v;resize();}});
 function step(dt,skip){if(!still)T0+=dt;U.uT.value=T0;M.pool.normalMap.offset.set(0,0);if(intro<1)intro=Math.min(1,intro+dt/5);if(auto&&pT===0)az+=dt*.022;tourStep(dt);if(mT<1){mT=Math.min(1,mT+dt/1.6);lerpMode(sm(0,1,mT));}camera(dt);life(dt);pins();if(!skip)R.render(scene,cam);}
 let halv=false,sidst=performance.now()+6000;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(k=>addEventListener(k,()=>{sidst=performance.now();},{passive:true}));
 function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return;}
  /* i ro: hvert andet billede. Alt bevæger sig stadig, men telefonen bliver ikke varm */
- if(n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1){wait=Math.max(wait,.3);if((halv=!halv))return;}
- const d=last?Math.min((n-last)/1000,.1):.016;last=n;perf(d);step(d);}
+ const rolig=n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1;if(rolig&&!nyt&&(halv=!halv))return;
+ const d=last?Math.min((n-last)/1000,.1):.016;last=n;skarp(d,!rolig);nyt=false;step(d);}
 pT0=0;await pause();applyLight();env();pT0=0;await pause();resize();lang();lights();reef();deep();shadowFor(true);
 window.SOLVIG={tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();reef();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,get p(){return p}};
 await waslaVarm(R,scene,cam,THREE);step(.016);$('load').classList.add('done');
