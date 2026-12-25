@@ -1,0 +1,27 @@
+name: Nour lyd (sprog)
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['cases/nour-lyd/*/tekster.json']
+permissions:
+  contents: write
+jobs:
+  lyd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix: {sprog: [en, ar, ur, fa, tr]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install edge-tts
+      - run: python -u tools/nour_lyd_sprog.py ${{ matrix.sprog }}
+      - run: |
+          git config user.name "Wasla"
+          git config user.email "waslakundeservice@gmail.com"
+          rm -f cases/nour-lyd/${{ matrix.sprog }}/*.tmp; git add cases/nour-lyd/${{ matrix.sprog }}
+          git diff --cached --quiet && exit 0
+          git commit -qm "Nour: oplæsning ${{ matrix.sprog }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && exit 0; sleep $((RANDOM % 15 + 5)); done; exit 1
