@@ -6,7 +6,7 @@ import {SVC,TR,clashes,amounts,loops,cutY} from './byggeri-regn.js?v=1';
 import {TYPER,byg as hus} from './byggeri-huse.js?v=1';
 import {bygninger,skift} from './byggeri-valg.js?v=2';
 import {nyt,tom,laes,bygEgen,tilItems,etager,laengde,kasseHus,autoLed,nyEtage,MOEB,FARVER} from './byggeri-egen.js?v=1';
-import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=1';
+import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=2';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=2';
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
