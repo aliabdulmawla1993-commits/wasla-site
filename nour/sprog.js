@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='10';
+var V='12';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -64,7 +64,7 @@ var TPL=[
  [/^(\d+) \/ (\d+) udenad$/,function(m){return '⭐ '+m[1]+'/'+m[2]}],
  [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
  [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],
- [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\), Asr efter Shafi'i\.$/,function(m){return m[1]+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°), Asr according to Shafi'i.",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°), ikindi Şafii'ye göre.",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°)، والعصر على المذهب الشافعي.',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)، عصر شافعی کے مطابق۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°)، عصر به مذهب شافعی.',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°), esr li gorî Şafiî."})[L]}]
+ [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\), Asr efter Shafi'i\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°), Asr according to Shafi'i.",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°), ikindi Şafii'ye göre.",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°)، والعصر على المذهب الشافعي.',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)، عصر شافعی کے مطابق۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°)، عصر به مذهب شافعی.',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°), esr li gorî Şafiî."})[L]}]
 ];
 function tr(s){if(L==='da'||s==null)return null;var k=K(s);if(!k)return null;
  var t=DICT.get(k);if(t)return t;
@@ -95,7 +95,11 @@ window.NOUR_SUBLANG=(function(){try{return localStorage.getItem(SUBK)||'auto'}ca
 window.NOUR_SUBT=function(text){var s=window.NOUR_SUBLANG;if(s==='off')return '';if(s==='auto'||s===L)return null;
  var i=REV.get(K(text));if(i==null)return null;var t=s==='da'?(window.NOUR_DA||[])[i]:(window.NOUR_SPROG[s]||[])[i];return t||null};
 window.NOUR_SUBRTL=function(){var s=window.NOUR_SUBLANG;return !!window.NOUR_RTL[s==='auto'?L:s]};
-function subMenu(btn){var f=btn.closest('#film');var old=f.querySelector('.fsm');if(old){old.remove();return}
+function taleMenu(btn){var f=btn.closest('#film'),T=window.NOUR_TALE;var old=f.querySelector('.fsm');if(old){var v=old.dataset.k;old.remove();if(v==='tale')return}
+ var m=document.createElement('div');m.className='fsm';m.dataset.k='tale';m.setAttribute('data-nt','');m.setAttribute('role','menu');
+ T.sprog.forEach(function(o){var b=document.createElement('button');b.textContent='🔊 '+o[1];if(window.NOUR_RTL[o[0]])b.dir='rtl';b.className=T.nu===o[0]?'on':'';b.onclick=function(e){e.stopPropagation();m.remove();if(T.nu!==o[0])T.vaelg(o[0])};m.appendChild(b)});
+ f.appendChild(m)}
+function subMenu(btn){var f=btn.closest('#film');var old=f.querySelector('.fsm');if(old){var v=old.dataset.k;old.remove();if(v!=='tale')return}
  var m=document.createElement('div');m.className='fsm';m.setAttribute('data-nt','');m.setAttribute('role','menu');
  var opts=[['auto',(L==='da'?'Dansk':LANGS.filter(function(x){return x[0]===L})[0][1])],['off',L==='da'?'Fra':(tr('Fra')||'Off')]].concat(LANGS.filter(function(x){return x[0]!==L}).map(function(x){return [x[0],x[1]]}));
  opts.forEach(function(o){var b=document.createElement('button');b.textContent=o[1];if(window.NOUR_RTL[o[0]])b.dir='rtl';b.className=window.NOUR_SUBLANG===o[0]?'on':'';
@@ -103,7 +107,7 @@ function subMenu(btn){var f=btn.closest('#film');var old=f.querySelector('.fsm')
    window.NOUR_SUBLANG=o[0];try{localStorage.setItem(SUBK,o[0])}catch(e){}m.remove();f.dispatchEvent(new Event('nour-sub'));btn.classList.toggle('off',o[0]==='off')}).catch(function(){m.remove()})};
   m.appendChild(b)});
  f.appendChild(m)}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#film .fsub');if(b){e.stopPropagation();subMenu(b);return}var m=document.querySelector('#film .fsm');if(m&&!e.target.closest('.fsm'))m.remove()},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#film .fsub');if(b){e.stopPropagation();(b.classList.contains('ftl')?taleMenu:subMenu)(b);return}var m=document.querySelector('#film .fsm');if(m&&!e.target.closest('.fsm'))m.remove()},true);
 if(L==='da'||!window.NOUR_SPROG[L])return;
 
 /* data i siden */
@@ -121,6 +125,7 @@ import('/nour/laer.js?v=5').then(function(m){Object.keys(m.L).forEach(function(k
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];
 if(typeof window.play==='function'){var P0=window.play;window.play=function(ids,parts,lang,cb){
  if(lang&&/^da/.test(lang)&&parts){if(!Array.isArray(ids))ids=parts.map(function(_,k){return parts.length>1?ids+'-'+k:ids});
+  if(window.NOUR_TALE.har(ids)&&ids.every(function(x){return HUM[x]}))return P0.call(this,ids,parts,lang,cb);
   parts=parts.map(function(t){return (tr(t)||t).replace(/\(AS\)/g,{en:'peace be upon him',tr:'aleyhisselam',ku:'silav lê be'}[L]||'')});
   var v=typeof bestVoice==='function'&&bestVoice(L);
   if(v){ids=ids.map(function(x){return 'L-'+x});lang=BCP}
