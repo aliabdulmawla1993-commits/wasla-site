@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='12';
+var V='13';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
