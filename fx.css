@@ -8,7 +8,7 @@ body:after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opac
 .top{transition:box-shadow .3s,background .3s}.top.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
 
 /* Kinetisk overskrift */
-.kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.kw{display:inline-block;overflow:hidden;vertical-align:top;padding:.24em 0 .08em;margin:-.24em 0 -.08em}
 .kw>span{display:inline-block}
 .js-k .kw>span{transform:translateY(22%);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
 .js-k.k-in .kw>span{transform:none}

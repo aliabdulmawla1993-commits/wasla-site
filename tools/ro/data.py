@@ -200,8 +200,8 @@ t(id='mode', name='Søm', kind='Tøjbutik', town='Aalborg', addr='Algade 23, 900
 
 t(id='sneaker', name='Løb', kind='Sneakers og løbesko', town='Odense', addr='Kongensgade 50, 5000 Odense C', phone='66 12 50 50', ac='#3a4f3a',
   mode='shop', cta='Shop sko', h1='Sneakers og løbesko. Vi måler din fod først.', lead='Vi scanner din fod og ser, hvordan du løber, før du vælger. Så får du en sko, der passer til netop dig.',
-  photos=[5088874, 12252411, 8633771], cap='Fodscanningen tager to minutter og er gratis.',
-  facts=[('Fodscanning', 'Gratis i butikken'), ('Løbeklub', 'Tirsdag kl. 18'), ('Bytte', 'I 30 dage')],
+  photos=['sko-trappe', 'sko-vaeg', 'sko-hylde'], cap='Fodscanningen tager to minutter og er gratis.',
+  facts=[('Fodscan', 'Gratis i butikken'), ('Løbeklub', 'Tirsdag kl. 18'), ('Bytte', 'I 30 dage')],
   groups=[('Udvalgte sko', [('Hverdagssneaker', 'Hvid læder', 899), ('Løbesko, neutral', 'Til lange ture', 1199), ('Trailsko', 'Til skov og grus', 1299), ('Børnesneaker', 'Str. 24–35', 499)])],
   note='Vi løber selv, og vi har prøvet de fleste sko i butikken. Spørg os bare, vi har en mening om dem alle.', owner='Rasmus og Nadia',
   hours=H_SHOP, open=[10, 17], fee=39, freeFrom=500)
@@ -241,7 +241,7 @@ t(id='kursus', name='Transportskolen', kind='Kursuscenter for chauffører', town
 
 t(id='fodbold', name='Eksempelby BK', kind='Fodboldklub', town='Eksempelby', addr='Stadionvej 1, 4600 Køge', phone='56 65 01 01', ac='#2f5d3a',
   mode='contact', cta='Bliv medlem', h1='Fodbold for alle fra 4 år. Første træning er gratis.', lead='Vi har 24 hold, 600 medlemmer og frivillige trænere, der elsker at være på banen. Kom til en prøvetræning.',
-  photos=[33920550, 35571154, 14705681], cap='Vores ungdomsafdeling træner på kunstgræs hele vinteren.',
+  photos=['fodbold-hold', 'fodbold-bane', 'fodbold-stoevler'], cap='Vores ungdomsafdeling træner på kunstgræs hele vinteren.',
   facts=[('Første træning', 'Gratis'), ('24 hold', 'Fra 4 år til oldboys'), ('Frivillige', 'Vi søger altid trænere')],
   groups=[('Kontingent pr. halvår', [('Børn 4–8 år', 'Én træning om ugen', 450), ('Ungdom 9–18 år', 'To træninger og kampe', 950), ('Senior', 'Herre, dame og oldboys', 1250)])],
   note='Klubben drives af frivillige. Hvis du har en time om ugen, så har vi en opgave til dig, og en kop kaffe i klubhuset.', owner='Bestyrelsen',
