@@ -5,8 +5,8 @@ import {T} from './byggeri-fil-tekst.js?v=7';
 import {SVC,TR,clashes,amounts,loops,cutY} from './byggeri-regn.js?v=1';
 import {TYPER,byg as hus} from './byggeri-huse.js?v=1';
 import {bygninger,skift} from './byggeri-valg.js?v=2';
-import {nyt,tom,laes,bygEgen,tilItems,etager,laengde,kasseHus,autoLed,nyEtage,MOEB,FARVER} from './byggeri-egen.js?v=2';
-import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=3';
+import {nyt,tom,laes,bygEgen,tilItems,etager,laengde,kasseHus,autoLed,nyEtage,MOEB,FARVER} from './byggeri-egen.js?v=3';
+import {Tegner,billede,pdf,pdfSide,dxf} from './byggeri-tegn.js?v=4';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=2';
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -171,7 +171,7 @@ const ugemt=()=>!!PROJ&&!nyForm&&((S.fil||lokFejl)&&!tom(PROJ)&&hist[hp]!==GEMT|
 function spoerg(k){const d=$('spg'),x=t().spg[k];if(d.open)return Promise.resolve(false);d.innerHTML=`<p>${x[0]}</p><div class="two"><button type="button" class="knap" value="0" autofocus>${x[1]}</button><button type="button" class="knap ja" value="1">${x[2]}</button></div>`;d.returnValue='0';d.showModal();
  return new Promise(r=>{d.onclick=e=>{const b=e.target.closest('button');if(b)d.close(b.value);};d.oncancel=()=>{d.returnValue='0';};d.onclose=()=>r(d.returnValue==='1');});}
 const maa=async()=>!ugemt()||spoerg('tab');
-addEventListener('beforeunload',e=>{if(!frit&&ugemt())e.preventDefault();});
+addEventListener('beforeunload',e=>{if(!frit&&ugemt()){e.preventDefault();e.returnValue=true;/* ældre browsere */}});
 function klarProj(){if(!PROJ){PROJ=nyt();if(BASE)PROJ.et=BASE.st.map(()=>({h:3,el:[]}));hist=[JSON.stringify(PROJ)];hp=0;}}
 const kopiRet=()=>PROJ&&!tom(PROJ);
 function byg1(){if(nyForm&&!BASE)return bygEgen(kasseHus(nyt(),{...form}),null,tri);return BASE&&!kopiRet()?BASE:bygEgen(PROJ,BASE,tri);}
@@ -246,7 +246,7 @@ function fejlVis(k){if(S.tab==='tegn'){msg=t().fejl[k];panel();}else{fejl=k;S.ta
 async function aabnProj(f){let o,q;try{o=JSON.parse(await f.text());q=laes(o);}catch(e){}if(!q)return fejlVis('proj');const base=TYPER[o.base]?o.base:'nyt';if(!await maa())return;
  {let g=null;try{g=laes(JSON.parse(localStorage.getItem('wasla-byg-'+base)));}catch(e){}if(g&&!tom(g)&&JSON.stringify(g.et)!==JSON.stringify(q.et)&&!await spoerg('erstat'))return;}
  S.fil='';S.type=base;BASE=null;if(base!=='nyt'){BASE=hus(base);BCL=clashes(BASE);if(q.et.length!==BASE.st.length)return fejlVis('proj');q.skjul=(Array.isArray(o.skjul)?o.skjul:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<BASE.el.length);}
- PROJ=q;hist=[JSON.stringify(q)];hp=0;UND=[];if(Array.isArray(o.und))await Promise.all(o.und.slice(0,60).map(async(u,i)=>{if(!u||typeof u.j!=='string'||!/^data:image\/jpeg;base64,/.test(u.j)||![u.x,u.z,u.r,u.s,u.a].every(Number.isFinite))return;try{const r=await billede(await(await fetch(u.j)).blob());UND[i]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,b:r.b,gemt:1};}catch(e){}}));gemLok();S.f=0;nyForm=false;if(S.tab==='tegn'){ind();}else{load(byg1(),[],true);koll=false;tab('tegn');}lang(L);TG.fit();}
+ PROJ=q;hist=[JSON.stringify(q)];hp=0;GEMT=hist[0];UND=[];if(Array.isArray(o.und))await Promise.all(o.und.slice(0,60).map(async(u,i)=>{if(!u||typeof u.j!=='string'||!/^data:image\/jpeg;base64,/.test(u.j)||![u.x,u.z,u.r,u.s,u.a].every(Number.isFinite))return;try{const r=await billede(await(await fetch(u.j)).blob());UND[i]={x:u.x,z:u.z,r:u.r,s:u.s,a:u.a,b:r.b,gemt:1};}catch(e){}}));gemLok();S.f=0;nyForm=false;if(S.tab==='tegn'){ind();}else{load(byg1(),[],true);koll=false;tab('tegn');}lang(L);TG.fit();}
 /* skift til egen bygning */
 function tilNyt(tavs){stop();fri=true;S.type='nyt';S.fil='';BASE=null;UND=[];S.f=0;const g=hentGemt();PROJ=g||nyt();hist=[JSON.stringify(PROJ)];hp=0;nyForm=!g;koll=false;TG.tool('vaelg');load(byg1(),[],true);if(S.tab==='tegn'){if(!tavs)ind2();}else tab('tegn');}
 function ind2(){faner();layout();bar();panel();size();show();planTil();TG.fit();view(.01);}
