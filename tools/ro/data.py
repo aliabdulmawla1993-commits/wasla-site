@@ -195,7 +195,7 @@ t(id='mode', name='Søm', kind='Tøjbutik', town='Aalborg', addr='Algade 23, 900
   photos=[5490970, 4940756, 7024954], cap='Butikken ligger i en gammel skomagerbutik fra 1920.',
   facts=[('Syet i Europa', 'Portugal og Italien'), ('Gratis bytte', 'I 30 dage'), ('Reparation', 'Vi syr knapper i gratis')],
   groups=[('Nyheder', [('Strik i merinould', 'Rund hals, 4 farver', 899), ('Hørskjorte', 'Afslappet pasform', 649), ('Chinos', 'Økologisk bomuld', 749), ('Uldfrakke', 'Lang, med for', 2499)])],
-  note='Vi køber hellere få ting ind, som vi kan stå inde for, end at have fyldte stativer. Kom ind og mærk på stofferne.', owner='Julie, indehaver',
+  note='Vi køber hellere få ting ind, som vi kan stå inde for, end at have fyldte stativer. Kom ind og mærk på stofferne.', owner='Signe, indehaver',
   hours=H_SHOP, open=[10, 17], fee=39, freeFrom=500)
 
 t(id='sneaker', name='Løb', kind='Sneakers og løbesko', town='Odense', addr='Kongensgade 50, 5000 Odense C', phone='66 12 50 50', ac='#3a4f3a',

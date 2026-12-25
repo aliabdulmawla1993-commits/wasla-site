@@ -162,3 +162,8 @@ Stilarter til knapper: `relay`, `roll`, `fill`, `trace`, `tilt`, `brackets`. Pen
 
 ### Chatten i Studio Nord (`skabeloner/studie/spar.js`)
 Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver handlinger, `Spar.gør(handling)` udfører dem og fortæller hvad der blev ændret. Kan den ikke noget, siger den det (`type:'nej'`). Ny sætning, den misforstår: ret ordlisterne øverst, og kør de gamle prøvesætninger igen, så intet andet går i stykker.
+
+## Undersider til skabelonerne (tools/sider)
+
+30 skabeloner har hver tre undersider (`skabeloner/<navn>-<side>.html`): ydelser, noget særligt for branchen med prisberegner, og kontakt. Teksterne står i `tools/sider/indhold1.py` og `indhold2.py`. Stil og prisberegner ligger i `under.css` og `under.js`.
+Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/sider/byg.py && npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Det kan køres igen og igen og rører ikke resten af skabelonen. Undersiderne er `noindex`, fordi virksomhederne er opfundne.

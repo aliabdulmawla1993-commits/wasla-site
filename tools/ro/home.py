@@ -115,7 +115,7 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec" id="arbejde">
-<div class="wrap shead fade"><p class="kick">Arbejde</p><h2>32 brancher.<br><em>32 personligheder.</em></h2><p class="mut">Ingen skabelon ligner den næste. Hver side har sin egen skrift, sine egne farver og en funktion, der passer til branchen: bestilling, booking eller webshop. Træk sidelæns, og klik for at prøve.</p></div>
+<div class="wrap shead fade"><p class="kick">Arbejde</p><h2>32 brancher.<br><em>32 personligheder.</em></h2><p class="mut">Ingen skabelon ligner den næste. Hver side har sin egen skrift, sine egne farver og en funktion, der passer til branchen: bestilling, booking eller webshop. De fleste har fire sider, du kan klikke rundt i.</p></div>
 <div class="rail" tabindex="0" aria-label="Eksempler, rul sidelæns">{cards}<a class="tc more" href="skabeloner.html"><b>Se alle 32</b><span>→</span></a></div>
 <div class="wrap railnav"><button class="rb" data-d="-1" aria-label="Forrige">←</button><button class="rb" data-d="1" aria-label="Næste">→</button></div>
 </section>
