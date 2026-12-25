@@ -6,7 +6,10 @@
 <title>Klodsen – gå rundt i en stor 3D-legetøjsbutik · Wasla</title>
 <meta name="description" content="Gå rundt i en stor legetøjsbutik på nettet: gange med varer, nyheder på podier, boldbassin, tog under loftet og en medarbejder ved kassen. En demo fra Wasla.">
 <meta name="theme-color" content="#161c40">
-<link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.toast{width:max-content;max-width:calc(100vw - 28px);text-align:center}.drawer.open~.toast{top:auto;bottom:calc(134px + env(safe-area-inset-bottom));left:auto;right:min(200px,50vw);transform:translateX(50%);background:var(--dark);color:var(--ink)}
+.drawer h2 button{min-height:44px;padding:0 4px}
+@media(pointer:coarse){.card .x{width:44px;height:44px;right:6px;top:6px}.card .sz button,.card .sw button{min-width:44px;height:44px}.line .ant button{width:44px;height:44px}}
+</style>
 <link rel="canonical" href="https://wasla.dk/cases/legetoej-3d.html">
 <meta property="og:title" content="Klodsen – gå rundt i en stor 3D-legetøjsbutik">
 <meta property="og:description" content="Gange med varer, nyheder på podier, boldbassin og tog under loftet. Tryk på en vare og læg den i kurven.">
@@ -425,7 +428,7 @@ function move(dt){let f=0,s=0;
  const px=pos.x,pz=pos.y;
  if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD)s+=1;if(keys.KeyA)s-=1;if(keys.ArrowLeft)yaw+=dt*1.9;if(keys.ArrowRight)yaw-=dt*1.9;
  f+=-joyV.y;yaw-=joyV.x*dt*1.9;let dx=0,dz=0;
- if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}if(target){target=null;ring.visible=false;}}
+ if(f||s){dx=-Math.sin(yaw)*f+Math.cos(yaw)*s;dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;const n=Math.hypot(dx,dz);if(n>1){dx/=n;dz/=n;}turnTo=pitchTo=slutSe=null;if(target){target=null;ring.visible=false;}}
  else if(target){const vx=target.x-pos.x,vz=target.y-pos.y,dd=Math.hypot(vx,vz);if(dd<(rute.length?.3:.05)){naeste();}else{const k=(rute.length?1:Math.min(1,dd*2.2+.12))/dd;dx=vx*k;dz=vz*k;}}
  vel.x+=(dx-vel.x)*Math.min(1,dt*9);vel.y+=(dz-vel.y)*Math.min(1,dt*9);if(!dx&&!dz&&vel.lengthSq()<1e-4)vel.set(0,0);
  if(vel.x||vel.y){const[x,z]=collide(pos.x+vel.x*SPEED*dt,pos.y+vel.y*SPEED*dt);if(target&&!rute.length&&Math.hypot(target.x-pos.x,target.y-pos.y)<.4&&Math.hypot(x-pos.x,z-pos.y)<1e-3*dt)naeste();pos.set(x,z);}
