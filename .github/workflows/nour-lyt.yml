@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix: {sprog: [en, ar, ur, fa, tr]}
+      matrix: {sprog: [da, en, ar, ur, fa, tr]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
