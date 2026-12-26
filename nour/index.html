@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=15"></script>
+<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=16"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -573,13 +573,13 @@ const hent=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.jso
 const TALER=[['da','Dansk'],['en','English'],['ar','العربية'],['ur','اردو'],['fa','فارسی'],['tr','Türkçe']];
 let TALE=(()=>{const f=x=>TALER.some(t=>t[0]===x)&&x;let v=null;try{v=localStorage.getItem('nour_tale')}catch(e){}return f(v)||f(window.NOUR_LANG)||'da'})();
 const taleNavn=()=>TALER.find(t=>t[0]===TALE)[1];
-function hentTale(l){if(l==='da'){return Promise.resolve([{},{}])}const m='/cases/nour-lyd/'+l+'/';return Promise.all([hent(m+'index.json'),hent(m+'tid.json')]).then(([i,t])=>{const h={};i.forEach(id=>h[id]=m+id+'.mp3?v=1');return[h,t]})}
+function hentTale(l){if(l==='da'){return Promise.resolve([{},{}])}const m='/cases/nour-lyd/'+l+'/';return Promise.all([hent(m+'index.json'),hent(m+'tid.json')]).then(([i,t])=>{const h={};i.forEach(id=>h[id]=m+id+'.mp3?v=2');return[h,t]})}
 function brugTale(l,h,t){TALE=l;HUMT=h;TIDT=t;if(l==='ar')Object.keys(HUMF).forEach(id=>{const m=id.match(/^(hadith-\d+-)da$/);if(m)HUMT[id]=HUMF[m[1]+'ar']});samlLyd();visTale()}
 function visTale(){$$('[data-tale] select').forEach(x=>x.value=TALE);$$('.ly.tl').forEach(b=>{b.hidden=TALE==='ar';if(b.textContent!=='⏸')b.textContent='🔊 '+taleNavn()})}
 function vaelgTale(l){return hentTale(l).then(([h,t])=>{const rd=$('#mod.on #rd'),igen=rd&&CUR;stopAll();try{localStorage.setItem('nour_tale',l)}catch(e){}brugTale(l,h,t);const f=$('#film');f&&f.dispatchEvent(new Event('nour-tale'));if(igen)rd.click()}).catch(()=>visTale())}
 function taleValg(rod){rod.querySelectorAll('[data-tale]').forEach(e=>{e.innerHTML='<label><span>🔊 Oplæsning på</span> <select data-nt>'+TALER.map(t=>`<option value="${t[0]}" lang="${t[0]}">${t[1]}</option>`).join('')+'</select></label>';const x=e.querySelector('select');x.value=TALE;x.onchange=()=>vaelgTale(x.value)})}
 window.NOUR_TALE={sprog:TALER,get nu(){return TALE},vaelg:vaelgTale,har:ids=>TALE==='da'||ids.every(x=>HUMT[x])};
-hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=11');brugTale(TALE,HUMT,TIDT)}).catch(()=>{});
+hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=12');brugTale(TALE,HUMT,TIDT)}).catch(()=>{});
 hent('/cases/nour-lyd/tid.json').then(t=>{TIDF=t;samlLyd()}).catch(()=>{});
 if(TALE!=='da')hentTale(TALE).then(([h,t])=>brugTale(TALE,h,t)).catch(()=>{});
 async function human(id){return HUM[id]||null}
@@ -689,7 +689,7 @@ const STORIES=[
  m:{"1":["Hunden lå med forbenene strakt frem ved indgangen, præcis som en rigtig vagthund."],"2":["Allah vendte dem til højre og til venstre, mens de sov. Hvis man så dem, ville man tro, at de var vågne!"],"3":["\"Hvor længe har vi sovet?\" \"En dag eller lidt af en dag.\" Tænk at sove i over 300 år og tro, at det bare var en lur!"]}},
 {id:'luqman',ic:'🌰',t:'Luqmans råd til sin søn',min:4,pr:[],src:'Koranen, sura Luqman 31:12–19',ref:'31:19',
  p:['Luqman var en klog mand. Allah gav ham visdom, og han gav sin søn gode råd.','"Min søn, sæt intet ved siden af Allah. Vær god mod din mor og far."','"Selv det mindste, som et sennepsfrø i en klippe, ser Allah. Bed din bøn, gør det gode og vær tålmodig."','"Vær ikke stolt over for andre. Gå roligt, og tal med en rolig stemme."','Hvilket af Luqmans råd vil du prøve i morgen? Godnat. 🌙'],
- m:{"1":["Allah minder os om, at mor bar os i sin mave, selvom det gjorde hende træt. Har du sagt tak til din mor eller far i dag?"],"2":["Et sennepsfrø er så lille, at det kan ligge på spidsen af din finger. Selv hvis det lå gemt i himlen eller dybt i jorden, ville Allah finde det frem."],"3":["Han sagde også, at den grimmeste lyd er æslets skryden. Så hvis nogen kommer til at råbe derhjemme, kan I bare sige: \"Husk æslet!\""]}},
+ m:{"1":["Allah minder os om, at mor bar os i sin mave, selvom det gjorde hende træt. Har du sagt tak til din mor eller far i dag?"],"2":["Et sennepsfrø er så lille, at det kan ligge på spidsen af din finger. Selv hvis det lå gemt i himlen eller dybt i jorden, ville Allah finde det frem."],"3":["Han sagde også, at den grimmeste lyd er æslets skryden. Så næste gang det bliver for højt derhjemme, kan I hviske til hinanden: \"Luqman sagde, at vi skal tale stille.\""]}},
 {id:'elefanten',ic:'<img class="iko" src="/nour/ikon/elefant.svg" alt="">',t:'Elefantens år',min:4,pr:[],src:'Koranen, sura al-Fil 105. Sira: Ibn Ishaq',ref:'105:1',
  p:['Kort før profeten Muhammad ﷺ blev født, kom en konge ved navn Abraha med en stor hær og en kæmpe elefant. Han ville ødelægge Kaaba.','Folk i Makkah kunne ikke kæmpe mod så stor en hær. De gik op i bjergene og bad Allah om at beskytte sit hus.','Da hæren nærmede sig, ville elefanten ikke gå mod Kaaba. Så kom der flokke af fugle, som kastede små sten på hæren, og hæren blev slået.','Det år kaldes Elefantens år. Allah beskytter sit hus. Godnat. 🌙'],
  m:{"0":["Forestil dig, hvor tungt den gik: Dum! Dum! Dum! Kan du gå rundt i stuen som en stor elefant?"],"1":["Profetens ﷺ farfar, Abdul-Muttalib, bad kun om at få sine kameler igen. Han sagde, at Kaaba har en Herre, som selv vil passe på den."],"2":["Vendte de elefanten en anden vej, gik den gerne. Vendte de den mod Kaaba, lagde den sig ned. Den kunne ikke lokkes!"]}}];
