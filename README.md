@@ -167,3 +167,7 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 
 30 skabeloner har hver tre undersider (`skabeloner/<navn>-<side>.html`): ydelser, noget særligt for branchen med prisberegner, og kontakt. Teksterne står i `tools/sider/indhold1.py` og `indhold2.py`. Stil og prisberegner ligger i `under.css` og `under.js`.
 Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/sider/byg.py && npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Det kan køres igen og igen og rører ikke resten af skabelonen. Undersiderne er `noindex`, fordi virksomhederne er opfundne.
+
+## Bookingdemoen (cases/booking.html og cases/booking/)
+
+Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.
