@@ -42,7 +42,7 @@ CASES = [
  ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
  ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img('fodbold-hold', 800)),
  ('cases/butik-3d.html', 'Tøjbutik i 3D', 'Gå rundt i butikken, se ægte 3D-tøj fra alle sider og læg det i kurven.', '3D-demo', img(5490970, 700)),
- ('cases/maegler.html', 'Boliger på 5 måder', 'Boligfilm, 3D, etagevælger og mæglerens egen side.', 'Demo til mæglere', '/media/villa/ude-1200.webp'),
+ ('cases/maegler.html', 'Boliger på 6 måder', 'Boligfilm, 3D, etagevælger, indretning og mæglerens egen side.', 'Demo til mæglere', '/media/villa/ude-1200.webp'),
  ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Eget projekt', img(12940608, 800)),
  ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'Eget projekt', img(31538377, 800)),
  ('nour/', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Eget projekt', img(7494466, 800)),

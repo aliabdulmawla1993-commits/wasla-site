@@ -107,7 +107,7 @@ h1{font-weight:200;font-size:clamp(36px,6vw,84px);line-height:.98;letter-spacing
     <div class="floors" id="floors" role="group" aria-label="Etager"></div>
     <div class="legend"><span><i style="background:var(--free)"></i>Ledig</span><span><i style="background:var(--res)"></i>Reserveret</span><span><i style="background:var(--sold)"></i>Solgt</span></div>
     <ul class="list" id="list"></ul>
-    <div class="detail" id="det"><h3 id="dt"></h3><p id="dp"></p><a class="btn" href="tel:+4560484470">Book fremvisning</a></div>
+    <div class="detail" id="det"><h3 id="dt"></h3><p id="dp"></p><a class="btn" href="tel:+4560484470">Book fremvisning</a> <a class="btn" id="ind" href="/cases/indret-3d.html?b=etage" style="background:none;border:1px solid var(--gold);color:var(--ink)">Indret lejligheden</a></div>
     <p class="fic">Fiktivt eksempel. Navne, priser og status er opdigtede.</p>
   </aside>
 </main>
@@ -142,7 +142,7 @@ function pick(i,u){
   if(u!=null)show(i,u);else det.classList.remove('on');
 }
 function hl(i,j){els[i].querySelectorAll('.u').forEach(function(e){e.classList.toggle('hl',+e.dataset.u===j)})}
-function show(i,j){var x=D[i][j];hl(i,j);document.getElementById('dt').textContent='Lejlighed '+x.id+' · '+ST[x.st];document.getElementById('dp').textContent=x.rum+' værelser · '+x.m2+' m² · '+F[i]+(x.st==='sold'?'. Solgt.':'. Pris '+fmt(x.pris)+' Altan mod vest og elevator i opgangen.');det.classList.add('on')}
+function show(i,j){var x=D[i][j],a=document.getElementById('ind');a.href='/cases/indret-3d.html?b=etage&id='+x.id+'&m2='+x.m2+'&rum='+x.rum;a.style.display=x.st==='sold'?'none':'';hl(i,j);document.getElementById('dt').textContent='Lejlighed '+x.id+' · '+ST[x.st];document.getElementById('dp').textContent=x.rum+' værelser · '+x.m2+' m² · '+F[i]+(x.st==='sold'?'. Solgt.':'. Pris '+fmt(x.pris)+' Altan mod vest og elevator i opgangen.');det.classList.add('on')}
 /* drej med træk / mus */
 var st=document.getElementById('stage'),rz=-38,rx=58,dn=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ap(){world.style.setProperty('--rz',rz+'deg');world.style.setProperty('--rx',rx+'deg')}

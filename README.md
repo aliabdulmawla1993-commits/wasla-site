@@ -167,3 +167,12 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 
 30 skabeloner har hver tre undersider (`skabeloner/<navn>-<side>.html`): ydelser, noget særligt for branchen med prisberegner, og kontakt. Teksterne står i `tools/sider/indhold1.py` og `indhold2.py`. Stil og prisberegner ligger i `under.css` og `under.js`.
 Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/sider/byg.py && npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Det kan køres igen og igen og rører ikke resten af skabelonen. Undersiderne er `noindex`, fordi virksomhederne er opfundne.
+
+## Målfast – indretning i 3D (`cases/indret-3d.html`)
+
+Et foto bliver til plantegning og 3D-model i rigtige mål. Alt kører i browseren uden tjeneste og uden løbende udgift, og kundens foto forlader ikke enheden.
+- `indret-ting.js`: møbler tegnet i kode i cm. Nyt møbel: tilføj det i `TING` og `F`, og giv det navn og søgeord i `indret-ord.js`.
+- `indret-ord.js`: tekster (da/en/ar) og `forstaa(tekst)`, som gør en sætning til handlinger. Regler, ingen sprogmodel.
+- `indret-3d.js`: rummene ligger i `RUM`. Et foto måles op med bagvæggens fire hjørner (`x0,y0,x1,y1`), punktet hvor gulv- og loftslinjer mødes (`vx,vy`) og kameraets brændvidde i billedpunkter (`f`).
+- Direkte links: `?b=foto|lej_stue|lej_kok|lej_sove|lej_bad|lej_entre|solhav|hus07|tom` og `?b=etage&id=A32&m2=86&rum=3`. `&l=da|en|ar` vælger sprog, `&i=0` springer åbningen over.
+- Kobles på: 3D-dukkehuset (hvert rum), boligfilmen, etagevælgeren, Hus 07, mæglersiden, saelg-selv og husmodel-rummene.

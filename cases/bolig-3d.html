@@ -64,7 +64,7 @@ h1,h2,h3,p{margin:0}
 <div id="load"><svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3"/></svg><span>Indlæser bolig…</span></div>
 <div id="wm"></div>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-boligfremvisning – demo fra Wasla</h1>
-<a id="top" class="glass" href="/cases/maegler.html" title="Se alle 3 bolig-eksempler" style="color:inherit;text-decoration:none">
+<a id="top" class="glass" href="/cases/maegler.html" title="Se alle 6 bolig-eksempler" style="color:inherit;text-decoration:none">
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
   <b>WASLA</b><i>← Alle boligdemoer</i>
 </a>
@@ -160,6 +160,7 @@ h1,h2,h3,p{margin:0}
     <button id="nO" type="button" aria-label="Tilbage til dukkehus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/></svg></button>
   </div>
   <div class="acts">
+    <a class="btn" id="indret" href="/cases/indret-3d.html?b=lej_stue" style="display:inline-flex;align-items:center;color:inherit;text-decoration:none">Indret</a>
     <button class="btn" id="share" type="button">Del</button>
     <button class="btn acc" id="book" type="button">Book fremvisning</button>
   </div>
@@ -481,6 +482,7 @@ function ui(){
   $('nav').hidden=!walk;
   $('wl').textContent=walk?'Du står i':'Oversigt';
   $('wn').textContent=walk?SCENES[cur].n:'Hele boligen';
+  $('indret').href='/cases/indret-3d.html?b=lej_'+(walk?SCENES[cur].room:'stue');$('indret').textContent=walk?'Indret rummet':'Indret';
   $('wd').textContent=walk?SCENES[cur].d:'Træk for at dreje · scroll for zoom';
   $('hint').textContent=walk?'Træk for at kigge rundt · tryk på et rum nedenfor for at gå':'Tryk på et rum, en orange prik eller et rumnavn';
   hot.forEach((h,i)=>h.visible=!(walk&&i===cur&&mode!=='trans'));

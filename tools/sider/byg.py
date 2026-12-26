@@ -8,6 +8,9 @@ import indhold1,indhold2,data
 S={**indhold1.S,**indhold2.S}
 T={t['id']:t for v in vars(data).values() if isinstance(v,list) and v and isinstance(v[0],dict) and 'id' in v[0] for t in v}
 kr=lambda n:f'{n:,}'.replace(',','.')+' kr.'
+# ekstra knap på enkelte undersider
+EKSTRA={'husmodel-rummene.html':' <a class="btn ghost" href="/cases/indret-3d.html">Indret stuen i 3D</a>'}
+
 def find(p,s,d=''):
     m=re.search(p,s,re.S); return m.group(0) if m else d
 fejl=[]
@@ -68,7 +71,7 @@ for nr,(k,c) in enumerate(S.items()):
         sidst=g
         ud.append(f'<article class="ui fade"><div><h3>{E(n)}</h3><span class="uk">{under}</span></div><p>{E(tx)}</p>{pris}</article>')
     par=f'<section class="sec" style="padding-top:0;border:0"><div class="wrap upar fade">{pic(1,"(max-width:860px) 92vw, 60vw",True)}{pic(2 if len(img)>2 else 0)}</div></section>'
-    side(fa,A[1],A[2],A[3],par+f'\n<section class="sec"><div class="wrap uv">{"".join(ud)}<p style="margin:34px 0 0"><a class="btn" href="{ctah}">{cta[1]}</a></p></div></section>\n<section class="sec"><div class="wrap"><div class="ugo fade"><a href="{fb}"><b>{E(B[1])}</b><span>{E(B[3])}</span></a><a href="{fc}"><b>Kontakt</b><span>Åbningstider, vej og parkering.</span></a><a href="{ctah}"><b>{cta[1]}</b><span>Det tager under et minut.</span></a></div></div></section>')
+    side(fa,A[1],A[2],A[3],par+f'\n<section class="sec"><div class="wrap uv">{"".join(ud)}<p style="margin:34px 0 0"><a class="btn" href="{ctah}">{cta[1]}</a>{EKSTRA.get(fa,"")}</p></div></section>\n<section class="sec"><div class="wrap"><div class="ugo fade"><a href="{fb}"><b>{E(B[1])}</b><span>{E(B[3])}</span></a><a href="{fc}"><b>Kontakt</b><span>Åbningstider, vej og parkering.</span></a><a href="{ctah}"><b>{cta[1]}</b><span>Det tager under et minut.</span></a></div></div></section>')
     # ---- B: det særlige ----
     v=nr%4; trin=''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in B[5])
     if v==3: midt=f'<section class="sec"><div class="wrap uspl fade">{pic(1)}<div><h2 style="margin-bottom:28px">{E(B[4])}</h2><div class="utr v0">{trin}</div></div></div></section>'
