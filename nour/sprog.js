@@ -119,7 +119,7 @@ try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
 try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
 try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
 try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
-import('/nour/laer.js?v=5').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+import('/nour/laer.js?v=6').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
 
 /* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];

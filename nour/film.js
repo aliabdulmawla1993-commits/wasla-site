@@ -182,8 +182,9 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length,SI=i=>o.parts[M
  const nb=$f('.fna'),nl=()=>{nb.classList.toggle('fra',!lyd());nb.setAttribute('aria-pressed',lyd());nb.querySelector('span').textContent=lyd()?'Naturlyde til':'Naturlyde fra'};nl();nb.onclick=()=>{LS.set('nour_natur',!lyd());nl();if(lyd()&&playing&&k<N)amb(SC().a);else ambOff()};
  const rz=()=>{st&&st.size()};addEventListener('resize',rz);const vis=()=>{if(document.hidden&&playing&&k<N)bt.click()};document.addEventListener('visibilitychange',vis);
  const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(k+1);else if(e.key==='ArrowLeft')go(k-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();bt.click()}};addEventListener('keydown',key);
- function close(keep){if(dead)return;dead=true;cancelAnimationFrame(raf);ambOff();stopAll();AUD.pause();removeEventListener('resize',rz);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);st&&st.end();ui.remove();if(!keep)document.body.style.overflow='';}
- $f('.fx').onclick=()=>close();loop();
+ function close(keep){if(dead)return;dead=true;cancelAnimationFrame(raf);ambOff();stopAll();AUD.pause();removeEventListener('resize',rz);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);st&&st.end();ui.remove();if(!keep){document.body.style.overflow='';document.dispatchEvent(new Event('nour-film-lukket'))}}
+ /* siden lukker altid filmen gennem lukFilm, også med telefonens tilbage-knap. Ellers kører filmen videre usynligt */
+ ui.lukFilm=close;loop();
  return{quiz:()=>{if(tok)tok.stop();done()},start(){if(!dead)go(0)},preview(){k=0;scene();k=-1},close,go,get k(){return k},stage:()=>st}}
 /* forsidens levende ø */
 export function hero(cv){const s=new Stage(cv,{alpha:true,ven:false});s.show(S.hero[0]);const io=new IntersectionObserver(e=>{e[0].isIntersecting&&!document.hidden&&!document.querySelector('#film')?s.play():s.stop()});io.observe(cv);document.addEventListener('visibilitychange',()=>{document.hidden?s.stop():io.unobserve(cv)||io.observe(cv)});addEventListener('resize',()=>s.size());s.kick=()=>{io.unobserve(cv);io.observe(cv)};return s}
