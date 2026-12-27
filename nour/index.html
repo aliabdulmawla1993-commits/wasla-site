@@ -295,11 +295,12 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 @media(prefers-reduced-motion:reduce){.vis{animation:none}}
 @media(max-width:370px){.mnav{padding-inline:0}.mnav a{min-width:0!important;flex:1 1 0;padding-inline:0;font-size:10px;overflow:hidden;text-align:center}#abc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#abc>*{min-width:0;padding-inline:2px}}
 /* ---------- leg og lær ---------- */
+.sp-ar .bgo{display:none}.pl .chip button{direction:ltr}
 .lgt{font-size:26px;margin:0 0 14px}.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
 .spk{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;background:linear-gradient(150deg,#223076,#18224f);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--tx);transition:transform .2s,border-color .2s}.spk:hover,.spk:focus-visible{transform:translateY(-3px);border-color:var(--gold)}
 .spi{font-size:38px;line-height:1.2}.spk b{font:600 20px/1.2 Fredoka,Amiri,sans-serif}.spk small{color:var(--mut);font-size:14px;line-height:1.4}
 .hv{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;margin-bottom:34px;padding:16px}.hvn{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 20px Fredoka,Amiri,sans-serif;color:var(--gold)}
-.hvb{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(#101a4a,#2c3f8f 55%,#5a62ac)}.hvb span{position:absolute;transform:translate(-50%,-70%);font-size:clamp(26px,4vw,40px);line-height:1}.hvb span.stor{font-size:clamp(44px,8vw,80px)}.hvb .ny{animation:gro .7s ease}@keyframes gro{from{transform:translate(-50%,-40%) scale(0)}}
+.hvb{position:relative;isolation:isolate;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(#101a4a,#2c3f8f 55%,#5a62ac)}.hvb span{position:absolute;transform:translate(-50%,-70%);font-size:clamp(26px,4vw,40px);line-height:1}.hvb span.stor{font-size:clamp(44px,8vw,80px)}.hvb .ny{animation:gro .7s ease}@keyframes gro{from{transform:translate(-50%,-40%) scale(0)}}
 .hst{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8}.hmn{position:absolute;inset-inline-end:12%;top:10%;width:30px;height:30px;border-radius:50%;box-shadow:inset -9px 2px 0 1px #ffdf9a}.hjord{position:absolute;inset:44% -10% -30%;border-radius:50% 50% 0 0/26% 26% 0 0;background:linear-gradient(#2f7d5b,#1d5a45)}
 .mb.leg{max-width:720px;padding:20px 24px 28px}.lgh{position:relative;padding-inline-end:52px;margin-bottom:12px}.lgh .x{position:absolute;inset-inline-end:0;top:0;float:none;width:44px;height:44px}.leg .lgh h3{font-size:26px;margin:0 0 6px}.lgr{display:flex;align-items:center;gap:10px}.lgr p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.4}
 .lys{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font-size:18px;padding:0}
@@ -945,7 +946,7 @@ const QZ=[
  {q:'Hvad siger vi, når vi håber, at noget sker i morgen?',o:['InshaAllah','Alhamdulillah','Bismillah'],a:0,e:'"InshaAllah" betyder "hvis Allah vil" (18:23–24).'},
  {q:'Hvem har skabt himlen og jorden?',o:['Solen','Allah','Månen'],a:1,e:'Allah har skabt alt: himlen, jorden og dig.'},
  {q:'Hvad hedder huset, hvor muslimer beder sammen?',o:['En skole','En butik','En moské'],a:2,e:'I moskeen beder man sammen. På arabisk hedder den masjid.'},
- {q:'Hvad gør vi, før vi beder?',o:['Vi sover','Vi vasker os','Vi løber en tur'],a:1,e:'Vi vasker os på en særlig måde. Det hedder wudu (5:6).'},
+ {q:'Hvad gør vi, før vi beder?',o:['Vi sover','Vi vasker os','Vi løber en tur'],a:1,e:'Vi vasker os på en særlig måde, hvis vi ikke allerede har gjort det. Det hedder wudu (5:6).'},
  {q:'Hvad hedder bogen, som Allah sendte til Profeten Muhammad ﷺ?',o:['Koranen','En kogebog','En ordbog'],a:0,e:'Koranen er Allahs ord.'},
  {q:'Hvordan skal vi være mod dyr?',o:['Hårde','Ligeglade','Gode og blide'],a:2,e:'En mand gav en tørstig hund vand, og Allah tilgav ham (Bukhari 2363).'},
  {q:'Hvilken hånd spiser vi med?',o:['Den højre','Den venstre','Ingen af dem'],a:0,e:'Profeten ﷺ lærte et barn at sige "Bismillah" og spise med højre hånd (Bukhari 5376).'},
@@ -957,7 +958,7 @@ const QZ=[
  {q:'Hvem var det første menneske?',o:['Adam (AS)','Nuh (AS)','Ibrahim (AS)'],a:0,e:'Allah skabte Adam (AS) som det første menneske.'},
  {q:'Hvad hedder vandkilden i Makkah, der sprang frem ved Ismail (AS)?',o:['Zamzam','Nilen','Kawthar'],a:0,e:'Kilden Zamzam findes stadig i Makkah.'},
  {q:'I hvilken måned faster muslimer?',o:['Ramadan','Shawwal','Muharram'],a:0,e:'Muslimer faster i måneden Ramadan.'},
- {q:'Hvad hedder den første sura i Koranen?',o:['al-Ikhlas','al-Fatihah','an-Nas'],a:1,e:'Al-Fatihah betyder "Åbningen". Den har syv vers.'},
+ {q:'Hvilken sura står først i Koranen?',o:['al-Ikhlas','al-Fatihah','an-Nas'],a:1,e:'Al-Fatihah betyder "Åbningen". Den har syv vers.'},
  {q:'Hvor mange suraer har Koranen?',o:['114','99','60'],a:0,e:'Koranen har 114 suraer. Den sidste hedder an-Nas.'},
  {q:'Hvad hedder festen lige efter Ramadan?',o:['Eid al-Adha','Hajj','Eid al-Fitr'],a:2,e:'Eid al-Fitr fejres, når fastemåneden er slut.'},
  {q:'Hvad betyder ordet "islam"?',o:['At rejse langt','At overgive sig til Allah','At læse højt'],a:1,e:'Islam betyder at overgive sig til Allah.'},
@@ -974,11 +975,11 @@ const QZ=[
  {q:'Hvad betyder "Hasbunallahu wa ni\'mal-wakil"?',o:['Allah er nok for os','Fred være med jer','Ære være Allah'],a:0,e:'"Allah er nok for os, og Han er den bedste at stole på" (3:173).'},
  {q:'Over hvor mange år blev Koranen åbenbaret?',o:['Cirka 3 år','Cirka 23 år','Cirka 60 år'],a:1,e:'Åbenbaringen begyndte i Makkah og sluttede cirka 23 år senere.'},
  {q:'Hvilken sura er den længste i Koranen?',o:['Yasin','al-Kahf','al-Baqarah'],a:2,e:'Sura al-Baqarah (2) har 286 vers.'},
- {q:'Hvor rejste Profeten Muhammad ﷺ hen ved hijra?',o:['Madinah','Ta\'if','Jerusalem'],a:0,e:'Hijra er rejsen fra Makkah til Madinah i år 622. Den islamiske kalender tæller derfra.'},
+ {q:'Hvor rejste Profeten Muhammad ﷺ hen ved hijra?',o:['Madinah','Ta\'if','Jerusalem'],a:0,e:'Hijra er rejsen fra Makkah til Madinah i år 622. Senere valgte muslimerne det år som begyndelsen på deres kalender.'},
  {q:'Hvad er Laylat al-Qadr bedre end?',o:['Hundrede dage','Tusind måneder','Ti år'],a:1,e:'"Laylat al-Qadr er bedre end tusind måneder" (97:3).'},
  {q:'Hvad betyder tawhid?',o:['At give penge til de fattige','At rejse til Makkah','At Allah er Én'],a:2,e:'Tawhid er troen på, at Allah er Én og ikke har nogen ved sin side (112:1–4).'},
  {q:'Hvilken sura begynder uden Bismillah?',o:['at-Tawbah','al-Fil','Maryam'],a:0,e:'Sura at-Tawbah (9) er den eneste, der ikke begynder med Bismillah.'},
- {q:'Hvor meget af sin opsparing giver man normalt i zakat, når den er over grænsen?',o:['10 %','2,5 %','25 %'],a:1,e:'2,5 % om året, når opsparingen er over grænsen, som hedder nisab.'},
+ {q:'Hvor meget af sin opsparing giver man normalt i zakat, når den er over grænsen?',o:['10 %','2,5 %','25 %'],a:1,e:'2,5 %, når opsparingen har været over grænsen i et helt måneår. Grænsen hedder nisab.'},
  {q:'Hvilken profet kalder Koranen Allahs nære ven?',o:['Nuh (AS)','Yusuf (AS)','Ibrahim (AS)'],a:2,e:'"Allah tog Ibrahim som en nær ven" (4:125).'}]];
 let ql=0,qi=0,qs=0,QR=null;
 const bland=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
