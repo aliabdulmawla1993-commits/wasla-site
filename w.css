@@ -344,7 +344,6 @@ section:not(.dark) h2 em{color:var(--ink)}
 @media(max-width:900px){.ss h3,.ss p,.ss span{opacity:1!important}}
 .ctag{color:#ffd9bd!important}
 /* Sidste række i cases bliver fyldt ud */
-@media(min-width:1001px){.cc:nth-last-child(-n+2){grid-column:span 2}}
 /* Sidefoden: de mange links i spalter i stedet for én lang liste */
 .fcols{grid-template-columns:1.2fr .8fr 2.4fr}.fcols div:last-child{display:block;columns:2;column-gap:30px}.fcols div:last-child b{display:block;column-span:all;margin-bottom:6px}.fcols div:last-child a{display:block;padding:3px 0;break-inside:avoid}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:26px 20px}.fcols div:last-child{grid-column:1/-1;column-gap:20px}.fcols div:last-child a{display:flex!important;line-height:1.25;font-size:15px}}
