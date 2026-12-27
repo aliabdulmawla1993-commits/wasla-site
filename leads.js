@@ -41,6 +41,21 @@
   function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function show(html, err) { ok.innerHTML = html; ok.classList.add('on'); ok.classList.toggle('err', !!err); }
+
+  /* Den valgte pakke, skabelon eller case skrives øverst i beskeden, så den følger med. Det, kunden selv har skrevet, røres ikke. */
+  var ta = document.getElementById('b'), auto = '';
+  var VALG = { da: ['Jeg er interesseret i: ', 'Jeg vil gerne have noget i stil med: '], en: ['I am interested in: ', 'I would like something like: '], ar: ['أنا مهتم بـ: ', 'أريد شيئًا مشابهًا لـ: '] }[lang];
+  function valgt(t) { if (!ta) return; var egen = ta.value.replace(auto, ''); auto = t + '\n'; ta.value = auto + egen; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.plan a[href="#kontakt"]') : null; if (!a) return;
+    var p = a.closest('.plan'), q = function (s) { var x = p.querySelector(s); return x ? x.textContent.trim() : ''; };
+    if (!q('h3')) return;
+    e.preventDefault(); valgt(VALG[0] + q('h3') + ' (' + [q('.pr'), q('.pr + .mut')].filter(Boolean).join(' ') + ')');
+    history.replaceState(null, '', '#kontakt'); f.scrollIntoView({ block: 'center' });
+  });
+  if (location.hash === '#kontakt') { try { var fra = new URL(document.referrer);
+    if (fra.origin === location.origin && /^\/(skabeloner|cases)\/[^/]+\.html$/.test(fra.pathname)) { valgt(VALG[1] + fra.host + fra.pathname); window.addEventListener('load', function () { f.scrollIntoView({ block: 'center' }); }); }
+  } catch (x) {} }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var navn = v('n'), tlf = v('t'), besked = v('b');
