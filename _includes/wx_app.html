@@ -28,6 +28,23 @@
 <script>
 (function () {
 var GF = "https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse", GE = "entry.1793443643"; var of = window.fetch; if (of) window.fetch = function (u, o) { if (String(u).indexOf("formsubmit.co") < 0) return of.apply(this, arguments); var d = {}; try { d = JSON.parse((o && o.body) || "{}"); } catch (x) {} var txt = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n") + "\nside: " + location.href; var fd = new URLSearchParams(); fd.append(GE, txt); return of.call(window, GF, { method: "POST", mode: "no-cors", body: fd }).then(function () { return { ok: true, json: function () { return Promise.resolve({ success: true }); } }; }); };
+/* CVR-hjælp er skjult, til Wasla er registreret hos Erhvervsstyrelsen. Slet blokken for at vise den igen. */
+(function (X) {
+  var K = {
+    da: ["Kun hjemmeside", "En færdig hjemmeside. Ét engangskøb.", "Har I kun brug for en hjemmeside? Den er klar på cirka 14 dage, og I ejer den selv.", "Prisen er ekskl. moms.", "Kun på månedspakkerne. Kun hjemmeside er et engangskøb uden binding."],
+    en: ["Website only", "A finished website. One single payment.", "Only need a website? It is ready in about 14 days, and you own it.", "The price excludes VAT.", "Only on the monthly packages. Website only is a one-off purchase with no commitment."],
+    ar: ["موقع فقط", "موقع جاهز. دفعة واحدة.", "تحتاجون موقعاً فقط؟ يكون جاهزاً خلال 14 يوماً تقريباً، وهو ملككم.", "السعر بدون ضريبة القيمة المضافة.", "فقط في الباقات الشهرية. الموقع فقط هو شراء لمرة واحدة بدون التزام."],
+    ku: ["Tenê malper", "Malpereke amade. Carekê tê dayîn.", "Hûn tenê malperê dixwazin? Di nêzîkî 14 rojan de amade ye, û ya we ye.", "Biha bê moms e.", "Tenê di pakêtên mehane de. Tenê malper carekê tê kirîn, bê girêdan."],
+    tr: ["Sadece web sitesi", "Hazır bir web sitesi. Tek ödeme.", "Yalnızca web sitesi mi gerekiyor? Yaklaşık 14 günde hazır ve sizin olur.", "Fiyat KDV hariçtir.", "Yalnızca aylık paketlerde. Sadece web sitesi taahhütsüz, tek seferlik alımdır."]
+  };
+  Object.keys(K).forEach(function (l) {
+    var t = X[l], k = K[l]; if (!t) return;
+    t.st = t.st.slice(2); t.nav = t.st_eye = k[0]; t.st_h = k[1]; t.st_lead = k[2]; t.st_note = k[3];
+    t.opts = t.opts.slice(1); t.faq = t.faq.slice(1); t.faq[t.faq.length - 1][1] = k[4];
+  });
+  var N = window.WSITE && window.WSITE.NEWDK; if (N) Object.keys(N).forEach(function (l) { N[l] = N[l].slice(1); });
+  var nk = document.getElementById("newdk"); if (N && nk && nk.firstElementChild) nk.firstElementChild.remove();
+})(window.WX);
 var W = window.WX, $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 var st = document.createElement("section"); st.className = "band"; st.id = "start"; st.style.background = "var(--mint)";
