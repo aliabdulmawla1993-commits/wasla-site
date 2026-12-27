@@ -4,7 +4,9 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const M=()=>$('#mod'),B=()=>$('#mbody');
 let tok=0;const lever=t=>t===tok;
 const vent=(ms,f)=>{const t=tok;setTimeout(()=>lever(t)&&f(),ms)};
-const lyt=(id,t,l,cb)=>play([id],[t],l||'da-DK',cb);
+/* findes der hverken indtaling eller stemme på enheden, siges det kun, når man selv har trykket på højttaleren */
+const lyt=(id,t,l,cb)=>{const b=window.event&&window.event.target&&window.event.target.closest&&window.event.target.closest('.lys');return play([id],[t],l||'da-DK',Object.assign({none(){if(b)besked(HOWTO(l?'arabisk':'dansk'))}},cb))};
+function besked(t){const p=B();p.querySelector('.lgn')?.remove();const d=document.createElement('p');d.className='lgn';d.setAttribute('role','status');d.textContent=t;p.querySelector('.lgh').after(d);setTimeout(()=>d.remove(),9000)}
 /* ord med tydelige billeder: dyr, mad, farver, kroppen, omkring mig */
 const ORD=WORDS.flatMap((g,gi)=>gi<1||gi>5?[]:g[2].map((w,wi)=>({g:gi,ar:w[0],tr:w[1],da:w[2],em:w[3],id:`ord-${gi}-${wi}`})));
 const sigOrd=(o,cb)=>lyt(o.id,o.ar,'ar-SA',cb);
@@ -98,10 +100,10 @@ function vend(el,g){let n=1,l=0;(function op(){el.innerHTML=`<p class="lgq">Hvor
    if(K[x.dataset.i].o===K[y.dataset.i].o){x.classList.add('ok');y.classList.add('ok');P[tur]++;par++;vis();if(par===v.length)vent(1500,()=>slut(el,g,Math.min(par,6),n>1?`<div class="tur" data-nt>${P.map((p,i)=>`<b>${TEGN[i]} ${p}</b>`).join('')}</div><p>I fandt alle par sammen.</p>`:''))}
    else{laas=true;vent(1200,()=>{x.classList.remove('op');y.classList.remove('op');laas=false;tur=(tur+1)%n;vis()})}})}}
 
-function familie(el,g){let P=LS.get('nour_fam',null);if(!Array.isArray(P)||P.length<2||P.some(x=>!(x>=0&&x<3)))P=[0,2];const L0=laer().then(m=>m.L).catch(()=>({}));
+function familie(el,g){let P=LS.get('nour_fam',null);if(!Array.isArray(P)||P.length<2||P.some(x=>!(x>=0&&x<3)))P=[0,2];let L1=null;const L0=laer().then(m=>L1=m.L).catch(()=>({}));
  (function op(){el.innerHTML=`<p class="lgq">Hvem er med? Vælg alder, så får alle spørgsmål, der passer.</p><div class="pl">${P.map((a,i)=>`<div><b data-nt>${TEGN[i]}</b><div class="chip" data-nt>${ALD.map((x,j)=>`<button data-p="${i}" data-a="${j}" class="${a===j?'on':''}">${x}</button>`).join('')}</div>${P.length>2?`<button class="fj" data-f="${i}" aria-label="Fjern spiller">✕</button>`:''}</div>`).join('')}</div><div class="lgk">${P.length<6?'<button class="btn b2" id="til">+ <span>En mere</span></button>':''}<button class="btn b1" id="go">▶ <span>Start</span></button></div>`;
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{P[b.dataset.p]=+b.dataset.a;op()});el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{P.splice(b.dataset.f,1);op()});if($('#til'))$('#til').onclick=()=>{P.push(1);op()};
-  $('#go').onclick=()=>{LS.set('nour_fam',P);L0.then(spil)}})();
+  $('#go').onclick=()=>{LS.set('nour_fam',P);L1?spil(L1):L0.then(spil)}})();
  function spil(L){const t0=tok;const H=Object.entries(L).filter(x=>x[1].q).map(([k,x])=>({q:x.q,o:x.v,a:0,e:x.f,iq:`laer-${k}-q`,ie:`laer-${k}-f`})),Q=QZ.map((lv,l)=>lv.map((x,i)=>({...x,iq:`quiz-${l}-${i}-q`,ie:`quiz-${l}-${i}-e`,io:`quiz-${l}-${i}-`}))),D=[mix(Q[0].concat(H.slice())),mix(Q[1].concat(H.slice())),mix(Q[2])],brugt=new Set(),S=P.map(()=>0),R=P.length>3?3:4,af=R*P.length;let n=0;
   const hent=a=>{for(;;){if(!D[a].length)D[a]=mix(Q[a]),D[a].forEach(x=>brugt.delete(x.q));const x=D[a].pop();if(!brugt.has(x.q)){brugt.add(x.q);return x}}};
   (function ny(){if(!lever(t0))return;if(n>=af){const s=S.reduce((a,b)=>a+b,0);return slut(el,g,Math.min(10,s),`<div class="tur" data-nt>${S.map((p,i)=>`<b>${TEGN[i]} ⭐ ${p}</b>`).join('')}</div><p>I samlede stjernerne sammen. Giv hinanden et kram eller en high five!</p>`)}
@@ -112,7 +114,7 @@ function familie(el,g){let P=LS.get('nour_fam',null);if(!Array.isArray(P)||P.len
    valg(el,x.a,()=>{S[i]++;n++;el.querySelector('.hjp').hidden=true;const e=document.createElement('div');e.className='qex';e.innerHTML=`<span>${x.e}</span>`;el.append(e);if(P[i]===0)lyt(x.ie,x.e);naeste(el,ny)})})()}}
 
 function forklar(el,g){let c=1;const KAT=[1,2,4,5];(function op(){el.innerHTML=`<p class="lgq">Vælg, hvad I vil gætte</p><div class="bil n4 kat">${KAT.map(x=>`<button data-c="${x}" class="${x===c?'on':''}"><span data-nt>${WORDS[x][1]}</span><small>${WORDS[x][0]}</small></button>`).join('')}</div><div class="lgk"><button class="btn b1" id="go">▶ <span>Start</span></button></div>`;
-  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;op()});$('#go').onclick=()=>{const R=mix(ORD.filter(o=>o.g===c));let i=0,s=0;const af=Math.min(6,R.length);
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;op()});$('#go').onclick=()=>{const R=mix(ORD.filter(o=>o.g===c&&o.da!==ORD.find(x=>x.id==='ord-5-5').da));let i=0,s=0;const af=Math.min(6,R.length);
   (function ny(){if(s>=af||i>=R.length)return slut(el,g,s);const o=R[i];el.innerHTML=bar(s,af,s)+`<div class="lgm"><p class="lgq">Giv telefonen til den, der skal forklare. De andre kigger væk.</p><button class="btn b1 stb" id="vis">Vis ordet</button></div>`;
    $('#vis').onclick=()=>{el.innerHTML=bar(s,af,s)+`<div class="lgm fkk"><div class="bgb">${o.em}</div><h4>${o.da}</h4><div class="ar" lang="ar">${o.ar}</div><i data-nt>${o.tr}</i><p class="note">Forklar med ord, uden at sige selve ordet.</p></div><div class="lgk"><button class="btn b2" id="nej">Et andet ord</button><button class="btn b1" id="ja">⭐ <span>Gættet!</span></button></div>`;$('#nej').onclick=()=>{i++;ny()};$('#ja').onclick=()=>{i++;s++;sigOrd(o);ny()}}})()}})()}
 
