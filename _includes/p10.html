@@ -58,16 +58,16 @@ $("o-mail").hidden = sent;
 });
 $("o-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastMsg); $("o-st").textContent = T[L].o_copied; } catch (x) { $("o-st").textContent = T[L].o_cfail; } });
 $("o-new").addEventListener("click", () => { $("cf").reset(); $("cf").hidden = false; $("c-ok-box").hidden = true; $("o-st").textContent = ""; });
-const CP = { 0: 0, 1: 1495, 2: 2995, 3: 3995, 5: 5795 };
+const CP = { 0: 0, 3: 795, 5: 1495, 7: 2495 };
 const CV = { ai: { 0: 0, 1: 2395, 2: 4495, 4: 7995 }, film: { 0: 0, 1: 3995, 2: 7495, 4: 13995 } };
-const C = { p: 1, v: 1, t: "ai" };
+const C = { p: 3, v: 1, t: "ai" };
 const fmt = (n) => n.toLocaleString(L === "en" ? "en-GB" : "da-DK");
 function opts(id, vals, key, label) {
 $(id).innerHTML = vals.map((v) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${String(C[key]) === String(v)}">${esc(label ? label(v) : v)}</button>`).join("");
 }
 function renderCalc() {
 const t = T[L];
-opts("cl-p", [0, 1, 2, 3, 5], "p"); opts("cl-v", [0, 1, 2, 4], "v"); opts("cl-t", ["ai", "film"], "t", (v) => v === "ai" ? t.cl_ai : t.cl_film);
+opts("cl-p", [0, 3, 5, 7], "p"); opts("cl-v", [0, 1, 2, 4], "v"); opts("cl-t", ["ai", "film"], "t", (v) => v === "ai" ? t.cl_ai : t.cl_film);
 const price = CP[C.p] + CV[C.t][C.v];
 $("cl-price").textContent = fmt(price);
 let w = "";
