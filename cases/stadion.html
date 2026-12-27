@@ -62,6 +62,7 @@ h1,h2,p{margin:0}
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
   <b>WASLA</b><i>3D billetsalg · ← wasla.dk</i>
 </a>
+<a id="faa" class="glass" href="/#kontakt">Få sådan en til jeres klub →</a>
 <button id="mapbtn" class="glass" type="button">Oversigt</button>
 <div id="zoom" class="glass"><button id="zin" type="button" aria-label="Zoom ind">+</button><button id="zout" type="button" aria-label="Zoom ud">−</button></div>
 <div id="tip"></div>
@@ -197,6 +198,11 @@ h1,h2,p{margin:0}
 @media (min-width:861px) and (max-width:1240px){#bar{flex-wrap:wrap;row-gap:10px;justify-content:space-between}#info,#empty{flex:1 0 100%!important}#zoom{bottom:auto!important;top:76px;left:16px;right:auto!important}}
 @media (max-width:380px){.acts button{font-size:12px!important;padding:0 4px!important}.qty button{width:28px!important}}
 .has-sel #choose{display:none}
+/* Vejen fra demoen til Wasla */
+#faa{position:fixed;left:16px;top:74px;z-index:3;padding:9px 13px;border-radius:12px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+#faa:hover{background:#fff;color:#0b0d12}
+@media (min-width:861px) and (max-width:1240px){#faa{top:188px}}
+@media (max-width:860px){#faa{top:110px}body:has(#side.open) #faa{display:none}}
 </style>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
   <div class="box glass">
