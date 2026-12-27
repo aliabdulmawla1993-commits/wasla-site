@@ -1474,5 +1474,757 @@
  {
   "id": "historie-elefanten-3x1",
   "text": "If they turned the elephant another way, it walked happily. If they turned it towards the Kaaba, it lay down. It could not be persuaded!"
+ },
+ {
+  "id": "spil-hoer",
+  "text": "Listen to the Arabic word and tap the right picture."
+ },
+ {
+  "id": "spil-mangler",
+  "text": "Remember the things. One of them disappears. Which one?"
+ },
+ {
+  "id": "spil-bobler",
+  "text": "Listen to the letter and tap the right bubble."
+ },
+ {
+  "id": "spil-tael",
+  "text": "Count the things and find the right Arabic number."
+ },
+ {
+  "id": "spil-bygord",
+  "text": "Put the letters together to make a word. Start from the right."
+ },
+ {
+  "id": "spil-raekke",
+  "text": "Tap the pictures in the order it happened."
+ },
+ {
+  "id": "spil-hvilken",
+  "text": "Look at the picture and find the story it comes from."
+ },
+ {
+  "id": "spil-duaer",
+  "text": "Which dua fits what is happening?"
+ },
+ {
+  "id": "spil-familie",
+  "text": "Pass the phone around. Young and old each get their own questions."
+ },
+ {
+  "id": "spil-vend",
+  "text": "Turn over two cards and find the ones that belong together."
+ },
+ {
+  "id": "spil-forklar",
+  "text": "Explain the word to the others without saying it. Who can guess it?"
+ },
+ {
+  "id": "spil-snakke",
+  "text": "Read the question aloud and talk about it before you see the answer."
+ },
+ {
+  "id": "spil-gerning",
+  "text": "Three small things you can do today. Tap when they are done."
+ },
+ {
+  "id": "quiz-0-0-q",
+  "text": "What do we say before we eat?"
+ },
+ {
+  "id": "quiz-0-0-0",
+  "text": "Bismillah"
+ },
+ {
+  "id": "quiz-0-0-1",
+  "text": "Good night"
+ },
+ {
+  "id": "quiz-0-0-2",
+  "text": "Hello"
+ },
+ {
+  "id": "quiz-0-0-e",
+  "text": "We say \"Bismillah\" – in the name of Allah."
+ },
+ {
+  "id": "quiz-0-1-q",
+  "text": "What did the prophet Nuh (AS) build?"
+ },
+ {
+  "id": "quiz-0-1-0",
+  "text": "A house"
+ },
+ {
+  "id": "quiz-0-1-1",
+  "text": "A great ship"
+ },
+ {
+  "id": "quiz-0-1-2",
+  "text": "A bridge"
+ },
+ {
+  "id": "quiz-0-1-e",
+  "text": "Allah told Nuh (AS) to build a great ship."
+ },
+ {
+  "id": "quiz-0-2-q",
+  "text": "What swallowed the prophet Yunus (AS)?"
+ },
+ {
+  "id": "quiz-0-2-0",
+  "text": "A big fish"
+ },
+ {
+  "id": "quiz-0-2-1",
+  "text": "A lion"
+ },
+ {
+  "id": "quiz-0-2-2",
+  "text": "A bird"
+ },
+ {
+  "id": "quiz-0-2-e",
+  "text": "A huge fish swallowed Yunus (AS), and he prayed to Allah inside the darkness."
+ },
+ {
+  "id": "quiz-0-3-q",
+  "text": "Which animal spoke to the prophet Sulayman (AS)?"
+ },
+ {
+  "id": "quiz-0-3-0",
+  "text": "An ant"
+ },
+ {
+  "id": "quiz-0-3-1",
+  "text": "A horse"
+ },
+ {
+  "id": "quiz-0-3-2",
+  "text": "A cat"
+ },
+ {
+  "id": "quiz-0-3-e",
+  "text": "A little ant warned the other ants, and Sulayman (AS) smiled."
+ },
+ {
+  "id": "quiz-0-4-q",
+  "text": "What do we say when we have eaten?"
+ },
+ {
+  "id": "quiz-0-4-0",
+  "text": "Sorry"
+ },
+ {
+  "id": "quiz-0-4-1",
+  "text": "Alhamdulillah"
+ },
+ {
+  "id": "quiz-0-4-2",
+  "text": "Goodbye"
+ },
+ {
+  "id": "quiz-0-4-e",
+  "text": "\"Alhamdulillah\" – all praise belongs to Allah."
+ },
+ {
+  "id": "quiz-0-5-q",
+  "text": "How do Muslims greet each other?"
+ },
+ {
+  "id": "quiz-0-5-0",
+  "text": "As-salamu alaykum"
+ },
+ {
+  "id": "quiz-0-5-1",
+  "text": "Good morning"
+ },
+ {
+  "id": "quiz-0-5-2",
+  "text": "Hi"
+ },
+ {
+  "id": "quiz-0-5-e",
+  "text": "\"As-salamu alaykum\" means \"peace be upon you\"."
+ },
+ {
+  "id": "quiz-0-6-q",
+  "text": "What do we say when we hope something will happen tomorrow?"
+ },
+ {
+  "id": "quiz-0-6-0",
+  "text": "InshaAllah"
+ },
+ {
+  "id": "quiz-0-6-1",
+  "text": "Alhamdulillah"
+ },
+ {
+  "id": "quiz-0-6-2",
+  "text": "Bismillah"
+ },
+ {
+  "id": "quiz-0-6-e",
+  "text": "\"InshaAllah\" means \"if Allah wills\"."
+ },
+ {
+  "id": "quiz-0-7-q",
+  "text": "Who created the heavens and the earth?"
+ },
+ {
+  "id": "quiz-0-7-0",
+  "text": "The sun"
+ },
+ {
+  "id": "quiz-0-7-1",
+  "text": "Allah"
+ },
+ {
+  "id": "quiz-0-7-2",
+  "text": "The moon"
+ },
+ {
+  "id": "quiz-0-7-e",
+  "text": "Allah created everything: the sky, the earth and you."
+ },
+ {
+  "id": "quiz-0-8-q",
+  "text": "What is the house called where Muslims pray together?"
+ },
+ {
+  "id": "quiz-0-8-0",
+  "text": "A school"
+ },
+ {
+  "id": "quiz-0-8-1",
+  "text": "A shop"
+ },
+ {
+  "id": "quiz-0-8-2",
+  "text": "A mosque"
+ },
+ {
+  "id": "quiz-0-8-e",
+  "text": "In the mosque we pray together. In Arabic it is called masjid."
+ },
+ {
+  "id": "quiz-0-9-q",
+  "text": "What do we do before we pray?"
+ },
+ {
+  "id": "quiz-0-9-0",
+  "text": "We sleep"
+ },
+ {
+  "id": "quiz-0-9-1",
+  "text": "We wash"
+ },
+ {
+  "id": "quiz-0-9-2",
+  "text": "We go for a run"
+ },
+ {
+  "id": "quiz-0-9-e",
+  "text": "We wash in a special way, if we haven't already. It is called wudu."
+ },
+ {
+  "id": "quiz-0-10-q",
+  "text": "What is the name of the book Allah sent to the Prophet Muhammad ﷺ?"
+ },
+ {
+  "id": "quiz-0-10-0",
+  "text": "Quran"
+ },
+ {
+  "id": "quiz-0-10-1",
+  "text": "A cookbook"
+ },
+ {
+  "id": "quiz-0-10-2",
+  "text": "A dictionary"
+ },
+ {
+  "id": "quiz-0-10-e",
+  "text": "The Quran is the word of Allah."
+ },
+ {
+  "id": "quiz-0-11-q",
+  "text": "How should we treat animals?"
+ },
+ {
+  "id": "quiz-0-11-0",
+  "text": "Harshly"
+ },
+ {
+  "id": "quiz-0-11-1",
+  "text": "We shouldn't care"
+ },
+ {
+  "id": "quiz-0-11-2",
+  "text": "Kindly and gently"
+ },
+ {
+  "id": "quiz-0-11-e",
+  "text": "A man gave water to a thirsty dog, and Allah forgave him."
+ },
+ {
+  "id": "quiz-0-12-q",
+  "text": "Which hand do we eat with?"
+ },
+ {
+  "id": "quiz-0-12-0",
+  "text": "The right"
+ },
+ {
+  "id": "quiz-0-12-1",
+  "text": "The left"
+ },
+ {
+  "id": "quiz-0-12-2",
+  "text": "Neither"
+ },
+ {
+  "id": "quiz-0-12-e",
+  "text": "The Prophet ﷺ taught a child to say \"Bismillah\" and eat with the right hand."
+ },
+ {
+  "id": "quiz-0-13-q",
+  "text": "What do people look for in the sky when Ramadan is about to begin?"
+ },
+ {
+  "id": "quiz-0-13-0",
+  "text": "A rainbow"
+ },
+ {
+  "id": "quiz-0-13-1",
+  "text": "The new moon"
+ },
+ {
+  "id": "quiz-0-13-2",
+  "text": "A bird"
+ },
+ {
+  "id": "quiz-0-13-e",
+  "text": "The new moon shows that the month is beginning."
+ },
+ {
+  "id": "laer-adam-q-0",
+  "text": "He asked Allah for forgiveness"
+ },
+ {
+  "id": "laer-adam-q-1",
+  "text": "He hid"
+ },
+ {
+  "id": "laer-adam-q-2",
+  "text": "He became angry"
+ },
+ {
+  "id": "laer-tre-q-0",
+  "text": "He was truthful"
+ },
+ {
+  "id": "laer-tre-q-1",
+  "text": "He was a king"
+ },
+ {
+  "id": "laer-tre-q-2",
+  "text": "He built a ship"
+ },
+ {
+  "id": "laer-nuh-q-0",
+  "text": "They made fun of him"
+ },
+ {
+  "id": "laer-nuh-q-1",
+  "text": "They helped him"
+ },
+ {
+  "id": "laer-nuh-q-2",
+  "text": "They gave him food"
+ },
+ {
+  "id": "laer-hud-q-0",
+  "text": "A cold wind"
+ },
+ {
+  "id": "laer-hud-q-1",
+  "text": "A great army"
+ },
+ {
+  "id": "laer-hud-q-2",
+  "text": "A flood"
+ },
+ {
+  "id": "laer-salih-q-0",
+  "text": "A she-camel"
+ },
+ {
+  "id": "laer-salih-q-1",
+  "text": "A star"
+ },
+ {
+  "id": "laer-salih-q-2",
+  "text": "A lion"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-0",
+  "text": "They disappeared again"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-1",
+  "text": "They became bigger"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-2",
+  "text": "They fell down"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-0",
+  "text": "Cool and peaceful"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-1",
+  "text": "Even hotter"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-2",
+  "text": "Completely black"
+ },
+ {
+  "id": "laer-lut-q-0",
+  "text": "Angels"
+ },
+ {
+  "id": "laer-lut-q-1",
+  "text": "Merchants"
+ },
+ {
+  "id": "laer-lut-q-2",
+  "text": "His brothers"
+ },
+ {
+  "id": "laer-ismail-q-0",
+  "text": "Zamzam"
+ },
+ {
+  "id": "laer-ismail-q-1",
+  "text": "Safa"
+ },
+ {
+  "id": "laer-ismail-q-2",
+  "text": "Marwa"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-0",
+  "text": "Twelve"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-1",
+  "text": "Two"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-2",
+  "text": "Seven"
+ },
+ {
+  "id": "laer-yusuf-q-0",
+  "text": "Eleven"
+ },
+ {
+  "id": "laer-yusuf-q-1",
+  "text": "Three"
+ },
+ {
+  "id": "laer-yusuf-q-2",
+  "text": "A hundred"
+ },
+ {
+  "id": "laer-ayyub-q-0",
+  "text": "A spring appeared"
+ },
+ {
+  "id": "laer-ayyub-q-1",
+  "text": "It became night"
+ },
+ {
+  "id": "laer-ayyub-q-2",
+  "text": "A tree fell over"
+ },
+ {
+  "id": "laer-shuayb-q-0",
+  "text": "To give full weight"
+ },
+ {
+  "id": "laer-shuayb-q-1",
+  "text": "To close the shop"
+ },
+ {
+  "id": "laer-shuayb-q-2",
+  "text": "To shout louder"
+ },
+ {
+  "id": "laer-musa-kurv-q-0",
+  "text": "His own mother"
+ },
+ {
+  "id": "laer-musa-kurv-q-1",
+  "text": "A soldier"
+ },
+ {
+  "id": "laer-musa-kurv-q-2",
+  "text": "A fisherman"
+ },
+ {
+  "id": "laer-musa-farao-q-0",
+  "text": "A snake"
+ },
+ {
+  "id": "laer-musa-farao-q-1",
+  "text": "A tree"
+ },
+ {
+  "id": "laer-musa-farao-q-2",
+  "text": "A sword"
+ },
+ {
+  "id": "laer-musa-hav-q-0",
+  "text": "His staff"
+ },
+ {
+  "id": "laer-musa-hav-q-1",
+  "text": "A stone"
+ },
+ {
+  "id": "laer-musa-hav-q-2",
+  "text": "His hand"
+ },
+ {
+  "id": "laer-dawud-q-0",
+  "text": "The mountains and the birds"
+ },
+ {
+  "id": "laer-dawud-q-1",
+  "text": "The fish"
+ },
+ {
+  "id": "laer-dawud-q-2",
+  "text": "The kings"
+ },
+ {
+  "id": "laer-sulayman-q-0",
+  "text": "He smiled"
+ },
+ {
+  "id": "laer-sulayman-q-1",
+  "text": "He ran away"
+ },
+ {
+  "id": "laer-sulayman-q-2",
+  "text": "He became angry"
+ },
+ {
+  "id": "laer-ilyas-q-0",
+  "text": "Speaking the truth"
+ },
+ {
+  "id": "laer-ilyas-q-1",
+  "text": "Building houses"
+ },
+ {
+  "id": "laer-ilyas-q-2",
+  "text": "Travelling away"
+ },
+ {
+  "id": "laer-yunus-q-0",
+  "text": "He prayed to Allah"
+ },
+ {
+  "id": "laer-yunus-q-1",
+  "text": "He slept"
+ },
+ {
+  "id": "laer-yunus-q-2",
+  "text": "He sang"
+ },
+ {
+  "id": "laer-zakariya-q-0",
+  "text": "Fruit and food"
+ },
+ {
+  "id": "laer-zakariya-q-1",
+  "text": "Gold"
+ },
+ {
+  "id": "laer-zakariya-q-2",
+  "text": "A letter"
+ },
+ {
+  "id": "laer-isa-q-0",
+  "text": "Fresh dates"
+ },
+ {
+  "id": "laer-isa-q-1",
+  "text": "Apples"
+ },
+ {
+  "id": "laer-isa-q-2",
+  "text": "Leaves"
+ },
+ {
+  "id": "laer-muhammad-q-0",
+  "text": "Read!"
+ },
+ {
+  "id": "laer-muhammad-q-1",
+  "text": "Run!"
+ },
+ {
+  "id": "laer-muhammad-q-2",
+  "text": "Sleep!"
+ },
+ {
+  "id": "laer-hulen-q-0",
+  "text": "309 years"
+ },
+ {
+  "id": "laer-hulen-q-1",
+  "text": "One night"
+ },
+ {
+  "id": "laer-hulen-q-2",
+  "text": "A week"
+ },
+ {
+  "id": "laer-luqman-q-0",
+  "text": "With a calm voice"
+ },
+ {
+  "id": "laer-luqman-q-1",
+  "text": "Very loudly"
+ },
+ {
+  "id": "laer-luqman-q-2",
+  "text": "Not at all"
+ },
+ {
+  "id": "laer-elefanten-q-0",
+  "text": "The birds"
+ },
+ {
+  "id": "laer-elefanten-q-1",
+  "text": "The elephant"
+ },
+ {
+  "id": "laer-elefanten-q-2",
+  "text": "The children"
+ },
+ {
+  "id": "godt-0",
+  "text": "Say salam to everyone at home before they say it to you."
+ },
+ {
+  "id": "godt-1",
+  "text": "Tidy up after yourself without being asked."
+ },
+ {
+  "id": "godt-2",
+  "text": "Call a grandparent or someone you miss."
+ },
+ {
+  "id": "godt-3",
+  "text": "Share something you love with someone else."
+ },
+ {
+  "id": "godt-4",
+  "text": "Say thank you to the one who made the food."
+ },
+ {
+  "id": "godt-5",
+  "text": "Water a plant, or put out water for the birds."
+ },
+ {
+  "id": "godt-6",
+  "text": "Read a short surah together."
+ },
+ {
+  "id": "godt-7",
+  "text": "Say sorry to someone you have upset."
+ },
+ {
+  "id": "godt-8",
+  "text": "Help someone in the family with a task."
+ },
+ {
+  "id": "godt-9",
+  "text": "Pray a prayer together."
+ },
+ {
+  "id": "godt-10",
+  "text": "Tell each other three things you are thankful for."
+ },
+ {
+  "id": "godt-11",
+  "text": "Pick up a piece of litter and throw it away."
+ },
+ {
+  "id": "quiz-1-0-q",
+  "text": "How many prayers are prayed each day?"
+ },
+ {
+  "id": "quiz-1-1-q",
+  "text": "What did Allah say to the fire when Ibrahim (AS) was thrown into it?"
+ },
+ {
+  "id": "quiz-1-2-q",
+  "text": "How many letters does the Arabic alphabet have?"
+ },
+ {
+  "id": "quiz-1-3-q",
+  "text": "What did Yusuf (AS) dream about?"
+ },
+ {
+  "id": "quiz-1-4-q",
+  "text": "Who was the first human?"
+ },
+ {
+  "id": "quiz-1-5-q",
+  "text": "What is the name of the spring in Makkah that sprang up by Ismail (AS)?"
+ },
+ {
+  "id": "quiz-1-6-q",
+  "text": "In which month do Muslims fast?"
+ },
+ {
+  "id": "quiz-1-7-q",
+  "text": "Which surah comes first in the Quran?"
+ },
+ {
+  "id": "quiz-1-8-q",
+  "text": "How many surahs are there in the Quran?"
+ },
+ {
+  "id": "quiz-1-9-q",
+  "text": "What is the celebration right after Ramadan called?"
+ },
+ {
+  "id": "quiz-1-10-q",
+  "text": "What does the word \"islam\" mean?"
+ },
+ {
+  "id": "quiz-1-11-q",
+  "text": "In which city was the Prophet Muhammad ﷺ born?"
+ },
+ {
+  "id": "quiz-1-12-q",
+  "text": "Which angel brought the Quran to the Prophet Muhammad ﷺ?"
+ },
+ {
+  "id": "quiz-1-13-q",
+  "text": "What is the meal called before the fast begins in the morning?"
+ },
+ {
+  "id": "quiz-1-14-q",
+  "text": "Which prayer do we pray before sunrise?"
  }
 ]

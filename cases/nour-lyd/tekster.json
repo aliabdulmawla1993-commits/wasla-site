@@ -2963,5 +2963,945 @@
   "id": "historie-elefanten-3x1",
   "lang": "da",
   "text": "Vendte de elefanten en anden vej, gik den gerne. Vendte de den mod Kaaba, lagde den sig ned. Den kunne ikke lokkes!"
+ },
+ {
+  "id": "spil-hoer",
+  "lang": "da",
+  "text": "Lyt til det arabiske ord, og tryk på det rigtige billede."
+ },
+ {
+  "id": "spil-mangler",
+  "lang": "da",
+  "text": "Husk tingene. En af dem bliver væk. Hvilken?"
+ },
+ {
+  "id": "spil-bobler",
+  "lang": "da",
+  "text": "Lyt til bogstavet, og tryk på den rigtige boble."
+ },
+ {
+  "id": "spil-tael",
+  "lang": "da",
+  "text": "Tæl tingene, og find det rigtige arabiske tal."
+ },
+ {
+  "id": "spil-bygord",
+  "lang": "da",
+  "text": "Sæt bogstaverne sammen til et ord. Begynd fra højre."
+ },
+ {
+  "id": "spil-raekke",
+  "lang": "da",
+  "text": "Tryk på billederne i den rækkefølge, det skete."
+ },
+ {
+  "id": "spil-hvilken",
+  "lang": "da",
+  "text": "Se på billedet, og find historien, det kommer fra."
+ },
+ {
+  "id": "spil-duaer",
+  "lang": "da",
+  "text": "Hvilken dua passer til det, der sker?"
+ },
+ {
+  "id": "spil-familie",
+  "lang": "da",
+  "text": "Send telefonen rundt. Små og store får hver deres spørgsmål."
+ },
+ {
+  "id": "spil-vend",
+  "lang": "da",
+  "text": "Vend to kort, og find dem, der hører sammen."
+ },
+ {
+  "id": "spil-forklar",
+  "lang": "da",
+  "text": "Forklar ordet for de andre, uden at sige det. Hvem kan gætte det?"
+ },
+ {
+  "id": "spil-snakke",
+  "lang": "da",
+  "text": "Læs spørgsmålet højt, og snak om det, før I ser svaret."
+ },
+ {
+  "id": "spil-gerning",
+  "lang": "da",
+  "text": "Tre små ting, I kan gøre i dag. Tryk, når de er gjort."
+ },
+ {
+  "id": "quiz-0-0-q",
+  "lang": "da",
+  "text": "Hvad siger vi, før vi spiser?"
+ },
+ {
+  "id": "quiz-0-0-0",
+  "lang": "da",
+  "text": "Bismillah"
+ },
+ {
+  "id": "quiz-0-0-1",
+  "lang": "da",
+  "text": "Godnat"
+ },
+ {
+  "id": "quiz-0-0-2",
+  "lang": "da",
+  "text": "Hej"
+ },
+ {
+  "id": "quiz-0-0-e",
+  "lang": "da",
+  "text": "Vi siger \"Bismillah\" – i Allahs navn."
+ },
+ {
+  "id": "quiz-0-1-q",
+  "lang": "da",
+  "text": "Hvad byggede profeten Nuh (AS)?"
+ },
+ {
+  "id": "quiz-0-1-0",
+  "lang": "da",
+  "text": "Et hus"
+ },
+ {
+  "id": "quiz-0-1-1",
+  "lang": "da",
+  "text": "En stor båd"
+ },
+ {
+  "id": "quiz-0-1-2",
+  "lang": "da",
+  "text": "En bro"
+ },
+ {
+  "id": "quiz-0-1-e",
+  "lang": "da",
+  "text": "Allah sagde til Nuh (AS), at han skulle bygge en stor båd."
+ },
+ {
+  "id": "quiz-0-2-q",
+  "lang": "da",
+  "text": "Hvem slugte profeten Yunus (AS)?"
+ },
+ {
+  "id": "quiz-0-2-0",
+  "lang": "da",
+  "text": "En stor fisk"
+ },
+ {
+  "id": "quiz-0-2-1",
+  "lang": "da",
+  "text": "En løve"
+ },
+ {
+  "id": "quiz-0-2-2",
+  "lang": "da",
+  "text": "En fugl"
+ },
+ {
+  "id": "quiz-0-2-e",
+  "lang": "da",
+  "text": "En kæmpe fisk slugte Yunus (AS), og han bad til Allah inde i mørket."
+ },
+ {
+  "id": "quiz-0-3-q",
+  "lang": "da",
+  "text": "Hvilket dyr talte til profeten Sulayman (AS)?"
+ },
+ {
+  "id": "quiz-0-3-0",
+  "lang": "da",
+  "text": "En myre"
+ },
+ {
+  "id": "quiz-0-3-1",
+  "lang": "da",
+  "text": "En hest"
+ },
+ {
+  "id": "quiz-0-3-2",
+  "lang": "da",
+  "text": "En kat"
+ },
+ {
+  "id": "quiz-0-3-e",
+  "lang": "da",
+  "text": "En lille myre advarede de andre myrer, og Sulayman (AS) smilede."
+ },
+ {
+  "id": "quiz-0-4-q",
+  "lang": "da",
+  "text": "Hvad siger vi, når vi har spist?"
+ },
+ {
+  "id": "quiz-0-4-0",
+  "lang": "da",
+  "text": "Undskyld"
+ },
+ {
+  "id": "quiz-0-4-1",
+  "lang": "da",
+  "text": "Alhamdulillah"
+ },
+ {
+  "id": "quiz-0-4-2",
+  "lang": "da",
+  "text": "Farvel"
+ },
+ {
+  "id": "quiz-0-4-e",
+  "lang": "da",
+  "text": "\"Alhamdulillah\" – al pris tilhører Allah."
+ },
+ {
+  "id": "quiz-0-5-q",
+  "lang": "da",
+  "text": "Hvordan hilser muslimer på hinanden?"
+ },
+ {
+  "id": "quiz-0-5-0",
+  "lang": "da",
+  "text": "As-salamu alaykum"
+ },
+ {
+  "id": "quiz-0-5-1",
+  "lang": "da",
+  "text": "Godmorgen"
+ },
+ {
+  "id": "quiz-0-5-2",
+  "lang": "da",
+  "text": "Hallo"
+ },
+ {
+  "id": "quiz-0-5-e",
+  "lang": "da",
+  "text": "\"As-salamu alaykum\" betyder \"fred være med jer\"."
+ },
+ {
+  "id": "quiz-0-6-q",
+  "lang": "da",
+  "text": "Hvad siger vi, når vi håber, at noget sker i morgen?"
+ },
+ {
+  "id": "quiz-0-6-0",
+  "lang": "da",
+  "text": "InshaAllah"
+ },
+ {
+  "id": "quiz-0-6-1",
+  "lang": "da",
+  "text": "Alhamdulillah"
+ },
+ {
+  "id": "quiz-0-6-2",
+  "lang": "da",
+  "text": "Bismillah"
+ },
+ {
+  "id": "quiz-0-6-e",
+  "lang": "da",
+  "text": "\"InshaAllah\" betyder \"hvis Allah vil\"."
+ },
+ {
+  "id": "quiz-0-7-q",
+  "lang": "da",
+  "text": "Hvem har skabt himlen og jorden?"
+ },
+ {
+  "id": "quiz-0-7-0",
+  "lang": "da",
+  "text": "Solen"
+ },
+ {
+  "id": "quiz-0-7-1",
+  "lang": "da",
+  "text": "Allah"
+ },
+ {
+  "id": "quiz-0-7-2",
+  "lang": "da",
+  "text": "Månen"
+ },
+ {
+  "id": "quiz-0-7-e",
+  "lang": "da",
+  "text": "Allah har skabt alt: himlen, jorden og dig."
+ },
+ {
+  "id": "quiz-0-8-q",
+  "lang": "da",
+  "text": "Hvad hedder huset, hvor muslimer beder sammen?"
+ },
+ {
+  "id": "quiz-0-8-0",
+  "lang": "da",
+  "text": "En skole"
+ },
+ {
+  "id": "quiz-0-8-1",
+  "lang": "da",
+  "text": "En butik"
+ },
+ {
+  "id": "quiz-0-8-2",
+  "lang": "da",
+  "text": "En moské"
+ },
+ {
+  "id": "quiz-0-8-e",
+  "lang": "da",
+  "text": "I moskeen beder man sammen. På arabisk hedder den masjid."
+ },
+ {
+  "id": "quiz-0-9-q",
+  "lang": "da",
+  "text": "Hvad gør vi, før vi beder?"
+ },
+ {
+  "id": "quiz-0-9-0",
+  "lang": "da",
+  "text": "Vi sover"
+ },
+ {
+  "id": "quiz-0-9-1",
+  "lang": "da",
+  "text": "Vi vasker os"
+ },
+ {
+  "id": "quiz-0-9-2",
+  "lang": "da",
+  "text": "Vi løber en tur"
+ },
+ {
+  "id": "quiz-0-9-e",
+  "lang": "da",
+  "text": "Vi vasker os på en særlig måde, hvis vi ikke allerede har gjort det. Det hedder wudu."
+ },
+ {
+  "id": "quiz-0-10-q",
+  "lang": "da",
+  "text": "Hvad hedder bogen, som Allah sendte til Profeten Muhammad ﷺ?"
+ },
+ {
+  "id": "quiz-0-10-0",
+  "lang": "da",
+  "text": "Koranen"
+ },
+ {
+  "id": "quiz-0-10-1",
+  "lang": "da",
+  "text": "En kogebog"
+ },
+ {
+  "id": "quiz-0-10-2",
+  "lang": "da",
+  "text": "En ordbog"
+ },
+ {
+  "id": "quiz-0-10-e",
+  "lang": "da",
+  "text": "Koranen er Allahs ord."
+ },
+ {
+  "id": "quiz-0-11-q",
+  "lang": "da",
+  "text": "Hvordan skal vi være mod dyr?"
+ },
+ {
+  "id": "quiz-0-11-0",
+  "lang": "da",
+  "text": "Hårde"
+ },
+ {
+  "id": "quiz-0-11-1",
+  "lang": "da",
+  "text": "Ligeglade"
+ },
+ {
+  "id": "quiz-0-11-2",
+  "lang": "da",
+  "text": "Gode og blide"
+ },
+ {
+  "id": "quiz-0-11-e",
+  "lang": "da",
+  "text": "En mand gav en tørstig hund vand, og Allah tilgav ham."
+ },
+ {
+  "id": "quiz-0-12-q",
+  "lang": "da",
+  "text": "Hvilken hånd spiser vi med?"
+ },
+ {
+  "id": "quiz-0-12-0",
+  "lang": "da",
+  "text": "Den højre"
+ },
+ {
+  "id": "quiz-0-12-1",
+  "lang": "da",
+  "text": "Den venstre"
+ },
+ {
+  "id": "quiz-0-12-2",
+  "lang": "da",
+  "text": "Ingen af dem"
+ },
+ {
+  "id": "quiz-0-12-e",
+  "lang": "da",
+  "text": "Profeten ﷺ lærte et barn at sige \"Bismillah\" og spise med højre hånd."
+ },
+ {
+  "id": "quiz-0-13-q",
+  "lang": "da",
+  "text": "Hvad ser man efter på himlen, når Ramadan skal begynde?"
+ },
+ {
+  "id": "quiz-0-13-0",
+  "lang": "da",
+  "text": "En regnbue"
+ },
+ {
+  "id": "quiz-0-13-1",
+  "lang": "da",
+  "text": "Den nye måne"
+ },
+ {
+  "id": "quiz-0-13-2",
+  "lang": "da",
+  "text": "En fugl"
+ },
+ {
+  "id": "quiz-0-13-e",
+  "lang": "da",
+  "text": "Den nye måne viser, at måneden begynder."
+ },
+ {
+  "id": "laer-adam-q-0",
+  "lang": "da",
+  "text": "Han bad Allah om tilgivelse"
+ },
+ {
+  "id": "laer-adam-q-1",
+  "lang": "da",
+  "text": "Han gemte sig"
+ },
+ {
+  "id": "laer-adam-q-2",
+  "lang": "da",
+  "text": "Han blev vred"
+ },
+ {
+  "id": "laer-tre-q-0",
+  "lang": "da",
+  "text": "Han var sandfærdig"
+ },
+ {
+  "id": "laer-tre-q-1",
+  "lang": "da",
+  "text": "Han var konge"
+ },
+ {
+  "id": "laer-tre-q-2",
+  "lang": "da",
+  "text": "Han byggede et skib"
+ },
+ {
+  "id": "laer-nuh-q-0",
+  "lang": "da",
+  "text": "De gjorde nar af ham"
+ },
+ {
+  "id": "laer-nuh-q-1",
+  "lang": "da",
+  "text": "De hjalp ham"
+ },
+ {
+  "id": "laer-nuh-q-2",
+  "lang": "da",
+  "text": "De gav ham mad"
+ },
+ {
+  "id": "laer-hud-q-0",
+  "lang": "da",
+  "text": "En kold vind"
+ },
+ {
+  "id": "laer-hud-q-1",
+  "lang": "da",
+  "text": "En stor hær"
+ },
+ {
+  "id": "laer-hud-q-2",
+  "lang": "da",
+  "text": "En oversvømmelse"
+ },
+ {
+  "id": "laer-salih-q-0",
+  "lang": "da",
+  "text": "En kamelhoppe"
+ },
+ {
+  "id": "laer-salih-q-1",
+  "lang": "da",
+  "text": "En stjerne"
+ },
+ {
+  "id": "laer-salih-q-2",
+  "lang": "da",
+  "text": "En løve"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-0",
+  "lang": "da",
+  "text": "De forsvandt igen"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-1",
+  "lang": "da",
+  "text": "De blev større"
+ },
+ {
+  "id": "laer-ibrahim-stjerner-q-2",
+  "lang": "da",
+  "text": "De faldt ned"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-0",
+  "lang": "da",
+  "text": "Kølig og fredfyldt"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-1",
+  "lang": "da",
+  "text": "Endnu varmere"
+ },
+ {
+  "id": "laer-ibrahim-ild-q-2",
+  "lang": "da",
+  "text": "Helt sort"
+ },
+ {
+  "id": "laer-lut-q-0",
+  "lang": "da",
+  "text": "Engle"
+ },
+ {
+  "id": "laer-lut-q-1",
+  "lang": "da",
+  "text": "Købmænd"
+ },
+ {
+  "id": "laer-lut-q-2",
+  "lang": "da",
+  "text": "Hans brødre"
+ },
+ {
+  "id": "laer-ismail-q-0",
+  "lang": "da",
+  "text": "Zamzam"
+ },
+ {
+  "id": "laer-ismail-q-1",
+  "lang": "da",
+  "text": "Safa"
+ },
+ {
+  "id": "laer-ismail-q-2",
+  "lang": "da",
+  "text": "Marwa"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-0",
+  "lang": "da",
+  "text": "Tolv"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-1",
+  "lang": "da",
+  "text": "To"
+ },
+ {
+  "id": "laer-ishaq-yaqub-q-2",
+  "lang": "da",
+  "text": "Syv"
+ },
+ {
+  "id": "laer-yusuf-q-0",
+  "lang": "da",
+  "text": "Elleve"
+ },
+ {
+  "id": "laer-yusuf-q-1",
+  "lang": "da",
+  "text": "Tre"
+ },
+ {
+  "id": "laer-yusuf-q-2",
+  "lang": "da",
+  "text": "Hundrede"
+ },
+ {
+  "id": "laer-ayyub-q-0",
+  "lang": "da",
+  "text": "Der kom en kilde"
+ },
+ {
+  "id": "laer-ayyub-q-1",
+  "lang": "da",
+  "text": "Det blev nat"
+ },
+ {
+  "id": "laer-ayyub-q-2",
+  "lang": "da",
+  "text": "Et træ væltede"
+ },
+ {
+  "id": "laer-shuayb-q-0",
+  "lang": "da",
+  "text": "At give fuld vægt"
+ },
+ {
+  "id": "laer-shuayb-q-1",
+  "lang": "da",
+  "text": "At lukke butikken"
+ },
+ {
+  "id": "laer-shuayb-q-2",
+  "lang": "da",
+  "text": "At råbe højere"
+ },
+ {
+  "id": "laer-musa-kurv-q-0",
+  "lang": "da",
+  "text": "Hans egen mor"
+ },
+ {
+  "id": "laer-musa-kurv-q-1",
+  "lang": "da",
+  "text": "En soldat"
+ },
+ {
+  "id": "laer-musa-kurv-q-2",
+  "lang": "da",
+  "text": "En fisker"
+ },
+ {
+  "id": "laer-musa-farao-q-0",
+  "lang": "da",
+  "text": "En slange"
+ },
+ {
+  "id": "laer-musa-farao-q-1",
+  "lang": "da",
+  "text": "Et træ"
+ },
+ {
+  "id": "laer-musa-farao-q-2",
+  "lang": "da",
+  "text": "Et sværd"
+ },
+ {
+  "id": "laer-musa-hav-q-0",
+  "lang": "da",
+  "text": "Sin stav"
+ },
+ {
+  "id": "laer-musa-hav-q-1",
+  "lang": "da",
+  "text": "En sten"
+ },
+ {
+  "id": "laer-musa-hav-q-2",
+  "lang": "da",
+  "text": "Sin hånd"
+ },
+ {
+  "id": "laer-dawud-q-0",
+  "lang": "da",
+  "text": "Bjergene og fuglene"
+ },
+ {
+  "id": "laer-dawud-q-1",
+  "lang": "da",
+  "text": "Fiskene"
+ },
+ {
+  "id": "laer-dawud-q-2",
+  "lang": "da",
+  "text": "Kongerne"
+ },
+ {
+  "id": "laer-sulayman-q-0",
+  "lang": "da",
+  "text": "Han smilede"
+ },
+ {
+  "id": "laer-sulayman-q-1",
+  "lang": "da",
+  "text": "Han løb væk"
+ },
+ {
+  "id": "laer-sulayman-q-2",
+  "lang": "da",
+  "text": "Han blev vred"
+ },
+ {
+  "id": "laer-ilyas-q-0",
+  "lang": "da",
+  "text": "At sige sandheden"
+ },
+ {
+  "id": "laer-ilyas-q-1",
+  "lang": "da",
+  "text": "At bygge huse"
+ },
+ {
+  "id": "laer-ilyas-q-2",
+  "lang": "da",
+  "text": "At rejse væk"
+ },
+ {
+  "id": "laer-yunus-q-0",
+  "lang": "da",
+  "text": "Han bad til Allah"
+ },
+ {
+  "id": "laer-yunus-q-1",
+  "lang": "da",
+  "text": "Han sov"
+ },
+ {
+  "id": "laer-yunus-q-2",
+  "lang": "da",
+  "text": "Han sang"
+ },
+ {
+  "id": "laer-zakariya-q-0",
+  "lang": "da",
+  "text": "Frugt og mad"
+ },
+ {
+  "id": "laer-zakariya-q-1",
+  "lang": "da",
+  "text": "Guld"
+ },
+ {
+  "id": "laer-zakariya-q-2",
+  "lang": "da",
+  "text": "Et brev"
+ },
+ {
+  "id": "laer-isa-q-0",
+  "lang": "da",
+  "text": "Friske dadler"
+ },
+ {
+  "id": "laer-isa-q-1",
+  "lang": "da",
+  "text": "Æbler"
+ },
+ {
+  "id": "laer-isa-q-2",
+  "lang": "da",
+  "text": "Blade"
+ },
+ {
+  "id": "laer-muhammad-q-0",
+  "lang": "da",
+  "text": "Læs!"
+ },
+ {
+  "id": "laer-muhammad-q-1",
+  "lang": "da",
+  "text": "Løb!"
+ },
+ {
+  "id": "laer-muhammad-q-2",
+  "lang": "da",
+  "text": "Sov!"
+ },
+ {
+  "id": "laer-hulen-q-0",
+  "lang": "da",
+  "text": "309 år"
+ },
+ {
+  "id": "laer-hulen-q-1",
+  "lang": "da",
+  "text": "Én nat"
+ },
+ {
+  "id": "laer-hulen-q-2",
+  "lang": "da",
+  "text": "En uge"
+ },
+ {
+  "id": "laer-luqman-q-0",
+  "lang": "da",
+  "text": "Med rolig stemme"
+ },
+ {
+  "id": "laer-luqman-q-1",
+  "lang": "da",
+  "text": "Meget højt"
+ },
+ {
+  "id": "laer-luqman-q-2",
+  "lang": "da",
+  "text": "Slet ikke"
+ },
+ {
+  "id": "laer-elefanten-q-0",
+  "lang": "da",
+  "text": "Fuglene"
+ },
+ {
+  "id": "laer-elefanten-q-1",
+  "lang": "da",
+  "text": "Elefanten"
+ },
+ {
+  "id": "laer-elefanten-q-2",
+  "lang": "da",
+  "text": "Børnene"
+ },
+ {
+  "id": "godt-0",
+  "lang": "da",
+  "text": "Sig salam til alle derhjemme, før de siger det til dig."
+ },
+ {
+  "id": "godt-1",
+  "lang": "da",
+  "text": "Ryd op efter dig selv, uden at nogen beder om det."
+ },
+ {
+  "id": "godt-2",
+  "lang": "da",
+  "text": "Ring til en bedsteforælder eller en, I savner."
+ },
+ {
+  "id": "godt-3",
+  "lang": "da",
+  "text": "Del noget, du er glad for, med en anden."
+ },
+ {
+  "id": "godt-4",
+  "lang": "da",
+  "text": "Sig tak til den, der har lavet maden."
+ },
+ {
+  "id": "godt-5",
+  "lang": "da",
+  "text": "Vand en plante, eller sæt vand ud til fuglene."
+ },
+ {
+  "id": "godt-6",
+  "lang": "da",
+  "text": "Læs en kort sura sammen."
+ },
+ {
+  "id": "godt-7",
+  "lang": "da",
+  "text": "Sig undskyld til en, du har gjort ked af det."
+ },
+ {
+  "id": "godt-8",
+  "lang": "da",
+  "text": "Hjælp en i familien med en opgave."
+ },
+ {
+  "id": "godt-9",
+  "lang": "da",
+  "text": "Bed en bøn sammen."
+ },
+ {
+  "id": "godt-10",
+  "lang": "da",
+  "text": "Fortæl hinanden tre ting, I er taknemmelige for."
+ },
+ {
+  "id": "godt-11",
+  "lang": "da",
+  "text": "Saml et stykke skrald op, og smid det ud."
+ },
+ {
+  "id": "quiz-1-0-q",
+  "lang": "da",
+  "text": "Hvor mange bønner beder man om dagen?"
+ },
+ {
+  "id": "quiz-1-1-q",
+  "lang": "da",
+  "text": "Hvad sagde Allah til ilden, da Ibrahim (AS) blev kastet i den?"
+ },
+ {
+  "id": "quiz-1-2-q",
+  "lang": "da",
+  "text": "Hvor mange bogstaver har det arabiske alfabet?"
+ },
+ {
+  "id": "quiz-1-3-q",
+  "lang": "da",
+  "text": "Hvad drømte Yusuf (AS) om?"
+ },
+ {
+  "id": "quiz-1-4-q",
+  "lang": "da",
+  "text": "Hvem var det første menneske?"
+ },
+ {
+  "id": "quiz-1-5-q",
+  "lang": "da",
+  "text": "Hvad hedder vandkilden i Makkah, der sprang frem ved Ismail (AS)?"
+ },
+ {
+  "id": "quiz-1-6-q",
+  "lang": "da",
+  "text": "I hvilken måned faster muslimer?"
+ },
+ {
+  "id": "quiz-1-7-q",
+  "lang": "da",
+  "text": "Hvilken sura står først i Koranen?"
+ },
+ {
+  "id": "quiz-1-8-q",
+  "lang": "da",
+  "text": "Hvor mange suraer har Koranen?"
+ },
+ {
+  "id": "quiz-1-9-q",
+  "lang": "da",
+  "text": "Hvad hedder festen lige efter Ramadan?"
+ },
+ {
+  "id": "quiz-1-10-q",
+  "lang": "da",
+  "text": "Hvad betyder ordet \"islam\"?"
+ },
+ {
+  "id": "quiz-1-11-q",
+  "lang": "da",
+  "text": "I hvilken by blev Profeten Muhammad ﷺ født?"
+ },
+ {
+  "id": "quiz-1-12-q",
+  "lang": "da",
+  "text": "Hvilken engel kom med Koranen til Profeten Muhammad ﷺ?"
+ },
+ {
+  "id": "quiz-1-13-q",
+  "lang": "da",
+  "text": "Hvad hedder måltidet, før fasten begynder om morgenen?"
+ },
+ {
+  "id": "quiz-1-14-q",
+  "lang": "da",
+  "text": "Hvilken bøn beder man, før solen står op?"
  }
 ]
