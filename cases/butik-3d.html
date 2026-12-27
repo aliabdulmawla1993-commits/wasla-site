@@ -658,6 +658,6 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
 build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
-<script src="/site.js?v=7" defer></script>
+<script src="/site.js?v=8" defer></script>
 </body>
 </html>

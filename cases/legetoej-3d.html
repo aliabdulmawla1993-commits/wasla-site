@@ -521,6 +521,6 @@ flushBoxes();
 features().then(async()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
-<script src="/site.js?v=7" defer></script>
+<script src="/site.js?v=8" defer></script>
 </body>
 </html>

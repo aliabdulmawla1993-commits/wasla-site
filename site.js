@@ -114,6 +114,13 @@
   var tb = document.querySelector('header.top');
   if (tb) { var rul = function () { tb.classList.toggle('sc', window.scrollY > 20); }; window.addEventListener('scroll', rul, { passive: true }); rul(); }
 
+  /* ---------- Chatboblen viger, når en kontaktformular er på skærmen, så den ikke dækker felterne ---------- */
+  var fo = document.querySelector('#cf,#fm,#of');
+  if (fo && 'IntersectionObserver' in window) {
+    var fs = document.createElement('style'); fs.textContent = '#wc-b{transition:opacity .2s,visibility .2s}html.ved-form #wc-b,html.ved-form .wx-fab{opacity:0;visibility:hidden}'; document.head.appendChild(fs);
+    new IntersectionObserver(function (e) { document.documentElement.classList.toggle('ved-form', e[0].isIntersecting); }).observe(fo);
+  }
+
   /* ---------- Fast bundbjælke på forsiden og branchesiderne (mobil) ---------- */
   var p = location.pathname;
   if (/^\/(index\.html)?$|^\/(en|ar)\/(index\.html)?$|^\/(hjemmeside-til|webdesigner|case)-[^/]+\/|^\/hvad-koster-en-hjemmeside\/|^\/saelg-selv\/|^\/(some|skabeloner|sammen)(\.html)?$/.test(p)) {
