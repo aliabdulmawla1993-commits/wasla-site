@@ -1,0 +1,32 @@
+/* Samme udtryk som forsiden på siderne, der bygger på ro.css: some, skabeloner, sammen – og på de juridiske sider */
+:root{--mint:#ffb07c;--r:22px;--max:1240px}
+.wrap{padding-inline:28px}
+.top .wrap{height:72px;gap:28px;justify-content:flex-start}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ac)}
+.top .menu{margin-inline-start:auto}.top .menu a{color:var(--ac);opacity:.85}.top .menu a:hover{opacity:1;color:var(--ac)}
+.pill{background:var(--mint);color:#131b4a;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+@media(max-width:860px){.top .menu{display:none}.top .pill{margin-inline-start:auto}}
+h1{font-weight:800;letter-spacing:-.045em;line-height:1;font-size:clamp(40px,6vw,80px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(32px,4.2vw,58px)}
+h3{font-weight:700;font-size:22px;letter-spacing:-.02em}
+.kick{font-size:16px}
+.btn{border-radius:999px;min-height:54px;padding:0 26px;font-weight:700;border-width:2px}
+.btn.ghost{border-color:currentColor}
+.link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.photo{border-radius:var(--r)}
+.card,.plan,.done{border-radius:var(--r)!important}
+input,select,textarea{border-radius:14px}
+.sec{border-top:0;padding:96px 0}.sec .head{align-items:end}
+@media(max-width:860px){.sec{padding:64px 0}}
+.row b{font-weight:700;font-size:18px}
+.facts b{font-weight:700}
+.foot{background:var(--ac);color:#eef2fa;--mut:#c7d0ff;--line:#4a63e2;border:0;padding:56px 0 40px}
+.foot a{text-decoration:none;color:#dbe1ff}.foot a:hover{color:var(--mint)}.foot b{font-weight:700}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+h1,h2{hyphens:manual}
+.plan .pr{font-weight:800}
+.wrap .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap .cards a{border-radius:20px;padding:10px 10px 18px;min-width:0}.wrap .cards .photo{border-radius:12px}.wrap .cards b{overflow-wrap:break-word;padding-inline:4px}.wrap .cards span,.wrap .cards i{margin-inline:4px}
+.wrap .cards span{opacity:.88}
+@media(max-width:960px){.wrap .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.wrap .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wrap .cards b{font-size:clamp(15px,4.4vw,19px)}.wrap .cards span{font-size:14px;line-height:1.35}}
+@media(max-width:860px){.sec .cat{margin-top:48px}}

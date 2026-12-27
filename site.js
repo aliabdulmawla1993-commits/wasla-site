@@ -81,7 +81,7 @@
     'html.has-bbar .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,42,160,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(238,242,250,.12)}' +
     '.bbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;font:700 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;color:#eef2fa;border:1.5px solid rgba(238,242,250,.4)}' +
     '.bbar a.b{background:#ffb07c;color:#1b36c8;border-color:#ffb07c}.bbar svg{width:18px;height:18px}' +
-    'html.has-bbar body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}html.has-bbar #wc-b{display:none!important}}';
+    'html.has-bbar footer.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}html.has-bbar #wc-b{display:none!important}}';
   document.head.appendChild(css);
   var PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
   var home = document.getElementById('arbejde') ? '' : (lang === 'da' ? '/' : '/' + lang + '/');
@@ -110,9 +110,13 @@
     window.addEventListener('resize', function () { if (innerWidth > 860 && ov.classList.contains('open')) set(false); });
   }
 
+  /* ---------- Topbjælken får baggrund, når man ruller. Også uden fx.js og med "reducer bevægelse" ---------- */
+  var tb = document.querySelector('header.top');
+  if (tb) { var rul = function () { tb.classList.toggle('sc', window.scrollY > 20); }; window.addEventListener('scroll', rul, { passive: true }); rul(); }
+
   /* ---------- Fast bundbjælke på forsiden og branchesiderne (mobil) ---------- */
   var p = location.pathname;
-  if (/^\/(index\.html)?$|^\/(en|ar)\/(index\.html)?$|^\/hjemmeside-til-[^/]+\/|^\/some\.html$/.test(p)) {
+  if (/^\/(index\.html)?$|^\/(en|ar)\/(index\.html)?$|^\/(hjemmeside-til|webdesigner|case)-[^/]+\/|^\/hvad-koster-en-hjemmeside\/|^\/saelg-selv\/|^\/(some|skabeloner|sammen)(\.html)?$/.test(p)) {
     document.documentElement.classList.add('has-bbar');
     var bar = document.createElement('div'); bar.className = 'bbar';
     bar.innerHTML = '<a href="' + TEL + '" data-place="bundbjaelke">' + PH + X.ring + '</a><a class="b" href="' + kontakt + '" data-wchat="book" data-place="bundbjaelke">' + X.book + '</a>';

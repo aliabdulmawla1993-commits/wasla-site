@@ -28,9 +28,9 @@ err:'تعذر إرسال الرسالة. استخدم واتساب بدلاً م
 /* vidensbase: [nøgleord, svar pr. sprog, link] */
 var KB=[
 [/pris|koster|price|cost|سعر|أسعار|كم/i,{
-da:'Månedspakker (ekskl. moms, 0 kr. i opstart):\n• Synlig 1.795 kr./md. – Google-profil, anmeldelser, NFC-skilt\n• Alt-i-én 3.495 kr./md. – ny hjemmeside med booking, fotodag, 1 opslag/uge\n• Vækst 6.995 kr./md. – 2 opslag/uge, 1 video/md., lokale sider\n• Komplet 11.995 kr./md. – alt inkl. bogføring\nDu kan også bygge din egen pakke og få op til 15 % rabat.\n\nKun sociale medier? Vi overtager dem 100 % fra 795 kr./md. uden binding.',
-en:'Monthly packages (excl. VAT, DKK 0 setup):\n• Visible DKK 1,795/mo – Google profile, reviews, NFC sign\n• All-in-one DKK 3,495/mo – new website with booking, photo day, 1 post/week\n• Growth DKK 6,995/mo – 2 posts/week, 1 video/mo, local pages\n• Complete DKK 11,995/mo – everything incl. bookkeeping\nYou can also build your own package with up to 15% off.\n\nJust social media? We take over 100% from DKK 795/mo, no commitment.',
-ar:'الباقات الشهرية (بدون ضريبة، 0 كرونة للبدء):\n• مرئي 1.795 كرونة/شهر\n• الكل في واحد 3.495 كرونة/شهر – موقع جديد مع حجز\n• نمو 6.995 كرونة/شهر\n• كامل 11.995 كرونة/شهر – يشمل مسك الدفاتر'},'alt.html#priser'],
+da:'Månedspakker (ekskl. moms, 0 kr. i opstart):\n• Synlig 1.795 kr./md. – Google-profil, anmeldelser, NFC-skilt\n• Alt-i-én 3.495 kr./md. – ny hjemmeside med booking, fotodag, 1 opslag/uge\n• Vækst 6.995 kr./md. – 2 opslag/uge, 1 video/md., lokale sider\n• Komplet 11.995 kr./md. – alt inkl. bogføring\nDu kan også bygge din egen pakke og få op til 15 % rabat.\n\nKun hjemmeside? Fra 9.495 kr. én gang.\nKun sociale medier? Fra 795 kr./md. uden binding.',
+en:'Monthly packages (excl. VAT, DKK 0 setup):\n• Visible DKK 1,795/mo – Google profile, reviews, NFC sign\n• All-in-one DKK 3,495/mo – new website with booking, photo day, 1 post/week\n• Growth DKK 6,995/mo – 2 posts/week, 1 video/mo, local pages\n• Complete DKK 11,995/mo – everything incl. bookkeeping\nYou can also build your own package with up to 15% off.\n\nWebsite only? From DKK 9,495 one-off.\nJust social media? From DKK 795/mo, no commitment.',
+ar:'الباقات الشهرية (بدون ضريبة، 0 كرونة للبدء):\n• مرئي 1.795 كرونة/شهر\n• الكل في واحد 3.495 كرونة/شهر – موقع جديد مع حجز\n• نمو 6.995 كرونة/شهر\n• كامل 11.995 كرونة/شهر – يشمل مسك الدفاتر\n\nموقع فقط؟ من 9.495 كرونة مرة واحدة.'},'alt.html#priser'],
 [/hjemmeside|website|side|webshop|booking|موقع/i,{
 da:'Hjemmeside: fra 9.495 kr. engang (op til 5 sider, mobilvenlig, op til 2 sprog), drift fra 245 kr./md. Eller som del af Alt-i-én til 3.495 kr./md. med booking og 0 kr. i opstart. I ejer siden og domænet 100 %. Se vores skabeloner for hver branche.',
 en:'Website: from DKK 9,495 one-off (up to 5 pages, mobile-friendly, up to 2 languages), hosting from DKK 245/mo. Or included in All-in-one at DKK 3,495/mo with booking and DKK 0 setup. You own the site and domain 100%.',
@@ -51,7 +51,7 @@ ar:'جوجل والتقييمات من 1.195 كرونة/شهر: نجهز ملف�
 da:'Vi overtager jeres sociale medier 100 % – Facebook, Instagram og TikTok. Ingen binding, 0 kr. i opstart:\n• Start 795 kr./md. – 3 opslag + 3 stories om ugen\n• Vækst 1.495 kr./md. – 5 opslag/uge, daglige stories, 2 reels/uge, svar på kommentarer\n• Fuld kontrol 2.495 kr./md. – dagligt opslag, 4 reels/uge, svar på beskeder, optagedag hvert kvartal og annoncer\nFørste opslag inden for 7 dage.',
 en:'We take over your social media 100% – Facebook, Instagram and TikTok. No commitment, DKK 0 setup:\n• Start DKK 795/mo – 3 posts + 3 stories a week\n• Growth DKK 1,495/mo – 5 posts/week, daily stories, 2 reels/week, replies to comments\n• Full control DKK 2,495/mo – daily posts, 4 reels/week, replies to messages, quarterly filming day and ads',
 ar:'نتولى حساباتكم على وسائل التواصل بالكامل – بدون التزام:\n• البداية 795 كرونة/شهر – 3 منشورات أسبوعياً\n• النمو 1.495 كرونة/شهر – 5 منشورات و2 ريلز أسبوعياً\n• تحكم كامل 2.495 كرونة/شهر – منشور يومي والرد على الرسائل'},'some.html'],
-[/ai|chat|telefon|robot|assistent|phone|مساعد|هاتف/i,{
+[/\bai\b|chat|telefon|robot|assistent|phone|مساعد|هاتف/i,{
 da:'AI-assistent: chat og beskeder 1.195 kr./md., telefon 1.795 kr./md. inkl. 200 min., begge 2.395 kr./md. (opsætning 3.495 kr.). Den kender jeres priser og åbningstider, booker tider og siger altid, at den er en AI.',
 en:'AI assistant: chat and messages DKK 1,195/mo, phone DKK 1,795/mo incl. 200 min, both DKK 2,395/mo (setup DKK 3,495). It knows your prices and hours, books appointments and always says it is an AI.',
 ar:'المساعد الذكي: الدردشة 1.195 كرونة/شهر، الهاتف 1.795 كرونة/شهر مع 200 دقيقة، الاثنان 2.395 كرونة/شهر.'},'alt.html'],
@@ -106,8 +106,9 @@ function form(when){var x=t();if(bfEl)bfEl.remove();bfEl=add('a','<div>'+esc(x.n
   sentLen=log.length;var lead={type:'booking',navn:f.n.value,telefon:f.p.value,virksomhed:f.f.value,booking:when,samtale:log.join('\n')};
   (window.WaslaLead?WaslaLead.send(lead):send(msg).then(function(){return{confirmed:false}})).then(function(r){f.remove();add('a',esc(x.booked(when)),x.booked(when));if(window.wTrack)wTrack('booking_complete',{method:'chat',confirmed:!!r.confirmed});if(!r.confirmed)human()},function(){sentLen=0;b.disabled=false;add('a',esc(x.err),x.err);human()})}}
 function send(msg){var fd=new URLSearchParams();fd.append(FIELD,msg);return fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}
-function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|whatsapp|human|شخص|واتساب/i.test(q))return human();
- for(var i=0;i<KB.length;i++){if(KB[i][0].test(q)){hit=KB[i];break}}
+function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|\bperson\b|\bali\b|whatsapp|\bhuman\b|شخص|واتساب/i.test(q))return human();
+ /* nævner spørgsmålet en bestemt ydelse, svares der på den og ikke med hele prislisten */
+ for(var i=1;i<=KB.length&&!hit;i++){var k=KB[i%KB.length];if(k[0].test(q))hit=k}
  if(hit)return answer(hit);var x=t();setTimeout(function(){add('a',esc(x.fallback),x.fallback);chips([x.chips[4],x.chips[5]],function(i){add('u',esc([x.chips[4],x.chips[5]][i]),'');i?human():book()})},350)}
 box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q);idle()};
 /* Samtalen sendes til Ali, når chatten lukkes, eller efter 2 minutter uden ny besked. */

@@ -45,12 +45,12 @@ $("extras").innerHTML = EXTRAS[L].map((x) => `<tr><td>${esc(x[0])}</td><td>${esc
 $("newdk").innerHTML = NEWDK[L].map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
 const c = CMP[L];
 $("cmpt").innerHTML = `<thead><tr>${c.h.map((h, i) => `<th${i === 2 ? ' class="hl"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.r.map((r) => `<tr>${r.map((v, i) => `<td class="${i === 2 ? "hl " : ""}${v === "✓" ? "y" : v === "–" ? "n" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
-$("shop").innerHTML = SHOP[L].map((n, i) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="#0a8f56" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHOPI[i]}</svg><b>${esc(n)}</b></div>`).join("");
-$("vid").innerHTML = VID[L].map((x, i) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="#0faf6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VIDI[i]}</svg><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
+$("shop").innerHTML = SHOP[L].map((n, i) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="#1b36c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHOPI[i]}</svg><b>${esc(n)}</b></div>`).join("");
+$("vid").innerHTML = VID[L].map((x, i) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="#ffb07c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VIDI[i]}</svg><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
 $("cat").innerHTML = CAT[L].map((g) => `<div><h3>${esc(g[0])}</h3><ul>${g[1].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 $("ref").innerHTML = REF[L].map((x) => `<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join("");
 renderCalc();
-$("trust").innerHTML = TRUST[L].map((x, i) => `<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0faf6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
+$("trust").innerHTML = TRUST[L].map((x, i) => `<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffb07c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
 $("faqlist").innerHTML = FAQ[L].map((x) => `<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join("");
 const sel = $("c-pakke"), cur = sel.selectedIndex;
 sel.innerHTML = [T[L].pk0, ...PLANS[L].map((p) => p.n)].map((n) => `<option>${esc(n)}</option>`).join("");

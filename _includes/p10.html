@@ -22,7 +22,7 @@ if (c.score === null) { $("score").textContent = "–"; $("verdict").textContent
 else {
 const s = c.score, vi = s >= 90 ? 3 : s >= 70 ? 2 : s >= 40 ? 1 : 0;
 $("score").textContent = s; $("verdict").textContent = t.v[vi] + (c.done < Q.length ? t.prel : "");
-arc.setAttribute("stroke-dasharray", `${s} 100`); arc.setAttribute("stroke", s >= 70 ? "#0faf6a" : s >= 40 ? "#e9b44c" : "#ff8f7a");
+arc.setAttribute("stroke-dasharray", `${s} 100`); arc.setAttribute("stroke", s >= 70 ? "#ffb07c" : s >= 40 ? "#e9b44c" : "#ff8f7a");
 }
 $("probs").innerHTML = c.lost.slice(0, 3).map(({ x, l }) => `<li><b>${esc(x[L][3])}</b>${esc(x[L][4])} (−${l}${esc(t.pts)})</li>`).join("");
 if (c.done >= 3) { const k = PLANS[L][pick(c)]; $("rec").hidden = false; $("rec-name").textContent = k.n; $("rec-price").textContent = `${k.p} ${PL[L].per}`; } else $("rec").hidden = true;

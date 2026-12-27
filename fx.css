@@ -34,7 +34,7 @@ body:after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opac
 .bt-q{grid-column:3/5;background:var(--ac);color:var(--ac-tx);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .bt-q .qm{font:400 96px/.6 var(--hf);opacity:.5;height:40px}
 .bt-q p{font:400 clamp(19px,1.7vw,24px)/1.35 var(--hf)}
-.bt-q b{font-size:14px;font-weight:600;opacity:.85}
+.bt-q b{font-size:14px;font-weight:600}
 .bt-s{grid-column:3;background:var(--card);padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
 .bt-s .cnt{font:400 clamp(34px,3.4vw,52px)/1 var(--hf);color:var(--ac);display:block;margin-bottom:8px;overflow-wrap:anywhere}
 .bt-s span{color:var(--mut);font-size:15px}

@@ -6,7 +6,7 @@ var d=document,w=window;
 /* Rail: knapper + træk med musen */
 var rail=d.querySelector('.rail');
 if(rail){
-  d.querySelectorAll('.rb').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(+b.dataset.d)*Math.min(rail.clientWidth*.8,640),behavior:'smooth'})})});
+  d.querySelectorAll('.rb').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(d.documentElement.dir==='rtl'||getComputedStyle(rail).direction==='rtl'?-1:1)*(+b.dataset.d)*Math.min(rail.clientWidth*.8,640),behavior:'smooth'})})});
   var down=false,sx=0,sl=0,moved=false;
   rail.addEventListener('mousedown',function(e){down=true;moved=false;sx=e.pageX;sl=rail.scrollLeft;rail.classList.add('drag')});
   w.addEventListener('mouseup',function(){down=false;rail.classList.remove('drag')});
