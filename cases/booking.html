@@ -14,17 +14,18 @@
 <meta property="og:image" content="https://wasla.dk/media/booking/og.jpg">
 <meta property="og:locale" content="da_DK">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="booking/demo.css?v=2559d329">
+<link rel="stylesheet" href="booking/demo.css?v=2559d329"><link rel="stylesheet" href="booking/forside.css?f=1271749f">
 </head>
 <body>
 <nav id="bar" hidden><button type="button" id="home">Til casen</button><button type="button" id="mails">Indbakke</button><span>Demo</span></nav>
-<div id="case" role="main">
+<div id="case" class="front" role="main">
 <div class="top"><div class="w">
 <div class="linje"><a class="logo" href="https://wasla.dk/">WASLA</a><a href="https://wasla.dk/#cases" data-t="cases">Alle cases</a><div class="sprog" role="group" aria-label="Sprog / Language / اللغة"><button type="button" data-l="da" lang="da" aria-pressed="true">Dansk</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">العربية</button></div></div>
 <div class="hero2"><div><h1 data-t="h1">Book en tid i tre trin</h1><p class="lead" data-t="lead">Kunden vælger ydelse og tid og skriver sit navn. Forretningen styrer kalender, kunder og betaling samme sted. Prøv det hele her.</p>
 <div class="row"><button type="button" class="kn a" data-slug="klip-og-form" data-t="cust">Prøv som kunde</button><button type="button" class="kn" data-slug="klip-og-form" data-role="owner" data-t="own">Prøv som ejer</button></div>
+<div class="chips"></div>
 <p class="note2" data-t="note">Demo. Virksomhederne er opdigtede. Ingen penge trækkes, og ingen mails sendes.</p></div>
-<div class="vis" aria-hidden="true"><img class="kal" src="/media/booking/kalender.webp" alt="" width="1300" height="898"><img class="tlf" src="/media/booking/telefon.webp" alt="" width="585" height="1266"></div></div>
+<div class="vis" aria-hidden="true"></div></div>
 </div></div>
 <section class="sek"><div class="w"><h2 data-t="pick">Prøv det i tolv brancher</h2><p data-t="pickP">Åbn den samme forretning som kunde, ejer eller medarbejder, på dansk, engelsk eller arabisk. Book som kunde, og se tiden dukke op i ejerens kalender.</p>
 <div class="shops"><section class="shop" data-theme="klar" style="--accent:#1f3fd6;--on-accent:#fff"><div><h3>Klip &amp; Form</h3><p data-s>Frisør</p></div><div class="row"><button type="button" class="btn main" data-slug="klip-og-form" data-t="b1">Kunde</button><button type="button" class="btn" data-slug="klip-og-form" data-role="owner" data-t="b2">Ejer</button><button type="button" class="btn" data-slug="klip-og-form" data-role="staff" data-t="b3">Medarbejder</button></div></section>
@@ -47,5 +48,6 @@
 <div id="view"></div>
 <script>window.WASLA_DEMO=1</script><script src="/config.js?v=4"></script><script src="/site.js?v=6" defer></script>
 <script type="module" src="booking/demo.js?v=2559d329"></script>
+<script type="module" src="booking/forside.js?f=1271749f"></script>
 </body>
 </html>
