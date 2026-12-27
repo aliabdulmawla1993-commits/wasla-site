@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=16"></script>
+<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=17"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -294,6 +294,39 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 .disc summary{cursor:pointer;font-weight:700}.disc[open] summary{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.vis{animation:none}}
 @media(max-width:370px){.mnav{padding-inline:0}.mnav a{min-width:0!important;flex:1 1 0;padding-inline:0;font-size:10px;overflow:hidden;text-align:center}#abc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#abc>*{min-width:0;padding-inline:2px}}
+/* ---------- leg og lær ---------- */
+.lgt{font-size:26px;margin:0 0 14px}.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
+.spk{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;background:linear-gradient(150deg,#223076,#18224f);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--tx);transition:transform .2s,border-color .2s}.spk:hover,.spk:focus-visible{transform:translateY(-3px);border-color:var(--gold)}
+.spi{font-size:38px;line-height:1.2}.spk b{font:600 20px/1.2 Fredoka,Amiri,sans-serif}.spk small{color:var(--mut);font-size:14px;line-height:1.4}
+.hv{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;margin-bottom:34px;padding:16px}.hvn{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 20px Fredoka,Amiri,sans-serif;color:var(--gold)}
+.hvb{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(#101a4a,#2c3f8f 55%,#5a62ac)}.hvb span{position:absolute;transform:translate(-50%,-70%);font-size:clamp(26px,4vw,40px);line-height:1}.hvb span.stor{font-size:clamp(44px,8vw,80px)}.hvb .ny{animation:gro .7s ease}@keyframes gro{from{transform:translate(-50%,-40%) scale(0)}}
+.hst{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8}.hmn{position:absolute;inset-inline-end:12%;top:10%;width:30px;height:30px;border-radius:50%;box-shadow:inset -9px 2px 0 1px #ffdf9a}.hjord{position:absolute;inset:44% -10% -30%;border-radius:50% 50% 0 0/26% 26% 0 0;background:linear-gradient(#2f7d5b,#1d5a45)}
+.mb.leg{max-width:720px;padding:20px 24px 28px}.lgh{position:relative;padding-inline-end:52px;margin-bottom:12px}.lgh .x{position:absolute;inset-inline-end:0;top:0;float:none;width:44px;height:44px}.leg .lgh h3{font-size:26px;margin:0 0 6px}.lgr{display:flex;align-items:center;gap:10px}.lgr p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.4}
+.lys{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font-size:18px;padding:0}
+.lgb{display:flex;align-items:center;gap:12px;margin:4px 0 14px;position:relative;padding-inline-end:58px;height:24px}.lgb::before{content:'';position:absolute;inset-inline:0 58px;height:8px;border-radius:9px;background:rgba(255,255,255,.12)}.lgb i{height:8px;border-radius:9px;background:var(--mint);z-index:1;transition:width .3s}.lgb b{position:absolute;inset-inline-end:0;color:var(--gold)}
+.lgm{text-align:center;padding:8px 0 14px}.lgm h4{font:600 28px/1.2 Fredoka,Amiri,sans-serif;margin:8px 0}.lgq{font-size:18px;text-align:center;margin:8px 0 14px}.stor{width:96px;height:96px;border-radius:50%;border:0;background:var(--gold);font-size:42px}.stb{font-size:21px;padding:16px 32px}.nvn{display:block;margin-top:8px;font:600 22px Fredoka,sans-serif;color:var(--gold)}
+.bil{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}.bil.n4{grid-template-columns:repeat(2,1fr)}.bil button{min-height:112px;border-radius:22px;border:2px solid var(--line);background:rgba(255,255,255,.06);font-size:58px;line-height:1.2;color:var(--tx);padding:8px}.bil button.ar{font-size:60px;line-height:1.3}.bil .iko,.hus .iko,.bgb .iko,.vk .iko{width:1.15em;height:1.15em}.bil.kat button{min-height:96px}.bil.kat span{display:block;font-size:40px;line-height:1.2}.bil.kat small{font:600 16px Nunito,sans-serif}.bil .on{border-color:var(--gold);background:rgba(255,207,107,.16)}
+.leg .r{background:var(--mint)!important;border-color:var(--mint)!important;color:#06302a!important}.leg .w{opacity:.32}.leg .opt.w{background:rgba(255,255,255,.04);color:var(--tx)}
+.sv{min-height:46px;text-align:center;font-size:20px;margin-top:10px}.sv .ar{font-size:30px;line-height:1.5;color:var(--gold)}
+.hus{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6px 0 18px}.hus span{width:84px;height:84px;display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.07);font-size:46px;line-height:1}.hus .tom{border:2px dashed var(--gold);background:none;color:var(--gold)}
+.bob{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;justify-items:center;padding:12px 0}.bob button{width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.4),rgba(143,182,255,.22) 45%,rgba(143,182,255,.1));color:#fff;font-size:44px;line-height:1.2;padding:0 0 8px;animation:svaev 4.5s ease-in-out infinite}@keyframes svaev{50%{transform:translateY(-12px)}}
+.bgb{font-size:70px;line-height:1.15}.ordf{display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;font-size:52px;line-height:1.5;color:var(--gold)}.ordf i{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}.ordf.ok{color:var(--mint)}.bri{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.bri button{width:72px;height:76px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font-size:36px;line-height:1.3;padding:0 0 6px}.bri button:disabled{opacity:.15}.bri .hj{border-color:var(--gold);background:rgba(255,207,107,.18)}
+.ryst{animation:ryst .35s}@keyframes ryst{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tae{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:330px;margin:6px auto 18px;font-size:44px;line-height:1.2}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rkk{position:relative;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05)}.rkb{display:block;width:100%;border:0;background:none;color:var(--tx);padding:0;text-align:start}.rkb img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.rkb p{margin:0;padding:10px 12px 14px;font-size:14.5px;line-height:1.45}.rkk .lys{position:absolute;inset-inline-end:8px;top:8px;background:rgba(8,12,34,.75)}.rkk.ok{border-color:var(--mint)}.nr{position:absolute;inset-inline-start:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--mint);color:#06302a;display:grid;place-items:center;font:700 22px Fredoka,sans-serif}.nr:empty{display:none}
+.stb1{width:100%;height:auto;aspect-ratio:3/2;max-height:36vh;object-fit:cover;border-radius:20px;display:block;margin-bottom:14px}.ov{display:flex;align-items:center;gap:8px}.ov .opt{flex:1;min-height:52px;text-align:start}.leg .opts{display:grid;gap:10px}.opt.du .ar{display:block;font-size:23px;line-height:1.7}.opt.du i{font-size:14px;opacity:.85}
+.leg .qex{margin-top:14px}.lgk{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.chip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}.chip button{min-width:52px;min-height:46px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--tx);font-weight:700;padding:6px 16px}.chip .on{background:var(--gold);color:#2a1d00}
+.pl>div{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:8px}.pl b{font-size:30px;line-height:1.2}.pl .chip{margin:0;flex:1;justify-content:flex-start}.pl .fj{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mut)}
+.tur{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 14px}.tur b{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:2px solid transparent;font-size:19px}.tur .on{border-color:var(--gold)}
+.vk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.vk button{aspect-ratio:3/4;border:0;background:none;padding:0;position:relative;color:var(--tx);min-width:0}.vk button>span{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;font-size:clamp(34px,9vw,54px);line-height:1;transition:opacity .2s}.vk .fo{background:linear-gradient(150deg,#3b4db0,#24317a);border:2px solid rgba(255,255,255,.16)}.vk .ba{background:#0f1840;border:2px solid var(--gold);opacity:0}.vk .ba .ar{font-size:clamp(17px,4.9vw,30px);line-height:1.5}.vk .op .ba{opacity:1}.vk .op .fo{opacity:0}.vk .ok .ba{border-color:var(--mint);background:rgba(127,227,196,.2)}
+.hvm{display:inline-flex;align-items:center;gap:10px;font:600 24px Fredoka,Amiri,sans-serif;color:var(--gold)}.hvm b{font-size:38px;line-height:1.2}.fq{display:flex;align-items:center;gap:10px}.fq span{flex:1}
+.fkk .ar{font-size:40px;line-height:1.5;color:var(--gold)}.snk img{width:100%;height:auto;aspect-ratio:3/2;max-height:34vh;object-fit:cover;border-radius:20px}.snk small{color:var(--mut)}.snk h4{font:600 25px/1.3 Fredoka,Amiri,sans-serif;margin:6px 0 10px}.sva{background:rgba(127,227,196,.14);border-radius:16px;padding:12px 16px;font-size:18px;margin:0}
+.gg>div{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ggb{flex:1;display:flex;align-items:center;gap:14px;text-align:start;padding:16px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font-size:18px;line-height:1.35}.ggb i{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid var(--mut);display:grid;place-items:center;font-style:normal}.ggb[aria-pressed=true]{border-color:var(--mint);background:rgba(127,227,196,.14)}.ggb[aria-pressed=true] i{border-color:var(--mint)}.ggb[aria-pressed=true] i::before{content:'✓';color:var(--mint);font-weight:800}.hdq{text-align:center;color:var(--mut);margin:18px 0 0}
+.sst{font-size:30px;line-height:1.4}
+@media(max-width:600px){.spg{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}.spk:last-child:nth-child(odd){grid-column:1/-1}.spk{padding:14px;border-radius:18px}.spk b{font-size:18px}.spk small{font-size:13.5px}.hv{grid-template-columns:1fr;gap:12px}
+.mod:has(.leg){padding:0}.mb.leg{max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}.bil{gap:10px}.bil button{min-height:100px;font-size:50px}.hus span{width:74px;height:74px;font-size:40px}.rkb p{font-size:13.5px;padding:8px 10px 12px}.vk{gap:8px}}
+@media(prefers-reduced-motion:reduce){.bob button,.hvb .ny,.ryst{animation:none}}
 </style>
 <link rel="canonical" href="https://mitnour.com/nour/">
 <meta property="og:title" content="Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk">
@@ -315,7 +348,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div class="recbar" id="recbar" hidden>🎙️ Optage-tilstand: Tryk 🎙️ ved en historie, dua eller et bogstav, og læs op. Filen bliver hentet ned. Send filerne til Wasla, så kommer de på siden for alle.</div>
 <header><div class="wrap hd">
 <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M22 4a13 13 0 1 0 8 20A11 11 0 1 1 22 4z" fill="#ffcf6b"/><circle cx="25" cy="10" r="1.6" fill="#fff"/></svg>Nour</a>
-<nav class="top"><a href="#top">Hjem</a><a href="#historier">Historier</a><a href="#koran">Koranen</a><a href="#duaer">Duaer</a><a href="#hadith">Hadith</a><a href="#arabisk">Arabisk</a><a href="#quiz">Quiz</a><a href="#bon">Bønnetider</a><a href="#islam">Forstå islam</a><a href="#foraeldre">Forældre</a></nav>
+<nav class="top"><a href="#top">Hjem</a><a href="#historier">Historier</a><a href="#koran">Koranen</a><a href="#duaer">Duaer</a><a href="#hadith">Hadith</a><a href="#arabisk">Arabisk</a><a href="#leg">Leg og lær</a><a href="#bon">Bønnetider</a><a href="#islam">Forstå islam</a><a href="#foraeldre">Forældre</a></nav>
 <a class="btn b1" href="#historier" style="padding:9px 16px;font-size:14px">🌙 Godnat</a>
 </div></header>
 
@@ -326,7 +359,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <span class="tag">For børn 2–18 år · på dansk</span>
 <h1>Gode historier.<br><em>Ærlig læring.</em></h1>
 <p class="lead">Godnathistorier, duaer og arabisk for muslimske børn i Danmark. Hver tekst har sin kilde, der er ingen reklamer, og man skal ikke oprette en konto.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn b1" id="hfilm">🎬 Se en historie</button><a class="btn b2" href="#historier">🌙 Alle historier</a><a class="btn b2" href="#arabisk">أ Begynd på arabisk</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn b1" id="hfilm">🎬 Se en historie</button><a class="btn b2" href="#leg">🧩 Leg og lær</a><a class="btn b2" href="#historier">🌙 Alle historier</a><a class="btn b2" href="#arabisk">أ Begynd på arabisk</a></div>
 <div class="pills"><span class="pill">Kilde på alt</span><span class="pill">Ingen reklamer</span><span class="pill">Ingen konto</span><span class="pill">Gratis</span></div>
 </div>
 <div class="moon float"><svg viewBox="0 0 400 400" aria-hidden="true">
@@ -343,7 +376,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 
 <section class="s" id="alt" data-v="hjem" style="padding-bottom:10px"><div class="wrap">
 <div class="sh"><div><h2>Alt, du kan her</h2><p>Tryk på et billede for at begynde.</p></div></div>
-<div class="fl"><a href="#historier"><img src="/nour/ill/nuh-3.webp?v=7" alt="" width="720" height="480"><span><b>Historier</b><small>26 film om profeterne og mere</small></span></a><a href="#koran"><img src="/nour/ill/zakariya-0.webp?v=7" alt="" width="720" height="480"><span><b>Koranen</b><small>Læs og lyt til alle 114 suraer</small></span></a><a href="#duaer"><img src="/nour/ill/tre-0.webp?v=7" alt="" width="720" height="480"><span><b>Duaer</b><small>12 korte duaer med lyd</small></span></a><a href="#bon"><img src="/nour/ill/ismail-4.webp?v=7" alt="" width="720" height="480"><span><b>Bønnetider</b><small>Dagens tider og Qibla</small></span></a><a href="#arabisk"><img src="/nour/ill/tre-2.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Arabisk</b><small>Bogstaver, ord og spil</small></span></a><a href="#quiz"><img src="/nour/ill/adam-1.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Quiz</b><small>Test dig selv på tre niveauer</small></span></a><a href="#hadith"><img src="/nour/ill/hadith-0-0.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Hadith</b><small>Seks hadith, du kan bruge i dag</small></span></a><a href="#islam"><img src="/nour/ill/muhammad-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forstå islam</b><small>Korte svar på store spørgsmål</small></span></a><a href="#foraeldre"><img src="/nour/ill/adam-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forældre</b><small>Sådan bruger I Nour sammen</small></span></a></div>
+<div class="fl"><a href="#historier"><img src="/nour/ill/nuh-3.webp?v=7" alt="" width="720" height="480"><span><b>Historier</b><small>26 film om profeterne og mere</small></span></a><a href="#leg"><img src="/nour/ill/adam-1.webp?v=7" alt="" width="720" height="480"><span><b>Leg og lær</b><small>13 spil og quiz, alene eller sammen</small></span></a><a href="#koran"><img src="/nour/ill/zakariya-0.webp?v=7" alt="" width="720" height="480"><span><b>Koranen</b><small>Læs og lyt til alle 114 suraer</small></span></a><a href="#duaer"><img src="/nour/ill/tre-0.webp?v=7" alt="" width="720" height="480"><span><b>Duaer</b><small>12 korte duaer med lyd</small></span></a><a href="#bon"><img src="/nour/ill/ismail-4.webp?v=7" alt="" width="720" height="480"><span><b>Bønnetider</b><small>Dagens tider og Qibla</small></span></a><a href="#arabisk"><img src="/nour/ill/tre-2.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Arabisk</b><small>Bogstaver, ord og spil</small></span></a><a href="#hadith"><img src="/nour/ill/hadith-0-0.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Hadith</b><small>Seks hadith, du kan bruge i dag</small></span></a><a href="#islam"><img src="/nour/ill/muhammad-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forstå islam</b><small>Korte svar på store spørgsmål</small></span></a><a href="#foraeldre"><img src="/nour/ill/adam-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forældre</b><small>Sådan bruger I Nour sammen</small></span></a></div>
 </div></section>
 
 <section class="s" id="start" data-v="hjem" style="padding-bottom:10px"><div class="wrap">
@@ -422,10 +455,16 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div class="apane" data-t="spil" hidden>
 <div class="game"><div><div class="note" style="margin:0">Spil 1: Find bogstavet</div><div class="ask" id="gAsk">Tryk Start</div></div><span class="sc" id="gSc">0 point</span><button class="btn b1" id="gBtn">▶ Start</button></div>
 <div class="qz" style="margin-top:16px"><div class="note" style="margin:0 0 10px">Spil 2: Hvad hedder det på arabisk?</div><div id="wgame"><button class="btn b1" id="wstart">▶ Start ordspillet</button></div></div>
-<p class="note">I "Find bogstavet" skal du trykke på bogstaverne under fanen 1 · Bogstaver.</p></div>
+<p style="margin:14px 0 0"><a class="btn b2" href="#leg">🧩 Flere spil</a></p><p class="note">I "Find bogstavet" skal du trykke på bogstaverne under fanen 1 · Bogstaver.</p></div>
+</div></section>
+<section class="s" id="leg" data-v="quiz"><div class="wrap">
+<div class="sh"><div><span class="tag">Leg og lær</span><h2>Lær med sjov og hygge</h2><p>Korte spil uden tidspres og uden minuspoint. Tryk på et spil for at begynde.</p></div></div>
+<h3 class="lgt">Sammen</h3><div class="spg" id="legS"></div>
+<div class="card hv" id="have"></div>
+<h3 class="lgt">Alene</h3><div class="spg" id="legA"></div>
 </div></section>
 <section class="s" id="quiz" data-v="quiz"><div class="wrap">
-<div class="sh"><div><span class="tag">Quiz</span><h2>Test dig selv</h2><p>Der er tre niveauer, og du får en forklaring efter hvert svar.</p></div></div>
+<div class="sh"><div><span class="tag">Quiz</span><h2>Test dig selv</h2><p>Der er tre niveauer med nye spørgsmål hver gang, og du får en forklaring efter hvert svar.</p></div></div>
 <div class="qz"><div class="qtabs" id="qtabs"><button data-l="0" class="on">2–6 år</button><button data-l="1">7–12 år</button><button data-l="2">13–18 år</button></div>
 <div id="qbox"></div></div>
 </div></section>
@@ -470,7 +509,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 </div></footer>
 
 <nav class="mnav"><a href="#top"><span>🏠</span>Hjem</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#bon"><span>🕌</span>Bøn</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#mere" id="mereBtn" aria-haspopup="true"><span>☰</span>Mere</a></nav>
-<div id="mereSheet" hidden style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:41;background:rgba(13,20,51,.98);border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#quiz">🎯 Quiz</a><a href="#duaer">🤲 Duaer</a><a href="#hadith">📜 Hadith</a><a href="#qibla">🧭 Qibla</a><a href="#start">🌱 Start her</a><a href="#ordbog">🔤 Ordbog</a><a href="#islam">💡 Forstå islam</a><a href="#foraeldre">🏡 Forældre</a><a href="#mening">⭐ Ris og ros</a><a href="#privatliv">🔒 Privatliv og kontakt</a></div>
+<div id="mereSheet" hidden style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:41;background:rgba(13,20,51,.98);border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#leg">🧩 Leg og lær</a><a href="#quiz">🎯 Quiz</a><a href="#duaer">🤲 Duaer</a><a href="#hadith">📜 Hadith</a><a href="#qibla">🧭 Qibla</a><a href="#start">🌱 Start her</a><a href="#ordbog">🔤 Ordbog</a><a href="#islam">💡 Forstå islam</a><a href="#foraeldre">🏡 Forældre</a><a href="#mening">⭐ Ris og ros</a><a href="#privatliv">🔒 Privatliv og kontakt</a></div>
 
 <div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mb" id="mbody"></div></div>
 <div class="dim" id="dim"></div>
@@ -902,25 +941,50 @@ const QZ=[
  {q:'Hvem slugte profeten Yunus (AS)?',o:['En stor fisk','En løve','En fugl'],a:0,e:'En kæmpe fisk slugte Yunus (AS), og han bad til Allah inde i mørket.'},
  {q:'Hvilket dyr talte til profeten Sulayman (AS)?',o:['En myre','En hest','En kat'],a:0,e:'En lille myre advarede de andre myrer, og Sulayman (AS) smilede (27:18–19).'},
  {q:'Hvad siger vi, når vi har spist?',o:['Undskyld','Alhamdulillah','Farvel'],a:1,e:'"Alhamdulillah" – al pris tilhører Allah.'},
- {q:'Hvordan hilser muslimer på hinanden?',o:['As-salamu alaykum','Godmorgen','Hallo'],a:0,e:'"As-salamu alaykum" betyder "fred være med jer".'}],
+ {q:'Hvordan hilser muslimer på hinanden?',o:['As-salamu alaykum','Godmorgen','Hallo'],a:0,e:'"As-salamu alaykum" betyder "fred være med jer".'},
+ {q:'Hvad siger vi, når vi håber, at noget sker i morgen?',o:['InshaAllah','Alhamdulillah','Bismillah'],a:0,e:'"InshaAllah" betyder "hvis Allah vil" (18:23–24).'},
+ {q:'Hvem har skabt himlen og jorden?',o:['Solen','Allah','Månen'],a:1,e:'Allah har skabt alt: himlen, jorden og dig.'},
+ {q:'Hvad hedder huset, hvor muslimer beder sammen?',o:['En skole','En butik','En moské'],a:2,e:'I moskeen beder man sammen. På arabisk hedder den masjid.'},
+ {q:'Hvad gør vi, før vi beder?',o:['Vi sover','Vi vasker os','Vi løber en tur'],a:1,e:'Vi vasker os på en særlig måde. Det hedder wudu (5:6).'},
+ {q:'Hvad hedder bogen, som Allah sendte til Profeten Muhammad ﷺ?',o:['Koranen','En kogebog','En ordbog'],a:0,e:'Koranen er Allahs ord.'},
+ {q:'Hvordan skal vi være mod dyr?',o:['Hårde','Ligeglade','Gode og blide'],a:2,e:'En mand gav en tørstig hund vand, og Allah tilgav ham (Bukhari 2363).'},
+ {q:'Hvilken hånd spiser vi med?',o:['Den højre','Den venstre','Ingen af dem'],a:0,e:'Profeten ﷺ lærte et barn at sige "Bismillah" og spise med højre hånd (Bukhari 5376).'},
+ {q:'Hvad ser man efter på himlen, når Ramadan skal begynde?',o:['En regnbue','Den nye måne','En fugl'],a:1,e:'Den nye måne viser, at måneden begynder (Bukhari 1909).'}],
 [{q:'Hvor mange bønner beder man om dagen?',o:['3','5','7'],a:1,e:'Fajr, Dhuhr, Asr, Maghrib og Isha – fem bønner.'},
  {q:'Hvad sagde Allah til ilden, da Ibrahim (AS) blev kastet i den?',o:['Bliv større','Vær kølig og fredfyldt','Gå ud'],a:1,e:'"Ild, vær kølig og fred for Ibrahim" (21:69).'},
  {q:'Hvor mange bogstaver har det arabiske alfabet?',o:['24','28','32'],a:1,e:'Det arabiske alfabet har 28 bogstaver.'},
  {q:'Hvad drømte Yusuf (AS) om?',o:['Elleve stjerner, solen og månen','En stor fisk','Et skib'],a:0,e:'Yusuf (AS) drømte om elleve stjerner, solen og månen (12:4).'},
  {q:'Hvem var det første menneske?',o:['Adam (AS)','Nuh (AS)','Ibrahim (AS)'],a:0,e:'Allah skabte Adam (AS) som det første menneske.'},
  {q:'Hvad hedder vandkilden i Makkah, der sprang frem ved Ismail (AS)?',o:['Zamzam','Nilen','Kawthar'],a:0,e:'Kilden Zamzam findes stadig i Makkah.'},
- {q:'I hvilken måned faster muslimer?',o:['Ramadan','Shawwal','Muharram'],a:0,e:'Muslimer faster i måneden Ramadan.'}],
+ {q:'I hvilken måned faster muslimer?',o:['Ramadan','Shawwal','Muharram'],a:0,e:'Muslimer faster i måneden Ramadan.'},
+ {q:'Hvad hedder den første sura i Koranen?',o:['al-Ikhlas','al-Fatihah','an-Nas'],a:1,e:'Al-Fatihah betyder "Åbningen". Den har syv vers.'},
+ {q:'Hvor mange suraer har Koranen?',o:['114','99','60'],a:0,e:'Koranen har 114 suraer. Den sidste hedder an-Nas.'},
+ {q:'Hvad hedder festen lige efter Ramadan?',o:['Eid al-Adha','Hajj','Eid al-Fitr'],a:2,e:'Eid al-Fitr fejres, når fastemåneden er slut.'},
+ {q:'Hvad betyder ordet "islam"?',o:['At rejse langt','At overgive sig til Allah','At læse højt'],a:1,e:'Islam betyder at overgive sig til Allah.'},
+ {q:'I hvilken by blev Profeten Muhammad ﷺ født?',o:['Makkah','Madinah','Jerusalem'],a:0,e:'Han ﷺ blev født i Makkah i Elefantens år.'},
+ {q:'Hvilken engel kom med Koranen til Profeten Muhammad ﷺ?',o:['Mikail (AS)','Israfil (AS)','Jibril (AS)'],a:2,e:'Englen Jibril (AS) kom med Allahs ord (2:97).'},
+ {q:'Hvad hedder måltidet, før fasten begynder om morgenen?',o:['Iftar','Suhur','Zakat'],a:1,e:'Profeten ﷺ sagde, at der er velsignelse i suhur (Bukhari 1923).'},
+ {q:'Hvilken bøn beder man, før solen står op?',o:['Fajr','Asr','Maghrib'],a:0,e:'Fajr bedes fra daggry, til solen står op.'}],
 [{q:'Hvad er den første hadith i Sahih al-Bukhari?',o:['Om smil','Om hensigten','Om vrede'],a:1,e:'"Handlinger bedømmes efter hensigten" (Bukhari 1).'},
  {q:'Ifølge hadith: Hvem er den stærke?',o:['Den der vinder kampe','Den der styrer sig selv i vrede','Den der er rigest'],a:1,e:'Bukhari 6114: den der styrer sig selv, når han er vred.'},
  {q:'Hvor mange profeter nævnes ved navn i Koranen?',o:['25','12','40'],a:0,e:'25 profeter nævnes ved navn, fra Adam (AS) til Muhammad ﷺ.'},
  {q:'Hvilken sura fortæller om de unge i hulen?',o:['al-Kahf','al-Fil','Yasin'],a:0,e:'Sura al-Kahf (18), som mange læser om fredagen.'},
  {q:'Hvad hedder retningen, man vender sig mod i bøn?',o:['Qibla','Minbar','Mihrab'],a:0,e:'Qibla er retningen mod Kaaba i Makkah.'},
  {q:'Hvilken af disse er IKKE en af islams fem søjler?',o:['Zakat','Hajj','Eid-fest'],a:2,e:'De fem søjler: trosbekendelsen, bøn, zakat, faste og hajj.'},
- {q:'Hvad betyder "Hasbunallahu wa ni\'mal-wakil"?',o:['Allah er nok for os','Fred være med jer','Ære være Allah'],a:0,e:'"Allah er nok for os, og Han er den bedste at stole på" (3:173).'}]];
-let ql=0,qi=0,qs=0;
-function renderQ(){const L=QZ[ql];if(qi>=L.length){$('#qbox').innerHTML=`<div class="qq">${qs===L.length?'🌟 Fantastisk!':'Godt gået!'} Du fik ${qs} ud af ${L.length}.</div><button class="btn b1" id="qagain">Prøv igen</button>`;$('#qagain').onclick=()=>{qi=0;qs=0;renderQ()};return}
- const Q=L[qi];$('#qbox').innerHTML=`<div class="qq">${Q.q}</div><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="qex" id="qex"></div><div class="qbar"><span>Spørgsmål ${qi+1} af ${L.length}</span><span>⭐ ${qs}</span></div>`;
- $$('.opt').forEach(b=>b.onclick=()=>{if($('#qex').textContent)return;const i=+b.dataset.i;if(i===Q.a){b.classList.add('r');qs++}else{b.classList.add('w');$$('.opt')[Q.a].classList.add('r')}$('#qex').innerHTML=Q.e+' <button class="btn b1" id="qn" style="padding:8px 16px;font-size:14px;margin-left:6px">Næste →</button>';$('#qn').onclick=()=>{qi++;renderQ()}})}
+ {q:'Hvad betyder "Hasbunallahu wa ni\'mal-wakil"?',o:['Allah er nok for os','Fred være med jer','Ære være Allah'],a:0,e:'"Allah er nok for os, og Han er den bedste at stole på" (3:173).'},
+ {q:'Over hvor mange år blev Koranen åbenbaret?',o:['Cirka 3 år','Cirka 23 år','Cirka 60 år'],a:1,e:'Åbenbaringen begyndte i Makkah og sluttede cirka 23 år senere.'},
+ {q:'Hvilken sura er den længste i Koranen?',o:['Yasin','al-Kahf','al-Baqarah'],a:2,e:'Sura al-Baqarah (2) har 286 vers.'},
+ {q:'Hvor rejste Profeten Muhammad ﷺ hen ved hijra?',o:['Madinah','Ta\'if','Jerusalem'],a:0,e:'Hijra er rejsen fra Makkah til Madinah i år 622. Den islamiske kalender tæller derfra.'},
+ {q:'Hvad er Laylat al-Qadr bedre end?',o:['Hundrede dage','Tusind måneder','Ti år'],a:1,e:'"Laylat al-Qadr er bedre end tusind måneder" (97:3).'},
+ {q:'Hvad betyder tawhid?',o:['At give penge til de fattige','At rejse til Makkah','At Allah er Én'],a:2,e:'Tawhid er troen på, at Allah er Én og ikke har nogen ved sin side (112:1–4).'},
+ {q:'Hvilken sura begynder uden Bismillah?',o:['at-Tawbah','al-Fil','Maryam'],a:0,e:'Sura at-Tawbah (9) er den eneste, der ikke begynder med Bismillah.'},
+ {q:'Hvor meget af sin opsparing giver man normalt i zakat, når den er over grænsen?',o:['10 %','2,5 %','25 %'],a:1,e:'2,5 % om året, når opsparingen er over grænsen, som hedder nisab.'},
+ {q:'Hvilken profet kalder Koranen Allahs nære ven?',o:['Nuh (AS)','Yusuf (AS)','Ibrahim (AS)'],a:2,e:'"Allah tog Ibrahim som en nær ven" (4:125).'}]];
+let ql=0,qi=0,qs=0,QR=null;
+const bland=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function renderQ(){if(!QR||qi===0)QR=bland(QZ[ql]).slice(0,10);const L=QR;if(qi>=L.length){$('#qbox').innerHTML=`<div class="qq">${qs===L.length?'🌟 Fantastisk!':'Godt gået!'} Du fik ${qs} ud af ${L.length}.</div><button class="btn b1" id="qagain">Prøv igen</button>`;$('#qagain').onclick=()=>{qi=0;qs=0;renderQ()};return}
+ const Q=L[qi];$('#qbox').innerHTML=`<div class="qq">${Q.q}</div><div class="opts">${bland(Q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`)).join('')}</div><div class="qex" id="qex"></div><div class="qbar"><span>Spørgsmål ${qi+1} af ${L.length}</span><span>⭐ ${qs}</span></div>`;
+ $$('#qbox .opt').forEach(b=>b.onclick=()=>{if($('#qex').textContent)return;const i=+b.dataset.i;if(i===Q.a){b.classList.add('r');qs++}else{b.classList.add('w');$(`#qbox .opt[data-i="${Q.a}"]`).classList.add('r')}$('#qex').innerHTML=Q.e+' <button class="btn b1" id="qn" style="padding:8px 16px;font-size:14px;margin-left:6px">Næste →</button>';$('#qn').onclick=()=>{qi++;renderQ()}})}
 $$('#qtabs button').forEach(b=>b.onclick=()=>{$$('#qtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ql=+b.dataset.l;qi=0;qs=0;renderQ()});renderQ();
 
 /* ---------- age ---------- */
@@ -977,5 +1041,6 @@ addEventListener('hashchange',function(){gaa()});if('scrollRestoration'in histor
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
+<script type="module" src="/nour/spil.js?v=1"></script>
 </body>
 </html>
