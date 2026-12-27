@@ -186,6 +186,7 @@ def _kr(n):
 TRACK = {'cykel': ['Modtaget', 'Fejlfinding', 'Reservedele', 'Repareres', 'Klar'], 'ur': ['Modtaget', 'Renses', 'Justeres', 'Testes 48 t.', 'Klar'],
          'skraedder': ['Modtaget', 'Tilskæres', 'Prøvning', 'Syes færdig', 'Klar'], 'vaskeri': ['Hentet', 'Vaskes', 'Foldes og presses', 'På vej retur']}
 CARX = {'VW ID.3 Pro': ('El', 2022, 38000), 'Toyota Yaris Hybrid': ('Hybrid', 2021, 51000), 'Skoda Octavia Combi': ('Diesel', 2020, 88000), 'Peugeot e-208': ('El', 2022, 29000)}
+CARIMG = {'VW ID.3 Pro': 'mellemklasse-el', 'Toyota Yaris Hybrid': 'lille-hybrid', 'Skoda Octavia Combi': 'stationcar', 'Peugeot e-208': 'lille-el'}
 CLUB = [('U6–U8', 4, 8, 'Lørdag 10–11', 450), ('U9–U12', 9, 12, 'Tirsdag og torsdag 17–18', 950), ('U13–U18', 13, 18, 'Mandag og onsdag 18–19.30', 950), ('Senior', 19, 99, 'Tirsdag og torsdag 19–20.30', 1250)]
 HOMES = [('Villa', 'Eksempelvej 3', 162, 5, 5495000, 'Ny'), ('Rækkehus', 'Eksempelvej 11', 118, 4, 3895000, 'Åbent hus søndag'), ('Lejlighed', 'Eksempelvej 27, 2. th.', 84, 3, 2695000, 'Prisændring'),
          ('Villa', 'Eksempelvej 40', 198, 6, 7250000, 'Ny'), ('Lejlighed', 'Eksempelvej 7, st. tv.', 62, 2, 1995000, ''), ('Rækkehus', 'Eksempelvej 19', 132, 4, 4295000, '')]
@@ -229,7 +230,7 @@ def build(d, ph, act_id):
         cars = []
         for i, (n, _, p) in enumerate(d['groups'][0][1]):
             f, y, km = CARX.get(n, ('Benzin', 2021, 40000))
-            cars.append({'n': n, 'p': p, 'f': f, 'y': y, 'km': km, 'img': _img(ph[i % len(ph)], 600)})
+            cars.append({'n': n, 'p': p, 'f': f, 'y': y, 'km': km, 'img': '/media/bil/' + CARIMG[n] + '.svg'})
         W['cars'] = cars; W['rate'] = 6.95
         mx = -(-max(c['p'] for c in cars) // 5000) * 5000
         blocks.append(('Biler på lager', 'Filtrer efter drivmiddel og pris. Book en prøvetur direkte ved bilen.', '<div class="dtools"><div class="dchips" id="dfuel">' + ''.join(f'<button type="button" data-f="{f}" aria-pressed="{str(f=="Alle").lower()}">{f}</button>' for f in ('Alle', 'El', 'Hybrid', 'Diesel')) +
