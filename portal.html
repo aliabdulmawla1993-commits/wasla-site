@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla portal – log ind</title>
 <meta name="robots" content="noindex">
-<link href="/fonts/css/e770028b.css" rel="stylesheet">
+<link href="/fonts/css/8387d35d.css" rel="stylesheet"><link href="/fonts/css/e770028b.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b36c8;--bg2:#14237f;--bg3:#2845d8;--ink:#ffffff;--soft:#c7d0ff;--g:#ffb07c;--g2:#ffb07c;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--ai:#8ab4ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Readex Pro',system-ui,sans-serif;height:100svh;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Schibsted Grotesk','Readex Pro',system-ui,sans-serif;height:100svh;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--g2);outline-offset:2px}
@@ -170,7 +170,7 @@ function loginView(mode='ind'){
  <h1>Kundeportal</h1><p>Chat med Wasla, se jeres opgaver og send bilag.</p>
  ${LIVE?`<div class="tabs"><button class="${mode=='ind'?'on':''}" data-m="ind">Log ind</button><button class="${mode=='ny'?'on':''}" data-m="ny">Opret bruger</button></div>
  <form id="lf">${mode=='ny'?'<label for="ln">Navn</label><input id="ln" required autocomplete="name">':''}<label for="le">E-mail</label><input id="le" type="email" required autocomplete="email"><label for="lp">Adgangskode</label><input id="lp" type="password" required minlength="8" autocomplete="${mode=='ny'?'new-password':'current-password'}"><div class="err" id="lerr" role="alert"></div><button class="btn g" style="width:100%">${mode=='ny'?'Opret bruger':'Log ind'}</button></form>`
- :`<p class="banner" style="margin-top:16px">Demo-tilstand: portalen kører med eksempeldata i jeres egen browser, indtil Supabase er koblet på.</p><div class="demo"><small>Prøv som</small><button class="btn g" data-demo="u-ali">Ali · admin</button><button class="btn" data-demo="u-karim">Karim · kunde (Karims Frisør)</button><button class="btn" data-demo="u-rami">Rami · kunde (Beirut Grill)</button><button class="btn s" data-reset style="margin-top:6px">Nulstil demo</button></div>`}
+ :`<p class="banner" style="margin-top:16px">Portalen er ikke åbnet for kunder endnu. Her kan I prøve den med opdigtede eksempler. Intet bliver sendt eller gemt hos Wasla.</p><div class="demo"><small>Prøv som</small><button class="btn g" data-demo="u-ali">Ali · admin</button><button class="btn" data-demo="u-karim">Karim · kunde (Karims Frisør)</button><button class="btn" data-demo="u-rami">Rami · kunde (Beirut Grill)</button><button class="btn s" data-reset style="margin-top:6px">Nulstil demo</button></div>`}
  </div></div>`;
  root.onclick=e=>{const m=e.target.closest('[data-m]');if(m)loginView(m.dataset.m);const d=e.target.closest('[data-demo]');if(d){ME=D.profiler.find(p=>p.id==d.dataset.demo);boot()}if(e.target.closest('[data-reset]')){D=seed();save();toast('Demo nulstillet')}};
  const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const er=$('#lerr');er.textContent='';
@@ -229,7 +229,7 @@ async function bilag(f){const p=$('#pane');p.className='pane';const adm=ME.rolle
  <table><thead><tr><th>Dato</th><th>Bilag</th><th>Beløb</th><th>Status</th></tr></thead><tbody>${b.map(x=>`<tr><td>${tid(x.oprettet)}</td><td>${esc(x.beskrivelse||'')}${x.fil?` <button class="btn s" data-fil="${esc(x.fil)}" style="min-height:28px">Se fil</button>`:''}</td><td>${kr(x.beloeb)}</td><td>${adm?`<select data-b="${x.id}" aria-label="Status">${['Modtaget','Bogført','Mangler info'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="tag ${x.status=='Bogført'?'ok':x.status=='Mangler info'?'w':''}">${x.status}</span>`}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--soft)">Ingen bilag endnu.</td></tr>'}</tbody></table>`;
  $('#bf').onsubmit=async e=>{e.preventDefault();try{await API.nytBilag(f.id,$('#bfi').files[0],$('#bd').value.trim(),$('#bb').value?+$('#bb').value:null);toast('Bilag sendt');bilag(f)}catch(x){toast('Fejl: '+x.message)}};
  p.onchange=async e=>{const s=e.target.closest('[data-b]');if(s){await API.bilagStatus(+s.dataset.b,s.value);toast('Status opdateret')}};
- p.onclick=async e=>{const s=e.target.closest('[data-fil]');if(s){const u=await API.bilagLink(s.dataset.fil);u?open(u,'_blank','noopener'):toast('Filen kan ses, når Supabase er koblet på')}}}
+ p.onclick=async e=>{const s=e.target.closest('[data-fil]');if(s){const u=await API.bilagLink(s.dataset.fil);u?open(u,'_blank','noopener'):toast('Filer kan først ses, når portalen er åbnet')}}}
 
 async function oversigt(fs){const m=$('#main'),last=await API.seneste();const venter=fs.filter(f=>last[f.id]?.fra=='kunde');
  m.innerHTML=`<div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="btn s menu" id="mb" aria-label="Menu">☰</button><h2>Oversigt</h2></div></div><div></div><div class="pane">
@@ -252,7 +252,7 @@ if(LIVE)sb.auth.onAuthStateChange((ev)=>{if(ev=='SIGNED_OUT'){ME=null;loginView(
 start();
 })();
 </script>
-<script src="/leads.js?v=3" defer></script>
-<script src="/site.js?v=5" defer></script>
+<script src="/leads.js?v=4" defer></script>
+<script src="/site.js?v=9" defer></script>
 </body>
 </html>

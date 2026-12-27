@@ -1,0 +1,8 @@
+Demoen bruger disse frie komponenter:
+
+PostgreSQL (PostgreSQL License), postgresql.org
+PGlite (Apache License 2.0), pglite.dev
+Zod (MIT), zod.dev
+noble-hashes (MIT), paulmillr.com/noble
+
+Skrifterne Schibsted Grotesk, Readex Pro, Big Shoulders, Bricolage Grotesque, Figtree, Playfair Display og Young Serif er udgivet under SIL Open Font License 1.1.

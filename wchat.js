@@ -5,21 +5,21 @@ var FORM='https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0
 function L(){var l=(document.documentElement.lang||'da').slice(0,2);return l==='ar'?'ar':(l==='en'||l==='ku'||l==='tr')?'en':'da'}
 var T={
 da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali får samtalen',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
-chips:['Priser','Hjemmeside','Bogføring','Start virksomhed','Book et møde','Tal med et menneske'],
+chips:['Priser','Hjemmeside','Bogføring','Book et møde','Tal med et menneske'],
 book:'Book et møde',bookq:'Vælg en dag til et gratis møde på 20 minutter (telefon eller video):',timeq:'Vælg et tidspunkt:',nameq:'Hvad hedder du, og hvilket nummer kan vi ringe på?',name:'Navn',tel:'Telefon',firm:'Virksomhed (valgfri)',confirm:'Book mødet',
 booked:function(d){return 'Tak! Dit møde er booket '+d+'. Ali ringer til dig på det aftalte tidspunkt. Du kan også skrive på WhatsApp, hvis noget ændrer sig.'},
 human:'Skriv til os på WhatsApp, så svarer Ali personligt. Du kan også ringe på +45 60 48 44 70.',wa:'Åbn WhatsApp',call:'Ring nu',
 fallback:'Det kan jeg ikke svare sikkert på. Book et kort møde, eller skriv direkte til Ali på WhatsApp, så får du et præcist svar.',
 err:'Beskeden kunne ikke sendes. Skriv i stedet på WhatsApp.',days:['søn','man','tir','ons','tor','fre','lør'],at:'kl.',open:'Chat med Wasla'},
 en:{title:'Wasla assistant',sub:'Automated assistant · Ali gets the conversation',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
-chips:['Prices','Website','Bookkeeping','Start a company','Book a meeting','Talk to a person'],
+chips:['Prices','Website','Bookkeeping','Book a meeting','Talk to a person'],
 book:'Book a meeting',bookq:'Pick a day for a free 20-minute meeting (phone or video):',timeq:'Pick a time:',nameq:'What is your name, and which number can we call?',name:'Name',tel:'Phone',firm:'Company (optional)',confirm:'Book the meeting',
 booked:function(d){return 'Thank you! Your meeting is booked '+d+'. Ali will call you at that time. You can also message us on WhatsApp if anything changes.'},
 human:'Message us on WhatsApp and Ali will reply personally. You can also call +45 60 48 44 70.',wa:'Open WhatsApp',call:'Call now',
 fallback:'I cannot answer that for sure. Book a short meeting or message Ali on WhatsApp for an exact answer.',
 err:'The message could not be sent. Please use WhatsApp instead.',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],at:'at',open:'Chat with Wasla'},
 ar:{title:'مساعد وصلة',sub:'مساعد آلي · تصل المحادثة إلى علي',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
-chips:['الأسعار','موقع إلكتروني','مسك الدفاتر','تأسيس شركة','احجز اجتماعاً','تحدث مع شخص'],
+chips:['الأسعار','موقع إلكتروني','مسك الدفاتر','احجز اجتماعاً','تحدث مع شخص'],
 book:'احجز اجتماعاً',bookq:'اختر يوماً لاجتماع مجاني مدته 20 دقيقة (هاتف أو فيديو):',timeq:'اختر الوقت:',nameq:'ما اسمك، وما الرقم الذي نتصل به؟',name:'الاسم',tel:'الهاتف',firm:'الشركة (اختياري)',confirm:'احجز الاجتماع',
 booked:function(d){return 'شكراً! تم حجز اجتماعك '+d+'. سيتصل بك علي في الموعد. يمكنك أيضاً مراسلتنا على واتساب إذا تغير شيء.'},
 human:'راسلنا على واتساب وسيرد عليك علي شخصياً. أو اتصل على ‎+45 60 48 44 70.',wa:'افتح واتساب',call:'اتصل الآن',
@@ -28,9 +28,9 @@ err:'تعذر إرسال الرسالة. استخدم واتساب بدلاً م
 /* vidensbase: [nøgleord, svar pr. sprog, link] */
 var KB=[
 [/pris|koster|price|cost|سعر|أسعار|كم/i,{
-da:'Månedspakker (ekskl. moms, 0 kr. i opstart):\n• Synlig 1.795 kr./md. – Google-profil, anmeldelser, NFC-skilt\n• Alt-i-én 3.495 kr./md. – ny hjemmeside med booking, fotodag, 1 opslag/uge\n• Vækst 6.995 kr./md. – 2 opslag/uge, 1 video/md., lokale sider\n• Komplet 11.995 kr./md. – alt inkl. bogføring\nDu kan også bygge din egen pakke og få op til 15 % rabat.\n\nKun sociale medier? Vi overtager dem 100 % fra 795 kr./md. uden binding.',
-en:'Monthly packages (excl. VAT, DKK 0 setup):\n• Visible DKK 1,795/mo – Google profile, reviews, NFC sign\n• All-in-one DKK 3,495/mo – new website with booking, photo day, 1 post/week\n• Growth DKK 6,995/mo – 2 posts/week, 1 video/mo, local pages\n• Complete DKK 11,995/mo – everything incl. bookkeeping\nYou can also build your own package with up to 15% off.\n\nJust social media? We take over 100% from DKK 795/mo, no commitment.',
-ar:'الباقات الشهرية (بدون ضريبة، 0 كرونة للبدء):\n• مرئي 1.795 كرونة/شهر\n• الكل في واحد 3.495 كرونة/شهر – موقع جديد مع حجز\n• نمو 6.995 كرونة/شهر\n• كامل 11.995 كرونة/شهر – يشمل مسك الدفاتر'},'alt.html#priser'],
+da:'Månedspakker (ekskl. moms, 0 kr. i opstart):\n• Synlig 1.795 kr./md. – Google-profil, anmeldelser, NFC-skilt\n• Alt-i-én 3.495 kr./md. – ny hjemmeside med booking, fotodag, 3 opslag/uge\n• Vækst 6.995 kr./md. – 5 opslag/uge, 1 video/md., lokale sider\n• Komplet 11.995 kr./md. – alt inkl. bogføring og 1 opslag om dagen\nDu kan også bygge din egen pakke og få op til 15 % rabat.\n\nKun hjemmeside? Fra 9.495 kr. én gang.\nKun sociale medier? Fra 795 kr./md. uden binding.',
+en:'Monthly packages (excl. VAT, DKK 0 setup):\n• Visible DKK 1,795/mo – Google profile, reviews, NFC sign\n• All-in-one DKK 3,495/mo – new website with booking, photo day, 3 posts/week\n• Growth DKK 6,995/mo – 5 posts/week, 1 video/mo, local pages\n• Complete DKK 11,995/mo – everything incl. bookkeeping and 1 post a day\nYou can also build your own package with up to 15% off.\n\nWebsite only? From DKK 9,495 one-off.\nJust social media? From DKK 795/mo, no commitment.',
+ar:'الباقات الشهرية (بدون ضريبة، 0 كرونة للبدء):\n• مرئي 1.795 كرونة/شهر\n• الكل في واحد 3.495 كرونة/شهر – موقع جديد مع حجز\n• نمو 6.995 كرونة/شهر\n• كامل 11.995 كرونة/شهر – يشمل مسك الدفاتر\n\nموقع فقط؟ من 9.495 كرونة مرة واحدة.'},'alt.html#priser'],
 [/hjemmeside|website|side|webshop|booking|موقع/i,{
 da:'Hjemmeside: fra 9.495 kr. engang (op til 5 sider, mobilvenlig, op til 2 sprog), drift fra 245 kr./md. Eller som del af Alt-i-én til 3.495 kr./md. med booking og 0 kr. i opstart. I ejer siden og domænet 100 %. Se vores skabeloner for hver branche.',
 en:'Website: from DKK 9,495 one-off (up to 5 pages, mobile-friendly, up to 2 languages), hosting from DKK 245/mo. Or included in All-in-one at DKK 3,495/mo with booking and DKK 0 setup. You own the site and domain 100%.',
@@ -39,19 +39,19 @@ ar:'موقع إلكتروني: من 9.495 كرونة مرة واحدة، وال�
 da:'Bogføring fra 2.395 kr./md. (opsætning 5.795 kr.). Du sender bilag på app, mail eller WhatsApp, banken kobles på jeres bogføringssystem (e-conomic, Dinero m.fl.), AI læser bilagene, og en bogholder tjekker hver post. Momsen er klar til godkendelse. Løn fra 445 kr./md. Vi er bogholdere, ikke revisorer.',
 en:'Bookkeeping from DKK 2,395/mo (setup DKK 5,795). Send receipts via app, email or WhatsApp; your bank connects to your bookkeeping system; AI reads receipts and a bookkeeper checks every entry. Payroll from DKK 445/mo. We are bookkeepers, not auditors.',
 ar:'مسك الدفاتر من 2.395 كرونة/شهر (الإعداد 5.795 كرونة). ترسلون الإيصالات عبر التطبيق أو البريد أو واتساب، ويتحقق محاسب من كل قيد. الرواتب من 445 كرونة/شهر.'},'alt.html#bogforing'],
-[/cvr|start|stift|opret|aps|enkeltmand|company|شركة|تأسيس/i,{
-da:'Start virksomhed:\n• Start Basis 2.395 kr. – CVR, moms, MitID Erhverv, bogføringssystem og hjælp til bankkonto\n• Start Komplet 7.995 kr. – alt fra Basis + logo, domæne og firmamail, Google-profil, enkel hjemmeside, bank koblet på og 250 visitkort\nI godkender selv med jeres MitID, så alt står i jeres navn. Offentlige gebyrer betales direkte.',
-en:'Start a company:\n• Start Basic DKK 2,395 – CVR, VAT, MitID Business, bookkeeping system, help with bank account\n• Start Complete DKK 7,995 – everything in Basic + logo, domain and email, Google profile, simple website, bank connected and 250 business cards\nYou approve with your own MitID.',
-ar:'تأسيس شركة:\n• البداية الأساسية 2.395 كرونة – CVR والضريبة وMitID للأعمال\n• البداية الكاملة 7.995 كرونة – كل ما سبق + شعار ودومين وبريد وموقع بسيط و250 بطاقة عمل'},'index.html#start'],
+[/cvr|stift|start(e)? (en |et )?(virksomhed|firma|selskab)|start a (company|business)|opret(te)? (en |et )?(virksomhed|firma|selskab|cvr)|enkeltmand|تأسيس/i,{
+da:'Vi hjælper ikke med at oprette virksomhed lige nu. Du gør det selv på virk.dk med MitID. Når du er i gang, klarer vi gerne hjemmeside, Google-profil og sociale medier.',
+en:'We do not help with registering a company right now. You can do it yourself at virk.dk with MitID. Once you are up and running, we are happy to handle your website, Google profile and social media.',
+ar:'لا نقدّم حالياً المساعدة في تأسيس الشركات. يمكنك التسجيل بنفسك على virk.dk باستخدام MitID. وبعدها يسعدنا أن نتولى الموقع وملف جوجل ووسائل التواصل.'},'skabeloner.html'],
 [/google|anmeld|review|seo|kort|maps|جوجل|تقييم/i,{
-da:'Google og anmeldelser fra 1.195 kr./md.: vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
-en:'Google and reviews from DKK 1,195/mo: we set up your Google profile, post twice a month, reply to all reviews within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
-ar:'جوجل والتقييمات من 1.195 كرونة/شهر: نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
+da:'Google og anmeldelser 1.795 kr./md. (pakken Synlig): vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
+en:'Google and reviews DKK 1,795/mo (the Visible package): we set up your Google profile, post twice a month, reply to all reviews within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
+ar:'جوجل والتقييمات 1.795 كرونة/شهر (باقة مرئي): نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
 [/some|sociale|facebook|instagram|tiktok|opslag|video|foto|drone|social|فيديو|انستغرام|تيك/i,{
 da:'Vi overtager jeres sociale medier 100 % – Facebook, Instagram og TikTok. Ingen binding, 0 kr. i opstart:\n• Start 795 kr./md. – 3 opslag + 3 stories om ugen\n• Vækst 1.495 kr./md. – 5 opslag/uge, daglige stories, 2 reels/uge, svar på kommentarer\n• Fuld kontrol 2.495 kr./md. – dagligt opslag, 4 reels/uge, svar på beskeder, optagedag hvert kvartal og annoncer\nFørste opslag inden for 7 dage.',
 en:'We take over your social media 100% – Facebook, Instagram and TikTok. No commitment, DKK 0 setup:\n• Start DKK 795/mo – 3 posts + 3 stories a week\n• Growth DKK 1,495/mo – 5 posts/week, daily stories, 2 reels/week, replies to comments\n• Full control DKK 2,495/mo – daily posts, 4 reels/week, replies to messages, quarterly filming day and ads',
 ar:'نتولى حساباتكم على وسائل التواصل بالكامل – بدون التزام:\n• البداية 795 كرونة/شهر – 3 منشورات أسبوعياً\n• النمو 1.495 كرونة/شهر – 5 منشورات و2 ريلز أسبوعياً\n• تحكم كامل 2.495 كرونة/شهر – منشور يومي والرد على الرسائل'},'some.html'],
-[/ai|chat|telefon|robot|assistent|phone|مساعد|هاتف/i,{
+[/\bai\b|chat|telefon|robot|assistent|phone|مساعد|هاتف/i,{
 da:'AI-assistent: chat og beskeder 1.195 kr./md., telefon 1.795 kr./md. inkl. 200 min., begge 2.395 kr./md. (opsætning 3.495 kr.). Den kender jeres priser og åbningstider, booker tider og siger altid, at den er en AI.',
 en:'AI assistant: chat and messages DKK 1,195/mo, phone DKK 1,795/mo incl. 200 min, both DKK 2,395/mo (setup DKK 3,495). It knows your prices and hours, books appointments and always says it is an AI.',
 ar:'المساعد الذكي: الدردشة 1.195 كرونة/شهر، الهاتف 1.795 كرونة/شهر مع 200 دقيقة، الاثنان 2.395 كرونة/شهر.'},'alt.html'],
@@ -106,8 +106,9 @@ function form(when){var x=t();if(bfEl)bfEl.remove();bfEl=add('a','<div>'+esc(x.n
   sentLen=log.length;var lead={type:'booking',navn:f.n.value,telefon:f.p.value,virksomhed:f.f.value,booking:when,samtale:log.join('\n')};
   (window.WaslaLead?WaslaLead.send(lead):send(msg).then(function(){return{confirmed:false}})).then(function(r){f.remove();add('a',esc(x.booked(when)),x.booked(when));if(window.wTrack)wTrack('booking_complete',{method:'chat',confirmed:!!r.confirmed});if(!r.confirmed)human()},function(){sentLen=0;b.disabled=false;add('a',esc(x.err),x.err);human()})}}
 function send(msg){var fd=new URLSearchParams();fd.append(FIELD,msg);return fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}
-function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|whatsapp|human|شخص|واتساب/i.test(q))return human();
- for(var i=0;i<KB.length;i++){if(KB[i][0].test(q)){hit=KB[i];break}}
+function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|\bperson\b|\bali\b|whatsapp|\bhuman\b|شخص|واتساب/i.test(q))return human();
+ /* nævner spørgsmålet en bestemt ydelse, svares der på den og ikke med hele prislisten */
+ for(var i=1;i<=KB.length&&!hit;i++){var k=KB[i%KB.length];if(k[0].test(q))hit=k}
  if(hit)return answer(hit);var x=t();setTimeout(function(){add('a',esc(x.fallback),x.fallback);chips([x.chips[4],x.chips[5]],function(i){add('u',esc([x.chips[4],x.chips[5]][i]),'');i?human():book()})},350)}
 box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q);idle()};
 /* Samtalen sendes til Ali, når chatten lukkes, eller efter 2 minutter uden ny besked. */

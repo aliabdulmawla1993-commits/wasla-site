@@ -168,6 +168,7 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 - `cases/sneaker-3d.html` + `.js` ("Trin"): skoens farver ligger i `PRE` (overdel, stropper, striber, sål, snørebånd, hælkappe). `media/sko/zone-a.webp` og `zone-b.webp` fortæller, hvilken del af skoen et punkt hører til. Skoen er ændret fra Khronos/Shopify-modellen (CC BY 4.0), uden logo.
 - `cases/stativ-3d.html` + `.js` ("Bøjle"): varerne ligger i `V`. `arm` drejer ærmerne ned, så en jakke i T-stilling hænger rigtigt på bøjlen. `media/toej/t-*.webp` og `saet-*.webp` er færdige billeder af varerne.
 - Begge kan åbnes med kundens navn: `#n=Navn&l=en`.
+
 ## Byggeri i 3D (23.12.2026)
 - De to sider skal føles som én: `byggeri-valg.js` er den fælles bygningsvælger øverst i panelet, og fanerne har samme navne og rækkefølge begge steder. `byggeri-3d.html` er indgangen. Valgt bygning, fane og sprog står i adressen (`#b=hotel&v=lag&l=da`, `#fil=1` for egen fil).
 - `cases/byggeri-3d.html` er Mågekaj (tidsplan, sol, kollisioner). `cases/byggeri-fil.html` åbner kundens egen IFC-fil og har seks eksempler. De deler `byggeri-regn.js` (kollisioner, snit, mængder), `byggeri-plan.js` (2D) og `byggeri-gem.js` (skriver IFC4).
@@ -175,3 +176,12 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 - Fremviseren har otte visninger: Bygning, Tidsplan, Lag, Etager (også løft og 2D), Ledninger (gennemlyst), Kollisioner, Sol og Snit. Tidsplanens rækkefølge regnes ud fra etagerne og er et eksempel. Grund, vej og træer (`anlaeg`) vises kun ved eksemplerne, ikke ved kundens egen fil.
 - "Byg fra bunden" og "Rediger": `byggeri-tegn.js` er tegnebordet (2D, mus og finger, fanger hjørner, tegning lagt under fra billede, PDF eller DXF), `byggeri-egen.js` laver tegningen om til bygningsdele (gulv og tag følger ydervæggene, trapper skærer hul i dækket). Den bruger samme model som eksemplerne, så tidsplan, lag, kollisioner, sol, snit, Excel og IFC virker på alt, brugeren tegner. Arbejdet gemmes i brugerens browser (`wasla-byg-*`) og sendes ingen steder hen. `lib/pdf410*.js` hentes først, når en PDF åbnes.
 - Test: gem et eksempel som IFC, og åbn det igen. Antal dele og kollisioner skal være ens (Mågekaj: 100 kollisioner).
+
+## Undersider til skabelonerne (tools/sider)
+
+30 skabeloner har hver tre undersider (`skabeloner/<navn>-<side>.html`): ydelser, noget særligt for branchen med prisberegner, og kontakt. Teksterne står i `tools/sider/indhold1.py` og `indhold2.py`. Stil og prisberegner ligger i `under.css` og `under.js`.
+Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/sider/byg.py && npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Det kan køres igen og igen og rører ikke resten af skabelonen. Undersiderne er `noindex`, fordi virksomhederne er opfundne.
+
+## Bookingdemoen (cases/booking.html og cases/booking/)
+
+Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Motoren (`worker.js` og `*.gz`) bygges med `node demo/build.mjs --motor`: databasen er gjort færdig på forhånd, så den åbner på omkring et sekund, og filerne gemmes i browseren. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.

@@ -11,7 +11,7 @@ details.extra[open] summary::after{content:"–"}
 <div class="sec-h rv"><h2 data-t="p_h">Én fast pris om måneden.</h2><p class="lead" style="max-width:28em" data-t="p_lead">0 kr. i opstart. Alle priser er ekskl. moms, og der er ingen skjulte gebyrer.</p></div>
 <div class="plans" id="plans"></div>
 <div class="terms" id="terms"></div>
-<div class="cmpw rv"><h3 data-t="cmp_h">Se forskellen på pakkerne</h3><div class="cmpbox"><table class="cmpt" id="cmpt"></table></div></div>
+<div class="cmpw rv"><h3 data-t="cmp_h">Se forskellen på pakkerne</h3><div class="cmpbox" tabindex="0" role="region" aria-label="Sammenligning af pakkerne"><table class="cmpt" id="cmpt"></table></div></div>
 <div class="calc rv" id="calc">
 <div><h3 data-t="cl_h">Vælg selv, hvor meget indhold I vil have</h3><p data-t="cl_lead">Læg opslag og videoer oven i en pakke, eller køb dem alene. Prisen opdateres med det samme.</p>
 <div class="cl-g"><span class="cl-l" data-t="cl_p">Opslag pr. uge</span><div class="cl-o" id="cl-p"></div></div>
@@ -47,24 +47,24 @@ details.extra[open] summary::after{content:"–"}
 <div class="wrap">
 <div class="sec-h rv"><h2 data-t="sh_h">Tryk og merchandise med jeres logo.</h2><p class="lead" style="max-width:30em" data-t="sh_lead">Vi er ved at finde den rigtige produktionspartner, så kvaliteten er i orden fra første ordre. Skriv jer op, så hører I fra os først. Derefter designer, bestiller og leverer vi, og I får en fast pris, før noget bliver bestilt.</p></div>
 <div class="shop" id="shop"></div>
-<p style="margin-top:24px"><a class="btn" style="background:var(--ink);color:#fff" href="#kontakt" data-t="sh_cta">Få et tilbud på tryk</a></p>
+<p style="margin-top:24px"><a class="btn" style="background:var(--ko);color:#fff" href="#kontakt" data-t="sh_cta">Få et tilbud på tryk</a></p>
 </div>
 </section>
 <style>
 .gar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
 .gar h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05}
-.gar .seal{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;border:2px dashed #04140b;display:grid;place-items:center;text-align:center;padding:30px}
+.gar .seal{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;border:2px dashed #131b4a;display:grid;place-items:center;text-align:center;padding:30px}
 .gar .seal b{display:block;font-size:64px;line-height:1;font-weight:600}
 .ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.ref div{background:rgba(4,20,11,.08);border-radius:18px;padding:22px}
+.ref div{background:rgba(19,27,74,.08);border-radius:18px;padding:22px}
 .ref b{display:block;font-size:19px;font-weight:500;margin-bottom:4px}
 @media(max-width:860px){.gar,.ref{grid-template-columns:1fr}}
 </style>
-<section class="band" id="garanti" style="background:var(--g);color:#04140b">
+<section class="band" id="garanti" style="background:var(--g);color:#131b4a">
 <div class="wrap">
 <div class="gar">
-<div class="rv"><p style="font-weight:500;margin:0 0 10px" data-t="g_eye">Vækstgaranti</p><h2 data-t="g_h">Ingen vækst efter 90 dage? Så arbejder vi gratis, til I kan se den.</h2><p style="font-size:18px;margin:18px 0 0;max-width:34em" data-t="g_lead">Vi sammenligner opkald, ruteanmodninger og henvendelser fra Google med måneden før, vi startede. Er der ikke flere, fortsætter vi uden regning, til der er.</p></div>
-<div class="seal rv" aria-hidden="true"><div><b>90</b><span data-t="g_seal">dage eller gratis</span></div></div>
+<div class="rv"><p style="font-weight:500;margin:0 0 10px" data-t="g_eye">Tal hver måned</p><h2 data-t="g_h">Hver måned kan I se, hvad I får for pengene.</h2><p style="font-size:18px;margin:18px 0 0;max-width:34em" data-t="g_lead">I får en kort rapport med opkald, besøg og placering på Google. Vi lover arbejdet og tallene, ikke en bestemt placering, for den bestemmer Google.</p></div>
+<div class="seal rv" aria-hidden="true"><div><b>12</b><span data-t="g_seal">rapporter om året</span></div></div>
 </div>
 <div class="ref" id="ref"></div>
 </div>
@@ -87,7 +87,7 @@ details.extra[open] summary::after{content:"–"}
 .faq{margin-top:40px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;font-weight:500;min-height:44px}
-.faq summary::after{content:"+";color:var(--g);font-size:26px;line-height:1;flex:none}
+.faq summary::after{content:"+";color:var(--g2);font-size:26px;line-height:1;flex:none}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:0 0 22px;color:var(--muted);max-width:46em}
 </style>
@@ -144,7 +144,7 @@ form.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 </div>
 </section>
 <style>
-footer{background:#070c0b;color:var(--soft);font-size:15px}
+footer{background:#131b4a;color:var(--soft);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:48px}
 footer details summary{cursor:pointer;color:#fff;min-height:44px}
 footer p{margin:8px 0 0;font-size:14px}
@@ -153,7 +153,7 @@ footer p{margin:8px 0 0;font-size:14px}
 <footer>
 <div class="wrap">
 <div><div style="color:#fff;font-weight:600;letter-spacing:.06em">WASLA</div><p data-t="ft1">Vi forbinder jer med kunderne.</p></div>
-<div><span data-t="ft2">CVR, adresse og telefon indsættes, når firmaet er oprettet.</span><p><a href="skabeloner.html#frisor">Frisører</a> · <a href="skabeloner.html#mad">Restauranter</a> · <a href="skabeloner.html#vvs">Håndværkere</a> · <a href="skabeloner.html#klinik">Klinikker</a> · <a href="skabeloner.html#koreskole">Køreskoler</a></p></div>
+<div><span data-t="ft2">CVR, adresse og telefon indsættes, når firmaet er oprettet.</span><p><a href="skabeloner/frisor.html">Frisører</a> · <a href="skabeloner/restaurant.html">Restauranter</a> · <a href="skabeloner.html">Håndværkere</a> · <a href="skabeloner/skonhed.html">Klinikker</a> · <a href="skabeloner/koreskole.html">Køreskoler</a></p></div>
 <div><details><summary data-t="ft3">Privatliv og cookies</summary><p data-t="ft4">Vi bruger kun jeres oplysninger til at besvare henvendelsen. Siden bruger ingen sporings-cookies. Svarene i tjekket gemmes kun i jeres egen browser.</p></details></div>
 </div>
 </footer>
@@ -162,12 +162,12 @@ footer p{margin:8px 0 0;font-size:14px}
 const CONTACT_MAIL = "aliabdulmawla1993@gmail.com";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0faf6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const ck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb07c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 const icons = [
-'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
-'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
-'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
-'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b1311" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b36c8" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b36c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b36c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b36c8" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
 ];
 const T = {
 da: {

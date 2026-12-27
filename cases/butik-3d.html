@@ -129,6 +129,7 @@ body.viewing .bub{display:none}
 <script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=2"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=5"></script><script src="/lib/skarp.js?v=1"></script>
 </head>
 <body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Kælderen – gå rundt i en 3D-tøjbutik</h1>
 <div class="strm" id="strm" role="status">Hænger varer op …</div>
 <div class="load" id="load"><div><b>Kælderen</b><i id="bar"></i><p id="lp">Henter butikken …</p></div></div>
 <canvas id="gl" aria-label="3D-butik. Gå rundt med piletasterne eller W, A, S, D. Træk for at kigge. Tryk på en vare for at se den."></canvas>
@@ -657,6 +658,6 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
 build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
-<script src="/site.js?v=6" defer></script>
+<script src="/site.js?v=9" defer></script>
 </body>
 </html>

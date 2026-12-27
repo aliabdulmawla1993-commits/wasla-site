@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#eef2fa">
 <link href="/fonts/css/8387d35d.css" rel="stylesheet">
 <link rel="stylesheet" href="ro.css">
+<link rel="stylesheet" href="/flade.css?v=1">
 <style>:root{--ac:#1b36c8}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.plan{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column}.plan.hi{border-color:var(--tx)}
 .plan .pr{font-size:28px;font-weight:500;letter-spacing:-.02em;margin:14px 0 2px}.plan ul{list-style:none;padding:0;margin:16px 0 22px;font-size:15px;flex:1}.plan li{padding:7px 0;border-top:1px solid var(--line)}
@@ -24,7 +25,11 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Sociale medier", "description": "Wasla laver opslag, stories og reels på Facebook, Instagram og TikTok, svarer kunderne og sender en rapport hver måned.", "serviceType": "Sociale medier", "provider": {"@id": "https://wasla.dk/#org"}, "areaServed": "DK", "url": "https://wasla.dk/some.html", "offers": {"@type": "Offer", "priceCurrency": "DKK", "price": "795", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "795", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Skal vi godkende alt, før det bliver lagt op?", "acceptedAnswer": {"@type": "Answer", "text": "Kun hvis I vil. I kan få hvert opslag til godkendelse med ét tryk, eller lade os køre det selv."}}, {"@type": "Question", "name": "Hvad med billeder og video af vores forretning?", "acceptedAnswer": {"@type": "Answer", "text": "Send billeder og videoer fra mobilen, så gør vi dem klar. Med Fuld kontrol kommer vi ud og optager hvert kvartal."}}, {"@type": "Question", "name": "Er der binding?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. I betaler måned for måned og kan opsige med 1 måneds varsel."}}, {"@type": "Question", "name": "Hvem ejer profilerne?", "acceptedAnswer": {"@type": "Answer", "text": "I gør. Vi får adgang som administrator, men profiler, følgere og indhold er jeres."}}, {"@type": "Question", "name": "Kan I lave indhold på andre sprog end dansk?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Dansk, arabisk, engelsk, kurdisk og tyrkisk, også flere sprog i samme opslag."}}, {"@type": "Question", "name": "Lover I et bestemt antal følgere eller kunder?", "acceptedAnswer": {"@type": "Answer", "text": "Nej, det kan ingen ærligt love. Vi lover at levere det aftalte hver uge og vise jer resultaterne hver måned."}}]}]</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">Wasla</a><nav class="menu" aria-label="Menu"><a href="#pakker">Pakker</a><a href="#saadan">Sådan foregår det</a><a href="#spoergsmaal">Spørgsmål</a><a href="#start">Kom i gang</a></nav><a class="tel" href="tel:+4560484470">60 48 44 70</a></div></header>
+<header class="top"><div class="wrap">
+<a class="logo" href="/" aria-label="Wasla forside"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="currentColor"/><circle cx="29" cy="16" r="4.5" fill="var(--mint)"/></svg>Wasla</a>
+<nav class="menu" aria-label="Menu"><a href="/#arbejde">Eksempler</a><a href="/#cases">Cases</a><a href="/#ydelser">Ydelser</a><a href="/#priser">Priser</a><a href="/#om">Om Ali</a></nav>
+<a class="pill" href="#start">Book en snak</a>
+</div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div><div class="kick">Sociale medier · ingen binding · 0 kr. i opstart</div><h1>Vi passer jeres sociale medier, så I kan passe forretningen.</h1>
@@ -90,16 +95,17 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 function calc(){var h=+$('h').value,w=+$('w').value,m=Math.round(h*w*4.3/100)*100;$('hv').textContent=h+' t';$('wv').textContent=w.toLocaleString('da-DK')+' kr.';$('r1').textContent=m.toLocaleString('da-DK')+' kr.';var s=m-1495;$('r2').textContent=(s>0?s.toLocaleString('da-DK'):0)+' kr.'}
 $('h').oninput=calc;$('w').oninput=calc;calc();
 document.querySelectorAll('[data-p]').forEach(function(a){a.addEventListener('click',function(){var v=a.dataset.p;[].slice.call($('pk').options).forEach(function(o){if(o.text.indexOf(v)===0)o.selected=true})})});
-$('fm').addEventListener('submit',async function(e){e.preventDefault();var v=function(i){return $(i).value.trim()},ok=$('ok');
- var msg='SOME-PAKKE (some.html)\nPakke: '+v('pk')+'\nNavn: '+v('n')+'\nVirksomhed: '+v('f')+'\nTelefon: '+v('t')+'\nProfil: '+(v('l')||'-');
- var fd=new URLSearchParams();fd.append('entry.1793443643',msg);
- try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd})}catch(x){}
- ok.innerHTML='Tak! Ali ringer inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent('Hej Ali. '+v('n')+', '+v('f')+', tlf. '+v('t')+'. Interesseret i '+v('pk'))+'" target="_blank" rel="noopener">skriv på WhatsApp</a>.';ok.classList.add('on');e.target.querySelector('button').disabled=true});
+$('fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(i){return $(i).value.trim()},ok=$('ok'),b=f.querySelector('button[type=submit]')||f.querySelector('button');
+ var wa='<a href="https://wa.me/4560484470?text='+encodeURIComponent('Hej Ali. '+v('n')+', '+v('f')+', tlf. '+v('t')+'. Interesseret i '+v('pk'))+'" target="_blank" rel="noopener">skriv på WhatsApp</a>';
+ b.disabled=true;ok.classList.remove('on');
+ (window.WaslaLead?WaslaLead.send({type:'sociale medier',navn:v('n'),telefon:v('t'),virksomhed:v('f'),besked:'Pakke: '+v('pk')+'\nProfil: '+(v('l')||'-')}):Promise.reject()).then(function(r){
+  ok.innerHTML=r.confirmed?'Tak! Beskeden er modtaget, og Ali ringer inden for én hverdag. Vil du have svar hurtigere, så '+wa+'.':'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så '+wa+'.';
+  if(r.confirmed&&window.wTrack)wTrack('generate_lead',{method:'some'})},function(){ok.innerHTML='Beskeden kunne ikke sendes lige nu. Du kan i stedet '+wa+' eller ringe på <a href="tel:+4560484470">60 48 44 70</a>.';b.disabled=false}).then(function(){ok.classList.add('on')})});
 })();
 </script>
-<script src="wchat.js?v=4" defer></script>
-<script src="/leads.js?v=3" defer></script>
-<script src="/site.js?v=5" defer></script>
+<script src="wchat.js?v=7" defer></script>
+<script src="/leads.js?v=4" defer></script>
+<script src="/site.js?v=9" defer></script>
 <script src="/mikro.js?v=1" data-m="tilt ghost:trace" defer></script>
 </body>
 </html>

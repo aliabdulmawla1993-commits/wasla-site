@@ -8,7 +8,7 @@ body:after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opac
 .top{transition:box-shadow .3s,background .3s}.top.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
 
 /* Kinetisk overskrift */
-.kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.kw{display:inline-block;overflow:hidden;vertical-align:top;padding:.24em 0 .08em;margin:-.24em 0 -.08em}
 .kw>span{display:inline-block}
 .js-k .kw>span{transform:translateY(22%);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
 .js-k.k-in .kw>span{transform:none}
@@ -34,7 +34,7 @@ body:after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opac
 .bt-q{grid-column:3/5;background:var(--ac);color:var(--ac-tx);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .bt-q .qm{font:400 96px/.6 var(--hf);opacity:.5;height:40px}
 .bt-q p{font:400 clamp(19px,1.7vw,24px)/1.35 var(--hf)}
-.bt-q b{font-size:14px;font-weight:600;opacity:.85}
+.bt-q b{font-size:14px;font-weight:600}
 .bt-s{grid-column:3;background:var(--card);padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
 .bt-s .cnt{font:400 clamp(34px,3.4vw,52px)/1 var(--hf);color:var(--ac);display:block;margin-bottom:8px;overflow-wrap:anywhere}
 .bt-s span{color:var(--mut);font-size:15px}

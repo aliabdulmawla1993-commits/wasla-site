@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#1b36c8">
 <link href="/fonts/css/0b58141a.css" rel="stylesheet">
 <link href="/fonts/css/35ff2ceb.css" rel="stylesheet">
-<link rel="stylesheet" href="/w.css?v=101">
+<link rel="stylesheet" href="/w.css?v=102">
 <style>
-.top,.top .logo,.top .menu a{color:#1b36c8}
+.top,.top .logo,.top .menu a{color:#1b36c8}.top.sc{background:rgba(238,242,250,.96);box-shadow:0 1px 0 #cdd7ea}
 .lhero{padding:150px 0 70px;background:var(--cream,#eef2fa)}
 .lhero h1{font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.04em;margin:14px 0 22px;max-width:14em}
 .lhero h1 em{color:#1b36c8}
@@ -24,12 +24,12 @@
 .ltpl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .ltpl .tc{display:block;text-decoration:none}
 .ltpl .tci{aspect-ratio:4/5;overflow:hidden;border-radius:18px}.ltpl .tci img{width:100%;height:100%;object-fit:cover}
-.ltpl b{display:block;margin-top:10px;font-size:19px;color:inherit}.ltpl span{font-size:14px;opacity:.7}.ltpl i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;display:block;margin-top:10px}
+.ltpl b{display:block;margin-top:10px;font-size:19px;color:inherit}.ltpl span{font-size:14px;opacity:.8}.ltpl i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.78;display:block;margin-top:10px}
 .lpris{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .lpris div{border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:24px}.lpris b{display:block;font-size:26px;margin:8px 0}.lpris span{opacity:.75;font-size:15px}
 .faq details{border-bottom:1px solid #cdd7ea;padding:18px 0}.faq summary{font-weight:700;font-size:19px;cursor:pointer}.faq p{color:#454f7a;line-height:1.6;max-width:44em}
 .lother{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.lother a{border:1px solid currentColor;border-radius:99px;padding:8px 16px;text-decoration:none;color:inherit;opacity:.8}
-@media(max-width:900px){.why,.lpris{grid-template-columns:1fr}.ltpl{grid-template-columns:1fr 1fr}.lhero{padding-top:120px}}
+@media(max-width:900px){.why,.lpris{grid-template-columns:1fr}.ltpl{grid-template-columns:repeat(2,minmax(0,1fr))}.lhero{padding-top:120px}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Hvad koster en hjemmeside?", "description": "Hvad koster en hjemmeside til en lille virksomhed? Prisspænd, skjulte udgifter og fem spørgsmål, du skal stille, før du skriver under.", "url": "https://wasla.dk/hvad-koster-en-hjemmeside/", "inLanguage": "da", "author": {"@type": "Person", "name": "Ali"}, "publisher": {"@id": "https://wasla.dk/#org"}, "dateModified": "2026-12-17"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvad koster en simpel hjemmeside?", "acceptedAnswer": {"@type": "Answer", "text": "Fra få hundrede kroner om måneden, hvis du bygger den selv, til titusinder hos et bureau. Hos Wasla fra 9.495 kr. ekskl. moms."}}, {"@type": "Question", "name": "Hvad koster drift af en hjemmeside?", "acceptedAnswer": {"@type": "Answer", "text": "Typisk et fast beløb om måneden til hosting, opdateringer og backup. Hos Wasla fra 245 kr. om måneden."}}, {"@type": "Question", "name": "Skal jeg betale moms?", "acceptedAnswer": {"@type": "Answer", "text": "Priser til virksomheder står normalt ekskl. moms. Det gør Waslas også."}}, {"@type": "Question", "name": "Ejer vi selv hjemmesiden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Hjemmeside, domæne, profiler og billeder står i jeres navn fra dag ét. Stopper I, tager I det hele med."}}, {"@type": "Question", "name": "Hvor hurtigt er siden klar?", "acceptedAnswer": {"@type": "Answer", "text": "Cirka 14 dage, når vi har jeres tekster og billeder."}}]}]</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -42,36 +42,39 @@
 <a class="pill" href="#kontakt">Book en snak</a>
 </div></header>
 <main>
-<section class="lhero"><div class="wrap">
+<section class="lhero"><div class="wrap lgrid">
+<div>
 <p class="kick">Guide · opdateret december 2026</p>
 <h1>Hvad koster <em>en hjemmeside?</em></h1>
 <p class="lead">En ærlig guide til små virksomheder: hvad prisen afhænger af, hvad mange glemmer at regne med, og hvad du skal spørge om, før du skriver under.</p>
 <div class="lbtns"><a class="btn" href="tel:+4560484470">Ring 60 48 44 70</a><a class="btn ghost" href="#eksempler">Se eksempler</a></div>
+</div>
+<div class="lfoto"><img srcset="/media/px/5490970-600.webp 600w, /media/px/5490970-700.webp 700w, /media/px/5490970-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 40vw" src="/media/px/5490970-1200.webp" alt="Tøjbutik" width="1200" height="800" fetchpriority="high"></div>
 </div></section>
 
 <section class="sec"><div class="wrap shead"><p class="kick">Hvorfor Wasla</p><h2>Bygget til<br><em>jeres hverdag.</em></h2></div>
 <div class="wrap why"><div><h3>Gør det selv</h3><p>Billigst, men du bruger dine egne timer, og du står selv for design, tekst og Google.</p></div><div><h3>Freelancer</h3><p>Ofte en god pris. Tjek, hvem der hjælper, når noget går i stykker om et år.</p></div><div><h3>Bureau</h3><p>Dyrest, men alt samles ét sted. Tjek ejerskab, binding og hvad ændringer koster.</p></div></div></section>
-<section class="sec"><div class="wrap" style="max-width:820px">
+<section class="sec"><div class="wrap tekst">
 <h2>Det korte svar</h2>
-<p style="font-size:19px;line-height:1.6">Prisen svinger meget. Shopify skriver i deres danske guide, at en hjemmeside til en lille virksomhed i gennemsnit koster mellem 800 og 67.000 kr. (<a href="https://www.shopify.com/dk/blog/hvor-meget-koster-en-hjemmeside" rel="noopener" target="_blank">kilde</a>). Forskellen ligger i, hvem der bygger den, hvad den skal kunne, og hvad der følger med bagefter.</p>
-<h2 style="margin-top:48px">Det, mange glemmer at regne med</h2>
-<ul style="font-size:18px;line-height:1.8">
+<p>Prisen svinger meget. Shopify skriver i deres danske guide, at en hjemmeside til en lille virksomhed i gennemsnit koster mellem 800 og 67.000 kr. (<a href="https://www.shopify.com/dk/blog/hvor-meget-koster-en-hjemmeside" rel="noopener" target="_blank">kilde</a>). Forskellen ligger i, hvem der bygger den, hvad den skal kunne, og hvad der følger med bagefter.</p>
+<h2>Det, mange glemmer at regne med</h2>
+<ul>
 <li><b>Domæne og hosting.</b> Siden skal have en adresse og ligge på en server. Det koster hvert år.</li>
 <li><b>Drift og sikkerhed.</b> Opdateringer, backup og hjælp, når noget går i stykker.</li>
 <li><b>Ændringer.</b> Nye priser, nye billeder, nye åbningstider. Spørg, hvad det koster, før du skriver under.</li>
 <li><b>Hvem ejer siden?</b> Hos nogle bureauer ejer de siden, så længe du betaler. Stopper du, mister du den.</li>
 <li><b>Bliver den fundet?</b> En flot side uden Google-profil og anmeldelser får sjældent besøg.</li>
 </ul>
-<h2 style="margin-top:48px">Fem spørgsmål til dit næste tilbud</h2>
-<ol style="font-size:18px;line-height:1.8">
+<h2>Fem spørgsmål til dit næste tilbud</h2>
+<ol>
 <li>Hvad er prisen i alt det første år, med drift?</li>
 <li>Står domæne og side i mit navn?</li>
 <li>Hvad koster en lille ændring?</li>
 <li>Hvor lang er bindingen, og hvad sker der, når jeg stopper?</li>
 <li>Kan jeg se sider, I har lavet til rigtige kunder?</li>
 </ol>
-<h2 style="margin-top:48px">Waslas svar på de fem spørgsmål</h2>
-<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side står i jeres navn fra dag ét. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, tager I det hele med. Vores rigtige kunde er køreskolen SikkerTrafikant i Lyngby, og alle 33 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
+<h2>Waslas svar på de fem spørgsmål</h2>
+<p>Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side står i jeres navn fra dag ét. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, tager I det hele med. Vores rigtige kunde er køreskolen SikkerTrafikant i Lyngby, og alle 33 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
 </div></section>
 
 <section class="sec" id="eksempler"><div class="wrap shead"><p class="kick">Eksempler</p><h2>Skabeloner, der passer<br><em>til små virksomheder.</em></h2><p class="mut">Klik og prøv dem på mobilen. Alle 33 skabeloner ligger på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p></div>
@@ -81,7 +84,7 @@
 <div class="wrap lpris">
 <div><span>Hjemmeside</span><b>fra 9.495 kr.</b><span>engang · drift fra 245 kr./md.</span></div>
 <div><span>Synlig på Google</span><b>1.795 kr./md.</b><span>profil, anmeldelser og NFC-skilt</span></div>
-<div><span>Alt-i-én</span><b>3.495 kr./md.</b><span>ny side, fotodag og 1 opslag om ugen</span></div>
+<div><span>Alt-i-én</span><b>3.495 kr./md.</b><span>ny side, fotodag og 3 opslag om ugen</span></div>
 <div><span>Sociale medier</span><b>fra 795 kr./md.</b><span>3 opslag og 3 stories om ugen</span></div>
 </div>
 <div class="wrap"><p class="mut" style="margin-top:20px">Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Se alle pakker på <a href="/#priser">forsiden</a>.</p></div></section>
@@ -105,9 +108,9 @@
 <p class="fine">© 2026 Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.</p>
 </div></footer>
 
-<script src="/wchat.js?v=4" defer></script>
-<script src="/leads.js?v=3" defer></script>
-<script src="/site.js?v=5" defer></script>
+<script src="/wchat.js?v=7" defer></script>
+<script src="/leads.js?v=4" defer></script>
+<script src="/site.js?v=9" defer></script>
 <script src="/mikro.js?v=1" data-m="tilt ghost:trace" defer></script>
 </body>
 </html>

@@ -157,11 +157,11 @@
  --bl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M0 0h40v6a20 20 0 0 1-40 0zM20 9a4 4 0 1 0 .1 0zM9 5a2 2 0 1 0 .1 0zM31 5a2 2 0 1 0 .1 0z'/%3E%3C/svg%3E");
  .hx-warm{background:repeating-linear-gradient(90deg,#fbeef0 0 44px,#f6d3da 44px 88px);padding-bottom:90px;position:relative}
  .hx-warm:after{content:"";position:absolute;inset:auto 0 -25px;height:26px;background:var(--bl);z-index:2}
- .hx-warm .wrap{background:#fff;padding:48px 48px 40px;outline:2px solid #c2566f;outline-offset:-14px;max-width:1040px}
+ .hx-warm .wrap{background:#fff;padding:48px 48px 40px;outline:2px solid #b84a64;outline-offset:-14px;max-width:1040px}
  .hx-warm .arches .photo{border-radius:50%;aspect-ratio:1!important;margin:0!important}
  .hx-warm .arches{align-items:center}
  .row{background:#fff;border-radius:0 0 14px 14px;position:relative;margin-top:14px;padding-top:34px}
- .row:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#c2566f 0 12px,#fff 12px 24px)}
+ .row:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#b84a64 0 12px,#fff 12px 24px)}
 }
 @media(max-width:860px){[data-s=konditori] .hx-warm .wrap{width:calc(100% - 28px);padding:40px 26px}}
 
@@ -279,11 +279,11 @@
  .hx-luxe:before{content:"";position:absolute;left:-12vw;top:18%;width:70vw;height:90%;background:#e6cfc4;border-radius:50% 50% 0 0/40% 40% 0 0}
  .hx-luxe .wrap{max-width:var(--max);position:relative;display:grid!important;grid-template-columns:1fr 1.25fr;column-gap:64px;align-content:center}
  .hx-luxe .wrap>*:not(.photo){grid-column:2}
- .hx-luxe .photo{grid-column:1;grid-row:1/9;width:100%;margin:0;border-radius:999px;aspect-ratio:3/4.6;box-shadow:0 0 0 10px #f4ebe6,0 0 0 11px #a26b5b}
+ .hx-luxe .photo{grid-column:1;grid-row:1/9;width:100%;margin:0;border-radius:999px;aspect-ratio:3/4.6;box-shadow:0 0 0 10px #f4ebe6,0 0 0 11px #955f50}
  .hx-luxe .kick{align-self:end}
  .hx-luxe p.lead{margin:22px 0 28px!important}.hx-luxe .act{justify-content:flex-start}.facts{margin:34px 0 0;text-align:left}
  .hx-luxe h1{font-size:clamp(42px,5vw,78px)}
- .btn{border-radius:99px;background:#a26b5b;color:#fff;border-color:#a26b5b}
+ .btn{border-radius:99px;background:#955f50;color:#fff;border-color:#955f50}
  .list{max-width:940px;grid-template-columns:1fr 1fr;gap:14px}.grp{grid-column:1/-1}
  .row{background:#fff8f4;border:0;border-radius:60px;padding:24px}
 }
@@ -410,4 +410,13 @@
 [data-s=sneaker]{--card:#122ac4;--field:#122ac4}
 [data-s] .dstock.in,[data-s] .dpr em.in{color:color-mix(in srgb,#2e9b63 52%,var(--tx))}[data-s] .low{color:color-mix(in srgb,#c7821a 50%,var(--tx))}[data-s] .out{color:color-mix(in srgb,#c24a3a 55%,var(--tx))}
 [data-s] .dsteps span:not(.on){color:color-mix(in srgb,var(--tx) 88%,transparent)}
-[data-s=taco]{--mut:#d8d4bf}[data-s=julelatte]{--mut:#ffe3d6}
+[data-s=taco]{--mut:#e6e2cf}[data-s=julelatte]{--mut:#ffe3d6}
+
+/* plads til ringen over Å i store bogstaver */
+.t-poster h1,.t-poster .uh h1,[data-s=bil] h1,[data-s=sneaker] h1{line-height:1.06}
+/* Læsbare farver (dec. 2026) */
+[data-s=taco] .bt-s .cnt{color:#ffd76b}
+[data-s=cykel] .bt-s .cnt{color:#d95200}
+[data-s=bil] .grp{color:#ff4a42}
+[data-s=sneaker] .sticker{color:#d7ff3a}[data-s=sneaker] .out{color:#ffd0ca}
+[data-s=koreskole] .row .d{color:#fff}
