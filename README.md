@@ -170,4 +170,4 @@ Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/side
 
 ## Bookingdemoen (cases/booking.html og cases/booking/)
 
-Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.
+Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Motoren (`worker.js` og `*.gz`) bygges med `node demo/build.mjs --motor`: databasen er gjort færdig på forhånd, så den åbner på omkring et sekund, og filerne gemmes i browseren. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.
