@@ -72,3 +72,4 @@ for x in T:
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
 os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk9-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
 # runde 10
+# runde 11: dhikr
