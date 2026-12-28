@@ -294,6 +294,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 .disc summary{cursor:pointer;font-weight:700}.disc[open] summary{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.vis{animation:none}}
 @media(max-width:370px){.mnav{padding-inline:0}.mnav a{min-width:0!important;flex:1 1 0;padding-inline:0;font-size:10px;overflow:hidden;text-align:center}#abc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#abc>*{min-width:0;padding-inline:2px}}
+.ly{min-height:44px;padding:8px 14px}.dua,#duas .dua{height:366px}@media(max-width:700px){.dua,#duas .dua{height:376px}}.dua .lb{min-height:40px;padding:6px 14px;display:inline-flex;align-items:center}
 /* ---------- leg og lær ---------- */
 .hd>.btn,.lng{flex:none;white-space:nowrap}nav.top{min-width:0}
 .sp-ar .bgo{display:none}.pl .chip button{direction:ltr}
@@ -414,7 +415,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div><div class="ptl" id="ptl"></div><p class="note" id="ptNote"></p><p class="note" id="ptPol" hidden>Solen står ikke op eller går ikke ned her i dag. Tiderne er beregnet efter nærmeste breddegrad, hvor den gør. Spørg din lokale moské.</p></div>
 <div class="qb" id="qibla"><span class="tag">Find Qibla</span>
 <div class="comp"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="104" fill="#0f1740" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
-<g id="rose"><g font-family="Fredoka" font-weight="700" font-size="15" fill="#b9bfd8" text-anchor="middle"><text x="110" y="28" fill="#ff9db0">N</text><text x="196" y="115">Ø</text><text x="110" y="202">S</text><text x="24" y="115">V</text></g>
+<g id="rose"><g font-family="Fredoka" font-weight="700" font-size="15" fill="#b9bfd8" text-anchor="middle"><text x="110" y="28" fill="#ff9db0" data-nt>N</text><text x="196" y="115" data-nt>Ø</text><text x="110" y="202" data-nt>S</text><text x="24" y="115" data-nt>V</text></g>
 <g id="needle"><path d="M110 30l12 80h-24z" fill="#ffcf6b"/><rect x="102" y="22" width="16" height="16" rx="3" fill="#111"/><rect x="102" y="27" width="16" height="3" fill="#ffcf6b"/></g></g>
 <circle cx="110" cy="110" r="8" fill="#ffcf6b"/></svg></div>
 <b id="qDeg" style="font-family:Fredoka;font-size:22px">…</b>
@@ -555,6 +556,9 @@ function tider(y,m,d,lat,lng){
  for(const k in t){out[k]=new Date(base+(t[k]-lng/15)*3600e3)}
  return out}
 const PN=[["fajr","Fajr","الفجر"],["sunrise","Solopgang","الشروق"],["dhuhr","Dhuhr","الظهر"],["asr","Asr","العصر"],["maghrib","Maghrib","المغرب"],["isha","Isha","العشاء"]];
+/* kurdiske dage og måneder findes ikke i alle telefoner, så de står her */
+const datoT=(d,tz)=>{if(window.NOUR_LANG!=='ku')return d.toLocaleDateString(window.NOUR_LOC||'da-DK',{weekday:'long',day:'numeric',month:'long',timeZone:tz});const [y,m,n]=dagI(d,tz);return ['yekşem','duşem','sêşem','çarşem','pêncşem','în','şemî'][new Date(Date.UTC(y,m-1,n)).getUTCDay()]+', '+n+' '+['rêbendan','reşemî','adar','avrêl','gulan','pûşper','tîrmeh','gelawêj','rezber','kewçêr','sermawez','berfanbar'][m-1]};
+const kmT=n=>{const l=window.NOUR_LANG||'da';return l==='da'||l==='tr'?n.toLocaleString('da-DK'):l==='en'?n.toLocaleString('en-GB'):String(n)};
 const fmt=d=>d.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:sted()[3]});
 /* sted: en valgt by eller telefonens placering (afrundet til ca. 1 km, gemt kun på enheden) */
 const MINTZ=Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -582,7 +586,7 @@ function renderPT(){
  nextP=null;for(const p of list)if(today[p[0]]>now){nextP={k:p[0],n:p[1],t:today[p[0]]};break}
  if(!nextP){const T_=x=>(window.NOUR_T&&NOUR_T(x))||x;nextP={k:'fajr',n:T_('Fajr')+' ('+T_('i morgen')+')',t:tom.fajr};}
  $('#ptl').innerHTML=PN.map(p=>`<div class="pr${nextP.k===p[0]&&today[p[0]]>now?' nx':''}"><div class="nm"><span>${p[1]}</span>${window.NOUR_LANG==='ar'?'':`<span class="ar">${p[2]}</span>`}</div><div class="tm">${fmt(today[p[0]])}</div></div>`).join('');
- $('#ptNote').textContent=`${n} · ${now.toLocaleDateString(window.NOUR_LOC||'da-DK',{weekday:'long',day:'numeric',month:'long',timeZone:tz})}. Beregnet efter Muslim World League (Fajr 18°, Isha 17°), Asr efter Shafi'i.`;
+ $('#ptNote').textContent=`${n} · ${datoT(now,tz)}. Beregnet efter Muslim World League (Fajr 18°, Isha 17°), Asr efter Shafi'i.`;
  $('#ptPol').hidden=!today.pol;$('#npBy').hidden=her;$('#npHer').hidden=!her;$('#npGps').hidden=her;$('#npCity').textContent=her?'':n;$('#npName').textContent=nextP.n}
 function tick(){if(!nextP)return;let s=Math.max(0,Math.round((nextP.t-new Date())/1000));if(s===0){renderPT();return}
  const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');$('#npCd').textContent=`${h}:${m}:${ss}`}
@@ -593,7 +597,8 @@ const KA=[21.4225,39.8262];
 function bearing(la,lo){const p1=la*D2R,p2=KA[0]*D2R,dl=(KA[1]-lo)*D2R;return fixA(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/D2R)}
 function dist(la,lo){const p1=la*D2R,p2=KA[0]*D2R,dp=p2-p1,dl=(KA[1]-lo)*D2R,a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
 let qb=0,heading=0;
-function renderQibla(){const [n,la,lo]=sted();qb=bearing(la,lo);$('#qDeg').textContent=`${Math.round(qb)}° fra nord`;$('#qDist').textContent=`${Math.round(dist(la,lo)).toLocaleString('da-DK')} km til Kaaba fra ${ci==='gps'?'din position':n}`;$('#needle').setAttribute('transform',`rotate(${qb} 110 110)`);$('#rose').style.transform=`rotate(${-heading}deg)`;$('#rose').style.transformOrigin='110px 110px'}
+$$('#rose text[data-nt]').forEach((t,i)=>{t.textContent=({da:'NØSV',tr:'KDGB',ar:'شقجغ',ur:'شمجغ',fa:'شقجغ'}[window.NOUR_LANG||'da']||'NESW')[i]});
+function renderQibla(){const [n,la,lo]=sted();qb=bearing(la,lo);$('#qDeg').textContent=`${Math.round(qb)}° fra nord`;$('#qDist').textContent=`${kmT(Math.round(dist(la,lo)))} km til Kaaba fra ${ci==='gps'?'din position':n}`;$('#needle').setAttribute('transform',`rotate(${qb} 110 110)`);$('#rose').style.transform=`rotate(${-heading}deg)`;$('#rose').style.transformOrigin='110px 110px'}
 renderQibla();
 $('#qBtn').onclick=async()=>{
  const on=e=>{let h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;heading=h;renderQibla();const diff=Math.abs(((qb-heading+540)%360)-180);$('#qMsg').textContent=diff<6?'✅ Du vender mod Qibla':'Drej langsomt, til pilen peger lige op'};
@@ -1014,7 +1019,7 @@ const D=DUAS[(n*7)%DUAS.length];$('#idDw').textContent=D.w;$('#idDa').textConten
 const W=[];WORDS.forEach((g,gi)=>g[2].forEach((w,wi)=>W.push([gi,wi,w])));const [gi,wi,w]=W[(n*13)%W.length];
 $('#idWe').innerHTML=w[3];$('#idWa').textContent=w[0];$('#idWt').textContent=w[1];$('#idWd').textContent=w[2];
 $('#idWh').onclick=()=>say(w[0],'ar-SA','ord-'+gi+'-'+wi);
-try{$('#idDato').textContent=d.toLocaleDateString(window.NOUR_LOC||'da-DK',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+try{$('#idDato').textContent=datoT(d,MINTZ)}catch(e){}
 $('#idDel').onclick=async()=>{const u='https://mitnour.com/';try{if(navigator.share){await navigator.share({title:'Mit Nour',url:u});return}}catch(e){return}
  try{await navigator.clipboard.writeText(u)}catch(e){}toast2($('#idDel'),'Linket er kopieret')};
 }catch(e){const x=document.getElementById('idag');if(x)x.hidden=true}})();
