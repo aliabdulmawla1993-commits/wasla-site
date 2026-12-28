@@ -18,13 +18,13 @@
 
 <link rel="preload" as="image" href="/media/villa/ude-1920.webp" imagesrcset="/media/villa/ude-1200.webp 1200w, /media/villa/ude-1920.webp 1920w" imagesizes="100vw">
 <style>
-:root{--bg:#0d0b09;--ink:#f4efe7;--mute:rgba(244,239,231,.72);--line:rgba(244,239,231,.22);--glass:rgba(22,18,14,.38);--gold:#d9b98a}
+:root{--bg:#0d0b09;--ink:#f4efe7;--mute:rgba(244,239,231,.72);--line:rgba(244,239,231,.22);--glass:rgba(22,18,14,.38);--gold:#ecd2a6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:auto}
 body{overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.cap{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:600}
 
 /* top bar */
 #bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3vw,38px) 18px;pointer-events:none}
@@ -55,19 +55,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .txt{text-shadow:0 2px 24px rgba(0,0,0,.45);position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(64px,13vh,140px);opacity:0;will-change:transform,opacity;pointer-events:none}
 .txt .cap{color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .txt .cap:before{content:"";width:28px;height:1px;background:currentColor}
-.txt h2{font-weight:200;font-size:clamp(44px,8.2vw,124px);line-height:.95;letter-spacing:-.035em}
-.txt p{margin-top:16px;font-size:clamp(14px,1.25vw,17px);font-weight:300;color:var(--mute);max-width:34ch;line-height:1.55}
-.side{text-shadow:0 1px 14px rgba(0,0,0,.65);position:absolute;left:clamp(20px,5vw,72px);top:26vh;max-width:30ch;font-size:13.5px;line-height:1.6;font-weight:300;color:var(--ink);opacity:0;will-change:opacity,transform}
+.txt h2{font-weight:300;font-size:clamp(44px,8.2vw,124px);line-height:.95;letter-spacing:-.035em}
+.txt p{margin-top:16px;font-size:clamp(16px,1.3vw,18px);font-weight:400;color:var(--ink);max-width:34ch;line-height:1.5}
+/* mørk bund under teksten, så den kan læses på lyse fotos */
+.txt:before,.intro:before{content:"";position:absolute;z-index:-1;pointer-events:none}.txt:before{inset:-26vh -12vw -24vh -12vw;background:radial-gradient(70% 60% at 26% 62%,rgba(8,6,4,.62),rgba(8,6,4,.3) 55%,rgba(8,6,4,0) 100%)}.intro:before{inset:0;background:radial-gradient(ellipse 72% 33% at 50% 50%,rgba(8,6,4,.72),rgba(8,6,4,.42) 55%,rgba(8,6,4,0) 100%)}
+.side{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 24px rgba(0,0,0,.8);position:absolute;left:clamp(20px,5vw,72px);top:26vh;max-width:30ch;font-size:14.5px;line-height:1.55;font-weight:400;color:var(--ink);opacity:0;will-change:opacity,transform}
 .side:before{content:"";display:block;width:30px;height:1px;background:var(--ink);margin-bottom:16px;opacity:.7}
 .intro{text-shadow:0 2px 30px rgba(0,0,0,.4);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;will-change:opacity,transform}
 .intro .cap{color:var(--gold);margin-bottom:22px}
-.intro h1{font-weight:200;font-size:clamp(52px,11vw,170px);line-height:.9;letter-spacing:-.045em}
-.intro p{margin-top:22px;font-weight:300;color:var(--mute);font-size:clamp(14px,1.3vw,18px)}
+.intro h1{font-weight:300;font-size:clamp(52px,11vw,170px);line-height:.9;letter-spacing:-.045em}
+.intro p{margin-top:22px;font-weight:400;color:var(--ink);font-size:clamp(16px,1.35vw,19px)}
 .hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
 .hint i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .count{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(64px,13vh,140px);font-size:11px;letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
 .count b{color:var(--ink);font-weight:500}
+.ind{display:inline-flex;align-items:center;min-height:46px;margin-top:18px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;text-decoration:none;pointer-events:auto}.ind:hover{background:var(--gold)}
 .tag{position:absolute;right:clamp(16px,3vw,38px);bottom:calc(18px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-decoration:none;opacity:.8}
 
 /* after film */
@@ -121,7 +124,7 @@ footer a{text-decoration:none}
   .logo{font-size:11px;letter-spacing:.32em}
   .txt{bottom:calc(92px + env(safe-area-inset-bottom))}
   .count,.tag{display:none}
-  .side{top:auto;bottom:calc(92px + env(safe-area-inset-bottom) + 32vh);font-size:13px;max-width:26ch}
+  .side{top:auto;bottom:calc(92px + env(safe-area-inset-bottom) + 32vh);font-size:14.5px;max-width:26ch}.intro .cap{letter-spacing:.07em}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{padding-bottom:22px}
   .duo,.steps{grid-template-columns:1fr}
@@ -172,7 +175,7 @@ footer a{text-decoration:none}
     <div class="txt" data-s="1"><p class="cap">02 · Pool</p><h2>Poolterrassen</h2><p>Når lyset går, tænder poolen. Lige der begynder aftenen.</p></div>
 
     <div class="side" data-s="2">Dobbelt loftshøjde. Marmor under fødderne, egetræ langs vinduerne og havet i hver eneste rude.</div>
-    <div class="txt" data-s="2"><p class="cap">03 · Stue</p><h2>Stuen</h2><p>Plads til hele familien – og stadig stille nok til en bog.</p></div>
+    <div class="txt" data-s="2"><p class="cap">03 · Stue</p><h2>Stuen</h2><p>Plads til hele familien – og stadig stille nok til en bog.</p><a class="ind" href="/cases/indret-3d.html?b=solhav">Indret stuen i 3D</a></div>
 
     <div class="side" data-s="3">Spabad foran panoramavinduet. Sengen vender mod solopgangen.</div>
     <div class="txt" data-s="3"><p class="cap">04 · Suite</p><h2>Master suiten</h2><p>Vågn op til havet. Fald i søvn til det.</p></div>
