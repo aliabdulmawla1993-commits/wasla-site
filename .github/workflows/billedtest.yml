@@ -1,0 +1,35 @@
+name: Billedtest
+on:
+  push:
+    branches: ['claude/nour-skaerm']
+    paths: ['tools/billede/**']
+permissions: {contents: read}
+jobs:
+  iphone:
+    strategy: {fail-fast: false, matrix: {include: [{maskine: macos-latest, ios: '26'}]}}
+    runs-on: ${{ matrix.maskine }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start telefonen
+        run: |
+          xcodebuild -version
+          python3 - <<'PY' > /tmp/udid
+          import json,subprocess
+          D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          V=sorted((tuple(int(x) for x in r.split('iOS-')[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-${{ matrix.ios }}-' in r for d in l if d['name'].startswith('iPhone'))
+          n=max(v[0] for v in V);v=[v for v in V if v[0]==n][0];print(v[2])
+          import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
+          PY
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+      - name: Byg prøven
+        run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
+      - name: Prøv
+        run: |
+          mkdir -p /tmp/skud
+          node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt &
+          sleep 2; xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png; sleep 25
+          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Billeder 2>&1 | grep -vE "^\s+t =|^$" | tail -900
+      - name: Resultat
+        if: always()
+        run: python3 tools/iphone/resultat.py

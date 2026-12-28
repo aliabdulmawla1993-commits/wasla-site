@@ -126,3 +126,27 @@ final class Proeve: XCTestCase {
         if startFilm(app, port) { sov(8); billede("h-film-igen"); sig("lyd også efter genåbning") }
     }
 }
+
+// Hvilke billedformater viser låseskærmen?
+final class Billeder: XCTestCase {
+    let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    override func setUp() { continueAfterFailure = true }
+    func billede(_ n: String) {
+        let d = XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.6)
+        try? d?.write(to: URL(fileURLWithPath: "/tmp/skud/\(n).jpg"))
+    }
+    func testBilleder() {
+        for b in ["png", "webp1", "jpeg", "jpegdata", "webp"] {
+            XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/tools/billede/art.html?b=\(b)")!)
+            let k = safari.webViews.buttons["Start prøven"].firstMatch
+            guard k.waitForExistence(timeout: 60) else { print("TRIN \(b): ingen knap"); billede("\(b)-0"); continue }
+            Thread.sleep(forTimeInterval: 5)
+            for n in ["Close", "Dismiss"] { let t = safari.buttons[n].firstMatch; if t.exists && t.identifier != "StopButton" && t.isHittable { t.tap(); Thread.sleep(forTimeInterval: 1) } }
+            k.tap(); Thread.sleep(forTimeInterval: 8); billede("\(b)-1")
+            XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); Thread.sleep(forTimeInterval: 8)
+            XCUIDevice.shared.press(.home); Thread.sleep(forTimeInterval: 7); billede("\(b)-2")
+            XCUIDevice.shared.press(.home); Thread.sleep(forTimeInterval: 2); safari.activate(); Thread.sleep(forTimeInterval: 2)
+            print("TRIN \(b): færdig")
+        }
+    }
+}

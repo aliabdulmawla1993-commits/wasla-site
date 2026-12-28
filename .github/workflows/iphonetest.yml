@@ -31,7 +31,7 @@ jobs:
           mkdir -p /tmp/skud
           node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt & node tools/iphone/server.mjs /tmp/gammel 8101 /tmp/skud/log-8101.txt &
           sleep 2; xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png; sleep 25
-          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO 2>&1 | grep -vE "^\s+t =|^$" | tail -900
+          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Proeve 2>&1 | grep -vE "^\s+t =|^$" | tail -900
       - name: Resultat
         if: always()
         run: python3 tools/iphone/resultat.py
