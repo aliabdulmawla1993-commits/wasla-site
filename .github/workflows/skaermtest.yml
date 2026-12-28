@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q playwright && playwright install --with-deps webkit chromium firefox
+      - run: sudo apt-get install -yq pulseaudio pulseaudio-utils >/dev/null && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=tom && pactl set-default-sink tom && pactl info | grep Sink
       - run: |
           node tools/server.mjs "$PWD" 8102 &
           sleep 1; xvfb-run -a python -u tools/skaermtest.py 8102
