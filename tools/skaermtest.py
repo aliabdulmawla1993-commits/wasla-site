@@ -1,0 +1,39 @@
+"""Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>"""
+import sys,json
+from playwright.sync_api import sync_playwright
+PORT=sys.argv[1];ok=0;ned=[]
+def P(n,b,x=''):
+    global ok
+    if b:ok+=1
+    else:ned.append(n)
+    print(('  ok  ' if b else 'FEJL  ')+n,x,flush=True)
+# "slukket skærm" efterlignes: siden er skjult, og der tegnes ikke
+FOER="""(()=>{let h=false,K=[];const R=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>h?(K.push(f),0):R(f);
+Object.defineProperty(document,'hidden',{get:()=>h,configurable:true});Object.defineProperty(document,'visibilityState',{get:()=>h?'hidden':'visible',configurable:true});
+window.SKJUL=x=>{h=x;document.dispatchEvent(new Event('visibilitychange'));if(!x)K.splice(0).forEach(f=>R(f))};window.TALT=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){TALT.push([h,(this.src||'').slice(-30)]);return o.call(this)};
+window.WL={bedt:0,holdt:0,fejl:0};try{const W=WakeLock.prototype,q=W.request;W.request=function(t){WL.bedt++;return q.call(this,t).then(l=>{WL.holdt++;return l},e=>{WL.fejl++;WL.x=String(e);throw e})}}catch(e){WL.findes='nej'}})()"""
+with sync_playwright() as p:
+    for navn,mot,enhed in (('iPhone 13 (WebKit)',p.webkit,'iPhone 13'),('Android (Chrome)',p.chromium,'Pixel 7'),('Firefox',p.firefox,None)):
+        print('=====',navn,flush=True)
+        b=mot.launch(**({'args':['--autoplay-policy=user-gesture-required']} if mot is p.chromium else {}))
+        c=b.new_context(**(p.devices[enhed] if enhed else {'viewport':{'width':412,'height':800}}),locale='da-DK');g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));g.add_init_script(FOER)
+        g.goto(f'http://localhost:{PORT}/nour/?sprog=da#historier');g.wait_for_timeout(2500)
+        try:
+            g.click('#stories .sfilm[data-i="2"]');g.wait_for_function('window.NF&&NF.k>=0',timeout=45000);g.wait_for_timeout(2500)
+            st=lambda:g.evaluate("({k:NF.k,p:AUD.paused,t:AUD.currentTime,d:AUD.duration,spor:AUD.src.startsWith('blob'),fejl:AUD.error&&AUD.error.message,cap:document.querySelector('.fcap').textContent.slice(0,30),wl:WL,sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller)})")
+            a=st();P(navn+': filmen kører på ét spor',a['spor'] and not a['p'] and a['t']>1,a)
+            P(navn+': sporets længde',a['d'] and abs(a['d']-105.2)<4,a['d'])
+            g.click('.fnx');g.wait_for_timeout(900);a=st();P(navn+': næste',a['k']==1 and not a['p'] and a['cap'].startswith('Han talte'),a['cap'])
+            g.click('.fpv');g.wait_for_timeout(900);a=st();P(navn+': forrige',a['k']==0 and not a['p'],a['cap'])
+            g.evaluate('SKJUL(true)');n=g.evaluate('TALT.length');t=a['t'];g.wait_for_timeout(16000);a=st();P(navn+': skærm slukket, stemmen fortsætter',not a['p'] and a['t']>t+13 and g.evaluate('TALT.length')==n,(t,a['t']))
+            g.evaluate('SKJUL(false)');g.wait_for_timeout(1500);a=st();P(navn+': tændt, billedet følger med',a['k']>=1 and not a['p'] and g.evaluate('NF.stage()?NF.stage().run:true'),(a['k'],a['cap']))
+            g.evaluate('AUD.pause()');g.wait_for_timeout(500);P(navn+': opkald viser Afspil',g.evaluate("document.querySelector('.fpl').getAttribute('aria-label')")=='Afspil');g.click('.fpl');g.wait_for_timeout(900);P(navn+': fortsætter',not st()['p'])
+            g.evaluate('SKJUL(true);AUD.currentTime=AUD.duration-3');g.wait_for_function("document.querySelector('.fend')&&!document.querySelector('.fend').hidden",timeout=20000);g.wait_for_timeout(1500)
+            P(navn+': slutter stille',g.evaluate("AUD.paused&&!document.querySelector('.qz')&&/Godnat/.test(document.querySelector('.fend').textContent)"));g.evaluate('SKJUL(false)');g.click('#film .fx');g.wait_for_timeout(500)
+            g.click('#stories .stxt[data-i="4"]');g.wait_for_timeout(700);g.click('#rd');g.wait_for_function("AUD.src.startsWith('blob')&&!AUD.paused",timeout=25000);g.evaluate('SKJUL(true)');t=g.evaluate('AUD.currentTime');g.wait_for_timeout(6000);P(navn+': læs højt fortsætter slukket',g.evaluate('!AUD.paused&&AUD.currentTime')>t+4);g.evaluate('SKJUL(false)');g.click('#mbody .x')
+            # andet besøg: lyden ligger i lageret og skal kunne hentes i bidder
+            g.reload();g.wait_for_timeout(3000);sw=g.evaluate("!!(navigator.serviceWorker&&navigator.serviceWorker.controller)")
+            g.evaluate("(()=>{const b=document.createElement('button');b.id='pr';b.style.cssText='position:fixed;z-index:999;left:0;top:0;width:90px;height:60px';b.onclick=()=>{AUD.src=HUM['historie-salih-1'];AUD.play()};document.body.append(b)})()");g.click('#pr');g.wait_for_timeout(2500);P(navn+': gemt lydfil afspilles direkte fra lageret',g.evaluate('AUD.currentTime')>.8,{'serviceworker':sw,'t':g.evaluate('AUD.currentTime'),'fejl':g.evaluate('AUD.error&&AUD.error.message')});g.evaluate("AUD.pause()")
+        except Exception as e:P(navn+': '+str(e)[:300],False)
+        print('vågen skærm:',g.evaluate('WL'));P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
+print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)

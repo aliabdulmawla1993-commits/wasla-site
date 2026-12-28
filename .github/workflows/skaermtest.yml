@@ -2,17 +2,16 @@ name: Skærmtest
 on:
   push:
     branches: ['claude/nour-skaerm']
+    paths: ['tools/skaermtest.py']
 jobs:
-  iphone:
-    runs-on: macos-latest
-    timeout-minutes: 40
+  motorer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: git clone -q --depth 1 -b mitnour https://github.com/aliabdulmawla1993-commits/wasla-site /tmp/gammel && git -C /tmp/gammel log -1 --oneline
-      - run: sudo safaridriver --enable && xcodebuild -version && sw_vers
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && playwright install --with-deps webkit chromium firefox
       - run: |
-          node tools/server.mjs "$PWD" 8102 & node tools/server.mjs /tmp/gammel 8101 &
-          sleep 2; mkdir -p /tmp/skud; cd /tmp/skud; python3 -u "$GITHUB_WORKSPACE/tools/iphonetest.py" 8102 8101
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: iphone, path: /tmp/skud/*.jpg}
+          node tools/server.mjs "$PWD" 8102 &
+          sleep 1; xvfb-run -a python -u tools/skaermtest.py 8102

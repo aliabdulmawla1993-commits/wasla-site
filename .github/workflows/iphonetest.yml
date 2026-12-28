@@ -1,0 +1,19 @@
+name: iPhonetest
+on:
+  push:
+    branches: ['claude/nour-skaerm']
+    paths: ['tools/iphonetest.py']
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 -b mitnour https://github.com/aliabdulmawla1993-commits/wasla-site /tmp/gammel && git -C /tmp/gammel log -1 --oneline
+      - run: sudo safaridriver --enable && xcodebuild -version && sw_vers
+      - run: |
+          node tools/server.mjs "$PWD" 8102 & node tools/server.mjs /tmp/gammel 8101 &
+          sleep 2; mkdir -p /tmp/skud; cd /tmp/skud; python3 -u "$GITHUB_WORKSPACE/tools/iphonetest.py" 8102 8101
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: iphone, path: /tmp/skud/*.jpg}
