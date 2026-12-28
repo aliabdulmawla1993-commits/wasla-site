@@ -642,10 +642,13 @@ const nyTok=()=>CUR={stopped:false,stop(){this.stopped=true;this.ryd&&this.ryd()
    Skærmen holdes tændt, så længe en stemme taler, og i 10 minutter efter sidste tryk i en åben historie, et spil eller Koranen. */
 const VAAGEN=(()=>{const W=navigator.wakeLock;let laas=null,til=0,ur=0,spoerg=false,tidligst=0;
  const slip=()=>{clearInterval(ur);ur=0;const l=laas;laas=null;l&&l.release().catch(()=>{})};
- const tjek=()=>{if(Date.now()>=til)return slip();if(laas||spoerg||document.hidden||Date.now()<tidligst)return;spoerg=true;
-  W.request('screen').then(l=>{if(Date.now()>=til){l.release().catch(()=>{});return}laas=l;l.addEventListener('release',()=>{if(laas===l)laas=null})}).catch(()=>{tidligst=Date.now()+5e3}).then(()=>{spoerg=false})};
+ const tjek=()=>{if(Date.now()>=til)return slip();if(laas||spoerg||document.hidden||Date.now()<tidligst)return;bed()},
+  bed=()=>{spoerg=true;W.request('screen').then(l=>{if(laas||Date.now()>=til){l.release().catch(()=>{});return}laas=l;l.addEventListener('release',()=>{if(laas===l)laas=null})}).catch(()=>{tidligst=Date.now()+5e3}).then(()=>{spoerg=false})};
  return{hold(s){if(!W)return;til=Math.max(til,Date.now()+s*1e3);if(!ur)ur=setInterval(tjek,4e3);if(!laas)tjek()},
-  slut(s=0){if(!W)return;til=s?Math.min(til,Date.now()+s*1e3):0;if(!s)slip()},igen(){tidligst=0;if(ur)tjek()},get paa(){return !!laas}}})();
+  slut(s=0){if(!W)return;til=s?Math.min(til,Date.now()+s*1e3):0;if(!s)slip()},igen(){tidligst=0;if(ur)tjek()},
+  /* iPhone giver kun lov lige efter et tryk, og historien kan være længere om at begynde. Derfor spørges der i selve trykket. Har den sagt ja én gang, gælder det, til siden lukkes */
+  tryk(){if(!W||document.hidden)return;til=Math.max(til,Date.now()+12e3);if(!ur)ur=setInterval(tjek,4e3);if(!laas)bed()},get paa(){return !!laas}}})();
+addEventListener('click',()=>VAAGEN.tryk(),{capture:true,passive:true});
 let roert=Date.now();
 ['pointerdown','click','keyup'].forEach(h=>addEventListener(h,()=>{roert=Date.now();VAAGEN.igen();const f=$('#film');if(f){if(f.classList.contains('laer'))VAAGEN.hold(120)}else if($('#mod').classList.contains('on'))VAAGEN.hold(600)},{passive:true}));
 AUD.addEventListener('timeupdate',()=>{if(!AUD.paused&&Date.now()-roert<9e5)VAAGEN.hold(20)});
