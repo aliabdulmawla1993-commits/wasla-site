@@ -101,7 +101,7 @@ P += [
    ('Synlig lokalt', 'Google-profil og anmeldelser, så de lokale også finder jer.')],
   ['gourmet', 'sodavand', 'hifi', 'mode'],
   [('Kan vi få en webshop?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden fra 9.495 kr.'),
-   ('Hvad koster foto og video?', 'Fra 2.395 kr. om måneden ekskl. moms.'),
+   ('Hvad koster foto og video?', 'En AI-video koster fra 2.395 kr., en video filmet hos jer fra 3.995 kr. og en fotodag fra 4.695 kr. ekskl. moms.'),
    ('Hvor hurtigt er siden klar?', 'Cirka 14 dage.')]),
 ]
 
@@ -119,7 +119,7 @@ P += [
   'Hjemmeside til restauranter, <em>der får bordene fyldt.</em>', 'Gæsterne vil se menuen og billeder af maden på mobilen, før de vælger. Og de vil kunne booke bord eller bestille med det samme.',
   [('Menu på mobilen', 'Ikke en PDF, men en menu, der er nem at læse og opdatere.'), ('Book bord eller bestil', 'Bordbooking eller bestilling direkte på jeres egen side.'), ('Google og Instagram', 'Profil, fotos og faste opslag, så sultne folk i nærheden finder jer.')],
   ['restaurant', 'pizza', 'burger', 'julelatte'],
-  [('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Pakken Alt-i-én med ny side, fotodag og 1 opslag om ugen koster 3.495 kr. om måneden.'), ('Kan menuen være på flere sprog?', 'Ja. Op til 2 sprog er med.'), ('Kan I tage billeder af maden?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
+  [('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Pakken Alt-i-én med ny side, fotodag og 1 opslag om ugen koster 3.495 kr. om måneden.'), ('Kan menuen være på flere sprog?', 'Ja. Op til 2 sprog er med.'), ('Kan I tage billeder af maden?', 'Ja. En fotodag hos jer koster fra 4.695 kr. ekskl. moms, og I får 30 færdige billeder. I pakken Alt-i-én er en fotodag med.')]),
  branch('hjemmeside-til-butik/', 'Webshop til butik', 'Til butikker og webshops', 'til butikker',
   'Webshop og hjemmeside til butikker | Wasla', 'Webshop til fysiske butikker: varer, priser, levering og betaling sat op for jer. Fra 9.495 kr. Ring 60 48 44 70.',
   'Webshop til butikken, <em>der også sælger om natten.</em>', 'Jeres butik har åbent nogle timer om dagen. En webshop sælger hele døgnet og til hele landet.',
@@ -139,7 +139,7 @@ P += [
   'Hjemmeside til køreskoler, <em>lavet af en kørelærer.</em>', 'Ali er selv kørelærer hos SikkerTrafikant i Lyngby. Han ved, hvad elever og forældre leder efter: pris, holdstart, og hvor hurtigt man kan få kørekort.',
   [('Priserne står tydeligt', 'Lovpakker, ekstra timer og køreprøve. Ingen skal ringe for at få en pris.'), ('Holdstart og booking', 'Næste holdstart vises øverst, og eleven kan tilmelde sig med det samme.'), ('Flere sprog', 'Mange elever taler andre sprog. Siden kan være på dansk og et sprog mere.')],
   ['koreskole', 'kursus', 'dyk', 'fodbold'],
-  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
+  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. En AI-video koster fra 2.395 kr., og en video filmet hos jer koster fra 3.995 kr. ekskl. moms.')]),
 ]
 
 

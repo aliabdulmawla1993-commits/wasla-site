@@ -132,7 +132,7 @@ out = f'''<!doctype html>
 <div class="sv fade"><span class="sn">Har I allerede en side?</span><b class="sp">drift fra 245 kr./md.</b><p>Langsom side, spam i formularen, ingen backup eller nyt domæne? Vi flytter, retter og passer jeres side. Også WordPress, Shopify og WooCommerce.</p><a href="#kontakt">Få den tjekket →</a></div>
 <div class="sv fade"><span class="sn">Google-profil</span><b class="sp">1.795 kr./md.</b><p>Profil, fotos og åbningstider. Vi svarer på anmeldelser og sender en rapport hver måned.</p></div>
 <div class="sv fade"><span class="sn">Sociale medier</span><b class="sp">fra 795 kr./md.</b><p>Faste opslag på Facebook, Instagram og TikTok. I godkender, før noget går ud.</p><a href="some.html">Læs mere →</a></div>
-<div class="sv fade"><span class="sn">Foto og video</span><b class="sp">fra 2.395 kr./md.</b><p>Fotodag hos jer, reels og korte film, der viser jer, som I er.</p></div>
+<div class="sv fade"><span class="sn">Foto og video</span><b class="sp">AI-video fra 2.395 kr.</b><p>Reels og korte film lavet af jeres egne billeder. Film hos jer fra 3.995 kr. og fotodag fra 4.695 kr.</p></div>
 <div class="sv fade"><span class="sn">AI-assistent</span><b class="sp">fra 1.195 kr./md.</b><p>Svarer jeres kunder på hjemmesiden, Messenger og WhatsApp, også om aftenen.</p></div>
 <div class="sv fade"><span class="sn">Bogføring og bank</span><b class="sp">fra 2.395 kr./md.</b><p>Send bilag på WhatsApp. Banken forbindes, og momsen er klar til godkendelse.</p></div>
 <div class="sv fade"><span class="sn">Anmeldelser</span><b class="sp">med i pakkerne</b><p>NFC- og QR-kort ved kassen, der sender kunden direkte til jeres Google-anmeldelse.</p></div>

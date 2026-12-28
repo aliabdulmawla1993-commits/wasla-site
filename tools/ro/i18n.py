@@ -111,7 +111,7 @@ T = {
 'Læs mere →': ('Read more →', 'اقرأ المزيد ←'),
 'Foto og video': ('Photo and video', 'تصوير وفيديو'),
 'fra 2.395 kr./md.': ('from DKK 2,395/month', 'من 2.395 كرونة شهريًا'),
-'Fotodag hos jer, reels og korte film, der viser jer, som I er.': ('A photo day at your place, reels and short films that show you as you are.', 'يوم تصوير لديك، ومقاطع ريلز وأفلام قصيرة تُظهرك كما أنت.'),
+'AI-video fra 2.395 kr.': ('AI video from DKK 2,395', 'فيديو بالذكاء الاصطناعي من 2.395 كرونة'), 'Reels og korte film lavet af jeres egne billeder. Film hos jer fra 3.995 kr. og fotodag fra 4.695 kr.': ('Reels and short films made from your own photos. Filming at your place from DKK 3,995 and a photo day from DKK 4,695.', 'مقاطع ريلز وأفلام قصيرة من صورك. فيديو نصوّره لديك من 3.995 كرونة، ويوم تصوير فوتوغرافي من 4.695 كرونة.'),
 'AI-assistent': ('AI assistant', 'مساعد ذكاء اصطناعي'),
 'fra 1.195 kr./md.': ('from DKK 1,195/month', 'من 1.195 كرونة شهريًا'),
 'Svarer jeres kunder på hjemmesiden, Messenger og WhatsApp, også om aftenen.': ('Answers your customers on your website, Messenger and WhatsApp, in the evening too.', 'يرد على عملائك في الموقع وماسنجر وواتساب، حتى في المساء.'),
