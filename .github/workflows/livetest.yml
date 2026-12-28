@@ -1,0 +1,20 @@
+name: Livetest mitnour
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['tools/livetest.py']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: {del: [webkit, chromium, firefox, filer]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - if: matrix.del != 'filer'
+        run: pip install -q playwright && playwright install --with-deps ${{ matrix.del }}
+      - run: xvfb-run -a python -u tools/livetest.py ${{ matrix.del }}
