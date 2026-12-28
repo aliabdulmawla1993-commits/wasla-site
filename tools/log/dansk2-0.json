@@ -1,0 +1,30 @@
+[
+{
+"id": "laer-ishaq-yaqub-q-1",
+"tekst": "To",
+"hoert": "",
+"r": 0,
+"ok": false
+},
+{
+"id": "quiz-0-5-q",
+"tekst": "Hvordan hilser muslimer på hinanden?",
+"hoert": "hvordan hilser muslimer på hinanden",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-14-q",
+"tekst": "Hvilken bøn beder man, før solen står op?",
+"hoert": "hvilken bønd bedr man før solen står op",
+"r": 0.985,
+"ok": false
+},
+{
+"id": "spil-bygord",
+"tekst": "Sæt bogstaverne sammen til et ord. Begynd fra højre.",
+"hoert": "sæt bogstaverne sammen til et ord begyndt fra højre",
+"r": 0.988,
+"ok": false
+}
+]
