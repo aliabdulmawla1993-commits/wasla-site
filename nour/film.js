@@ -152,7 +152,7 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length,SI=i=>o.parts[M
  /* hele historien som ét lydspor (lydspor og afspilSpor i index.html), så stemmen fortsætter, når skærmen slukkes. Indtil sporet er hentet, afspilles én del ad gangen. */
  let SP=null,borte=false,mangler=false,tik=performance.now();
  function hentSpor(){const l=TALE,D=o.parts.map((_,i)=>i).filter(i=>!spring(o.parts[i])),ids=D.map(i=>o.parts[i].id);if(SP||!ids.every(x=>HUM[x])||!window.NOUR_TALE.har(ids.filter((_,j)=>!o.parts[D[j]].ar)))return Promise.resolve();
-  return lydspor(ids,.8).then(S=>{if(dead||l!==TALE)return;SP={S,D};const h=$f('.fly');if(h&&!INDBYGGET)h.hidden=false}).catch(()=>{})}
+  return lydspor(ids,.8).then(S=>{if(dead||l!==TALE)return;SP={S,D};const h=$f('.fly');if(h){if(INDBYGGET)h.textContent='🌙 Åbn siden i Safari eller Chrome, hvis I vil lytte med slukket skærm.';h.hidden=false}}).catch(()=>{})}
  const paaSpor=()=>!!(tok&&!tok.stopped&&tok.S),inde=()=>paaSpor()?AUD.currentTime-tok.S.fra[tok.D.indexOf(k)]:AUD.currentTime,varer=()=>paaSpor()?tok.S.len[tok.D.indexOf(k)]:AUD.duration;
  /* billedet følger stemmen, også når skærmen har været slukket i flere afsnit */
  function foelg(){if(AUD.seeking)return;const i=tok.D[tok.S.del(AUD.currentTime)];if(i>k)vis(i)}
