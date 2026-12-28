@@ -1,0 +1,30 @@
+[
+{
+"id": "quiz-0-5-1",
+"tekst": "Godmorgen",
+"hoert": "god morgen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-0-q",
+"tekst": "Hvor mange bønner beder man om dagen?",
+"hoert": "hvor mange bønner bedr man om dagen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-8-q",
+"tekst": "Hvad hedder huset, hvor muslimer beder sammen?",
+"hoert": "hvad hedder huset hvor muslimer ber sammen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-13-q",
+"tekst": "Hvad hedder måltidet, før fasten begynder om morgenen?",
+"hoert": "hvad hedder måltidet for fasen begynder om morgenen",
+"r": 0.965,
+"ok": false
+}
+]
