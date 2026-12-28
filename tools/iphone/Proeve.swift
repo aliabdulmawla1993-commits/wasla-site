@@ -57,7 +57,7 @@ final class Proeve: XCTestCase {
         sov(4); billede("1-film")
         maerke(port, "LÅST"); sig("låser"); XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sov(sek)
-        maerke(port, "VÆKKES"); XCUIDevice.shared.press(.home); sov(2.5); billede("2-laaseskaerm")
+        maerke(port, "VÆKKES"); XCUIDevice.shared.press(.home); sov(2.5); billede("2-laaseskaerm"); sov(6); billede("2b-laaseskaerm")
         XCUIDevice.shared.press(.home); sov(2)
         a.activate(); maerke(port, "TILBAGE"); sov(6); billede("3-tilbage")
     }
@@ -70,7 +70,7 @@ final class Proeve: XCTestCase {
         laas(safari, port, 50)
     }
     func test1NySafari() { iSafari("ny", 8102) }
-    func test2GammelSafari() { iSafari("gammel", 8101) }
+    func test2RettelsenSafari() { iSafari("rettelsen", 8101) }
 
     // Læg Mit Nour på hjemmeskærmen, åbn den derfra, og prøv det samme
     func test3Hjemmeskaerm() {
@@ -115,8 +115,14 @@ final class Proeve: XCTestCase {
         laas(app, port, 50)
         // luk helt, og åbn igen: er der stadig lyd? (Apples fejl i 26.0 og 26.1)
         let m = log(port).count
-        app.terminate(); sov(2); XCUIDevice.shared.press(.home); sov(2); hjem.icons["Mit Nour"].firstMatch.tap()
+        app.terminate(); sov(2); XCUIDevice.shared.press(.home); sov(3)
+        for _ in 0..<4 where !(ikon.exists && ikon.isHittable) { hjem.swipeLeft(); sov(1.5) }
+        guard ikon.exists && ikon.isHittable else { sig("fandt ikke ikonet igen"); billede("g-hjem"); return }
+        ikon.tap()
         vent(60, "åben igen") { self.log(port).dropFirst(m).contains { $0.contains("\"h\":\"åben\"") } }
         sov(5); billede("g-aaben-igen")
+        let h2 = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
+        if h2.waitForExistence(timeout: 20) { h2.tap() }
+        if startFilm(app, port) { sov(8); billede("h-film-igen"); sig("lyd også efter genåbning") }
     }
 }

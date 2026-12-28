@@ -11,8 +11,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Hent den gamle udgave
-        run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site f6abf19a625013b4e51b21b0f934efe30d1760c7 && git checkout -q FETCH_HEAD && git log -1 --oneline
+      - name: Hent det, der er live, og læg rettelsen på
+        run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site e604a778135532c8e7a33acfe3c35bfd03fd0f55 && git checkout -q FETCH_HEAD && git log -1 --oneline && python3 "$GITHUB_WORKSPACE/tools/iphone/laas.py" /tmp/gammel
       - name: Start telefonen
         run: |
           xcodebuild -version

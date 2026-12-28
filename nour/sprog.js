@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='22';
+var V='23';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -70,7 +70,7 @@ var TPL=[
  [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
  [/^(Bukhari|Muslim|Tirmidhi|Abu Dawud) \d.*$/,function(m){return words(m[0])}],
  [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],
- [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\)\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°).",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°).",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°).',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°).',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°)."})[L]}]
+ [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\)\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°).",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°).",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°).',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)۔',fa:'محاسبه بر اساس سازمان همبستگی جهان اسلام (فجر ۱۸°، عشا ۱۷°).',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°)."})[L]}]
 ];
 function tr(s){if(L==='da'||s==null)return null;var k=K(s);if(!k)return null;
  var t=DICT.get(k);if(t)return t;
@@ -125,7 +125,7 @@ try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
 try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
 try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
 try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
-import('/nour/laer.js?v=8').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+import('/nour/laer.js?v=9').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
 
 /* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];

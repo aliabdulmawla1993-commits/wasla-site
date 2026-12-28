@@ -14,6 +14,11 @@ for port in ('8102','8101'):
     for i,x in enumerate(L):
         if x['h']=='### LÅST':a=i
         if x['h']=='### VÆKKES' and a is not None:
+            nu=0;nej=0
+            for y in L[:a]:
+                if y['h']=='åben':nu=nej=0
+                nu+=(y['h']=='skærmlås holdt')-(y['h']=='skærmlås sluppet');nej+=y['h']=='skærmlås AFVIST'
+            print('SKÆRMEN',port,'| holdes tændt, lige før telefonen låses:','JA' if nu>0 else 'NEJ','| afvist',nej,'gange')
             foer=[y for y in L[:a] if y['h']=='tid'];inde=[y for y in L[a:i] if y['h']=='tid'];app=foer and foer[-1].get('app')
             print('RESULTAT',port,'hjemmeskærm' if app else 'Safari','| låst i',round((x['ur']-L[a]['ur'])/1e3),'s | før: del',foer and foer[-1]['k'],'tid',foer and foer[-1]['tid'],'| låst: første',inde and (inde[0]['k'],inde[0]['tid']),'sidste',inde and (inde[-1]['k'],inde[-1]['tid']),'| lydsekunder fortalt, mens låst:',round((inde[-1]['ur']-L[a]['ur'])/1e3) if inde else 0,'| skjult:',sorted({y['skjult'] for y in inde}))
 for f in sorted(glob.glob('*.jpg')):
