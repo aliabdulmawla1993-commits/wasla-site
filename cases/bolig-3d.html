@@ -42,6 +42,8 @@ body.dag:not(.inde) #skygge{background:radial-gradient(60vw 72vh at var(--hj) 10
 /* top */
 #top{position:fixed;left:0;right:0;top:0;padding:var(--t) var(--l) 0;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}#top>*{pointer-events:auto}
 #mrk{display:grid;flex:0 1 auto;min-width:0;line-height:1.2;margin-inline-start:4px;text-shadow:0 1px 12px rgba(20,14,24,.5)}#mrk b{font-weight:750;font-size:17px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mrk span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* luft om linjerne, så skyggen og de arabiske prikker under linjen ikke skæres af */
+#mrk{pointer-events:none}#mrk b,#mrk span{padding:7px 13px;margin:-7px -13px}
 #komp{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;direction:ltr}#komp svg{width:36px;height:36px}body.inde #komp,body.dukke #komp{opacity:1}
 #book .k{display:none}#top .hoejre{margin-inline-start:auto;flex:none;display:flex;gap:8px}
 html[dir=rtl] #hjem svg{transform:scaleX(-1)}
@@ -123,7 +125,7 @@ form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight
 <div id="etv" role="group"><button id="eop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="enr" type="button"></button><button id="ened" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <p id="hjaelp" class="vk"></p>
 <div id="bund">
- <div id="tit"><p id="ov"></p><h1 id="h"></h1><p id="su"></p><dl id="tal"></dl><div id="knap"><button class="pil lys" id="ind" type="button"></button><button class="pil" id="bol" type="button"></button></div></div>
+ <div id="tit"><p id="ov"></p><h1 id="h"></h1><p id="su"></p><dl id="tal"></dl><div id="knap"><button class="pil lys" id="ind" type="button"><span>Gå indenfor</span></button><button class="pil" id="bol" type="button"><span>Se boligerne</span></button></div></div>
  <div id="nav" hidden></div>
  <div id="hoejre">
   <div id="tid"><input id="ur" type="range" min="0" max="2" step="0.01" value="1"><div><button type="button" data-t="0"></button><button type="button" data-t="1"></button><button type="button" data-t="2"></button></div></div>
