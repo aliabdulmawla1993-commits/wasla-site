@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {TING,byg,mat,alleMat,udeMat,UDE} from './indret-ting.js?v=1';
-import {T,NAVN,forstaa} from './indret-ord.js?v=1';
+import {T,NAVN,forstaa} from './indret-ord.js?v=2';
 const $=i=>document.getElementById(i),V=(x,y,z)=>new THREE.Vector3(x,y,z),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),R=Math.PI/180,rnd=Math.random;
 const Q=new URLSearchParams(location.search),grov=matchMedia('(pointer:coarse)').matches,rolig=matchMedia('(prefers-reduced-motion: reduce)').matches,smal=()=>innerWidth<900;
 let L='da';try{L=localStorage.getItem('maalfast-l')||L}catch(e){}if(T[Q.get('l')])L=Q.get('l');if(!T[L])L='da';
@@ -261,7 +261,7 @@ function sig(raa){const H=forstaa(raa.slice(0,220));if(!H.length)return;const fo
   if(h.farve){i.c=h.farve;ud.push(t().r_col(navn(i)))}const q=h.maal;if(h.bredere){i.w=Math.round(i.w*h.bredere);if(!paaVaeg(i)&&i.t!=='sofa')i.d=Math.round(i.d*h.bredere)}for(const k of['w','d','h'])if(q[k])i[k]=cl(q[k],3,k==='h'?S.h:1500);if(q.w||q.d||q.h||h.bredere||!h.farve){hold(i,true);ud.push(t().r_dim(navn(i),ml(i)+' '+t().cm))}}
  if(rettet){fort.push(foer);frem=[]}alt();if(visn==='foto'&&rettet)gaaTil('hus');toast(ud.join('. ').replace(/\.\. /g,'. '))}
 $('sigf').onsubmit=e=>{e.preventDefault();const v=$('sig').value.trim();if(!v)return $('sig').focus();sig(v);$('sig').value='';if(grov)$('sig').blur()};
-$('eks').onclick=e=>{const b=e.target.closest('button');if(b)sig(b.textContent)};
+$('eks').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.eget!=null)egetStart();else sig(b.textContent)};
 let tt;function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),Math.max(2600,s.length*62))}
 
 /* ---------- mus og finger ---------- */
@@ -360,8 +360,10 @@ function laesDelt(){const m=/#r=([\w-]+)/.exec(location.hash);if(!m||m[1].length
 
 /* ---------- eget foto ---------- */
 let W0=null;const fwv=$('fws');
+function egetStart(){if(intro)introSlut();$('sd').classList.toggle('pc',!grov);$('sda').hidden=!grov;$('sdb').classList.toggle('g',!grov);if(!$('sd').open)$('sd').showModal();(grov?$('sda'):$('sdb')).focus()}
+$('sda').onclick=()=>$('kam').click();$('sdb').onclick=()=>$('fil').click();
 function fotoVaelg(fil){if(!fil)return;const u=URL.createObjectURL(fil),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);toast(t().fwerr)};im.onload=()=>{const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const w=c.width,h=c.height;W0={c,src:c.toDataURL('image/jpeg',.9),W:w,H:h,x0:w*.24,x1:w*.76,y0:h*.2,y1:h*.68,vx:w/2,vy:h*.45,hoej:250,trin:1};fwAabn()};im.src=u}
-function fwAabn(){$('fw').hidden=false;$('fwi').src=W0.src;$('fwl').value=W0.hoej;document.body.classList.add('fwon');fwv.setAttribute('viewBox',`0 0 ${W0.W} ${W0.H}`);fwTegn();$('fwok').focus()}
+function fwAabn(){if($('sd').open)$('sd').close();$('fw').hidden=false;$('fwi').src=W0.src;$('fwl').value=W0.hoej;document.body.classList.add('fwon');fwv.setAttribute('viewBox',`0 0 ${W0.W} ${W0.H}`);fwTegn();$('fwok').focus()}
 const fwF=()=>+$('fwk').value*Math.max(W0.W,W0.H);
 function fwTegn(){const q=W0,sb=fwv.getBoundingClientRect(),s=Math.max(q.W/(sb.width||900),q.H/(sb.height||600)),K=[[q.x0,q.y0],[q.x1,q.y0],[q.x1,q.y1],[q.x0,q.y1]];let h='';const px=(q.y1-q.y0)/q.hoej,D=fwF()/px,ch=(q.y1-q.vy)/px;
  for(let z=0;z<D*.8;z+=50){const y=q.vy+fwF()*ch/(D-z),a=q.vx+(q.x0-q.vx)/px*fwF()/(D-z),b=q.vx+(q.x1-q.vx)/px*fwF()/(D-z);h+=`<path class="g" d="M${a} ${y}H${b}"/>`}
@@ -377,7 +379,7 @@ function proeve(pkt){const g=W0.c.getContext('2d',{willReadFrequently:true}),l=[
 $('fwok').onclick=()=>{const q=W0,px=(q.y1-q.y0)/q.hoej,D=fwF()/px,P=[],G=[];for(let i=0;i<400;i++)P.push([q.x0+rnd()*(q.x1-q.x0),q.y0+(q.y1-q.y0)*(.05+rnd()*.4)]);for(let i=0;i<400;i++){const k=1+rnd()*1.2;G.push([q.vx+(q.x0+rnd()*(q.x1-q.x0)-q.vx)*k,q.vy+(q.y1-q.vy)*(1.04+rnd()*1.2)])}
  const v=proeve(P),gu=proeve(G),hsl={};if(gu)new THREE.Color(gu).getHSL(hsl);const gulv=!gu?'eg':hsl.s<.13?(hsl.l>.6?'flise':'beton'):hsl.l<.36?'moerk':'eg';
  S={k:'eget',w:cl(Math.round((q.x1-q.x0)/px),120,1500),d:cl(Math.round(D+20),200,1500),h:q.hoej,vaeg:v?'#'+new THREE.Color(v).lerp(new THREE.Color('#fff'),.45).getHexString():'#eeebe5',gulv,stil:0,lys:0,foto:{src:q.src,W:q.W,H:q.H,x0:q.x0,y0:q.y0,x1:q.x1,y1:q.y1,vx:q.vx,vy:q.vy,f:fwF()},ting:[]};fwLuk();fort=[];frem=[];valgt=null;noegle='eget';sidsteS='';placerFoto();knapper();blanding=.6;$('mix').value=.6;tilpas();gaaTil('foto',0);alt();fane('ting');toast(t().fwdone)};
-$('fil').onchange=e=>{fotoVaelg(e.target.files[0]);e.target.value=''};for(const n of['fob','fob2'])$(n).onclick=()=>$('fil').click();
+for(const n of['fil','kam'])$(n).onchange=e=>{fotoVaelg(e.target.files[0]);e.target.value=''};for(const n of['fob','fob2'])$(n).onclick=()=>$('fil').click();
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer?.files||[])].find(f=>/^image\//.test(f.type));if(f)fotoVaelg(f)});
 
 /* ---------- faner, sprog, rumvalg ---------- */
@@ -386,9 +388,9 @@ $('fan').onclick=e=>{const b=e.target.closest('[data-f]');if(b)fane(b.dataset.f)
 $('visn').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(intro)introSlut(true);gaaTil(b.dataset.v)};
 $('mix').oninput=e=>{blanding=+e.target.value;blandFoto();maler=1};
 const titel=()=>t().P[S.k]+(S.id?' '+S.id:'');
-function knapper(){for(const b of $('visn').children)if(b.dataset.v==='foto')b.hidden=!S.foto;const v=['foto','v_tv','v_mf','v_th','v_ph','v_sove','solhav','hus07','etage','tom'];if(S.k==='eget')v.unshift('eget');$('rv').innerHTML=v.map(k=>`<option value="${k}"${k===S.k?' selected':''}>${H(k===S.k?titel():t().P[k])}</option>`).join('');$('igen').hidden=!S.foto}
-$('rv').onchange=e=>{if(e.target.value!=='eget')aabn(e.target.value)};
-function sprog(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.t in t())e.textContent=t()[e.dataset.t]});document.querySelectorAll('[data-a]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.a]);e.title=t()[e.dataset.a]});$('sig').placeholder=t().sayph;$('eks').innerHTML=t().eks.map(s=>`<button type="button">${s}</button>`).join('');for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===L);katalog();tilbage()}
+function knapper(){for(const b of $('visn').children)if(b.dataset.v==='foto')b.hidden=!S.foto;const v=['foto','v_tv','v_mf','v_th','v_ph','v_sove','solhav','hus07','etage','tom'];if(S.k==='eget')v.unshift('eget');$('rv').innerHTML=v.map(k=>`<option value="${k}"${k===S.k?' selected':''}>${H(k===S.k?titel():t().P[k])}</option>`).join('')+`<option value="nyt">${H(t().fotoB)} …</option>`;$('igen').hidden=!S.foto}
+$('rv').onchange=e=>{const v=e.target.value;if(v==='nyt'){e.target.value=S.k;egetStart()}else if(v!=='eget')aabn(v)};
+function sprog(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.t in t())e.textContent=t()[e.dataset.t]});document.querySelectorAll('[data-a]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.a]);e.title=t()[e.dataset.a]});$('sig').placeholder=t().sayph;$('eks').innerHTML=`<button type="button" class="eg" data-eget><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>${t().fotoB}</button>`+t().eks.map(s=>`<button type="button">${s}</button>`).join('');for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===L);katalog();tilbage()}
 $('lang').onclick=$('lan2').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;try{localStorage.setItem('maalfast-l',L)}catch(x){}sprog();knapper();$('hint').textContent=visn==='oje'||visn==='hjo'?t().hj_oje:grov?t().hj_m:t().hj_d;visBilleder();alt()};
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-luk]'))d.close()});$('cta').onclick=()=>$('cd').showModal();
 function aabn(k,frisk0){noegle=k;S=rum(k);if(!frisk0)try{const g=localStorage.getItem('maalfast-'+k);if(g&&k!=='etage'){const f=S.foto,x=JSON.parse(g);if(x&&x.w&&Array.isArray(x.ting)&&x.ting.every(i=>TING[i.t])){S={...x,k,foto:x.w===S.w&&x.h===S.h?f:null};S.ting=S.ting.map(i=>({...i,id:nr++}))}}}catch(e){}
@@ -412,5 +414,5 @@ new ResizeObserver(()=>str()).observe($('scene'));str();
 const klar=new Promise(r=>{if(!S.foto)return r();const i=$('fo');if(i.complete&&i.naturalWidth)r();else{i.onload=i.onerror=r;setTimeout(r,4000)}});
 await Promise.all([klar,document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):0]);GL.render(scene,cam);
 $('load').classList.add('done');requestAnimationFrame(tik);
-if(S.foto&&!delt&&!rolig&&!Q.has('i')&&!fort.length&&!(()=>{try{return localStorage.getItem('maalfast-'+noegle)}catch(e){}})())introStart();
+if(Q.has('eget')&&!delt)egetStart();else if(S.foto&&!delt&&!rolig&&!Q.has('i')&&!fort.length&&!(()=>{try{return localStorage.getItem('maalfast-'+noegle)}catch(e){}})())introStart();
 window.MF={get S(){return S},sig,vaelg,gaaTil,tjek,lavBillede,bane,cam,frisk,fotoVaelg,get visn(){return visn},get intro(){return intro}};
