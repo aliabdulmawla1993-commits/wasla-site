@@ -1,0 +1,128 @@
+[
+{
+"id": "laer-muhammad-q-0",
+"tekst": "Læs!",
+"hoert": "læs",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-3-2",
+"tekst": "En kat",
+"hoert": "en kat",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-10-0",
+"tekst": "Koranen",
+"hoert": "koranen",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-elefanten-q-0",
+"tekst": "Fuglene",
+"hoert": "fuglene",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-hav-q-0",
+"tekst": "Sin stav",
+"hoert": "sin stav",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ibrahim-ild-q-2",
+"tekst": "Helt sort",
+"hoert": "helt sort",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-salih-q-1",
+"tekst": "En stjerne",
+"hoert": "en stjerne",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-12-2",
+"tekst": "Ingen af dem",
+"hoert": "ingen af dem",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-adam-q-2",
+"tekst": "Han blev vred",
+"hoert": "han blev vred",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ayyub-q-2",
+"tekst": "Et træ væltede",
+"hoert": "et tre væltede",
+"r": 0.917,
+"ok": false
+},
+{
+"id": "laer-yunus-q-0",
+"tekst": "Han bad til Allah",
+"hoert": "han bad til alla",
+"r": 0.963,
+"ok": true
+},
+{
+"id": "quiz-1-3-q",
+"tekst": "Hvad drømte Yusuf (AS) om?",
+"hoert": "hvad drømte jusuf alahi salam om",
+"r": 0.929,
+"ok": true
+},
+{
+"id": "quiz-0-4-q",
+"tekst": "Hvad siger vi, når vi har spist?",
+"hoert": "hvad siger vi når vi har spist",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-0-q",
+"tekst": "Hvor mange bønner beder man om dagen?",
+"hoert": "hvor mange bønner bedr man om dagen",
+"r": 0.983,
+"ok": false
+},
+{
+"id": "quiz-0-7-e",
+"tekst": "Allah har skabt alt: himlen, jorden og dig.",
+"hoert": "alle har skabt alt himlen jorden og dig",
+"r": 0.954,
+"ok": true
+},
+{
+"id": "godt-5",
+"tekst": "Vand en plante, eller sæt vand ud til fuglene.",
+"hoert": "vand en plante eller sæt vand ud til fuglene",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-12-q",
+"tekst": "Hvilken engel kom med Koranen til Profeten Muhammad ﷺ?",
+"hoert": "hvilken enkelt kom med koranen til profiten mohama salla alahu aleihi vasallam",
+"r": 0.912,
+"ok": true
+},
+{
+"id": "quiz-0-10-q",
+"tekst": "Hvad hedder bogen, som Allah sendte til Profeten Muhammad ﷺ?",
+"hoert": "hvad hedder bogen som alla sendte til profeten mohamasalla alahu aleihi vasalam",
+"r": 0.936,
+"ok": true
+}
+]
