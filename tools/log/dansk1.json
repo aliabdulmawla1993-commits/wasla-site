@@ -1,0 +1,135 @@
+[
+{
+"id": "quiz-0-0-2",
+"tekst": "Hej",
+"hoert": "hej",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-lut-q-0",
+"tekst": "Engle",
+"hoert": "engle",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-2-1",
+"tekst": "En løve",
+"hoert": "en løve",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-dawud-q-1",
+"tekst": "Fiskene",
+"hoert": "fiskene",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-9-0",
+"tekst": "Vi sover",
+"hoert": "vi sover",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-10-2",
+"tekst": "En ordbog",
+"hoert": "en ordbog",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-elefanten-q-1",
+"tekst": "Elefanten",
+"hoert": "elefanten",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-sulayman-q-1",
+"tekst": "Han løb væk",
+"hoert": "han løb væk",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ilyas-q-2",
+"tekst": "At rejse væk",
+"hoert": "at rejse væk",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ilyas-q-1",
+"tekst": "At bygge huse",
+"hoert": "at bygge huse",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ibrahim-stjerner-q-0",
+"tekst": "De forsvandt igen",
+"hoert": "de forsvandt igen",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-dawud-q-0",
+"tekst": "Bjergene og fuglene",
+"hoert": "bjergene og fuglene",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-4-q",
+"tekst": "Hvem var det første menneske?",
+"hoert": "hvem var det første menneske",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-5-q",
+"tekst": "Hvordan hilser muslimer på hinanden?",
+"hoert": "hvordan helser muslimer på hinanden",
+"r": 0.968,
+"ok": false
+},
+{
+"id": "quiz-0-4-e",
+"tekst": "\"Alhamdulillah\" – al pris tilhører Allah.",
+"hoert": "anham dolilla al pris tilhører alla",
+"r": 0.903,
+"ok": true
+},
+{
+"id": "godt-7",
+"tekst": "Sig undskyld til en, du har gjort ked af det.",
+"hoert": "sig undskyld til en du har gjort ked af det",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-bygord",
+"tekst": "Sæt bogstaverne sammen til et ord. Begynd fra højre.",
+"hoert": "sæt bogstaverne sammen til et ord begyndt fra højre",
+"r": 0.988,
+"ok": false
+},
+{
+"id": "spil-hoer",
+"tekst": "Lyt til det arabiske ord, og tryk på det rigtige billede.",
+"hoert": "lyt til det arabiske ord og tryk på det rigtige billede",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-2-e",
+"tekst": "En kæmpe fisk slugte Yunus (AS), og han bad til Allah inde i mørket.",
+"hoert": "en kæmpe fisk slugte junus alaihisalam og han bad til alla inde i mørket",
+"r": 0.95,
+"ok": true
+}
+]
