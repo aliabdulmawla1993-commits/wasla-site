@@ -1,0 +1,128 @@
+[
+{
+"id": "quiz-0-7-2",
+"tekst": "Månen",
+"hoert": "månen",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-hulen-q-1",
+"tekst": "Én nat",
+"hoert": "én nat",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-lut-q-1",
+"tekst": "Købmænd",
+"hoert": "købmænd",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-8-0",
+"tekst": "En skole",
+"hoert": "en skole",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-yunus-q-2",
+"tekst": "Han sang",
+"hoert": "han sang",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-farao-q-0",
+"tekst": "En slange",
+"hoert": "en slange",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-hud-q-1",
+"tekst": "En stor hær",
+"hoert": "en stor hær",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ibrahim-stjerner-q-2",
+"tekst": "De faldt ned",
+"hoert": "de faldt ned",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-kurv-q-0",
+"tekst": "Hans egen mor",
+"hoert": "hans egen mor",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ayyub-q-0",
+"tekst": "Der kom en kilde",
+"hoert": "der kom en kilde",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-9",
+"tekst": "Bed en bøn sammen.",
+"hoert": "bed en bøn sammen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-0-q",
+"tekst": "Hvad siger vi, før vi spiser?",
+"hoert": "hvad siger vi før vi spiser",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-8",
+"tekst": "Hjælp en i familien med en opgave.",
+"hoert": "hjælp en i familien med en opgave",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-13-e",
+"tekst": "Den nye måne viser, at måneden begynder.",
+"hoert": "den nye måne viser at måneden begynder",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-vend",
+"tekst": "Vend to kort, og find dem, der hører sammen.",
+"hoert": "vend tog kort og find dem der hører sammen",
+"r": 0.985,
+"ok": false
+},
+{
+"id": "godt-10",
+"tekst": "Fortæl hinanden tre ting, I er taknemmelige for.",
+"hoert": "fortælle hinanden tre ting i er taknemmelig for",
+"r": 0.962,
+"ok": false
+},
+{
+"id": "quiz-0-13-q",
+"tekst": "Hvad ser man efter på himlen, når Ramadan skal begynde?",
+"hoert": "hvad serr man efter på himlen når ramadan skal begynde",
+"r": 0.989,
+"ok": true
+},
+{
+"id": "spil-forklar",
+"tekst": "Forklar ordet for de andre, uden at sige det. Hvem kan gætte det?",
+"hoert": "forklar ordet for de andre uden at sige det hvem kan gætte det",
+"r": 1,
+"ok": true
+}
+]
