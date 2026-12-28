@@ -1,0 +1,30 @@
+[
+{
+"id": "laer-ayyub-q-2",
+"tekst": "Et træ væltede",
+"hoert": "et tre væltede",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-4-e",
+"tekst": "\"Alhamdulillah\" – al pris tilhører Allah.",
+"hoert": "al ham dulilla alpris tilhører alla",
+"r": 0.947,
+"ok": true
+},
+{
+"id": "godt-10",
+"tekst": "Fortæl hinanden tre ting, I er taknemmelige for.",
+"hoert": "fortælle hinanden tre ting i er taknemmelige for",
+"r": 0.987,
+"ok": false
+},
+{
+"id": "quiz-0-12-e",
+"tekst": "Profeten ﷺ lærte et barn at sige \"Bismillah\" og spise med højre hånd.",
+"hoert": "profeten salla alahu alei hivasalam lærte et barn at sige bismilag og spise med højre hånd",
+"r": 0.979,
+"ok": true
+}
+]
