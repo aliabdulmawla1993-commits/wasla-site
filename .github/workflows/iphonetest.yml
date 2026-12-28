@@ -5,12 +5,13 @@ on:
     paths: ['tools/iphonetest.py']
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {maskine: [macos-latest, macos-15-intel]}}
+    strategy: {fail-fast: false, matrix: {include: [{maskine: macos-15-intel, ios: '18'}, {maskine: macos-latest, ios: '26'}]}}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 40
+    env: {IOS: '${{ matrix.ios }}'}
     steps:
       - uses: actions/checkout@v4
-      - run: git clone -q --depth 1 -b mitnour https://github.com/aliabdulmawla1993-commits/wasla-site /tmp/gammel && git -C /tmp/gammel log -1 --oneline
+      - run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site f6abf19a625013b4e51b21b0f934efe30d1760c7 && git checkout -q FETCH_HEAD && git log -1 --oneline
       - run: sudo safaridriver --enable && xcodebuild -version && sw_vers
       - run: |
           node tools/server.mjs "$PWD" 8102 & node tools/server.mjs /tmp/gammel 8101 &

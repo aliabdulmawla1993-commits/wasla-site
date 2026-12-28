@@ -1,5 +1,5 @@
 """Prøve på rigtig Safari i Apples iPhone-simulator: går historien i stå, når skærmen slukkes, og fortsætter den nye udgave?  python3 iphonetest.py <ny port> <gammel port>"""
-import base64,json,subprocess,sys,time,urllib.request,urllib.error
+import base64,json,os,subprocess,sys,time,urllib.request,urllib.error
 def sh(*a,t=180):
     try:r=subprocess.run(a,capture_output=True,text=True,timeout=t);return (r.stdout+r.stderr).strip()
     except Exception as e:return 'FEJL '+str(e)[:200]
@@ -10,7 +10,7 @@ def wd(m,p,d=None,t=240):
 D=json.loads(sh('xcrun','simctl','list','devices','available','-j'))['devices']
 V=[(tuple(int(x) for x in r.split('iOS-')[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-' in r for d in l if d['name'].startswith('iPhone')]
 print('iOS-udgaver:',sorted({v[0] for v in V}),flush=True)
-nyest=max(v[0] for v in V);ver,navn,U=sorted([v for v in V if v[0]==nyest],key=lambda v:v[1])[0];print('bruger',navn,ver,flush=True)
+H=os.environ.get('IOS');W=[v for v in V if not H or v[0][0]==int(H)] or V;nyest=max(v[0] for v in W);ver,navn,U=sorted([v for v in V if v[0]==nyest],key=lambda v:v[1])[0];print('bruger',navn,ver,flush=True)
 print(sh('xcrun','simctl','boot',U));sh('open','-a','Simulator');print(sh('xcrun','simctl','bootstatus',U,'-b',t=600)[-200:],flush=True)
 sh('osascript','-e','set volume output volume 30')
 subprocess.Popen(['safaridriver','-p','4444']);time.sleep(3)
@@ -41,6 +41,14 @@ def klik(sel,virker=None):
         time.sleep(1.2)
         if not virker or js('return !!('+virker+')'):print('   tryk virkede:',n,r,flush=True);return
         print('   tryk virkede ikke:',n,r,js('return JSON.stringify(window.TRYK)')[-300:],flush=True)
+        if n=='element':bort()
+def bort():
+    # Safari viser et tip første gang ("View Bookmarks, Share Menu"), som sluger alle tryk. Klik det væk i simulatorens vindue
+    b=sh('osascript','-e','tell application "Simulator" to activate','-e','delay 1','-e','tell application "System Events" to tell process "Simulator" to get {position, size} of window 1');print('   vindue',b)
+    try:x,y,w,h=[int(t) for t in b.replace(' ','').split(',')]
+    except Exception:return
+    for fx,fy in ((.87,.72),(.5,.30),(.88,.70),(.5,.12)):
+        print('   klik',fx,fy,sh('osascript','-e',f'tell application "System Events" to tell process "Simulator" to click at {{{int(x+w*fx)}, {int(y+h*fy)}}}')[-90:]);time.sleep(1.2)
 def skaerm(n):
     sh('xcrun','simctl','io',U,'screenshot','--type=jpeg',n+'.jpg');sh('sips','-Z','640','-s','formatOptions','45',n+'.jpg','--out','lille.jpg')
     try:b=base64.b64encode(open('lille.jpg','rb').read()).decode()
