@@ -1,0 +1,45 @@
+"""Indtaler de danske tekster, der mangler lyd, med den åbne danske stemme (CoRal Røst v3).
+Hvert klip høres igennem af dansk talegenkendelse. Rent danske klip skal høres ord for ord; klip med arabiske ord vælges efter bedste match."""
+import asyncio, difflib, json, os, re, subprocess, sys, time
+import numpy as np, torch
+from huggingface_hub import snapshot_download
+sys.path.insert(0, 'tools')
+import oere
+DEL, AF = int(sys.argv[1]), int(sys.argv[2]); START = time.time(); GR = 60 * 60; D = 'cases/nour-lyd'
+torch.set_num_threads(os.cpu_count())
+T = [x for x in json.load(open(f'{D}/tekster.json')) if not os.path.exists(f"{D}/{x['id']}.mp3")]
+if DEL == 0:
+    import edge_tts
+    for x in [x for x in T if x['lang'] == 'ar']:
+        for _ in range(4):
+            try:
+                asyncio.run(edge_tts.Communicate(x['text'], 'ar-SA-HamedNeural', rate='-15%').save(f"{D}/{x['id']}.mp3")); print('ar', x['id'], os.path.getsize(f"{D}/{x['id']}.mp3"), flush=True); break
+            except Exception as e: print('ar fejl', x['id'], repr(e)[:90], flush=True); time.sleep(4)
+# udtale: skrives, som det skal lyde på dansk
+SIG = [('(AS)', 'alejhi salaam'), ('ﷺ', 'salla Allahu alejhi va sallam'), ('Bismillah', 'Bismillaa'), ('InshaAllah', 'Insja-Allaah'), ('Alhamdulillah', 'Alhamdulillaah'), ('Nuh', 'Nuuh'), ('Yunus', 'Junus'), ('Sulayman', 'Sulejman'),
+ ('Yusuf', 'Jusuf'), ('Ismail', 'Ismaa-il'), ('Makkah', 'Makka'), ('wudu', 'vuduu'), ('dua ', 'du-aa '), ('islam', 'islaam'), ('suraer', 'suraer'), ('salam ', 'salaam '), ('309 år', 'Tre hundrede og ni år')]
+FREMMED = re.compile(r'\(AS\)|ﷺ|Allah|Bismillah|Nuh|Yunus|Sulayman|Yusuf|Ismail|Ibrahim|Muhammad|Makkah|wudu|dua |islam|sura|salam |Ramadan|Koran')
+T = [x for x in T if x['lang'] == 'da']; T.sort(key=lambda x: len(x['text'])); T = T[DEL::AF]; print('tekster', len(T), flush=True)
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+m = ChatterboxMultilingualTTS.from_local(snapshot_download('CoRal-project/roest-v3-chatterbox-500m'), device='cpu')
+_, pr, mo = oere.model(); log = []
+for x in T:
+    if time.time() - START > GR: break
+    s = x['text']
+    for a, b in SIG: s = s.replace(a, b)
+    s = s.replace('"', '').replace(' – ', ', '); s = s[0].upper() + s[1:] + ('' if s[-1] in '.!?' else '.')
+    fr = bool(FREMMED.search(x['text'])); bedst = (0, '', None)
+    for fro in range(6):
+        torch.manual_seed(fro + 1)
+        try: w = m.generate(s, language_id='da', temperature=0.6, cfg_weight=0.5)[0].numpy()
+        except (IndexError, RuntimeError) as e: print('sprunget', x['id'], type(e).__name__, flush=True); continue
+        if len(w) / m.sr > 3 + .16 * len(s): continue
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(m.sr), '-ac', '1', '-i', '-', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,loudnorm=I=-19:TP=-2', '-ar', '24000', '-b:a', '48k', '/tmp/k.mp3'], input=w.astype(np.float32).tobytes(), check=True)
+        with torch.no_grad(): h = pr.batch_decode(mo(pr(oere.hent('/tmp/k.mp3'), sampling_rate=16000, return_tensors='pt').input_values).logits.argmax(-1))[0]
+        r = 1 if oere.ren(h) in (oere.ren(s), oere.ren(x['text'])) else min(.999, max(difflib.SequenceMatcher(None, oere.ren(h).replace(' ', ''), oere.ren(q).replace(' ', '')).ratio() for q in (s, x['text'])))
+        if r > bedst[0]: bedst = (r, h, open('/tmp/k.mp3', 'rb').read())
+        if r == 1 or (fr and r >= .97): break
+    ok = bedst[0] == 1 or (fr and bedst[0] >= .88)
+    if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
+    log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk{DEL}.json', 'w'), ensure_ascii=False, indent=0)
