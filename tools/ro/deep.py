@@ -66,7 +66,7 @@ STEPS = {
  'book': [('Vælg behandling', 'Du kan se pris og varighed med det samme.'), ('Vælg person og tid', 'Kun ledige tider vises.'), ('Få en sms', 'Med bekræftelse og et link til at flytte tiden.')],
  'repair': [('Book eller aflever', 'Vælg en tid eller kom forbi.'), ('Få en fast pris', 'Vi kigger på det og sender prisen på sms.'), ('Følg opgaven', 'Slå dit ordrenummer op her på siden.')],
  'course': [('Vælg hold', 'Se datoer og ledige pladser.'), ('Tilmeld dig', 'Privat eller via din arbejdsgiver.'), ('Mød op', 'Alt det praktiske står i bekræftelsen.')],
- 'bolig': [('Se boligen hjemmefra', 'Boligfilm, 3D-tur og etagevælger – før du kommer ud.'), ('Book fremvisning', 'Vælg selv en ledig tid, også aften og weekend.'), ('Få salgsopstillingen', 'Den sendes på mail efter fremvisningen.')],
+ 'bolig': [('Se boligen hjemmefra', 'Boligfilm, 3D-tur og indretning, før du kommer ud.'), ('Book fremvisning', 'Vælg selv en ledig tid, også aften og weekend.'), ('Få salgsopstillingen', 'Den sendes på mail efter fremvisningen.')],
  'contact': [('Skriv eller ring', 'Fortæl kort, hvad du har brug for.'), ('Få et tilbud', 'Med fast pris inden for én hverdag.'), ('Vi går i gang', 'Du ved hele tiden, hvor opgaven er.')],
 }
 
@@ -75,7 +75,7 @@ ST = {
  'order': [('ok', 'Menu, valg af størrelse og tilbehør'), ('ok', 'Kurv med levering og tidspunkt'), ('ok', 'Ordrestatus efter bestilling'), ('int', 'Betaling med MobilePay og kort'), ('int', 'I en rigtig version sendes bestillingen til køkkenets skærm eller printer')],
  'shop': [('ok', 'Filtre, sortering og varianter'), ('ok', 'Lagerstatus og kurv'), ('ok', 'Fragtvalg og ordreoversigt'), ('int', 'Betaling og ordremail'), ('int', 'Lager fra jeres kassesystem')],
  'book': [('ok', 'Behandling, medarbejder og ledige tider'), ('ok', 'Kalenderfil til din egen kalender'), ('int', 'Rigtig kalender og sms-påmindelse'), ('int', 'Depositum og betaling')],
- 'bolig': [('ok', 'Boligfilm, 3D-tur og etagevælger'), ('ok', 'Boliger til salg med filter, favoritter og prisfilter'), ('ok', 'Booking af fremvisning med kalenderfil'), ('ok', 'Salgsvurdering med boligtype og m²'), ('int', 'Boliger hentes automatisk fra mæglersystemet'), ('int', 'Sms til køberen og besked til mægleren')],
+ 'bolig': [('ok', 'Boligfilm, 3D-tur og indretning i 3D'), ('ok', 'Boliger til salg med filter, favoritter og prisfilter'), ('ok', 'Booking af fremvisning med kalenderfil'), ('ok', 'Salgsvurdering med boligtype og m²'), ('int', 'Boliger hentes automatisk fra mæglersystemet'), ('int', 'Sms til køberen og besked til mægleren')],
  'contact': [('ok', 'Beregner og formular'), ('int', 'Henvendelsen sendes til jeres mail og CRM')],
 }
 
@@ -192,8 +192,8 @@ HOMES = [('Villa', 'Eksempelvej 3', 162, 5, 5495000, 'Ny'), ('Rækkehus', 'Eksem
          ('Villa', 'Eksempelvej 40', 198, 6, 7250000, 'Ny'), ('Lejlighed', 'Eksempelvej 7, st. tv.', 62, 2, 1995000, ''), ('Rækkehus', 'Eksempelvej 19', 132, 4, 4295000, '')]
 HOMEIMG = ['/media/villa/ude-1200.webp', '/media/px/3705529-900.webp', '/media/px/4857757-1400.webp', '/media/px/280229-900.webp', '/media/px/9565782-1400.webp', '/media/px/280222-1200.webp']
 HOMEV = [('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html#b=4-th&r=stue'), ('', ''), ('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html#b=1-mf&r=stue'), ('', '')]
-WAYS = [('01', 'Boligfilm', 'Scroll gennem huset som en film', '/media/villa/ude-1200.webp', '/cases/bolig.html'), ('02', '3D-tur', 'Drej boligen og gå rundt indeni', '/media/px/3705529-900.webp', '/cases/bolig-3d.html#b=9-tv'),
-        ('03', 'Etagevælger', 'Vælg lejlighed i bygningen', '/media/villa/etage-900.webp', '/cases/etage.html'), ('04', 'Fremvisning', 'Book selv en ledig tid', '/media/px/9565782-700.webp', '#book')]
+WAYS = [('01', 'Boligfilm', 'Scroll gennem huset som en film', '/media/villa/ude-1200.webp', '/cases/bolig.html'), ('02', '3D-tur', 'Drej boligen og gå rundt indeni', '/media/case/vesterlys-stue-600.webp', '/cases/bolig-3d.html#b=9-tv'),
+        ('03', 'Indretning', 'Flyt møblerne, før du flytter ind', '/media/case/indret-3d-600.webp', '/cases/indret-3d.html?b=v_tv&amp;fra=9-tv'), ('04', 'Fremvisning', 'Book selv en ledig tid', '/media/px/9565782-700.webp', '#book')]
 PLOTS = [('A1', 820, 'solgt', '1/1/2/2'), ('A2', 760, 'res', '1/2/2/3'), ('A3', 905, 'fri', '1/3/2/4'), ('A4', 880, 'fri', '1/4/2/5'),
          ('B1', 740, 'fri', '2/1/3/2'), ('B2', 790, 'solgt', '2/2/3/3'), ('B3', 1010, 'fri', '2/3/3/5'),
          ('C1', 950, 'res', '3/1/4/3'), ('C2', 870, 'fri', '3/3/4/4'), ('C3', 840, 'fri', '3/4/4/5')]
@@ -255,14 +255,14 @@ def build(d, ph, act_id):
             '</div><div><p class="dres" id="dar"></p><p class="dnote">Overslag. I får en fast pris efter første møde.</p><button class="btn" type="submit">Send forespørgsel</button></div></form>'))
     if 'homes' in ex:
         W['homes'] = [{'t': t, 'a': a, 'm': m2, 'r': r, 'p': p, 's': s, 'img': HOMEIMG[i], 'v': HOMEV[i][0], 'u': HOMEV[i][1]} for i, (t, a, m2, r, p, s) in enumerate(HOMES)]
-        blocks.append(('Se boligen på 4 måder', 'Før du kommer ud: se boligen som film, gå rundt i den i 3D, vælg lejlighed i bygningen – og book selv fremvisning.', '<div class="dways">' + ''.join(f'<a href="{u}"><span class="dwi"><img src="{im}" alt="" loading="lazy"></span><span class="dwt"><small>{n} · {E(k)}</small><b>{E(t)}</b></span><i>→</i></a>' for n, k, t, im, u in WAYS) + '</div>'))
+        blocks.append(('Se boligen på 4 måder', 'Før du kommer ud: se boligen som film, gå rundt i den i 3D, prøv, om møblerne kan være der, og book selv fremvisning.', '<div class="dways">' + ''.join(f'<a href="{u}"><span class="dwi"><img src="{im}" alt="" loading="lazy"></span><span class="dwt"><small>{n} · {E(k)}</small><b>{E(t)}</b></span><i>→</i></a>' for n, k, t, im, u in WAYS) + '</div>'))
         blocks.append(('Boliger til salg', 'Filtrer efter type og antal værelser.', '<div class="dtools"><div class="dchips" id="dhtype">' + ''.join(f'<button type="button" data-t="{t}" aria-pressed="{str(t=="Alle").lower()}">{t}</button>' for t in ('Alle', 'Villa', 'Rækkehus', 'Lejlighed')) +
             '</div><select id="dhp" aria-label="Maks. pris"><option value="0">Alle priser</option><option value="3000000">Op til 3 mio.</option><option value="5000000">Op til 5 mio.</option><option value="8000000">Op til 8 mio.</option></select><button type="button" id="dhfav" aria-pressed="false" class="dfavb">♡ Favoritter</button><label style="min-width:200px;font-size:13px">Værelser: <b id="dhrv"></b><input type="range" id="dhr" min="2" max="6" value="2"></label></div><div id="dhomes"></div><p class="dnote">Fiktive boliger og priser.</p>'))
     if 'valuation' in ex:
         blocks.append(('Gratis salgsvurdering', 'Skriv adressen, så ringer en mægler og aftaler et besøg.', '<form class="dcardx dform" id="dval"><label>Boligtype</label><div class="dchips">' + ''.join(f'<label><input type="radio" name="dvt"{" checked" if i==0 else ""}><span>{t}</span></label>' for i, t in enumerate(['Villa', 'Rækkehus', 'Lejlighed', 'Sommerhus'])) + '</div><label for="dvm">Boligareal (m²)</label><input id="dvm" type="number" inputmode="numeric" min="20" max="1000" placeholder="fx 140"><label for="dva">Adresse</label><input id="dva" autocomplete="street-address"><label for="dvn">Navn</label><input id="dvn" autocomplete="name"><label for="dvp">Telefon</label><input id="dvp" type="tel" autocomplete="tel"><button class="btn" type="submit" style="margin-top:14px">Bestil vurdering</button><div id="dvalr"></div></form>'))
     if 'plots' in ex:
         W['plots'] = PLOTS
-        blocks.append(('Vælg grund', 'Tryk på en grund for at se størrelse og status. Se også vores etagevælger i 3D.', '<div class="dgrid2"><div id="dplots" aria-label="Kort over grunde"></div><div class="dcardx"><div id="dplotr"><span class="mut">Vælg en grund på kortet.</span></div><p class="dnote">Grøn: ledig · Gul: reserveret · Rød: solgt. Fiktivt eksempel.</p><a class="link" href="https://wasla.dk/cases/etage.html">Se etagevælgeren i 3D →</a></div></div>'))
+        blocks.append(('Vælg grund', 'Tryk på en grund for at se størrelse og status. Se også et helt tårn i 3D.', '<div class="dgrid2"><div id="dplots" aria-label="Kort over grunde"></div><div class="dcardx"><div id="dplotr"><span class="mut">Vælg en grund på kortet.</span></div><p class="dnote">Grøn: ledig · Gul: reserveret · Rød: solgt. Fiktivt eksempel.</p><a class="link" href="/cases/bolig-3d.html">Se et helt tårn i 3D →</a></div></div>'))
     if 'courses' in ex:
         W['courses'] = COURSES.get(pid, [])
         blocks.append(('Kommende hold', 'Se datoer og ledige pladser. Er holdet fuldt, kan du skrive dig på ventelisten.', '<ul id="dcourses"></ul>'))

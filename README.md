@@ -211,3 +211,26 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 
 ## Afprøv i Safari og Firefox (tools/safari, 28.12.2026)
 Safaris motor kan køre uden en iPhone: se tools/safari/README.md. Kør `tools/safari/alle.py` før større udgivelser. Alle 174 sider er gennemgået 28.12.2026 uden åbne fejl.
+
+## Boligerne: ét forløb (`cases/maegler.html`)
+
+Mæglersiden viser fem demoer i den rækkefølge, de bruges i et salg, og de linker til hinanden:
+1. Før det er bygget: Hus 07 (`byg.html`)
+2. Når der skal vælges: tårnet Vesterlys (`bolig-3d.html`). Etagevælgeren Strandparken (`etage.html`) er den enkle udgave og nævnes kun dér.
+3. Når boligen er til salg: boligfilmen Villa Solhav (`bolig.html`)
+4. Før køberen flytter ind: Målfast (`indret-3d.html`)
+5. Til hele forretningen: Atrium Bolig (`skabeloner/husmodel.html`)
+
+Skriv ikke antal ("4 demoer") på andre sider. Skriv "Se alle boligdemoer", så teksten ikke bliver forkert næste gang.
+Kortbillederne ligger i `media/case/`: `byg-*`, `vesterlys-etage-*`, `vesterlys-stue-*`, `indret-delt-*` (foto og model af samme stue) og `indret-<rum>-700`.
+Hus 07 bruger three r128, hvor farver ikke omregnes af sig selv. Brug `LI('#hex')`, ellers bliver alt vasket ud. `HUS07.frem()` springer animationen frem i en test.
+
+## Målfast: indretning i 3D (`cases/indret-3d.html`)
+
+Et foto bliver til plantegning og 3D-model med mål. Alt kører i browseren uden tjeneste og uden løbende udgift, og kundens foto forlader ikke enheden.
+- `indret-ting.js`: møbler tegnet i kode i cm. Nyt møbel: tilføj det i `TING` og `F`, og giv det navn og søgeord i `indret-ord.js`.
+- `indret-ord.js`: tekster (da/en/ar) og `forstaa(tekst)`, som gør en sætning til handlinger. Regler, ingen sprogmodel.
+- `indret-3d.js`: rummene ligger i `RUM`. Et foto måles op med bagvæggens fire hjørner (`x0,y0,x1,y1`), punktet hvor gulv- og loftslinjer mødes (`vx,vy`) og kameraets brændvidde i billedpunkter (`f`).
+- Rummene `v_tv`, `v_mf`, `v_th`, `v_ph` og `v_sove` er tårnets egne stuer og soveværelse med samme mål og farver. Ændres tårnets plan, skal de rettes her.
+- Direkte links: `?b=foto|v_tv|v_mf|v_th|v_ph|v_sove|solhav|hus07|tom` og `?b=etage&id=A32&m2=86&rum=3`. `&l=da|en|ar` vælger sprog, `&i=0` springer åbningen over, og `&fra=9-tv` giver et link tilbage til lejligheden i tårnet.
+- Kobles på: tårnet (plantegningen i hver lejlighed), boligfilmen, etagevælgeren, Hus 07, mæglersiden og husmodel.
