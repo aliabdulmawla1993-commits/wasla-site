@@ -15,10 +15,22 @@ if DEL == 0:
             try:
                 asyncio.run(edge_tts.Communicate(x['text'], 'ar-SA-HamedNeural', rate='-15%').save(f"{D}/{x['id']}.mp3")); print('ar', x['id'], os.path.getsize(f"{D}/{x['id']}.mp3"), flush=True); break
             except Exception as e: print('ar fejl', x['id'], repr(e)[:90], flush=True); time.sleep(4)
+    # den oprindelige danske fortællerstemme først: roligt, ét klip ad gangen, højst 20 minutter
+    ud = [('(AS)', 'alejhi salaam'), ('Yunus', 'Junus'), ('Hajar', 'Haadjar')]; g0 = time.time(); igen = [x for x in T if x['lang'] == 'da']
+    while igen and time.time() - g0 < 20 * 60:
+        for x in list(igen):
+            t = x['text']
+            for a, b in ud: t = t.replace(a, b)
+            try:
+                f = f"{D}/{x['id']}.mp3"; asyncio.run(asyncio.wait_for(edge_tts.Communicate(t, 'da-DK-ChristelNeural', rate='-8%').save('/tmp/c.mp3'), 25))
+                if os.path.getsize('/tmp/c.mp3') > 1500: subprocess.run(['cp', '/tmp/c.mp3', f], check=True); igen.remove(x); print('fortæller', x['id'], flush=True)
+            except Exception: pass
+            time.sleep(6)
+    T = [x for x in T if not os.path.exists(f"{D}/{x['id']}.mp3")]; START = time.time()
 # udtale: skrives, som det skal lyde på dansk
-SIG = [('(AS)', 'alejhi salaam'), ('ﷺ', 'salla Allahu alejhi va sallam'), ('Bismillah', 'Bismillaa'), ('InshaAllah', 'Insja-Allaah'), ('Alhamdulillah', 'Alhamdulillaah'), ('Nuh', 'Nuuh'), ('Yunus', 'Junus'), ('Sulayman', 'Sulejman'),
+SIG = [('(AS)', 'alejhi salaam'), ('ﷺ', 'salla Allahu alejhi va sallam'), ('Bismillah', 'Bismillaa'), ('InshaAllah', 'Insja-Allaah'), ('Alhamdulillah', 'Alhamdulillaah'), ('Nuh', 'Nuuh'), ('Yunus', 'Junus'), ('Hajar', 'Hadjar'), ('Luqman', 'Lukmaan'), ('Safa', 'Safaa'), ('Zamzam', 'Zamzam'), ('Sulayman', 'Sulejman'),
  ('Yusuf', 'Jusuf'), ('Ismail', 'Ismaa-il'), ('Makkah', 'Makka'), ('wudu', 'vuduu'), ('dua ', 'du-aa '), ('islam', 'islaam'), ('suraer', 'suraer'), ('salam ', 'salaam '), ('309 år', 'Tre hundrede og ni år')]
-FREMMED = re.compile(r'\(AS\)|ﷺ|Allah|Bismillah|Nuh|Yunus|Sulayman|Yusuf|Ismail|Ibrahim|Muhammad|Makkah|wudu|dua |islam|sura|salam |Ramadan|Koran')
+FREMMED = re.compile(r'\(AS\)|ﷺ|Allah|Bismillah|Nuh|Yunus|Luqman|Hajar|Zamzam|Sulayman|Yusuf|Ismail|Ibrahim|Muhammad|Makkah|wudu|dua |islam|sura|salam |Ramadan|Koran')
 T = [x for x in T if x['lang'] == 'da']; T.sort(key=lambda x: len(x['text'])); T = T[DEL::AF]; print('tekster', len(T), flush=True)
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 m = ChatterboxMultilingualTTS.from_local(snapshot_download('CoRal-project/roest-v3-chatterbox-500m'), device='cpu')
@@ -28,8 +40,8 @@ def lyd_(t):
     t = oere.ren(re.sub(r'300 ?0?9|300 9', 'tre hundrede og ni', t)); t = re.sub(r'\b(bedr|ber)\b', 'beder', t).replace('æ', 'e').replace(' ', '')
     return re.sub(r'(.)\1', r'\1', t)
 # runde 3: staves lidt om, så stemmen rammer ordet; teksten på siden ændres ikke
-OM = {'laer-ishaq-yaqub-q-1': ['Toh', 'To, to', 'Tåo'], 'quiz-0-8-2': ['En moskee', 'En moské, en moské'], 'spil-vend': ['Vend toh kort og find dem, der hører sammen', 'Vend 2 kort, og find dem, der hører sammen'], 'quiz-1-13-q': ['Hvad hedder måltidet, inden fasten begynder om morgenen?', 'Hvad hedder måltidet, før faasten begynder om morgenen?'],
- 'quiz-1-9-q': ['Hvad hedder festen lige efter Ramadaan?', 'Hvad hedder festen, lige efter ramadanen?'], 'spil-snakke': ['Læs spørgsmålet højt. Snak om det, før I ser svaret', 'Læs spørgsmålet højt, og snak om det, før i ser svaret'], 'godt-3': ['Deel noget, du er glad for, med en anden', 'Del noget du er glad for med en anden'], 'godt-11': ['Saml ét stykke skrald op og smid det ud', 'Saml et stykke skrald op. Og smid det ud']}
+OM = {'laer-ishaq-yaqub-q-1': ['Toh', 'To, to', 'Tåo'], 'quiz-0-8-2': ['En moskee', 'En moské, en moské'], 'spil-vend': ['Vend toh kort og find dem, der hører sammen', 'Vend 2 kort, og find dem, der hører sammen'], 'quiz-1-13-q': ['Hvad hedder det måltid, man spiser, før fasten begynder om morgenen?', 'Hvad hedder måltidet, inden fasten begynder om morgenen?', 'Hvad hedder måltidet, før faasten begynder om morgenen?'],
+ 'quiz-1-9-q': ['Hvad hedder den fest, der kommer lige efter Ramadan?', 'Hvad hedder festen lige efter Ramadaan?', 'Hvad hedder festen, lige efter ramadanen?'], 'spil-snakke': ['Læs nu spørgsmålet højt, og snak om det, før I ser svaret', 'Læs spørgsmålet højt og snak lidt om det, før I ser svaret', 'Læs spørgsmålet højt, snak om det, og se så svaret'], 'godt-3': ['Prøv at dele noget, du er glad for, med en anden', 'Deel noget, du er glad for, med en anden', 'Del noget du er glad for med en anden'], 'godt-11': ['Prøv at samle et stykke skrald op, og smid det ud', 'Saml ét stykke skrald op og smid det ud', 'Saml et stykke skrald op. Og smid det ud']}
 ENS = {'quiz-1-14-q': .98, 'spil-bygord': .985, 'quiz-0-8-2': .85, 'godt-2': .98, 'godt-10': .985, 'godt-1': .98}
 for x in T:
     if time.time() - START > GR: break
@@ -37,8 +49,8 @@ for x in T:
     for a, b in SIG: s = s.replace(a, b)
     s = s.replace('"', '').replace(' – ', ', '); s = s[0].upper() + s[1:] + ('' if s[-1] in '.!?' else '.')
     fr = bool(FREMMED.search(x['text'])); bedst = (0, '', None)
-    for fro in range(16):
-        torch.manual_seed(fro + 40)
+    for fro in range(24):
+        torch.manual_seed(fro + 100)
         if x['id'] in OM: s = (OM[x['id']][fro % len(OM[x['id']])] + '.').replace('?.', '?')
         try: w = m.generate(s, language_id='da', temperature=0.6, cfg_weight=0.5)[0].numpy()
         except (IndexError, RuntimeError) as e: print('sprunget', x['id'], type(e).__name__, flush=True); continue
@@ -55,4 +67,4 @@ for x in T:
     ok = bedst[0] == 1 or bedst[0] >= ENS.get(x['id'], 2) or (fr and bedst[0] >= .9)
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
-os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk3-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk4-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
