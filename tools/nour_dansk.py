@@ -68,3 +68,4 @@ for x in T:
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
 os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk4-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+# runde 4
