@@ -1,0 +1,16 @@
+[
+{
+"id": "godt-11",
+"tekst": "Saml et stykke skrald op, og smid det ud.",
+"hoert": "samle stykkes krarl op og smid de ud",
+"r": 0.929,
+"ok": false
+},
+{
+"id": "spil-snakke",
+"tekst": "Læs spørgsmålet højt, og snak om det, før I ser svaret.",
+"hoert": "læs spørgsmålet højt og snakke om det før især svaret",
+"r": 0.988,
+"ok": false
+}
+]
