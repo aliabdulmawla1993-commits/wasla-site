@@ -185,3 +185,14 @@ Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/side
 ## Bookingdemoen (cases/booking.html og cases/booking/)
 
 Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Motoren (`worker.js` og `*.gz`) bygges med `node demo/build.mjs --motor`: databasen er gjort færdig på forhånd, så den åbner på omkring et sekund, og filerne gemmes i browseren. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.
+
+## Dukkehuset: tårnet Vesterlys (cases/bolig-3d.html, 28.12.2026)
+
+Én visning i tre trin: tårnet, en etage med låget af, og boligen i øjenhøjde. 14 etager med tre lejligheder (tv, mf, th) og en penthouse øverst. Navn, priser og status er opdigtet, og det står på siden.
+
+- `cases/bolig-3d-ord.js`: alle tekster (da, en, ar) og boligerne. Status ligger i `ST`: én linje pr. etage oppefra (14 til 1), ét bogstav pr. lejlighed i rækkefølgen tv, mf, th. `l` = ledig, `r` = reserveret, `s` = solgt. Pris og areal regnes ud lige under.
+- `cases/bolig-3d.js`: kamera, gang, knapper, liste, plan, booking og links. `cases/bolig-3d-model.js`: henter modellerne og laver materialerne. `cases/bolig-3d-verden.js`: himmel, hav, havn, by og selve tårnet.
+- Links kan pege på en etage, en bolig eller et rum: `#e=9`, `#b=9-tv`, `#b=9-tv&r=stue`, `#b=ph&r=spis&t=2`. `t` er tidspunktet (0 dag, 1 solnedgang, 2 aften), `l` sproget og `n` kundens eget projektnavn: `#n=Havnetårnet&l=en`.
+- Lyset er regnet ud på forhånd i tre lag (himmel, sol, lamper) og blandes på siden. Derfor kan tidspunktet ændres uden ventetid, også på mobilen. Rum og møbler er tegnet i kode i `tools/taarn` (`plan_e.py` er etagen, `plan_p.py` penthousen, `moebler.py` møblerne). Byg igen med `tools/taarn/byg.sh`, og hæv `V` i `bolig-3d-model.js`.
+- `gangtjek.py` stopper ikke bygningen, men viser, om man kan gå til alle rum. Ret døre eller møbler, hvis et rum står som SPÆRRET.
+- De små billeder i `media/taarn/r/` (vises, når musen holdes over et rum) er taget fra visningen selv.

@@ -2,553 +2,141 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wasla Bolig – 3D fremvisning</title>
-<meta name="description" content="Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.">
-<link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-arabic-wght-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<style>
-:root{color-scheme:dark;--bg:#070a0f;--ink:#f4f5f7;--mute:#9aa3b2;--glass:rgba(12,16,23,.74);--line:rgba(255,255,255,.1);--acc:#ff5a3c}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 'Inter Tight',system-ui,sans-serif;overflow:hidden}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-button:focus-visible,circle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,h3,p{margin:0}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:18px}
-.btn{min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;background:rgba(255,255,255,.08)}
-.btn:hover{background:rgba(255,255,255,.14)}
-.btn.acc{background:var(--acc);color:#fff}.btn.acc:hover{filter:brightness(1.08)}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lejligheder i 3D – gå rundt i boligen, før den er bygget | Wasla</title>
+<meta name="description" content="Drej tårnet, løft en etage ud og gå rundt i lejlighederne, i dagslys, ved solnedgang og om aftenen. Demo fra Wasla til ejendomsmæglere og projektsalg.">
+<meta name="theme-color" content="#2a2430">
 <link rel="canonical" href="https://wasla.dk/cases/bolig-3d.html">
-<meta property="og:title" content="Wasla Bolig – 3D fremvisning">
-<meta property="og:description" content="Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.">
+<meta property="og:title" content="Lejligheder i 3D – Wasla">
+<meta property="og:description" content="Drej tårnet, løft en etage ud og gå rundt i lejlighederne, i dagslys, ved solnedgang og om aftenen. Demo fra Wasla til ejendomsmæglere og projektsalg.">
 <meta property="og:url" content="https://wasla.dk/cases/bolig-3d.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://wasla.dk/media/og/bolig-3d.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="da_DK">
-
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/lib/three160.js?v=745530">
 <script src="/config.js?v=4"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Bolig – 3D fremvisning", "description": "Wasla Bolig: se boligen som 3D-dukkehus og gå rundt i rummene, før du booker fremvisning. En demo til ejendomsmæglere fra Wasla.", "url": "https://wasla.dk/cases/bolig-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"}, {"@type": "ListItem", "position": 3, "name": "Wasla Bolig", "item": "https://wasla.dk/cases/bolig-3d.html"}]}]</script>
-<script src="/nogl.js?v=4"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Lejligheder i 3D – gå rundt i boligen, før den er bygget | Wasla","description":"Drej tårnet, løft en etage ud og gå rundt i lejlighederne, i dagslys, ved solnedgang og om aftenen. Demo fra Wasla til ejendomsmæglere og projektsalg.","url":"https://wasla.dk/cases/bolig-3d.html","inLanguage":"da","publisher":{"@type":"Organization","name":"Wasla","url":"https://wasla.dk/","telephone":"+45 60 48 44 70"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wasla","item":"https://wasla.dk/"},{"@type":"ListItem","position":2,"name":"Cases","item":"https://wasla.dk/#cases"},{"@type":"ListItem","position":3,"name":"Lejligheder i 3D","item":"https://wasla.dk/cases/bolig-3d.html"}]}]</script>
 <script>window.WASLA_DEMO=1</script>
+<script src="/nogl.js?v=4"></script>
+<script src="/lib/skarp.js?v=1"></script>
+<style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-kufi-arabic-arabic-wght-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}</style>
+<style>
+:root{color-scheme:dark;--ink:#fff6e9;--mute:rgba(255,246,233,.78);--moerk:#1f1b26;--flade:rgba(31,27,38,.62);--streg:rgba(255,246,233,.18);--sol:#ff8a4a;--creme:#fff1dc;--l:max(20px,env(safe-area-inset-left));--b:max(18px,env(safe-area-inset-bottom));--t:max(16px,env(safe-area-inset-top))}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#2a2430;color:var(--ink);font:400 16px/1.45 'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+html[lang=ar] body{font-family:'Noto Kufi Arabic','Schibsted Grotesk',system-ui,sans-serif;line-height:1.6}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#skygge{--hj:0%;position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 72vh at var(--hj) 100%,rgba(24,18,28,.62),rgba(24,18,28,0) 72%),linear-gradient(180deg,rgba(24,18,28,.46),rgba(24,18,28,0) 19%,rgba(24,18,28,0) 56%,rgba(24,18,28,.70))}
+html[dir=rtl] #skygge{--hj:100%}body.inde #skygge{background:radial-gradient(52vw 46vh at var(--hj) 100%,rgba(24,18,28,.6),rgba(24,18,28,0) 72%),linear-gradient(180deg,rgba(24,18,28,.4),rgba(24,18,28,0) 17%,rgba(24,18,28,0) 66%,rgba(24,18,28,.5))}
+body.dag:not(.inde) #skygge{background:radial-gradient(60vw 72vh at var(--hj) 100%,rgba(16,34,56,.62),rgba(16,34,56,0) 72%),linear-gradient(180deg,rgba(12,48,96,.42),rgba(12,48,96,0) 19%,rgba(16,34,56,0) 54%,rgba(16,34,56,.76))}
+.pil{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;background:var(--flade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--streg);text-decoration:none;transition:background .2s,transform .2s}
+.pil:hover{background:rgba(31,27,38,.82)}.pil:active{transform:scale(.97)}
+.pil.lys{background:var(--creme);color:var(--moerk);box-shadow:none}.pil.lys:hover{background:#fff}
+.pil svg{width:18px;height:18px;flex:none}
+.rund{width:46px;padding:0;flex:none}#book{flex:none}
+/* top */
+#top{position:fixed;left:0;right:0;top:0;padding:var(--t) var(--l) 0;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}#top>*{pointer-events:auto}
+#mrk{display:grid;line-height:1.2;margin-inline-start:4px;text-shadow:0 1px 12px rgba(20,14,24,.5)}#mrk b{font-weight:750;font-size:17px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mrk span{font-size:13px;color:var(--mute);white-space:nowrap}
+#komp{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;direction:ltr}#komp svg{width:36px;height:36px}body.inde #komp,body.dukke #komp{opacity:1}
+#book .k{display:none}#top .hoejre{margin-inline-start:auto;display:flex;gap:8px}
+html[dir=rtl] #hjem svg{transform:scaleX(-1)}
+/* bund */
+#bund{position:fixed;left:0;right:0;bottom:0;padding:0 var(--l) var(--b);display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;pointer-events:none;z-index:4}#bund>*{pointer-events:auto}
+#tit{max-width:560px;text-shadow:0 1px 18px rgba(20,14,24,.45);pointer-events:none!important}#tit>*{pointer-events:auto}
+#ov{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--mute);min-height:1.45em}#ov i{width:9px;height:9px;border-radius:50%;flex:none}
+h1{overflow-wrap:anywhere;font-weight:750;font-size:clamp(42px,5.6vw,92px);line-height:.98;letter-spacing:-.05em;margin:2px 0 8px;text-wrap:balance}html[lang=ar] h1{letter-spacing:0;line-height:1.25;font-size:clamp(34px,4.4vw,68px)}
+body:not(.taarn) h1{font-size:clamp(32px,3.7vw,56px)}
+#su{font-size:clamp(15px,1.15vw,18px);color:var(--mute);max-width:44ch}
+#tal{display:flex;gap:26px;margin:16px 0 0;padding:0}#tal div{display:flex;flex-direction:column-reverse}#tal dd{margin:0;font-weight:750;font-size:26px;letter-spacing:-.03em;line-height:1.1}#tal dt{font-size:13px;color:var(--mute)}
+#knap{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+body:not(.taarn) #tal,body.inde #knap,body.dukke #bol{display:none}
+/* rumvælger: en horisont med solen på det rum, man står i */
+#nav{position:relative;display:flex;align-items:center;gap:2px;direction:ltr;padding:0 4px;border-radius:99px;background:var(--flade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--streg)}#nav[hidden]{display:none}
+#nav button{position:relative;width:42px;height:46px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;z-index:1;border-radius:99px;color:var(--mute);transition:color .25s}#nav button:hover{color:#fff}#nav button[aria-current=true]{color:var(--moerk)}#nav svg{width:18px;height:18px;vertical-align:-3px}
+#nav i{position:absolute;left:0;top:50%;width:34px;height:34px;margin:-17px 0 0 4px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ffe9c4,#ffb168 62%,#ff8a4a);box-shadow:0 0 22px rgba(255,150,80,.65);transition:transform .55s cubic-bezier(.3,.9,.25,1),opacity .3s}
+#nav{grid-column:2}#hoejre{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:10px}#hoejre .r{display:flex;gap:8px}
+/* tidspunkt */
+#tid{display:grid;gap:3px;width:248px;padding:9px 16px 10px;border-radius:22px;background:var(--flade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--streg)}
+#tid input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:none;margin:0;cursor:pointer;direction:ltr}
+#tid input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,#a9d3f2,#ffc27a 42%,#ff8a4a 56%,#6f5a94 78%,#33406f)}#tid input::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,#a9d3f2,#ffc27a 42%,#ff8a4a 56%,#6f5a94 78%,#33406f)}
+#tid input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--kugle,#ffb168);box-shadow:0 0 0 3px rgba(31,27,38,.55),0 0 20px var(--kugle,#ffb168)}#tid input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--kugle,#ffb168);box-shadow:0 0 0 3px rgba(31,27,38,.55),0 0 20px var(--kugle,#ffb168)}
+#tid div{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--mute);direction:ltr}#tid div button{padding:4px 2px;font-weight:600}#tid div button[aria-pressed=true]{color:#fff}
+#solknap{display:none}
+/* etagevælger */
+#etv{position:fixed;inset-inline-end:var(--l);top:50%;transform:translateY(-50%);display:grid;justify-items:center;border-radius:99px;padding:4px;background:var(--flade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--streg);z-index:4;opacity:0;pointer-events:none;transition:opacity .3s}body.dukke #etv{opacity:1;pointer-events:auto}#etv button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}#etv button:hover{background:rgba(255,246,233,.12)}#etv button:disabled{opacity:.3;cursor:default}#etv svg{width:20px;height:20px}#etv #enr{font-weight:750;font-size:19px;font-variant-numeric:tabular-nums;height:42px}
+/* mærker i 3D */
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden;direction:ltr;z-index:2}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform;transition:opacity .3s}.pin[hidden]{display:none}.pin>span{display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);white-space:nowrap;font-weight:650;font-size:14px;border-radius:99px;background:rgba(31,27,38,.78);box-shadow:0 0 0 1px rgba(255,246,233,.22),0 6px 20px rgba(20,12,20,.35);padding:7px 13px;min-height:34px;transition:background .2s,color .2s}
+.pin.nr>span{width:34px;height:34px;padding:0;justify-content:center;font-variant-numeric:tabular-nums}.pin:hover>span,.pin.peg>span,.pin:focus-visible>span{background:var(--creme);color:var(--moerk)}.pin i{width:9px;height:9px;border-radius:50%}.pin b{font-weight:750}.pin small{font-size:13px;font-weight:500;opacity:.85}
+.pin.r>span{font-size:13px;padding:5px 11px 5px 6px;min-height:30px;gap:7px}.pin.r b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,246,233,.18);font-size:12px}
+#kort{position:fixed;left:0;top:0;width:212px;border-radius:16px;overflow:hidden;background:var(--moerk);box-shadow:0 18px 50px rgba(15,8,16,.55);pointer-events:none;opacity:0;transition:opacity .18s;z-index:6}#kort.on{opacity:1}#kort img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#3a3240}#kort p{padding:9px 13px 11px;font-size:13px;color:var(--mute);line-height:1.35}#kort b{display:block;color:#fff;font-size:15px}
+#hjaelp{position:fixed;left:50%;bottom:calc(var(--b) + 58px);transform:translateX(-50%);font-size:14px;font-weight:550;color:var(--ink);padding:8px 16px;border-radius:99px;background:rgba(31,27,38,.66);pointer-events:none;transition:opacity .5s;z-index:3;text-align:center;width:max-content;max-width:calc(100vw - 40px)}#hjaelp.vk{opacity:0}
+/* ark: liste, menu, booking, plan */
+#dug{position:fixed;inset:0;background:rgba(20,14,24,.42);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8}#dug.on{opacity:1;pointer-events:auto}#dug.let{background:none}
+#ark{position:fixed;inset-block:12px;inset-inline-end:12px;width:min(430px,calc(100vw - 24px));background:#fbf3e6;color:var(--moerk);color-scheme:light;border-radius:26px;z-index:9;display:flex;flex-direction:column;overflow:hidden;visibility:hidden;transform:translateX(calc(100% + 20px));transition:transform .45s cubic-bezier(.25,.9,.3,1),visibility 0s .45s}html[dir=rtl] #ark{transform:translateX(calc(-100% - 20px))}#ark.on{visibility:visible;transform:none!important;transition:transform .45s cubic-bezier(.25,.9,.3,1)}
+#ark header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 12px}#ark h2{font-size:25px;font-weight:750;letter-spacing:-.03em;line-height:1.15}html[lang=ar] #ark h2{letter-spacing:0}#ark header button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:-6px;flex:none}#ark header button:hover{background:rgba(31,27,38,.08)}
+#ark .ind{padding:0 22px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;flex:1;display:flex;flex-direction:column;gap:16px}#ark p{color:#5b5361}#ark .lille{font-size:13.5px}
+#ark .pil{background:rgba(31,27,38,.08);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}#ark .pil:hover{background:rgba(31,27,38,.14)}#ark .pil.lys{background:var(--moerk);color:#fff6e9}#ark .pil.lys:hover{background:#372f43}
+.filt{display:flex;gap:7px;flex-wrap:wrap;position:sticky;top:0;background:#fbf3e6;padding:4px 0 10px;z-index:1}.filt button{min-height:40px;padding:0 14px;border-radius:99px;font-weight:600;font-size:14px;background:rgba(31,27,38,.07)}.filt button[aria-pressed=true]{background:var(--moerk);color:#fff6e9}
+.li{list-style:none;padding:0;display:grid}.li button{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 14px;text-align:start;padding:12px 8px;border-radius:14px;min-height:60px}.li button:hover{background:rgba(31,27,38,.06)}.li li+li{border-top:1px solid rgba(31,27,38,.09)}.li i{width:10px;height:10px;border-radius:50%}.li b{font-weight:700;font-size:17px;display:block;line-height:1.25}.li small{font-size:13.5px;color:#5b5361}.li em{font-style:normal;font-weight:650;font-size:15px}.li .s em{color:#8a8290;font-weight:500}
+form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--moerk)}form input,form select,#brand{min-height:48px;border-radius:13px;border:1.5px solid rgba(31,27,38,.18);background:#fffdf8;padding:0 14px;font-size:16px;color:var(--moerk);width:100%}
+.trin{display:grid;gap:15px;padding:0;list-style:none;counter-reset:t}.trin li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;gap:13px}.trin li:before{content:counter(t);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:750;background:#ffb168}.trin b{display:block;font-size:16.5px}.trin span{color:#5b5361;font-size:15px}
+.spr{display:flex;gap:7px}.knr{display:flex;gap:8px;flex-wrap:wrap}
+#ark hr{border:0;border-top:1px solid rgba(31,27,38,.12);width:100%;margin:4px 0}#ark h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+#plan svg{width:100%;height:auto;display:block;border-radius:16px;background:#2c2634;direction:ltr}#plan path{fill:#f6ead7;cursor:pointer;transition:fill .2s}#plan path:hover{fill:#ffdcb4}#plan path.her{fill:#ffb168}#plan text{font-weight:700;font-family:'Schibsted Grotesk',sans-serif;text-anchor:middle;pointer-events:none}#plan .ude{fill:#cdb999}#plan .nr{cursor:pointer}#plan .nr circle{fill:#1f1b26}#plan .nr text{fill:#fff6e9}.rl{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px}.rl button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;background:rgba(31,27,38,.07);font-weight:600;font-size:14.5px}html[dir=rtl] .rl button{padding:0 8px 0 14px}.rl button:hover{background:rgba(31,27,38,.13)}.rl b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f1b26;color:#fff6e9;font-size:13.5px}.rl [aria-current=true]{background:#ffb168}
+#besked{position:fixed;left:50%;top:calc(var(--t) + 60px);transform:translate(-50%,-20px);opacity:0;background:var(--creme);color:var(--moerk);font-weight:600;font-size:15px;padding:12px 18px;border-radius:16px;z-index:20;transition:.3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}#besked.on{opacity:1;transform:translate(-50%,0)}
+/* åbning */
+#load{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(180deg,#38405f,#8a6278 46%,#f0a26a 74%,#ffcf97);transition:opacity .9s,visibility 0s .9s;overflow:hidden}#load.vk{opacity:0;visibility:hidden}#load b{font-size:clamp(46px,9vw,104px);font-weight:750;letter-spacing:-.05em;line-height:1}#load span{font-weight:600;font-size:15px}#load i{display:block;width:min(260px,60vw);height:4px;border-radius:9px;background:rgba(255,246,233,.3);overflow:hidden}#load i:after{content:"";display:block;height:100%;width:100%;background:#fff6e9;border-radius:9px;transform:scaleX(var(--p,.04));transform-origin:0 50%;transition:transform .35s}
+#vent{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;opacity:0;pointer-events:none;transition:opacity .25s}#vent.on{opacity:1}
+@media (max-width:1080px){#tid{width:210px}#nav button{width:37px}#nav i{width:31px;height:31px;margin:-15.5px 0 0 5.5px}}
+@media (max-width:960px){#bund{grid-template-columns:1fr auto;row-gap:12px}#nav{grid-column:1/-1;grid-row:2;justify-self:center}#hoejre{grid-column:2}}
+@media (max-width:760px) and (min-height:481px){
+ #top{gap:8px}#mrk b{font-size:16px}#komp{top:calc(var(--t) + 56px)}#komp svg{width:30px;height:30px}
+ #bund{grid-template-columns:1fr;gap:12px;align-items:stretch}#bund>*{grid-column:1!important}#tit{max-width:none}#nav{justify-self:stretch;justify-content:space-between}#nav button{flex:1;width:auto;max-width:48px;height:44px}
+ #hoejre{justify-self:stretch;align-items:stretch}#hoejre .r{justify-content:stretch}#hoejre .r .pil{flex:1;padding:0 14px}#hoejre .r .rund{flex:0 0 46px;padding:0}#tid{width:auto}
+ body:not(.taarn) #tid{display:none}body.solaaben #tid{display:grid!important}#solknap{display:inline-flex}body.taarn #solknap{display:none}
+ body:not(.taarn) h1{font-size:34px;margin:0 0 3px}body:not(.taarn) #su{font-size:14.5px}#knap .pil{flex:1}#etv{top:auto;bottom:calc(var(--b) + 152px);transform:none;grid-auto-flow:column;align-items:center}#etv button{width:42px;height:42px}#etv #enr{width:38px}#etv #ened{order:-1}#etv #eop{order:1}body.solaaben #etv{bottom:calc(var(--b) + 248px)}body.dukke #ov,body.dukke h1{padding-inline-end:144px}#plan svg{max-height:47dvh}#book .l{display:none}#book .k{display:inline}.filt{gap:6px}.filt button{padding:0 11px;font-size:13.5px}
+ #hjaelp{bottom:auto;top:calc(var(--t) + 96px);font-size:13.5px}body.taarn #hjaelp{top:calc(var(--t) + 62px)}
+ #ark{inset:auto 0 0 0;width:auto;max-height:84dvh;border-radius:26px 26px 0 0;transform:translateY(105%)!important}#ark.on{transform:none!important}#ark[data-n=liste]{max-height:64dvh}#ark[data-n=plan]{max-height:78dvh}
+ .pin small{display:none}#kort{display:none}}
+@media (max-width:760px) and (min-height:481px) and (max-height:700px){#tal{display:none}#knap{margin-top:12px}}
+@media (max-height:480px){h1{font-size:30px!important;margin:0}#tal,#su{display:none}#knap{margin-top:8px}#tid{display:none}body.solaaben #tid{display:grid!important}#solknap,body.taarn #solknap{display:inline-flex}#ud{display:none!important}#hjaelp{bottom:auto;top:calc(var(--t) + 54px)}#etv{top:46%}#etv button{height:40px}#bund{row-gap:8px}.pil{min-height:42px}.rund{width:42px}#nav button{height:42px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+</style>
 </head>
-<body>
-
-<style>
-#stage{position:fixed;inset:0}
-#stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#load{position:fixed;inset:0;z-index:30;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s,visibility 0s .8s}
-#load.gone{opacity:0;visibility:hidden;pointer-events:none}
-#load:not(.gone) svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
-#wm{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA%3C/text%3E%3C/svg%3E")}
-#top{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;z-index:4}
-#top b{font-size:18px;font-weight:800;letter-spacing:.04em}
-#top span{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--mute)}
-#top i{font-style:normal;font-size:12px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
-#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:9px 16px;border-radius:14px;font-size:13px;font-weight:700;color:var(--mute);z-index:3;white-space:nowrap}
-#tip{position:fixed;pointer-events:none;background:#fff;color:#0b0d12;font-size:13px;font-weight:700;padding:6px 10px;border-radius:9px;display:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6}
-#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:#fff;color:#0b0d12;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;transition:transform .3s;z-index:40;max-width:90vw}
-#toast.on{transform:translate(-50%,0)}
-#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
-.rl{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff;background:rgba(7,10,15,.7);padding:6px 11px;border-radius:9px;white-space:nowrap;transition:opacity .3s,background .2s;pointer-events:auto;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
-.rl:hover{background:#ff5a3c}
-#labels.off .rl{pointer-events:none}
-#infobtn{display:none;position:fixed;right:12px;top:14px;z-index:4}
-@media (max-width:860px){#hint{top:70px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 24px)}#infobtn{display:block}#top i{display:none}}
-</style>
-<div id="stage"></div>
-<div id="labels"></div>
-<div id="load"><svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3"/></svg><span>Indlæser bolig…</span></div>
-<div id="wm"></div>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-boligfremvisning – demo fra Wasla</h1>
-<a id="top" class="glass" href="/cases/maegler.html" title="Se alle 3 bolig-eksempler" style="color:inherit;text-decoration:none">
-  <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
-  <b>WASLA</b><i>← Alle boligdemoer</i>
-</a>
-<p id="hint" class="glass">Tryk på en orange prik for at gå ind i boligen</p>
-<button id="infobtn" class="glass btn" type="button">Bolig &amp; plan</button>
-<div id="tip"></div>
-<div id="toast" role="status"></div>
-
-<style>
-#side{position:fixed;right:14px;top:14px;width:340px;max-height:calc(100% - 124px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:18px;z-index:4}
-.price{font-size:30px;font-weight:800;line-height:1.05}
-.addr{font-size:14px;color:var(--mute);margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.stats div{background:rgba(255,255,255,.05);border-radius:10px;padding:8px 6px;text-align:center}
-.stats b{display:block;font-size:16px}.stats small{font-size:11px;color:var(--mute)}
-.note{font-size:12px;color:var(--mute);opacity:.8;margin-top:8px}
-.lab{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
-#plan{width:100%;height:auto;display:block}
-#plan rect{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.4);stroke-width:.06}
-#plan rect.on{fill:rgba(255,90,60,.16)}
-#plan text{font-size:.36px;fill:#9aa3b2;font-weight:700;pointer-events:none}
-#plan circle{cursor:pointer}
-.rooms{display:grid;gap:4px}
-.room{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-align:left;border:1px solid transparent}
-.room:hover{background:rgba(255,255,255,.05)}
-.room.on{border-color:rgba(255,90,60,.6);background:rgba(255,90,60,.1)}
-.room small{color:var(--mute);font-size:12px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border-radius:12px;padding:3px}
-.seg button{min-height:40px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute)}
-.seg button.on{background:#fff;color:#0b0d12}
-#closeSide{display:none}
-@media (max-width:860px){
-  #side{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:72%;transform:translateY(110%);transition:transform .35s;z-index:12}
-  #side.open{transform:none}
-  #closeSide{display:block}
-}
-</style>
-<aside id="side" class="glass" aria-label="Boligoplysninger">
-  <div>
-    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
-      <div><p class="price">3.295.000 kr.</p><p class="addr">Eksempelvej 12, 2. th. · 2800 Kgs. Lyngby</p></div>
-      <button id="closeSide" class="btn" type="button" aria-label="Luk">✕</button>
-    </div>
-    <div class="stats">
-      <div><b id="m2"></b><small>m²</small></div>
-      <div><b>3</b><small>værelser</small></div>
-      <div><b>1964</b><small>opført</small></div>
-      <div><b>C</b><small>energi</small></div>
-    </div>
-    <p class="note">Eksempelbolig med fiktive data – demo af Wasla Bolig</p>
-  </div>
-  <div>
-    <p class="lab"><span>Plantegning</span><span>tryk for at gå derhen</span></p>
-    <svg id="plan" viewBox="-.4 -.4 12.8 8.8" role="img" aria-label="Plantegning med punkter man kan gå til"></svg>
-  </div>
-  <div>
-    <p class="lab"><span>Visning</span></p>
-    <div class="seg"><button id="mDoll" class="on" type="button">Dukkehus</button><button id="mWalk" type="button">Gå rundt</button></div>
-  </div>
-  <div>
-    <p class="lab"><span>Rum</span><span id="cnt"></span></p>
-    <div class="rooms" id="rooms"></div>
-  </div>
-  <button class="btn" id="forBroker" type="button">Til ejendomsmæglere – sådan virker det</button>
-</aside>
-
-<style>
-#bar{position:fixed;left:16px;right:370px;bottom:16px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;min-height:72px;z-index:4;flex-wrap:wrap}
-#where{flex:1;min-width:160px}
-#where small{display:block;font-size:11px;color:var(--mute);font-weight:700}
-#where b{font-size:19px;font-weight:800}
-#where p{font-size:13px;color:var(--mute)}
-#nav{display:flex;gap:4px}
-#nav button{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
-#nav button:hover{background:rgba(255,255,255,.15)}
-#nav[hidden]{display:none}
-#chips{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;order:-1}
-#chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;min-height:42px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.1)}
-#chips button:hover{background:rgba(255,255,255,.16)}
-#chips button.on{background:#ff5a3c;border-color:#ff5a3c;color:#fff}
-.acts{display:flex;gap:8px}
-@media (max-width:860px){#bar{right:16px;left:10px;right:10px;bottom:10px;padding:10px 12px}#where p{display:none}}
-</style>
-<div id="bar" class="glass">
-  <div id="chips" role="toolbar" aria-label="Gå til rum"></div>
-  <div id="where"><small id="wl">Oversigt</small><b id="wn">Hele boligen</b><p id="wd">Træk for at dreje · scroll for zoom</p></div>
-  <div id="nav" hidden>
-    <button id="nL" type="button" aria-label="Drej til venstre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 5 5"/></svg></button>
-    <button id="nF" type="button" aria-label="Gå frem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
-    <button id="nB" type="button" aria-label="Gå tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
-    <button id="nR" type="button" aria-label="Drej til højre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 7 5 5-5 5M20 12H9a5 5 0 0 0-5 5"/></svg></button>
-    <button id="nO" type="button" aria-label="Tilbage til dukkehus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/></svg></button>
-  </div>
-  <div class="acts">
-    <button class="btn" id="share" type="button">Del</button>
-    <button class="btn acc" id="book" type="button">Book fremvisning</button>
-  </div>
+<body class="taarn">
+<canvas id="gl" tabindex="0" role="img"></canvas>
+<div id="skygge"></div>
+<div id="pins"></div>
+<div id="top">
+ <a class="pil rund" id="hjem" href="/cases/maegler.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+ <div id="mrk"><b></b><span></span></div>
+ <div id="komp" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5" fill="rgba(31,27,38,.6)" stroke="rgba(255,246,233,.35)"/><g id="kn"><path d="M18 18 9.5 4.6a16 16 0 0 1 17 0z" fill="#ffb168"/></g><circle cx="18" cy="18" r="3" fill="#fff6e9"/></svg><span></span></div>
+ <div class="hoejre"><button class="pil lys" id="book" type="button"></button><button class="pil rund" id="men" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
 </div>
-
-<style>
-.modal{position:fixed;inset:0;background:rgba(3,5,8,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.modal.on{display:flex}
-.card{width:min(460px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:90%;overflow-y:auto}
-.card h2{font-size:22px;font-weight:800}
-.card p{color:var(--mute)}
-.card label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mute)}
-.card input,.card select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:0 12px;font-size:16px}
-.card select option{color:#0b0d12}
-.steps{display:grid;gap:10px}
-.steps div{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
-.steps i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
-.steps b{display:block}.steps span{color:var(--mute);font-size:14px}
-.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-</style>
-<div class="modal" id="mBook" role="dialog" aria-modal="true" aria-labelledby="bkT">
-  <form class="card glass" id="bookForm">
-    <h2 id="bkT">Book fremvisning</h2>
-    <p>Eksempelvej 12, 2. th. – vælg et tidspunkt, så kontakter mægleren dig.</p>
-      <p style="font-size:13px;opacity:.75">Dette er en demo. Intet bliver sendt.</p>
-    <label>Navn<input id="bName" required autocomplete="name"></label>
-    <label>Telefon<input id="bTel" required inputmode="tel" autocomplete="tel"></label>
-    <label>Tidspunkt<select id="bTime"><option>Søndag kl. 13–14 (åbent hus)</option><option>Mandag kl. 17–18</option><option>Onsdag kl. 16–17</option><option>Ring mig op</option></select></label>
-    <div class="row"><button class="btn" type="button" data-close>Annullér</button><button class="btn acc" type="submit">Send forespørgsel</button></div>
-  </form>
+<div id="etv" role="group"><button id="eop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="enr" type="button"></button><button id="ened" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+<p id="hjaelp" class="vk"></p>
+<div id="bund">
+ <div id="tit"><p id="ov"></p><h1 id="h"></h1><p id="su"></p><dl id="tal"></dl><div id="knap"><button class="pil lys" id="ind" type="button"></button><button class="pil" id="bol" type="button"></button></div></div>
+ <div id="nav" hidden></div>
+ <div id="hoejre">
+  <div id="tid"><input id="ur" type="range" min="0" max="2" step="0.01" value="1"><div><button type="button" data-t="0"></button><button type="button" data-t="1"></button><button type="button" data-t="2"></button></div></div>
+  <div class="r"><button class="pil rund" id="solknap" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button><button class="pil" id="planknap" type="button" hidden></button><button class="pil" id="ud" type="button" hidden></button></div>
+ </div>
 </div>
-<div class="modal" id="mInfo" role="dialog" aria-modal="true" aria-labelledby="inT">
-  <div class="card glass">
-    <h2 id="inT">Wasla Bolig – til ejendomsmæglere</h2>
-    <p>Lad køberne gå rundt i boligen hjemmefra, før de booker fremvisning.</p>
-    <div class="steps">
-      <div><i>1</i><p><b>I sender plantegning og fotos</b><span>Vi bruger materialet fra jeres salgsopstilling. Skal vi selv fotografere, giver vi en pris oveni.</span></p></div>
-      <div><i>2</i><p><b>Vi bygger turen</b><span>Dukkehus, gå-rundt-visning, plantegning og jeres logo – klar på få dage.</span></p></div>
-      <div><i>3</i><p><b>I deler linket</b><span>Sæt turen på jeres hjemmeside, Boligsiden og SoMe. Køberne booker fremvisning direkte.</span></p></div>
-    </div>
-    <p style="font-size:14px">Kontakt: Ali, <a href="tel:+4560484470" style="color:inherit">60 48 44 70</a> · aliabdulmawla1993@gmail.com · Sælger du selv? Se <a href="/saelg-selv/" style="color:inherit">wasla.dk/saelg-selv</a></p>
-    <div class="row"><button class="btn acc" type="button" data-close>Se demoen</button></div>
-  </div>
-</div>
-
-<script src="/lib/three128.js"></script>
-<script src="/lib/three128-orbit.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ACC=0xff5a3c,H=2.6,T=.12,EYE=1.6;
-
-/* ---------- data ---------- */
-const ROOMS=[
-  {id:'kok',n:'Køkken',r:[0,0,4,5],f:['wood',34]},
-  {id:'stue',n:'Stue',r:[4,0,12,5],f:['wood',34]},
-  {id:'entre',n:'Entré',r:[0,5,4,8],f:['tile','#cfc8bd']},
-  {id:'sove',n:'Soveværelse',r:[4,5,9,8],f:['wood',28]},
-  {id:'bad',n:'Badeværelse',r:[9,5,12,8],f:['tile','#b9c3c8']}
-];
-/* pano: sæt en URL/data-URL til et 360-billede (equirektangulært), så vises det rigtige foto i det punkt */
-const SCENES=[
-  {n:'Entré',room:'entre',p:[3.1,7.25],l:[1.6,0.3],d:'Hoveddør, garderobe og udsigt helt ind i køkkenet.'},
-  {n:'Køkken',room:'kok',p:[3.55,4.55],l:[0.4,0.4],d:'Åbent køkken med køkkenø og vindue mod gården.'},
-  {n:'Spiseplads',room:'stue',p:[4.5,4.5],l:[11.6,0.4],d:'Plads til 6 ved bordet, med udsigt over hele stuen.'},
-  {n:'Stue',room:'stue',p:[11.45,4.55],l:[4.4,0.4],d:'Store vinduer, masser af lys og plads til sofa og tv.'},
-  {n:'Soveværelse',room:'sove',p:[4.45,5.45],l:[9,8],d:'Dobbeltseng, garderobe og vindue mod haven.'},
-  {n:'Badeværelse',room:'bad',p:[9.4,5.4],l:[12,8],d:'Fliser, brus med glasvæg og vask med spejl.'}
-];
-const area=r=>(r[2]-r[0])*(r[3]-r[1]);
-$('m2').textContent=ROOMS.reduce((s,r)=>s+area(r.r),0);
-$('cnt').textContent=SCENES.length+' punkter';
-
-/* ---------- three setup ---------- */
-if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){window.waslaNoGL&&waslaNoGL({title:'Eksempelvej 12, 2. th. – 3D-rundvisning',text:'Her kan køberen gå rundt i boligen i 3D, se plantegningen og booke fremvisning. Se samme slags boligside som film nedenfor.',links:[['Se boligen som film','/cases/bolig.html'],['Sælger du selv?','/saelg-selv/']]});throw new Error('WebGL mangler');}
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.25:1.5));
-renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
-$('stage').appendChild(renderer.domElement);
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(50,1,.05,400);
-camera.position.set(15,12,16);
-
-/* sky */
-{const c=document.createElement('canvas');c.width=8;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
- gr.addColorStop(0,'#081224');gr.addColorStop(.32,'#1d3558');gr.addColorStop(.47,'#c98a5e');gr.addColorStop(.5,'#3a3330');gr.addColorStop(1,'#0b0d10');
- g.fillStyle=gr;g.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;}
-scene.fog=new THREE.Fog(0x14161a,35,120);
-
-scene.add(new THREE.HemisphereLight(0xcfe0ff,0x3a2c22,.8));
-const sun=new THREE.DirectionalLight(0xffd9b0,1.5);
-sun.position.set(16,14,-10);sun.target.position.set(6,0,4);
-sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0004;
-Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:60});
-scene.add(sun,sun.target);
-[[4,2.2,3,1.1],[8,2.3,6.5,.8]].forEach(([x,y,z,i])=>{const l=new THREE.PointLight(0xffc98a,i,7,2);l.position.set(x,y,z);scene.add(l)});
-
-/* textures */
-function canvasTex(draw,rx,ry){const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}
-let s0=7;const rnd=()=>(s0=(s0*16807)%2147483647)/2147483647;
-const wood=(hue,rx,ry)=>canvasTex(g=>{const ph=64;for(let y=0;y<512;y+=ph){let x=-Math.floor(rnd()*300);while(x<512){const w=200+rnd()*220,l=44+rnd()*12;g.fillStyle=`hsl(${hue},38%,${l}%)`;g.fillRect(x,y,w,ph);
-  for(let k=0;k<7;k++){g.strokeStyle=`rgba(70,40,15,${rnd()*.12})`;g.lineWidth=1+rnd()*2;g.beginPath();const yy=y+rnd()*ph;g.moveTo(x,yy);g.bezierCurveTo(x+w/3,yy+5,x+2*w/3,yy-5,x+w,yy);g.stroke()}
-  g.strokeStyle='rgba(30,15,5,.35)';g.lineWidth=2;g.strokeRect(x,y,w,ph);x+=w}}},rx,ry);
-const tile=(col,rx,ry)=>canvasTex(g=>{g.fillStyle=col;g.fillRect(0,0,512,512);for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=`rgba(255,255,255,${rnd()*.06})`;g.fillRect(i*128,j*128,128,128)}g.strokeStyle='rgba(60,60,60,.35)';g.lineWidth=4;for(let i=0;i<=512;i+=128){g.beginPath();g.moveTo(i,0);g.lineTo(i,512);g.moveTo(0,i);g.lineTo(512,i);g.stroke()}},rx,ry);
-
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
-function box(w,h,d,x,y,z,mat,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat.isMaterial?mat:M(mat));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
-function cyl(r,h,x,y,z,mat,rt=r){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,r,h,24),mat.isMaterial?mat:M(mat));m.position.set(x,y+h/2,z);m.castShadow=true;scene.add(m);return m}
-
-/* ground + slab */
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),M(0x18221b,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.32;ground.receiveShadow=true;scene.add(ground);
-box(12.6,.3,8.6,6,-.32,4,M(0x2a2d33));
-[[-3,-3],[15,-4],[17,9],[-4,11],[6,-6],[2,13],[11,13],[-6,4]].forEach(([x,z])=>{cyl(.15,1.4,x,-.32,z,0x4a3526);const c=new THREE.Mesh(new THREE.ConeGeometry(1.3+rnd(),3.6,10),M(0x1f3d2a,{roughness:1}));c.position.set(x,2.6,z);c.castShadow=true;scene.add(c)});
-
-/* floors + ceilings */
-const floors=[],ceilings=new THREE.Group();scene.add(ceilings);ceilings.visible=false;
-ROOMS.forEach(R=>{const[x0,z0,x1,z1]=R.r,w=x1-x0,d=z1-z0;
-  const map=R.f[0]==='wood'?wood(R.f[1],w/3,d/3):tile(R.f[1],w/1.2,d/1.2);
-  const f=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(0xffffff,{map,roughness:R.f[0]==='wood'?.55:.35}));
-  f.rotation.x=-Math.PI/2;f.position.set(x0+w/2,.002,z0+d/2);f.receiveShadow=true;f.userData.room=R.id;scene.add(f);floors.push(f);
-  const c=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(0xf3f1ec,{roughness:1}));c.rotation.x=Math.PI/2;c.position.set(x0+w/2,H,z0+d/2);ceilings.add(c);
-});
-
-/* walls with door/window gaps: [a,b,lo,hi] along the wall */
-const walls=new THREE.Group();scene.add(walls);
-const wallM=M(0xeeebe5,{roughness:.92}),glassM=new THREE.MeshStandardMaterial({color:0xa8cbe8,transparent:true,opacity:.16,roughness:.05,metalness:.1,depthWrite:false}),frameM=M(0x2b2e33,{roughness:.5});
-function wall(x0,z0,x1,z1,gaps=[]){
-  const hor=z0===z1,L=hor?x1-x0:z1-z0;
-  const piece=(s,len,y0,h,mat=wallM)=>{if(len<=.001||h<=.001)return;const m=box(hor?len:T,h,hor?T:len,hor?x0+s+len/2:x0,y0,hor?z0:z0+s+len/2,mat,walls);if(mat===glassM)m.castShadow=false;return m};
-  let cur=0;gaps.sort((a,b)=>a[0]-b[0]).forEach(([a,b,lo,hi])=>{piece(cur,a-cur,0,H);piece(a,b-a,0,lo);piece(a,b-a,hi,H-hi);
-    if(lo>0){const g=piece(a,b-a,lo,hi-lo,glassM);if(g){g.scale[hor?'z':'x']=.25}piece(a,b-a,lo-.04,.04,frameM)}cur=b});
-  piece(cur,L-cur,0,H);
-}
-wall(0,0,12,0,[[1,3,.9,2.2],[5,7.5,.25,2.3],[9,11.2,.25,2.3]]);
-wall(0,8,12,8,[[6,7.6,.9,2.2],[10,11,1.4,2.1]]);
-wall(0,0,0,8,[[1.5,3.5,.9,2.2],[6,7,0,2.1]]);
-wall(12,0,12,8,[[5.6,6.8,1.4,2.1]]);
-wall(0,5,4,5,[[1,3,0,H]]);
-wall(4,5,9,5,[[1,1.9,0,2.1]]);
-wall(9,5,12,5,[[1.2,2.1,0,2.1]]);
-wall(4,5,4,8,[[1.3,2.2,0,2.1]]);
-wall(9,5,9,8);
-box(.06,2.1,1,.03,0,6.5,M(0x3b2a1e,{roughness:.6}),walls);
-
-/* furniture */
-const W=0xf4f2ee,DK=0x23262b,OAK=0x9a6b43,FAB=0x5d6b7a,GRN=0x2f6b45;
-// køkken
-box(3.6,.88,.62,2,0,.36,W);box(3.64,.04,.66,2,.88,.36,DK);
-box(3.6,.7,.36,2,1.55,.2,W).visible=false;
-box(1.9,.88,.9,2,0,1.9,W);box(1.98,.04,.98,2,.88,1.9,DK);
-box(.68,2.05,.68,.4,0,4.3,0xdfe2e6);
-[1.4,2.1,2.8].forEach(x=>{cyl(.17,.04,x,.66,2.62,DK);cyl(.03,.66,x,0,2.62,DK)});
-cyl(.13,.18,1.2,.92,.36,0x8b9aa6);
-// spiseplads
-box(1.9,.04,.95,5.3,.72,2.4,M(OAK,{roughness:.5}));box(.14,.72,.6,5.3,0,2.4,DK);
-[[4.7,1.75],[5.9,1.75],[4.7,3.05],[5.9,3.05]].forEach(([x,z])=>{box(.44,.46,.44,x,0,z,M(0xd6d1c8));box(.44,.42,.05,x,.46,z+(z<2.4?-.2:.2),M(0xd6d1c8))});
-const pend=cyl(.32,.16,5.3,1.9,2.4,M(0x1a1a1a,{emissive:0xffb066,emissiveIntensity:.25}),.06);cyl(.008,.55,5.3,2.05,2.4,DK);
-// stue
-box(.95,.42,2.5,8.8,0,2.6,FAB);box(.24,.48,2.5,8.42,.42,2.6,FAB);box(.95,.22,.2,8.8,.42,1.4,FAB);box(.95,.22,.2,8.8,.42,3.8,FAB);
-box(.6,.12,.6,8.85,.42,2,M(0x7d8b99));box(.6,.12,.6,8.85,.42,3.2,M(0x7d8b99));
-box(.7,.36,1.1,10.1,0,2.6,M(OAK,{roughness:.5}));
-const rug=new THREE.Mesh(new THREE.PlaneGeometry(2.8,3),M(0xb7aa95,{roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(10,.006,2.6);rug.receiveShadow=true;scene.add(rug);
-box(.45,.5,2,11.72,0,2.6,DK);box(.05,.75,1.3,11.85,.62,2.6,M(0x0a0c10,{roughness:.2,emissive:0x16324a,emissiveIntensity:.35}));
-cyl(.2,.32,11.4,0,.6,0xc8b8a4);{const p=new THREE.Mesh(new THREE.IcosahedronGeometry(.45,1),M(GRN,{roughness:1}));p.position.set(11.4,.85,.6);p.castShadow=true;scene.add(p)}
-cyl(.02,1.5,8.4,0,.9,DK);cyl(.18,.25,8.4,1.5,.9,M(0xfff1dc,{emissive:0xffcf8a,emissiveIntensity:.6}),.1);
-box(1.4,1.9,.35,6.4,0,4.72,M(OAK,{roughness:.6}));
-// soveværelse
-box(2.1,.32,1.7,7.88,0,6.5,M(0x6e7480));box(2,.22,1.6,7.9,.32,6.5,W);box(.7,.08,1.5,7.2,.54,6.5,M(0xc9b8a2));box(.1,1,1.8,8.9,0,6.5,M(0x6e7480));
-box(.3,.12,.5,8.6,.54,6.05,W);box(.3,.12,.5,8.6,.54,6.95,W);
-box(.45,.5,.4,8.62,0,5.35,M(OAK));box(.45,.5,.4,8.62,0,7.65,M(OAK));
-box(1.3,2.1,.6,4.9,0,7.66,W);
-// bad
-box(1.1,.06,1.1,11.4,0,7.4,M(0xe8ecef,{roughness:.3}));box(.02,2,1.1,10.85,0,7.4,glassM).castShadow=false;
-box(.56,.42,.38,9.36,0,7.55,W);box(.4,.06,.5,9.34,.42,7.5,W);
-box(.5,.82,.9,11.72,0,5.85,M(OAK));box(.52,.06,.94,11.72,.82,5.85,W);box(.03,.8,.7,11.92,1.15,5.85,M(0xcfe2ee,{roughness:.05,metalness:.9}));
-// entré
-box(1.2,.45,.4,2,0,7.76,M(OAK));box(1.2,.04,.3,2,1.75,7.86,DK);box(.03,1.2,.6,.08,.8,5.6,M(0xcfe2ee,{roughness:.05,metalness:.9}));
-
-// ---- ekstra møbler og detaljer ----
-const art=(w,h,x,y,z,ry,c1,c2)=>{const g=new THREE.Group();const fr=new THREE.Mesh(new THREE.BoxGeometry(w+.08,h+.08,.03),M(0x1c1d20,{roughness:.4}));const cv=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:canvasTex(g2=>{const gr=g2.createLinearGradient(0,0,512,512);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g2.fillStyle=gr;g2.fillRect(0,0,512,512);g2.fillStyle='rgba(255,255,255,.25)';g2.beginPath();g2.arc(330,200,90,0,7);g2.fill();g2.fillStyle='rgba(0,0,0,.18)';g2.fillRect(0,330,512,182)},1,1),roughness:.9}));cv.position.z=.018;g.add(fr,cv);g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);return g};
-const plant=(x,z,s=1)=>{cyl(.17*s,.34*s,x,0,z,0xc8b8a4,.2*s);for(let k=0;k<5;k++){const lf=new THREE.Mesh(new THREE.SphereGeometry(.22*s,10,8),M(k%2?0x2f6b45:0x3c7d52,{roughness:1}));lf.scale.set(1,1.6,.5);lf.position.set(x+Math.cos(k*1.3)*.14*s,.62*s+(k%3)*.12*s,z+Math.sin(k*1.3)*.14*s);lf.rotation.set(Math.cos(k)*.6,k,Math.sin(k)*.6);lf.castShadow=true;scene.add(lf)}};
-const rug2=(w,d,x,z,c)=>{const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(c,{roughness:1}));r.rotation.x=-Math.PI/2;r.position.set(x,.007,z);r.receiveShadow=true;scene.add(r)};
-// køkken: overskabe, komfur, vask, emhætte, frugtskål
-box(.3,.9,.32,.2,1.6,.2,W);box(.3,.9,.32,3.8,1.6,.2,W);
-box(.6,.02,.5,2.9,.9,.36,M(0x111111,{roughness:.2}));[[2.75,.25],[3.05,.25],[2.75,.48],[3.05,.48]].forEach(([x,z])=>cyl(.08,.005,x,.92,z,M(0x333333)));
-box(.5,.03,.4,1.2,.9,.36,M(0x9aa3ab,{roughness:.2,metalness:.8}));cyl(.015,.3,1.2,.92,.18,M(0xcfd3d6,{metalness:.9,roughness:.2}));
-for(let k=0;k<4;k++)box(.02,.6,.02,.3+k*.9+.43,.15,.67,DK);
-cyl(.16,.07,2,.92,1.9,0xe7e1d6,.2);[[1.95,1.88,0xd84a2b],[2.06,1.94,0xf0b429],[1.98,1.98,0x8fbf3f]].forEach(([x,z,c])=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),M(c,{roughness:.6}));f.position.set(x,1.03,z);scene.add(f)});
-[1.4,2.1,2.8].forEach(x=>{cyl(.11,.14,x,1.95,1.9,M(0x1a1a1a,{emissive:0xffb066,emissiveIntensity:.3}),.04);cyl(.005,.5,x,2.1,1.9,DK)});
-// spiseplads: vase, billede
-cyl(.06,.25,5.3,.76,2.4,M(0xdfe7ea,{roughness:.15,transparent:true,opacity:.6}));
-art(1.1,.75,4.0,1.6,.08,0,'#d98e5c','#3f5f7a');
-// stue: lænestol, sofabord-ting, reol med bøger, tv-billede, gardiner, kunst
-box(.8,.4,.8,10.7,0,4.2,M(0xb9714a));box(.8,.45,.15,10.7,.4,4.55,M(0xb9714a));box(.12,.2,.7,10.33,.4,4.2,M(0xb9714a));box(.12,.2,.7,11.07,.4,4.2,M(0xb9714a));
-box(.3,.04,.22,10.05,.36,2.4,M(0x2c3e50));box(.24,.03,.18,10.1,.4,2.42,M(0xc0392b));cyl(.07,.12,10.2,.36,2.9,M(0xf4f2ee,{roughness:.3}));
-{const cols=[0x8e3b2f,0x2c5d7c,0xd2a24c,0x3f6b47,0x5b4a7a,0xc96f45];for(let sh=0;sh<4;sh++)for(let k=0;k<7;k++){const h=.25+((k*7+sh*3)%5)*.03;box(.06,h,.2,5.8+k*.13+(sh%2)*.05,.2+sh*.45,4.45,cols[(k+sh)%6])}}
-box(.04,.7,1.25,11.83,.64,2.6,M(0x0a0c10,{roughness:.15,emissive:0x3a6ea8,emissiveIntensity:.5}));
-[[4.75],[7.75],[8.75],[11.45]].forEach(([x])=>{box(.5,2.3,.06,x,.05,.12,M(0xe8dfd0,{roughness:1}))});
-art(1.3,.85,8.3,1.55,4.92,Math.PI,'#2c3e50','#d9a066');
-plant(4.6,.5,1.1);plant(7.6,4.5,.9);
-// soveværelse: tæppe, sengelamper, kunst, plante
-rug2(2.6,2.2,7.6,6.5,0xd9cbb7);
-[[8.62,5.35],[8.62,7.65]].forEach(([x,z])=>{cyl(.09,.04,x,.5,z,DK);cyl(.12,.18,x,.62,z,M(0xfff1dc,{emissive:0xffcf8a,emissiveIntensity:.7}),.09)});
-art(1.5,.7,8.93,1.45,6.5,-Math.PI/2,'#9fb7c9','#e9d5c0');
-plant(5.9,7.7,.8);
-// bad: toiletkumme, håndklæder, spejl-lys, bademåtte
-box(.4,.4,.55,9.34,0,7.2,W);box(.34,.06,.44,9.34,.4,7.2,M(0xe8ecef));
-box(.05,.5,.35,11.93,.9,7.55,M(0x6fa3b8));box(.05,.4,.3,11.93,.95,7.15,M(0xe9e2d4));
-box(.03,.05,.7,11.9,1.98,5.85,M(0xffffff,{emissive:0xffffff,emissiveIntensity:.8}));
-rug2(.7,.45,10.6,6.2,0x9fc1cf);
-// entré: knagerække med jakker, dørmåtte, plante
-box(1,.06,.05,.95,1.7,7.92,DK);[[.6,0x34495e],[.95,0x7f5539],[1.3,0x9b2c2c]].forEach(([x,c])=>box(.3,.75,.12,x,.95,7.84,M(c,{roughness:1})));
-rug2(.9,.6,.55,6.5,0x4a4a4a);plant(3.65,5.35,.8);
-// ekstra lys i rummene
-[[2,2.3,2.5,.7],[10,2.3,2.6,.8],[7,2.3,6.5,.6],[10.5,2.3,6.5,.5],[2,2.3,6.5,.5]].forEach(([x,y,z,i])=>{const l=new THREE.PointLight(0xffd8a8,i,6,2);l.position.set(x,y,z);scene.add(l)});
-
-/* hotspots */
-const hot=[];
-SCENES.forEach((S,i)=>{const g=new THREE.Group();g.position.set(S.p[0],.015,S.p[1]);
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(.62,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.46,.62,48),new THREE.MeshBasicMaterial({color:ACC,transparent:true,opacity:.95,depthWrite:false}));
-  disc.rotation.x=ring.rotation.x=-Math.PI/2;ring.position.y=.002;disc.userData.i=ring.userData.i=i;g.add(disc,ring);g.userData.ring=ring;scene.add(g);hot.push(g)});
-
-/* optional 360 photo sphere */
-const panoSphere=new THREE.Mesh(new THREE.SphereGeometry(4.5,60,40),new THREE.MeshBasicMaterial({side:THREE.BackSide}));panoSphere.visible=false;scene.add(panoSphere);
-const loader=new THREE.TextureLoader();
-function showPano(i){const S=SCENES[i];if(!S.pano){panoSphere.visible=false;return}
-  loader.load(S.pano,t=>{t.encoding=THREE.sRGBEncoding;panoSphere.material.map=t;panoSphere.material.needsUpdate=true;panoSphere.position.set(S.p[0],EYE,S.p[1]);panoSphere.visible=mode==='walk'&&cur===i})}
-
-/* controls */
-const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.target.set(6,0,4);controls.enableDamping=true;controls.dampingFactor=.08;
-controls.minDistance=6;controls.maxDistance=34;controls.maxPolarAngle=1.25;controls.enablePan=false;
-const DOLL={p:new THREE.Vector3(15,12,16),t:new THREE.Vector3(6,0,4)};
-
-/* state */
-let mode='doll',cur=-1,yaw=0,pitch=-.05,tw=null,wallT=.42;
-walls.scale.y=.42;
-const dir=(y,p)=>new THREE.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p));
-const eyeOf=i=>new THREE.Vector3(SCENES[i].p[0],EYE,SCENES[i].p[1]);
-const roomOf=id=>ROOMS.find(r=>r.id===id);
-const faceRoom=i=>{const S=SCENES[i];if(S.l)return Math.atan2(S.l[0]-S.p[0],S.l[1]-S.p[1]);R=roomOf(S.room).r,cx=(R[0]+R[2])/2,cz=(R[1]+R[3])/2;const dx=cx-S.p[0],dz=cz-S.p[1];return Math.hypot(dx,dz)<.6?Math.PI:Math.atan2(dx,dz)};
-
-function tween(tp,tt,dur,done){tw={t0:performance.now(),dur:reduce?1:dur,fp:camera.position.clone(),tp,ft:mode==='walk'?camera.position.clone().add(dir(yaw,pitch)):controls.target.clone(),tt,done}}
-
-const walkFov=()=>{const a=innerWidth/innerHeight;return a>=1?68:Math.min(98,2*Math.atan(Math.tan(41*Math.PI/180)/a)*180/Math.PI)};
-function goTo(i){
-  if(tw)return;
-  const np=eyeOf(i);let ny;
-  ny=faceRoom(i);camera.fov=walkFov();camera.updateProjectionMatrix();
-  controls.enabled=false;wallT=1;
-  const wasDoll=mode!=='walk';
-  if(wasDoll){$('labels').style.opacity=0}
-  tween(np,np.clone().add(dir(ny,-.05)),wasDoll?1600:900,()=>{mode='walk';yaw=ny;pitch=-.05;ceilings.visible=true;showPano(i);ui()});
-  cur=i;ui();
-}
-function toDoll(){
-  if(tw||mode==='doll')return;
-  ceilings.visible=false;panoSphere.visible=false;wallT=.42;camera.fov=50;camera.updateProjectionMatrix();
-  tween(DOLL.p.clone(),DOLL.t.clone(),1500,()=>{mode='doll';controls.target.copy(DOLL.t);controls.enabled=true;$('labels').style.opacity=1;ui()});
-  mode='trans';cur=-1;ui();
-}
-function step(sign){
-  if(mode!=='walk')return;
-  const fy=sign>0?yaw:yaw+Math.PI;let best=-1,bd=1.05;
-  SCENES.forEach((S,i)=>{if(i===cur)return;const dx=S.p[0]-camera.position.x,dz=S.p[1]-camera.position.z;if(Math.hypot(dx,dz)>7.5)return;
-    let a=Math.atan2(dx,dz)-fy;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<bd){bd=Math.abs(a);best=i}});
-  if(best<0){toast('Ingen punkter i den retning – drej lidt');return}
-  goTo(best);
-}
-
-/* ---------- UI ---------- */
-const plan=$('plan');
-plan.innerHTML=ROOMS.map(R=>{const[x0,z0,x1,z1]=R.r;return`<rect data-r="${R.id}" x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}"/><text x="${x0+.25}" y="${z0+.55}">${R.n}</text>`}).join('')
- +`<path id="wedge" d="M0 0 L-.7 1.4 A1.6 1.6 0 0 0 .7 1.4 Z" fill="rgba(255,90,60,.35)" style="display:none"/>`
- +SCENES.map((S,i)=>`<circle data-i="${i}" cx="${S.p[0]}" cy="${S.p[1]}" r=".28" fill="#fff" stroke="#ff5a3c" stroke-width=".1" tabindex="0" role="button" aria-label="Gå til ${S.n}"/>`).join('');
-plan.addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null)goTo(+i)});
-plan.addEventListener('keydown',e=>{const i=e.target.dataset?.i;if(i!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(+i)}});
-$('rooms').innerHTML=SCENES.map((S,i)=>`<button class="room" data-i="${i}" type="button"><b>${S.n}</b><small>${area(roomOf(S.room).r)} m²</small></button>`).join('');
-$('rooms').addEventListener('click',e=>{const b=e.target.closest('.room');if(b){goTo(+b.dataset.i);$('side').classList.remove('open')}});
-$('labels').innerHTML=ROOMS.map(R=>`<div class="rl" data-r="${R.id}">${R.n}</div>`).join('');
-const lbls=[...document.querySelectorAll('.rl')];
-$('labels').addEventListener('click',e=>{const l=e.target.closest('.rl');if(!l)return;const i=SCENES.findIndex(S=>S.room===l.dataset.r);if(i>=0)goTo(i)});
-$('chips').innerHTML=`<button type="button" data-c="-1">⌂ Hele boligen</button>`+SCENES.map((S,i)=>`<button type="button" data-c="${i}">${S.n}</button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c;if(i<0)toDoll();else if(i!==cur)goTo(i)});
-/* gør dukkehuset så stort som skærmen tillader */
-function fitDoll(){
-  const w=innerWidth,h=innerHeight,mob=w<860;
-  const tb=Math.max($('top').getBoundingClientRect().bottom,mob?$('hint').getBoundingClientRect().bottom:0)+10;
-  const bb=h-$('bar').getBoundingClientRect().top+10;
-  const rr=mob?0:Math.max(0,w-$('side').getBoundingClientRect().left+10);
-  camera.setViewOffset(w,h,rr/2,(bb-tb)/2,w,h);
-  const uw=w-rr,uh=h-tb-bb,d=(uw<uh?new THREE.Vector3(1,1.5,.28):new THREE.Vector3(.72,.95,1)).normalize(),tg=new THREE.Vector3(6,0,4);
-  const sp=camera.position.clone(),sq=camera.quaternion.clone(),v=new THREE.Vector3();
-  const C=[];for(const x of[0,12])for(const y of[0,H*.42])for(const z of[0,8])C.push([x,y,z]);
-  let lo=3,hi=80;
-  for(let k=0;k<26;k++){const m=(lo+hi)/2;camera.position.copy(tg).addScaledVector(d,m);camera.lookAt(tg);camera.updateMatrixWorld();
-    const ok=C.every(c=>{v.set(c[0],c[1],c[2]).project(camera);const px=(v.x+1)/2*w,py=(1-v.y)/2*h;return px>=14&&px<=w-rr-14&&py>=tb&&py<=h-bb});
-    if(ok)hi=m;else lo=m}
-  camera.position.copy(sp);camera.quaternion.copy(sq);camera.updateMatrixWorld();
-  DOLL.p.copy(tg).addScaledVector(d,hi*1.03);DOLL.t.copy(tg);
-  controls.minDistance=Math.min(6,hi*.5);controls.maxDistance=Math.max(34,hi*1.6);
-  if(mode==='doll'&&!tw){camera.position.copy(DOLL.p);controls.target.copy(DOLL.t);controls.update()}
-}
-
-function ui(){
-  need=2;
-  const walk=cur>=0;
-  $('mDoll').classList.toggle('on',!walk);$('mWalk').classList.toggle('on',walk);
-  document.querySelectorAll('.room').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
-  plan.querySelectorAll('rect').forEach(r=>r.classList.toggle('on',walk&&r.dataset.r===SCENES[cur].room));
-  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.c===cur));
-  $('labels').classList.toggle('off',walk);
-  plan.querySelectorAll('circle').forEach(c=>c.setAttribute('fill',+c.dataset.i===cur?'#ff5a3c':'#fff'));
-  $('wedge').style.display=walk?'':'none';
-  $('nav').hidden=!walk;
-  $('wl').textContent=walk?'Du står i':'Oversigt';
-  $('wn').textContent=walk?SCENES[cur].n:'Hele boligen';
-  $('wd').textContent=walk?SCENES[cur].d:'Træk for at dreje · scroll for zoom';
-  $('hint').textContent=walk?'Træk for at kigge rundt · tryk på et rum nedenfor for at gå':'Tryk på et rum, en orange prik eller et rumnavn';
-  hot.forEach((h,i)=>h.visible=!(walk&&i===cur&&mode!=='trans'));
-}
-$('mDoll').onclick=toDoll;
-$('mWalk').onclick=()=>{if(cur<0)goTo(0)};
-$('nL').onclick=()=>{yaw+=.4};$('nR').onclick=()=>{yaw-=.4};
-$('nF').onclick=()=>step(1);$('nB').onclick=()=>step(-1);$('nO').onclick=toDoll;
-
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
-const open=id=>$(id).classList.add('on');
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('on')}));
-$('book').onclick=()=>{open('mBook');$('bName').focus()};
-$('forBroker').onclick=()=>open('mInfo');
-$('bookForm').addEventListener('submit',e=>{e.preventDefault();$('mBook').classList.remove('on');toast('Demo: intet er sendt. I den rigtige version går forespørgslen direkte til mægleren.')});
-$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link kopieret')}catch(e){toast('Kopiér linket fra adresselinjen')}};
-$('infobtn').onclick=()=>$('side').classList.add('open');
-$('closeSide').onclick=()=>$('side').classList.remove('open');
-
-/* ---------- pointer ---------- */
-const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),cv=renderer.domElement;
-const targets=[...hot.flatMap(h=>h.children),...floors,...walls.children];
-function pick(e){const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,camera);
-  const hits=ray.intersectObjects(targets,false).filter(h=>h.object.parent.visible!==false&&!(h.object.userData.i===cur));
-  for(const h of hits){if(h.object.userData.i!=null)return{i:h.object.userData.i};if(h.object.userData.room){const i=SCENES.findIndex(S=>S.room===h.object.userData.room);if(i>=0&&i!==cur)return{i,room:true}}break}
-  return null}
-let down=null;
-cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,m:0};if(mode==='walk')cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{
-  if(down){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;down.m+=Math.abs(dx)+Math.abs(dy);
-    if(mode==='walk'&&!tw){yaw-=dx*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch-dy*.004))}$('tip').style.display='none';return}
-  const p=pick(e),tip=$('tip');
-  if(p&&!tw){tip.textContent=(mode==='walk'?'Gå til ':'Gå ind: ')+SCENES[p.i].n;tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';cv.style.cursor='pointer'}
-  else{tip.style.display='none';cv.style.cursor=mode==='walk'?'grab':''}
-});
-cv.addEventListener('pointerup',e=>{if(down&&down.m<6){const p=pick(e);if(p)goTo(p.i)}down=null});
-cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
-cv.addEventListener('wheel',e=>{if(mode!=='walk')return;e.preventDefault();camera.fov=Math.max(35,Math.min(100,camera.fov+e.deltaY*.03));camera.updateProjectionMatrix()},{passive:false});
-addEventListener('keydown',e=>{if(document.querySelector('.modal.on')||/INPUT|SELECT/.test(e.target.tagName))return;
-  if(e.key==='Escape'){toDoll();return}if(mode!=='walk')return;
-  if(e.key==='ArrowLeft'){yaw+=.15;e.preventDefault()}else if(e.key==='ArrowRight'){yaw-=.15;e.preventDefault()}
-  else if(e.key==='ArrowUp'){step(1);e.preventDefault()}else if(e.key==='ArrowDown'){step(-1);e.preventDefault()}});
-
-/* ---------- loop ---------- */
-let need=2;
-function resize(){need=2;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;if(mode==='walk')camera.fov=walkFov();camera.updateProjectionMatrix();fitDoll()}
-addEventListener('resize',resize);resize();
-const ease=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2;
-const tmp=new THREE.Vector3();
-let first=true;const last=new Float32Array(16);
-function loop(now){
-  requestAnimationFrame(loop);
-  if(Math.abs(wallT-walls.scale.y)>.002){walls.scale.y+=(wallT-walls.scale.y)*(reduce?1:.08);need=2;renderer.shadowMap.needsUpdate=true}
-  if(tw){const k=Math.min(1,(now-tw.t0)/tw.dur),e=ease(k);camera.position.lerpVectors(tw.fp,tw.tp,e);tmp.lerpVectors(tw.ft,tw.tt,e);camera.lookAt(tmp);
-    need=2;if(k>=1){const d=tw.done;tw=null;d()}}
-  else if(mode==='walk'){camera.lookAt(tmp.copy(camera.position).add(dir(yaw,pitch)))}
-  else if(mode==='doll')controls.update();
-  camera.updateMatrixWorld();const me=camera.matrixWorld.elements;let ch=false;for(let j=0;j<16;j++)if(Math.abs(me[j]-last[j])>1e-6){ch=true;last[j]=me[j]}
-  if(ch)need=2;if(need<=0)return;need--;
-  if(mode==='doll'){const r=cv.getBoundingClientRect();lbls.forEach((l,i)=>{const R=ROOMS[i].r;tmp.set((R[0]+R[2])/2,1.3,(R[1]+R[3])/2).project(camera);
-    l.style.left=(tmp.x+1)/2*r.width+'px';l.style.top=(1-tmp.y)/2*r.height+'px';l.style.opacity=tmp.z<1?1:0})}
-  if(cur>=0){const w=$('wedge');w.setAttribute('transform',`translate(${camera.position.x} ${camera.position.z}) rotate(${-yaw*180/Math.PI})`)}
-  renderer.render(scene,camera);
-  if(first){first=false;$('load').classList.add('gone')}
-}
-ui();requestAnimationFrame(loop);
-}
-</script>
+<div id="kort" aria-hidden="true"><img alt=""><p><b></b><span></span></p></div>
+<div id="dug"></div>
+<aside id="ark" role="dialog" aria-modal="true" aria-labelledby="arkt" inert><header><h2 id="arkt"></h2><button id="arkl" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="ind"></div></aside>
+<div id="besked" role="status"></div>
+<div id="vent" class="pil"></div>
+<div id="load"><b>Vesterlys</b><i></i><span>Tænder lyset</span></div>
+<noscript><p style="position:fixed;inset:0;z-index:40;background:#2a2430;padding:40px">Siden viser lejligheder i 3D og kræver JavaScript. Ring til Wasla på 60 48 44 70.</p></noscript>
+<script type="module" src="bolig-3d.js?v=1"></script>
 <script src="/site.js?v=9" defer></script>
 </body>
 </html>

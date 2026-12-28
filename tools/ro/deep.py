@@ -191,8 +191,8 @@ CLUB = [('U6–U8', 4, 8, 'Lørdag 10–11', 450), ('U9–U12', 9, 12, 'Tirsdag 
 HOMES = [('Villa', 'Eksempelvej 3', 162, 5, 5495000, 'Ny'), ('Rækkehus', 'Eksempelvej 11', 118, 4, 3895000, 'Åbent hus søndag'), ('Lejlighed', 'Eksempelvej 27, 2. th.', 84, 3, 2695000, 'Prisændring'),
          ('Villa', 'Eksempelvej 40', 198, 6, 7250000, 'Ny'), ('Lejlighed', 'Eksempelvej 7, st. tv.', 62, 2, 1995000, ''), ('Rækkehus', 'Eksempelvej 19', 132, 4, 4295000, '')]
 HOMEIMG = ['/media/villa/ude-1200.webp', '/media/px/3705529-900.webp', '/media/px/4857757-1400.webp', '/media/px/280229-900.webp', '/media/px/9565782-1400.webp', '/media/px/280222-1200.webp']
-HOMEV = [('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html'), ('', ''), ('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html'), ('', '')]
-WAYS = [('01', 'Boligfilm', 'Scroll gennem huset som en film', '/media/villa/ude-1200.webp', '/cases/bolig.html'), ('02', '3D-tur', 'Drej boligen og gå rundt indeni', '/media/px/3705529-900.webp', '/cases/bolig-3d.html'),
+HOMEV = [('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html#b=4-th&r=stue'), ('', ''), ('film', '/cases/bolig.html'), ('3d', '/cases/bolig-3d.html#b=1-mf&r=stue'), ('', '')]
+WAYS = [('01', 'Boligfilm', 'Scroll gennem huset som en film', '/media/villa/ude-1200.webp', '/cases/bolig.html'), ('02', '3D-tur', 'Drej boligen og gå rundt indeni', '/media/px/3705529-900.webp', '/cases/bolig-3d.html#b=9-tv'),
         ('03', 'Etagevælger', 'Vælg lejlighed i bygningen', '/media/villa/etage-900.webp', '/cases/etage.html'), ('04', 'Fremvisning', 'Book selv en ledig tid', '/media/px/9565782-700.webp', '#book')]
 PLOTS = [('A1', 820, 'solgt', '1/1/2/2'), ('A2', 760, 'res', '1/2/2/3'), ('A3', 905, 'fri', '1/3/2/4'), ('A4', 880, 'fri', '1/4/2/5'),
          ('B1', 740, 'fri', '2/1/3/2'), ('B2', 790, 'solgt', '2/2/3/3'), ('B3', 1010, 'fri', '2/3/3/5'),
