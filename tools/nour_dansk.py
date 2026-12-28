@@ -42,7 +42,7 @@ def lyd_(t):
 # runde 3: staves lidt om, så stemmen rammer ordet; teksten på siden ændres ikke
 OM = {'laer-ishaq-yaqub-q-1': ['Toh', 'To, to', 'Tåo'], 'quiz-0-8-2': ['En moskee', 'En moské, en moské'], 'spil-vend': ['Vend toh kort og find dem, der hører sammen', 'Vend 2 kort, og find dem, der hører sammen'], 'quiz-1-13-q': ['Hvad hedder det måltid, man spiser, før fasten begynder om morgenen?', 'Hvad hedder måltidet, inden fasten begynder om morgenen?', 'Hvad hedder måltidet, før faasten begynder om morgenen?'],
  'quiz-1-9-q': ['Hvad hedder den fest, der kommer lige efter Ramadan?', 'Hvad hedder festen lige efter Ramadaan?', 'Hvad hedder festen, lige efter ramadanen?'], 'spil-snakke': ['Læs nu spørgsmålet højt, og snak om det, før I ser svaret', 'Læs spørgsmålet højt og snak lidt om det, før I ser svaret', 'Læs spørgsmålet højt, snak om det, og se så svaret'], 'godt-3': ['Prøv at dele noget, du er glad for, med en anden', 'Deel noget, du er glad for, med en anden', 'Del noget du er glad for med en anden'], 'godt-11': ['Prøv at samle et stykke skrald op, og smid det ud', 'Saml ét stykke skrald op og smid det ud', 'Saml et stykke skrald op. Og smid det ud']}
-ENS = {'quiz-1-14-q': .98, 'spil-bygord': .985, 'quiz-0-8-2': .85, 'godt-2': .98, 'godt-10': .985, 'godt-1': .98}
+ENS = {'godt-11': .965, 'quiz-1-14-q': .98, 'spil-bygord': .985, 'quiz-0-8-2': .85, 'godt-2': .98, 'godt-10': .985, 'godt-1': .98}
 for x in T:
     if time.time() - START > GR: break
     s = x['text']
@@ -67,5 +67,5 @@ for x in T:
     ok = bedst[0] == 1 or bedst[0] >= ENS.get(x['id'], 2) or (fr and bedst[0] >= .9)
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
-os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk4-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
-# runde 4
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk5-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+# runde 5
