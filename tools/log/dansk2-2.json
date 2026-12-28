@@ -1,0 +1,30 @@
+[
+{
+"id": "quiz-0-8-2",
+"tekst": "En moské",
+"hoert": "en måske",
+"r": 0.857,
+"ok": false
+},
+{
+"id": "godt-4",
+"tekst": "Sig tak til den, der har lavet maden.",
+"hoert": "sig tak til den der har lavet maden",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-vend",
+"tekst": "Vend to kort, og find dem, der hører sammen.",
+"hoert": "vend tog kort og find dem der hører sammen",
+"r": 0.984,
+"ok": false
+},
+{
+"id": "quiz-1-12-q",
+"tekst": "Hvilken engel kom med Koranen til Profeten Muhammad ﷺ?",
+"hoert": "hvilken engel kom med koranen til profeten mohammed salla alahu af leihiva sallam",
+"r": 0.945,
+"ok": true
+}
+]
