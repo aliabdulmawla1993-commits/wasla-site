@@ -9,6 +9,9 @@
     alle('header.top a[href^="/"], footer a[href="/"]').forEach(function (a) { a.setAttribute('href', '/' + L + a.getAttribute('href')); }); }
   alle('[data-sp]').forEach(function (a) { if (a.dataset.sp === L) a.setAttribute('aria-current', 'true'); });
   rod.classList.remove('skift');
+  /* vælger man en pris, skriver leads.js den ind i beskeden. Vores egen linje fjernes først, så emnet ikke står dobbelt */
+  var emne = $('b').value;
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.plan a[href="#kontakt"]') && $('b').value === emne) $('b').value = ''; }, true);
 
   /* ---------- Kurt på bordet: laget lægges i samme perspektiv som kortet i billedet ---------- */
   var HJ = /*HJ*/[[281.8, 233.1], [814.2, 240.1], [796.4, 973.2], [278.3, 950.1]]/*HJ*/, KW = 640, KH = 880;
