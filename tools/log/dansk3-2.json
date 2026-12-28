@@ -1,0 +1,16 @@
+[
+{
+"id": "quiz-1-9-q",
+"tekst": "Hvad hedder festen lige efter Ramadan?",
+"hoert": "hvad hedder festen de efter ramadan",
+"r": 0.929,
+"ok": true
+},
+{
+"id": "spil-bygord",
+"tekst": "Sæt bogstaverne sammen til et ord. Begynd fra højre.",
+"hoert": "sæt bogstaverne sammen til et ord begynd fra højre",
+"r": 1,
+"ok": true
+}
+]
