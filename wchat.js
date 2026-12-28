@@ -44,17 +44,17 @@ da:'Hjemmeside: fra 9.495 kr. engang (op til 5 sider, mobilvenlig, op til 2 spro
 en:'Website: from DKK 9,495 one-off (up to 5 pages, mobile-friendly, up to 2 languages), hosting from DKK 245/mo. Or included in All-in-one at DKK 3,495/mo with booking and DKK 0 setup. The site and domain are yours once they are paid for.',
 ar:'موقع إلكتروني: من 9.495 كرونة مرة واحدة، والتشغيل من 245 كرونة/شهر. أو ضمن باقة الكل في واحد بـ 3.495 كرونة/شهر مع الحجز. الموقع والدومين ملككم بعد دفع ثمنهما.'},'skabeloner.html'],
 [/bogf|regnskab|moms|bilag|bank|bookkeep|account|vat|دفاتر|محاسب|ضريبة/i,{
-da:'Bogføring fra 2.395 kr./md. (opsætning 5.795 kr.). Du sender bilag på mail eller WhatsApp, banken kobles på jeres bogføringssystem (e-conomic, Dinero m.fl.), AI læser bilagene, og vi gennemgår selv hver post. Momsen er klar til godkendelse. Løn fra 445 kr./md. Vi er ikke revisorer.',
-en:'Bookkeeping from DKK 2,395/mo (setup DKK 5,795). Send receipts by email or WhatsApp; your bank connects to your bookkeeping system; AI reads receipts and we check every entry ourselves. Payroll from DKK 445/mo. We are not auditors.',
-ar:'مسك الدفاتر من 2.395 كرونة/شهر (الإعداد 5.795 كرونة). ترسلون الإيصالات عبر البريد أو واتساب، ونراجع كل قيد بأنفسنا. الرواتب من 445 كرونة/شهر.'},'alt.html#bogforing'],
+da:'Bogføring fra 2.395 kr./md. (opsætning 5.795 kr.). Du sender bilag på mail eller WhatsApp, banken kobles på jeres bogføringssystem (e-conomic, Dinero m.fl.), AI læser bilagene, og Ali gennemgår selv hver post. Momsen er klar til godkendelse. Løn fra 445 kr./md. Vi er ikke revisorer.',
+en:'Bookkeeping from DKK 2,395/mo (setup DKK 5,795). Send receipts by email or WhatsApp; your bank connects to your bookkeeping system; AI reads receipts and Ali checks every entry himself. Payroll from DKK 445/mo. We are not auditors.',
+ar:'مسك الدفاتر من 2.395 كرونة/شهر (الإعداد 5.795 كرونة). ترسلون الإيصالات عبر البريد أو واتساب، ويراجع علي كل قيد بنفسه. الرواتب من 445 كرونة/شهر.'},'alt.html#bogforing'],
 [/cvr|stift|start(e)? (en |et )?(virksomhed|firma|selskab)|start a (company|business)|opret(te)? (en |et )?(virksomhed|firma|selskab|cvr)|enkeltmand|تأسيس/i,{
 da:'Vi hjælper ikke med at oprette virksomhed lige nu. Du gør det selv på virk.dk med MitID. Når du er i gang, klarer vi gerne hjemmeside, Google-profil og sociale medier.',
 en:'We do not help with registering a company right now. You can do it yourself at virk.dk with MitID. Once you are up and running, we are happy to handle your website, Google profile and social media.',
 ar:'لا نقدّم حالياً المساعدة في تأسيس الشركات. يمكنك التسجيل بنفسك على virk.dk باستخدام MitID. وبعدها يسعدنا أن نتولى الموقع وملف جوجل ووسائل التواصل.'},'skabeloner.html'],
 [/google|anmeld|review|seo|kort|maps|جوجل|تقييم/i,{
-da:'Google og anmeldelser 1.795 kr./md. (pakken Synlig): vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
-en:'Google and reviews DKK 1,795/mo (the Visible package): we set up your Google profile, post twice a month, reply to all reviews within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
-ar:'جوجل والتقييمات 1.795 كرونة/شهر (باقة مرئي): نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
+da:'Google og anmeldelser 1.795 kr./md. (pakken Synlig): vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser, normalt inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
+en:'Google and reviews DKK 1,795/mo (the Visible package): we set up your Google profile, post twice a month, reply to all reviews, normally within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
+ar:'جوجل والتقييمات 1.795 كرونة/شهر (باقة مرئي): نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات، عادةً خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
 [/some|sociale|facebook|instagram|tiktok|opslag|video|foto|drone|social|فيديو|انستغرام|تيك/i,{
 da:'Vi overtager jeres sociale medier 100 % – Facebook, Instagram og TikTok. Ingen binding, 0 kr. i opstart:\n• Start 795 kr./md. – 3 opslag + 3 stories om ugen\n• Vækst 1.495 kr./md. – 5 opslag/uge, daglige stories, 2 reels/uge, svar på kommentarer\n• Fuld kontrol 2.495 kr./md. – dagligt opslag, 4 reels/uge, svar på beskeder, optagedag hvert kvartal og annoncer\nFørste opslag inden for 7 dage.',
 en:'We take over your social media 100% – Facebook, Instagram and TikTok. No commitment, DKK 0 setup:\n• Start DKK 795/mo – 3 posts + 3 stories a week\n• Growth DKK 1,495/mo – 5 posts/week, daily stories, 2 reels/week, replies to comments\n• Full control DKK 2,495/mo – daily posts, 4 reels/week, replies to messages, quarterly filming day and ads',
@@ -68,9 +68,9 @@ da:'Tryk og merch er på vej – vi leder efter den rigtige samarbejdspartner ti
 en:'Print and merch is coming soon – we are looking for the right production partner. It will include: business cards, gift cards, NFC review cards, signs, banners, roll-ups, menus, flyers, pens, mugs, plus 1 t-shirt and 1 hoodie with your logo. Sign up and we will contact you when we are ready.',
 ar:'الطباعة والمنتجات قريباً – نبحث عن شريك إنتاج مناسب. ستشمل: بطاقات عمل، بطاقات هدايا، بطاقات NFC، لافتات، قوائم طعام، أقلام، أكواب، وتيشيرت وهودي بشعاركم.'},'merch.html'],
 [/binding|opsig|ejer|own|cancel|عقد|إلغاء/i,{
-da:'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Hjemmeside, domæne, profiler, billeder og video er jeres, når de er betalt. Stopper I, beholder I det, I har betalt for.',
-en:'Monthly packages run 12 months, then 1 month notice. Website, domain, profiles, photos and video are yours once they are paid for. If you stop, you keep what you have paid for.',
-ar:'الباقات الشهرية لمدة 12 شهراً ثم إشعار شهر واحد. كل شيء ملككم بعد دفع ثمنه، وإذا توقفتم تحتفظون بما دفعتم ثمنه.'},null],
+da:'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Hjemmeside, domæne, profiler, billeder og video er jeres, når de er betalt. Stopper I efter bindingen, beholder I det, I har betalt for.',
+en:'Monthly packages run 12 months, then 1 month notice. Website, domain, profiles, photos and video are yours once they are paid for. If you stop after the contract term, you keep what you have paid for.',
+ar:'الباقات الشهرية لمدة 12 شهراً ثم إشعار شهر واحد. كل شيء ملككم بعد دفع ثمنه، وإذا توقفتم بعد مدة الالتزام تحتفظون بما دفعتم ثمنه.'},null],
 [/sprog|arab|kurd|engelsk|language|tyrk|لغة|عربي/i,{
 da:'Vi taler dansk, arabisk og engelsk. Priser og spørgsmål kan også læses på kurdisk og tyrkisk. Hjemmesider kan laves på flere sprog.',
 en:'We speak Danish, Arabic and English. You can also read prices and answers in Kurdish and Turkish. Websites can be multilingual.',

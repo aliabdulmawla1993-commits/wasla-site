@@ -7,7 +7,7 @@ ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": 
        "sameAs": ["https://www.instagram.com/wasla_danmark/", "https://www.facebook.com/1451032071432465"]}
 # (navn, beskrivelse, laveste pris, enhed) – samme priser som på forsiden
 SERVICES = [
- ('Hjemmeside', 'Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster og billeder.', 9495, None),
+ ('Hjemmeside', 'Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.', 9495, None),
  ('Drift af hjemmeside', 'Vi flytter, retter og passer jeres nuværende side.', 245, 'MON'),
  ('Synlig på Google', 'Google-profil sat op og passet, svar på anmeldelser og NFC-skilt.', 1795, 'MON'),
  ('Sociale medier', '3 opslag og 3 stories om ugen på Facebook, Instagram og TikTok.', 795, 'MON'),

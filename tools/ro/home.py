@@ -123,14 +123,14 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec dark" id="cases">
-<div class="wrap shead fade"><p class="kick">Cases</p><h2>Vores egen køreskole<br><em>og andre projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde og Alis egen køreskole. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
+<div class="wrap shead fade"><p class="kick">Cases</p><h2>Vores egen køreskole,<br><em>egne projekter og demoer.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde og Alis egen køreskole. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
 <div class="wrap cgrid">{caserows}</div>
 </section>
 
 <section class="sec" id="ydelser">
 <div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Engangskøb har ingen binding. Drift, sociale medier, AI-telefon og AI-assistent kan opsiges med 1 måned. Andre månedlige ydelser og månedspakkerne har 12 måneders binding.</p></div>
 <div class="wrap grid8">
-<div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster og billeder.</p><a href="skabeloner.html">Se eksempler →</a></div>
+<div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.</p><a href="skabeloner.html">Se eksempler →</a></div>
 <div class="sv fade"><span class="sn">Har I allerede en side?</span><b class="sp">drift fra 245 kr./md.</b><p>Langsom side, spam i formularen, ingen backup eller nyt domæne? Vi flytter, retter og passer jeres side. Også WordPress, Shopify og WooCommerce.</p><a href="#kontakt">Få den tjekket →</a></div>
 <div class="sv fade"><span class="sn">Google-profil</span><b class="sp">1.795 kr./md.</b><p>Profil, fotos og åbningstider. Vi svarer på anmeldelser og sender en rapport hver måned.</p></div>
 <div class="sv fade"><span class="sn">Sociale medier</span><b class="sp">fra 795 kr./md.</b><p>Faste opslag på Facebook, Instagram og TikTok. I godkender, før noget går ud.</p><a href="some.html">Læs mere →</a></div>
@@ -148,7 +148,7 @@ out = f'''<!doctype html>
 <svg class="wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 350 50, 500 20 S 760 -10, 990 20" pathLength="1"/></svg>
 <div class="st fade"><b>1</b><h3>Vi tager en snak</h3><p>Ring, skriv på WhatsApp, eller kom forbi i Lyngby. Vi kigger på jeres nuværende side og Google-profil sammen.</p></div>
 <div class="st fade"><b>2</b><h3>Vi bygger</h3><p>Du får et udkast på få dage. Vi retter, til du siger, at det er dig.</p></div>
-<div class="st fade"><b>3</b><h3>I er live</h3><p>Siden er på nettet, Google er sat op, og opslagene kører. Vi holder øje for dig.</p></div>
+<div class="st fade"><b>3</b><h3>I er live</h3><p>Når opsætningen er færdig, er siden på nettet, Google-profilen sat op og de første opslag planlagt. Vi holder øje for dig.</p></div>
 </div>
 </section>
 
@@ -157,7 +157,7 @@ out = f'''<!doctype html>
 <div class="wrap"><div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="md">Månedligt · 0 kr. i opstart</button><button role="tab" aria-selected="false" data-t="en">Engangspris</button></div></div>
 <div class="wrap plans pset on" data-t="md">
 <div class="plan fade"><h3>Synlig</h3><span class="mut">Bliv fundet på Google</span><div class="pr">1.795 kr.</div><span class="mut sm">pr. måned</span><ul><li>Google-profil sat op og passet</li><li>Svar på alle anmeldelser</li><li>NFC-skilt til anmeldelser</li></ul><a class="btn ghost" href="#kontakt">Vælg Synlig</a></div>
-<div class="plan hi fade"><span class="badge">Anbefalet</span><h3>Alt-i-én</h3><span class="mut">Ny side og synlighed i én pakke</span><div class="pr">3.495 kr.</div><span class="mut sm">pr. måned</span><ul><li>Ny hjemmeside med booking</li><li>Fotodag hos jer</li><li>1 opslag om ugen</li><li>Alt fra Synlig</li></ul><a class="btn" href="#kontakt">Vælg Alt-i-én</a></div>
+<div class="plan hi fade"><span class="badge">Anbefalet</span><h3>Alt-i-én</h3><span class="mut">Ny side og Google-profil i én pakke</span><div class="pr">3.495 kr.</div><span class="mut sm">pr. måned</span><ul><li>Ny hjemmeside med booking</li><li>Fotodag hos jer</li><li>1 opslag om ugen</li><li>Alt fra Synlig</li></ul><a class="btn" href="#kontakt">Vælg Alt-i-én</a></div>
 <div class="plan fade"><h3>Vækst</h3><span class="mut">Mere synlighed</span><div class="pr">6.995 kr.</div><span class="mut sm">pr. måned</span><ul><li>2 opslag om ugen</li><li>1 video om måneden</li><li>Lokale sider til Google</li></ul><a class="btn ghost" href="#kontakt">Vælg Vækst</a></div>
 <div class="plan fade"><h3>Komplet</h3><span class="mut">Vi klarer det hele</span><div class="pr">11.995 kr.</div><span class="mut sm">pr. måned</span><ul><li>Alt fra Vækst</li><li>Bogføring inkluderet</li><li>Én fast kontakt: Ali</li></ul><a class="btn ghost" href="#kontakt">Vælg Komplet</a></div>
 </div>
@@ -167,7 +167,7 @@ out = f'''<!doctype html>
 <div class="plan fade"><h3>Kun hjemmeside</h3><span class="mut">Engangskøb uden binding</span><div class="pr">fra 9.495 kr.</div><span class="mut sm">engang · drift fra 245 kr./md.</span><ul><li>Op til 5 sider og 2 sprog</li><li>Booking, bestilling eller webshop</li><li>Mobilvenlig, og I ejer den</li></ul><a class="btn ghost" href="#kontakt">Vælg</a></div>
 <div class="plan fade"><h3>Sociale medier</h3><span class="mut">1 måneds opsigelse</span><div class="pr">fra 795 kr./md.</div><span class="mut sm">pr. måned</span><ul><li>3 opslag og 3 stories om ugen</li><li>I godkender alt</li><li>Annoncer som tilvalg</li></ul><a class="btn ghost" href="some.html">Læs mere</a></div>
 </div>
-<div class="wrap own fade"><div><b>Det er jeres, når det er betalt.</b><span>Hjemmeside, domæne, profiler, billeder og video. Stopper I, beholder I det, I har betalt for. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Løbende ydelser som drift, sociale medier og AI-telefon kan opsiges med 1 måned.</span></div></div>
+<div class="wrap own fade"><div><b>Det er jeres, når det er betalt.</b><span>Hjemmeside, domæne, profiler, billeder og video. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Stopper I efter bindingen, beholder I det, I har betalt for. Løbende ydelser som drift, sociale medier og AI-telefon kan opsiges med 1 måned.</span></div></div>
 </section>
 
 <section class="sec" id="tjek">
@@ -185,7 +185,7 @@ out = f'''<!doctype html>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
 <div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
-<div><b class="cnt">14</b><span>dage til en færdig side, når vi har tekster og billeder</span></div>
+<div><b class="cnt">14</b><span>dage til en færdig side, når vi har tekster, billeder og godkendelser</span></div>
 <div><b class="cnt">3</b><span>sprog: dansk, engelsk og arabisk</span></div>
 </div>
 </div>

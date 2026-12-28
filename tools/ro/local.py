@@ -66,7 +66,7 @@ P += [
   ['parfume', 'ur', 'mobler', 'julelatte'],
   [('Kan siden være på engelsk?', 'Ja. Dansk og engelsk er med i hjemmesiden fra 9.495 kr. Ali taler også arabisk.'),
    ('Kan vi sælge varer på siden?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden.'),
-   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.')]),
+   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.')]),
  city('bagsvaerd', 'Bagsværd', 'Bagsværd', 'Flere kunder til virksomheder i <em>Bagsværd.</em>',
   'De fleste kunder i Bagsværd bor tæt på. De søger "nær mig", ringer og kommer forbi. Det handler om at være den, de finder først.',
   [('Ring-knappen øverst', 'På mobilen er den vigtigste knap "Ring" eller "Bestil". Vi lægger den, hvor tommelfingeren er.'),
@@ -102,7 +102,7 @@ P += [
   ['gourmet', 'sodavand', 'hifi', 'mode'],
   [('Kan vi få en webshop?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden fra 9.495 kr.'),
    ('Hvad koster foto og video?', 'En AI-video koster fra 2.395 kr., en video filmet hos jer fra 3.995 kr. og en fotodag fra 4.695 kr. ekskl. moms.'),
-   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.')]),
+   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.')]),
 ]
 
 def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra='', pris0=''):
@@ -217,8 +217,8 @@ CSS = '''<style>
 </style>'''
 
 EXTRA_FAQ = [
- ('Ejer vi selv hjemmesiden?', 'Ja, når den er betalt. Det samme gælder domæne, profiler og billeder. Stopper I, beholder I det, I har betalt for.'),
- ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.'),
+ ('Ejer vi selv hjemmesiden?', 'Ja, når den er betalt. Det samme gælder domæne, profiler og billeder. Stopper I efter bindingen, beholder I det, I har betalt for.'),
+ ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.'),
  ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.'),
  ('Er priserne med moms?', 'Nej. Alle priser på wasla.dk er ekskl. moms.'),
  ('Hvad hvis vi allerede har en hjemmeside?', 'Så kigger vi på den sammen. Vi kan rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
