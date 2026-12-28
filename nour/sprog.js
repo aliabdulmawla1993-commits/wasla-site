@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='18';
+var V='19';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -40,10 +40,10 @@ var W={/* ord i kildehenvisninger */
  fa:{'Koranen':'قرآن','sura':'سوره','og':'و','Hulen Hira':'غار حرا','vers':'آیه'},
  ku:{'Koranen':'Quran','sura':'sûreya','og':'û','Hulen Hira':'Şikefta Hira','vers':'ayet'}}[L]||{};
 /* navne på samlinger og suraer med arabiske bogstaver */
-var NV=window.NOUR_RTL[L]?{'Bukhari':L==='ar'?'البخاري':'بخاری','Muslim':'مسلم','Tirmidhi':L==='ar'?'الترمذي':'ترمذی','Abu Dawud':L==='ar'?'أبو داود':L==='ur'?'ابو داؤد':'ابو داود','Zamzam':'زمزم','Sira':L==='ar'?'السيرة':'سیرت','Ibn Ishaq':L==='ar'?'ابن إسحاق':'ابن اسحاق',
+var NV=window.NOUR_RTL[L]?{'Bukhari':L==='ar'?'البخاري':'بخاری','Muslim':'مسلم','Tirmidhi':L==='ar'?'الترمذي':'ترمذی','Abu Dawud':L==='ar'?'أبو داود':L==='ur'?'ابو داؤد':'ابو داود','Zamzam':'زمزم','Sira':L==='ar'?'السيرة':'سیرت','Tafsir':L==='ar'?'التفسير':'تفسیر','Ibn Kathir':L==='ar'?'ابن كثير':'ابن کثیر','Ibn Ishaq':L==='ar'?'ابن إسحاق':'ابن اسحاق',
  'Luqman':L==='ar'?'لقمان':'لقمان','Yusuf':'يوسف','al-Anbiya':'الأنبياء','as-Saffat':'الصافات','al-Fil':'الفيل','al-Kahf':'الكهف','hasan':'حسن'}:{};
 function words(s){s=s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilsenen|Naboen|Samtykke/g,function(m){return W[m]||m});
- if(window.NOUR_RTL[L])s=s.replace(/Abu Dawud|Ibn Ishaq|al-Anbiya|as-Saffat|al-Kahf|al-Fil|Bukhari|Muslim|Tirmidhi|Zamzam|Sira|Luqman|Yusuf|hasan/g,function(m){return NV[m]||m}).replace(/,/g,'،');
+ if(window.NOUR_RTL[L])s=s.replace(/Abu Dawud|Ibn Kathir|Tafsir|Ibn Ishaq|al-Anbiya|as-Saffat|al-Kahf|al-Fil|Bukhari|Muslim|Tirmidhi|Zamzam|Sira|Luqman|Yusuf|hasan/g,function(m){return NV[m]||m}).replace(/,/g,'،');
  return s}
 var X=function(d){var t=DICT.get(K(d));return t||d};
 /* skabeloner med tal og navne */
@@ -125,7 +125,7 @@ try{HAD.forEach(function(h){D(h,'q');D(h,'l')})}catch(e){}
 try{QZ.forEach(function(lv){lv.forEach(function(x){D(x,'q');A(x.o);D(x,'e')})})}catch(e){}
 try{WORDS.forEach(function(g){var t=tr(g[0]);if(t)g[0]=t;(g[2]||[]).forEach(function(w){D(w,2)})})}catch(e){}
 try{VOWEL_INFO.forEach(function(v){D(v,'d')})}catch(e){}
-import('/nour/laer.js?v=7').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
+import('/nour/laer.js?v=8').then(function(m){Object.keys(m.L).forEach(function(k){var x=m.L[k];D(x,'h');D(x,'q');A(x.v);D(x,'f');if(x.o)D(x.o,2)})}).catch(function(){});
 
 /* oplæsning: på andre sprog end dansk bruges telefonens stemme på sproget. Findes den ikke, bruges den danske indtaling. */
 var BCP=LANGS.filter(function(x){return x[0]===L})[0][2];

@@ -10,7 +10,7 @@ salih:{h:'En helt særlig kamel og et løfte, der blev brudt!',q:'Hvilket tegn f
 'ibrahim-ild':{h:'Et kæmpe bål! Hvordan klarede Ibrahim (AS) sig?',q:'Hvordan blev ilden for Ibrahim (AS)?',v:['Kølig og fredfyldt','Endnu varmere','Helt sort'],f:'Ja! Allah gjorde ilden kølig, og Ibrahim (AS) gik tryg ud.',o:['نَار','nar','ild']},
 lut:{h:'Hvem var de fine gæster, der kom til Lut (AS)?',q:'Hvem var gæsterne i virkeligheden?',v:['Engle','Købmænd','Hans brødre'],f:'Ja! Det var engle, men det vidste Lut (AS) ikke i starten.',o:['لَيْل','layl','nat']},
 ismail:{h:'Hvordan sprang der vand op midt i ørkenen?',q:'Hvad hedder kilden, der sprang frem?',v:['Zamzam','Safa','Marwa'],f:'Ja! Og Zamzam findes stadig i dag.',o:['مَاء','ma','vand']},
-'ishaq-yaqub':{h:'Hvilken nyhed fik Sarah til at le?',q:'Hvor mange sønner fik Yaqub (AS)?',v:['Tolv','To','Syv'],f:'Ja! Tolv sønner, og en af dem var Yusuf (AS).',o:['اِبْن','ibn','søn']},
+'ishaq-yaqub':{h:'Hvilken god nyhed fik Sarah?',q:'Hvor mange sønner fik Yaqub (AS)?',v:['Tolv','To','Syv'],f:'Ja! Tolv sønner, og en af dem var Yusuf (AS).',o:['اِبْن','ibn','søn']},
 yusuf:{h:'Elleve stjerner, solen og månen. Hvad betød drømmen?',q:'Hvor mange stjerner så Yusuf (AS) i drømmen?',v:['Elleve','Tre','Hundrede'],f:'Ja! Elleve stjerner, solen og månen.',o:['شَمْس','shams','sol']},
 ayyub:{h:'Han mistede næsten alt. Men ikke håbet!',q:'Hvad skete der, da Ayyub (AS) stampede med foden?',v:['Der kom en kilde','Det blev nat','Et træ væltede'],f:'Ja! Køligt vand sprang frem, og Ayyub (AS) blev rask.',o:['صَبْر','sabr','tålmodighed']},
 shuayb:{h:'Hvem snød med vægten på markedet?',q:'Hvad bad Shu\'ayb (AS) købmændene om?',v:['At give fuld vægt','At lukke butikken','At råbe højere'],f:'Ja! Man skal være ærlig, også når ingen ser det.',o:['مِيزَان','mizan','vægt']},
@@ -59,7 +59,7 @@ export const SNAK={
 "zakariya":[["Hvad bad Zakariya (AS) Allah om?","Et godt barn."],["Hvilket tegn fik Zakariya (AS)?","Han kunne ikke tale i tre dage."]],
 "isa":[["Hvad sagde baby Isa (AS) fra vuggen?","At han var Allahs tjener, og at Allah havde gjort ham til profet."],["Hvem hjalp Maryam, da hun var alene?","Allah. Han gav hende dadler og vand."]],
 "muhammad":[["Hvad betyder al-Amin?","Den pålidelige."],["Hvem rejste med Profeten ﷺ til Madinah?","Hans ven Abu Bakr."]],
-"hulen":[["Hvorfor flygtede de unge?","Kongen ville tvinge dem til at tilbede andre end Allah."],["Hvem lå ved indgangen til hulen?","Deres hund."]],
+"hulen":[["Hvorfor flygtede de unge?","Folket i byen ville tvinge dem til at tilbede andre end Allah."],["Hvem lå ved indgangen til hulen?","Deres hund."]],
 "luqman":[["Hvem skal vi være gode mod, siger Allah i Koranen?","Vores mor og far."],["Hvor små ting kan Allah se?","Selv et lille sennepsfrø i en klippe."]],
 "elefanten":[["Hvad ville kong Abraha?","Han ville ødelægge Kaaba."],["Hvem beskyttede Kaaba?","Allah."]]
 };
