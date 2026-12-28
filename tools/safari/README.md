@@ -12,3 +12,5 @@ Første gang (Ubuntu): `apt-get install -y --no-install-recommends webkit2gtk-dr
 Set 28.12.2026: 174 sider uden fejl (portal.html henter et bibliotek ude fra, som ikke kan hentes i skyen).
 
 Fejlen, der startede det: en knap med slør (`backdrop-filter`), som er tom i HTML og får sin tekst fra kode, bliver ved med at være tom i Safari, til noget tegner den om. Skriv derfor altid den danske tekst direkte i HTML.
+
+To fejl, som prøven ikke fanger, men som var der 28.12.2026: et billedfelt med `aspect-ratio` i et gitter med `align-items:stretch` blev 0 px højt eller for stort i Safari (Salon Klip, Kant Studio, Hede og Nordhavn Biler). Sæt `align-self:start` på feltet. Mål derfor også billedernes størrelse i både Safari og Chrome, når en hero laves om. Sidste punktum efter `<em>` i en h1 holdes på linjen af fx.js, og `.kw` har luft til haler på g, j og p.

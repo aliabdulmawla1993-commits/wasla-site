@@ -85,7 +85,7 @@ t(id='gourmet', name='Markhuset', kind='Gårdbutik og delikatesser', town='Stevn
   note='Min far startede med fem bistader. Jeg har overtaget gården, og honningen smager stadig af det, der blomstrer her.', owner='Birgitte, gårdejer',
   hours=[('Fre–søn', '10–16'), ('Resten', 'Webshop')], open=[10, 16], fee=49, freeFrom=400)
 
-t(id='sodavand', name='Brus', kind='Lokalt bryggeri', town='Svendborg', addr='Havnepladsen 3, 5700 Svendborg', phone='62 21 03 03', ac='#2f6b6b',
+t(id='sodavand', name='Smedjebrus', kind='Lokalt bryggeri', town='Svendborg', addr='Havnepladsen 3, 5700 Svendborg', phone='62 21 03 03', ac='#2f6b6b',
   mode='shop', cta='Køb en kasse', h1='Sodavand brygget på frugt og ikke på farvestof.', lead='Fire smage, rigtig frugt og en tredjedel af sukkeret. Køb en kasse på 24 og få den leveret med fragtmand.',
   photos=[8792418, 3651044, 18223320], cap='Vi brygger 2.000 flasker om ugen i den gamle smedje på havnen.',
   facts=[('Rigtig frugt', 'Ingen farvestoffer'), ('33 cl glas', 'Pant 1 kr.'), ('Til erhverv', 'Caféer og butikker')],

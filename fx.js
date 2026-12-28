@@ -9,7 +9,8 @@ if(h&&!still){
   (function split(el){$$('*',el).length;Array.prototype.slice.call(el.childNodes).forEach(function(n){
     if(n.nodeType===3){var f=d.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){
       if(!t)return;if(/^\s+$/.test(t)){f.appendChild(d.createTextNode(t));return}
-      var o=d.createElement('span');o.className='kw';var i=d.createElement('span');i.textContent=t;o.appendChild(i);f.appendChild(o)});n.parentNode.replaceChild(f,n)}
+      var o=d.createElement('span');o.className='kw';var i=d.createElement('span');i.textContent=t;
+      /* sidste punktum må ikke falde alene ned på en ny linje */if(!n.nextSibling&&n.previousSibling&&/^[.,!?:;]$/.test(n.textContent))o.style.cssText='width:0;overflow:visible';o.appendChild(i);f.appendChild(o)});n.parentNode.replaceChild(f,n)}
     else if(n.nodeType===1)split(n)})})(h);
   h.classList.add('js-k');
   $$('.kw>span',h).forEach(function(s,i){s.style.transitionDelay=(i*22)+'ms'});

@@ -143,7 +143,7 @@ a=('smage','Smagene','Fire smage, og hvad der er i dem.','Vand, frugt, lidt sukk
  'Rabarberne kommer fra en mark på Tåsinge. Syrlig, lyserød og aldrig farvet.',
  'Vi plukker blomsterne i to uger i juni. Når de er brugt, er de brugt.',
  'Seks af hver, så familien kan blive enige om, hvilken der er bedst. Det bliver de ikke.']),
-b=('til-erhverv','Til caféer og butikker','Sæt Brus på hylden.','Vi leverer til caféer, kantiner og gårdbutikker i hele landet. Små ordrer er fine, og I får svar af os og ikke af et callcenter.','Sådan kommer I i gang',[
+b=('til-erhverv','Til caféer og butikker','Sæt Smedjebrus på hylden.','Vi leverer til caféer, kantiner og gårdbutikker i hele landet. Små ordrer er fine, og I får svar af os og ikke af et callcenter.','Sådan kommer I i gang',[
  ('Få fire flasker','Vi sender en prøve af hver smag. Det koster ikke noget.'),
  ('Bestil fra to kasser','Skriv eller ring. Vi sender med fragtmand tirsdag og torsdag.'),
  ('Få et skilt','Vi har kridttavler og bordkort, hvis I vil have dem.')],
