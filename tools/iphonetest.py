@@ -28,27 +28,54 @@ def til(s,n=60):
         except Exception as e:x=e
         time.sleep(.5)
     print('kom ikke:',s,flush=True);return False
+KAL=None
+def vindue():
+    b=sh('osascript','-e','tell application "Simulator" to activate','-e','delay 1','-e','tell application "System Events" to tell process "Simulator" to get {position, size} of window 1')
+    try:return [int(t) for t in b.replace(' ','').split(',')]
+    except Exception:print('   vindue',b[:200]);return None
+def mus(X,Y):return sh('osascript','-e',f'tell application "System Events" to tell process "Simulator" to click at {{{int(X)}, {int(Y)}}}')[-60:]
+def haendelser(n=0):
+    try:return json.loads(js('return JSON.stringify(window.TRYK||[])'))[n:]
+    except Exception:return []
+def vent(virker,sek):
+    t=time.time()
+    while time.time()-t<sek:
+        try:
+            if js('return !!('+virker+')'):return round(time.time()-t,1)
+        except Exception:pass
+        time.sleep(1)
+    return None
+def kalibrer():
+    # et rigtigt museklik i simulatorens vindue er en rigtig finger på telefonen. Find ud af, hvor siden ligger i vinduet
+    global KAL;v=vindue()
+    if not v:return
+    x,y,w,h=v
+    for fx,fy in ((.5,.155),(.45,.17),(.5,.155)):
+        n=len(haendelser());X,Y=x+w*fx,y+h*fy;mus(X,Y);t=time.time()
+        while time.time()-t<20:
+            e=[q for q in haendelser(n) if q[0]=='pointerdown']
+            if e:KAL=(X-e[0][2],Y-e[0][3]);print('   kalibreret',KAL,'efter',round(time.time()-t,1),'s',e[0],flush=True);return
+            time.sleep(1)
+    print('   ingen kalibrering',v,flush=True)
 def klik(sel,virker=None):
-    js(f"document.querySelector({json.dumps(sel)}).scrollIntoView({{block:'center'}});window.TRYK=window.TRYK||[];if(!window.TRL){{window.TRL=1;['pointerdown','click','touchend'].forEach(h=>document.addEventListener(h,e=>TRYK.push(h+':'+(e.target.className||e.target.tagName)+':'+e.isTrusted),true));addEventListener('error',e=>TRYK.push('FEJL '+e.message))}}");time.sleep(.8)
+    js(f"document.querySelector({json.dumps(sel)}).scrollIntoView({{block:'center'}});window.TRYK=window.TRYK||[];if(!window.TRL){{window.TRL=1;['pointerdown','click','touchend','pointercancel'].forEach(h=>document.addEventListener(h,e=>TRYK.push([h,e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),e.isTrusted]),true));addEventListener('error',e=>TRYK.push(['FEJL '+e.message]))}}");time.sleep(2)
     r=json.loads(js(f"const b=document.querySelector({json.dumps(sel)}).getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,e=document.elementFromPoint(x,y);return JSON.stringify([x,y,e&&(e.className||e.tagName),innerWidth,innerHeight,scrollY])"))
     def finger():
         wd('POST',P+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(r[0]),'y':round(r[1])},{'type':'pointerDown','button':0},{'type':'pause','duration':80},{'type':'pointerUp','button':0}]}]})
     def element():
         e=list(wd('POST',P+'/element',{'using':'css selector','value':sel}).values())[0];wd('POST',P+f'/element/{e}/click',{})
-    for n,f in (('element',element),('finger',finger),('element igen',element)):
+    def musen():
+        if not KAL:kalibrer()
+        if KAL:vindue();mus(KAL[0]+r[0],KAL[1]+r[1])
+    # vent længe efter hvert tryk: maskinen er langsom, og et nyt tryk for tidligt aflyser det første
+    for n,f in (('element',element),('mus',musen),('mus igen',musen),('finger',finger)):
+        q=len(haendelser())
         try:f()
         except Exception as e:print('   tryk',n,str(e)[:200])
-        time.sleep(1.2)
-        if not virker or js('return !!('+virker+')'):print('   tryk virkede:',n,r,flush=True);return
-        print('   tryk virkede ikke:',n,r,js('return JSON.stringify(window.TRYK)')[-300:],flush=True)
-        if n=='element':bort()
-def bort():
-    # Safari viser et tip første gang ("View Bookmarks, Share Menu"), som sluger alle tryk. Klik det væk i simulatorens vindue
-    b=sh('osascript','-e','tell application "Simulator" to activate','-e','delay 1','-e','tell application "System Events" to tell process "Simulator" to get {position, size} of window 1');print('   vindue',b)
-    try:x,y,w,h=[int(t) for t in b.replace(' ','').split(',')]
-    except Exception:return
-    for fx,fy in ((.87,.72),(.5,.30),(.88,.70),(.5,.12)):
-        print('   klik',fx,fy,sh('osascript','-e',f'tell application "System Events" to tell process "Simulator" to click at {{{int(x+w*fx)}, {int(y+h*fy)}}}')[-90:]);time.sleep(1.2)
+        t=vent(virker or 'true',30)
+        if t is not None:print('   tryk virkede:',n,'efter',t,'s',r,haendelser(q)[-4:],flush=True);return True
+        print('   tryk virkede ikke:',n,r,haendelser(q)[-6:],flush=True)
+    return False
 def skaerm(n):
     sh('xcrun','simctl','io',U,'screenshot','--type=jpeg',n+'.jpg');sh('sips','-Z','640','-s','formatOptions','45',n+'.jpg','--out','lille.jpg')
     try:b=base64.b64encode(open('lille.jpg','rb').read()).decode()
@@ -67,7 +94,9 @@ def kort(L):
 def proev(navn,port,maade):
     print(f'\n===== {navn} · {maade} =====',flush=True)
     wd('POST',P+'/url',{'url':f'http://localhost:{port}/nour/?sprog=da#historier'});time.sleep(4);til("typeof AUD!=='undefined'&&document.querySelector('#stories .sfilm')&&Object.keys(HUM).length>100")
-    js(LOG);klik('#stories .sfilm[data-i="2"]',"document.querySelector('#film')");time.sleep(2);skaerm(f'{navn}-1-titel');til("window.NF&&NF.k>=0&&!AUD.paused&&AUD.currentTime>1",40);time.sleep(3);print('kører  ',js(ST),flush=True);skaerm(f'{navn}-2-film')
+    js(LOG)
+    if not klik('#stories .sfilm[data-i="2"]',"document.querySelector('#film')"):skaerm(f'{navn}-0-intet-tryk');print('RESULTAT',navn,maade,'| filmen startede ikke',flush=True);return
+    time.sleep(2);skaerm(f'{navn}-1-titel');til("window.NF&&NF.k>=0&&!AUD.paused&&AUD.currentTime>1",40);time.sleep(3);print('kører  ',js(ST),flush=True);skaerm(f'{navn}-2-film')
     a=js('return NF.k')
     if maade=='laas':print('lås:',tast('l','command down') or 'ok');time.sleep(3);skaerm(f'{navn}-3-laast')
     else:print('anden app:',sh('xcrun','simctl','launch',U,'com.apple.Preferences'));time.sleep(3);skaerm(f'{navn}-3-anden-app')
