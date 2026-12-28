@@ -1,0 +1,128 @@
+[
+{
+"id": "laer-muhammad-q-1",
+"tekst": "Løb!",
+"hoert": "løb",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-farao-q-1",
+"tekst": "Et træ",
+"hoert": "et træ",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-13-2",
+"tekst": "En fugl",
+"hoert": "en fugl",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-elefanten-q-2",
+"tekst": "Børnene",
+"hoert": "børnene",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-hav-q-2",
+"tekst": "Sin hånd",
+"hoert": "sin hånd",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-kurv-q-1",
+"tekst": "En soldat",
+"hoert": "en soldat",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-luqman-q-1",
+"tekst": "Meget højt",
+"hoert": "meget højt",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-13-1",
+"tekst": "Den nye måne",
+"hoert": "den nye måne",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-tre-q-1",
+"tekst": "Han var konge",
+"hoert": "han var konge",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-shuayb-q-2",
+"tekst": "At råbe højere",
+"hoert": "at råbe højere",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-tre-q-0",
+"tekst": "Han var sandfærdig",
+"hoert": "han var sandfærdig",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-12-q",
+"tekst": "Hvilken hånd spiser vi med?",
+"hoert": "virkenhånd spiser vi med",
+"r": 0.93,
+"ok": false
+},
+{
+"id": "quiz-0-7-q",
+"tekst": "Hvem har skabt himlen og jorden?",
+"hoert": "hvem har skabt himlen og jorden",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-6-e",
+"tekst": "\"InshaAllah\" betyder \"hvis Allah vil\".",
+"hoert": "insha alå betyder hvis alla vil",
+"r": 0.909,
+"ok": true
+},
+{
+"id": "quiz-1-11-q",
+"tekst": "I hvilken by blev Profeten Muhammad ﷺ født?",
+"hoert": "i hvilken by blev profeten mohammed salla alahu a laihi var salamfødt",
+"r": 0.906,
+"ok": true
+},
+{
+"id": "quiz-1-2-q",
+"tekst": "Hvor mange bogstaver har det arabiske alfabet?",
+"hoert": "hvor mange bogstaver har det arabiske alfabet",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-13-q",
+"tekst": "Hvad hedder måltidet, før fasten begynder om morgenen?",
+"hoert": "hvad hedder måltidet for fasen begynder om morgenen",
+"r": 0.966,
+"ok": false
+},
+{
+"id": "quiz-1-1-q",
+"tekst": "Hvad sagde Allah til ilden, da Ibrahim (AS) blev kastet i den?",
+"hoert": "hvad sagde alla til ilden da ibrahim allaihisalam blev kastet i den",
+"r": 0.938,
+"ok": true
+}
+]
