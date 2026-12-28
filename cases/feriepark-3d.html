@@ -80,7 +80,7 @@ form.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .vid video{width:100%;border-radius:14px;margin-top:12px;display:block;background:#000}
 @media(max-width:860px){#start{bottom:66px}#start button{min-height:44px;padding:0 15px;font-size:15px}#mini{width:104px;height:104px;top:8px;right:8px}#film b{font-size:17px}#doer{bottom:64px;left:auto;right:8px;transform:none}#joy{bottom:12px}.ude .tools #ind,.ude .tools #ud{display:none}.ude .tools{left:auto;max-width:calc(100% - 150px)}}
 details{border-bottom:1.5px solid var(--line)}summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--link)}[open]>summary::after{content:"−"}details>:not(summary){margin-bottom:14px}.kv{display:grid;gap:4px;font-weight:600;font-size:15px}
-.gang .tools{right:76px}.fuld{overflow:hidden}.fuld header,.fuld #side{display:none}.fuld main{grid-template-columns:minmax(0,1fr)}.fuld #stage{height:100vh;height:100dvh;min-height:0}
+.gang .tools{right:76px}.uden3d :is(#start,[data-gaaud],[data-inn],[data-ind],[data-bad],[data-film],[data-near]){display:none!important}.fuld{overflow:hidden}.fuld header,.fuld #side{display:none}.fuld main{grid-template-columns:minmax(0,1fr)}.fuld #stage{height:100vh;height:100dvh;min-height:0}
 #styrkort{position:absolute;left:12px;top:12px;display:flex;gap:8px;max-width:calc(100% - 170px);flex-wrap:wrap}#maal{width:210px;min-height:46px;border:0;border-radius:99px;background:#fff;color:#11173a;font-weight:600;padding:0 14px;box-shadow:0 2px 10px #0003}#hop{min-height:46px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#11173a;font-weight:600;box-shadow:0 2px 10px #0003}
 .gang #banner{max-width:none;left:12px;right:auto;transform:none;margin:0;top:66px;padding:7px 14px;font-size:15px}
 #tip{position:absolute;left:50%;top:112px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 40px));background:#0a1030e0;color:#fff;padding:14px 20px;border-radius:16px;font-weight:600;text-align:center;pointer-events:none}.film #styrkort,.film #tip,#stage:not(.gang) #tip{display:none!important}
@@ -843,7 +843,7 @@ async function start3D() {
   skilte(); { const l = [sky, tot, blom]; l.forEach((o) => { o.visible = true; }); R.compile(S, cam); l.forEach((o) => { o.visible = false; }); } $('#fejl').hidden = true; R.shadowMap.needsUpdate = true; map.sync(); size(); if (!calm) { const h = HOME(); Object.assign(v, h, { d: 860, az: h.az - .9, pol: .5 }); fly(h, 2600); } requestAnimationFrame(loop);
 }
 
-function boot(d) { if (d && d.b && HUTS[d.hut - 1]) st = { ...st, ...d }; else fraLink(); draw(); start3D().then(() => { $('#stage').classList.add('klar'); window.__klar = map; }).catch((e) => { console.error(e); $('#fejl').hidden = false; $('#fejl span').textContent = t('3D-kortet kan ikke vises på denne enhed. Ruter, børnepriser og booking virker stadig.'); document.querySelector('.tools').hidden = true; }); }
+function boot(d) { if (d && d.b && HUTS[d.hut - 1]) st = { ...st, ...d }; else fraLink(); draw(); start3D().then(() => { $('#stage').classList.add('klar'); window.__klar = map; }).catch((e) => { console.error(e); $('#fejl').hidden = false; $('#fejl span').textContent = t('3D-kortet kan ikke vises på denne enhed. Ruter, børnepriser og booking virker stadig.'); document.querySelector('.tools').hidden = true; document.body.classList.add('uden3d'); }); }
 boot();
 }
 </script></body></html>
