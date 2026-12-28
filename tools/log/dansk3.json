@@ -1,0 +1,135 @@
+[
+{
+"id": "laer-zakariya-q-1",
+"tekst": "Guld",
+"hoert": "guld",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-isa-q-2",
+"tekst": "Blade",
+"hoert": "blade",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-3-0",
+"tekst": "En myre",
+"hoert": "en myre",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-zakariya-q-2",
+"tekst": "Et brev",
+"hoert": "et brev",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-farao-q-2",
+"tekst": "Et sværd",
+"hoert": "et sværd",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-12-0",
+"tekst": "Den højre",
+"hoert": "den højre",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-13-0",
+"tekst": "En regnbue",
+"hoert": "en regnbue",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-9-1",
+"tekst": "Vi vasker os",
+"hoert": "vi vasker os",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-11-2",
+"tekst": "Gode og blide",
+"hoert": "gode og blide",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-nuh-q-2",
+"tekst": "De gav ham mad",
+"hoert": "de gav ham mad",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ilyas-q-0",
+"tekst": "At sige sandheden",
+"hoert": "at sige sandheden",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-6",
+"tekst": "Læs en kort sura sammen.",
+"hoert": "læs en kort sura sammen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-1-q",
+"tekst": "Hvad byggede profeten Nuh (AS)?",
+"hoert": "hvad byggede profeten nu alai hi salam",
+"r": 0.896,
+"ok": true
+},
+{
+"id": "godt-4",
+"tekst": "Sig tak til den, der har lavet maden.",
+"hoert": "sige tak til den der har lavet maden",
+"r": 0.982,
+"ok": false
+},
+{
+"id": "quiz-1-14-q",
+"tekst": "Hvilken bøn beder man, før solen står op?",
+"hoert": "hvilken bønd bedr man før solen står op",
+"r": 0.969,
+"ok": false
+},
+{
+"id": "godt-2",
+"tekst": "Ring til en bedsteforælder eller en, I savner.",
+"hoert": "ring til en bedsteforældre eller en i savner",
+"r": 0.973,
+"ok": false
+},
+{
+"id": "spil-gerning",
+"tekst": "Tre små ting, I kan gøre i dag. Tryk, når de er gjort.",
+"hoert": "tre små ting i kan gøre i dag tryknår de er gjort",
+"r": 0.999,
+"ok": false
+},
+{
+"id": "spil-familie",
+"tekst": "Send telefonen rundt. Små og store får hver deres spørgsmål.",
+"hoert": "sandtelefonen rundt små og store får hver deres spørgsmål",
+"r": 0.98,
+"ok": false
+},
+{
+"id": "quiz-0-9-e",
+"tekst": "Vi vasker os på en særlig måde, hvis vi ikke allerede har gjort det. Det hedder wudu.",
+"hoert": "vi vasker os på en særlig måde hvis vi ikke allerede har gjort detdet hedder vodue",
+"r": 0.97,
+"ok": true
+}
+]
