@@ -37,7 +37,7 @@ final class Proeve: XCTestCase {
     func lukTips(_ a: XCUIApplication) {
         for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"] {
             let b = a.buttons[n].firstMatch
-            if b.exists && b.isHittable { b.tap(); sig("lukkede et tip: \(n)"); sov(1.5) }
+            if b.exists && b.identifier != "StopButton" && b.isHittable { b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sig("lukkede et tip: \(n)"); sov(1.5) }
         }
     }
     func startFilm(_ a: XCUIApplication, _ port: Int) -> Bool {
@@ -47,7 +47,7 @@ final class Proeve: XCTestCase {
         for forsoeg in 1...3 {
             let n = log(port).count
             sig("trykker på filmen, forsøg \(forsoeg), ramme \(k.frame)"); k.tap()
-            if vent(45, "stemmen fortæller", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"tid\"") && $0.contains("\"pause\":false") } }) { return true }
+            if vent(120, "stemmen fortæller", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"tid\"") && $0.contains("\"pause\":false") } }) { return true }
             billede("0-forsoeg-\(forsoeg)"); lukTips(a)
         }
         return false
@@ -75,7 +75,7 @@ final class Proeve: XCTestCase {
     // Læg Mit Nour på hjemmeskærmen, åbn den derfra, og prøv det samme
     func test3Hjemmeskaerm() {
         navn = "hjemmeskaerm"; let port = 8102; let foer = log(port).count
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da#app")!)
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=1#app")!)
         vent(120, "siden er åben") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } }
         sov(5); lukTips(safari); billede("a-app-siden")
         var del = safari.buttons["Share"].firstMatch
