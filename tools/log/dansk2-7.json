@@ -1,0 +1,23 @@
+[
+{
+"id": "quiz-0-12-q",
+"tekst": "Hvilken hånd spiser vi med?",
+"hoert": "hvilken hånd spiser vi med",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-11",
+"tekst": "Saml et stykke skrald op, og smid det ud.",
+"hoert": "samles stykke skrall op og smid det ud",
+"r": 0.964,
+"ok": false
+},
+{
+"id": "godt-1",
+"tekst": "Ryd op efter dig selv, uden at nogen beder om det.",
+"hoert": "ryd op efter dig selv uden at nogen bede om det",
+"r": 0.987,
+"ok": false
+}
+]
