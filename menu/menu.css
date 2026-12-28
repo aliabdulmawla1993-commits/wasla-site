@@ -76,7 +76,7 @@ bdi.kr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .plus{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--ac-tx);display:grid;place-items:center;font:600 18px/1 var(--bf);box-shadow:0 0 0 4px var(--bg);transition:transform .2s,background .2s}
 .plus svg{width:20px;height:20px}
 .plus:active{transform:scale(.9)}
-.tal .plus{inset-block-start:calc(min(100vw,560px)*.27 - 14px);inset-inline-end:calc(50% - 88px)}
+.tal .plus{inset-block-start:calc(min(100vw,560px)*.27 - 14px);inset-inline-end:max(calc(50% - 88px),-12px)}
 @media(min-width:440px){.tal .plus{inset-block-start:124px}}
 .raek{position:relative;display:flex;gap:14px;align-items:center;padding:15px 0;border-top:1px solid var(--lin)}
 .raek:first-of-type{border-top:0;padding-top:4px}
