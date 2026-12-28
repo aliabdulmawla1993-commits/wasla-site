@@ -23,23 +23,31 @@ T = [x for x in T if x['lang'] == 'da']; T.sort(key=lambda x: len(x['text'])); T
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 m = ChatterboxMultilingualTTS.from_local(snapshot_download('CoRal-project/roest-v3-chatterbox-500m'), device='cpu')
 _, pr, mo = oere.model(); log = []
+def lyd_(t):
+    # ens lydende stavemåder tæller som ens (træ/tre, ber/beder, bobble/boble); 'alle' for 'Allah' gør ikke
+    t = oere.ren(re.sub(r'300 ?0?9|300 9', 'tre hundrede og ni', t)); t = re.sub(r'\b(bedr|ber)\b', 'beder', t).replace('æ', 'e').replace(' ', '')
+    return re.sub(r'(.)\1', r'\1', t)
 for x in T:
     if time.time() - START > GR: break
     s = x['text']
     for a, b in SIG: s = s.replace(a, b)
     s = s.replace('"', '').replace(' – ', ', '); s = s[0].upper() + s[1:] + ('' if s[-1] in '.!?' else '.')
     fr = bool(FREMMED.search(x['text'])); bedst = (0, '', None)
-    for fro in range(6):
+    for fro in range(16):
         torch.manual_seed(fro + 1)
         try: w = m.generate(s, language_id='da', temperature=0.6, cfg_weight=0.5)[0].numpy()
         except (IndexError, RuntimeError) as e: print('sprunget', x['id'], type(e).__name__, flush=True); continue
         if len(w) / m.sr > 3 + .16 * len(s): continue
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(m.sr), '-ac', '1', '-i', '-', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,loudnorm=I=-19:TP=-2', '-ar', '24000', '-b:a', '48k', '/tmp/k.mp3'], input=w.astype(np.float32).tobytes(), check=True)
         with torch.no_grad(): h = pr.batch_decode(mo(pr(oere.hent('/tmp/k.mp3'), sampling_rate=16000, return_tensors='pt').input_values).logits.argmax(-1))[0]
-        r = 1 if oere.ren(h) in (oere.ren(s), oere.ren(x['text'])) else min(.999, max(difflib.SequenceMatcher(None, oere.ren(h).replace(' ', ''), oere.ren(q).replace(' ', '')).ratio() for q in (s, x['text'])))
+        r = 1 if lyd_(h) in (lyd_(s), lyd_(x['text'])) else min(.999, max(difflib.SequenceMatcher(None, lyd_(h), lyd_(q)).ratio() for q in (s, x['text'])))
+        if 'Allah' in x['text'] and re.search(r'\balle\b', h.lower()) and ' alle ' not in x['text']: r = min(r, .5)
+        if x['id'] == 'quiz-1-12-q' and 'engel' not in h.lower(): r = min(r, .5)
+        if x['id'] == 'quiz-1-9-q' and 'ramadan' not in h.lower(): r = min(r, .5)
+        if x['id'] == 'quiz-0-12-e' and 'bismil' not in h.lower(): r = min(r, .5)
         if r > bedst[0]: bedst = (r, h, open('/tmp/k.mp3', 'rb').read())
         if r == 1 or (fr and r >= .97): break
-    ok = bedst[0] == 1 or (fr and bedst[0] >= .88)
+    ok = bedst[0] == 1 or (fr and bedst[0] >= .9)
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
-os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk2-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
