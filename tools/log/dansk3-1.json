@@ -1,0 +1,16 @@
+[
+{
+"id": "quiz-0-8-2",
+"tekst": "En moské",
+"hoert": "en moske",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-1",
+"tekst": "Ryd op efter dig selv, uden at nogen beder om det.",
+"hoert": "rydd op efter dig selv uden at nogen bede om det",
+"r": 0.987,
+"ok": true
+}
+]
