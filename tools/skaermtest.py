@@ -49,3 +49,5 @@ with sync_playwright() as p:
         finally:K('op')
         print('vågen skærm:',g.evaluate('WL'));er=[x for x in er if not any(w in x.lower() for w in ('fetch','load failed','network'))];P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
+
+# kørt igen 28.12 på den endelige app-udgave
