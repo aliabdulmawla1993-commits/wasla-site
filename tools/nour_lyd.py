@@ -66,7 +66,7 @@ async def one(it):
         except Exception as e:
             print('retry', it['id'], repr(e)[:200], flush=True); await asyncio.sleep(1.5)
     print('SPRUNGET OVER', it['id'], flush=True)  # prøves igen ved næste kørsel
-SEM = asyncio.Semaphore(6)
+SEM = asyncio.Semaphore(2)
 SLUT = time.time() + 11 * 60  # stop i god tid, så det færdige altid bliver gemt
 async def lim(it):
     async with SEM:
