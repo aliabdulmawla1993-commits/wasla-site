@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=21"></script>
+<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=22"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -232,7 +232,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
 #film .fct svg{width:24px;height:24px;fill:currentColor}#film .fct .fpl{width:68px;height:68px;background:var(--gold);color:#2a1d00}#film .fpl svg{width:30px;height:30px}
 #film .fna{display:block;margin:10px auto 0;border:0;background:none;color:#dfe4f8;font:600 14px Nunito,sans-serif;padding:8px 12px;pointer-events:auto}#film .fna.fra{opacity:.65}
 #film .fti{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(rgba(8,12,34,.55),rgba(8,12,34,.55)),#0d1433 center/cover;transition:opacity .6s}
-#film .fti.ud{opacity:0;pointer-events:none}#film .fti h2{font-size:clamp(34px,8vw,60px);text-wrap:balance}#film .fti p{margin:0;color:#e4e8fb;font-size:17px;max-width:24em}
+#film .fti.ud{opacity:0;pointer-events:none}#film .fly{margin-top:6px;padding:9px 16px;border-radius:18px;background:rgba(8,12,34,.62);color:#ffe2a0;font:600 15px/1.35 Nunito,sans-serif;max-width:22em;text-wrap:balance}#film .fly[hidden]{display:none}.par .card p+p{margin-top:8px}#film .fti h2{font-size:clamp(34px,8vw,60px);text-wrap:balance}#film .fti p{margin:0;color:#e4e8fb;font-size:17px;max-width:24em}
 #film .fend{position:absolute;inset:0;z-index:3;display:grid;place-items:center;overflow:auto;background:rgba(8,12,34,.62);padding:80px 20px 120px}#film .fend[hidden]{display:none}
 #film .fe{max-width:560px;text-align:center}#film .fe h3{font-size:30px}#film .fe p{margin:8px 0;font-size:18px}#film .fe .fea{font-size:26px;margin-top:10px}#film .fe .fe2{font-size:14px;color:#dfe4f8}#film .feb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 12px}
 #film.slut .fgr,#film.slut .fbt{display:none}
@@ -247,7 +247,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
 #film .skip{border:0;background:none;color:#dfe4f8;font:600 15px Nunito,sans-serif;padding:10px;text-decoration:underline}
 #film .od h4{margin:0;font:600 18px Fredoka,sans-serif;color:#7fe3c4}#film .oa{border:0;background:none;color:#ffcf6b;font:700 clamp(76px,22vw,120px)/1.35 Amiri,serif;padding:0 20px}#film .ou{font:600 26px Fredoka,sans-serif}#film .om{font-size:21px;color:#e4e8fb}
 @media(orientation:landscape){#film.laer .fend{place-items:center end;padding-right:8vw;background:linear-gradient(90deg,transparent 25%,rgba(8,12,34,.86) 58%)}}
-@media(orientation:landscape) and (max-height:520px){#film .fcap{min-height:3em;font-size:18px}#film .fna{position:absolute;right:16px;bottom:14px;margin:0}#film .fct .fpl{width:52px;height:52px}#film .fct button{width:44px;height:44px}}
+@media(orientation:landscape) and (max-height:520px){#film .fti{gap:7px;padding:56px 24px 12px}#film .fti h2{font-size:32px}#film .fti .fly{margin-top:2px}#film .fcap{min-height:3em;font-size:18px}#film .fna{position:absolute;right:16px;bottom:14px;margin:0}#film .fct .fpl{width:52px;height:52px}#film .fct button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){#film .fcap p,#film .fst.pop{animation:none}}
 .lng{position:relative}.lngb{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);border-radius:999px;padding:8px 12px;font:600 14px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
 .lngm{position:absolute;top:calc(100% + 6px);inset-inline-end:0;background:#141c44;border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;min-width:150px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:60}
@@ -498,7 +498,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div class="sh"><div><span class="tag">Forældreguide</span><h2>Sådan bruger I Nour derhjemme</h2></div></div>
 <div class="par">
 <div class="card"><h3>🎬 Når I ser film</h3><p>Profeter, engle og ledsagere bliver aldrig vist som figurer. Andre mennesker i historierne vises uden ansigtstræk. Lygten Nour fortæller, stiller et spørgsmål og lærer barnet et arabisk ord til sidst. Der er ingen musik, kun naturlyde, og dem kan I slå fra.</p></div>
-<div class="card"><h3>🌙 Ved sengetid</h3><p>Læs én historie med dæmpet lys, og slut med duaen før søvn. Knappen "Læs højt" kan læse historien op for jer.</p></div>
+<div class="card"><h3>🌙 Ved sengetid</h3><p>Læs én historie med dæmpet lys, og slut med duaen før søvn. Knappen "Læs højt" kan læse historien op for jer.</p><p>Vil I kun lytte? Sluk skærmen, så fortsætter stemmen.</p></div>
 <div class="card"><h3>🍽️ Ved maden</h3><p>Øv "Bismillah" før maden og "Alhamdulillah" efter. Tryk "Kan den" sammen med barnet, når det sidder fast.</p></div>
 <div class="card"><h3>✍️ 10 minutter arabisk</h3><p>Tag tre bogstaver om dagen. Spil "Find bogstavet" til sidst, så bliver det en leg.</p></div>
 <div class="card"><h3>💬 Teenagere</h3><p>Vælg én hadith om ugen og spørg: "Hvor kunne den have hjulpet dig i denne uge?" Lad den unge svare frit.</p></div>
@@ -636,18 +636,64 @@ let CUR=null;
 function stopAll(){if(CUR){CUR.stop();CUR=null}}
 /* SKAL kaldes direkte i klik-handleren (iPhone kræver det) – derfor ingen await før speak */
 const AUD=new Audio();AUD.preload='auto';
+const nyTok=()=>CUR={stopped:false,stop(){this.stopped=true;this.ryd&&this.ryd();AUD.pause();AUD.onended=null;if(HAS_TTS)speechSynthesis.cancel()}};
+/* ---------- skærmen går ikke i dvale, mens der fortælles ----------
+   Skærmen holdes tændt, så længe en stemme taler, og i 10 minutter efter sidste tryk i en åben historie, et spil eller Koranen. */
+const VAAGEN=(()=>{const W=navigator.wakeLock;let laas=null,til=0,ur=0,spoerg=false,tidligst=0;
+ const slip=()=>{clearInterval(ur);ur=0;const l=laas;laas=null;l&&l.release().catch(()=>{})};
+ const tjek=()=>{if(Date.now()>=til)return slip();if(laas||spoerg||document.hidden||Date.now()<tidligst)return;spoerg=true;
+  W.request('screen').then(l=>{if(Date.now()>=til){l.release().catch(()=>{});return}laas=l;l.addEventListener('release',()=>{if(laas===l)laas=null})}).catch(()=>{tidligst=Date.now()+5e3}).then(()=>{spoerg=false})};
+ return{hold(s){if(!W)return;til=Math.max(til,Date.now()+s*1e3);if(!ur)ur=setInterval(tjek,4e3);if(!laas)tjek()},
+  slut(s=0){if(!W)return;til=s?Math.min(til,Date.now()+s*1e3):0;if(!s)slip()},igen(){tidligst=0;if(ur)tjek()},get paa(){return !!laas}}})();
+let roert=Date.now();
+['pointerdown','click','keyup'].forEach(h=>addEventListener(h,()=>{roert=Date.now();VAAGEN.igen();const f=$('#film');if(f){if(f.classList.contains('laer'))VAAGEN.hold(120)}else if($('#mod').classList.contains('on'))VAAGEN.hold(600)},{passive:true}));
+AUD.addEventListener('timeupdate',()=>{if(!AUD.paused&&Date.now()-roert<9e5)VAAGEN.hold(20)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)VAAGEN.igen()});
+/* titel, billede og knapper på telefonens låseskærm */
+function laaseskaerm(m,H={}){const S=navigator.mediaSession;if(!S||!window.MediaMetadata)return;try{S.metadata=m?new MediaMetadata({artist:'Mit Nour',...m}):null}catch(e){}
+ ['play','pause','previoustrack','nexttrack'].forEach(a=>{try{S.setActionHandler(a,H[a]||null)}catch(e){}})}
+/* Facebooks og andre appers indbyggede browser standser al lyd, når skærmen slukkes */
+const INDBYGGET=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|musical_ly|Bytedance|Line\/|; wv\)/i.test(navigator.userAgent);
+/* ---------- hele historien i ét lydspor ----------
+   Telefoner starter ikke altid den næste lydfil, når skærmen er slukket, men et spor, der er i gang, fortsætter. Derfor samles historiens lydfiler til én.
+   Alle oplæsningsfiler har samme format (mp3, 24 kHz, 48 kbit/s, mono: 144 byte pr. ramme på 24 ms, 6000 byte i sekundet) og kan sættes direkte efter hinanden. */
+let SPOR={};
+function lydspor(ids,pause){const U=ids.map(x=>HUM[x]),navn=pause+'|'+U.join('|');if(SPOR.navn===navn)return SPOR.p;if(!U.length||!U.every(Boolean))return Promise.reject(Error('mangler lyd'));
+ if(SPOR.url)URL.revokeObjectURL(SPOR.url);const mig=SPOR={navn},H=[255,243,100,196];
+ return mig.p=Promise.all(U.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.arrayBuffer()}))).then(B=>{const P=[],fra=[],len=[];let n=0;
+  const put=b=>{P.push(b);n+=b.length},stilhed=s=>{const a=new Uint8Array(Math.round(s/.024)*144);for(let i=0;i<a.length;i+=144)a.set(H,i);put(a)};
+  B.forEach((b,i)=>{b=new Uint8Array(b);if(!b.length||b.length%144||H.some((x,j)=>b[j]!==x))throw Error('andet format: '+U[i]);if(i)stilhed(pause);fra.push(n/6e3);len.push(b.length/6e3);put(b)});stilhed(.6);
+  const url=URL.createObjectURL(new Blob(P,{type:'audio/mpeg'}));if(SPOR===mig)mig.url=url;
+  /* hvilken del er stemmen nået til? Den næste vises i pausen, lige før den begynder */
+  return{url,fra,len,ialt:n/6e3,del(t){let i=fra.length-1;while(i&&fra[i]-.35>t)i--;return i}}}).catch(e=>{if(SPOR===mig)SPOR={};throw e})}
+/* afspil sporet fra del i. cb.del(nr): en ny del begynder · cb.slut(): færdig · cb.fejl(): sporet kan ikke bruges · cb.vent(): telefonen vil have et tryk først */
+function afspilSpor(tok,S,i,cb){const start=j=>j?S.fra[j]-.05:0,t=start(i);let nr=i;
+ const se=()=>{if(tok.stopped||AUD.seeking)return;const j=S.del(AUD.currentTime);if(j!==nr){nr=j;cb.del&&cb.del(j)}},
+  klar=()=>{if(!tok.stopped&&AUD.currentTime<t-.3)AUD.currentTime=t},
+  ryd=()=>{if(tok.ryd!==ryd)return false;tok.S=tok.ryd=null;AUD.onerror=null;AUD.removeEventListener('timeupdate',se);AUD.removeEventListener('loadedmetadata',klar);return true},
+  fejl=()=>{if(!tok.stopped&&ryd())cb.fejl()};
+ tok.S=S;tok.ryd=ryd;
+ tok.til=j=>{nr=j;AUD.currentTime=start(j);if(AUD.paused)AUD.play().catch(()=>{})};
+ AUD.addEventListener('timeupdate',se);AUD.addEventListener('loadedmetadata',klar);
+ AUD.src=S.url;if(t)try{AUD.currentTime=t}catch(e){}
+ AUD.onerror=fejl;AUD.onended=()=>{AUD.onended=null;if(ryd())cb.slut()};
+ AUD.play().catch(e=>{if(tok.stopped||e.name==='AbortError')return;if(e.name!=='NotAllowedError')fejl();else if(ryd())cb.vent()})}
 /* ids: én id pr. tekstdel. Findes alle som lydfiler → naturlig indtalt stemme. Ellers telefonens stemme. Kaldes direkte i klik (iPhone). */
 function play(ids,parts,lang,cb={}){stopAll();if(!Array.isArray(ids))ids=parts.map((_,k)=>parts.length>1?ids+'-'+k:ids);
- const tok={stopped:false,stop(){this.stopped=true;AUD.pause();AUD.onended=null;if(HAS_TTS)speechSynthesis.cancel()}};CUR=tok;
- if(ids.every(x=>HUM[x])){let k=0;const nx=()=>{if(tok.stopped)return;if(k>=ids.length){if(CUR===tok)CUR=null;cb.end&&cb.end();return}
-   cb.part&&cb.part(k,'lyd');AUD.src=HUM[ids[k]];AUD.onended=()=>{k++;setTimeout(nx,lang.startsWith('ar')?150:350)};AUD.play().catch(()=>{if(CUR===tok)CUR=null;cb.end&&cb.end()})};nx();return tok}
+ const tok=nyTok();
+ if(ids.every(x=>HUM[x])){let k=0,S=null;const slut=()=>{if(CUR===tok)CUR=null;cb.end&&cb.end()};
+   if(ids.length>2)lydspor(ids,.45).then(x=>{S=x}).catch(()=>{});
+   const nx=()=>{if(tok.stopped)return;if(k>=ids.length)return slut();cb.part&&cb.part(k,'lyd');
+   /* første del startes direkte i trykket (iPhone kræver det), resten er ét spor */
+   if(S&&k)return afspilSpor(tok,S,k,{del(j){k=j;cb.part&&cb.part(j,'lyd')},slut,vent:slut,fejl(){S=null;nx()}});
+   AUD.src=HUM[ids[k]];AUD.onended=()=>{k++;document.hidden?nx():setTimeout(nx,lang.startsWith('ar')?150:350)};AUD.play().catch(slut)};nx();return tok}
  if(!HAS_TTS){cb.none&&cb.none();CUR=null;return tok}
  const v=bestVoice(lang.slice(0,2));
  if(!v){cb.none&&cb.none();CUR=null;return tok}
  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;
   u.rate=lang.startsWith('ar')?(NAT.test(v.name)?.8:.7):(NAT.test(v.name)?.95:.9);
-  u.onstart=()=>{if(!tok.stopped)cb.part&&cb.part(i,'tts')};
+  u.onstart=()=>{VAAGEN.hold(45);if(!tok.stopped)cb.part&&cb.part(i,'tts')};
   if(i===parts.length-1){u.onend=()=>{if(CUR===tok)CUR=null;if(!tok.stopped)cb.end&&cb.end()};u.onerror=()=>{if(CUR===tok)CUR=null;if(!tok.stopped)cb.end&&cb.end()}}
   speechSynthesis.speak(u)});
  if(speechSynthesis.paused)speechSynthesis.resume();
@@ -764,13 +810,13 @@ let sFilter='alle';
 const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const COVER={adam:2,nuh:3,salih:1,'ibrahim-stjerner':1,'ibrahim-ild':3,lut:2,ismail:1,'ishaq-yaqub':1,ayyub:3,shuayb:1,'musa-kurv':2,'musa-farao':1,'musa-hav':3,dawud:2,sulayman:1,ilyas:1,yunus:2,zakariya:3,isa:1,muhammad:4,hulen:2,luqman:3};
 const STILLE='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-let FM=null;const filmMod=()=>FM||(FM=import('/nour/film.js?v=19').catch(e=>{FM=null;throw e}));
+let FM=null;const filmMod=()=>FM||(FM=import('/nour/film.js?v=20').catch(e=>{FM=null;throw e}));
 function filmUI(t,sub,img){$('#film')?.remove();const d=document.createElement('div');d.id='film';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t);
- d.innerHTML=`<div class="fsc"><canvas></canvas></div><div class="fgr"></div><div class="fbt"><div class="fcap" aria-live="off"></div><div class="fct"><button class="fpv" aria-label="Forrige scene">${'<svg viewBox="0 0 24 24"><path d="M17 4.5v15L6.5 12z"/></svg>'}</button><button class="fpl" aria-label="Pause"></button><button class="fnx" aria-label="Næste scene">${'<svg viewBox="0 0 24 24"><path d="M7 4.5v15L17.5 12z"/></svg>'}</button></div><button class="fna">🍃 <span></span></button></div><div class="fend" hidden></div><div class="fti" style="background-image:linear-gradient(rgba(8,12,34,.5),rgba(8,12,34,.62)),url(${img})"><h2></h2><p></p></div><div class="ftp" style="z-index:5"><div class="fbars"></div><div class="frw"><span class="ftt"></span><span class="fst"></span><button class="fsub${window.NOUR_SUBLANG==='off'?' off':''}" aria-label="Undertekster">CC</button><button class="fsub ftl" aria-label="Oplæsning på">🔊</button><button class="fx" aria-label="Luk filmen">✕</button></div></div>`;
- d.querySelector('.fti h2').textContent=t;d.querySelector('.fti p').textContent=sub;d.querySelector('.ftt').textContent=t;document.body.append(d);document.body.style.overflow='hidden';d.querySelector('.fx').onclick=()=>{d.remove();stopAll();AUD.pause();AUD.onended=null;document.body.style.overflow=''};d.querySelector('.fx').focus({preventScroll:true});return d}
+ d.innerHTML=`<div class="fsc"><canvas></canvas></div><div class="fgr"></div><div class="fbt"><div class="fcap" aria-live="off"></div><div class="fct"><button class="fpv" aria-label="Forrige scene">${'<svg viewBox="0 0 24 24"><path d="M17 4.5v15L6.5 12z"/></svg>'}</button><button class="fpl" aria-label="Pause"></button><button class="fnx" aria-label="Næste scene">${'<svg viewBox="0 0 24 24"><path d="M7 4.5v15L17.5 12z"/></svg>'}</button></div><button class="fna">🍃 <span></span></button></div><div class="fend" hidden></div><div class="fti" style="background-image:linear-gradient(rgba(8,12,34,.5),rgba(8,12,34,.62)),url(${img})"><h2></h2><p></p><small class="fly" hidden>🌙 Vil I kun lytte? Sluk skærmen, så fortsætter stemmen.</small></div><div class="ftp" style="z-index:5"><div class="fbars"></div><div class="frw"><span class="ftt"></span><span class="fst"></span><button class="fsub${window.NOUR_SUBLANG==='off'?' off':''}" aria-label="Undertekster">CC</button><button class="fsub ftl" aria-label="Oplæsning på">🔊</button><button class="fx" aria-label="Luk filmen">✕</button></div></div>`;
+ d.querySelector('.fti h2').textContent=t;d.querySelector('.fti p').textContent=sub;d.querySelector('.ftt').textContent=t;document.body.append(d);document.body.style.overflow='hidden';d.querySelector('.fx').onclick=()=>{d.remove();stopAll();AUD.pause();AUD.onended=null;VAAGEN.slut();document.body.style.overflow=''};d.querySelector('.fx').focus({preventScroll:true});return d}
 /* lyden startes direkte i klikket (iPhone kræver det), og filmen overtager bagefter */
 function startFilm(o,sub,titleId){$('#mod').classList.remove('on');stopAll();const ui=filmUI(o.title,sub,o.parts[0].img);let ctx=null;try{ctx=window.NCTX||(window.NCTX=new (window.AudioContext||window.webkitAudioContext)());ctx.resume&&ctx.resume()}catch(e){}
- let t1=false,f=null;const t0=performance.now(),ready=()=>{if(!t1||!f||!ui.isConnected)return;setTimeout(()=>{if(!ui.isConnected)return;ui.querySelector('.fti').classList.add('ud');f.start()},Math.max(0,1500-(performance.now()-t0)))};
+ let t1=false,f=null;const t0=performance.now(),ready=()=>{if(!t1||!f||!ui.isConnected)return;const g=()=>{if(!ui.isConnected)return;ui.querySelector('.fti').classList.add('ud');f.start()};document.hidden?g():setTimeout(g,Math.max(0,1500-(performance.now()-t0)))};
  const fin=()=>{if(!t1){t1=true;AUD.onended=null;ready()}};AUD.onended=fin;AUD.playbackRate=1;AUD.src=HUM['laer-'+o.id+'-h']||(titleId&&HUM[titleId])||STILLE;AUD.play().catch(fin);setTimeout(fin,6500);
  filmMod().then(m=>{if(!ui.isConnected)return;const X=m.L[o.id];if(X)ui.querySelector('.fti p').textContent=X.h;f=m.film({...o,scenes:m.S[o.id]},ui,ctx);f.preview();window.NF=f;ready()}).catch(e=>{console.error(e);ui.querySelector('.fti p').textContent='Filmen kunne ikke hentes. Tjek internettet, og prøv igen.'})}
 function openFilm(i){const s=STORIES[i],n=STORIES[i+1];startFilm({id:s.id,title:s.t,src:s.src,ref:s.ref,parts:fuld(s).map(o=>({t:o.t,x:o.x,s:o.k,id:o.id,img:`/nour/ill/${s.id}-${o.k}.webp?v=7`})),next:n&&{t:n.t,f:()=>openFilm(i+1)}},'Find den gemte stjerne i hver scene ⭐',`historie-${s.id}-0`)}
@@ -780,6 +826,7 @@ function renderStories(){const list=STORIES.map((s,i)=>({s,i})).filter(o=>sFilte
  const F=LS.get('nour_film',{});$('#stories').innerHTML=list.map(({s,i})=>`<div class="card story"><button class="sfilm" data-i="${i}" aria-label="Se filmen: ${s.t}"><img src="/nour/ill/${s.id}-${COVER[s.id]??0}.webp?v=7" alt="" loading="lazy" width="720" height="480">${(F[s.id]||[]).length?`<span class="stj">⭐ ${F[s.id].length}/${s.p.length}</span>`:''}<span class="pl">${PLAYI} Se film</span></button><button class="stxt" data-i="${i}"><span class="len">${s.min} min${s.pr.length?' · profet':''}</span><h3>${s.ic} ${s.t}</h3><span class="src">Kilde: ${s.src}</span><br><span class="les">📖 Læs historien</span></button></div>`).join('');
  $$('#stories .sfilm').forEach(b=>b.onclick=()=>openFilm(+b.dataset.i));$$('#stories .stxt').forEach(b=>b.onclick=()=>openStory(+b.dataset.i))}
 let dimT;
+const billede=u=>[{src:u,sizes:'720x480',type:'image/webp'},{src:'/nour/icon-512.png',sizes:'512x512',type:'image/png'}];
 function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">${s.pr.length?'Profethistorie':'Godnathistorie'}</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="sef">🎬 Se som film</button><button class="btn b2" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button></div><div class="tale" data-tale></div><div class="note" id="vinfo" style="margin:0 0 10px"></div><div class="st">${fuld(s).map(o=>`${o.x?'':`<img src="/nour/ill/${s.id}-${o.k}.webp?v=7" alt="" loading="lazy" width="720" height="480">`}<p>${o.t}</p>`).join('')}</div><div class="snak" id="snak"></div><div class="vs" id="svs"><div class="note">Henter verset …</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span>${LAERDE[s.id]?`<details class="qf"><summary>📚 Hvad siger de lærde?</summary><div class="qfb">${LAERDE[s.id].map(x=>`<p style="margin:0 0 10px">${x}</p>`).join('')}</div></details>`:''}<div style="display:flex;gap:8px;margin-top:16px">${i>0?`<button class="btn b2" id="prv">← ${STORIES[i-1].t}</button>`:''}${i<STORIES.length-1?`<button class="btn b2" id="nxt">${STORIES[i+1].t} →</button>`:''}</div>`;
  $('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;
  snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
@@ -788,10 +835,13 @@ function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$(
  const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
  if(HUM['historie-'+s.id+'-0']){$('#vinfo').textContent='🎧 Naturlig computerstemme';$('#vinfo').style.color='var(--mint)'}
  const paras=[...$$('#mbody .st p')];
- $('#rd').onclick=e=>{const b=e.currentTarget;if(CUR){stopAll();b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='');return}
-  b.textContent='⏸ Stop';const nul=`historie-${s.id}-0`,D=[{t:s.t+'.',id:nul,j:-1},...fuld(s).map((o,j)=>({...o,j}))].filter(o=>!(o.x&&HUM[nul]&&!HUM[o.id]));play(D.map(o=>o.id),D.map(o=>o.t),'da-DK',{part:(k,m)=>{const n=D[k].j;paras.forEach((p,j)=>p.style.color=(j!==n)?'var(--mut)':'');const cur=paras[n];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}})};
+ $('#rd').onclick=e=>{const b=e.currentTarget;if(CUR&&CUR.laes&&CUR.paus){AUD.play().catch(()=>{});return}if(CUR){stopAll();b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='');return}
+  b.textContent='⏸ Stop';const nul=`historie-${s.id}-0`,D=[{t:s.t+'.',id:nul,j:-1},...fuld(s).map((o,j)=>({...o,j}))].filter(o=>!(o.x&&HUM[nul]&&!HUM[o.id]));laaseskaerm({title:s.t,artwork:billede(`/nour/ill/${s.id}-0.webp?v=7`)});const L=play(D.map(o=>o.id),D.map(o=>o.t),'da-DK',{part:(k,m)=>{const n=D[k].j;paras.forEach((p,j)=>p.style.color=(j!==n)?'var(--mut)':'');const cur=paras[n];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{VAAGEN.slut(60);b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}});if(L)L.laes=1};
  $('#nm').onclick=()=>{$('#dim').style.opacity=.55;clearTimeout(dimT)}}
-function closeMod(){$('#mod').classList.remove('on');document.body.style.overflow='';stopAll();$('#dim').style.opacity=0}
+function closeMod(){$('#mod').classList.remove('on');document.body.style.overflow='';stopAll();VAAGEN.slut();laaseskaerm(null);$('#dim').style.opacity=0}
+/* et opkald, hovedtelefoner eller låseskærmen kan sætte oplæsningen på pause: så fortsætter knappen, hvor stemmen slap */
+AUD.addEventListener('pause',()=>{const b=$('#mod.on #rd');if(b&&CUR&&CUR.laes&&AUD.paused&&!AUD.ended){CUR.paus=1;b.textContent='▶ Fortsæt'}});
+AUD.addEventListener('play',()=>{const b=$('#mod.on #rd');if(b&&CUR&&CUR.laes&&CUR.paus){CUR.paus=0;b.textContent='⏸ Stop'}});
 $('#mod').onclick=e=>{if(e.target.id==='mod')closeMod()};addEventListener('keydown',e=>{if(e.key==='Escape')closeMod()});
 $$('#sfil button').forEach(b=>b.onclick=()=>{$$('#sfil button').forEach(x=>x.classList.toggle('on',x===b));sFilter=b.dataset.f;renderStories()});
 taleValg(document);renderStories();
@@ -886,8 +936,8 @@ async function openSurah(n,startA){const S=QIDX[n-1];$('#mbody').innerHTML=`<but
   $$('#ayat .qf').forEach(e=>e.open&&vt(e))};
  $('#qlang').onchange=e=>{QS.ql=e.target.value;LS.set('nour_ql',QS.ql);LS.set('nour_qlside',window.NOUR_LANG);if(!QS.da){QS.da=true;$('#qda').checked=true;tg()}qtl()};$('#qtf').onchange=e=>{QS.tf=e.target.checked;LS.set('nour_tf',QS.tf);$$('#ayat .qf').forEach(x=>x.open=QS.tf)};qtl();
  const mark=a=>{$$('.ayah').forEach(x=>x.classList.toggle('cur',+x.dataset.a===a));const el=$('#ay'+a);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});LS.set('nour_qlast',{s:n,a})};
- function playFrom(a,single){stopAll();let rep=0;const tok={stopped:false,stop(){this.stopped=true;AUD.pause();AUD.onended=null;$('#qall').textContent='▶ Afspil hele suraen'}};CUR=tok;$('#qall').textContent='⏸ Stop';
-  const go=()=>{if(tok.stopped)return;if(a>q.length){tok.stop();CUR=null;return}mark(a);AUD.src=recUrl(n,a);AUD.playbackRate=QS.rate;AUD.onended=()=>{rep++;if(rep<QS.rep){go();return}rep=0;if(single){tok.stop();CUR=null;return}a++;setTimeout(go,250)};AUD.play().catch(()=>tok.stop())};
+ function playFrom(a,single){stopAll();let rep=0;const tok={stopped:false,stop(){this.stopped=true;AUD.pause();AUD.onended=null;$('#qall').textContent='▶ Afspil hele suraen'}};CUR=tok;$('#qall').textContent='⏸ Stop';laaseskaerm({title:S.name,artist:'Mishary Alafasy',album:'Mit Nour',artwork:billede('/nour/ill/zakariya-0.webp?v=7')});
+  const go=()=>{if(tok.stopped)return;if(a>q.length){tok.stop();CUR=null;return}mark(a);AUD.src=recUrl(n,a);AUD.playbackRate=QS.rate;AUD.onended=()=>{rep++;if(rep<QS.rep){go();return}rep=0;if(single){tok.stop();CUR=null;return}a++;document.hidden?go():setTimeout(go,250)};AUD.play().catch(()=>tok.stop())};
   if(a===1&&!single&&n!==1&&n!==9){AUD.src=recUrl(1,1);AUD.playbackRate=QS.rate;AUD.onended=go;AUD.play().catch(()=>tok.stop())}else go()}
  $('#qall').onclick=()=>{if(CUR){stopAll();return}playFrom(1)};
  $$('.ap').forEach(b=>b.onclick=()=>playFrom(+b.dataset.a,true));
