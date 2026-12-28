@@ -1,0 +1,128 @@
+[
+{
+"id": "laer-muhammad-q-2",
+"tekst": "Sov!",
+"hoert": "sov",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-hulen-q-0",
+"tekst": "309 år",
+"hoert": "300 9 år",
+"r": 0.667,
+"ok": false
+},
+{
+"id": "laer-salih-q-2",
+"tekst": "En løve",
+"hoert": "en løve",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-4-0",
+"tekst": "Undskyld",
+"hoert": "undskyld",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-dawud-q-2",
+"tekst": "Kongerne",
+"hoert": "kongerne",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-kurv-q-2",
+"tekst": "En fisker",
+"hoert": "en fisker",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-12-1",
+"tekst": "Den venstre",
+"hoert": "den venstre",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-nuh-q-1",
+"tekst": "De hjalp ham",
+"hoert": "de hjalp ham",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-salih-q-0",
+"tekst": "En kamelhoppe",
+"hoert": "en kamel hoppe",
+"r": 0.999,
+"ok": false
+},
+{
+"id": "laer-hud-q-2",
+"tekst": "En oversvømmelse",
+"hoert": "en oversvømmelse",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ibrahim-ild-q-0",
+"tekst": "Kølig og fredfyldt",
+"hoert": "kølig og fredfyldt",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-10-q",
+"tekst": "Hvad betyder ordet \"islam\"?",
+"hoert": "hvad betyder ordet islam",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-6-q",
+"tekst": "I hvilken måned faster muslimer?",
+"hoert": "i hvilken måned faster muslimer",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-9-q",
+"tekst": "Hvad hedder festen lige efter Ramadan?",
+"hoert": "hvad hedder festen lige efter amadagn",
+"r": 0.969,
+"ok": true
+},
+{
+"id": "spil-mangler",
+"tekst": "Husk tingene. En af dem bliver væk. Hvilken?",
+"hoert": "husk tingene en af dem bliver væk hvilken",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-bobler",
+"tekst": "Lyt til bogstavet, og tryk på den rigtige boble.",
+"hoert": "lyt til bogstavet og tryk på den rigtige bobble",
+"r": 0.987,
+"ok": false
+},
+{
+"id": "spil-snakke",
+"tekst": "Læs spørgsmålet højt, og snak om det, før I ser svaret.",
+"hoert": "læst spørgsmålet højt og snakke om det før iser svaret",
+"r": 0.966,
+"ok": false
+},
+{
+"id": "quiz-0-3-e",
+"tekst": "En lille myre advarede de andre myrer, og Sulayman (AS) smilede.",
+"hoert": "en lille myre advarede de andre myre og stuleje man alai hisalam smilede",
+"r": 0.933,
+"ok": true
+}
+]
