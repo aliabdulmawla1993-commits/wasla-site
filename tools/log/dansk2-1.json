@@ -1,0 +1,30 @@
+[
+{
+"id": "laer-hulen-q-0",
+"tekst": "309 år",
+"hoert": "300 9 år",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-duaer",
+"tekst": "Hvilken dua passer til det, der sker?",
+"hoert": "hvilken du å passer til det der sker",
+"r": 0.964,
+"ok": true
+},
+{
+"id": "quiz-0-7-e",
+"tekst": "Allah har skabt alt: himlen, jorden og dig.",
+"hoert": "alla har skabt alt himlen jorden og dig",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-gerning",
+"tekst": "Tre små ting, I kan gøre i dag. Tryk, når de er gjort.",
+"hoert": "tre små ting i kan gøre i dag tryknår de er gjort",
+"r": 1,
+"ok": true
+}
+]
