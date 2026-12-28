@@ -1,0 +1,135 @@
+[
+{
+"id": "laer-ishaq-yaqub-q-1",
+"tekst": "To",
+"hoert": "",
+"r": 0,
+"ok": false
+},
+{
+"id": "quiz-0-11-0",
+"tekst": "Hårde",
+"hoert": "hårde",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-hulen-q-2",
+"tekst": "En uge",
+"hoert": "en uge",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-musa-hav-q-1",
+"tekst": "En sten",
+"hoert": "en sten",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-8-2",
+"tekst": "En moské",
+"hoert": "en måske",
+"r": 0.857,
+"ok": false
+},
+{
+"id": "quiz-0-5-1",
+"tekst": "Godmorgen",
+"hoert": "god i morgen",
+"r": 0.947,
+"ok": false
+},
+{
+"id": "laer-luqman-q-2",
+"tekst": "Slet ikke",
+"hoert": "slet ikke",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-sulayman-q-0",
+"tekst": "Han smilede",
+"hoert": "han smilede",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-ayyub-q-1",
+"tekst": "Det blev nat",
+"hoert": "det blev nat",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-sulayman-q-2",
+"tekst": "Han blev vred",
+"hoert": "han blev vred",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-luqman-q-0",
+"tekst": "Med rolig stemme",
+"hoert": "med rolig stemme",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-tre-q-2",
+"tekst": "Han byggede et skib",
+"hoert": "han byggede et skib",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-11-q",
+"tekst": "Hvordan skal vi være mod dyr?",
+"hoert": "hvordan skal vi være mod dyr",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-7-q",
+"tekst": "Hvilken sura står først i Koranen?",
+"hoert": "vilken sura står først i koramen",
+"r": 0.945,
+"ok": true
+},
+{
+"id": "godt-3",
+"tekst": "Del noget, du er glad for, med en anden.",
+"hoert": "det er noget du e glad for med enanden",
+"r": 0.915,
+"ok": false
+},
+{
+"id": "quiz-0-3-q",
+"tekst": "Hvilket dyr talte til profeten Sulayman (AS)?",
+"hoert": "hvilke dyr talte til profeten suleiman aflegehisalam",
+"r": 0.913,
+"ok": true
+},
+{
+"id": "godt-1",
+"tekst": "Ryd op efter dig selv, uden at nogen beder om det.",
+"hoert": "ryd op efter dig selv uden at nogen bede om det",
+"r": 0.987,
+"ok": false
+},
+{
+"id": "godt-0",
+"tekst": "Sig salam til alle derhjemme, før de siger det til dig.",
+"hoert": "sisala om til alle derhjemme før de siger det til dig",
+"r": 0.977,
+"ok": true
+},
+{
+"id": "quiz-1-5-q",
+"tekst": "Hvad hedder vandkilden i Makkah, der sprang frem ved Ismail (AS)?",
+"hoert": "hvad hedder vandkilden i makka der sprang frem ved isma i alahisalam",
+"r": 0.949,
+"ok": true
+}
+]
