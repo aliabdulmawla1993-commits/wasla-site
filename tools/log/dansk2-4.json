@@ -1,0 +1,30 @@
+[
+{
+"id": "quiz-0-11-1",
+"tekst": "Ligeglade",
+"hoert": "lige glade",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-1-9-q",
+"tekst": "Hvad hedder festen lige efter Ramadan?",
+"hoert": "hvad hedder festen lige efter ham ad dagen",
+"r": 0.5,
+"ok": false
+},
+{
+"id": "godt-2",
+"tekst": "Ring til en bedsteforælder eller en, I savner.",
+"hoert": "ring til en bedsteforældre eller en i savner",
+"r": 0.986,
+"ok": false
+},
+{
+"id": "spil-snakke",
+"tekst": "Læs spørgsmålet højt, og snak om det, før I ser svaret.",
+"hoert": "læ spørgsmålet højt og snakke om det før især svaret",
+"r": 0.988,
+"ok": false
+}
+]
