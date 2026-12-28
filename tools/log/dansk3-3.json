@@ -1,0 +1,16 @@
+[
+{
+"id": "godt-3",
+"tekst": "Del noget, du er glad for, med en anden.",
+"hoert": "det er noget du er glad for med en anden",
+"r": 0.933,
+"ok": false
+},
+{
+"id": "quiz-1-13-q",
+"tekst": "Hvad hedder måltidet, før fasten begynder om morgenen?",
+"hoert": "hvad heder måltidet inden fasen begynder om morgenen",
+"r": 0.989,
+"ok": false
+}
+]
