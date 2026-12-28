@@ -151,8 +151,8 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length,SI=i=>o.parts[M
  let dur=0,stille=false;
  /* hele historien som ét lydspor (lydspor og afspilSpor i index.html), så stemmen fortsætter, når skærmen slukkes. Indtil sporet er hentet, afspilles én del ad gangen. */
  let SP=null,borte=false,mangler=false,tik=performance.now();
- function hentSpor(){const l=TALE,D=o.parts.map((_,i)=>i).filter(i=>!spring(o.parts[i])),ids=D.map(i=>o.parts[i].id);if(SP||!ids.every(x=>HUM[x])||!window.NOUR_TALE.har(ids.filter((_,j)=>!o.parts[D[j]].ar)))return;
-  lydspor(ids,.8).then(S=>{if(dead||l!==TALE)return;SP={S,D};const h=$f('.fly');if(h&&!INDBYGGET)h.hidden=false}).catch(()=>{})}
+ function hentSpor(){const l=TALE,D=o.parts.map((_,i)=>i).filter(i=>!spring(o.parts[i])),ids=D.map(i=>o.parts[i].id);if(SP||!ids.every(x=>HUM[x])||!window.NOUR_TALE.har(ids.filter((_,j)=>!o.parts[D[j]].ar)))return Promise.resolve();
+  return lydspor(ids,.8).then(S=>{if(dead||l!==TALE)return;SP={S,D};const h=$f('.fly');if(h&&!INDBYGGET)h.hidden=false}).catch(()=>{})}
  const paaSpor=()=>!!(tok&&!tok.stopped&&tok.S),inde=()=>paaSpor()?AUD.currentTime-tok.S.fra[tok.D.indexOf(k)]:AUD.currentTime,varer=()=>paaSpor()?tok.S.len[tok.D.indexOf(k)]:AUD.duration;
  /* billedet følger stemmen, også når skærmen har været slukket i flere afsnit */
  function foelg(){if(AUD.seeking)return;const i=tok.D[tok.S.del(AUD.currentTime)];if(i>k)vis(i)}
@@ -205,6 +205,8 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length,SI=i=>o.parts[M
  ui.lukFilm=close;loop();
  /* titlens lydfil hentes først, så historien starter hurtigt */
  if(AUD.readyState>3)hentSpor();else{const h=()=>{clearTimeout(u);AUD.removeEventListener('canplaythrough',h);if(!dead)hentSpor()},u=setTimeout(h,1500);AUD.addEventListener('canplaythrough',h)}
- return{quiz:()=>{if(tok)tok.stop();done()},start(){if(dead)return;laaseskaerm({title:o.title,artwork:billede(o.parts[0].img)},{play(){playing||bt.onclick()},pause(){playing&&bt.onclick()},previoustrack(){go(k<N&&inde()>3?k:k-1)},nexttrack(){k<N&&go(k+1)}});go(0)},preview(){k=0;scene();k=-1},close,go,get k(){return k},stage:()=>st}}
+ return{quiz:()=>{if(tok)tok.stop();done()},start(){if(dead)return;laaseskaerm({title:o.title,artwork:billede(o.parts[0].img)},{play(){playing||bt.onclick()},pause(){playing&&bt.onclick()},previoustrack(){go(k<N&&inde()>3?k:k-1)},nexttrack(){k<N&&go(k+1)}});
+  /* sporet er næsten altid hentet, mens titlen vises. Ellers ventes der højst 1,5 sekund på det */
+  let g=()=>{g=()=>{};if(!dead&&k<0)go(0)};if(document.hidden)g();else{hentSpor().then(()=>g());setTimeout(()=>g(),1500)}},preview(){k=0;scene();k=-1},close,go,get k(){return k},stage:()=>st}}
 /* forsidens levende ø */
 export function hero(cv){const s=new Stage(cv,{alpha:true,ven:false});s.show(S.hero[0]);const io=new IntersectionObserver(e=>{e[0].isIntersecting&&!document.hidden&&!document.querySelector('#film')?s.play():s.stop()});io.observe(cv);document.addEventListener('visibilitychange',()=>{document.hidden?s.stop():io.unobserve(cv)||io.observe(cv)});addEventListener('resize',()=>s.size());s.kick=()=>{io.unobserve(cv);io.observe(cv)};return s}
