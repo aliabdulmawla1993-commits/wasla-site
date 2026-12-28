@@ -14,7 +14,7 @@ const laes=()=>{const h=new URLSearchParams(location.hash.slice(1)),b=BOLIGER.fi
 let x=X[S.l];const navn=()=>S.n||x.h1,tal=n=>new Intl.NumberFormat(x.loc).format(n),bolig=(k=S.k,b=S.b)=>BOLIGER.find(q=>q.k===k&&q.b===b);
 const bnavn=(k,b)=>b==='ph'?x.ph:S.l==='da'?`${k}. ${x.b[b]}`:x.bn(k,x.b[b]),enavn=k=>k===15?x.ph:x.etage(k),FV={l:'#7fd6a2',r:'#ffc861',s:'#ff7d6b'},prik=s=>`<i style="background:${FV[s]}"></i>`;
 /* ---------- grafik ---------- */
-const C=$('gl');let R;const nogl=()=>{window.waslaNoGL&&waslaNoGL({l:S.l,img:'/media/taarn/fallback.jpg',title:esc(navn()),text:x.nogl,links:[]});};
+const C=$('gl');let R;const nogl=()=>{window.waslaNoGL&&waslaNoGL({l:S.l,img:'/media/taarn/fallback.jpg',title:esc(navn()),text:x.nogl,links:[[x.film,'/cases/bolig.html'],[x.mE,'/saelg-selv/']]});};
 try{R=new T.WebGLRenderer({canvas:C,antialias:true,powerPreference:'high-performance'});}catch(e){nogl();throw e;}
 const PRMAX=Math.min(window.devicePixelRatio||1,2);let PR=PRMAX;
 R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.localClippingEnabled=true;R.autoClear=false;start(R);
