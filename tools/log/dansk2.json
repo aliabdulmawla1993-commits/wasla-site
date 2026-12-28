@@ -1,0 +1,135 @@
+[
+{
+"id": "laer-ishaq-yaqub-q-2",
+"tekst": "Syv",
+"hoert": "7",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-isa-q-1",
+"tekst": "Æbler",
+"hoert": "æbler",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-2-2",
+"tekst": "En fugl",
+"hoert": "en fugl",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-yunus-q-1",
+"tekst": "Han sov",
+"hoert": "han sov",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-yusuf-q-2",
+"tekst": "Hundrede",
+"hoert": "hundrede",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-11-1",
+"tekst": "Ligeglade",
+"hoert": "lige glade",
+"r": 0.999,
+"ok": false
+},
+{
+"id": "quiz-0-10-1",
+"tekst": "En kogebog",
+"hoert": "en kogebog",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-2-0",
+"tekst": "En stor fisk",
+"hoert": "en stor fisk",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-zakariya-q-0",
+"tekst": "Frugt og mad",
+"hoert": "frugt og mad",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-isa-q-0",
+"tekst": "Friske dadler",
+"hoert": "friske dadler",
+"r": 1,
+"ok": true
+},
+{
+"id": "laer-shuayb-q-0",
+"tekst": "At give fuld vægt",
+"hoert": "at give fuld vægt",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-10-e",
+"tekst": "Koranen er Allahs ord.",
+"hoert": "koranen er allas ord",
+"r": 0.971,
+"ok": true
+},
+{
+"id": "quiz-1-8-q",
+"tekst": "Hvor mange suraer har Koranen?",
+"hoert": "hvor mange surer har koranen",
+"r": 0.98,
+"ok": true
+},
+{
+"id": "spil-duaer",
+"tekst": "Hvilken dua passer til det, der sker?",
+"hoert": "hvilken dur passer til det der sker",
+"r": 0.966,
+"ok": true
+},
+{
+"id": "godt-11",
+"tekst": "Saml et stykke skrald op, og smid det ud.",
+"hoert": "samle t stykke skral op og smed det ud",
+"r": 0.951,
+"ok": false
+},
+{
+"id": "quiz-0-8-q",
+"tekst": "Hvad hedder huset, hvor muslimer beder sammen?",
+"hoert": "hvad hedder huset hvor muslimer ber sammen",
+"r": 0.973,
+"ok": false
+},
+{
+"id": "quiz-0-6-q",
+"tekst": "Hvad siger vi, når vi håber, at noget sker i morgen?",
+"hoert": "hvad siger vi når vi håber at noget sker i morgen",
+"r": 1,
+"ok": true
+},
+{
+"id": "quiz-0-1-e",
+"tekst": "Allah sagde til Nuh (AS), at han skulle bygge en stor båd.",
+"hoert": "alla sagde til nu alai hisalam at han skulle bygge en stor båd",
+"r": 0.923,
+"ok": true
+},
+{
+"id": "quiz-0-12-e",
+"tekst": "Profeten ﷺ lærte et barn at sige \"Bismillah\" og spise med højre hånd.",
+"hoert": "profeten salla alahu alei hi vasalam lærte et barn at sige bismilag og spise med højre hånd",
+"r": 0.954,
+"ok": true
+}
+]
