@@ -54,7 +54,7 @@
   function maalKnapper() { $('maal').innerHTML = MAAL.map(function (m, i) { return '<button type="button" data-m="' + m + '" aria-pressed="' + (S.maal === m) + '">' + T.typer[i] + '</button>'; }).join(''); }
   function stile() { var N = L === 'da' ? ['Kurt', 'Enkel', 'Fliser', 'Tern', 'Markise'] : T.st; $('stile').innerHTML = Skilt.stile.map(function (s, i) { return '<button type="button" data-s="' + s + '" aria-pressed="' + (S.stil === s) + '">' + N[i] + '</button>'; }).join(''); }
   function felter() {
-    var w = S.maal === 'wifi'; $('f-link').hidden = w; $('f-wifi').hidden = !w; if (!w) $('linkn').textContent = T.link[S.maal]; $('hjaelp').textContent = T.hjaelp[S.maal];
+    var w = S.maal === 'wifi'; $('f-link').hidden = w; $('f-wifi').hidden = !w; if (!w) { $('linkn').textContent = T.link[S.maal]; $('link').placeholder = { menu: 'cafesol.dk/menu', anm: 'g.page/r/…/review', book: 'cafesol.dk/bord', andet: 'instagram.com/cafesol' }[S.maal]; } $('hjaelp').textContent = T.hjaelp[S.maal];
     $('forslag').innerHTML = T.forslag[S.maal].map(function (x) { return '<button type="button">' + x + '</button>'; }).join('');
     if (!S.egenTekst) $('stekst').value = T.forslag[S.maal][0];
   }
@@ -62,7 +62,7 @@
   function url(s) { s = s.trim(); if (!s) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s; try { var u = new URL(s); return /^https?:$/.test(u.protocol) && /^[^.\s]+(\.[^.\s]+)+$/.test(u.hostname) ? u.href : null; } catch (e) { return null; } }
   /* { kode } eller { fejl }. proeve = koden åbner vores opdigtede menu */
   function indhold(bord) {
-    if (S.maal === 'wifi') { var n = $('net').value.trim(), k = $('nkode').value; return n ? { kode: 'WIFI:T:' + (k ? 'WPA' : 'nopass') + ';S:' + esc(n) + ';' + (k ? 'P:' + esc(k) + ';' : '') + ';', under: T.net + n } : { fejl: T.fejl.net, felt: 'net' }; }
+    if (S.maal === 'wifi') { var n = $('wifinavn').value.trim(), k = $('nkode').value; return n ? { kode: 'WIFI:T:' + (k ? 'WPA' : 'nopass') + ';S:' + esc(n) + ';' + (k ? 'P:' + esc(k) + ';' : '') + ';', under: T.net + n } : { fejl: T.fejl.net, felt: 'wifinavn' }; }
     var u = url($('link').value);
     if (u === null) return { fejl: T.fejl.link, felt: 'link' };
     if (!u && S.maal !== 'menu') return { fejl: T.fejl.tom, felt: 'link' };
@@ -74,7 +74,7 @@
   function besked(tekst, fejl) { var b = $('besked'); b.textContent = tekst; b.classList.toggle('fejl', !!fejl); }
   var roert = false;
   function tegn() {
-    var o = valg(antal() ? 1 : 0), i = o.i; ['link', 'net'].forEach(function (f) { $(f).removeAttribute('aria-invalid'); });
+    var o = valg(antal() ? 1 : 0), i = o.i; ['link', 'wifinavn'].forEach(function (f) { $(f).removeAttribute('aria-invalid'); });
     try { Skilt.tegn($('cv'), 840, o); $('cv').style.opacity = i.fejl ? .35 : 1; } catch (e) { i = { fejl: T.fejl.lang, felt: 'link' }; $('cv').style.opacity = .35; }
     if (i.fejl) { besked(i.fejl, roert); if (roert) $(i.felt).setAttribute('aria-invalid', 'true'); } else besked((i.proeve ? T.proeve : T.klar) + (antal() ? ' ' + T.ark(antal()) + '.' : ''));
     return !i.fejl;
@@ -85,8 +85,8 @@
   $('forslag').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('stekst').value = b.textContent; S.egenTekst = true; tegn(); });
   $('stekst').addEventListener('input', function () { S.egenTekst = true; tegn(); });
   $('snavn').addEventListener('input', function () { S.egetNavn = true; tegn(); });
-  ['link', 'net', 'nkode', 'borde'].forEach(function (f) { $(f).addEventListener('input', tegn); });
-  ['link', 'net'].forEach(function (f) { $(f).addEventListener('change', function () { roert = !!this.value.trim(); tegn(); }); });
+  ['link', 'wifinavn', 'nkode', 'borde'].forEach(function (f) { $(f).addEventListener('input', tegn); });
+  ['link', 'wifinavn'].forEach(function (f) { $(f).addEventListener('change', function () { roert = !!this.value.trim(); tegn(); }); });
   function filnavn() { return T.fil + '-' + ($('snavn').value.trim().toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa').normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || S.maal) + '.png'; }
   $('png').addEventListener('click', function () {
     if (!klarTil()) return; var c = document.createElement('canvas'); Skilt.tegn(c, { a6: 1240, a5: 1748, a4: 2480 }[$('str').value], valg(antal() ? 1 : 0));
