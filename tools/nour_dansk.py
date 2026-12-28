@@ -17,7 +17,7 @@ if DEL == 0:
             except Exception as e: print('ar fejl', x['id'], repr(e)[:90], flush=True); time.sleep(4)
     # den oprindelige danske fortællerstemme først: roligt, ét klip ad gangen, højst 20 minutter
     ud = [('(AS)', 'alejhi salaam'), ('Yunus', 'Junus'), ('Hajar', 'Haadjar')]; g0 = time.time(); igen = [x for x in T if x['lang'] == 'da']
-    while igen and time.time() - g0 < 20 * 60:
+    while igen and time.time() - g0 < 35 * 60:
         for x in list(igen):
             t = x['text']
             for a, b in ud: t = t.replace(a, b)
@@ -67,5 +67,5 @@ for x in T:
     ok = bedst[0] == 1 or bedst[0] >= ENS.get(x['id'], 2) or (fr and bedst[0] >= .9)
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
-os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk5-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
-# runde 5
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk6-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+# runde 6
