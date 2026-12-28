@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=22"></script>
+<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=23"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -278,10 +278,10 @@ html{scroll-behavior:auto}.js [data-v]:not(.vis){display:none!important}
 .vis{animation:vind .35s ease}@keyframes vind{from{opacity:0;transform:translateY(10px)}}
 section.s{padding:44px 0 56px}.js section.s{background:none!important}
 nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav a[aria-current]{color:var(--gold)}
-.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(min-width:701px){.fl a.flb{grid-column:1/-1;aspect-ratio:3.1/1}.fl a.flb img{object-position:50% 62%}}
 .fl a{position:relative;display:block;aspect-ratio:3/2;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#1a2558;border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .fl a:hover,.fl a:focus-visible{transform:translateY(-4px);border-color:var(--gold)}
-.fl img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.fl a:hover img{transform:scale(1.05)}
+.fl picture{display:contents}.fl img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.fl a:hover img{transform:scale(1.05)}
 .fl a::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(8,12,34,.9))}
 .fl span{position:absolute;inset-inline:18px;bottom:15px;z-index:1}.fl b{display:block;font:600 24px/1.15 Fredoka,sans-serif}.fl small{display:block;font-size:14.5px;line-height:1.35;color:#e4e8fb;margin-top:3px}
 @media(max-width:860px){section.s{padding:28px 0 40px}.sh{margin-bottom:18px}.sh h2{font-size:30px}.hero{padding:26px 0 10px}.hero .wrap{gap:8px}.hero h1{font-size:40px}.hero p.lead{font-size:17px;margin:12px 0 18px}.pills{margin-top:16px}.moon{max-width:290px}.npbar{margin-top:14px}
@@ -298,7 +298,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 /* ---------- leg og lær ---------- */
 .hd>.btn,.lng{flex:none;white-space:nowrap}nav.top{min-width:0}
 .sp-ar .bgo{display:none}.pl .chip button{direction:ltr}
-.lgt{font-size:26px;margin:0 0 14px}.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
+.lgt{font-size:26px;margin:0 0 14px}#dhikr{scroll-margin-top:92px}@media(min-width:900px){.spg.dhg{grid-template-columns:repeat(4,1fr)}}.lgi{color:var(--mut);margin:-6px 0 14px;max-width:640px}.spk.dhkort{background-size:cover;background-position:center;justify-content:flex-end;min-height:210px;text-shadow:0 2px 8px #050822}.spk.dhkort .ar{font-size:19px;line-height:1.7;color:#ffe3a0;width:100%;text-align:start}.spk[aria-busy]{opacity:.6}.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
 .spk{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;background:linear-gradient(150deg,#223076,#18224f);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--tx);transition:transform .2s,border-color .2s}.spk:hover,.spk:focus-visible{transform:translateY(-3px);border-color:var(--gold)}
 .spi{font-size:38px;line-height:1.2}.spk b{font:600 20px/1.2 Fredoka,Amiri,sans-serif}.spk small{color:var(--mut);font-size:14px;line-height:1.4}
 .hv{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;margin-bottom:34px;padding:16px}.hvn{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 20px Fredoka,Amiri,sans-serif;color:var(--gold)}
@@ -380,7 +380,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 
 <section class="s" id="alt" data-v="hjem" style="padding-bottom:10px"><div class="wrap">
 <div class="sh"><div><h2>Alt, du kan her</h2><p>Tryk på et billede for at begynde.</p></div></div>
-<div class="fl"><a href="#historier"><img src="/nour/ill/nuh-3.webp?v=7" alt="" width="720" height="480"><span><b>Historier</b><small>26 film om profeterne og mere</small></span></a><a href="#leg"><img src="/nour/ill/adam-1.webp?v=7" alt="" width="720" height="480"><span><b>Leg og lær</b><small>13 spil og quiz, alene eller sammen</small></span></a><a href="#koran"><img src="/nour/ill/zakariya-0.webp?v=7" alt="" width="720" height="480"><span><b>Koranen</b><small>Læs og lyt til alle 114 suraer</small></span></a><a href="#duaer"><img src="/nour/ill/tre-0.webp?v=7" alt="" width="720" height="480"><span><b>Duaer</b><small>12 korte duaer med lyd</small></span></a><a href="#bon"><img src="/nour/ill/ismail-4.webp?v=7" alt="" width="720" height="480"><span><b>Bønnetider</b><small>Dagens tider og Qibla</small></span></a><a href="#arabisk"><img src="/nour/ill/tre-2.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Arabisk</b><small>Bogstaver, ord og spil</small></span></a><a href="#hadith"><img src="/nour/ill/hadith-0-0.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Hadith</b><small>Seks hadith, du kan bruge i dag</small></span></a><a href="#islam"><img src="/nour/ill/muhammad-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forstå islam</b><small>Korte svar på store spørgsmål</small></span></a><a href="#foraeldre"><img src="/nour/ill/adam-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forældre</b><small>Sådan bruger I Nour sammen</small></span></a></div>
+<div class="fl"><a href="#dhikr" class="flb"><picture><source media="(min-width:701px)" srcset="/nour/ill/dhikr-bred.webp?v=1"><img src="/nour/ill/dhikr-is.webp?v=1" alt="" width="576" height="480"></picture><span><b>Dhikr-rejser</b><small>Otte verdener i 3D. Sig ordene, og hop videre</small></span></a><a href="#historier"><img src="/nour/ill/nuh-3.webp?v=7" alt="" width="720" height="480"><span><b>Historier</b><small>26 film om profeterne og mere</small></span></a><a href="#leg"><img src="/nour/ill/adam-1.webp?v=7" alt="" width="720" height="480"><span><b>Leg og lær</b><small>13 spil og quiz, alene eller sammen</small></span></a><a href="#koran"><img src="/nour/ill/zakariya-0.webp?v=7" alt="" width="720" height="480"><span><b>Koranen</b><small>Læs og lyt til alle 114 suraer</small></span></a><a href="#duaer"><img src="/nour/ill/tre-0.webp?v=7" alt="" width="720" height="480"><span><b>Duaer</b><small>12 korte duaer med lyd</small></span></a><a href="#bon"><img src="/nour/ill/ismail-4.webp?v=7" alt="" width="720" height="480"><span><b>Bønnetider</b><small>Dagens tider og Qibla</small></span></a><a href="#arabisk"><img src="/nour/ill/tre-2.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Arabisk</b><small>Bogstaver, ord og spil</small></span></a><a href="#hadith"><img src="/nour/ill/hadith-0-0.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Hadith</b><small>Seks hadith, du kan bruge i dag</small></span></a><a href="#islam"><img src="/nour/ill/muhammad-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forstå islam</b><small>Korte svar på store spørgsmål</small></span></a><a href="#foraeldre"><img src="/nour/ill/adam-4.webp?v=7" alt="" width="720" height="480" loading=lazy><span><b>Forældre</b><small>Sådan bruger I Nour sammen</small></span></a></div>
 </div></section>
 
 <section class="s" id="start" data-v="hjem" style="padding-bottom:10px"><div class="wrap">
@@ -463,6 +463,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 </div></section>
 <section class="s" id="leg" data-v="quiz"><div class="wrap">
 <div class="sh"><div><span class="tag">Leg og lær</span><h2>Lær med sjov og hygge</h2><p>Korte spil uden tidspres og uden minuspoint. Tryk på et spil for at begynde.</p></div></div>
+<h3 class="lgt" id="dhikr">Dhikr-rejser</h3><p class="lgi">Dhikr er at huske Allah. Sig ordene højt, og hop videre, hver gang I har sagt dem. Så forandrer verden sig omkring jer.</p><div class="spg dhg" id="legD"></div>
 <h3 class="lgt">Sammen</h3><div class="spg" id="legS"></div>
 <div class="card hv" id="have"></div>
 <h3 class="lgt">Alene</h3><div class="spg" id="legA"></div>
@@ -628,7 +629,7 @@ function visTale(){$$('[data-tale] select').forEach(x=>x.value=TALE);$$('.ly.tl'
 function vaelgTale(l){return hentTale(l).then(([h,t])=>{const rd=$('#mod.on #rd'),igen=rd&&CUR;stopAll();try{localStorage.setItem('nour_tale',l)}catch(e){}brugTale(l,h,t);const f=$('#film');f&&f.dispatchEvent(new Event('nour-tale'));if(igen)rd.click()}).catch(()=>visTale())}
 function taleValg(rod){rod.querySelectorAll('[data-tale]').forEach(e=>{e.innerHTML='<label><span>🔊 Oplæsning på</span> <select data-nt>'+TALER.map(t=>`<option value="${t[0]}" lang="${t[0]}">${t[1]}</option>`).join('')+'</select></label>';const x=e.querySelector('select');x.value=TALE;x.onchange=()=>vaelgTale(x.value)})}
 window.NOUR_TALE={sprog:TALER,get nu(){return TALE},vaelg:vaelgTale,har:ids=>TALE==='da'||ids.every(x=>HUMT[x])};
-hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=15');brugTale(TALE,HUMT,TIDT)}).catch(()=>{});
+hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=16');brugTale(TALE,HUMT,TIDT)}).catch(()=>{});
 hent('/cases/nour-lyd/tid.json').then(t=>{TIDF=t;samlLyd()}).catch(()=>{});
 if(TALE!=='da')hentTale(TALE).then(([h,t])=>brugTale(TALE,h,t)).catch(()=>{});
 async function human(id){return HUM[id]||null}
@@ -1096,13 +1097,13 @@ var lag=function(){return history.state&&history.state.lag},skub=function(){if(!
 if(lag())history.replaceState(null,'');
 closeMod=function(){var paa=M.classList.contains('on');lukM();if(paa)hent()};
 filmUI=function(){var g=document.getElementById('film');if(g&&g.lukFilm)g.lukFilm(true);var d=ui0.apply(this,arguments),x=d.querySelector('.fx'),foer=x.onclick;lukF=function(){if(d.lukFilm)d.lukFilm();else{foer();hent()}};x.onclick=lukF;skub();return d};
-document.addEventListener('nour-film-lukket',hent);
+document.addEventListener('nour-film-lukket',hent);window.NOUR_LAG={skub:skub,hent:hent};
 new MutationObserver(function(){if(M.classList.contains('on'))skub()}).observe(M,{attributes:true,attributeFilter:['class']});
-addEventListener('popstate',function(){if(lag())return;if(document.getElementById('film')&&lukF)lukF();if(M.classList.contains('on'))lukM()});
+addEventListener('popstate',function(){if(lag())return;if(document.getElementById('film')&&lukF)lukF();var dh=document.getElementById('dh');if(dh&&dh.lukRejse)dh.lukRejse(true);if(M.classList.contains('on'))lukM()});
 addEventListener('hashchange',function(){gaa()});if('scrollRestoration'in history)history.scrollRestoration='manual';gaa(true);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=1"></script>
+<script type="module" src="/nour/spil.js?v=2"></script>
 </body>
 </html>
