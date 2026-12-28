@@ -23,7 +23,7 @@ ilyas:{h:'Hvad gør man, når næsten ingen vil lytte?',q:'Hvad bad Ilyas (AS) s
 yunus:{h:'Hvor mørkt er der inde i en kæmpe fisk?',q:'Hvad gjorde Yunus (AS) i mørket?',v:['Han bad til Allah','Han sov','Han sang'],f:'Ja! Og Allah hørte ham. Allah hører altid.',o:['حُوت','hut','hval']},
 zakariya:{h:'Er det nogensinde for sent at bede?',q:'Hvad fandt Zakariya (AS) hos Maryam?',v:['Frugt og mad','Guld','Et brev'],f:'Ja! Og hun sagde, at det kom fra Allah.',o:['دُعَاء','dua','bøn til Allah']},
 isa:{h:'En baby, der kan tale? Hør, hvad han sagde!',q:'Hvad faldt ned fra palmetræet?',v:['Friske dadler','Æbler','Blade'],f:'Ja! Friske dadler til Maryam.',o:['نَخْلَة','nakhla','palme']},
-muhammad:{h:'Hvorfor kaldte alle ham den pålidelige?',q:'Hvad var det første ord fra Koranen?',v:['Læs!','Løb!','Sov!'],f:'Ja! Læs! Det er dejligt at lære.',o:['رَحْمَة','rahma','barmhjertighed']},
+muhammad:{h:'Hvorfor kaldte alle ham den pålidelige?',q:'Hvad var det første ord, englen sagde til Profeten ﷺ?',v:['Læs!','Løb!','Sov!'],f:'Ja! Læs! Det er dejligt at lære.',o:['رَحْمَة','rahma','barmhjertighed']},
 hulen:{h:'Hvor længe kan man sove i en hule?',q:'Hvor længe sov de unge i hulen?',v:['309 år','Én nat','En uge'],f:'Ja! Men de troede, at det kun var en dag.',o:['كَهْف','kahf','hule']},
 luqman:{h:'Kan du følge en klog fars råd?',q:'Hvordan skal man tale til andre?',v:['Med rolig stemme','Meget højt','Slet ikke'],f:'Ja! Gå roligt, og tal med en rolig stemme.',o:['حِكْمَة','hikma','visdom']},
 elefanten:{h:'Den store elefant ville ikke gå! Hvorfor mon?',q:'Hvem kastede små sten på hæren?',v:['Fuglene','Elefanten','Børnene'],f:'Ja! Flokke af fugle. Allah beskyttede Kaaba.',o:['فِيل','fil','elefant']},
@@ -37,7 +37,7 @@ elefanten:{h:'Den store elefant ville ikke gå! Hvorfor mon?',q:'Hvem kastede sm
 /* Spørgsmål og svar til at snakke om. Alt svares der på i selve historien. */
 export const SNAK={
 "adam":[["Hvorfor ville Iblis ikke bøje sig for Adam (AS)?","Han var stolt og syntes, at han var bedre end Adam (AS)."],["Hvad kan vi lære, når vi selv laver en fejl?","At vi skal sige undskyld, bede Allah om tilgivelse og prøve igen."]],
-"tre":[["Hvilke tre profeter handler historien om?","Idris (AS), Al-Yasa' (AS) og Dhul-Kifl (AS)."],["Skal man være kendt for at være et godt menneske?","Nej. Allah kender alt det gode, vi gør, også når ingen andre ser det."]],
+"tre":[["Hvem handler historien om?","Idris (AS), Al-Yasa' (AS) og Dhul-Kifl (AS)."],["Skal man være kendt for at være et godt menneske?","Nej. Allah kender alt det gode, vi gør, også når ingen andre ser det."]],
 "nuh":[["Hvem kom med om bord på båden?","Nuh (AS), de troende og et par af hver slags dyr."],["Hvor lagde båden til?","På bjerget al-Judi."]],
 "hud":[["Hvad troede folket 'Ad om sig selv?","At de var så stærke, at ingen kunne slå dem."],["Hvorfor var Hud (AS) ikke bange?","Fordi han stolede på Allah."]],
 "salih":[["Hvordan skulle folket og kamelen dele vandet?","De skulle have hver sin dag ved vandet."],["Hvad kan vi lære af historien?","At vi skal passe godt på dyr og lytte til Allah."]],
@@ -54,7 +54,7 @@ export const SNAK={
 "musa-hav":[["Hvad sagde Musa (AS), da folket blev bange?","At hans Herre var med ham og ville vise ham vejen."],["Hvordan kom de over havet?","Allah delte havet, så der blev en tør vej."]],
 "dawud":[["Hvem besejrede Jalut?","Dawud (AS), med Allahs hjælp."],["Hvad hedder bogen, som Allah gav Dawud (AS)?","Zabur."]],
 "sulayman":[["Hvad råbte den lille myre?","At de andre myrer skulle gå ind i deres huller, så ingen trådte på dem."],["Hvad fortalte fuglen Hudhud om?","En dronning i landet Saba, som tilbad solen."]],
-"ilyas":[["Hvad hed afguden, som folket tilbad?","Ba'l."],["Hvem kan skabe og hjælpe?","Kun Allah."]],
+"ilyas":[["Hvad hed afguden, som folket tilbad?","Ba'l."],["Hvem er vores Skaber, som vi tilbeder?","Kun Allah."]],
 "yunus":[["Hvorfor gik Yunus (AS) sin vej?","Han blev vred, fordi hans folk ikke ville lytte."],["Hvad lod Allah vokse for at give Yunus (AS) skygge?","En plante."]],
 "zakariya":[["Hvad bad Zakariya (AS) Allah om?","Et godt barn."],["Hvilket tegn fik Zakariya (AS)?","Han kunne ikke tale i tre dage."]],
 "isa":[["Hvad sagde baby Isa (AS) fra vuggen?","At han var Allahs tjener, og at Allah havde gjort ham til profet."],["Hvem hjalp Maryam, da hun var alene?","Allah. Han gav hende dadler og vand."]],
