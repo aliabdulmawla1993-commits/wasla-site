@@ -299,7 +299,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 .hd>.btn,.lng{flex:none;white-space:nowrap}nav.top{min-width:0}
 @media(min-width:861px){nav.top{gap:0}nav.top a{font-size:clamp(12.5px,1.15vw,14px);padding:8px clamp(4px,.7vw,9px)}.hd{gap:10px}}@media(min-width:861px) and (max-width:1060px){.hd>a.btn{display:none}}@media(min-width:861px){.sp-tr .hd>a.btn{display:none}.sp-tr nav.top a{font-size:clamp(11.5px,1.08vw,13.5px);padding-inline:clamp(3px,.55vw,8px)}}
 /* ---------- nour som app ---------- */
-.apk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:900px}.apk .card h3{font-size:22px;margin-bottom:8px}.apk p{margin:0;color:var(--mut)}.apk .btn{margin-top:16px}.apk ol{margin:0;padding-inline-start:22px;color:var(--mut)}.apk li{margin:7px 0}.apk .note{margin-top:12px}.apk .btn[disabled]{opacity:.6}
+.apk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:900px}.apk .card h3{font-size:22px;margin-bottom:8px}.apk p{margin:0;color:var(--mut)}.apk .btn{margin-top:16px}.apk ol{margin:0;padding-inline-start:22px;color:var(--mut)}.apk li{margin:7px 0}.apk .note{margin-top:12px}.apk #apGl{margin:0 0 14px;color:var(--tx);border-inline-start:3px solid var(--gold);padding-inline-start:12px}.apk #apGl[hidden]{display:none}.apk .btn[disabled]{opacity:.6}
 #app[data-st=klar] [data-a]:not([data-a~=klar]),#app[data-st=iphone] [data-a]:not([data-a~=iphone]),#app[data-st=andre] [data-a]:not([data-a~=andre]),#app[data-st=indbygget] [data-a]:not([data-a~=indbygget]),#app[data-st=inde] [data-a]:not([data-a~=inde]){display:none!important}
 .apb{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:16px}.apb[hidden]{display:none}.apb i{display:block;height:100%;width:0;background:var(--mint);border-radius:8px;transition:width .25s}.apk #apM{margin-top:12px;color:var(--mint);font-weight:700}.apk #apM.nej{color:var(--rose)}.apk #apM:empty{display:none}.idk{display:flex;flex-wrap:wrap;gap:10px}
 .sp-ar .bgo{display:none}.pl .chip button{direction:ltr}
@@ -504,7 +504,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div class="apk">
 <div class="card"><h3>📲 Læg på hjemmeskærmen</h3>
 <p data-a="klar">Tryk på knappen, og sig ja.</p><button class="btn b1" id="apBtn" data-a="klar">Læg på hjemmeskærmen</button>
-<ol data-a="iphone"><li>Tryk på Del (firkanten med en pil op). Kan du ikke se den, så tryk på ⋯ først.</li><li>Rul ned, og vælg "Føj til hjemmeskærm".</li><li>Tryk på "Tilføj".</li></ol>
+<p id="apGl" data-a="iphone" hidden>Opdatér først din iPhone eller iPad under Indstillinger → Generelt → Softwareopdatering. Ellers kan skærmen slukke eller lyden mangle, når I åbner Nour fra hjemmeskærmen. Kan den ikke opdateres, så brug Nour i Safari.</p><ol data-a="iphone"><li>Tryk på Del (firkanten med en pil op). Kan du ikke se den, så tryk på ⋯ først.</li><li>Rul ned, og vælg "Føj til hjemmeskærm".</li><li>Tryk på "Tilføj".</li></ol>
 <ol data-a="andre"><li>Tryk på browserens menu (⋮ eller ☰).</li><li>Vælg "Installer app" eller "Føj til startskærm".</li></ol>
 <p data-a="indbygget">Du har åbnet siden inde i en anden app. Åbn mitnour.com i Safari eller Chrome, så kan du lægge den på hjemmeskærmen.</p><button class="btn b1" id="apLink" data-a="indbygget">Kopiér linket</button>
 <p data-a="inde">Mit Nour ligger på din hjemmeskærm.</p></div>
@@ -1104,6 +1104,8 @@ function hentet(){const o=location.origin;return[...new Set(performance.getEntri
  const st=()=>{S.dataset.st=inde?'inde':INDBYGGET?'indbygget':inst?'klar':IOS?'iphone':'andre'};st();
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;st()});addEventListener('appinstalled',()=>{inst=null;inde=true;st()});
  $('#apBtn').onclick=()=>{if(!inst)return;const i=inst;inst=null;i.prompt();i.userChoice.then(st,st)};
+ /* Apples egne fejl: fra hjemmeskærmen kan siden først holde skærmen tændt fra iOS 18.4, og i 26.0 og 26.1 kan lyden mangle (rettet i 26.2). I de versioner beder vi om at opdatere først */
+ const iv=/Version\/(\d+)\.(\d+)/.exec(navigator.userAgent)||/ OS (\d+)_(\d+)/.exec(navigator.userAgent),nr=iv?iv[1]*100+ +iv[2]:0;$('#apGl').hidden=!(IOS&&nr&&(nr<1804||nr===2600||nr===2601));
  $('#apLink').onclick=async()=>{try{await navigator.clipboard.writeText('https://mitnour.com/#app');toast2($('#apLink'),'Linket er kopieret')}catch(e){}};
  const sig=(t,nej)=>{m.textContent=t;m.classList.toggle('nej',!!nej)},vis=q=>{B.hidden=false;B.firstElementChild.style.width=Math.round(q*100)+'%';B.setAttribute('aria-valuenow',Math.round(q*100))};
  if(LS.get('nour_gemt',null))sig('Historierne er gemt og virker nu uden internet.');

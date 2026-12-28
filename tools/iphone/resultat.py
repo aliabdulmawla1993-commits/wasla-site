@@ -1,0 +1,23 @@
+# læser telefonens egen log: hvor langt nåede historien, mens skærmen var låst?
+import json,sys,os,base64,subprocess,glob
+os.chdir('/tmp/skud')
+for port in ('8102','8101'):
+    try:L=[json.loads(x) for x in open(f'log-{port}.txt',encoding='utf8') if x.strip()]
+    except Exception as e:print('ingen log',port,e);continue
+    if not L:print('tom log',port);continue
+    t0=L[0]['ur'];print(f'\n=== log {port} ({len(L)} linjer)');sidst=None
+    for i,x in enumerate(L):
+        if x['h']=='tid' and sidst and x['ur']-sidst<9000:continue
+        if x['h']=='tid':sidst=x['ur']
+        print(f"{(x['ur']-t0)/1e3:7.1f}s",json.dumps({k:v for k,v in x.items() if k not in('ur','sek')},ensure_ascii=False)[:420])
+    a=None
+    for i,x in enumerate(L):
+        if x['h']=='### LÅST':a=i
+        if x['h']=='### VÆKKES' and a is not None:
+            foer=[y for y in L[:a] if y['h']=='tid'];inde=[y for y in L[a:i] if y['h']=='tid'];app=foer and foer[-1].get('app')
+            print('RESULTAT',port,'hjemmeskærm' if app else 'Safari','| låst i',round((x['ur']-L[a]['ur'])/1e3),'s | før: del',foer and foer[-1]['k'],'tid',foer and foer[-1]['tid'],'| låst: første',inde and (inde[0]['k'],inde[0]['tid']),'sidste',inde and (inde[-1]['k'],inde[-1]['tid']),'| lydsekunder fortalt, mens låst:',round((inde[-1]['ur']-L[a]['ur'])/1e3) if inde else 0,'| skjult:',sorted({y['skjult'] for y in inde}))
+for f in sorted(glob.glob('*.jpg')):
+    subprocess.run(['sips','-Z','620','-s','formatOptions','40',f,'--out','/tmp/lille.jpg'],capture_output=True)
+    try:b=base64.b64encode(open('/tmp/lille.jpg','rb').read()).decode()
+    except Exception:continue
+    for i in range(0,len(b),3000):print('BILLEDE',f[:-4],i//3000,b[i:i+3000])

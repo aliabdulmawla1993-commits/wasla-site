@@ -2,20 +2,36 @@ name: iPhonetest
 on:
   push:
     branches: ['claude/nour-skaerm']
-    paths: ['tools/iphonetest.py']
+    paths: ['tools/iphone/**']
+permissions: {contents: read}
 jobs:
   iphone:
     strategy: {fail-fast: false, matrix: {include: [{maskine: macos-15-intel, ios: '18'}, {maskine: macos-latest, ios: '26'}]}}
     runs-on: ${{ matrix.maskine }}
-    timeout-minutes: 40
-    env: {IOS: '${{ matrix.ios }}'}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site f6abf19a625013b4e51b21b0f934efe30d1760c7 && git checkout -q FETCH_HEAD && git log -1 --oneline
-      - run: sudo safaridriver --enable && xcodebuild -version && sw_vers
-      - run: |
-          node tools/server.mjs "$PWD" 8102 & node tools/server.mjs /tmp/gammel 8101 &
-          sleep 2; mkdir -p /tmp/skud; cd /tmp/skud; python3 -u "$GITHUB_WORKSPACE/tools/iphonetest.py" 8102 8101
-      - uses: actions/upload-artifact@v4
+      - name: Hent den gamle udgave
+        run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site f6abf19a625013b4e51b21b0f934efe30d1760c7 && git checkout -q FETCH_HEAD && git log -1 --oneline
+      - name: Start telefonen
+        run: |
+          xcodebuild -version
+          python3 - <<'PY' > /tmp/udid
+          import json,subprocess
+          D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          V=sorted((tuple(int(x) for x in r.split('iOS-')[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-${{ matrix.ios }}-' in r for d in l if d['name'].startswith('iPhone'))
+          n=max(v[0] for v in V);v=[v for v in V if v[0]==n][0];print(v[2])
+          import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
+          PY
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+      - name: Byg prøven
+        run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
+      - name: Prøv
+        run: |
+          mkdir -p /tmp/skud
+          node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt & node tools/iphone/server.mjs /tmp/gammel 8101 /tmp/skud/log-8101.txt &
+          sleep 2; xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png; sleep 25
+          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO 2>&1 | grep -vE "^\s+t =|^$" | tail -900
+      - name: Resultat
         if: always()
-        with: {name: 'iphone-${{ matrix.maskine }}', path: /tmp/skud/*.jpg}
+        run: python3 tools/iphone/resultat.py
