@@ -5,6 +5,7 @@ import numpy as np, torch
 from huggingface_hub import snapshot_download
 sys.path.insert(0, 'tools')
 import oere
+import warnings
 DEL, AF = int(sys.argv[1]), int(sys.argv[2]); START = time.time(); GR = 60 * 60; D = 'cases/nour-lyd'
 torch.set_num_threads(os.cpu_count())
 T = [x for x in json.load(open(f'{D}/tekster.json')) if not os.path.exists(f"{D}/{x['id']}.mp3")]
@@ -15,23 +16,25 @@ if DEL == 0:
             try:
                 asyncio.run(edge_tts.Communicate(x['text'], 'ar-SA-HamedNeural', rate='-15%').save(f"{D}/{x['id']}.mp3")); print('ar', x['id'], os.path.getsize(f"{D}/{x['id']}.mp3"), flush=True); break
             except Exception as e: print('ar fejl', x['id'], repr(e)[:90], flush=True); time.sleep(4)
-    # den oprindelige danske fortællerstemme først: roligt, ét klip ad gangen, højst 20 minutter
-    ud = [('(AS)', 'alejhi salaam'), ('Yunus', 'Junus'), ('Hajar', 'Haadjar')]; g0 = time.time(); igen = [x for x in T if x['lang'] == 'da']
-    while igen and time.time() - g0 < 40 * 60:
-        for x in list(igen):
-            t = x['text']
-            for a, b in ud: t = t.replace(a, b)
-            try:
-                f = f"{D}/{x['id']}.mp3"; asyncio.run(asyncio.wait_for(edge_tts.Communicate(t, 'da-DK-ChristelNeural', rate='-8%').save('/tmp/c.mp3'), 25))
-                if os.path.getsize('/tmp/c.mp3') > 1500: subprocess.run(['cp', '/tmp/c.mp3', f], check=True); igen.remove(x); print('fortæller', x['id'], flush=True)
-            except Exception: pass
-            time.sleep(4)
-    T = [x for x in T if not os.path.exists(f"{D}/{x['id']}.mp3")]; START = time.time()
+    pass
+import nour_ord
+TT = {}; igen = [x for x in T if x['lang'] == 'da'][DEL::AF]; g0 = time.time()
+while igen and time.time() - g0 < 30 * 60:
+    for x in list(igen):
+        fig = x['id'].startswith('laer-'); f = f"{D}/{x['id']}.mp3"; dele = nour_ord.tale(x['text'])
+        try:
+            t = asyncio.run(asyncio.wait_for(nour_ord.lav(' '.join(d for d in dele if d), 'da-DK-ChristelNeural', '+4%' if fig else '-8%', '+38Hz' if fig else '+0Hz', f + '.tmp', dele), 25))
+            os.replace(f + '.tmp', f); TT[x['id']] = t; igen.remove(x); print('fortæller', x['id'], flush=True)
+        except Exception as e: print('igen', x['id'], repr(e)[:80], flush=True)
+        time.sleep(5)
+os.system(f'rm -f {D}/*.tmp'); os.makedirs('tools/log', exist_ok=True); json.dump(TT, open(f'tools/log/tid-{DEL}.json', 'w'))
+T = igen; T0 = [x for x in T if not os.path.exists(f"{D}/{x['id']}.mp3")]; START = time.time()
 # udtale: skrives, som det skal lyde på dansk
 SIG = [('(AS)', 'alejhi salaam'), ('ﷺ', 'salla Allahu alejhi va sallam'), ('Bismillah', 'Bismillaa'), ('InshaAllah', 'Insja-Allaah'), ('Alhamdulillah', 'Alhamdulillaah'), ('Nuh', 'Nuuh'), ('Yunus', 'Junus'), ('Hajar', 'Hadjar'), ('Luqman', 'Lukmaan'), ('Safa', 'Safaa'), ('Zamzam', 'Zamzam'), ('Sulayman', 'Sulejman'),
  ('Yusuf', 'Jusuf'), ('Ismail', 'Ismaa-il'), ('Makkah', 'Makka'), ('wudu', 'vuduu'), ('dua ', 'du-aa '), ('islam', 'islaam'), ('suraer', 'suraer'), ('salam ', 'salaam '), ('309 år', 'Tre hundrede og ni år')]
 FREMMED = re.compile(r'\(AS\)|ﷺ|Allah|Bismillah|Nuh|Yunus|Luqman|Hajar|Zamzam|Sulayman|Yusuf|Ismail|Ibrahim|Muhammad|Makkah|wudu|dua |islam|sura|salam |Ramadan|Koran')
-T = [x for x in T if x['lang'] == 'da']; T.sort(key=lambda x: len(x['text'])); T = T[DEL::AF]; print('tekster', len(T), flush=True)
+T = [x for x in T if x['lang'] == 'da']; T.sort(key=lambda x: len(x['text'])); print('tekster', len(T), flush=True)
+if not T: json.dump([], open(f'tools/log/dansk9-{DEL}.json', 'w')); sys.exit()
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 m = ChatterboxMultilingualTTS.from_local(snapshot_download('CoRal-project/roest-v3-chatterbox-500m'), device='cpu')
 _, pr, mo = oere.model(); log = []
@@ -68,4 +71,4 @@ for x in T:
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
 os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk9-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
-# runde 9
+# runde 10
