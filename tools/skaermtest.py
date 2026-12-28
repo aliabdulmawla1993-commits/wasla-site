@@ -1,7 +1,8 @@
 """Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>"""
-import sys,json
+import sys,json,urllib.request
 from playwright.sync_api import sync_playwright
 PORT=sys.argv[1];ok=0;ned=[]
+K=lambda x:urllib.request.urlopen(f'http://localhost:{PORT}/__{x}').read()
 def P(n,b,x=''):
     global ok
     if b:ok+=1
@@ -37,5 +38,14 @@ with sync_playwright() as p:
             for hv,id in (('fra lageret','historie-salih-1'),('fra lageret igen','historie-salih-2'),('fra nettet','historie-ilyas-2'),('fra lageret 3','historie-salih-3')):
                 g.evaluate(f"PRV='{id}'");gemt=g.evaluate(f"caches.match(HUM['{id}']).then(m=>!!m)");g.click('#pr');g.wait_for_timeout(2600);t=g.evaluate('AUD.currentTime');g.wait_for_timeout(1000);P(navn+f': lydfil {hv}',g.evaluate('AUD.currentTime')>t+.6 and not g.evaluate('!!AUD.error'),{'serviceworker':sw,'gemt':gemt,'første lyd efter ms':g.evaluate('LAT'),'t':t});g.evaluate("AUD.pause()")
         except Exception as e:P(navn+': '+str(e)[:300],False)
-        print('vågen skærm:',g.evaluate('WL'));P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
+        try:
+            # som app: serviceworker i roden, gem historierne, sluk nettet, og se en film
+            g.goto(f'http://localhost:{PORT}/?sprog=da#app');g.wait_for_timeout(4500);g.reload();g.wait_for_timeout(2500)
+            r=g.evaluate("navigator.serviceWorker.getRegistrations().then(R=>[R.map(r=>new URL(r.scope).pathname),navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).pathname,document.querySelector('#app').dataset.st])");P(navn+': app: serviceworker i roden',r[0]==['/'] and r[1]=='/sw.js',r)
+            g.click('#apGem');g.wait_for_function("!document.querySelector('#apGem').disabled",timeout=120000,polling=300);t=g.evaluate("document.querySelector('#apM').textContent");P(navn+': app: historierne er gemt','gemt og virker' in t,t)
+            K('ned');g.goto(f'http://localhost:{PORT}/?fbclid=x#historier');g.wait_for_timeout(2500);P(navn+': uden net: siden åbner',g.evaluate("document.querySelectorAll('#stories .story').length")==26)
+            g.click('#stories .sfilm[data-i="15"]');g.wait_for_function("window.NF&&NF.k>=0&&AUD.src.startsWith('blob')&&AUD.currentTime>1.5",timeout=45000,polling=300);P(navn+': uden net: film med stemme',True,{'billede':g.evaluate("!!(NF.stage()&&NF.stage().b)")})
+        except Exception as e:P(navn+': app: '+str(e)[:250],False)
+        finally:K('op')
+        print('vågen skærm:',g.evaluate('WL'));er=[x for x in er if not any(w in x.lower() for w in ('fetch','load failed','network'))];P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)

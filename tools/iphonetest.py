@@ -1,4 +1,4 @@
-"""Rigtig Safari i Apples iPhone-simulator: går historien i stå, når skærmen slukkes, og fortsætter den nye udgave?  python3 iphonetest.py <ny port> <gammel port>"""
+"""Prøve på rigtig Safari i Apples iPhone-simulator: går historien i stå, når skærmen slukkes, og fortsætter den nye udgave?  python3 iphonetest.py <ny port> <gammel port>"""
 import base64,json,subprocess,sys,time,urllib.request,urllib.error
 def sh(*a,t=180):
     try:r=subprocess.run(a,capture_output=True,text=True,timeout=t);return (r.stdout+r.stderr).strip()

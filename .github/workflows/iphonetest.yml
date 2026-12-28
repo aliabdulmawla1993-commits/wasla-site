@@ -5,7 +5,8 @@ on:
     paths: ['tools/iphonetest.py']
 jobs:
   iphone:
-    runs-on: macos-15
+    strategy: {fail-fast: false, matrix: {maskine: [macos-latest, macos-15-intel]}}
+    runs-on: ${{ matrix.maskine }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -16,4 +17,4 @@ jobs:
           sleep 2; mkdir -p /tmp/skud; cd /tmp/skud; python3 -u "$GITHUB_WORKSPACE/tools/iphonetest.py" 8102 8101
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: iphone, path: /tmp/skud/*.jpg}
+        with: {name: 'iphone-${{ matrix.maskine }}', path: /tmp/skud/*.jpg}
