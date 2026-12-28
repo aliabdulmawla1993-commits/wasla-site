@@ -55,11 +55,11 @@ export const SNAK={
 "dawud":[["Hvem besejrede kæmpen Jalut?","Dawud (AS), med Allahs hjælp."],["Hvad hedder bogen, som Allah gav Dawud (AS)?","Zabur."]],
 "sulayman":[["Hvad råbte den lille myre?","At de andre myrer skulle gå ind i deres huller, så ingen trådte på dem."],["Hvad fortalte fuglen Hudhud om?","En dronning i landet Saba, som tilbad solen."]],
 "ilyas":[["Hvad hed afguden, som folket tilbad?","Ba'l."],["Hvem kan skabe og hjælpe?","Kun Allah."]],
-"yunus":[["Hvorfor gik Yunus (AS) sin vej?","Han blev ked af det, fordi hans folk ikke ville lytte."],["Hvad lod Allah vokse for at give Yunus (AS) skygge?","En plante."]],
+"yunus":[["Hvorfor gik Yunus (AS) sin vej?","Han blev vred og ked af det, fordi hans folk ikke ville lytte."],["Hvad lod Allah vokse for at give Yunus (AS) skygge?","En plante."]],
 "zakariya":[["Hvad bad Zakariya (AS) Allah om?","Et godt barn."],["Hvilket tegn fik Zakariya (AS)?","Han kunne ikke tale i tre dage."]],
 "isa":[["Hvad sagde baby Isa (AS) fra vuggen?","At han var Allahs tjener, og at Allah havde gjort ham til profet."],["Hvem hjalp Maryam, da hun var alene?","Allah. Han gav hende dadler og vand."]],
 "muhammad":[["Hvad betyder al-Amin?","Den pålidelige."],["Hvem rejste med Profeten ﷺ til Madinah?","Hans ven Abu Bakr."]],
 "hulen":[["Hvorfor flygtede de unge?","Kongen ville tvinge dem til at tilbede andre end Allah."],["Hvem lå ved indgangen til hulen?","Deres hund."]],
-"luqman":[["Hvem skal man være god mod, siger Luqman?","Sin mor og far."],["Hvor små ting kan Allah se?","Selv et lille sennepsfrø i en klippe."]],
+"luqman":[["Hvem skal vi være gode mod, siger Allah i Koranen?","Vores mor og far."],["Hvor små ting kan Allah se?","Selv et lille sennepsfrø i en klippe."]],
 "elefanten":[["Hvad ville kong Abraha?","Han ville ødelægge Kaaba."],["Hvem beskyttede Kaaba?","Allah."]]
 };
