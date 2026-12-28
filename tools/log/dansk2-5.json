@@ -1,0 +1,30 @@
+[
+{
+"id": "laer-salih-q-0",
+"tekst": "En kamelhoppe",
+"hoert": "en kamel hoppe",
+"r": 1,
+"ok": true
+},
+{
+"id": "godt-3",
+"tekst": "Del noget, du er glad for, med en anden.",
+"hoert": "det er noget du er glad for med en anden",
+"r": 0.933,
+"ok": false
+},
+{
+"id": "spil-bobler",
+"tekst": "Lyt til bogstavet, og tryk på den rigtige boble.",
+"hoert": "lyt til bogstavet og tryk på den rigtige bobble",
+"r": 1,
+"ok": true
+},
+{
+"id": "spil-familie",
+"tekst": "Send telefonen rundt. Små og store får hver deres spørgsmål.",
+"hoert": "send telefonen rundt små og store får hver deres spørgsmål",
+"r": 1,
+"ok": true
+}
+]
