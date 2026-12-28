@@ -196,3 +196,14 @@ Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/ca
 - Lyset er regnet ud på forhånd i tre lag (himmel, sol, lamper) og blandes på siden. Derfor kan tidspunktet ændres uden ventetid, også på mobilen. Rum og møbler er tegnet i kode i `tools/taarn` (`plan_e.py` er etagen, `plan_p.py` penthousen, `moebler.py` møblerne). Byg igen med `tools/taarn/byg.sh`, og hæv `V` i `bolig-3d-model.js`.
 - `gangtjek.py` stopper ikke bygningen, men viser, om man kan gå til alle rum. Ret døre eller møbler, hvis et rum står som SPÆRRET.
 - De små billeder i `media/taarn/r/` (vises, når musen holdes over et rum) er taget fra visningen selv.
+
+## QR-menuen (menu/, qr-menu/ og lib/qr.js, 28.12.2026)
+
+Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. Figuren hedder Kurt: de tre store firkanter i koden er hans øjne.
+
+- `/menu/` er det, gæsten ser. Links: `/menu/#n=Café Sol&t=kaffe&b=7&l=en`. `n` er stedets navn, `t` typen (`sahten`, `forno`, `kaffe`), `b` bordet og `l` sproget (`da`, `en`, `ar`). Uden `l` følger siden telefonens sprog. Intet sendes nogen steder hen: listen til tjeneren bliver på gæstens telefon. Siden er `noindex`, fordi stederne er opdigtede.
+- `menu/retter.js` har retter, priser og indhold på tre sprog. Én ret er `[id, pris, [indhold], kost, billede, {da, en, ar}]`. Kosten er `'vegansk'`, `'vegetar'`, `'loebe'` (vegetarisk, men med osteløbe) eller tom. Billeder ligger i `media/menu/<id>.webp`.
+- Listen til tjeneren er altid på dansk først. Har gæsten valgt noget fra, står det i rødt øverst og ved de retter, der alligevel indeholder det.
+- `/qr-menu/` er siden til ejeren (engelsk og arabisk med `?l=en` og `?l=ar`). Den danske tekst står i HTML'en, de to andre sprog i `tekst.js`. `side.js` styrer prøven, prisknapperne og print. `skilt.js` tegner skiltene (`kurt`, `enkel`, `fliser`, `tern`, `markise`) til skærm, billede og papir.
+- `lib/qr.js` laver selve koden uden tjenester udefra: `QR.svg(tekst)`, `QR.bedst(tekst)` og `QR.dele(tekst)`. Koden kan kun scannes, når øjnene kigger lige ud, så `QR.liv(el)` lader dem altid falde til ro. Ret ikke i mønsteret uden at scanne resultatet bagefter.
+- Til en rigtig kunde: kopiér `menu/` over på kundens side, skriv retterne i `retter.js`, og fjern bjælken og linjerne med "Eksempel". Lad kunden læse allergenerne igennem, før koden kommer på bordet.

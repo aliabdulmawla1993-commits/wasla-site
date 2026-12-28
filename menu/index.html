@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="da" dir="ltr" data-t="sahten">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menu · Sahten · Eksempel fra Wasla</title>
+<meta name="description" content="Sådan ser en menu ud bag en QR-kode: på gæstens eget sprog, uden app og uden PDF. Eksempel fra Wasla.">
+<link rel="canonical" href="https://wasla.dk/qr-menu/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Scan mig. Jeg er ikke en PDF."><meta property="og:description" content="En menu bag en QR-kode: på gæstens eget sprog og uden app. Eksempel fra Wasla."><meta property="og:image" content="https://wasla.dk/media/menu/og.jpg"><meta property="og:url" content="https://wasla.dk/menu/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#131b4a">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/menu/menu.css?v=1">
+</head>
+<body>
+<a class="ex" href="/qr-menu/"><span id="ex1">Eksempel fra Wasla</span><b id="ex2">Få jeres egen</b></a>
+<div class="side">
+<header class="hoved">
+  <div class="baand" aria-hidden="true"></div>
+  <div class="vaerk"><div class="sprog" role="group" aria-label="Sprog / Language / اللغة"><button type="button" data-l="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="ar" lang="ar" aria-label="العربية">ع</button></div>
+  <button type="button" class="lys" id="lys" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1.8 2 2.7 3.5 2.7 4.8a2.7 2.7 0 0 1-5.4 0c0-1.3.9-2.8 2.7-4.8zM8.5 13h7v8.5h-7zM12 13v-2.6"/></svg></button></div>
+  <div class="plade"><p class="slags" id="slags">Libanesisk restaurant</p><h1 id="navn">Sahten</h1><p class="hej" id="hej">Velkommen</p></div>
+</header>
+<section class="filter" aria-labelledby="ft"><p id="ft"></p><div class="chips" id="chips"></div></section>
+<nav class="kat" id="kat" aria-label="Menu"></nav>
+<main id="menu"></main>
+<footer class="fod" id="fod"></footer>
+</div>
+<div class="bar" id="bar"><button type="button" id="vis"><span id="bart"></span><i id="barv"></i></button></div>
+<dialog class="ark" id="ark" aria-labelledby="arkh"></dialog>
+<dialog class="tjener" id="tjener" aria-label="Til tjeneren"></dialog>
+<noscript><p style="padding:20px">Menuen kræver JavaScript. Spørg tjeneren om et papirkort.</p></noscript>
+<script src="/menu/retter.js?v=1"></script>
+<script src="/menu/menu.js?v=1"></script>
+</body>
+</html>
