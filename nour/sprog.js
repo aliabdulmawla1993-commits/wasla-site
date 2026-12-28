@@ -39,7 +39,12 @@ var W={/* ord i kildehenvisninger */
  ur:{'Koranen':'قرآن','sura':'سورۂ','og':'اور','Hulen Hira':'غارِ حرا','vers':'آیات'},
  fa:{'Koranen':'قرآن','sura':'سوره','og':'و','Hulen Hira':'غار حرا','vers':'آیه'},
  ku:{'Koranen':'Quran','sura':'sûreya','og':'û','Hulen Hira':'Şikefta Hira','vers':'ayet'}}[L]||{};
-function words(s){return s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilsenen|Naboen|Samtykke/g,function(m){return W[m]||m})}
+/* navne på samlinger og suraer med arabiske bogstaver */
+var NV=window.NOUR_RTL[L]?{'Bukhari':L==='ar'?'البخاري':'بخاری','Muslim':'مسلم','Tirmidhi':L==='ar'?'الترمذي':'ترمذی','Abu Dawud':L==='ar'?'أبو داود':L==='ur'?'ابو داؤد':'ابو داود','Zamzam':'زمزم','Sira':L==='ar'?'السيرة':'سیرت','Ibn Ishaq':L==='ar'?'ابن إسحاق':'ابن اسحاق',
+ 'Luqman':L==='ar'?'لقمان':'لقمان','Yusuf':'يوسف','al-Anbiya':'الأنبياء','as-Saffat':'الصافات','al-Fil':'الفيل','al-Kahf':'الكهف','hasan':'حسن'}:{};
+function words(s){s=s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilsenen|Naboen|Samtykke/g,function(m){return W[m]||m});
+ if(window.NOUR_RTL[L])s=s.replace(/Abu Dawud|Ibn Ishaq|al-Anbiya|as-Saffat|al-Kahf|al-Fil|Bukhari|Muslim|Tirmidhi|Zamzam|Sira|Luqman|Yusuf|hasan/g,function(m){return NV[m]||m}).replace(/,/g,'،');
+ return s}
 var X=function(d){var t=DICT.get(K(d));return t||d};
 /* skabeloner med tal og navne */
 var TPL=[
@@ -63,6 +68,7 @@ var TPL=[
  [/^(.+) \(i morgen\)$/,function(m){return (tr(m[1])||m[1])+' ('+(tr('i morgen')||'i morgen')+')'}],
  [/^(\d+) \/ (\d+) udenad$/,function(m){return '⭐ '+m[1]+'/'+m[2]}],
  [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
+ [/^(Bukhari|Muslim|Tirmidhi|Abu Dawud) \d.*$/,function(m){return words(m[0])}],
  [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],
  [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\), Asr efter Shafi'i\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°), Asr according to Shafi'i.",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°), ikindi Şafii'ye göre.",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°)، والعصر على المذهب الشافعي.',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)، عصر شافعی کے مطابق۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°)، عصر به مذهب شافعی.',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°), esr li gorî Şafiî."})[L]}]
 ];
