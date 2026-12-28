@@ -42,6 +42,8 @@ body.dag:not(.inde) #skygge{background:radial-gradient(60vw 72vh at var(--hj) 10
 /* top */
 #top{position:fixed;left:0;right:0;top:0;padding:var(--t) var(--l) 0;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}#top>*{pointer-events:auto}
 #mrk{display:grid;flex:0 1 auto;min-width:0;line-height:1.2;margin-inline-start:4px;text-shadow:0 1px 12px rgba(20,14,24,.5)}#mrk b{font-weight:750;font-size:17px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mrk span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* iPhone: teksten vokser ikke af sig selv på tværs, og et langt tryk på en knap markerer ikke teksten */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,.pil,.rund,.pin{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* luft om linjerne, så skyggen og de arabiske prikker under linjen ikke skæres af */
 #mrk{pointer-events:none}#mrk b,#mrk span{padding:7px 13px;margin:-7px -13px}
 #komp{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;direction:ltr}#komp svg{width:36px;height:36px}body.inde #komp,body.dukke #komp{opacity:1}
