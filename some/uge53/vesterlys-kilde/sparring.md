@@ -9,7 +9,7 @@ Tårnet, navnet, priserne og status er opdigtede, og det står på siden. Den å
 
 SIDEN (wasla.dk/cases/bolig-3d.html)
 1. Et tårn ved havnen i solnedgang, som man drejer med fingeren. Tekst: "24 ledige boliger", "Vesterlys", "Femten etager ved vandet. Vælg en etage, løft taget af, og gå indenfor." Tal: 15 etager, 43 boliger, 1 penthouse. Knapper: "Gå indenfor", "Se boligerne", "Book" og en skyder Dag / Solnedgang / Aften. Under navnet står "Demo fra Wasla". Hjælp: "Træk for at dreje. Tryk på en etage."
-2. Tryk på en etage: låget løftes af, og man ser tre møblerede lejligheder ovenfra med mærkerne "9. tv 7.085.000 kr." (grøn, ledig), "9. mf" og "9. th Solgt" (rød).
+2. Tryk på en etage: låget løftes af, og man ser tre møblerede lejligheder ovenfra med mærkerne "9. tv" (grøn, ledig), "9. mf" (grøn) og "9. th" (rød, solgt). På pc står prisen også på mærket.
 3. Tryk på en lejlighed: rummene får numre 1-7. Tryk på et rum, og kameraet flyver ned i øjenhøjde.
 4. I rummet: træk for at kigge, tryk på gulvet for at gå. Knapper: rum 1-7, "Plan" (plantegning) og "Se hele boligen".
 5. "Se boligerne": liste med filtre (alle, ledige, 2, 3 og 4 værelser), areal og pris.
