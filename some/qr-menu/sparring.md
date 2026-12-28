@@ -13,13 +13,13 @@ Du ejer en café i en dansk by. Du har 14 borde, et menukort med 40 retter og ik
 
 ## Siden (wasla.dk/qr-menu, også på engelsk og arabisk)
 
-**Scan mig. Jeg er ikke en PDF.** Gæsten scanner koden på bordet og får menuen på dansk, engelsk eller arabisk. Tjeneren får altid bestillingen på dansk. Kun menuen: 1.995 kr. og derefter 95 kr. om måneden, ekskl. moms.
+**Scan mig. Jeg er ikke en PDF.** Gæsten scanner koden på bordet og får menuen på dansk, engelsk eller arabisk. Så viser gæsten sin liste til tjeneren, og den står på dansk. Kun menuen: 1.995 kr. og derefter 95 kr. om måneden, ekskl. moms.
 
 **Prøv den som ejer.** Man skriver sit navn, skifter en pris og melder en ret udsolgt, og menuen på telefonen ved siden af ændrer sig med det samme. Der står, at det er en prøve, og at retter og priser er opdigtede.
 
 **Én kode. Tre ting bliver nemmere.**
 
-- Gæsten læser på sit eget sprog. Telefonen vælger selv sproget. Og spiser gæsten ikke nødder, viser menuen, hvad der er tilbage.
+- Gæsten læser på sit eget sprog. Telefonen vælger selv sproget. Vil gæsten undgå nødder, viser menuen, hvilke retter der står uden nødder i jeres oplysninger. Ved allergi skal gæsten altid spørge tjeneren.
 - Tjeneren læser på dansk. Gæsten lægger retter på en liste og viser den frem. Bord, antal og allergier står med store bogstaver.
 - I skifter menu uden at trykke nyt. Koden på bordet er den samme. Det er kun menuen bag den, der bliver rettet.
 
@@ -69,7 +69,7 @@ Vil I have ham på jeres borde? 1.995 kr. én gang og derefter 95 kr. om månede
 
 Hvilken restaurant trænger til en Kurt? Tag dem 👇
 
-Sahten er et opdigtet sted, og retter og priser i videoen er eksempler.
+Sahten er et opdigtet sted, og retter og priser i videoen er eksempler. Har du allergi, så sig det altid til tjeneren.
 
 #restaurant #café #menukort #qrkode #wasla
 
@@ -99,7 +99,7 @@ Tekst:
 
 Tre øjne. Ingen lommer. Og en klar holdning til PDF'er. 🙃
 
-Kurt er koden på bord 7. Gæsten scanner ham og læser menuen på sit eget sprog. Spiser gæsten ikke nødder, viser menuen, hvad der er tilbage. Og tjeneren får listen på dansk.
+Kurt er koden på bord 7. Gæsten scanner ham, læser menuen på sit eget sprog og viser tjeneren sin liste på dansk. Vil gæsten undgå nødder, viser menuen, hvilke retter der står uden. Ved allergi: Spørg altid tjeneren.
 
 Se menuen: wasla.dk/menu
 Pris på menuen alene: 1.995 kr. én gang og derefter 95 kr. om måneden, ekskl. moms.
