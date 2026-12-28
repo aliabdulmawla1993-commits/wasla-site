@@ -28,7 +28,7 @@
 .trin{font-weight:800;color:#1b36c8;font-size:22px;letter-spacing:-.025em;line-height:1.25;margin-bottom:18px}
 .kort{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:var(--r);overflow:hidden;background:var(--cb);color:var(--ct)}
 .led:nth-child(even) .kort{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.led:nth-child(even) .bil{order:2}
-.bil{position:relative;overflow:hidden;aspect-ratio:3/2;align-self:stretch}.bil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}
+.bil{position:relative;overflow:hidden}.bil::before{content:"";display:block;padding-top:66.67%}.bil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}
 @media(hover:hover){.kort:hover .bil img{transform:scale(1.045)}}
 .tx{padding:clamp(24px,3.2vw,46px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
 .tx small{font-size:15px;font-weight:600;color:var(--cl)}
@@ -72,19 +72,19 @@
 
 <section class="sec" id="demoer"><div class="wrap shead"><h2>Følg boligen<br><em>hele vejen hjem.</em></h2><p class="mut">Hver demo passer til ét sted i salget. Boligerne er opdigtede.</p></div>
 <ol class="wrap vej">
-<li class="led fade"><p class="trin">Før det er bygget</p>
+<li class="led"><p class="trin">Før det er bygget</p>
 <article class="kort" style="--cb:#efe9df;--ct:#1d1a16;--cl:#8a5a2b;--ca:#1d1a16;--cat:#efe9df"><div class="bil"><img srcset="/media/case/byg-600.webp 600w, /media/case/byg-900.webp 900w, /media/case/byg-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 660px" src="/media/case/byg-1200.webp" alt="Hvidt hus med træfacade, have og pool, bygget op i 3D" width="1200" height="800" loading="lazy"></div>
 <div class="tx"><small>Fra tegning til hjem</small><h3 style="font-family:'Fraunces';font-weight:400">Hus 07</h3><p>Køberen scroller, og huset bygger sig selv op: plantegning, vægge og dæk, træ og glas. Til sidst står hjemmet der med have og vand.</p><ul><li>Fem trin fra streg til færdigt hjem</li><li>Huset skæres op, så man ser indretningen</li></ul><a class="go" href="/cases/byg.html">Se huset blive bygget</a></div></article></li>
-<li class="led fade"><p class="trin">Når der skal vælges</p>
+<li class="led"><p class="trin">Når der skal vælges</p>
 <article class="kort" style="--cb:#2a1d30;--ct:#f8eadd;--cl:#ffc79d;--ca:#ffb07c;--cat:#2a1d30"><div class="bil"><img srcset="/media/case/vesterlys-stue-600.webp 600w, /media/case/vesterlys-stue-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 660px" src="/media/case/vesterlys-stue-1200.webp" alt="Stue med buet glasfacade og udsigt over vandet ved solnedgang" width="1200" height="800" loading="lazy"></div>
 <div class="tx"><small>Et helt tårn i 3D</small><h3 style="letter-spacing:-.035em;font-weight:800">Vesterlys</h3><p>Køberen drejer tårnet, løfter en etage ud og går rundt i lejligheden. I dagslys, ved solnedgang og om aftenen.</p><ul><li>43 boliger med status, pris og plantegning</li><li>Hver bolig har sit eget link til annoncer og mails</li></ul><a class="go" href="/cases/bolig-3d.html">Gå ind i tårnet</a><p class="lille">Findes også i en enkel udgave: <a href="/cases/etage.html">etagevælgeren Strandparken</a></p></div></article></li>
-<li class="led fade"><p class="trin">Når boligen er til salg</p>
+<li class="led"><p class="trin">Når boligen er til salg</p>
 <article class="kort" style="--cb:#0d0b09;--ct:#f4efe7;--cl:#ecd2a6;--ca:#ecd2a6;--cat:#0d0b09"><div class="bil"><img srcset="/media/villa/ude-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 660px" src="/media/villa/ude-1200.webp" alt="Villa med pool i solnedgang" width="1200" height="620" loading="lazy"></div>
 <div class="tx"><small>Boligfilm</small><h3 style="font-weight:400;letter-spacing:-.045em">Villa Solhav</h3><p>Køberen scroller sig fra udsigten, forbi poolen og ind i suiten. Én bolig, fortalt som en film.</p><ul><li>Store fotos med langsom zoom og overgange</li><li>Rum-menu, fakta og booking af fremvisning</li></ul><a class="go" href="/cases/bolig.html">Se boligfilmen</a></div></article></li>
-<li class="led fade"><p class="trin">Før køberen flytter ind</p>
+<li class="led"><p class="trin">Før køberen flytter ind</p>
 <article class="kort" style="--cb:#17503f;--ct:#f1f6f2;--cl:#ffd400;--ca:#ffd400;--cat:#10302a"><div class="bil"><img srcset="/media/case/indret-delt-600.webp 600w, /media/case/indret-delt-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 660px" src="/media/case/indret-delt-1200.webp" alt="Samme stue som foto til venstre og 3D-model til højre" width="1200" height="800" loading="lazy"></div>
 <div class="tx"><small>Indretning i 3D</small><h3 style="font-family:'Barlow Condensed';font-weight:800;letter-spacing:-.01em">Målfast</h3><p>Et foto af stuen bliver til plantegning og 3D-model med mål. Køberen flytter møblerne, skriver sine egne mål og ser, om sofaen kan være der.</p><ul><li>Skriv “grøn lænestol ved vinduet”, og den står der</li><li>Færdige billeder fra alle vinkler med før og efter</li></ul><a class="go" href="/cases/indret-3d.html">Indret stuen</a></div></article></li>
-<li class="led fade"><p class="trin">Til hele forretningen</p>
+<li class="led"><p class="trin">Til hele forretningen</p>
 <article class="kort" style="--cb:#f3f1ec;--ct:#1f2a2e;--cl:#2f4a52;--ca:#2f4a52;--cat:#ffffff"><div class="bil"><img srcset="/media/px/280222-600.webp 600w, /media/px/280222-800.webp 800w, /media/px/280222-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 660px" src="/media/px/280222-1200.webp" alt="Hvidt hus med stor have" width="1200" height="797" loading="lazy"></div>
 <div class="tx"><small>Mæglerens egen hjemmeside</small><h3 style="font-family:'DM Serif Display';font-weight:400">Atrium Bolig</h3><p>Hele hjemmesiden til mæglerforretningen, hvor film, 3D og indretning ligger samlet ved boligerne.</p><ul><li>Boliger til salg med filter og favoritter</li><li>Salgsvurdering og booking af fremvisning</li></ul><a class="go" href="/skabeloner/husmodel.html">Se hjemmesiden</a></div></article></li>
 </ol></section>
