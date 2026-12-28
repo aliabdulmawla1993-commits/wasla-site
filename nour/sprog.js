@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='19';
+var V='20';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -70,7 +70,7 @@ var TPL=[
  [/^Hør verset \(recitation\) · (.+)$/,function(m){return X('Hør verset')+' · '+m[1]}],
  [/^(Bukhari|Muslim|Tirmidhi|Abu Dawud) \d.*$/,function(m){return words(m[0])}],
  [/^Koranen [\d:–, og]+.*$/,function(m){return words(m[0])}],
- [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\), Asr efter Shafi'i\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°), Asr according to Shafi'i.",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°), ikindi Şafii'ye göre.",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°)، والعصر على المذهب الشافعي.',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)، عصر شافعی کے مطابق۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°)، عصر به مذهب شافعی.',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°), esr li gorî Şafiî."})[L]}]
+ [/^(.+) · (.+?)\. Beregnet efter Muslim World League \(Fajr 18°, Isha 17°\)\.$/,function(m){return X(m[1])+' · '+m[2]+'. '+({en:"Calculated with Muslim World League (Fajr 18°, Isha 17°).",tr:"Muslim World League yöntemiyle hesaplandı (İmsak 18°, Yatsı 17°).",ar:'محسوبة وفق رابطة العالم الإسلامي (الفجر 18°، العشاء 17°).',ur:'مسلم ورلڈ لیگ کے مطابق حساب (فجر 18°، عشاء 17°)۔',fa:'محاسبه بر اساس رابطه جهان اسلام (فجر ۱۸°، عشا ۱۷°).',ku:"Li gorî Yekîtiya Cîhana Îslamî hatiye hesibandin (Sibeh 18°, Êşa 17°)."})[L]}]
 ];
 function tr(s){if(L==='da'||s==null)return null;var k=K(s);if(!k)return null;
  var t=DICT.get(k);if(t)return t;
