@@ -7,7 +7,7 @@ sys.path.insert(0, 'tools')
 import oere
 DEL, AF = int(sys.argv[1]), int(sys.argv[2]); START = time.time(); GR = 60 * 60; D = 'cases/nour-lyd'
 torch.set_num_threads(os.cpu_count())
-T = [x for x in json.load(open(f'{D}/tekster.json')) if not os.path.exists(f"{D}/{x['id']}.mp3") and x['id'] not in ['dua-6-ar', 'dua-6-da', 'historie-ayyub-1', 'historie-dawud-0', 'historie-dawud-1', 'historie-elefanten-1', 'historie-isa-2x1', 'historie-ismail-3', 'historie-muhammad-1', 'historie-muhammad-2', 'historie-musa-farao-1', 'historie-sulayman-2x1', 'historie-tre-1', 'historie-yunus-1', 'historie-yunus-2', 'historie-yunus-4', 'historie-zakariya-4x1', 'laer-dawud-h']]
+T = [x for x in json.load(open(f'{D}/tekster.json')) if not os.path.exists(f"{D}/{x['id']}.mp3") and x['id'] in ['historie-muhammad-3b']]
 if DEL == 0:
     import edge_tts
     for x in [x for x in T if x['lang'] == 'ar']:
@@ -67,5 +67,5 @@ for x in T:
     ok = bedst[0] == 1 or bedst[0] >= ENS.get(x['id'], 2) or (fr and bedst[0] >= .9)
     if ok: open(f"{D}/{x['id']}.mp3", 'wb').write(bedst[2])
     log.append({'id': x['id'], 'tekst': x['text'], 'hoert': bedst[1], 'r': round(bedst[0], 3), 'ok': ok}); print(round(time.time() - START), 'OK' if ok else 'NEJ', round(bedst[0], 3), x['id'], '|', x['text'], '=>', bedst[1], flush=True)
-os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk7-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
-# runde 7
+os.makedirs('tools/log', exist_ok=True); json.dump(log, open(f'tools/log/dansk8-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
+# runde 8
