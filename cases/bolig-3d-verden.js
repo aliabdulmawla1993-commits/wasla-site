@@ -12,7 +12,7 @@ vec3 him(vec3 d,float sky){float h=max(d.y,0.);vec2 a=normalize(d.xz+1e-5);float
  float m=clamp(dot(d,sd),0.,1.);c+=so*(pow(m,6.)*.10+pow(m,40.)*.24+pow(m,420.)*.7*di+pow(m,2600.)*1.2*di);
  if(sky>.5&&d.y>.012){vec2 p=d.xz/(d.y+.16);float n=texture2D(no,p*vec2(.030,.085)+vec2(ti*.00035,0.)).b*.62+texture2D(no,p*vec2(.09,.21)+vec2(ti*.0006,.3)).b*.38;float k=smoothstep(ks,ks+.24,n+.05*az)*smoothstep(.015,.12,d.y);vec3 cf=mix(sk,sl,pow(az,2.)*(1.-smoothstep(0.,.5,h))+.25*(1.-n));c=mix(c,cf,k*.75);}
  c+=(so*.5+vec3(.5,.36,.2))*smoothstep(.99990,.99995,m)*14.*di*step(0.,d.y);
- if(st>.01&&d.y>.05){vec3 q=floor(d*190.);float r=ha(q.xy+q.z*17.);c+=vec3(.8,.88,1.)*step(.9983,r)*st*smoothstep(.05,.4,d.y)*(.4+.6*ha(q.yz));}
+ if(st>.01&&d.y>.05){vec3 w=d*190.,q=floor(w);float r=ha(q.xy+q.z*17.);c+=vec3(.8,.88,1.)*step(.991,r)*st*smoothstep(.05,.4,d.y)*(.5+.8*ha(q.yz))*(1.-smoothstep(.10,.40,length(w-q-.5)));}
  return c;}`;
 function skyTex(){const n=256,d=new Uint8Array(n*n*4),g=(f,s)=>{const q=new Float32Array(f*f);let z=s;for(let i=0;i<q.length;i++){z=z*16807%2147483647;q[i]=z/2147483647;}return(x,y)=>{x*=f;y*=f;const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),k=(p,r)=>q[(r%f)*f+p%f];return(k(i,j)*(1-a)+k(i+1,j)*a)*(1-b)+(k(i,j+1)*(1-a)+k(i+1,j+1)*a)*b;};},L=[4,8,16,32,64].map((f,i)=>g(f,77+i*31));
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let s=0,a=.5;for(const l of L){s+=l(x/n,y/n)*a;a*=.52;}const i=(y*n+x)*4;d[i]=d[i+1]=d[i+2]=Math.min(255,s*265);d[i+3]=255;}const t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;}
