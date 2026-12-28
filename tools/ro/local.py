@@ -19,7 +19,7 @@ P = [
        ('En rigtig kunde fra byen', 'Køreskolen SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google. Hjemmesiden, Google-profilen og opslagene laver vi.'),
        ('Kunder, der søger lokalt', 'Når folk skriver "frisør Lyngby" eller "pizza nær mig", er det Google-profilen og en hurtig mobilside, der afgør, hvem de ringer til.')],
   tpl=['frisor', 'restaurant', 'koreskole', 'konditori'],
-  faq=[('Kan vi mødes i Lyngby?', 'Ja. Ali bor og arbejder i Lyngby, så et møde hos dig eller på en café i byen er det nemmeste.'),
+  faq=[('Kan vi mødes i Lyngby?', 'Ja. Ali arbejder i Lyngby, så et møde hos dig eller på en café i byen er det nemmeste.'),
        ('Hvor hurtigt kan vi komme op på Google i Lyngby?', 'Google-profilen kan være sat op og bekræftet på få dage. Hvor højt I ligger, afhænger af anmeldelser, billeder og hvor aktiv profilen er, og det arbejder vi med hver måned.'),
        ('Hvad hvis vi allerede har en hjemmeside?', 'Så kigger vi på den sammen. Mange sider skal bare gøres hurtigere og sættes ordentligt op til Google. Vi kan også flytte og passe den for jer.')]),
  dict(slug='gentofte', by='Gentofte og Hellerup', kort='Gentofte',
@@ -29,9 +29,9 @@ P = [
        ('Booking uden telefonkø', 'Klinikker og saloner kan lade kunderne booke selv, også om aftenen. I får besked med det samme.'),
        ('Kort fra Lyngby', 'Wasla sidder i nabokommunen, så vi kommer gerne forbi Gentofte Hovedgade eller Strandvejen til en snak.')],
   tpl=['skonhed', 'smykker', 'mode', 'gourmet'],
-  faq=[('Kan siden være på flere sprog?', 'Ja. Op til 2 sprog er med i hjemmesiden, og Ali taler selv dansk, engelsk, arabisk, kurdisk og tyrkisk.'),
+  faq=[('Kan siden være på flere sprog?', 'Ja. Op til 2 sprog er med i hjemmesiden, og Ali taler selv dansk, engelsk og arabisk.'),
        ('Kan kunderne booke tid direkte?', 'Ja. Booking, bestilling eller webshop er med i hjemmesiden fra 9.495 kr.'),
-       ('Ejer vi selv siden?', 'Ja. Hjemmeside, domæne og billeder står i jeres navn fra dag ét.')]),
+       ('Ejer vi selv siden?', 'Ja, når den er betalt. Det samme gælder domæne og billeder.')]),
  dict(slug='virum', by='Virum og Sorgenfri', kort='Virum',
   h1='Bliv fundet af kunderne i <em>Virum og Sorgenfri.</em>',
   lead='I Virum vælger folk den butik eller håndværker, de finder først på Google Maps. Det handler mindre om en stor hjemmeside og mere om en profil, der er levende og har gode anmeldelser.',
@@ -64,7 +64,7 @@ P += [
    ('Webshop og booking', 'Sælg varer, tag imod bestillinger eller lad kunderne booke tid direkte på siden.'),
    ('Google Maps', 'Vi sætter jeres Google-profil op med fotos og åbningstider og svarer på jeres anmeldelser.')],
   ['parfume', 'ur', 'mobler', 'julelatte'],
-  [('Kan siden være på engelsk?', 'Ja. Dansk og engelsk er med i hjemmesiden fra 9.495 kr. Ali taler også arabisk, kurdisk og tyrkisk.'),
+  [('Kan siden være på engelsk?', 'Ja. Dansk og engelsk er med i hjemmesiden fra 9.495 kr. Ali taler også arabisk.'),
    ('Kan vi sælge varer på siden?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden.'),
    ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.')]),
  city('bagsvaerd', 'Bagsværd', 'Bagsværd', 'Flere kunder til virksomheder i <em>Bagsværd.</em>',
@@ -80,7 +80,7 @@ P += [
   'Søborg Hovedgade er fuld af specialbutikker og spisesteder. Konkurrencen om kunderne foregår på Google Maps og Instagram, før nogen går ind ad døren.',
   [('Vis, hvad I laver', 'Billeder og korte videoer af jeres mad, varer eller arbejde gør mere end lange tekster.'),
    ('Sociale medier, I ikke skal tænke på', 'Faste opslag og stories hver uge. I godkender, før noget går ud.'),
-   ('I ejer det hele', 'Siden, domænet og billederne står i jeres navn fra dag ét.')],
+   ('Det er jeres', 'Siden, domænet og billederne er jeres, når de er betalt.')],
   ['taco', 'konditori', 'sneaker', 'cykel'],
   [('Hvad koster sociale medier?', 'Fra 795 kr. om måneden ekskl. moms for 3 opslag og 3 stories om ugen.'),
    ('Hvad hvis vi allerede har en side?', 'Så kan vi rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
@@ -93,7 +93,7 @@ P += [
   ['skonhed', 'kaffe', 'sauna', 'smykker'],
   [('Kan kunderne booke tid selv?', 'Ja. Booking er med i hjemmesiden fra 9.495 kr.'),
    ('Hvad koster AI-assistenten?', 'Fra 1.195 kr. om måneden ekskl. moms.'),
-   ('Ejer vi siden?', 'Ja. Alt står i jeres navn, også hvis I stopper.')]),
+   ('Ejer vi siden?', 'Ja, når den er betalt, også hvis I stopper.')]),
  city('birkeroed', 'Birkerød', 'Birkerød', 'Hjemmeside og webshop til virksomheder i <em>Birkerød.</em>',
   'Butikker i Birkerød kan sælge til hele landet, ikke kun til dem, der går forbi på Hovedgaden. En enkel webshop gør det muligt.',
   [('Webshop uden besvær', 'Vi sætter varer, priser og levering op. I passer butikken.'),
@@ -102,7 +102,7 @@ P += [
   ['gourmet', 'sodavand', 'hifi', 'mode'],
   [('Kan vi få en webshop?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden fra 9.495 kr.'),
    ('Hvad koster foto og video?', 'En AI-video koster fra 2.395 kr., en video filmet hos jer fra 3.995 kr. og en fotodag fra 4.695 kr. ekskl. moms.'),
-   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage.')]),
+   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.')]),
 ]
 
 def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra='', pris0=''):
@@ -125,7 +125,7 @@ P += [
   'Webshop til butikken, <em>der også sælger om natten.</em>', 'Jeres butik har åbent nogle timer om dagen. En webshop sælger hele døgnet og til hele landet.',
   [('Vi sætter det hele op', 'Varer, priser, fragt og betaling. I får en kort vejledning i at tilføje nye varer selv.'), ('Billeder, der sælger', 'En fotodag hos jer giver billeder, der ligner virkeligheden.'), ('Kunder fra Google', 'Google-profil og annoncer som tilvalg, så folk finder vej til shoppen.')],
   ['mode', 'sneaker', 'hifi', 'kaffe'],
-  [('Hvad koster en webshop?', 'Fra 9.495 kr. ekskl. moms. Prisen afhænger af antal varer og betalingsløsning, og I får prisen, før vi går i gang.'), ('Ejer vi webshoppen?', 'Ja. Alt står i jeres navn.'), ('Kan I også passe den bagefter?', 'Ja. Drift fra 245 kr. om måneden.')]),
+  [('Hvad koster en webshop?', 'Fra 9.495 kr. ekskl. moms. Prisen afhænger af antal varer og betalingsløsning, og I får prisen, før vi går i gang.'), ('Ejer vi webshoppen?', 'Ja, når den er betalt.'), ('Kan I også passe den bagefter?', 'Ja. Drift fra 245 kr. om måneden.')]),
  branch('hjemmeside-til-ejendomsmaegler/', '3D til ejendomsmægler', 'Til ejendomsmæglere', 'til ejendomsmæglere',
   'Hjemmeside og 3D-fremvisning til ejendomsmæglere | Wasla', 'Lad køberne gå rundt i boligen i 3D på mobilen, før de booker fremvisning. Se demoen. Ring 60 48 44 70.',
   'Lad køberne gå rundt i boligen <em>før fremvisningen.</em>', 'Med en 3D-fremvisning på mobilen ser køberne boligen fra alle vinkler. De kommer bedre forberedt, og sælgerne ser deres bolig vist frem på en ny måde.',
@@ -139,7 +139,7 @@ P += [
   'Hjemmeside til køreskoler, <em>lavet af en kørelærer.</em>', 'Ali er selv kørelærer hos SikkerTrafikant i Lyngby. Han ved, hvad elever og forældre leder efter: pris, holdstart, og hvor hurtigt man kan få kørekort.',
   [('Priserne står tydeligt', 'Lovpakker, ekstra timer og køreprøve. Ingen skal ringe for at få en pris.'), ('Holdstart og booking', 'Næste holdstart vises øverst, og eleven kan tilmelde sig med det samme.'), ('Flere sprog', 'Mange elever taler andre sprog. Siden kan være på dansk og et sprog mere.')],
   ['koreskole', 'kursus', 'dyk', 'fodbold'],
-  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. En AI-video koster fra 2.395 kr., og en video filmet hos jer koster fra 3.995 kr. ekskl. moms.')]),
+  [('Har I lavet hjemmesider til køreskoler før?', 'Ja, til Alis egen køreskole, SikkerTrafikant i Lyngby. Den har 107 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. En AI-video koster fra 2.395 kr., og en video filmet hos jer koster fra 3.995 kr. ekskl. moms.')]),
 ]
 
 
@@ -163,7 +163,7 @@ GUIDE = """<section class="sec"><div class="wrap" style="max-width:820px">
 <li>Kan jeg se sider, I har lavet til rigtige kunder?</li>
 </ol>
 <h2 style="margin-top:48px">Waslas svar på de fem spørgsmål</h2>
-<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side står i jeres navn fra dag ét. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, tager I det hele med. Vores rigtige kunde er køreskolen SikkerTrafikant i Lyngby, og alle 32 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
+<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side er jeres, når de er betalt. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, beholder I det, I har betalt for. Vores rigtige kunde er Alis egen køreskole, SikkerTrafikant i Lyngby, og alle 32 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
 </div></section>"""
 
 CASE = """<section class="sec dark"><div class="wrap lpris">
@@ -183,8 +183,8 @@ P += [
   extra=GUIDE),
  branch('case-sikkertrafikant/', 'Case: SikkerTrafikant', 'Case · rigtig kunde', 'til køreskoler',
   'Case: SikkerTrafikant køreskole i Lyngby | Wasla', 'Sådan arbejder Wasla med køreskolen SikkerTrafikant i Lyngby: hjemmeside, Google-profil med 107 anmeldelser og 5,0, og sociale medier.',
-  'SikkerTrafikant: <em>107 anmeldelser og 5,0.</em>', 'SikkerTrafikant er en køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
-  [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Hver anmeldelse får et svar.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
+  'SikkerTrafikant: <em>107 anmeldelser og 5,0.</em>', 'SikkerTrafikant er Alis egen køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
+  [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Skolen svarer på anmeldelserne.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
   ['koreskole', 'kursus', 'frisor', 'restaurant'],
   [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Det er Alis egen køreskole. Han står bag Wasla og er selv kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
   extra=CASE),
@@ -217,7 +217,7 @@ CSS = '''<style>
 </style>'''
 
 EXTRA_FAQ = [
- ('Ejer vi selv hjemmesiden?', 'Ja. Hjemmeside, domæne, profiler og billeder står i jeres navn fra dag ét. Stopper I, tager I det hele med.'),
+ ('Ejer vi selv hjemmesiden?', 'Ja, når den er betalt. Det samme gælder domæne, profiler og billeder. Stopper I, beholder I det, I har betalt for.'),
  ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.'),
  ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.'),
  ('Er priserne med moms?', 'Nej. Alle priser på wasla.dk er ekskl. moms.'),
@@ -278,7 +278,7 @@ def page(p):
     ld = [main, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}]
     also = read_also(p)
     title = p.get('title', f"Webdesigner i {p['kort']} – hjemmeside, Google og SoMe | Wasla")
-    desc = p.get('desc', f"Hjemmeside, Google-profil og sociale medier til virksomheder i {p['by']}. Faste priser, I ejer det hele, og Ali svarer selv. Ring 60 48 44 70.")
+    desc = p.get('desc', f"Hjemmeside, Google-profil og sociale medier til virksomheder i {p['by']}. Faste priser, siden bliver jeres, og Ali svarer selv. Ring 60 48 44 70.")
     return f'''<!doctype html>
 <html lang="da">
 <head>

@@ -127,7 +127,9 @@ python3 tools/post.py
 
 ## Til redaktøren
 
-Svar i FAQ'erne med tal eller løfter er markeret med `<!-- REDAKTØR: bekræft -->` i HTML'en. Søg efter `REDAKTØR` og bekræft eller ret dem i `tools/ro/local.py` (og direkte i `some.html`).
+**Tekster:** Skriv kun det, vi kan dokumentere. Ejerskab: "Det er jeres, når det er betalt. Stopper I, beholder I det, I har betalt for." "Cirka 14 dage" har altid forbeholdet "når vi har jeres tekster og billeder". Lov ikke et bestemt antal kunder eller en bestemt placering på Google. Vi svarer på dansk, arabisk og engelsk; prissiden kan også læses på kurdisk og tyrkisk. SikkerTrafikant omtales som Alis egen køreskole. Bogføring: "vi gennemgår selv hver post". Foto: "vi tager billeder". Google Analytics starter først efter ja.
+
+FAQ-svarene ligger i `tools/ro/local.py` (og direkte i `some.html`). De er gennemgået 28. dec. 2026.
 
 ## Status (17. dec. 2026)
 - GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
