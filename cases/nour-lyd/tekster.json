@@ -3036,8 +3036,8 @@
  },
  {
   "id": "quiz-0-0-0",
-  "lang": "da",
-  "text": "Bismillah"
+  "lang": "ar",
+  "text": "بِسْمِ اللَّهِ"
  },
  {
   "id": "quiz-0-0-1",
@@ -3161,8 +3161,8 @@
  },
  {
   "id": "quiz-0-5-0",
-  "lang": "da",
-  "text": "As-salamu alaykum"
+  "lang": "ar",
+  "text": "السَّلَامُ عَلَيْكُمْ"
  },
  {
   "id": "quiz-0-5-1",
@@ -3186,8 +3186,8 @@
  },
  {
   "id": "quiz-0-6-0",
-  "lang": "da",
-  "text": "InshaAllah"
+  "lang": "ar",
+  "text": "إِنْ شَاءَ اللَّهُ"
  },
  {
   "id": "quiz-0-6-1",
@@ -3196,8 +3196,8 @@
  },
  {
   "id": "quiz-0-6-2",
-  "lang": "da",
-  "text": "Bismillah"
+  "lang": "ar",
+  "text": "بِسْمِ اللَّهِ"
  },
  {
   "id": "quiz-0-6-e",
@@ -3216,8 +3216,8 @@
  },
  {
   "id": "quiz-0-7-1",
-  "lang": "da",
-  "text": "Allah"
+  "lang": "ar",
+  "text": "اللَّهُ"
  },
  {
   "id": "quiz-0-7-2",
@@ -3501,18 +3501,18 @@
  },
  {
   "id": "laer-ismail-q-0",
-  "lang": "da",
-  "text": "Zamzam"
+  "lang": "ar",
+  "text": "زَمْزَم"
  },
  {
   "id": "laer-ismail-q-1",
-  "lang": "da",
-  "text": "Safa"
+  "lang": "ar",
+  "text": "الصَّفَا"
  },
  {
   "id": "laer-ismail-q-2",
-  "lang": "da",
-  "text": "Marwa"
+  "lang": "ar",
+  "text": "الْمَرْوَة"
  },
  {
   "id": "laer-ishaq-yaqub-q-0",
