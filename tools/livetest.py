@@ -18,7 +18,7 @@ if sys.argv[1]=='filer':
         r=hent(p,True); return p,(r.status,int(r.headers.get('Content-Length') or 0)) if hasattr(r,'status') else (0,str(r))
     with cf.ThreadPoolExecutor(6) as x: R=list(x.map(t,F))
     d=[r for r in R if r[1][0]!=200 or (r[1][1] and r[1][1]<(1000 if 'mp3' in r[0] else 50))]; P('filer',not d,(len(d),d[:8])); print('filer prøvet',len(R),{c or 'da':len(i) for c,i in L})
-    a=[len(J(f'/cases/nour-quran/{i}.json').get('ayahs',[]) or J(f'/cases/nour-quran/{i}.json').get('a',[])) for i in (1,)]; print('sura 1',a)
+    n=[len(J(f'/cases/nour-quran/{i}.json')) if isinstance(J(f'/cases/nour-quran/{i}.json'),list) else -1 for i in (1,2,108,114)]; print('vers',n)
     for s in (1,2,36,112,114):
         try: r=urllib.request.urlopen(urllib.request.Request(f'https://everyayah.com/data/Alafasy_128kbps/{s:03d}001.mp3',headers=H,method='HEAD'),timeout=30).status
         except Exception as e: r=str(e)
@@ -30,7 +30,7 @@ else:
         b=getattr(p,M).launch(**({'args':['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']} if M=='chromium' else {})); K=lambda:b.new_context(**(p.devices[EN] if EN else {'viewport':{'width':412,'height':800}}),locale='da-DK',timezone_id='Europe/Copenhagen')
         er=[]
         def side(c):
-            g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:200]));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 and 'mitnour' in r.url else None);return g
+            g=c.new_page();g0=g.goto;g.goto=lambda u:g0(u,wait_until='domcontentloaded',timeout=60000);g.on('pageerror',lambda e:er.append(str(e)[:200]));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 and 'mitnour' in r.url else None);return g
         # 1 sider og sprog
         for l in ('da','en','ar','ur','fa','ku','tr'):
             c=K();g=side(c);er.clear();g.goto(f'{U}/?sprog={l}');g.wait_for_selector('#legD .spk',state='attached');g.wait_for_timeout(1200)
