@@ -52,9 +52,9 @@ da:'Vi hjælper ikke med at oprette virksomhed lige nu. Du gør det selv på vir
 en:'We do not help with registering a company right now. You can do it yourself at virk.dk with MitID. Once you are up and running, we are happy to handle your website, Google profile and social media.',
 ar:'لا نقدّم حالياً المساعدة في تأسيس الشركات. يمكنك التسجيل بنفسك على virk.dk باستخدام MitID. وبعدها يسعدنا أن نتولى الموقع وملف جوجل ووسائل التواصل.'},'skabeloner.html'],
 [/google|anmeld|review|seo|kort|maps|جوجل|تقييم/i,{
-da:'Google og anmeldelser 1.795 kr./md. (pakken Synlig): vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på alle anmeldelser, normalt inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
-en:'Google and reviews DKK 1,795/mo (the Visible package): we set up your Google profile, post twice a month, reply to all reviews, normally within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
-ar:'جوجل والتقييمات 1.795 كرونة/شهر (باقة مرئي): نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على كل التقييمات، عادةً خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
+da:'Google og anmeldelser 1.795 kr./md. (pakken Synlig): vi sætter jeres Google-profil op fra bunden, laver 2 opslag om måneden, svarer på jeres anmeldelser, normalt inden for 48 timer, og I får en anmeldelsesstander og 2 NFC/QR-kort med jeres logo. Tag det gratis tjek på 3 minutter for at se, hvor I står.',
+en:'Google and reviews DKK 1,795/mo (the Visible package): we set up your Google profile, post twice a month, reply to your reviews, normally within 48 hours, and you get a review stand and 2 NFC/QR cards with your logo.',
+ar:'جوجل والتقييمات 1.795 كرونة/شهر (باقة مرئي): نجهز ملفكم على جوجل، وننشر مرتين شهرياً، ونرد على تقييماتكم، عادةً خلال 48 ساعة، مع حامل تقييمات وبطاقتي NFC/QR.'},'alt.html#tjek'],
 [/some|sociale|facebook|instagram|tiktok|opslag|video|foto|drone|social|فيديو|انستغرام|تيك/i,{
 da:'Vi overtager jeres sociale medier 100 % – Facebook, Instagram og TikTok. Ingen binding, 0 kr. i opstart:\n• Start 795 kr./md. – 3 opslag + 3 stories om ugen\n• Vækst 1.495 kr./md. – 5 opslag/uge, daglige stories, 2 reels/uge, svar på kommentarer\n• Fuld kontrol 2.495 kr./md. – dagligt opslag, 4 reels/uge, svar på beskeder, optagedag hvert kvartal og annoncer\nFørste opslag inden for 7 dage.',
 en:'We take over your social media 100% – Facebook, Instagram and TikTok. No commitment, DKK 0 setup:\n• Start DKK 795/mo – 3 posts + 3 stories a week\n• Growth DKK 1,495/mo – 5 posts/week, daily stories, 2 reels/week, replies to comments\n• Full control DKK 2,495/mo – daily posts, 4 reels/week, replies to messages, quarterly filming day and ads',
@@ -68,9 +68,9 @@ da:'Tryk og merch er på vej – vi leder efter den rigtige samarbejdspartner ti
 en:'Print and merch is coming soon – we are looking for the right production partner. It will include: business cards, gift cards, NFC review cards, signs, banners, roll-ups, menus, flyers, pens, mugs, plus 1 t-shirt and 1 hoodie with your logo. Sign up and we will contact you when we are ready.',
 ar:'الطباعة والمنتجات قريباً – نبحث عن شريك إنتاج مناسب. ستشمل: بطاقات عمل، بطاقات هدايا، بطاقات NFC، لافتات، قوائم طعام، أقلام، أكواب، وتيشيرت وهودي بشعاركم.'},'merch.html'],
 [/binding|opsig|ejer|own|cancel|عقد|إلغاء/i,{
-da:'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Hjemmeside, domæne, profiler, billeder og video er jeres, når de er betalt. Stopper I efter bindingen, beholder I det, I har betalt for.',
-en:'Monthly packages run 12 months, then 1 month notice. Website, domain, profiles, photos and video are yours once they are paid for. If you stop after the contract term, you keep what you have paid for.',
-ar:'الباقات الشهرية لمدة 12 شهراً ثم إشعار شهر واحد. كل شيء ملككم بعد دفع ثمنه، وإذا توقفتم بعد مدة الالتزام تحتفظون بما دفعتم ثمنه.'},null],
+da:'Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. Hjemmeside, domæne, profiler, billeder og video er jeres, når de er betalt. I beholder det, I har betalt for.',
+en:'Monthly packages run for 12 months. After that, you can cancel with one month’s notice. Website, domain, profiles, photos and video are yours once they are paid for. You keep what you have paid for.',
+ar:'الباقات الشهرية لمدة 12 شهراً. بعد انتهاء الالتزام يمكنكم الإلغاء بإشعار مدته شهر واحد. كل شيء ملككم بعد دفع ثمنه، وتحتفظون بما دفعتم ثمنه.'},null],
 [/sprog|arab|kurd|engelsk|language|tyrk|لغة|عربي/i,{
 da:'Vi taler dansk, arabisk og engelsk. Priser og spørgsmål kan også læses på kurdisk og tyrkisk. Hjemmesider kan laves på flere sprog.',
 en:'We speak Danish, Arabic and English. You can also read prices and answers in Kurdish and Turkish. Websites can be multilingual.',

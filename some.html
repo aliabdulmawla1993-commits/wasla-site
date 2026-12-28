@@ -82,7 +82,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 </div></div></section>
 
 <section class="sec" id="start"><div class="wrap action fade">
-<div><h2>Kom i gang</h2><p class="mut mt">Skriv jer op, så ringer Ali inden for én hverdag og aftaler et kort opstartsmøde. Det er ikke bindende.</p><p><a class="link" href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></p><p><a class="link" href="tel:+4560484470">Ring 60 48 44 70</a></p></div>
+<div><h2>Kom i gang</h2><p class="mut mt">Skriv jer op, så ringer Ali typisk inden for én hverdag og aftaler et kort opstartsmøde. Det er ikke bindende.</p><p><a class="link" href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></p><p><a class="link" href="tel:+4560484470">Ring 60 48 44 70</a></p></div>
 <div class="card"><form id="fm"><label for="n">Navn</label><input id="n" required autocomplete="name"><label for="f">Virksomhed og branche</label><input id="f" required placeholder="Fx Salon Nora, frisør i Lyngby"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"><label for="pk">Pakke</label><select id="pk"><option>Vækst – 1.495 kr./md.</option><option>Start – 795 kr./md.</option><option>Fuld kontrol – 2.495 kr./md.</option><option>Ved ikke endnu</option></select><label for="l">Link til jeres Facebook eller Instagram (valgfrit)</label><input id="l" placeholder="facebook.com/… eller @…"><button class="btn mt" type="submit" style="width:100%">Skriv mig op</button></form>
 <div class="done" id="ok" role="status"></div><p class="sm mut mt">Vi bruger kun oplysningerne til at kontakte jer. Læs <a href="privatliv.html">privatlivspolitikken</a>.</p></div>
 </div></section>
@@ -99,7 +99,7 @@ $('fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,
  var wa='<a href="https://wa.me/4560484470?text='+encodeURIComponent('Hej Ali. '+v('n')+', '+v('f')+', tlf. '+v('t')+'. Interesseret i '+v('pk'))+'" target="_blank" rel="noopener">skriv på WhatsApp</a>';
  b.disabled=true;ok.classList.remove('on');
  (window.WaslaLead?WaslaLead.send({type:'sociale medier',navn:v('n'),telefon:v('t'),virksomhed:v('f'),besked:'Pakke: '+v('pk')+'\nProfil: '+(v('l')||'-')}):Promise.reject()).then(function(r){
-  ok.innerHTML=r.confirmed?'Tak! Beskeden er modtaget, og Ali ringer inden for én hverdag. Vil du have svar hurtigere, så '+wa+'.':'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så '+wa+'.';
+  ok.innerHTML=r.confirmed?'Tak! Beskeden er modtaget, og Ali ringer typisk inden for én hverdag. Vil du have svar hurtigere, så '+wa+'.':'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så '+wa+'.';
   if(r.confirmed&&window.wTrack)wTrack('generate_lead',{method:'some'})},function(){ok.innerHTML='Beskeden kunne ikke sendes lige nu. Du kan i stedet '+wa+' eller ringe på <a href="tel:+4560484470">60 48 44 70</a>.';b.disabled=false}).then(function(){ok.classList.add('on')})});
 })();
 </script>

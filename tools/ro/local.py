@@ -16,7 +16,7 @@ P = [
   h1='Hjemmeside til virksomheder i <em>Kongens Lyngby.</em>',
   lead='Wasla holder til i Lyngby. Ali er selv kørelærer i byen, så du får en, der kender gaderne, kunderne og konkurrencen, og som kan komme forbi.',
   why=[('Vi sidder i Lyngby', 'Mød Ali på en café ved Lyngby Hovedgade eller hos dig i butikken. Du behøver ikke køre til København for at tale med dit bureau.'),
-       ('En rigtig kunde fra byen', 'Køreskolen SikkerTrafikant i Lyngby har 107 anmeldelser og 5,0 på Google. Hjemmesiden, Google-profilen og opslagene laver vi.'),
+       ('Vores egen køreskole i byen', 'SikkerTrafikant i Lyngby er Alis egen køreskole. Den har 107 anmeldelser og 5,0 på Google. Hjemmesiden, Google-profilen og opslagene laver vi.'),
        ('Kunder, der søger lokalt', 'Når folk skriver "frisør Lyngby" eller "pizza nær mig", er det Google-profilen og en hurtig mobilside, der afgør, hvem de ringer til.')],
   tpl=['frisor', 'restaurant', 'koreskole', 'konditori'],
   faq=[('Kan vi mødes i Lyngby?', 'Ja. Ali arbejder i Lyngby, så et møde hos dig eller på en café i byen er det nemmeste.'),
@@ -47,11 +47,11 @@ P = [
   lead='Holte har mange familier og mange små, lokale virksomheder. Vi hjælper jer med at blive set af dem, der bor tæt på, på Google og på Facebook og Instagram.',
   why=[('Opslag, der bliver set lokalt', 'Vi laver faste opslag og stories til Facebook, Instagram og TikTok. I godkender alt, før det går ud.'),
        ('3D til ejendomsmæglere', 'Mæglere i Holte kan vise boligen i 3D på mobilen, før køberen booker fremvisning. Prøv demoen herunder.'),
-       ('Én fast kontakt', 'Du ringer til Ali, ikke til en hotline. Han svarer selv inden for én hverdag.')],
+       ('Én fast kontakt', 'Du ringer til Ali, ikke til en hotline. Han svarer selv, typisk inden for én hverdag.')],
   tpl=['sauna', 'kursus', 'husmodel', 'konditori'],
   faq=[('Hvad koster sociale medier?', 'Fra 795 kr. om måneden ekskl. moms for 3 opslag og 3 stories om ugen. Annoncer kan lægges oveni.'),
        ('Kan I lave 3D-fremvisning til vores boliger?', 'Ja. Se demoerne på wasla.dk/cases/maegler.html. Vi bygger den på jeres egne sager.'),
-       ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.')]),
+       ('Er der binding?', 'Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.')]),
 ]
 
 
@@ -84,7 +84,7 @@ P += [
   ['taco', 'konditori', 'sneaker', 'cykel'],
   [('Hvad koster sociale medier?', 'Fra 795 kr. om måneden ekskl. moms for 3 opslag og 3 stories om ugen.'),
    ('Hvad hvis vi allerede har en side?', 'Så kan vi rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
-   ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse.')]),
+   ('Er der binding?', 'Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel.')]),
  city('naerum', 'Nærum', 'Nærum', 'Hjemmeside med booking til virksomheder i <em>Nærum.</em>',
   'Klinikker, saloner og andre, der lever af tider i kalenderen, mister kunder, når telefonen ringer forgæves. En side med booking tager imod dem, også om aftenen.',
   [('Booking døgnet rundt', 'Kunderne vælger selv en ledig tid. I får besked med det samme.'),
@@ -163,7 +163,7 @@ GUIDE = """<section class="sec"><div class="wrap" style="max-width:820px">
 <li>Kan jeg se sider, I har lavet til rigtige kunder?</li>
 </ol>
 <h2 style="margin-top:48px">Waslas svar på de fem spørgsmål</h2>
-<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side er jeres, når de er betalt. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, beholder I det, I har betalt for. Vores rigtige kunde er Alis egen køreskole, SikkerTrafikant i Lyngby, og alle 32 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
+<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side er jeres, når de er betalt. Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. I beholder det, I har betalt for. Vi laver siden til Alis egen køreskole, SikkerTrafikant i Lyngby, og alle 32 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
 </div></section>"""
 
 CASE = """<section class="sec dark"><div class="wrap lpris">
@@ -181,12 +181,12 @@ P += [
   ['frisor', 'restaurant', 'mode', 'husmodel'],
   [('Hvad koster en simpel hjemmeside?', 'Fra få hundrede kroner om måneden, hvis du bygger den selv, til titusinder hos et bureau. Hos Wasla fra 9.495 kr. ekskl. moms.'), ('Hvad koster drift af en hjemmeside?', 'Typisk et fast beløb om måneden til hosting, opdateringer og backup. Hos Wasla fra 245 kr. om måneden.'), ('Skal jeg betale moms?', 'Priser til virksomheder står normalt ekskl. moms. Det gør Waslas også.')],
   extra=GUIDE),
- branch('case-sikkertrafikant/', 'Case: SikkerTrafikant', 'Case · rigtig kunde', 'til køreskoler',
+ branch('case-sikkertrafikant/', 'Case: SikkerTrafikant', 'Case · egen køreskole', 'til køreskoler',
   'Case: SikkerTrafikant køreskole i Lyngby | Wasla', 'Sådan arbejder Wasla med køreskolen SikkerTrafikant i Lyngby: hjemmeside, Google-profil med 107 anmeldelser og 5,0, og sociale medier.',
   'SikkerTrafikant: <em>107 anmeldelser og 5,0.</em>', 'SikkerTrafikant er Alis egen køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
   [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Skolen svarer på anmeldelserne.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
   ['koreskole', 'kursus', 'frisor', 'restaurant'],
-  [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Det er Alis egen køreskole. Han står bag Wasla og er selv kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
+  [('Er SikkerTrafikant en rigtig køreskole?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Det er Alis egen køreskole. Han står bag Wasla og er selv kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
   extra=CASE),
 ]
 
@@ -217,9 +217,9 @@ CSS = '''<style>
 </style>'''
 
 EXTRA_FAQ = [
- ('Ejer vi selv hjemmesiden?', 'Ja, når den er betalt. Det samme gælder domæne, profiler og billeder. Stopper I efter bindingen, beholder I det, I har betalt for.'),
+ ('Ejer vi selv hjemmesiden?', 'Ja, når den er betalt. Det samme gælder domæne, profiler og billeder. I beholder det, I har betalt for.'),
  ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.'),
- ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.'),
+ ('Er der binding?', 'Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.'),
  ('Er priserne med moms?', 'Nej. Alle priser på wasla.dk er ekskl. moms.'),
  ('Hvad hvis vi allerede har en hjemmeside?', 'Så kigger vi på den sammen. Vi kan rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
 ]
@@ -323,7 +323,7 @@ def page(p):
 <div><span>Alt-i-én</span><b>3.495 kr./md.</b><span>ny side, fotodag og 1 opslag om ugen</span></div>
 {'' if p.get('pris0') else '<div><span>Sociale medier</span><b>fra 795 kr./md.</b><span>3 opslag og 3 stories om ugen</span></div>'}
 </div>
-<div class="wrap"><p class="mut" style="margin-top:20px">Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Se alle pakker på <a href="/#priser">forsiden</a>.</p></div></section>
+<div class="wrap"><p class="mut" style="margin-top:20px">Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. Se alle pakker på <a href="/#priser">forsiden</a>.</p></div></section>
 
 <section class="sec"><div class="wrap shead"><p class="kick">Spørgsmål</p><h2>Det bliver vi<br><em>tit spurgt om.</em></h2></div>
 <div class="wrap faq">{faq}</div></section>
@@ -331,7 +331,7 @@ def page(p):
 {also}
 <section class="sec dark" id="kontakt">
 <div class="wrap action">
-<div><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Ali svarer inden for én hverdag.</p>
+<div><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Ali svarer typisk inden for én hverdag.</p>
 <div class="clinks"><a href="tel:+4560484470">Ring 60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></div></div>
 <div class="card"><form id="cf"><label for="n">Navn</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"><label for="b">Hvad vil du have hjælp til?</label><textarea id="b" rows="4"></textarea><button class="btn" type="submit">Send</button></form>
 <div class="done" id="ok" role="status"></div><p class="sm mut">Jeg bruger kun dine oplysninger til at kontakte dig. Læs <a href="/privatliv.html">privatlivspolitikken</a>.</p></div>

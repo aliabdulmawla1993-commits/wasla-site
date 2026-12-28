@@ -4,11 +4,11 @@
   function endpoint() { return (window.WASLA_CONFIG && WASLA_CONFIG.LEAD_ENDPOINT) || ''; }
   var lang = (document.documentElement.lang || 'da').slice(0, 2);
   var TX = {
-    da: { ok: function (n) { return 'Tak' + (n ? ', ' + n : '') + '! Beskeden er modtaget, og Ali ringer dig op inden for én hverdag. Vil du have svar hurtigere, så '; }, wa: 'send beskeden på WhatsApp',
+    da: { ok: function (n) { return 'Tak' + (n ? ', ' + n : '') + '! Beskeden er modtaget, og Ali ringer dig typisk op inden for én hverdag. Vil du have svar hurtigere, så '; }, wa: 'send beskeden på WhatsApp',
       unconf: 'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så ', err: 'Beskeden kunne ikke sendes lige nu. Du kan ', or: ' eller ringe på ', sending: 'Sender …', hi: 'Hej Ali, jeg hedder ' },
-    en: { ok: function (n) { return 'Thank you' + (n ? ', ' + n : '') + '! Your message has been received, and Ali will call you within one working day. For a faster reply, '; }, wa: 'send the message on WhatsApp',
+    en: { ok: function (n) { return 'Thank you' + (n ? ', ' + n : '') + '! Your message has been received, and Ali will usually call you within one working day. For a faster reply, '; }, wa: 'send the message on WhatsApp',
       unconf: 'Your message was sent from your browser, but we cannot confirm that it arrived. To be sure, ', err: 'The message could not be sent right now. You can ', or: ' or call ', sending: 'Sending …', hi: 'Hi Ali, my name is ' },
-    ar: { ok: function (n) { return 'شكرًا' + (n ? ' يا ' + n : '') + '! وصلتنا رسالتك، وسيتصل بك علي خلال يوم عمل واحد. لرد أسرع، '; }, wa: 'أرسل الرسالة على واتساب',
+    ar: { ok: function (n) { return 'شكرًا' + (n ? ' يا ' + n : '') + '! وصلتنا رسالتك، وسيتصل بك علي عادةً خلال يوم عمل واحد. لرد أسرع، '; }, wa: 'أرسل الرسالة على واتساب',
       unconf: 'أُرسلت الرسالة من متصفحك، لكن لا يمكننا التأكد من وصولها. للتأكد، ', err: 'تعذر إرسال الرسالة الآن. يمكنك ', or: ' أو الاتصال على ', sending: 'جارٍ الإرسال …', hi: 'مرحبًا علي، اسمي ' }
   }[lang] || null;
 

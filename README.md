@@ -127,7 +127,7 @@ python3 tools/post.py
 
 ## Til redaktøren
 
-**Tekster:** Skriv kun det, vi kan dokumentere. Ejerskab: "Det er jeres, når det er betalt. Stopper I efter bindingen, beholder I det, I har betalt for." "Cirka 14 dage" har altid forbeholdet "når vi har jeres tekster, billeder og godkendelser". Lov ikke et bestemt antal kunder eller en bestemt placering på Google. Vi svarer på dansk, arabisk og engelsk; prissiden kan også læses på kurdisk og tyrkisk. SikkerTrafikant omtales som Alis egen køreskole. Bogføring: "Ali gennemgår selv hver post". Foto: "vi tager billeder". Google Analytics starter først efter ja.
+**Tekster:** Skriv kun det, vi kan dokumentere. Ejerskab: "Det er jeres, når det er betalt. I beholder det, I har betalt for." "Cirka 14 dage" har altid forbeholdet "når vi har jeres tekster, billeder og godkendelser". Lov ikke et bestemt antal kunder eller en bestemt placering på Google. Vi svarer på dansk, arabisk og engelsk; prissiden kan også læses på kurdisk og tyrkisk. SikkerTrafikant omtales som Alis egen køreskole. Bogføring: "Ali gennemgår selv hver post". Foto: "vi tager billeder". Google Analytics starter først efter ja.
 
 FAQ-svarene ligger i `tools/ro/local.py` (og direkte i `some.html`). De er gennemgået 28. dec. 2026.
 
