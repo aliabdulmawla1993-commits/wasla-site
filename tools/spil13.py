@@ -6,6 +6,8 @@ STEP="""()=>{const v=e=>e&&!e.disabled&&e.offsetParent!==null,q=s=>[...document.
  if(document.querySelector('#sb .slut'))return 'slut';
  const n=q('.nx')[0]||q('.svi')[0]||q('#sgo')[0]||q('#kl')[0]||q('.kt button')[0]||q('#ja')[0]||q('#se')[0]||q('#go')[0];if(n){n.click();return n.id||n.className}
  const t=q('.trk button')[0];if(t){t.click();return 'tael'}
+ const u=q('.pus:not(.hel) button').filter(b=>b.dataset.p!==b.dataset.i);if(u.length){const v=document.querySelector('#sb .pus .valgt');if(v){document.querySelector(`#sb .pus button[data-i="${v.dataset.p}"]`).click()}else u[0].click();return 'pus'}if(q('.pus:not(.hel)').length)return 'vent';
+ const z=q('.sit');if(z.length){const v=q('.sit.valgt')[0],m=q('.dm');if(v)m[Math.floor(Math.random()*m.length)].click();else z[0].click();return 'streg'}
  if(q('.r').length)return 'vent';const o=q('[data-v0]');if(o.length){o[Math.floor(Math.random()*o.length)].click();return 'svar'}
  const b=q('.bri button');if(b.length){b[Math.floor(Math.random()*b.length)].click();return 'bog'}
  const r=q('.rkk:not(.ok) .rkb');if(r.length){r[Math.floor(Math.random()*r.length)].click();return 'rk'}
