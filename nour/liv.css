@@ -1,0 +1,35 @@
+/* Stille liv i "Leg og lær": små, rolige bevægelser. Ingen fart, ingen ansigter, ingen lyd.
+   Kun translate, rotate, scale og opacity, så det er let for telefonen, og alt står stille ved "reducer bevægelse". */
+.glid{display:block;overflow:hidden;border-radius:20px}.glid.stb1w{margin-bottom:14px}.leg .glid img{display:block;margin:0;border-radius:0}.rkb .glid{border-radius:0}
+.nlst{position:fixed;z-index:9999;width:32px;height:32px;font-size:28px;line-height:32px;text-align:center;font-style:normal;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+/* nattehimlen bag spillet */
+.mb.leg{isolation:isolate}
+.mb.leg::before,.mb.leg::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;animation:nlblink 6s ease-in-out infinite}
+.mb.leg::before{background:radial-gradient(2.400px 2.400px at 24px 32px,#ffe3a0,#0000),radial-gradient(1.900px 1.900px at 96px 118px,#fff,#0000),radial-gradient(2.100px 2.100px at 150px 60px,#cfe0ff,#0000);background-size:180px 200px}
+.mb.leg::after{background:radial-gradient(1.900px 1.900px at 60px 80px,#fff,#0000),radial-gradient(2.500px 2.500px at 180px 24px,#ffe3a0,#0000),radial-gradient(1.800px 1.800px at 120px 170px,#fff,#0000);background-size:240px 220px;animation-duration:8s;animation-delay:-4s}
+@keyframes nlblink{0%,100%{opacity:.14}50%{opacity:.62}}
+/* ting, der svæver roligt */
+.hus span:not(.tom),.bgb,.hvm b,.pl b,.spk .spi{animation:nlflyd 4.6s ease-in-out infinite}.bgb,.hvm b,.pl b,.spk .spi{display:inline-block}
+.bil button,.vk button:not(.op){animation:nllet 5.4s ease-in-out infinite}
+@keyframes nlflyd{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes nllet{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.hus span:nth-child(2n),.bil button:nth-child(2n),.vk button:nth-child(4n+2),.spk:nth-child(2n) .spi,.pl>div:nth-child(2n) b{animation-delay:-1.500s}
+.hus span:nth-child(3n),.bil button:nth-child(3n),.vk button:nth-child(4n+3),.spk:nth-child(3n) .spi,.pl>div:nth-child(3n) b{animation-delay:-2.900s}
+.hus span:nth-child(5n),.vk button:nth-child(4n),.spk:nth-child(5n) .spi{animation-delay:-4s}
+/* tæl: tingene hopper én ad gangen i den rækkefølge, man tæller dem */
+.tae span{display:inline-block;animation:nltael 6s ease-in-out infinite}@keyframes nltael{0%,14%,100%{translate:0 0}7%{translate:0 -13px}}
+.tae span:nth-child(1){animation-delay:.9s}.tae span:nth-child(2){animation-delay:1.350s}.tae span:nth-child(3){animation-delay:1.800s}.tae span:nth-child(4){animation-delay:2.250s}.tae span:nth-child(5){animation-delay:2.700s}.tae span:nth-child(6){animation-delay:3.150s}.tae span:nth-child(7){animation-delay:3.600s}.tae span:nth-child(8){animation-delay:4.050s}.tae span:nth-child(9){animation-delay:4.500s}.tae span:nth-child(10){animation-delay:4.950s}
+/* billederne glider langsomt, som om man ser sig omkring */
+.glid img{animation:nlglid 17s ease-in-out infinite alternate}@keyframes nlglid{from{scale:1.020;translate:0 0}to{scale:1.110;translate:0 -1.800%}}.rkk:nth-child(2n) .glid img{animation-delay:-6s}.rkk:nth-child(3n) .glid img{animation-delay:-11s}
+/* start og lyt inviterer stille */
+.leg .stb,.leg #go{animation:nlpuls 2.800s ease-in-out infinite}@keyframes nlpuls{50%{scale:1.040}}
+.leg .stor.hh{animation:nlring 3.200s ease-out infinite}@keyframes nlring{0%{box-shadow:0 0 0 0 #ffcf6b80}55%,100%{box-shadow:0 0 0 20px #ffcf6b00}}
+/* det rigtige svar hopper glad, og ordet toner frem */
+.leg .r{animation:nlja .6s ease-out!important}@keyframes nlja{35%{scale:1.070;translate:0 -8px}70%{scale:.985}}
+.leg .sv>*,.leg .qex,.leg .sva,.leg .slut h4{animation:nlind .5s ease-out}@keyframes nlind{from{opacity:0;translate:0 10px}}.leg .sst{animation:nlpop .7s cubic-bezier(.3,1.500,.5,1)}@keyframes nlpop{from{scale:.3;opacity:0}}
+.ordf i{animation:nlvent 1.800s ease-in-out infinite}.ordf i:nth-child(2n){animation-delay:.25s}.ordf i:nth-child(3n){animation-delay:.5s}@keyframes nlvent{50%{opacity:.35}}
+/* haven: planterne vugger, stjernerne blinker, og månen lyser */
+.hvb span:not(.ny){transform-origin:50% 100%;animation:nlvug 5.200s ease-in-out infinite}.hvb span:nth-of-type(2n){animation-delay:-1.700s}.hvb span:nth-of-type(3n){animation-delay:-3.300s}@keyframes nlvug{0%,100%{rotate:-2.400deg}50%{rotate:2.400deg}}
+.hst{animation:nlblink 4.600s ease-in-out infinite}.hst:nth-of-type(2n){animation-delay:-2.100s}.hst:nth-of-type(3n){animation-delay:-3.400s}
+.hmn{animation:nlmaane 6s ease-in-out infinite}@keyframes nlmaane{0%,100%{filter:drop-shadow(0 0 3px #ffdf9a66)}50%{filter:drop-shadow(0 0 12px #ffdf9acc)}}
+}
