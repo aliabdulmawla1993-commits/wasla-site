@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=26"></script>
+<script>document.documentElement.classList.add('js')</script><script src="/nour/sprog.js?v=27"></script>
 <title>Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk</title>
 <meta name="description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
 <meta name="theme-color" content="#0d1433">
@@ -339,7 +339,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 .mod:has(.leg){padding:0}.mb.leg{max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}.bil{gap:10px}.bil button{min-height:100px;font-size:50px}.hus span{width:74px;height:74px;font-size:40px}.rkb p{font-size:13.5px;padding:8px 10px 12px}.vk{gap:8px}}
 @media(prefers-reduced-motion:reduce){.bob button,.hvb .ny,.ryst{animation:none}}
 </style>
-<link rel="stylesheet" href="/nour/liv.css?v=1">
+<link rel="stylesheet" href="/nour/liv.css?v=3">
 <link rel="canonical" href="https://mitnour.com/">
 <meta property="og:title" content="Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk">
 <meta property="og:description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
@@ -473,7 +473,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 </div></section>
 <section class="s" id="leg" data-v="quiz"><div class="wrap">
 <div class="sh"><div><span class="tag">Leg og lær</span><h2>Lær med sjov og hygge</h2><p>Korte spil uden tidspres og uden minuspoint. Tryk på et spil for at begynde.</p></div></div>
-<h3 class="lgt" id="dhikr">Dhikr-spil</h3><p class="lgi">Dhikr er at huske Allah. Her er otte forskellige spil. Stemmen siger ordene, hver gang I gør noget i spillet. Sig dem med, roligt og tydeligt.</p><div class="spg dhg" id="legD"></div>
+<h3 class="lgt" id="dhikr">Dhikr-spil</h3><p class="lgi">Dhikr er at huske Allah. Her er otte forskellige spil. Stemmen siger ordene, hver gang I gør noget i spillet. Sig dem med, roligt og tydeligt. <span>Stederne i spillene er helt almindelige steder på jorden. De viser ikke Paradis.</span></p><div class="spg dhg" id="legD"></div>
 <h3 class="lgt">Sammen</h3><div class="spg" id="legS"></div>
 <div class="card hv" id="have"></div>
 <h3 class="lgt">Alene</h3><div class="spg" id="legA"></div>
@@ -548,10 +548,11 @@ function toast2(el,m,ms=2600){const t=document.createElement('div');t.className=
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- sky ---------- */
-(()=>{const c=$('#sky'),x=c.getContext('2d');let st=[],vt=0;function rs(){vt=0;const w=Math.round(c.offsetWidth*devicePixelRatio),h=Math.round(c.offsetHeight*devicePixelRatio);if(!w||!h||(w===c.width&&h===c.height))return;c.width=w;c.height=h;st=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,p:Math.random()*6}))}const maal=()=>{vt=vt||requestAnimationFrame(rs)};maal();addEventListener('resize',maal);
+(()=>{const c=$('#sky'),x=c.getContext('2d');let st=[],vt=0;function rs(){vt=0;const w=Math.round(c.offsetWidth*devicePixelRatio),h=Math.round(c.offsetHeight*devicePixelRatio);if(!w||!h||(w===c.width&&h===c.height))return;c.width=w;c.height=h;st=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,p:Math.random()*6}));if(rm)igen()}const maal=()=>{vt=vt||requestAnimationFrame(rs)};maal();addEventListener('resize',maal);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sidst=-1e9;/* stjernerne blinker langsomt: 15 billeder i sekundet er nok, og de hviler, mens en film kører */
-function f(t){if(!rm)requestAnimationFrame(f);if(t-sidst<66||!c.offsetWidth||document.getElementById('film'))return;sidst=t;x.clearRect(0,0,c.width,c.height);for(const s of st){x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,7);x.fill()}}requestAnimationFrame(f)})();
+let sidst=-1e9,ses=!window.IntersectionObserver,paa=false;const igen=()=>{if(!paa){paa=true;requestAnimationFrame(f)}};/* stjernerne blinker langsomt: 15 billeder i sekundet er nok. De hviler helt, når forsiden ikke er fremme, og mens en film eller et spil kører */
+if(!ses)new IntersectionObserver(e=>{ses=e[e.length-1].isIntersecting;if(ses)igen()}).observe(c);
+function f(t){paa=false;if(!ses)return;if(!rm)igen();if(t-sidst<66)return;sidst=t;if(!st.length||document.getElementById('film')||document.getElementById('dh'))return;x.clearRect(0,0,c.width,c.height);for(const s of st){x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,7);x.fill()}}igen()})();
 
 /* ---------- prayer times (PrayTimes-algoritme, MWL 18/17, Asr ved én skyggelængde (Abu Dawud 393), vinkelbaseret høj breddegrad) ---------- */
 const CITIES=[["København",55.6761,12.5683],["Kgs. Lyngby",55.7704,12.5038],["Aarhus",56.1629,10.2039],["Odense",55.4038,10.4024],["Aalborg",57.0488,9.9217],["Esbjerg",55.4765,8.4594],["Helsingør",56.0361,12.6136],["Hillerød",55.9273,12.3106],["Roskilde",55.6415,12.0803],["Køge",55.458,12.1821],["Holbæk",55.7175,11.717],["Slagelse",55.4028,11.3546],["Næstved",55.2299,11.7609],["Rønne",55.1009,14.7067],["Kolding",55.4904,9.4722],["Vejle",55.7093,9.5357],["Fredericia",55.5657,9.7526],["Horsens",55.8607,9.8503],["Randers",56.4607,10.0364],["Silkeborg",56.1697,9.5451],["Herning",56.1393,8.9738],["Viborg",56.4532,9.402],["Sønderborg",54.9138,9.7922]];
@@ -1189,14 +1190,16 @@ var lag=function(){return history.state&&history.state.lag},skub=function(){if(!
 if(lag())history.replaceState(null,'');
 closeMod=function(){var paa=M.classList.contains('on');lukM();if(paa)hent()};
 filmUI=function(){var g=document.getElementById('film');if(g&&g.lukFilm)g.lukFilm(true);var d=ui0.apply(this,arguments),x=d.querySelector('.fx'),foer=x.onclick;lukF=function(){if(d.lukFilm)d.lukFilm();else{foer();hent()}};x.onclick=lukF;skub();return d};
-document.addEventListener('nour-film-lukket',hent);window.NOUR_LAG={skub:skub,hent:hent};
-var foer=null;/* dialogen får et navn, fokus flytter med ind og tilbage igen */
-new MutationObserver(function(){var on=M.classList.contains('on');if(on){skub();var h=M.querySelector('h3,h4,h2'),x=M.querySelector('.x');M.setAttribute('aria-label',h?h.textContent.trim():'Mit Nour');if(!foer){foer=document.activeElement;if(x&&!M.contains(foer))x.focus({preventScroll:true})}}else if(foer){var t=foer;foer=null;if(t.isConnected&&t!==document.body&&!document.getElementById('film'))t.focus({preventScroll:true})}}).observe(M,{attributes:true,attributeFilter:['class']});
+document.addEventListener('nour-film-lukket',function(){hent();tilbage(uden)});window.NOUR_LAG={skub:skub,hent:hent};
+/* dialogen får et navn, fokus flytter med ind og tilbage igen (aldrig til et skrivefelt, for så springer tastaturet op) */
+var foer=null,uden=null;document.addEventListener('focusin',function(e){if(e.target.closest&&!e.target.closest('#mod,#film,#dh'))uden=e.target});
+function tilbage(t){if(t&&t.isConnected&&t!==document.body&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!document.getElementById('film'))t.focus({preventScroll:true})}
+new MutationObserver(function(){var on=M.classList.contains('on');if(on){skub();var h=M.querySelector('h3,h4,h2'),x=M.querySelector('.x');M.setAttribute('aria-label',h?h.textContent.trim():'Mit Nour');if(!foer){var a=document.activeElement;foer=M.contains(a)?uden:a;if(x&&!M.contains(a))x.focus({preventScroll:true})}}else if(foer){var t=foer;foer=null;tilbage(t)}}).observe(M,{attributes:true,attributeFilter:['class']});
 addEventListener('popstate',function(){if(lag())return;if(document.getElementById('film')&&lukF)lukF();var dh=document.getElementById('dh');if(dh&&dh.lukRejse)dh.lukRejse(true);if(M.classList.contains('on'))lukM()});
 addEventListener('hashchange',function(){gaa()});if('scrollRestoration'in history)history.scrollRestoration='manual';gaa(true);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=5"></script>
+<script type="module" src="/nour/spil.js?v=7"></script>
 </body>
 </html>
