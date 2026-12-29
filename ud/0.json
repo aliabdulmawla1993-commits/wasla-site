@@ -1,0 +1,587 @@
+{
+"vi": [
+0.591,
+0.412,
+"vi"
+],
+"50": [
+3.213,
+3.06,
+"halvtreds"
+],
+"kom": [
+0.06,
+0.058,
+"kom"
+],
+"mad": [
+0.074,
+0.042,
+"mad"
+],
+"Selv": [
+2.07,
+0.085,
+"selv"
+],
+"busk": [
+0.87,
+0.152,
+"busk"
+],
+"dansk": [
+1.229,
+0.283,
+"dansk"
+],
+"bakken": [
+0.039,
+0.051,
+"bakken"
+],
+"planter": [
+3.115,
+0.071,
+"planter"
+],
+"arbejder": [
+0.841,
+0.051,
+"arbejder"
+],
+"Bogstavet M": [
+0.191,
+0.159,
+"bogstaved m"
+],
+"Han er sulten": [
+0.077,
+0.157,
+"han er sulten"
+],
+"Klokken er fem.": [
+0.314,
+0.376,
+"klokken er fem"
+],
+"Hvor ligger hammeren?": [
+0.025,
+0.022,
+"hvor ligger hammeren"
+],
+"og": [
+0.266,
+0.328,
+"og"
+],
+"tag": [
+0.553,
+0.497,
+"tag"
+],
+"rød": [
+0.242,
+0.283,
+"rød"
+],
+"står": [
+0.529,
+0.436,
+"står"
+],
+"grøn": [
+0.072,
+0.067,
+"grøn"
+],
+"fordi": [
+0.045,
+0.03,
+"fordi"
+],
+"Bolden": [
+0.142,
+0.145,
+"bolden"
+],
+"hurtigt": [
+0.016,
+0.006,
+"hurtigt"
+],
+"En søster": [
+0.027,
+0.027,
+"en søster"
+],
+"Bogstavet H": [
+0.08,
+0.068,
+"bogstavet h"
+],
+"Han var bange": [
+0.007,
+0.003,
+"han var bange"
+],
+"Hvad er 6 plus 7?": [
+0.817,
+0.931,
+"hvad er seks plus syv"
+],
+"Hvad laver du i dag?": [
+0.001,
+0.001,
+"hvad laver du i dag"
+],
+"Jeg arbejder ikke i dag.": [
+0.001,
+0.001,
+"jeg arbejder ikke i dag"
+],
+"Hullet er 20 felter langt.": [
+0.274,
+0.341,
+"hullet er tyve felter langt"
+],
+"gå": [
+0.242,
+0.153,
+"gå"
+],
+"40": [
+1.924,
+1.938,
+"fyrre"
+],
+"Når": [
+0.426,
+0.33,
+"nårh"
+],
+"dig": [
+4.557,
+0.115,
+"dig"
+],
+"skal": [
+0.829,
+0.786,
+"skal"
+],
+"Tak!": [
+4.945,
+0.394,
+"tak"
+],
+"komma": [
+0.154,
+0.156,
+"komma"
+],
+"regner": [
+0.182,
+0.34,
+"hegner"
+],
+"blomst": [
+2.386,
+0.103,
+"blomst"
+],
+"En lygte": [
+11.352,
+0.109,
+"en lygte"
+],
+"Hvad rimer?": [
+0.057,
+0.071,
+"hvad rimer"
+],
+"Bogstavet U": [
+1.039,
+0.18,
+"bogstadet u"
+],
+"Hvad hedder du": [
+0.005,
+0.007,
+"hvad hedder du"
+],
+"Hvad mangler Otto?": [
+0.049,
+0.089,
+"hvad mangler otto"
+],
+"Hvad er tolv plus ni?": [
+1.039,
+1.172,
+"hvad er tolv plus ni"
+],
+"Stil uret, så det passer.": [
+0.057,
+0.153,
+"stigt uret så det passer"
+],
+"Hullet er 15 felter langt.": [
+0.554,
+0.576,
+"hullet er femten felter langt"
+],
+"Hullet er 39 felter langt.": [
+2.225,
+2.366,
+"hullet er niogtredive felterlangt"
+],
+"så": [
+0.663,
+0.888,
+"so"
+],
+"35": [
+4.839,
+5.365,
+"femogtredive"
+],
+"alt": [
+0.269,
+0.065,
+"alt"
+],
+"stor": [
+0.368,
+0.392,
+"stor"
+],
+"lille": [
+0.312,
+0.043,
+"lille"
+],
+"gerne": [
+0.034,
+0.022,
+"gerne"
+],
+"tænder": [
+0.058,
+0.02,
+"tænder"
+],
+"I hulen": [
+0.083,
+0.228,
+"i huden"
+],
+"Til søen": [
+0.006,
+0.005,
+"til søen"
+],
+"Ved brønden": [
+0.053,
+0.019,
+"ved brønden"
+],
+"Bogstavet V": [
+0.126,
+0.092,
+"bogstavet v"
+],
+"et barn, barnet": [
+0.618,
+0.118,
+"et barn barnet"
+],
+"Hvad rimer på sol?": [
+0.092,
+0.057,
+"hvad rimer på sol"
+],
+"Det er smukt. Mange tak!": [
+0.023,
+0.023,
+"det er smukt mange tak"
+],
+"Da": [
+1.492,
+0.207,
+"da"
+],
+"48": [
+3.797,
+3.783,
+"otte"
+],
+"ned": [
+0.723,
+0.058,
+"ned"
+],
+"mig": [
+0.502,
+0.131,
+"mig"
+],
+"kort": [
+0.1,
+0.077,
+"kort"
+],
+"hulen": [
+0.08,
+0.07,
+"hulen"
+],
+"Stop!": [
+2.22,
+0.417,
+"stop"
+],
+"lønnen": [
+1.749,
+0.046,
+"lønnen"
+],
+"punktum": [
+0.152,
+0.078,
+"punktum"
+],
+"Til broen": [
+0.228,
+0.328,
+"til brogen"
+],
+"Bogstavet K": [
+0.144,
+0.217,
+"bogstavet k"
+],
+"Hvor var bogen?": [
+0.057,
+0.034,
+"hvor var bogen"
+],
+"Sikke en flot bro!": [
+0.141,
+0.121,
+"sikke en flot bro"
+],
+"Rigtigt! Det var brønden.": [
+0.029,
+0.021,
+"rigtigt det var brønden"
+],
+"25": [
+3.98,
+4.066,
+"femogtyve"
+],
+"Ja": [
+0.17,
+0.036,
+"ja"
+],
+"Sol": [
+1.401,
+0.87,
+"sol"
+],
+"hjem": [
+0.246,
+0.078,
+"hjem"
+],
+"åbner": [
+0.125,
+0.144,
+"åbner"
+],
+"nøglen": [
+0.153,
+0.145,
+"nøglen"
+],
+"Vandede": [
+0.48,
+0.663,
+"van nede"
+],
+"I skoven": [
+0.067,
+0.084,
+"i skoven"
+],
+"Bogstavet F": [
+0.311,
+0.197,
+"bogstave f"
+],
+"Midt på dagen": [
+0.001,
+0.001,
+"midt på dagen"
+],
+"Klokken er seks.": [
+0.972,
+1.005,
+"klokken er seks"
+],
+"Hvad rimer på mus?": [
+0.036,
+0.042,
+"hvad rimer på mus"
+],
+"Hvornår kommer bussen?": [
+0.006,
+0.005,
+"hvornår kommer bussen"
+],
+"Sofie smiler: \"Der er fest hos Emil på lørdag.\"": [
+0.066,
+0.067,
+"sofie smiler der er fest hos emil på lørdag"
+],
+"Har du arbejdet i en café før?": [
+0.075,
+0.079,
+"har du arbejdet i en cafe før"
+],
+"Det er byggernes opgave.": [
+0.013,
+0.02,
+"det er byggernes opgave"
+],
+"Lav en is.": [
+0.007,
+0.014,
+"lav en is"
+],
+"Det bliver 38 kroner.": [
+3.498,
+3.379,
+"det bliver otteogtredive kroner"
+],
+"Nej, men jeg lærer hurtigt.": [
+0.006,
+0.006,
+"nej men jeg lærer hurtigt"
+],
+"Muren er færdig. Nu kan stormen bare komme!": [
+0.025,
+0.027,
+"muren er færdig nu kan stormen bare komme"
+],
+"sol": [
+1.407,
+1.085,
+"soll"
+],
+"Stav ordet med stenene.": [
+0.005,
+0.005,
+"stav ordet med stenene"
+],
+"Jeg vil gerne have en kaffe, tak.": [
+0.01,
+0.009,
+"jeg vil gerne have en kaffe tak"
+],
+"Næste morgen er der en besked på din telefon.": [
+0.005,
+0.005,
+"næste morgen er der en besked på din telefon"
+],
+"Jeg glæder mig også!": [
+0.001,
+0.001,
+"jeg glæder mig også"
+],
+"Der er ingen forbindelse lige nu. Prøv igen senere.": [
+0.023,
+0.026,
+"der er ingen forbindelse lige nu prøv igen senere"
+],
+"to søm": [
+0.374,
+0.48,
+"t søm"
+],
+"Lav en plan til Pip, så han når frem til krystallen.": [
+0.036,
+0.042,
+"lav en plan til pip så han når frem til krystallen"
+],
+"Det var ikke det rigtige. Hør gåden igen.": [
+0.025,
+0.031,
+"det var ikke det rigtige hør gåden igen"
+],
+"Jeg kan betale med kort?": [
+0.006,
+0.006,
+"jeg kan betale med kort"
+],
+"Skal jeg tage noget med.": [
+0.002,
+0.002,
+"skal jeg tage noget med"
+],
+"Rigtigt! Kassen er på plads.": [
+0.006,
+0.005,
+"rigtigt kassen er på plads"
+],
+"bil": [
+0.489,
+0.59,
+"bil"
+],
+"Ja, han er min nabo.": [
+0.058,
+0.071,
+"ja han er min nabo"
+],
+"Hej! Har du lyst til at spise med i aften?": [
+0.022,
+0.021,
+"hej har du lyst til at spise med i aften"
+],
+"Nora": [
+0.094,
+0.082,
+"nora"
+],
+"Broen holder! Nu kan du gå over i skoven. Luna venter på dig.": [
+0.041,
+0.041,
+"broen holder nu kan du gå over i skoven luna venter på dig"
+],
+"Jeg har en lås, og jeg gemmer på en skat. Hvad er jeg?": [
+0.028,
+0.026,
+"jeg har en lås og jeg gemmer på en skat hvad er jeg"
+],
+"Undskyld! Nej.": [
+0.148,
+0.033,
+"undskyld nej"
+],
+"Tak. Vi ses!": [
+0.034,
+0.022,
+"tak vi ses"
+],
+"Hvem er du?": [
+0.009,
+0.004,
+"hvem er du"
+],
+"Hej, Ella!": [
+1.717,
+0.354,
+"hej ella"
+]
+}
