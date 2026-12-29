@@ -31,7 +31,7 @@ def byg():
     ST=(.050,.047,.045)
     for x in (-5.96,-3,0,3,5.96): rkasse(.08,2.25,.10,x,.35,3.96,'farve',ST,r=.006,seg=1,sub=.35)
     for y in (.33,2.56): rkasse(12,.06,.13,0,y,3.95,'farve',ST,r=.006,seg=1,sub=.5)
-    rkasse(12,.045,.20,0,.345,3.88,'eg',EG,r=.008,seg=1,sub=.4)
+    rkasse(12,.05,.20,0,.346,3.88,'eg',EG,r=.008,seg=1,sub=.4)
     # loft med rør og kabelbakke
     oe((-6,H,-4),(1,0,0),(0,0,1),sbox(0,0,12,8),'farve',KUL,14,0,'ark',n=(0,-1,0))
     GAL=(.30,.29,.28); kit.roer([(-6,2.98,-.95),(6,2.98,-.95)],.145,26,'blank',GAL) if False else kit.roer([(x,2.98,-.95) for x in np.linspace(-6,6,49)],.145,22,'farve',(.21,.205,.20))
