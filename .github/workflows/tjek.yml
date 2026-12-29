@@ -16,7 +16,7 @@ jobs:
         with: {ref: lyd-tjek}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg); pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers huggingface_hub numpy && python -u tjek.py ${{ matrix.del }} 4
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg); pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers huggingface_hub numpy && python -u tider.py ${{ matrix.del }} 4
       - run: |
           git config user.name "Wasla" && git config user.email "waslakundeservice@gmail.com"
           git add ud && git commit -qm "Lydtjek del ${{ matrix.del }}" && for i in 1 2 3 4 5 6 7 8 9 10; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 6 + 2)); done
