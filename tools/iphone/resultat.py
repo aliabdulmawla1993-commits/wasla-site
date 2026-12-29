@@ -49,3 +49,4 @@ for f in sorted(glob.glob('*.jpg')):
 # anden gang appen åbnes
 # den endelige udgave på iOS 18, 26 og 27
 # iOS 18 og 27 igen
+# iOS 18 fra hjemmeskærmen med låst skærm

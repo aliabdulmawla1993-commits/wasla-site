@@ -117,9 +117,10 @@ final class Proeve: XCTestCase {
             del = safari.buttons["Share"].firstMatch
             if !del.waitForExistence(timeout: 8) { sig("fandt ikke Del"); trae(safari, 14000); return }
         }
-        del.tap(); sov(8); billede("c-del")
+        del.tap(); vent(40, "delemenuen er åben") { self.safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch.exists }
+        sov(3); billede("c-del")
         let til = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to Home Screen'")).firstMatch
-        for i in 0..<6 where !(til.exists && til.isHittable) {
+        for i in 0..<10 where !(til.exists && til.isHittable) {
             let mere = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'View More'")).firstMatch
             if mere.exists && mere.isHittable { mere.tap() } else { safari.swipeUp() }
             sov(i < 2 ? 4 : 2)
