@@ -1,0 +1,27 @@
+name: Lytteprøver
+on:
+  push:
+    branches: ['stemme-proeve']
+    paths: ['proeve.py']
+permissions:
+  contents: write
+jobs:
+  lav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {del: [a, b, c]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - if: matrix.del == 'a'
+        run: pip install -q edge-tts praat-parselmouth faster-whisper
+      - if: matrix.del != 'a'
+        run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts huggingface_hub praat-parselmouth faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu && pip install -q "setuptools<81"
+      - run: python -u proeve.py ${{ matrix.del }}
+      - run: |
+          git config user.name "Wasla" && git config user.email "waslakundeservice@gmail.com"
+          git add ud && git commit -qm "Lytteprøver ${{ matrix.del }}" && for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 9 + 3)); done
