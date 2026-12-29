@@ -1190,9 +1190,11 @@ var lag=function(){return history.state&&history.state.lag},skub=function(){if(!
 if(lag())history.replaceState(null,'');
 closeMod=function(){var paa=M.classList.contains('on');lukM();if(paa)hent()};
 filmUI=function(){var g=document.getElementById('film');if(g&&g.lukFilm)g.lukFilm(true);var d=ui0.apply(this,arguments),x=d.querySelector('.fx'),foer=x.onclick;lukF=function(){if(d.lukFilm)d.lukFilm();else{foer();hent()}};x.onclick=lukF;skub();return d};
-document.addEventListener('nour-film-lukket',hent);window.NOUR_LAG={skub:skub,hent:hent};
-var foer=null;/* dialogen får et navn, fokus flytter med ind og tilbage igen */
-new MutationObserver(function(){var on=M.classList.contains('on');if(on){skub();var h=M.querySelector('h3,h4,h2'),x=M.querySelector('.x');M.setAttribute('aria-label',h?h.textContent.trim():'Mit Nour');if(!foer){foer=document.activeElement;if(x&&!M.contains(foer))x.focus({preventScroll:true})}}else if(foer){var t=foer;foer=null;if(t.isConnected&&t!==document.body&&!document.getElementById('film'))t.focus({preventScroll:true})}}).observe(M,{attributes:true,attributeFilter:['class']});
+document.addEventListener('nour-film-lukket',function(){hent();tilbage(uden)});window.NOUR_LAG={skub:skub,hent:hent};
+/* dialogen får et navn, fokus flytter med ind og tilbage igen (aldrig til et skrivefelt, for så springer tastaturet op) */
+var foer=null,uden=null;document.addEventListener('focusin',function(e){if(e.target.closest&&!e.target.closest('#mod,#film,#dh'))uden=e.target});
+function tilbage(t){if(t&&t.isConnected&&t!==document.body&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!document.getElementById('film'))t.focus({preventScroll:true})}
+new MutationObserver(function(){var on=M.classList.contains('on');if(on){skub();var h=M.querySelector('h3,h4,h2'),x=M.querySelector('.x');M.setAttribute('aria-label',h?h.textContent.trim():'Mit Nour');if(!foer){var a=document.activeElement;foer=M.contains(a)?uden:a;if(x&&!M.contains(a))x.focus({preventScroll:true})}}else if(foer){var t=foer;foer=null;tilbage(t)}}).observe(M,{attributes:true,attributeFilter:['class']});
 addEventListener('popstate',function(){if(lag())return;if(document.getElementById('film')&&lukF)lukF();var dh=document.getElementById('dh');if(dh&&dh.lukRejse)dh.lukRejse(true);if(M.classList.contains('on'))lukM()});
 addEventListener('hashchange',function(){gaa()});if('scrollRestoration'in history)history.scrollRestoration='manual';gaa(true);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
