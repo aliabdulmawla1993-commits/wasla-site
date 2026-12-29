@@ -1,0 +1,21 @@
+name: Spiltest (klar udgave)
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['tools/spil13.py','tools/spilroer.py','tools/spildhikr.py','.github/workflows/spiltest.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, matrix: {motor: [webkit, firefox]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools}
+      - uses: actions/checkout@v4
+        with: {ref: claude/nour-samlet, path: side}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright pillow && playwright install --with-deps ${{ matrix.motor }}
+      - run: |
+          (cd side && python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 2
+          for t in "spildhikr.py ${{ matrix.motor }}" "spilroer.py ${{ matrix.motor }}" "spil13.py da hoer,mangler,bobler,tael,bygord,raekke,hvilken,duaer,familie,vend,forklar,snakke,gerning ${{ matrix.motor }}" "spil13.py ur hoer,tael,hvilken,familie ${{ matrix.motor }}"; do echo "=== $t"; timeout 600 xvfb-run -a python -u tools/$t || echo FEJL; done
