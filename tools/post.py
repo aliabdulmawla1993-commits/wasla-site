@@ -55,7 +55,7 @@ for f in pages:
         d = re.search(r'<meta name="description" content="([^"]*)"', s); d = _H.unescape(d.group(1)) if d else ''
         url = 'https://wasla.dk/' + (f[:-10] if f.endswith('index.html') else f)
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}]
-        if f.startswith('cases/'): crumbs.append({"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"})
+        if f.startswith('cases/'): crumbs.append({"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/cases/"})
         crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": t.split(' – ')[0].split(' | ')[0], "item": url})
         ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": url, "inLanguage": re.search(r'<html[^>]*lang="([^"]+)"', s).group(1) if re.search(r'<html[^>]*lang="([^"]+)"', s) else 'da',
                "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}},
