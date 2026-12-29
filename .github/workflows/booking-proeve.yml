@@ -1,0 +1,23 @@
+name: Bookingprøve
+on:
+  push:
+    branches: ['booking-proeve']
+jobs:
+  safari:
+    strategy: {fail-fast: false, matrix: {slags: [mac, iphone]}}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: sudo safaridriver --enable && sw_vers && (xcrun simctl list devices available | grep iPhone | head -5 || true)
+      - run: |
+          python3 -m http.server 8110 > /dev/null 2>&1 &
+          sleep 2
+          if [ "${{ matrix.slags }}" = iphone ]; then U=$(xcrun simctl list devices available | grep -Eo 'iPhone 1[0-9][^(]*\([0-9A-F-]{36}\)' | tail -1 | grep -Eo '[0-9A-F-]{36}'); xcrun simctl boot "$U" || true; xcrun simctl bootstatus "$U" -b; fi
+          if [ "${{ matrix.slags }}" = iphone ]; then for n in 1 2 3 4 5; do sleep 20; xcrun simctl openurl booted http://localhost:8110/cases/booking.html && break; done; sleep 20; fi
+          URL=http://localhost:8110/cases/booking.html SAFARI=${{ matrix.slags }} SHOTS=/tmp/skud node tools/bookingproeve/browsere.mjs | tee /tmp/log.txt
+          grep -q '^FUND \[\]' /tmp/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'booking-${{ matrix.slags }}', path: /tmp/skud}
