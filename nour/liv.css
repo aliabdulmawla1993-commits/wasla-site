@@ -94,3 +94,12 @@
 .kt{display:flex;justify-content:center;gap:12px;margin:18px auto;max-width:380px}.kt button{flex:1;aspect-ratio:3/4.4;border:3px solid #ffcf6b88;border-radius:20px;background:radial-gradient(circle at 50% 50%,#4a5fc4,#24317a);font-size:48px;transition:transform .5s,opacity .5s}.kt button:nth-child(1){rotate:-6deg;translate:0 8px}.kt button:nth-child(3){rotate:6deg;translate:0 8px}.kt i{font-style:normal}.kt .valgt{transform:translateY(-24px) rotateY(90deg) scale(1.12)}
 @media(max-height:480px) and (orientation:landscape){.kt{max-width:240px;margin:6px auto}}
 .leg .lya{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.09);font-size:18px;margin-inline-start:auto}
+/* iPad og computer: større vindue, større ting at røre ved */
+@media(min-width:760px) and (min-height:620px){.mb.leg{max-width:min(980px,94vw);width:100%;padding:28px 36px 36px}.leg .lgh h3{font-size:32px}.leg .lgr p{font-size:18px}.leg .lgq{font-size:22px}.leg .stor.hh{width:108px;height:108px;font-size:46px}
+.leg .bil.lan{max-width:760px;margin-inline:auto;gap:26px}.leg .bil.lan button{min-height:210px;font-size:92px}.leg .bakke{padding:34px 20px}.leg .bakke .hus span{width:128px;height:128px;font-size:74px}.leg .bil:not(.lan) button{min-height:140px;font-size:64px}
+.leg .trk{max-width:640px}.leg .trk button{width:96px;height:96px;font-size:74px}.leg .kurv{width:420px;min-height:150px}.leg .kin{font-size:46px}
+.leg .bgb.moerk{font-size:170px}.leg .bgo{font-size:26px}.leg .bri button{width:112px;height:116px;font-size:58px}.leg .doer{width:176px;height:206px;border-radius:88px 88px 8px 8px}.leg .doer span{font-size:90px}
+.leg .sandk{max-width:min(640px,60vh);margin-inline:auto}.leg .kt{max-width:600px;gap:22px}.leg .kt button{font-size:76px}.leg .fq{font-size:26px}.leg .opt{font-size:20px;min-height:64px}.leg .fkk{font-size:22px}
+.leg .vkst{height:200px}.leg .vkst span{font-size:70px}.leg .vkst[data-n="1"] span{font-size:92px}.leg .vkst[data-n="2"] span{font-size:116px}.leg .vkst[data-n="3"] span{font-size:146px}.leg .rk{max-width:860px;margin-inline:auto}}
+@media(min-width:760px) and (min-height:620px) and (prefers-reduced-motion:no-preference){.leg .bob.soe{--h:min(46vh,560px)}.leg .bob.soe button{max-width:150px;width:22%;left:calc(6% + var(--b)*33%);font-size:60px}}
+@media(min-width:1000px) and (min-height:620px) and (orientation:landscape){.leg .rk{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
