@@ -4,7 +4,7 @@ L=sys.argv[1];ids=(sys.argv[2] if len(sys.argv)>2 else 'hoer,mangler,bobler,tael
 eng=sys.argv[3] if len(sys.argv)>3 else 'chromium'
 STEP="""()=>{const v=e=>e&&!e.disabled&&e.offsetParent!==null,q=s=>[...document.querySelectorAll('#sb '+s)].filter(v);
  if(document.querySelector('#sb .slut'))return 'slut';
- const n=q('.nx')[0]||q('.svi')[0]||q('#sgo')[0]||q('#kl')[0]||q('#vis')[0]||q('#ja')[0]||q('#se')[0]||q('#go')[0];if(n){n.click();return n.id||n.className}
+ const n=q('.nx')[0]||q('.svi')[0]||q('#sgo')[0]||q('#kl')[0]||q('.kt button')[0]||q('#ja')[0]||q('#se')[0]||q('#go')[0];if(n){n.click();return n.id||n.className}
  const t=q('.trk button')[0];if(t){t.click();return 'tael'}
  if(q('.r').length)return 'vent';const o=q('[data-v0]');if(o.length){o[Math.floor(Math.random()*o.length)].click();return 'svar'}
  const b=q('.bri button');if(b.length){b[Math.floor(Math.random()*b.length)].click();return 'bog'}
