@@ -28,3 +28,4 @@ for f in sorted(glob.glob('*.jpg')):
     for i in range(0,len(b),3000):print('BILLEDE',f[:-4],i//3000,b[i:i+3000])
 # kørt på den endelige udgave (oven på dhikr-rejserne)
 # kørt på den endelige udgave med pakker
+# iOS 27 og hjemmeskærmen på iOS 18, 29.12

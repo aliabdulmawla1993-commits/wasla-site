@@ -40,6 +40,16 @@ final class Proeve: XCTestCase {
             if b.exists && b.identifier != "StopButton" && b.isHittable { b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sig("lukkede et tip: \(n)"); sov(1.5) }
         }
     }
+    // langsomme maskiner: giv hver side på hjemmeskærmen god tid, først mod højre og så tilbage
+    func findIkon(_ i: XCUIElement) -> Bool {
+        for runde in 0..<9 {
+            let t = Date()
+            while Date().timeIntervalSince(t) < 8 { if i.exists && i.isHittable { return true }; sov(1) }
+            sig("ikke på side \(runde): " + hjem.icons.allElementsBoundByIndex.prefix(45).map { $0.label }.joined(separator: ", "))
+            if runde < 3 { hjem.swipeLeft() } else { hjem.swipeRight() }
+        }
+        return false
+    }
     func startFilm(_ a: XCUIApplication, _ port: Int) -> Bool {
         let k = a.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Se filmen: Nuh'")).firstMatch
         guard k.waitForExistence(timeout: 60) else { sig("fandt ikke filmen"); billede("0-ingen-film"); trae(a); return false }
@@ -76,7 +86,7 @@ final class Proeve: XCTestCase {
     func test3Hjemmeskaerm() {
         navn = "hjemmeskaerm"; let port = 8102; let foer = log(port).count
         XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=1#app")!)
-        vent(120, "siden er åben") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } }
+        vent(120, "siden er åben") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } || self.safari.webViews.staticTexts["Mit Nour på hjemmeskærmen"].exists }
         sov(5); lukTips(safari); billede("a-app-siden")
         var del = safari.buttons["Share"].firstMatch
         if !(del.exists && del.isHittable) {
@@ -98,11 +108,13 @@ final class Proeve: XCTestCase {
         til.tap(); sov(4); billede("d-tilfoej")
         let ja = safari.buttons["Add"].firstMatch
         guard ja.waitForExistence(timeout: 15) else { sig("fandt ikke Add"); trae(safari, 14000); return }
-        ja.tap(); sov(5); XCUIDevice.shared.press(.home); sov(3)
+        billede("d2-ark"); ja.tap()
+        vent(40, "arket er lukket") { !ja.exists }
+        sov(6); billede("d3-efter"); XCUIDevice.shared.press(.home); sov(4)
         let ikon = hjem.icons["Mit Nour"].firstMatch
-        for _ in 0..<4 where !(ikon.exists && ikon.isHittable) { hjem.swipeLeft(); sov(1.5) }
+        let fundet = findIkon(ikon)
         billede("e-hjemmeskaerm")
-        guard ikon.exists && ikon.isHittable else { sig("fandt ikke ikonet"); trae(hjem, 9000); return }
+        guard fundet else { sig("fandt ikke ikonet"); trae(hjem, 9000); return }
         let n = log(port).count
         ikon.tap()
         guard vent(120, "åben fra hjemmeskærmen", { self.log(port).dropFirst(n).contains { $0.contains("\"app\":true") } }) else { billede("f-aabnet"); trae(app); return }
@@ -116,8 +128,7 @@ final class Proeve: XCTestCase {
         // luk helt, og åbn igen: er der stadig lyd? (Apples fejl i 26.0 og 26.1)
         let m = log(port).count
         app.terminate(); sov(2); XCUIDevice.shared.press(.home); sov(3)
-        for _ in 0..<4 where !(ikon.exists && ikon.isHittable) { hjem.swipeLeft(); sov(1.5) }
-        guard ikon.exists && ikon.isHittable else { sig("fandt ikke ikonet igen"); billede("g-hjem"); return }
+        guard findIkon(ikon) else { sig("fandt ikke ikonet igen"); billede("g-hjem"); return }
         ikon.tap()
         vent(60, "åben igen") { self.log(port).dropFirst(m).contains { $0.contains("\"h\":\"åben\"") } }
         sov(5); billede("g-aaben-igen")
