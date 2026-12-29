@@ -78,7 +78,7 @@ t(id='jul', name='Vinterhaven', kind='Julecafé', town='Helsingør', addr='Steng
 
 t(id='gourmet', name='Markhuset', kind='Gårdbutik og delikatesser', town='Stevns', addr='Højstrupvej 7, 4660 Store Heddinge', phone='56 50 12 77', ac='#7d6a2c',
   mode='shop', cta='Se varerne', h1='Honning, syltetøj og chili fra vores egen gård.', lead='Vi har 40 bistader og en køkkenhave på 2 hektar. Det, vi ikke selv spiser, kommer på glas og sælges her.',
-  photos=[33316025, 38179370, 9105967], cap='Sommerhonningen slynges i juli og august.',
+  photos=[38179370, 9105967, 38179370], cap='Sommerhonningen slynges i juli og august.',
   facts=[('Egen gård', 'På Stevns siden 1988'), ('Gaveæsker', 'Fra 195 kr.'), ('Fragt 49 kr.', 'Gratis over 400 kr.')],
   groups=[('Fra gården', [('Sommerhonning', '450 g, kold slynget', 85), ('Lynghonning', '250 g, fra Rold Skov', 95), ('Jordbærsyltetøj', 'Med 70 % bær', 59), ('Chiliolie', 'Habanero og hvidløg', 75)]),
           ('Gaver', [('Lille gaveæske', 'Honning, syltetøj og knækbrød', 195), ('Stor gaveæske', 'Seks glas efter sæson', 395)])],

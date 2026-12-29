@@ -76,9 +76,9 @@ function initShop(){
     $$('.dprod',grid).forEach(function(b){b.onclick=function(){prod(P.filter(function(p){return p.n===b.dataset.n})[0])}})};
   $$('#dcats button').forEach(function(b){b.onclick=function(){cat=b.dataset.c;$$('#dcats button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
   var so=$('#dsort');if(so)so.onchange=function(){sort=so.value;draw()};draw();
-  function prod(p){var s=stock(p),V=W.var;
+  function prod(p){var s=stock(p),V=W.var,ud=function(v){return hash(p.n+v)%7===0},di=V?(V[1].length>3?2:0):0;if(V&&ud(V[1][di]))di=V[1].findIndex(function(v){return !ud(v)});
     var html='<div class="dpm"><div class="dimg"><img src="'+p.img.replace('w=600','w=900')+'" alt="" width="900" height="900"></div><div><h3>'+esc(p.n)+'</h3><p class="mut">'+esc(p.d)+'</p><p class="dbig" id="dpp">'+kr(p.p)+'</p>'+
-      (V?'<fieldset><legend>'+esc(V[0])+'</legend><div class="dchips">'+V[1].map(function(v,i){var out=(hash(p.n+v)%7===0);return '<label><input type="radio" name="dv" value="'+esc(v)+'"'+(i===(V[1].length>3?2:0)&&!out?' checked':'')+(out?' disabled':'')+'><span>'+esc(v)+'</span></label>'}).join('')+'</div></fieldset>':'')+
+      (V?'<fieldset><legend>'+esc(V[0])+'</legend><div class="dchips">'+V[1].map(function(v,i){var out=ud(v);return '<label><input type="radio" name="dv" value="'+esc(v)+'"'+(i===di?' checked':'')+(out?' disabled':'')+'><span>'+esc(v)+'</span></label>'}).join('')+'</div></fieldset>':'')+
       '<p class="dstock '+(s===0?'out':s<3?'low':'in')+'">'+(s===0?'Udsolgt – skriv dig op, så giver vi besked':s<3?'Kun '+s+' tilbage':'På lager · sendes i dag')+'</p>'+
       (s===0?'<form class="dnotify"><input type="email" required placeholder="Din mail" autocomplete="email" aria-label="Din mail"><button class="btn" type="submit">Giv besked</button></form>':'<button class="btn dadd2" type="button" style="width:100%">Læg i kurven</button>')+'</div></div>';
     sheet(html,function(o,close){

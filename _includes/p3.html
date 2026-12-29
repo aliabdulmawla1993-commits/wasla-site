@@ -37,10 +37,10 @@ details.extra[open] summary::after{content:"–"}
 </div>
 </section>
 <style>
-.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;overflow-wrap:anywhere}
 .shop div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .shop svg{width:34px;height:34px}
-.shop b{font-weight:500}
+.shop b{font-weight:500;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
 @media(max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="tryk" style="background:var(--white)">

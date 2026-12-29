@@ -227,6 +227,14 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 - Pris (28.12.2026): kun QR-menuen 1.995 kr. én gang og derefter 95 kr./md. ekskl. moms, 1 måneds opsigelse. Med: hele menukortet ind (op til 100 retter), dansk, engelsk og arabisk, allergener efter kundens oplysninger, navn og farver, QR-skilte til alle borde og op til 5 rettelser om måneden. Uden for prisen: fotos, andre sprog og en side, hvor ejeren selv retter. QR-menuen er med i en ny hjemmeside. Prisen står på `/qr-menu/`, de tre forsider (ydelser og engangspris), `/hjemmeside-til-restaurant/`, prislisten i `alt.html` (`EXTRAS` på fem sprog), vilkårene og i chatten (`wchat.js`). Ret alle steder på én gang.
 - Til en rigtig kunde: kopiér `menu/` over på kundens side, skriv retterne i `retter.js`, og fjern bjælken og linjerne med "Eksempel". Lad kunden læse allergenerne igennem, før koden kommer på bordet.
 
+## Prøv siden som kunde (tools/test, 29.12.2026)
+Køb, booking, beregnere, chat, formularer, cookievalg og alle sider i ni bredder kan prøves på en gang uden at sende noget: se tools/test/README.md. Kør dem efter større rettelser.
+
+- Chatten (`wchat.js`): svarene vælges af mønstrene øverst i filen. Retter du i dem, så kør `node tools/test/chat.mjs`, og tilføj dit eget spørgsmål.
+- `site.js` sætter linket "Cookies" og årstallet nederst på alle sider. Skriv dem ikke ind i hånden.
+- Lange ord i store overskrifter: sæt `&shy;` der, hvor ordet må deles (Åbnings&shy;tider).
+- Skabelonernes store billede øverst: `sizes="100vw"`, når det fylder hele bredden, så det er skarpt på en pc.
+
 ## Afprøv i Safari og Firefox (tools/safari, 28.12.2026)
 Safaris motor kan køre uden en iPhone: se tools/safari/README.md. Kør `tools/safari/alle.py` før større udgivelser. Alle 174 sider er gennemgået 28.12.2026 uden åbne fejl.
 

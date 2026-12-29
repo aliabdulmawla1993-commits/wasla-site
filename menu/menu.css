@@ -82,7 +82,7 @@ bdi.kr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .raek:first-of-type{border-top:0;padding-top:4px}
 .raek .aab{flex:1;min-width:0;text-align:start}
 .raek .top{display:flex;align-items:baseline;gap:8px}
-.raek h3{font:var(--hw) calc(21px*var(--hs))/1.25 var(--hf)}
+.raek h3{font:var(--hw) calc(21px*var(--hs))/1.25 var(--hf);min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .raek .prik{flex:1;border-bottom:2px dotted var(--lin);min-width:14px;transform:translateY(-4px)}
 .raek .kort{color:var(--mut);font-size:15px;line-height:1.45;margin-top:2px}
 .raek .pris{font-weight:600}

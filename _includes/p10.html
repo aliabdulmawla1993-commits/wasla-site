@@ -65,6 +65,7 @@ const fmt = (n) => n.toLocaleString(L === "en" ? "en-GB" : "da-DK");
 function opts(id, vals, key, label) {
 $(id).innerHTML = vals.map((v) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${String(C[key]) === String(v)}">${esc(label ? label(v) : v)}</button>`).join("");
 }
+function ental(x) { return x.replace(/\b1 videoer\b/g, "1 video").replace(/\b1 videos\b/g, "1 video").replace(/\b1 posts\b/g, "1 post"); }
 function renderCalc() {
 const t = T[L];
 opts("cl-p", [0, 3, 5, 7], "p"); opts("cl-v", [0, 1, 2, 4], "v"); opts("cl-t", ["ai", "film"], "t", (v) => v === "ai" ? t.cl_ai : t.cl_film);
@@ -73,10 +74,10 @@ $("cl-price").textContent = fmt(price);
 let w = "";
 for (let i = 0; i < 4; i++) { let dots = ""; for (let k = 0; k < C.p; k++) dots += "<i></i>"; const vids = C.v === 4 ? 1 : (C.v === 2 ? (i % 2 === 0 ? 1 : 0) : (C.v === 1 && i === 0 ? 1 : 0)); for (let k = 0; k < vids; k++) dots += '<i class="v"></i>'; w += `<div class="cl-wk">${esc(t.cl_wk)} ${i + 1}<br>${dots}</div>`; }
 $("cl-viz").innerHTML = w;
-$("cl-sum").textContent = price ? t.cl_sum.replace("{p}", Math.round(C.p * 4.33)).replace("{v}", C.v) : t.cl_none;
+$("cl-sum").textContent = price ? ental(t.cl_sum.replace("{p}", Math.round(C.p * 4.33)).replace("{v}", C.v)) : t.cl_none;
 }
-$("calc").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; const k = b.dataset.k; C[k] = k === "t" ? b.dataset.v : +b.dataset.v; renderCalc(); });
-$("cl-cta").addEventListener("click", () => { const t = T[L]; const price = CP[C.p] + CV[C.t][C.v]; $("c-besked").value = t.cl_msg.replace("{p}", C.p).replace("{v}", C.v).replace("{t}", C.t === "ai" ? t.cl_ai : t.cl_film).replace("{k}", fmt(price)); });
+$("calc").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; const k = b.dataset.k; C[k] = k === "t" ? b.dataset.v : +b.dataset.v; renderCalc(); const n = $("calc").querySelector(`button[data-k="${k}"][data-v="${b.dataset.v}"]`); if (n) n.focus({ preventScroll: true }); });
+$("cl-cta").addEventListener("click", () => { const t = T[L]; const price = CP[C.p] + CV[C.t][C.v]; $("c-besked").value = ental(t.cl_msg.replace("{p}", C.p).replace("{v}", C.v).replace("{t}", C.t === "ai" ? t.cl_ai : t.cl_film).replace("{k}", fmt(price))); });
 const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { for (const en of es) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }, { threshold: 0.15 }) : null;
 for (const el of document.querySelectorAll(".rv")) { if (io) io.observe(el); else el.classList.add("in"); }
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const d = $("dot"); if (d) d.remove(); }

@@ -7,8 +7,8 @@
 .bm{border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--paper);transition:border-color .15s,background .15s}
 .bm:hover{border-color:var(--g)}
 .bm.on{border-color:var(--g);background:var(--mint)}
-.bm-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.bm-t b{font-weight:600;font-size:16px}.bm-t>span:first-child{flex:1;min-width:0}
+.bm-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:flex-start}
+.bm-t b{font-weight:600;font-size:16px}.bm-t>span:first-child{flex:1 1 auto;min-width:0;max-width:100%}
 .bm-p{flex:none;white-space:nowrap;font-weight:600;color:var(--g2);font-size:14px}
 .bm ul{margin:2px 0 0;padding:0 0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.45}
 .bm-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -17,6 +17,7 @@
 .bm-ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
 .bm.on .bm-ck{background:var(--g);border-color:var(--g)}
 .bm.on .bm-ck:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bm-ck:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 .bm-inc{cursor:default;background:#fff;border-style:dashed}
 .byg-r{position:sticky;top:90px;background:var(--ko);color:#eef2fa;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .byg-r .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
@@ -115,11 +116,11 @@ function render(){
 var l=lg(),t=I[l],c=totals();
 var h='<h3>'+esc(t.h)+'</h3><p class="bl">'+esc(t.lead)+'</p><div class="byg-g"><div class="byg-m">';
 M.forEach(function(m){var d=t.m[m.id],s=S[m.id],p=m.lv[s.l]||m.lv[0];
-h+='<div class="bm'+(s.on?' on':'')+'" data-m="'+m.id+'" role="checkbox" tabindex="0" aria-checked="'+s.on+'"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck"></span><b>'+esc(d[0])+'</b></span><span class="bm-p">'+fmt(p,l)+' '+esc(m.once?t.per.split("/")[0]+" "+t.once:t.per)+'</span></div><ul>'+d[1].map(function(x){return'<li>'+esc(x)+'</li>';}).join("")+'</ul>';
-if(d[2])h+='<div class="bm-lv">'+d[2].map(function(x,i){return'<button type="button" data-m="'+m.id+'" data-l="'+i+'" class="'+(s.on&&s.l===i?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div>';
+h+='<div class="bm'+(s.on?' on':'')+'" data-m="'+m.id+'"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck" role="checkbox" tabindex="0" aria-checked="'+s.on+'" aria-label="'+esc(d[0])+'" data-f="'+m.id+'"></span><b>'+esc(d[0])+'</b></span><span class="bm-p">'+fmt(p,l)+' '+esc(m.once?t.per.split("/")[0]+" "+t.once:t.per)+'</span></div><ul>'+d[1].map(function(x){return'<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+if(d[2])h+='<div class="bm-lv">'+d[2].map(function(x,i){return'<button type="button" data-m="'+m.id+'" data-l="'+i+'" data-f="'+m.id+i+'" aria-pressed="'+(s.on&&s.l===i)+'" class="'+(s.on&&s.l===i?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div>';
 h+='</div>';});
 var ps=S.print.sel,sh=shop(l);
-h+='<div class="bm'+(ps.length?' on':'')+'" style="cursor:default;grid-column:1/-1"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck"></span><b>'+esc(t.pr[0])+'</b></span><span class="bm-p">'+esc(t.pr[2])+'</span></div><ul><li>'+esc(t.pr[1])+'</li></ul><div class="bm-lv">'+sh.map(function(x,i){return'<button type="button" data-p="'+i+'" class="'+(ps.indexOf(i)>-1?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div></div>';
+h+='<div class="bm'+(ps.length?' on':'')+'" style="cursor:default;grid-column:1/-1"><div class="bm-t"><span style="display:flex;gap:10px;align-items:flex-start"><span class="bm-ck"></span><b>'+esc(t.pr[0])+'</b></span><span class="bm-p">'+esc(t.pr[2])+'</span></div><ul><li>'+esc(t.pr[1])+'</li></ul><div class="bm-lv">'+sh.map(function(x,i){return'<button type="button" data-p="'+i+'" data-f="p'+i+'" aria-pressed="'+(ps.indexOf(i)>-1)+'" class="'+(ps.indexOf(i)>-1?'on':'')+'">'+esc(x)+'</button>';}).join("")+'</div></div>';
 h+='<div class="bm bm-inc"><div class="bm-t"><b>'+esc(t.inc)+'</b><span class="bm-p">'+esc(t.free)+'</span></div><ul><li>'+esc(t.incT)+'</li>'+t.incL.map(function(x){return'<li>'+esc(x)+'</li>';}).join("")+'</ul></div></div>';
 h+='<div class="byg-r"><div class="row"><span>'+esc(t.mo)+'</span></div><div class="byg-big">'+fmt(c.mod,l)+' <small>'+esc(t.per)+'</small></div>';
 if(c.on)h+='<div class="row"><span>'+esc(t.on)+'</span><b>'+fmt(c.ond,l)+' '+esc(t.per.split("/")[0])+'</b></div>';
@@ -127,7 +128,9 @@ if(c.r)h+='<div class="byg-sv">'+esc(t.disc)+' '+Math.round(c.r*100)+' % · '+es
 var ls=M.filter(function(m){return S[m.id].on;});
 if(ls.length||ps.length){h+='<ul class="byg-ls">'+ls.map(function(m){var d=t.m[m.id],s=S[m.id];return'<li><span>'+esc(d[0])+(d[2]?' · '+esc(d[2][s.l]):'')+'</span><span>'+fmt(m.lv[s.l],l)+'</span></li>';}).join("")+(c.ai?'<li><span>'+esc(t.m.chat[0])+' + '+esc(t.m.phone[0])+'</span><span>−'+fmt(c.ai,l)+'</span></li>':'')+(ps.length?'<li><span>'+esc(t.pr[0])+' · '+ps.length+'</span><span>'+esc(t.pr[3])+'</span></li>':'')+'</ul>';}
 h+='<a class="btn btn-g" href="#kontakt" id="byg-cta">'+esc(ls.length||ps.length?t.cta:t.none)+'</a><p class="byg-nt">'+esc(t.note)+'</p></div></div>';
+var ae=document.activeElement,fk=ae&&box.contains(ae)?ae.getAttribute("data-f"):null;
 box.innerHTML=h;
+if(fk){var fn=box.querySelector('[data-f="'+fk+'"]');if(fn)fn.focus({preventScroll:true});}
 try{localStorage.setItem("wasla_byg",JSON.stringify(S));}catch(e){}
 }
 box.addEventListener("click",function(e){
@@ -145,7 +148,7 @@ var msg=t.msg+"\n"+lines.join("\n")+"\n"+t.tot+": "+fmt(tt.mod,l)+" "+t.per+(tt.
 var ta=document.getElementById("c-besked");if(ta){ta.value=msg;ta.dispatchEvent(new Event("input",{bubbles:true}));}
 }
 });
-box.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".bm[data-m]")){e.preventDefault();e.target.click();}});
+box.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".bm-ck[role]")){e.preventDefault();e.target.click();}});
 render();
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();

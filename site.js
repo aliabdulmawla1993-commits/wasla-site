@@ -4,11 +4,11 @@
   var lang = (document.documentElement.lang || 'da').slice(0, 2);
   var X = {
     da: { m: ['Eksempler', 'Cases', 'Ydelser', 'Priser', 'Om Ali'], book: 'Book en snak', ring: 'Ring', menu: 'Menu', close: 'Luk menu', call: 'Ring til Wasla',
-      cTxt: 'Må vi bruge cookies til statistik (Google Analytics)? Så kan vi se, hvad der virker på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', priv: '/privatliv.html' },
+      cTxt: 'Må vi bruge cookies til statistik (Google Analytics)? Du kan altid fortryde under Cookies nederst på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', ck: 'Cookies', priv: '/privatliv.html' },
     en: { m: ['Examples', 'Cases', 'Services', 'Prices', 'About Ali'], book: 'Book a chat', ring: 'Call', menu: 'Menu', close: 'Close menu', call: 'Call Wasla',
-      cTxt: 'May we use cookies for statistics (Google Analytics)? It shows us what works on the site.', yes: 'Yes', no: 'No thanks', more: 'Read more', priv: '/privatliv.html' },
+      cTxt: 'May we use cookies for statistics (Google Analytics)? You can change your mind any time under Cookies at the bottom of the page.', yes: 'Yes', no: 'No thanks', more: 'Read more', ck: 'Cookies', priv: '/privatliv.html' },
     ar: { m: ['أمثلة', 'أعمالنا', 'الخدمات', 'الأسعار', 'عن علي'], book: 'احجز محادثة', ring: 'اتصل', menu: 'القائمة', close: 'إغلاق القائمة', call: 'اتصل بوصلة',
-      cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط للإحصاءات (Google Analytics)؟ تساعدنا على معرفة ما ينجح في الموقع.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', priv: '/privatliv.html' }
+      cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط للإحصاءات (Google Analytics)؟ يمكنك تغيير رأيك في أي وقت من رابط «الكوكيز» أسفل الصفحة.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', ck: 'الكوكيز', priv: '/privatliv.html' }
   }[lang] || null;
   if (!X) return;
   var TEL = 'tel:+4560484470';
@@ -40,18 +40,42 @@
     if (v === 'yes') return loadGA();
     if (window.WASLA_DEMO) return; /* 3D-demoerne viser ingen boks: uden et tidligere ja er der ingen statistik */
     if (v === 'no') return;
+    askConsent();
+  }
+  /* Fortryd: statistikken stopper med det samme, og Googles cookies slettes */
+  function stopGA() {
+    gaOn = false; window['ga-disable-' + C.GA_ID] = true;
+    document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^_ga/.test(n)) ['', ';domain=' + location.hostname, ';domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; }); });
+  }
+  function askConsent() {
+    if (document.querySelector('.wcons')) return;
     var css = document.createElement('style');
     css.textContent = '.wcons{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483600;max-width:520px;margin:0 auto;background:#1b36c8;color:#eef2fa;border:1px solid rgba(238,242,250,.18);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
       '.wcons p{margin:0 0 12px}.wcons a{color:#ffb07c}.wcons div{display:flex;gap:10px;flex-wrap:wrap}' +
-      '.wcons button{min-height:44px;padding:0 18px;border-radius:99px;font:600 15px system-ui,sans-serif;cursor:pointer;border:1px solid rgba(238,242,250,.35);background:none;color:inherit}' +
-      '.wcons button.y{background:#ffb07c;color:#1b36c8;border-color:#ffb07c}' +
+      /* ja og nej skal være lige tydelige */
+      '.wcons button{min-height:44px;min-width:104px;padding:0 18px;border-radius:99px;font:600 15px system-ui,sans-serif;cursor:pointer;border:1px solid #ffb07c;background:#ffb07c;color:#131b4a}.wcons button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
       'html.has-bbar .wcons{bottom:calc(76px + env(safe-area-inset-bottom))}';
     document.head.appendChild(css);
     var box = document.createElement('div'); box.className = 'wcons'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookies');
     box.innerHTML = '<p>' + X.cTxt + ' <a href="' + X.priv + '">' + X.more + '</a></p><div><button type="button" class="y">' + X.yes + '</button><button type="button" class="n">' + X.no + '</button></div>';
     document.body.appendChild(box);
-    box.querySelector('.y').onclick = function () { store('yes'); box.remove(); loadGA(); };
-    box.querySelector('.n').onclick = function () { store('no'); box.remove(); };
+    box.querySelector('.y').onclick = function () { store('yes'); box.remove(); window['ga-disable-' + C.GA_ID] = false; loadGA(); };
+    box.querySelector('.n').onclick = function () { store('no'); box.remove(); stopGA(); };
+  }
+
+  /* Link i bunden af siden, så valget altid kan ændres */
+  document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('[data-cookies]'); if (k && C.GA_ID) { e.preventDefault(); askConsent(); var j = document.querySelector('.wcons button'); if (j) j.focus(); } });
+  function cookieLink() {
+    var p = document.querySelectorAll('footer a[href*="privatliv"]'); p = p[p.length - 1];
+    if (!p || !C.GA_ID || window.WASLA_DEMO || document.querySelector('footer [data-cookies]')) return;
+    var a = p.cloneNode(false); a.removeAttribute('id'); a.removeAttribute('data-t'); a.href = '/privatliv.html#cookies'; a.setAttribute('data-cookies', ''); a.textContent = X.ck;
+    p.parentNode.insertBefore(a, p.nextSibling); p.parentNode.insertBefore(document.createTextNode(' '), a);
+  }
+
+  /* ---------- Årstallet nederst på siden følger med ---------- */
+  function aarstal() {
+    var y = new Date().getFullYear(); if (y < 2026) return;
+    document.querySelectorAll('footer, footer .fine').forEach(function (e) { var t = e.firstChild; if (t && t.nodeType === 3 && /^\s*© 20\d\d /.test(t.data)) t.data = t.data.replace(/20\d\d/, y); });
   }
 
   /* ---------- Store trykflader i footeren (min. 44 px) ---------- */
@@ -130,5 +154,5 @@
     document.body.appendChild(bar);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', consentBox); else consentBox();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { cookieLink(); aarstal(); consentBox(); }); else { cookieLink(); aarstal(); consentBox(); }
 })();
