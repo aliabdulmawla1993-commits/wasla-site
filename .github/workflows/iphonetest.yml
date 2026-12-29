@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {include: [{maskine: xcode-27, ios: '27'}]}}
+    strategy: {fail-fast: false, matrix: {include: [{maskine: macos-15-intel, ios: '18'}, {maskine: xcode-27, ios: '27'}]}}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 45
     steps:
@@ -22,17 +22,17 @@ jobs:
           x=tuple(int(t) for t in re.search(r'Xcode ([\d.]+)',subprocess.check_output(['xcodebuild','-version']).decode())[1].split('.'))
           V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(${{ matrix.ios }}(?:-\d+)*)$',r)] if m for d in l if d['name'].startswith('iPhone'))
           V=[v for v in V if v[0][0]!=x[0] or v[0][:2]<=x[:2]]
-          n=max(v[0] for v in V);v=[v for v in V if v[0]==n][0];print(v[2])
+          n=max(v[0] for v in V);V=[v for v in V if v[0]==n];v=([v for v in V if re.match(r'iPhone \d+$',v[1])] or V)[-1];print(v[2])
           import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
           PY
-          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || { ls "$(xcode-select -p)/Applications"; open "$(xcode-select -p)/Applications/Simulator.app" || true; }; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
       - name: Byg prøven
         run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
       - name: Prøv
         run: |
           mkdir -p /tmp/skud
           node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt & node tools/iphone/server.mjs /tmp/gammel 8101 /tmp/skud/log-8101.txt &
-          sleep 2; xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png; sleep 25
+          sleep 2; for i in 1 2 3 4; do xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; sleep 25
           cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Proeve/test1NySafari -only-testing:Proeve/Proeve/test3Hjemmeskaerm 2>&1 | grep -vE "^\s+t =|^$" | tail -900
       - name: Resultat
         if: always()
