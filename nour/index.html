@@ -505,7 +505,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 <div class="apk">
 <div class="card"><h3>📲 Læg på hjemmeskærmen</h3>
 <p data-a="klar">Tryk på knappen, og sig ja.</p><button class="btn b1" id="apBtn" data-a="klar">Læg på hjemmeskærmen</button>
-<p id="apGl" data-a="iphone" hidden>Opdatér først din iPhone eller iPad under Indstillinger → Generelt → Softwareopdatering. Ellers kan skærmen slukke eller lyden mangle, når I åbner Nour fra hjemmeskærmen. Kan den ikke opdateres, så brug Nour i Safari.</p><ol data-a="iphone"><li>Tryk på Del (firkanten med en pil op). Kan du ikke se den, så tryk på ⋯ først.</li><li>Rul ned, og vælg "Føj til hjemmeskærm".</li><li>Tryk på "Tilføj".</li></ol>
+<p id="apGl" data-a="iphone" hidden>Opdatér først din iPhone eller iPad under Indstillinger → Generelt → Softwareopdatering. Ellers kan skærmen slukke eller lyden mangle, når I åbner Nour fra hjemmeskærmen. Kan den ikke opdateres, så brug Nour i Safari.</p><ol data-a="iphone"><li>Tryk på Del (firkanten med en pil op). Kan du ikke se den, så tryk først på de tre streger ved adressen eller på ⋯.</li><li>Vælg "Føj til hjemmeskærm". Kan du ikke se det, så tryk på "Se mere" (pil ned), eller rul ned.</li><li>Tryk på "Tilføj".</li></ol>
 <ol data-a="andre"><li>Tryk på browserens menu (⋮ eller ☰).</li><li>Vælg "Installer app" eller "Føj til startskærm".</li></ol>
 <p data-a="indbygget">Du har åbnet siden inde i en anden app. Åbn mitnour.com i Safari eller Chrome, så kan du lægge den på hjemmeskærmen.</p><button class="btn b1" id="apLink" data-a="indbygget">Kopiér linket</button>
 <p data-a="inde">Mit Nour ligger på din hjemmeskærm.</p></div>
@@ -721,12 +721,15 @@ function play(ids,parts,lang,cb={}){stopAll();if(!Array.isArray(ids))ids=parts.m
  const tok=nyTok();
  if(ids.every(x=>HUM[x])){let k=0,S=null;const slut=()=>{if(CUR===tok)CUR=null;cb.end&&cb.end()};
    if(ids.length>2)lydspor(ids,.45).then(x=>{S=x}).catch(()=>{});
+   const spor=()=>afspilSpor(tok,S,k,{del(j){k=j;cb.part&&cb.part(j,'lyd')},slut,vent:slut,fejl(){S=null;nx()}});
    const nx=()=>{if(tok.stopped)return;if(k>=ids.length)return slut();cb.part&&cb.part(k,'lyd');
    /* første del startes direkte i trykket (iPhone kræver det), resten er ét spor */
-   if(S&&k)return afspilSpor(tok,S,k,{del(j){k=j;cb.part&&cb.part(j,'lyd')},slut,vent:slut,fejl(){S=null;nx()}});
+   if(S&&k)return spor();
    AUD.onended=()=>{k++;document.hidden?nx():setTimeout(nx,lang.startsWith('ar')?150:350)};
    /* kan filen ikke hentes lige nu, prøves der igen, før historien går videre */
-   const spil=n=>{AUD.src=HUM[ids[k]];AUD.play().catch(e=>{if(e.name!=='NotSupportedError'||tok.stopped||n>2||!navigator.onLine)return slut();setTimeout(()=>{if(!tok.stopped)spil(n+1)},800*2**n)})};spil(0)};nx();return tok}
+   const spil=n=>{AUD.src=HUM[ids[k]];AUD.play().catch(e=>{if(e.name==='AbortError'&&!tok.stopped)return;if(e.name!=='NotSupportedError'||tok.stopped||n>2||!navigator.onLine)return slut();setTimeout(()=>{if(!tok.stopped)spil(n+1)},800*2**n)})};spil(0)};nx();
+   /* kommer første del ikke i gang, fordi nettet eller telefonen ikke svarer, bruges sporet, så snart det er hentet */
+   const vagt=()=>{if(tok.stopped||k||tok.S||AUD.currentTime>.05)return;if(S&&!AUD.paused)spor();else setTimeout(vagt,500)};if(ids.length>2)setTimeout(vagt,3e3);return tok}
  if(!HAS_TTS){cb.none&&cb.none();CUR=null;return tok}
  const v=bestVoice(lang.slice(0,2));
  if(!v){cb.none&&cb.none();CUR=null;return tok}
