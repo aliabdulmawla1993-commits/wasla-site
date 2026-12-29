@@ -1,0 +1,23 @@
+name: Lyddele
+on:
+  push:
+    branches: [lyd-dele]
+permissions:
+  contents: write
+jobs:
+  lav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix: {del: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: lyd-dele}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg); pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts huggingface_hub --extra-index-url https://download.pytorch.org/whl/cpu && pip install -q "setuptools<81" && UD=ud3 python -u stemmer.py ${{ matrix.del }} 4
+      - if: always()
+        run: |
+          git config user.name "Wasla" && git config user.email "waslakundeservice@gmail.com"
+          git add ud3 && git commit -qm "Lyd del ${{ matrix.del }}" && for i in 1 2 3 4 5 6 7 8 9 10 11 12; do timeout 60 git pull --rebase -q && timeout 60 git push -q && break; git rebase --abort 2>/dev/null; sleep $((RANDOM % 9 + 3)); done
