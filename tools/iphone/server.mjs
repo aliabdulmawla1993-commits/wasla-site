@@ -5,7 +5,11 @@ const spion=fs.readFileSync(new URL('./spion.js',import.meta.url));fs.writeFileS
 http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
  if(p==='/__log'){let b='';q.on('data',d=>b+=d);q.on('end',()=>{try{fs.appendFileSync(logfil,JSON.stringify({ur:Date.now(),...JSON.parse(b)})+'\n')}catch(e){}r.writeHead(204);r.end()});return}
  if(p==='/__spion.js'){r.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'});return r.end(spion)}
- if(p==='/')p='/nour/';if(p.endsWith('/'))p+='index.html';const f=path.join(rod,p);if(!f.startsWith(rod)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
+ /* det samme svar som nour/pakke.php giver på webhotellet */
+ if(p==='/nour/pakke.php'){const Q=new URL(q.url,'http://x').searchParams,h=Q.get('h'),l=Q.get('l')||'da',alt=Q.get('d')==='alt',L=rod+'/cases/nour-lyd/',R=h==='hadith'?/^(hadith-\d+-(da|ar)|laer-hadith-\d+-[a-z](-\d)?)\.mp3$/:new RegExp('^(historie-'+h+'-\\d+(x\\d+)?'+(alt?'|laer-'+h+'-[a-z](-\\d)?':'')+')\\.mp3$'),F=new Map();
+  if(!fs.existsSync(rod+p)){r.writeHead(404);return r.end()}
+  for(const m of l==='da'?['']:[l+'/',''])for(const f of fs.readdirSync(L+m).sort())if(R.test(f)&&!F.has(f))F.set(f,['/cases/nour-lyd/'+m+f,fs.readFileSync(L+m+f)]);
+  const b=Buffer.concat([Buffer.from(JSON.stringify([...F.values()].map(x=>[x[0],x[1].length]))+'\n'),...[...F.values()].map(x=>x[1])]);r.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':b.length});return r.end(b)} if(p==='/')p='/nour/';if(p.endsWith('/'))p+='index.html';const f=path.join(rod,p);if(!f.startsWith(rod)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
  if(p.endsWith('.html')){const h=fs.readFileSync(f,'utf8').replace('</body>','<script src="/__spion.js"></script></body>');r.writeHead(200,{'Content-Type':T['.html'],'Cache-Control':'no-cache'});return r.end(h)}
  const n=fs.statSync(f).size,h={'Content-Type':T[path.extname(f)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache'},m=/bytes=(\d*)-(\d*)/.exec(q.headers.range||'');
  if(m){const a=m[1]?+m[1]:n-+m[2],z=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;r.writeHead(206,{...h,'Content-Range':`bytes ${a}-${z}/${n}`,'Content-Length':z-a+1});return fs.createReadStream(f,{start:a,end:z}).pipe(r)}

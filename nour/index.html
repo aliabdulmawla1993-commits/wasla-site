@@ -679,11 +679,28 @@ const INDBYGGET=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|musical_ly
    Telefoner starter ikke altid den næste lydfil, når skærmen er slukket, men et spor, der er i gang, fortsætter. Derfor samles historiens lydfiler til én.
    Alle oplæsningsfiler har samme format (mp3, 24 kHz, 48 kbit/s, mono: 144 byte pr. ramme på 24 ms, 6000 byte i sekundet) og kan sættes direkte efter hinanden. */
 let SPOR={};
+/* Webhotellet siger stop (429), når én telefon henter mange filer på kort tid. Derfor kommer en histories filer i ét svar fra pakke.php, og alt andet hentes roligt og prøves igen */
+const sov=ms=>new Promise(r=>setTimeout(r,ms)),sti=u=>new URL(u,location.origin).pathname;
+async function hentFil(u,n=4){for(let i=1;;i++){let r=null;try{r=await fetch(u);if(r.ok)return new Uint8Array(await r.arrayBuffer())}catch(e){r=null}
+ if(i>=(r?n:navigator.onLine?Math.min(n,3):1)||r&&r.status<429)throw Error((r?r.status:'net')+' '+u);await sov(Math.min(20,r&&+r.headers.get('retry-after')||2**(i-1))*1e3)}}
+async function hentFlere(U,k=4){const B=[];let i=0;await Promise.all(Array.from({length:k},async()=>{while(i<U.length){const j=i++;B[j]=await hentFil(U[j])}}));return B}
+/* det samme lager, som sw.js bruger, så historien også virker uden internet bagefter */
+const lager=async()=>{try{return navigator.serviceWorker.controller?await caches.open('nour-fast'):null}catch(e){return null}};
+async function laeg(c,u,b){u=new URL(u,location.origin).href;const g=await c.keys(u,{ignoreSearch:true});await c.put(u,new Response(b,{headers:{'Content-Type':/\.webp/.test(u)?'image/webp':'audio/mpeg','Content-Length':''+b.length}}));await Promise.all(g.filter(k=>k.url!==u).map(k=>c.delete(k)))}
+/* pakken er en linje med [sti, længde] og derefter filerne. d: 'film' = oplæsningen, 'alt' = også quiz, ord og billeder */
+async function pakke(h,d,n){const m=/nour-lyd\/(?:([a-z]{2})\/)?[^?/]+\?(v=\d+)/.exec(HUM[h==='hadith'?'laer-hadith-0-d':'historie-'+h+'-0']||'');if(!m)throw Error('ingen pakke');
+ const b=await hentFil(`/nour/pakke.php?h=${h}&l=${m[1]||'da'}&d=${d}&${m[2]}`,n),z=b.indexOf(10);if(b[0]!==91||z<0)throw Error('ingen pakke');
+ const F={};let p=z+1;JSON.parse(new TextDecoder().decode(b.subarray(0,z))).forEach(([u,k])=>{F[u]=b.slice(p,p+=k)});if(p!==b.length)throw Error('halv pakke');return F}
+/* lydfilerne til et spor: fra telefonens lager, ellers i én pakke, ellers enkeltvis. Er nettet væk, bruges en ældre udgave, hvis den er gemt */
+async function lydfiler(U){const c=await lager(),gemt=async o=>{const g=c?await Promise.all(U.map(u=>c.match(u,o))):[];return g.length&&g.every(Boolean)?Promise.all(g.map(async r=>new Uint8Array(await r.arrayBuffer()))):null};
+ const G=await gemt();if(G)return G;const h=/\/historie-([a-z-]+)-\d/.exec(U[0]);
+ if(h)try{const F=await pakke(h[1],'film',2),B=U.map(u=>F[sti(u)]);if(B.every(Boolean)){if(c)(async()=>{for(let i=0;i<U.length;i++)await laeg(c,U[i],B[i])})().catch(()=>{});return B}}catch(e){if(/^(429|net)/.test(e.message)){const g=await gemt({ignoreSearch:true});if(g)return g;throw e}}
+ return hentFlere(U)}
 function lydspor(ids,pause){const U=ids.map(x=>HUM[x]),navn=pause+'|'+U.join('|');if(SPOR.navn===navn)return SPOR.p;if(!U.length||!U.every(Boolean))return Promise.reject(Error('mangler lyd'));
  if(SPOR.url)URL.revokeObjectURL(SPOR.url);const mig=SPOR={navn},H=[255,243,100,196];
- return mig.p=Promise.all(U.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.arrayBuffer()}))).then(B=>{const P=[],fra=[],len=[];let n=0;
+ return mig.p=lydfiler(U).then(B=>{const P=[],fra=[],len=[];let n=0;
   const put=b=>{P.push(b);n+=b.length},stilhed=s=>{const a=new Uint8Array(Math.round(s/.024)*144);for(let i=0;i<a.length;i+=144)a.set(H,i);put(a)};
-  B.forEach((b,i)=>{b=new Uint8Array(b);if(!b.length||b.length%144||H.some((x,j)=>b[j]!==x))throw Error('andet format: '+U[i]);if(i)stilhed(pause);fra.push(n/6e3);len.push(b.length/6e3);put(b)});stilhed(.6);
+  B.forEach((b,i)=>{if(!b.length||b.length%144||H.some((x,j)=>b[j]!==x))throw Error('andet format: '+U[i]);if(i)stilhed(pause);fra.push(n/6e3);len.push(b.length/6e3);put(b)});stilhed(.6);
   const url=URL.createObjectURL(new Blob(P,{type:'audio/mpeg'}));if(SPOR===mig)mig.url=url;
   /* hvilken del er stemmen nået til? Den næste vises i pausen, lige før den begynder */
   return{url,fra,len,ialt:n/6e3,del(t){let i=fra.length-1;while(i&&fra[i]-.35>t)i--;return i}}}).catch(e=>{if(SPOR===mig)SPOR={};throw e})}
@@ -707,7 +724,9 @@ function play(ids,parts,lang,cb={}){stopAll();if(!Array.isArray(ids))ids=parts.m
    const nx=()=>{if(tok.stopped)return;if(k>=ids.length)return slut();cb.part&&cb.part(k,'lyd');
    /* første del startes direkte i trykket (iPhone kræver det), resten er ét spor */
    if(S&&k)return afspilSpor(tok,S,k,{del(j){k=j;cb.part&&cb.part(j,'lyd')},slut,vent:slut,fejl(){S=null;nx()}});
-   AUD.src=HUM[ids[k]];AUD.onended=()=>{k++;document.hidden?nx():setTimeout(nx,lang.startsWith('ar')?150:350)};AUD.play().catch(slut)};nx();return tok}
+   AUD.onended=()=>{k++;document.hidden?nx():setTimeout(nx,lang.startsWith('ar')?150:350)};
+   /* kan filen ikke hentes lige nu, prøves der igen, før historien går videre */
+   const spil=n=>{AUD.src=HUM[ids[k]];AUD.play().catch(e=>{if(e.name!=='NotSupportedError'||tok.stopped||n>2||!navigator.onLine)return slut();setTimeout(()=>{if(!tok.stopped)spil(n+1)},800*2**n)})};spil(0)};nx();return tok}
  if(!HAS_TTS){cb.none&&cb.none();CUR=null;return tok}
  const v=bestVoice(lang.slice(0,2));
  if(!v){cb.none&&cb.none();CUR=null;return tok}
@@ -1101,7 +1120,7 @@ $('#idDel').onclick=async()=>{const u='https://mitnour.com/';try{if(navigator.sh
 /* uden internet: serviceworkeren ligger i roden, så den også dækker mitnour.com/. Den gamle, der kun dækkede /nour/, meldes fra. Første gang gemmes det, siden allerede har hentet. */
 if("serviceWorker"in navigator)addEventListener("load",()=>{const SW=navigator.serviceWorker,ny=!SW.controller;
  SW.register("/sw.js",{updateViaCache:"none"}).then(()=>SW.getRegistrations()).then(R=>R.forEach(r=>{if(new URL(r.scope).pathname==="/nour/")r.unregister()})).catch(()=>{});
- if(ny)SW.ready.then(()=>setTimeout(()=>hentet().forEach(u=>fetch(u).catch(()=>{})),4000)).catch(()=>{})});
+ if(ny)SW.ready.then(()=>setTimeout(async()=>{for(const u of hentet())await fetch(u,{cache:"force-cache"}).catch(()=>{})},4000)).catch(()=>{})});
 /* det, siden har hentet af kode, skrift, billeder og lister */
 function hentet(){const o=location.origin;return[...new Set(performance.getEntriesByType("resource").map(r=>r.name).filter(u=>u.startsWith(o+"/nour/")&&!/\.php|sw\.js/.test(u)||u.startsWith(o+"/cases/nour-")&&/\.json/.test(u)))]}
 (function(){const S=$('#app'),b=$('#apGem'),m=$('#apM'),B=$('#apB');let inst=null,inde=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1114,16 +1133,21 @@ function hentet(){const o=location.origin;return[...new Set(performance.getEntri
  const sig=(t,nej)=>{m.textContent=t;m.classList.toggle('nej',!!nej)},vis=q=>{B.hidden=false;B.firstElementChild.style.width=Math.round(q*100)+'%';B.setAttribute('aria-valuenow',Math.round(q*100))};
  if(LS.get('nour_gemt',null))sig('Historierne er gemt og virker nu uden internet.');
  if(!('serviceWorker'in navigator&&'caches'in window))$('#apNet').remove();
- /* alt, en historie bruger: kode, billeder, oplæsning på det valgte sprog, quiz, ord og Koranverset */
- const filer=()=>{const U=new Set(hentet()),put=u=>u&&U.add(new URL(u,location.origin).href);
-  STORIES.forEach(s=>{put(HUM['historie-'+s.id+'-0']);put(`/nour/ill/${s.id}-${COVER[s.id]??0}.webp?v=7`);put('/cases/nour-quran/'+s.ref.split(':')[0]+'.json');fuld(s).forEach(p=>{put(HUM[p.id]);put(`/nour/ill/${s.id}-${p.k}.webp?v=7`)})});
-  HAD.forEach((h,i)=>{put(`/nour/ill/hadith-${i}-0.webp?v=7`)});Object.keys(HUM).forEach(k=>/^(laer|hadith)-/.test(k)&&put(HUM[k]));return[...U]};
- b.onclick=async()=>{b.disabled=true;sig('Gemmer …');vis(0);let nej=1;VAAGEN.hold(300);
+ /* alt, en historie bruger: kode, billeder, oplæsning på det valgte sprog, quiz, ord og Koranverset. P: hvilke filer der kommer i hvilken pakke */
+ const filer=()=>{const U=new Set(hentet()),P={},put=(u,h)=>{if(!u)return;u=new URL(u,location.origin).href;U.add(u);if(h)(P[h]=P[h]||[]).push(u)};
+  STORIES.forEach(s=>{put(HUM['historie-'+s.id+'-0'],s.id);put(`/nour/ill/${s.id}-${COVER[s.id]??0}.webp?v=7`,s.id);put('/cases/nour-quran/'+s.ref.split(':')[0]+'.json');fuld(s).forEach(p=>{put(HUM[p.id],s.id);put(`/nour/ill/${s.id}-${p.k}.webp?v=7`,s.id)});'hfodq'.split('').flatMap(x=>[x,...'012'.split('').map(i=>x+'-'+i)]).forEach(x=>put(HUM['laer-'+s.id+'-'+x],s.id))});
+  HAD.forEach((h,i)=>put(`/nour/ill/hadith-${i}-0.webp?v=7`,'hadith'));Object.keys(HUM).forEach(k=>{if(/^(laer-)?hadith-/.test(k))put(HUM[k],'hadith');else if(/^laer-/.test(k))put(HUM[k])});return{U:[...U],P}};
+ b.onclick=async()=>{b.disabled=true;sig('Gemmer …');vis(0);let nej=1,stop='';const nok=e=>{stop=(/^(429|net)/.exec(e.message)||[''])[0]};VAAGEN.hold(300);
   try{const SW=navigator.serviceWorker;await SW.ready;if(!SW.controller)await new Promise((r,n)=>{SW.addEventListener('controllerchange',r,{once:true});setTimeout(n,6000)});
    navigator.storage?.persist?.().catch(()=>{});await Promise.all([filmMod(),laer()]);
-   const U=filer(),K=[...U];let n=0;await Promise.all(Array.from({length:6},async()=>{while(K.length){const u=K.shift();try{const r=await fetch(u);await r.arrayBuffer()}catch(e){}vis(++n/U.length);VAAGEN.hold(60)}}));
-   await new Promise(r=>setTimeout(r,600));nej=(await Promise.all(U.map(u=>caches.match(u)))).filter(x=>!x).length}catch(e){}
-  VAAGEN.slut(30);b.disabled=false;if(nej){sig('Noget blev ikke gemt. Tjek internettet, og prøv igen.',1);return}LS.set('nour_gemt',{l:TALE,t:Date.now()});sig('Historierne er gemt og virker nu uden internet.')}})();
+   const{U,P}=filer(),c=await caches.open('nour-fast'),M=new Set(),se=async()=>{M.clear();await Promise.all(U.map(async u=>{if(!await caches.match(u))M.add(u)}))},frem=()=>{vis(1-M.size/U.length);VAAGEN.hold(60)};
+   /* det, der allerede ligger på telefonen, hentes ikke igen */
+   await se();frem();
+   for(const h in P){const V=P[h].filter(u=>M.has(u));if(stop)break;if(V.length<3)continue;
+    try{const F=await pakke(h,'alt',5);for(const u of V){const f=F[sti(u)];if(f){await laeg(c,u,f);M.delete(u)}}frem()}catch(e){nok(e)}}
+   const K=[...M];await Promise.all([0,1].map(async()=>{while(K.length&&!stop){const u=K.shift();try{await hentFil(u);M.delete(u);frem()}catch(e){nok(e)}}}));
+   await sov(600);await se();nej=M.size;frem()}catch(e){}
+  VAAGEN.slut(30);b.disabled=false;if(nej){sig(stop==='429'?'Der er travlt lige nu. Vent et par minutter, og tryk igen. Det, der allerede er gemt, bliver liggende.':'Noget blev ikke gemt. Tjek internettet, og prøv igen.',1);return}LS.set('nour_gemt',{l:TALE,t:Date.now()});sig('Historierne er gemt og virker nu uden internet.')}})();
 </script><script>(function(){var b=document.getElementById("mereBtn"),m=document.getElementById("mereSheet");if(!b||!m)return;b.addEventListener("click",function(e){e.preventDefault();m.hidden=!m.hidden});m.addEventListener("click",function(e){if(e.target.closest("a"))m.hidden=true});})();</script>
 <script>(function(){var n=0,B=[].slice.call(document.querySelectorAll('.mns button')),r=document.getElementById('mnr'),b=document.getElementById('mnb'),t=document.getElementById('mnt');
 function vis(){B.forEach(function(x,i){x.classList.toggle('on',i<n);x.setAttribute('aria-checked',i+1===n)})}
@@ -1151,6 +1175,6 @@ addEventListener('hashchange',function(){gaa()});if('scrollRestoration'in histor
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=2"></script>
+<script type="module" src="/nour/spil.js?v=3"></script>
 </body>
 </html>

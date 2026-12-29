@@ -52,3 +52,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 
 # kørt igen 28.12 på den endelige app-udgave
 # og igen oven på den nyeste udgave med flere rettelser
+# og med én pakke pr. historie
