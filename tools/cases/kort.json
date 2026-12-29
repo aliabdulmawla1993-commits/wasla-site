@@ -1,0 +1,143 @@
+{
+ "forside": ["sikkertrafikant", "booking", "qr-menu", "bolig-3d", "oeriget"],
+ "grupper": [
+  {"id": "kunder", "da": "Vores egne projekter", "en": "Our own projects", "ar": "مشاريعنا الخاصة", "kort": ["sikkertrafikant", "parkai", "flykrav", "nordic-glow"]},
+  {"id": "booking", "da": "Booking og menu", "en": "Booking and menus", "ar": "الحجز وقوائم الطعام", "kort": ["booking", "qr-menu"]},
+  {"id": "butikker", "da": "Butikker", "en": "Shops", "ar": "المتاجر", "kort": ["butik-3d", "sneaker-3d", "stativ-3d", "legetoej-3d"]},
+  {"id": "boliger", "da": "Boliger og byggeri", "en": "Homes and construction", "ar": "العقارات والبناء", "kort": ["bolig-3d", "maegler", "indret-3d", "byggeri-3d"]},
+  {"id": "laering", "da": "Børn og læring", "en": "Children and learning", "ar": "الأطفال والتعلّم", "kort": ["oeriget", "foerste-uge", "nour"]},
+  {"id": "ferie", "da": "Ferie og oplevelser", "en": "Holidays and venues", "ar": "العطلات والترفيه", "kort": ["feriepark-3d", "ferie-3d", "bio", "stadion"]}
+ ],
+ "kort": {
+  "sikkertrafikant": {
+   "billede": "/media/case/sikkertrafikant-900.webp",
+   "srcset": "/media/case/sikkertrafikant-600.webp 600w, /media/case/sikkertrafikant-900.webp 900w",
+   "lille": "/media/case/sikkertrafikant-lille.webp",
+   "da": {"link": "https://sikkertrafikant.dk", "tag": "Egen køreskole", "titel": "SikkerTrafikant", "tekst": "Alis egen køreskole i Lyngby. 5,0 på Google med 107 anmeldelser."},
+   "en": {"link": "https://sikkertrafikant.dk", "tag": "Our own school", "titel": "SikkerTrafikant", "tekst": "Ali’s own driving school in Lyngby. 5.0 on Google with 107 reviews."},
+   "ar": {"link": "https://sikkertrafikant.dk", "tag": "مدرستنا", "titel": "SikkerTrafikant", "tekst": "مدرسة القيادة الخاصة بعلي في لينغبي. 5.0 على جوجل مع 107 تقييمات."}
+  },
+  "bio": {
+   "billede": "/media/px/7991126-800.webp",
+   "da": {"link": "/cases/bio.html", "tag": "3D-demo", "titel": "Biograf i 3D", "tekst": "Vælg sæde og se lærredet fra netop den plads, før du køber."},
+   "en": {"link": "/cases/bio.html", "tag": "3D demo", "titel": "Cinema in 3D", "tekst": "Pick a seat and see the screen from that exact seat before you buy."},
+   "ar": {"link": "/cases/bio.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "سينما ثلاثية الأبعاد", "tekst": "اختر مقعدك وشاهد الشاشة من مكانه قبل الشراء."}
+  },
+  "stadion": {
+   "billede": "/media/case/stadion.webp",
+   "da": {"link": "/cases/stadion.html", "tag": "3D-demo", "titel": "Stadion", "tekst": "Drej arenaen og se banen fra jeres plads."},
+   "en": {"link": "/cases/stadion.html", "tag": "3D demo", "titel": "Stadium", "tekst": "Rotate the arena and see the pitch from your seat."},
+   "ar": {"link": "/cases/stadion.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "ملعب", "tekst": "أدر الملعب وشاهد أرض الملعب من مقعدك."}
+  },
+  "bolig-3d": {
+   "billede": "/media/case/vesterlys-etage-600.webp",
+   "srcset": "/media/case/vesterlys-etage-600.webp 600w, /media/case/vesterlys-etage-1200.webp 1200w",
+   "da": {"link": "/cases/bolig-3d.html", "tag": "3D-demo", "titel": "Et helt tårn i 3D", "tekst": "Løft en etage ud, gå rundt i lejligheden, og se solen gå ned."},
+   "en": {"link": "/cases/bolig-3d.html#l=en", "tag": "3D demo", "titel": "A whole tower in 3D", "tekst": "Lift out a floor, walk around the flat and watch the sun go down."},
+   "ar": {"link": "/cases/bolig-3d.html#l=ar", "tag": "نموذج ثلاثي الأبعاد", "titel": "برج كامل ثلاثي الأبعاد", "tekst": "ارفع طابقاً، وتجوّل في الشقة، وشاهد غروب الشمس."}
+  },
+  "indret-3d": {
+   "billede": "/media/case/indret-delt-600.webp",
+   "srcset": "/media/case/indret-delt-600.webp 600w, /media/case/indret-delt-1200.webp 1200w",
+   "da": {"link": "/cases/indret-3d.html", "tag": "3D-demo", "titel": "Kan sofaen være der?", "tekst": "Et foto af stuen bliver til 3D med mål. Prøv med jeres eget."},
+   "en": {"link": "/cases/indret-3d.html?l=en", "tag": "3D demo", "titel": "Will the sofa fit?", "tekst": "A photo of your living room becomes 3D to scale. Try it with your own."},
+   "ar": {"link": "/cases/indret-3d.html?l=ar", "tag": "نموذج ثلاثي الأبعاد", "titel": "هل تتسع الأريكة هنا؟", "tekst": "صورة غرفة المعيشة تصبح نموذجاً ثلاثي الأبعاد بمقاساته. جرّبها بصورتك."}
+  },
+  "butik-3d": {
+   "billede": "/media/case/butik-3d.webp",
+   "da": {"link": "/cases/butik-3d.html", "tag": "3D-demo", "titel": "Tøjbutik i 3D", "tekst": "Gå rundt i butikken, se ægte 3D-tøj fra alle sider og læg det i kurven."},
+   "en": {"link": "/cases/butik-3d.html", "tag": "3D demo", "titel": "3D clothing store", "tekst": "Walk around the store, see real 3D clothes from every side and add them to the bag."},
+   "ar": {"link": "/cases/butik-3d.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "متجر ملابس ثلاثي الأبعاد", "tekst": "تجول في المتجر، شاهد ملابس حقيقية ثلاثية الأبعاد من كل الجهات وأضفها إلى السلة."}
+  },
+  "legetoej-3d": {
+   "billede": "/media/case/legetoej-3d.webp",
+   "da": {"link": "/cases/legetoej-3d.html", "tag": "3D-demo", "titel": "Legetøjsbutik i 3D", "tekst": "En stor butik med gange, nyheder, boldbassin og tog under loftet."},
+   "en": {"link": "/cases/legetoej-3d.html", "tag": "3D demo", "titel": "Toy store in 3D", "tekst": "A big store with aisles, new arrivals, a ball pit and a train under the ceiling."},
+   "ar": {"link": "/cases/legetoej-3d.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "متجر ألعاب ثلاثي الأبعاد", "tekst": "متجر كبير بممرات وألعاب جديدة وحوض كرات وقطار تحت السقف."}
+  },
+  "booking": {
+   "billede": "/media/booking/cover.webp",
+   "da": {"link": "/cases/booking.html", "tag": "Demo", "titel": "Booking i tre trin", "tekst": "Et bookingsystem til frisører, klinikker og værksteder. Prøv det som kunde og ejer."},
+   "en": {"link": "/cases/booking.html#l=en", "tag": "Demo", "titel": "Booking in three steps", "tekst": "A booking system for hairdressers, clinics and garages. Try it as customer and owner."},
+   "ar": {"link": "/cases/booking.html#l=ar", "tag": "نموذج", "titel": "الحجز في ثلاث خطوات", "tekst": "نظام حجز للحلاقين والعيادات والورش. جرّبه كعميل وكصاحب عمل."}
+  },
+  "qr-menu": {
+   "billede": "/media/menu/cover.webp",
+   "da": {"link": "/qr-menu/", "tag": "Demo", "titel": "QR-menu på bordet", "tekst": "Gæsten læser på dansk, engelsk eller arabisk og viser tjeneren sin liste på dansk. Lav også jeres eget skilt, gratis."},
+   "en": {"link": "/qr-menu/?l=en", "tag": "Demo", "titel": "QR menu on the table", "tekst": "Guests read it in Danish, English or Arabic and show the waiter their list in Danish. Make your own sign too, free."},
+   "ar": {"link": "/qr-menu/?l=ar", "tag": "نموذج", "titel": "قائمة طعام برمز QR", "tekst": "يقرأ الضيف القائمة بالدنماركية أو الإنجليزية أو العربية، ويُري النادلَ اختياراته مكتوبةً بالدنماركية. واصنعوا لوحتكم الخاصة مجاناً."}
+  },
+  "sneaker-3d": {
+   "billede": "/media/sko/cover.webp",
+   "da": {"link": "/cases/sneaker-3d.html", "tag": "3D-demo", "titel": "Skobutik, der skifter farve", "tekst": "Swipe, og siden skifter farve sammen med skoen. Bland din egen i 3D."},
+   "en": {"link": "/cases/sneaker-3d.html#l=en", "tag": "3D demo", "titel": "A shoe shop that changes colour", "tekst": "Swipe, and the page changes colour with the shoe. Mix your own in 3D."},
+   "ar": {"link": "/cases/sneaker-3d.html#l=ar", "tag": "نموذج ثلاثي الأبعاد", "titel": "متجر أحذية يغيّر لونه", "tekst": "اسحب فتتغير ألوان الصفحة مع الحذاء، وصمّم حذاءك بنفسك."}
+  },
+  "stativ-3d": {
+   "billede": "/media/toej/cover.webp",
+   "da": {"link": "/cases/stativ-3d.html", "tag": "3D-demo", "titel": "Tøjstativ i 3D", "tekst": "Skub til stativet, tag tøjet ned, vend det om, og læg det i posen."},
+   "en": {"link": "/cases/stativ-3d.html#l=en", "tag": "3D demo", "titel": "Clothes rail in 3D", "tekst": "Push the rail, take something down, turn it over and drop it in the bag."},
+   "ar": {"link": "/cases/stativ-3d.html#l=ar", "tag": "نموذج ثلاثي الأبعاد", "titel": "علّاقة ملابس ثلاثية الأبعاد", "tekst": "ادفع العلّاقة، وخذ قطعة واقلبها، ثم ضعها في الكيس."}
+  },
+  "byggeri-3d": {
+   "billede": "/media/byggeri/cover.webp",
+   "da": {"link": "/cases/byggeri-3d.html", "tag": "3D-demo", "titel": "Byggeri i 3D", "tekst": "Følg byggeriet uge for uge, find rør, der rammer hinanden, og skær bygningen op. Eller åbn jeres egen fil."},
+   "en": {"link": "/cases/byggeri-3d.html#l=en", "tag": "3D demo", "titel": "Construction in 3D", "tekst": "Follow the build week by week, find pipes that clash and cut the building open. Or open your own file."},
+   "ar": {"link": "/cases/byggeri-3d.html#l=ar", "tag": "نموذج ثلاثي الأبعاد", "titel": "مشروع بناء ثلاثي الأبعاد", "tekst": "تابع البناء أسبوعاً بأسبوع، واكتشف تعارض الأنابيب، واقطع المبنى لترى داخله. أو افتح ملفك الخاص."}
+  },
+  "feriepark-3d": {
+   "billede": "/media/feriepark/cover.webp",
+   "da": {"link": "/cases/feriepark-3d.html", "tag": "3D-demo", "titel": "Feriepark i 3D", "tekst": "Gå rundt mellem 772 hytter, find vej til badelandet, og kig indenfor, før gæsten booker."},
+   "en": {"link": "/cases/feriepark-3d.html#sprog=en", "tag": "3D demo", "titel": "Holiday park in 3D", "tekst": "Walk among 772 cabins, find the way to the water park and look inside before guests book."},
+   "ar": {"link": "/cases/feriepark-3d.html#sprog=en", "tag": "نموذج ثلاثي الأبعاد", "titel": "منتجع عطلات ثلاثي الأبعاد", "tekst": "تجوّل بين 772 كوخًا، واعثر على الطريق إلى المسبح، وألقِ نظرة على الداخل قبل الحجز."}
+  },
+  "ferie-3d": {
+   "billede": "/media/ferie/cover.webp",
+   "da": {"link": "/cases/ferie-3d.html", "tag": "3D-demo", "titel": "Ferievilla i 3D", "tekst": "Flyv ned over øen, gå ind i villaen, og dyk ned i lagunen."},
+   "en": {"link": "/cases/ferie-3d.html", "tag": "3D demo", "titel": "Holiday villa in 3D", "tekst": "Fly down over the island, walk into the villa and dive into the lagoon."},
+   "ar": {"link": "/cases/ferie-3d.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "فيلا عطلات ثلاثية الأبعاد", "tekst": "حلّق فوق الجزيرة، وادخل الفيلا، واغطس في البحيرة."}
+  },
+  "maegler": {
+   "billede": "/media/villa/ude-1200.webp",
+   "da": {"link": "/cases/maegler.html", "tag": "Demo til mæglere", "titel": "Boliger på 5 måder", "tekst": "Et hus, der bygger sig selv, et tårn i 3D, boligfilm, indretning og mæglerens egen side."},
+   "en": {"link": "/cases/maegler.html", "tag": "Demo for estate agents", "titel": "Homes shown 5 ways", "tekst": "A house that builds itself, a 3D tower, a property film, furnishing and the agent's own site."},
+   "ar": {"link": "/cases/maegler.html", "tag": "نموذج للوسطاء العقاريين", "titel": "العقارات بخمس طرق", "tekst": "منزل يُبنى أمامكم، وبرج ثلاثي الأبعاد، وفيلم للعقار، وتأثيث الغرف، وموقع الوسيط الخاص."}
+  },
+  "flykrav": {
+   "billede": "/media/px/12940608-800.webp",
+   "da": {"link": "/cases/flykrav.html", "tag": "Eget projekt", "titel": "FlyKrav", "tekst": "Tjek på et minut, om du har krav på erstatning for et forsinket fly."},
+   "en": {"link": "/cases/flykrav.html", "tag": "Own project", "titel": "FlyKrav", "tekst": "Check in one minute if you are owed compensation for a delayed flight."},
+   "ar": {"link": "/cases/flykrav.html", "tag": "مشروع خاص", "titel": "FlyKrav", "tekst": "تحقق خلال دقيقة إن كان لك حق في تعويض عن رحلة متأخرة."}
+  },
+  "parkai": {
+   "billede": "/media/px/31538377-800.webp",
+   "da": {"link": "https://parkai.dk", "tag": "Eget projekt", "titel": "ParkAI", "tekst": "Tag et billede af p-skiltet, og få at vide, om du må holde der."},
+   "en": {"link": "https://parkai.dk", "tag": "Own project", "titel": "ParkAI", "tekst": "Take a photo of the parking sign and find out if you can park there."},
+   "ar": {"link": "https://parkai.dk", "tag": "مشروع خاص", "titel": "ParkAI", "tekst": "التقط صورة للافتة الموقف واعرف إن كان مسموحًا لك بالوقوف."}
+  },
+  "nour": {
+   "billede": "/media/px/7494466-800.webp",
+   "da": {"link": "https://mitnour.com/", "tag": "Eget projekt", "titel": "Mit Nour", "tekst": "Godnathistorier og muslimske bønner for børn, med lyd."},
+   "en": {"link": "https://mitnour.com/", "tag": "Own project", "titel": "Mit Nour", "tekst": "Bedtime stories and Muslim prayers for children, with audio."},
+   "ar": {"link": "https://mitnour.com/", "tag": "مشروع خاص", "titel": "Mit Nour", "tekst": "قصص قبل النوم وأدعية للأطفال مع الصوت."}
+  },
+  "nordic-glow": {
+   "billede": "/media/px/30630599-800.webp",
+   "da": {"link": "/cases/nordic-glow.html", "tag": "Eget projekt", "titel": "Nordic Glow", "tekst": "Selvlysende vejmarkering til cykelstier og skovstier."},
+   "en": {"link": "/cases/nordic-glow.html", "tag": "Own project", "titel": "Nordic Glow", "tekst": "Glow-in-the-dark markings for cycle paths and forest trails."},
+   "ar": {"link": "/cases/nordic-glow.html", "tag": "مشروع خاص", "titel": "Nordic Glow", "tekst": "علامات مضيئة لمسارات الدراجات وممرات الغابات."}
+  },
+  "oeriget": {
+   "billede": "/media/oeriget/cover.webp",
+   "da": {"link": "/cases/oeriget/", "tag": "Demo", "titel": "Øriget: et læringsspil", "tekst": "Børn fra 3 til 14 år redder en ø fra stormen. De små finder, de store lægger planen."},
+   "en": {"link": "/cases/oeriget/?l=en", "tag": "Demo", "titel": "Øriget: a learning game", "tekst": "Children aged 3 to 14 save an island from the storm. The youngest search, the oldest make the plan. In Danish."},
+   "ar": {"link": "/cases/oeriget/?l=ar", "tag": "نموذج", "titel": "عالم الجزر: لعبة تعليمية", "tekst": "أطفال من 3 إلى 14 سنة ينقذون جزيرة من العاصفة: الصغار يبحثون والكبار يضعون الخطة. باللغة الدنماركية."}
+  },
+  "foerste-uge": {
+   "billede": "/media/oeriget/uge-cover.webp",
+   "da": {"link": "/cases/foerste-uge/?sprog=da", "tag": "Demo", "titel": "Første uge i Danmark", "tekst": "Nye i landet lærer dansk gennem fem små historier. Med hjælp på engelsk og arabisk."},
+   "en": {"link": "/cases/foerste-uge/?sprog=en", "tag": "Demo", "titel": "First week in Denmark", "tekst": "Newcomers learn Danish through five short stories, with help in English and Arabic."},
+   "ar": {"link": "/cases/foerste-uge/?sprog=ar", "tag": "نموذج", "titel": "الأسبوع الأول في الدنمارك", "tekst": "تعلّم الدنماركية للقادمين الجدد من خلال خمس قصص قصيرة، مع مساعدة بالعربية والإنجليزية."}
+  }
+ }
+}
