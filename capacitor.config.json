@@ -1,0 +1,13 @@
+{
+  "appId": "com.mitnour.app",
+  "appName": "Mit Nour",
+  "webDir": "www",
+  "appendUserAgent": "MitNourApp/1",
+  "backgroundColor": "#0d1433",
+  "loggingBehavior": "debug",
+  "ios": { "contentInset": "never", "allowsLinkPreview": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "disable", "style": "DARK" },
+    "LocalNotifications": { "smallIcon": "ic_maane", "iconColor": "#0D1433" }
+  }
+}

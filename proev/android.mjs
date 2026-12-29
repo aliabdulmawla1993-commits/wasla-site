@@ -1,0 +1,115 @@
+/** Prøver Mit Nour-appen på en rigtig Android-simulator: fortælling med låst telefon, uden net, bønnetider, påmindelser og forældrelås. */
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import puppeteer from "puppeteer-core";
+
+const ud = process.argv[2], ID = "com.mitnour.app";
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 }), sh = (c) => adb("shell", c).toString().trim();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let bad = 0;
+const check = (ok, what, more = "") => { console.log(`${ok ? "OK  " : "FEJL"} ${what} ${more}`); if (!ok) bad++; };
+const shot = (n) => { try { fs.writeFileSync(`${ud}/a-${n}.png`, adb("exec-out", "screencap", "-p")); } catch { /* telefonen har travlt */ } };
+const front = () => new RegExp(ID).test(sh("dumpsys activity activities | grep -m1 topResumedActivity || true"));
+/** Forbinder til siden inde i appen. Kun muligt i testudgaven. */
+async function page() {
+  for (let i = 0; i < 40; i++) {
+    const pid = sh(`pidof ${ID} || true`);
+    if (pid) try {
+      adb("forward", "tcp:9222", `localabstract:webview_devtools_remote_${pid}`);
+      const b = await Promise.race([puppeteer.connect({ browserURL: "http://127.0.0.1:9222", defaultViewport: null, protocolTimeout: 90_000 }), wait(15_000).then(() => { throw new Error("svarer ikke"); })]), p = (await b.pages())[0];
+      if (p) { p.done = () => b.disconnect(); return p; }
+    } catch { /* ikke klar endnu */ }
+    await wait(1000);
+  }
+  throw new Error("Appen svarer ikke");
+}
+const start = async () => { sh(`am force-stop ${ID}; am start -W -n ${ID}/.MainActivity`); const p = await page(); await p.waitForFunction(() => typeof openFilm === "function" && document.querySelector("#budk"), { timeout: 90_000 }); await wait(1500); return p; };
+const log = () => { try { fs.writeFileSync(`${ud}/logcat.txt`, sh("logcat -d -t 9000").split("\n").filter((l) => /mitnour|Capacitor|AndroidRuntime|chromium|lowmemory|DEBUG  |LocalNotif/i.test(l)).join("\n")); } catch { /* telefonen er væk */ } };
+for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.log("FEJL prøven stoppede:", x); shot("99-stop"); log(); process.exit(1); });
+const lyd = (p) => p.evaluate(() => ({ tid: +AUD.currentTime.toFixed(1), pause: AUD.paused, spor: AUD.src.startsWith("blob"), del: [...document.querySelectorAll('#film .fbars b')].filter((x) => x.style.width === '100%').length, skjult: document.hidden, src: AUD.src.slice(-40), fejl: AUD.error && AUD.error.code }));
+const tryk = async (p, s) => { const h = await p.waitForSelector(s, { visible: true, timeout: 20_000 }); await h.evaluate((e) => e.scrollIntoView({ block: "center" })); await wait(400); await h.tap(); };
+const gang = async (p) => { await p.waitForSelector("#voksi", { visible: true }); const v = await p.evaluate(() => { const [a, b] = document.querySelector(".vokss").textContent.replace("=", "").split("×").map(Number); return a * b; }); await p.type("#voksi", String(v)); shot("7-foraeldrelaas"); await p.evaluate(() => document.querySelector("#voksen form").requestSubmit()); };
+
+await wait(20_000); // en helt ny telefon har travlt lige efter start
+adb("install", "-r", `${ud}/MitNour-test.apk`);
+sh("settings put secure location_mode 3; svc power stayon false; settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000; input keyevent 82");
+sh("logcat -c");
+let p = await start(); shot("1-forside");
+check(await p.evaluate(() => NOUR_LANG) === "en", "engelsk telefon giver engelsk app");
+check(await p.evaluate(() => !("serviceWorker" in navigator) && !INDBYGGET), "alt ligger i appen");
+console.log("    telefon:", await p.evaluate(() => navigator.userAgent), "| skærm", await p.evaluate(() => innerWidth + "x" + innerHeight));
+const tilladt = sh(`dumpsys package ${ID} | grep -E "^ +android.permission|requested" | sort -u`); console.log(tilladt.split("\n").map((x) => "    " + x.trim()).join("\n"));
+check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|EXACT_ALARM|READ_|AD_ID/.test(tilladt), "appen beder kun om det nødvendige");
+
+// Dansk, som de fleste vil bruge den
+await p.evaluate(() => localStorage.setItem("nour_lang", "da")); p.done(); p = await start(); shot("2-forside-dansk");
+
+// ── Fortælling: skærmen låses undervejs ──
+await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot("3-historier");
+await tryk(p, '#stories .sfilm[data-i="2"]'); await wait(9000); shot("4-film");
+let a = await lyd(p); check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
+check(/mHoldingDisplaySuspendBlocker|SCREEN_BRIGHT|WindowManager/.test(sh("dumpsys power | grep -i -E 'KEEP_SCREEN_ON|SCREEN_BRIGHT_WAKE_LOCK' || true")) || /KEEP_SCREEN_ON/.test(sh(`dumpsys window windows | grep -A12 ${ID} | grep -m3 fl= || true`)), "skærmen holdes tændt under filmen");
+const tj = sh(`dumpsys activity services ${ID}`); check(/LydService/.test(tj) && /isForeground=true/.test(tj), "fortællingen er meldt til telefonen", (tj.match(/types=\S+/) || [""])[0]);
+const ms = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(ms), "låseskærmen ved, at der bliver fortalt"); console.log("    " + (ms.match(/metadata:.*|description=.*/) || [""])[0]);
+p.done(); sh("input keyevent 26"); await wait(2500); check(/mWakefulness=(Asleep|Dozing)/.test(sh("dumpsys power | grep mWakefulness=")), "telefonen er låst");
+await wait(55_000);
+p = await page(); const b = await lyd(p); check(!b.pause && (b.del > a.del || b.tid > a.tid + 30) && b.skjult, "stemmen fortsætter med låst telefon i 55 sekunder", JSON.stringify(b));
+sh("cmd media_session dispatch pause"); await wait(2500); check((await lyd(p)).pause, "pause fra låseskærmen");
+sh("cmd media_session dispatch play"); await wait(3500); check(!(await lyd(p)).pause, "afspil igen fra låseskærmen");
+const foer = (await lyd(p)).del; sh("cmd media_session dispatch next"); await wait(3500); const e = await lyd(p); check(e.del > foer, "næste del fra låseskærmen", `${foer} → ${e.del}`);
+sh("input keyevent 224"); await wait(2500); shot("5-laaseskaerm"); sh("wm dismiss-keyguard; input keyevent 82"); await wait(2500); shot("6-tilbage");
+sh("input keyevent 4"); await wait(2500); check(await p.evaluate(() => !document.getElementById("film")) && front(), "tilbageknappen lukker filmen, men ikke appen");
+await wait(1500); check(!/LydService/.test(sh(`dumpsys activity services ${ID}`)), "telefonen slippes, når historien er lukket");
+
+// ── Uden internet: alt undtagen recitationen ──
+sh("cmd connectivity airplane-mode enable || (svc wifi disable; svc data disable)"); await wait(3000); p.done(); p = await start();
+for (const l of ["da", "en", "ar", "ur", "fa", "tr"]) {
+  const r = await p.evaluate(async (l) => { await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2"], ["a", "b", "c"], l); await new Promise((r) => setTimeout(r, 4000)); const x = { tid: AUD.currentTime, src: AUD.src.split("/").slice(-2).join("/") }; stopAll(); return x; }, l);
+  check(r.tid > 1, `oplæsning uden net: ${l}`, JSON.stringify(r));
+}
+check(await p.evaluate(async () => { for (const u of ["/cases/nour-quran/2.json", "/cases/nour-quran/t/tr/2.json", "/cases/nour-quran/tafsir/ar/2.json", "/nour/ill/yusuf-0.webp", "/nour/spil.js"]) if (!(await fetch(u)).ok) return false; return true; }), "Koranens tekst, billeder og spil uden net");
+await p.evaluate(() => { NOUR_TALE.vaelg("da"); location.hash = "leg"; }); await wait(3500); shot("8-leg-uden-net");
+await p.evaluate(() => { location.hash = "koran"; }); await wait(2000); await p.evaluate(() => openSurah(112)); await wait(3000); await tryk(p, "#qall"); await wait(6000); shot("9-koran-uden-net");
+check(await p.evaluate(() => AUD.paused || !!AUD.error), "recitationen stopper roligt uden net");
+sh("cmd connectivity airplane-mode disable || (svc wifi enable; svc data enable)"); await wait(9000);
+await p.evaluate(() => { stopAll(); document.querySelector("#qall").click(); }); await wait(12_000); const q = await lyd(p); check(!q.pause && q.tid > .5, "recitationen spiller, når nettet er tilbage", JSON.stringify(q)); shot("9b-koran");
+await p.evaluate(() => { stopAll(); closeMod(); });
+
+// ── Bønnetider: kun omtrentlig placering ──
+adb("emu", "geo", "fix", "10.2039", "56.1629"); await p.evaluate(() => { location.hash = "bon"; }); await wait(1500);
+await tryk(p, "#bon [data-gps]"); await wait(5000); shot("10-placering-spoerger");
+p.done(); sh(`pm grant ${ID} android.permission.ACCESS_COARSE_LOCATION`); await wait(1500); if (!front()) sh("input keyevent 4"); await wait(1500);
+p = await start(); for (let i = 0; i < 5; i++) { adb("emu", "geo", "fix", String(10.2039 + i / 1000), "56.1629"); await wait(1000); }
+await p.evaluate(() => { location.hash = "bon"; }); await wait(1200); await tryk(p, "#bon [data-gps]"); await wait(14_000); shot("11-bon");
+const g = await p.evaluate(() => ({ ci, gps, note: document.querySelector("#ptNote").textContent, tekst: document.querySelector("#gpsM").textContent })); check(g.ci === "gps" && g.gps, "bønnetider efter placeringen", JSON.stringify(g));
+
+// ── Påmindelser ──
+sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(800);
+await p.evaluate(() => { for (const i of document.querySelectorAll(".budb input")) i.click(); }); await wait(4000); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(800); shot("12-paamindelser");
+const vent = await p.evaluate(async () => (await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length); check(vent === 60, "påmindelser er lagt på telefonen", String(vent));
+const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefonen har dem i sin liste", al);
+// spol uret frem til lige før den næste bøn
+const naeste = await p.evaluate(() => Math.min(...["fajr", "dhuhr", "asr", "maghrib", "isha"].flatMap((k) => [0, 1].map((d) => +prayTimes(new Date(Date.now() + d * 864e5), ...sted().slice(1))[k])).filter((t) => t > Date.now() + 6e4)));
+p.done(); sh("input keyevent 3");
+try { adb("root"); await wait(6000); adb("wait-for-device"); sh("settings put global auto_time 0"); const d = new Date(naeste - 8000), n = (x) => String(x).padStart(2, "0"); sh(`date -u ${n(d.getUTCMonth() + 1)}${n(d.getUTCDate())}${n(d.getUTCHours())}${n(d.getUTCMinutes())}${d.getUTCFullYear()}.${n(d.getUTCSeconds())}`); } catch (x) { console.log("    uret kunne ikke flyttes", String(x).slice(0, 200)); }
+let kom = ""; for (let i = 0; i < 30 && !kom; i++) { await wait(10_000); kom = (sh("dumpsys notification --noredact | grep -a -A40 'pkg=com.mitnour.app' | grep -a -E 'android.(title|text)=' || true").match(/android\.t.*/g) || []).join(" | "); }
+sh("cmd statusbar expand-notifications"); await wait(2500); shot("13-besked"); check(/Det er tid til/.test(kom), "beskeden kommer ved bønnetid", kom); sh("cmd statusbar collapse");
+
+// ── Forældrelås ──
+p = await start(); await p.evaluate(() => { location.hash = "privatliv"; }); await wait(1500);
+await tryk(p, 'footer a[href*="wasla.dk"]'); await gang(p); await wait(7000); check(!front(), "linket åbner i browseren efter forældrelåsen"); shot("14-browser");
+sh("input keyevent 4"); await wait(2500); if (!front()) sh(`am start -n ${ID}/.MainActivity`); await wait(1500);
+await p.evaluate(() => { document.querySelector('a[href^="/app/privatliv"]').click(); }); await wait(2500); shot("15-privatliv"); check((await p.url()).includes("/app/privatliv.html"), "privatlivspolitikken åbner i appen");
+sh("input keyevent 4"); await wait(3000); check(!(await p.url()).includes("privatliv.html"), "tilbage til appen", await p.url());
+if (process.env.PROEV_SVAR) { const r = await p.evaluate(async () => { const r = await fetch("/nour/svar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ s: 0, k: "andet", h: "alt", t: "TEST fra appens prøve", l: "da", website: "" }) }); return [r.status, await r.text()]; }); check(r[0] === 200, "ris og ros når frem til mitnour.com", JSON.stringify(r)); }
+
+// ── Alle sider på alle sprog ──
+const fejl = []; p.on("pageerror", (x) => fejl.push(String(x)));
+for (const l of ["en", "ar", "ur", "fa", "ku", "tr", "da"]) {
+  await p.evaluate((l) => localStorage.setItem("nour_lang", l), l); await p.goto("https://localhost/"); await p.waitForFunction(() => document.querySelector("#budk"), { timeout: 60_000 }); await wait(1200); shot(`s-${l}`);
+  for (const s of ["historier", "koran", "duaer", "hadith", "arabisk", "leg", "quiz", "bon", "islam", "foraeldre", "mening"]) { await p.evaluate((s) => { location.hash = s; }, s); await wait(350); const br = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (br > 1) check(false, `siden ${s} på ${l} er for bred`, String(br)); }
+}
+check(!fejl.length, "ingen kodefejl på nogen sider", fejl.slice(0, 5).join(" | "));
+p.done(); log();
+check(!/FATAL EXCEPTION/.test(fs.readFileSync(`${ud}/logcat.txt`, "utf8")), "ingen nedbrud");
+console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);

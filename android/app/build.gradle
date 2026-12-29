@@ -1,0 +1,51 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+
+// Navn og nummer på udgaven står ét sted: butik/oplysninger.json
+def udgave = new groovy.json.JsonSlurper().parse(file('../../butik/oplysninger.json'))
+
+android {
+    namespace = "com.mitnour.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.mitnour.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode udgave.build
+        versionName udgave.version
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Nøglen til udgivelse ligger aldrig i projektet. Uden den bliver pakken bygget uden underskrift.
+    signingConfigs {
+        udgiv {
+            if (System.getenv('NOUR_NOEGLE')) {
+                storeFile file(System.getenv('NOUR_NOEGLE'))
+                storePassword System.getenv('NOUR_KODE')
+                keyAlias 'mitnour'
+                keyPassword System.getenv('NOUR_KODE')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('NOUR_NOEGLE')) signingConfig signingConfigs.udgiv
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

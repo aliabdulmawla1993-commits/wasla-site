@@ -1,0 +1,17 @@
+/* kun i appen */
+.i-appen{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.i-appen body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.i-appen input,.i-appen textarea,.i-appen .st,.i-appen .ayah{-webkit-user-select:text;user-select:text}
+/* siden om hjemmeskærmen giver ingen mening, når man står i appen */
+.i-appen #app,.i-appen a[href="#app"]{display:none!important}
+.budk{margin-top:16px}.budk h3{margin:0 0 6px}.budk p{margin:0 0 12px}.budk .note:empty{display:none}.budk .note{margin:12px 0 0}.budk .btn{margin-top:12px}.budk .btn[hidden]{display:none}
+.budv{display:flex;flex-wrap:wrap;gap:8px}.budb{position:relative;cursor:pointer}.budb input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.budb span{display:flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700}
+.budb input:checked+span{background:var(--gold);color:#2a1d00;border-color:var(--gold)}.budb input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.budt{position:fixed;left:20px;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:120;margin:auto;max-width:420px;background:#000d;color:#fff;border-radius:16px;padding:14px 18px;text-align:center;font-weight:700}
+.voks{position:fixed;inset:0;z-index:200;background:rgba(5,8,25,.82);display:grid;place-items:center;padding:20px}
+.voksb{background:linear-gradient(180deg,#1b2557,#121a42);border:1px solid var(--line);border-radius:26px;padding:26px;width:100%;max-width:380px;text-align:center}
+.voksb h3{font-size:26px;margin:0 0 6px}.voksb p{margin:0;color:var(--mut)}.voksb .voksm{min-height:1.6em;color:var(--rose);font-weight:700}
+.vokss{display:flex;align-items:center;justify-content:center;gap:12px;font:600 32px Fredoka,sans-serif;margin:16px 0 8px}
+.vokss input{width:92px;font:inherit;text-align:center;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;color:var(--tx);padding:6px}
+.voksr{display:flex;gap:10px;justify-content:center;margin-top:12px}

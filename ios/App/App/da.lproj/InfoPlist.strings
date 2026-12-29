@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Din omtrentlige placering bruges på telefonen til at regne bønnetider og retningen til Kaaba ud. Den bliver ikke sendt nogen steder hen.";
+"NSMotionUsageDescription" = "Kompasset viser retningen til Kaaba.";
