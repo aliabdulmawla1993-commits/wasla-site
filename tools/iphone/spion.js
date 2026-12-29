@@ -5,6 +5,9 @@ send('åben',{ua:navigator.userAgent,sikker:isSecureContext,bred:innerWidth,hoej
 /* lyden under lup: rs = hvor meget af filen er klar (4 = nok), ns = 2, hvis der stadig hentes */
 const lup=()=>{try{return{rs:AUD.readyState,ns:AUD.networkState,buf:AUD.buffered.length?+AUD.buffered.end(AUD.buffered.length-1).toFixed(1):0,fil:(AUD.currentSrc||AUD.src).split('/').pop().slice(-40),ac:window.NCTX?NCTX.state+' '+NCTX.currentTime.toFixed(1):'',sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}}catch(e){return{}}};
 ['loadstart','loadedmetadata','canplay','playing','waiting','stalled','suspend','abort','emptied'].forEach(h=>AUD.addEventListener(h,()=>{if(document.querySelector('#film'))send('lyd:'+h,lup())}));
+/* det samme på selve siden, så prøven kan læse det, også når nettet hænger */
+const skilt=document.createElement('p');skilt.style.cssText='position:fixed;left:0;top:0;z-index:99999;font:8px sans-serif;opacity:.02;pointer-events:none;margin:0';document.body.append(skilt);
+setInterval(()=>{const l=lup();skilt.textContent='SPION tid '+AUD.currentTime.toFixed(1)+(AUD.paused?' pause':' spiller')+' del '+(window.NF?NF.k:'-')+' klar '+l.rs+' henter '+l.ns+' spor '+(AUD.src.slice(0,4)==='blob')+' sw '+l.sw},1500);
 let staar=-1;setInterval(()=>{if(!AUD.paused&&AUD.currentTime===staar)send('STILLE',lup());staar=AUD.paused?-1:AUD.currentTime},4000);
 let sidst=0;AUD.addEventListener('timeupdate',()=>{if(Date.now()-sidst>2900){sidst=Date.now();send('tid')}});
 ['play','pause','ended','error'].forEach(h=>AUD.addEventListener(h,()=>send(h)));

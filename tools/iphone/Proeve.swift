@@ -50,6 +50,10 @@ final class Proeve: XCTestCase {
         }
         return false
     }
+    func siden(_ hvad: String) {
+        let e = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'SPION'")).firstMatch
+        sig("\(hvad): " + (e.waitForExistence(timeout: 20) ? e.label : "siden svarer ikke"))
+    }
     func startFilm(_ a: XCUIApplication, _ port: Int, _ gange: Int = 3) -> Bool {
         let k = a.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Se filmen: Nuh'")).firstMatch
         guard k.waitForExistence(timeout: 60) else { sig("fandt ikke filmen"); billede("0-ingen-film"); trae(a); return false }
@@ -131,8 +135,21 @@ final class Proeve: XCTestCase {
         let h = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
         if h.waitForExistence(timeout: 20) { h.tap() } else { sig("fandt ikke menuen"); trae(app); return }
         vent(30, "historierne er fremme") { self.log(port).dropFirst(n).contains { $0.contains("rullet frem") } }
-        guard startFilm(app, port, kunStart ? 1 : 3) else { sov(kunStart ? 60 : 0); billede("i-uden-stemme"); return }
-        if kunStart { sov(20); billede("i-med-stemme"); app.terminate(); return }
+        if kunStart {
+            let en = startFilm(app, port, 1); sov(8); siden("første gang"); billede("i1")
+            app.terminate(); sov(4); XCUIDevice.shared.press(.home); sov(3)
+            // anden gang er hjælperen med fra begyndelsen
+            let m = log(port).count
+            guard findIkon(ikon) else { sig("fandt ikke ikonet igen"); return }
+            ikon.tap(); vent(60, "åben anden gang") { self.log(port).dropFirst(m).contains { $0.contains("\"h\":\"åben\"") } }
+            sov(8); siden("anden gang, før film"); billede("i2-aaben")
+            let h3 = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
+            if h3.waitForExistence(timeout: 30) { h3.tap(); sov(4) } else { sig("menuen kom ikke anden gang") }
+            navn += "-2"; let to = startFilm(app, port, 1); sov(8); siden("anden gang"); billede("i2")
+            print("TRIN \(n0): STEMME første gang \(en ? "JA" : "NEJ"), anden gang \(to ? "JA" : "NEJ")")
+            app.terminate(); return
+        }
+        guard startFilm(app, port) else { return }
         laas(app, port, 50)
         // luk helt, og åbn igen: er der stadig lyd? (Apples fejl i 26.0 og 26.1)
         let m = log(port).count

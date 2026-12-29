@@ -40,3 +40,4 @@ for f in sorted(glob.glob('*.jpg')):
 # iOS 27, femte gang
 # dansk telefon og lyden under lup
 # årsagen på iOS 18 og ordene på fire sprog
+# anden gang appen åbnes

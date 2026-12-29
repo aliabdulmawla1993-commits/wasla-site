@@ -10,10 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test5Start test6UdenSw test7UdenClaim'}
-          - {maskine: macos-15-intel, ios: '18', xcode: /Applications/Xcode.app, proever: 'test5Start test6UdenSw test7UdenClaim'}
-          - {maskine: xcode-27, ios: '27', xcode: /Applications/Xcode_27.2.app, sprog: 'ar tr en'}
-          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, sprog: 'da'}
+          - {maskine: macos-15-intel, ios: '18', xcode: /Applications/Xcode.app, proever: 'test5Start test7UdenClaim'}
+          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test5Start test7UdenClaim'}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 65
     env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}
