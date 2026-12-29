@@ -184,8 +184,8 @@ out = f'''<!doctype html>
 <div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
-<div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
-<div><b class="cnt">14</b><span>dage til en færdig side, når vi har tekster, billeder og godkendelser</span></div>
+<div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant. Google viser 5,0</span></div>
+<div><b class="cnt">14</b><span>dage (cirka) til en færdig side, når vi har tekster, billeder og godkendelser</span></div>
 <div><b class="cnt">3</b><span>sprog: dansk, engelsk og arabisk</span></div>
 </div>
 </div>
