@@ -10,8 +10,10 @@ for n in range(12):
     except Exception as e: print('igen', n, repr(e)[:120], flush=True); time.sleep(8 + 4 * n)
 else: sys.exit('stemmen svarede ikke')
 b = open(f, 'rb').read(); print('format', b[:4].hex(), 'rest', len(b) % 144, subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=sample_rate,channels,bit_rate', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split(), flush=True)
-from faster_whisper import WhisperModel
-m = WhisperModel('small', device='cpu', compute_type='int8'); s, _ = m.transcribe(f, language='da', beam_size=5); print('HØRT:', ' '.join(x.text.strip() for x in s), flush=True)
 k = base64.b64encode(b).decode()
 for i in range(0, len(k), 3000): print('LYDKLIP', i // 3000, k[i:i + 3000], flush=True)
-# 29.12.2026 kl. 20.30
+import numpy as np
+from faster_whisper import WhisperModel
+w = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, dtype=np.float32)
+m = WhisperModel('small', device='cpu', compute_type='int8'); s, _ = m.transcribe(w, language='da', beam_size=5); print('HØRT:', ' '.join(x.text.strip() for x in s), flush=True)
+# 29.12.2026 kl. 20.35
