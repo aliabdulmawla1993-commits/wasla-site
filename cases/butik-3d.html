@@ -209,6 +209,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import * as BAGT from '/cases/bolig-3d-model.js?v=1';
 
 const $=id=>document.getElementById(id);
 const M='../media/butik/';
@@ -268,31 +269,36 @@ const envReady=new Promise(res=>new RGBELoader(mgr).load(M+'studio.hdr',h=>{h.ma
 
 /* ---------- rummet ---------- */
 const W=12,D=8,H=3.2;
-const floorM=pbr('concrete_floor_02',[5,3.4],{color:0xd9d3cb});
-const wallM=pbr('white_plaster_02',[4,1.2],{color:0xf2ede6});
-const wallS=pbr('white_plaster_02',[2.8,1.2],{color:0xf2ede6});
 function plane(w,h,m,pos,rot,shadow=true){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(...pos);p.rotation.set(...rot);p.receiveShadow=shadow;scene.add(p);return p;}
-const floor=plane(W,D,floorM,[0,0,0],[-Math.PI/2,0,0]);
-plane(W,D,new THREE.MeshStandardMaterial({color:0x26221e,roughness:.95}),[0,H,0],[Math.PI/2,0,0],false);
-plane(W,H,wallM,[0,H/2,BACK],[0,0,0]);
-plane(D,H,wallS,[LEFT,H/2,0],[0,Math.PI/2,0]);
-plane(D,H,wallS,[RIGHT,H/2,0],[0,-Math.PI/2,0]);
 function box(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;scene.add(b);return b;}
-// facade med vinduer
-const frameM=new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.6,roughness:.4});
-box(W,.6,.1,wallM,0,H-.3,D/2);box(W,.35,.1,wallM,0,.175,D/2);
-plane(W-.2,H-.95,new THREE.MeshStandardMaterial({color:0x0a0d10,metalness:.2,roughness:.05}),[0,.35+(H-.95)/2,D/2-.01],[0,Math.PI,0],false);
-for(const x of[-6,-3,0,3,6])box(.08,H-.95,.12,frameM,x,.35+(H-.95)/2,D/2-.02);
-const skM=new THREE.MeshStandardMaterial({color:0xe2dcd3,roughness:.6});
-box(W,.1,.02,skM,0,.05,BACK+.01);box(.02,.1,D,skM,LEFT+.01,.05,0);box(.02,.1,D,skM,RIGHT-.01,.05,0);
+/* gulvet, man trykker på for at gå. Det, man ser, er rummet nedenfor */
+const floor=plane(W,D,new THREE.MeshStandardMaterial({color:0xa9a49c,roughness:.7}),[0,0,0],[-Math.PI/2,0,0]);
+/* rummet: vægge, gulv, tæpper og lamper. Lyset er regnet ud på forhånd (se tools/butik), så telefonen ikke skal */
+const RUM=[],INV=[];let rumRT=null,SONDE=null;const inventar=o=>o.traverse(m=>{if(m.isMesh)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(!INV.includes(x)){INV.push(x);x.envMapIntensity=.75;if(rumRT)x.envMap=rumRT.texture;}});});
+async function rum(){BAGT.start(R);const U=BAGT.U;U.uSky.value.setRGB(.20,.34,.72);U.uSun.value.setRGB(1.06,.95,.80);U.uLamp.value.setRGB(7.6,6.35,5.0);U.uTaend.value=1;U.uMid.value=.5;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,D/2);U.uPP.value.set(0,1.5,.4);
+ const {g}=await BAGT.hent('../butik/rum'),egne={mursten:[.86,.9,.35],beton:[.30,.35,1]};
+ g.traverse(o=>{if(!o.isMesh)return;const m=o.material,e=egne[o.name];if(e){m.map=tex('t/'+o.name+'.webp',[1,1],true);m.normalMap=tex('t/'+o.name+'-n.webp',[1,1]);m.normalScale.set(e[1],e[1]);m.roughness=e[0];m.envMapIntensity=e[2];}if(m.isMeshStandardMaterial)RUM.push(m);o.matrixAutoUpdate=false;});
+ scene.add(g);floor.visible=false;
+ /* gaden udenfor, set gennem vinduerne */
+ const gt=tex('t/gade.webp',[2.6,1],true);gt.wrapS=THREE.MirroredRepeatWrapping;gt.wrapT=THREE.ClampToEdgeWrapping;gt.repeat.y=1.689;gt.offset.y=-.563;plane(48,9,new THREE.MeshBasicMaterial({map:gt,toneMapped:false,fog:false}),[0,1.175,10],[0,Math.PI,0],false);
+ const gm=BAGT.glas(.03,.75);RUM.push(gm);const gp=plane(W-.1,H-.95,gm,[0,.35+(H-.95)/2,D/2-.03],[0,Math.PI,0],false);gp.renderOrder=5;
+ await Promise.race([Promise.all([...new Set(RUM.flatMap(m=>[m.map,m.normalMap]).filter(Boolean))].map(t=>new Promise(k=>{const go=()=>t.image&&t.image.width?k():setTimeout(go,30);go();}))),new Promise(k=>setTimeout(k,4000))]);}
+/* spejlinger i gulv og ruder: rummet fotograferes i seks retninger */
+function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=new THREE.PMREMGenerator(R);k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);pm.dispose();rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
+/* kan rummet ikke hentes, bygges et enkelt rum, så butikken stadig kan bruges */
+function enkeltRum(){const v=new THREE.MeshStandardMaterial({color:0xf2ede6,roughness:.9}),f=new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.6,roughness:.4});plane(W,D,new THREE.MeshStandardMaterial({color:0x26221e,roughness:.95}),[0,H,0],[Math.PI/2,0,0],false);plane(W,H,v,[0,H/2,BACK],[0,0,0]);plane(D,H,v,[LEFT,H/2,0],[0,Math.PI/2,0]);plane(D,H,v,[RIGHT,H/2,0],[0,-Math.PI/2,0]);box(W,.6,.1,v,0,H-.3,D/2);box(W,.35,.1,v,0,.175,D/2);plane(W-.2,H-.95,new THREE.MeshStandardMaterial({color:0x0a0d10,metalness:.2,roughness:.05}),[0,.35+(H-.95)/2,D/2-.01],[0,Math.PI,0],false);for(const x of[-6,-3,0,3,6])box(.08,H-.95,.12,f,x,.35+(H-.95)/2,D/2-.02);}
 function label(lines,w,h){const c=document.createElement('canvas');c.height=192;c.width=Math.round(192*w/h);const g=c.getContext('2d');
   g.fillStyle='#f7f3ec';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1a1612';g.textBaseline='middle';
-  lines.forEach((l,i)=>{g.font=l.f;g.fillText(l.t,22,c.height*(.32+i*.38));});
+  lines.forEach((l,i)=>{let f=+l.f.match(/(\d+)px/)[1];const fo=()=>{g.font=l.f.replace(/\d+px/,f+'px');};fo();while(g.measureText(l.t).width>c.width-44&&f>30){f-=2;fo();}g.fillText(l.t,22,c.height*(.32+i*.38));});
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
-  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,color:0xd9d4cc}));}
-let SIGN=null;
-{const c=document.createElement('canvas');c.width=1400;c.height=220;const g=c.getContext('2d');g.fillStyle='#1d1915';g.font='900 170px Archivo, "Arial Black", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KÆLDEREN',700,118);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.5),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.5}));s.position.set(0,2.75,BACK+.02);scene.add(s);SIGN=s;}
+  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,color:0xf6f2ec}));}
+/* lysskiltet på bagvæggen. Samme funktion bruges, når man skriver sit eget navn */
+const SIGN=(()=>{const g=new THREE.Group(),mk=(w,h,add)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));g.add(m);return m;};const sk=mk(4.2,1.32,true),bo=mk(3.2,.5);sk.position.z=-.022;sk.renderOrder=1;bo.renderOrder=2;g.position.set(0,2.75,BACK+.045);scene.add(g);
+ const set=(m,c)=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;m.material.map&&m.material.map.dispose();m.material.map=t;m.material.needsUpdate=true;};
+ g.tegn=t=>{const c=document.createElement('canvas');c.width=1400;c.height=220;const x=c.getContext('2d');let fs=170;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';while(x.measureText(t).width>1340&&fs>40){fs-=10;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';}x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#ffb08a';x.strokeText(t,700,118);x.fillStyle='#fff4e6';x.fillText(t,700,118);set(bo,c);
+  /* skæret: bogstaverne gjort små og store igen giver en blød kant i alle browsere */
+  const a=document.createElement('canvas');a.width=92;a.height=29;const y=a.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,92,29);y.globalAlpha=.9;y.drawImage(c,11,9,70,11);const b=document.createElement('canvas');b.width=368;b.height=116;const z=b.getContext('2d');z.imageSmoothingQuality='high';z.fillStyle='#000';z.fillRect(0,0,368,116);z.globalCompositeOperation='lighter';for(const[dx,dy,o]of[[0,0,.30],[8,0,.16],[-8,0,.16],[0,7,.16],[0,-7,.16],[14,9,.09],[-14,-9,.09],[14,-9,.09],[-14,9,.09]]){z.globalAlpha=o;z.drawImage(a,dx,dy,368,116);}z.globalCompositeOperation='multiply';z.globalAlpha=1;z.fillStyle='#ff6a3c';z.fillRect(0,0,368,116);set(sk,b);};
+ g.tegn('KÆLDEREN');return g;})();
 // stativ
 const chrome=new THREE.MeshStandardMaterial({color:0xdedad4,metalness:1,roughness:.18});
 function tube(r,len,x,y,z,rx=0,rz=0){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,20),chrome);c.position.set(x,y,z);c.rotation.set(rx,0,rz);c.castShadow=true;scene.add(c);return c;}
@@ -321,12 +327,13 @@ box(10,.035,.04,canM,0,H-.03,-2.6);box(.04,.035,6,canM,-4.3,H-.03,0);box(.04,.03
 for(const x of[-4.5,-2.7,-.9,.9,2.7,4.5])spot(x*.92,H-.12,-2.6,x,1.6,BACK,55,.42,x===-.9||x===2.7);
 for(const z of[-2.6,-.85,.9,2.6])spot(-4.3,H-.12,z,LEFT,1.6,z,55,.42,z===.9);
 for(const z of[-1.7,.3])spot(4.3,H-.12,z,RIGHT,1,z,60,.55,z===-1.7);
+spot(4.3,H-.12,2.35,RIGHT,1.15,2.55,42,.62);
 spot(-1.8,H-.12,1.9,RACK.x,1.2,RACK.z,70,.6,true);
 spot(1.9,H-.12,1.8,1.9,.8,.6,40,.6);
 
 /* ---------- lyskegler og støv i luften ---------- */
 const beamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
-  uniforms:{c:{value:new THREE.Color(0xffe6c4)},a:{value:.3}},
+  uniforms:{c:{value:new THREE.Color(0xffe6c4)},a:{value:.13}},
   vertexShader:'varying float vy;varying vec3 vn,vv;void main(){vy=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vv=-mv.xyz;vn=normalMatrix*normal;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform vec3 c;uniform float a;varying float vy;varying vec3 vn,vv;void main(){float e=abs(dot(normalize(vn),normalize(vv)));float k=pow(vy,1.6)*pow(e,2.2)*a;gl_FragColor=vec4(c*k,k);}'});
 function beam(x,y,z,tx,ty,tz,ang){const a=new THREE.Vector3(x,y-.08,z),d=new THREE.Vector3(tx,ty,tz).sub(a),L=d.length()*.92;d.normalize();
@@ -367,7 +374,8 @@ async function reveal(...ws){for(const w of ws)w.visible=false;
     let n=0;for(const t of ts){R.initTexture(t);if(++n%2===0)await raf();}
     w.visible=true;await raf();}
   shadowSoon();}
-async function build(){await Promise.all([envReady,Promise.all([floorM.map,wallM.map].map(t=>new Promise(r=>{const go=()=>t.image&&t.image.width?r():setTimeout(go,30);go();setTimeout(r,2500);})))]);}
+let soT=0;const sondeSnart=()=>{clearTimeout(soT);soT=setTimeout(()=>{if(!viewing)sonde();},600);};
+async function build(){await Promise.all([envReady,rum().catch(e=>{console.warn('rummet',e);if(!RUM.length)enkeltRum();})]);}
 async function stock(){
   try{await Promise.race([Promise.all([document.fonts.load('800 58px Archivo'),document.fonts.load('900 170px Archivo')]),new Promise(r=>setTimeout(r,1500))]);$('bname').dispatchEvent(new Event('input'));}catch(e){}
   const L=f=>load(f).then(g=>{prep(g.scene);return g;});
@@ -375,15 +383,15 @@ async function stock(){
   const topT=defer(),topC=defer(),shY=defer();
   const kraft=new THREE.MeshStandardMaterial({color:0xb8956a,roughness:.85}),lidM=new THREE.MeshStandardMaterial({color:0x2a2622,roughness:.7});
   const sbox=(x,y,z,ry)=>{const g=new THREE.Group();const a=new THREE.Mesh(new THREE.BoxGeometry(.2,.11,.32),kraft);a.position.y=.055;const l=new THREE.Mesh(new THREE.BoxGeometry(.205,.03,.325),lidM);l.position.y=.115;g.add(a,l);g.traverse(m=>{m.castShadow=m.receiveShadow=true;});g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);};
-  const one=(f,...a)=>async()=>{const g=await L(f);await reveal(fit(g.scene,...a));};
+  const LI=f=>L(f).then(g=>{inventar(g.scene);return g;}),one=(f,...a)=>async()=>{const g=await LI(f);await reveal(fit(g.scene,...a));};
   const fur={
-    shelf:async()=>{const g=await L('steel_frame_shelves_01');const sh=[-1.7,.3].map((z,i)=>fit(i?g.scene.clone():g.scene,{h:1.75},'bottom',new THREE.Vector3(RIGHT-.32,0,z),-Math.PI/2));
+    shelf:async()=>{const g=await LI('steel_frame_shelves_01');const sh=[-1.7,.3].map((z,i)=>fit(i?g.scene.clone():g.scene,{h:1.75},'bottom',new THREE.Vector3(RIGHT-.32,0,z),-Math.PI/2));
       const ysA=sh.map((s,i)=>surfaces(s,RIGHT-.32,i?.3:-1.7));await reveal(...sh);
       ysA.forEach((ys,i)=>{const zc=i?.3:-1.7;[0,1,ys.length-1].forEach(lv=>{const y=ys[lv];if(y==null)return;const n=lv===ys.length-1?2:3;for(let k=0;k<n;k++){const z=zc-.36+k*.36;sbox(RIGHT-.32,y+.002,z,(k%2?.04:-.03));if(lv===0)sbox(RIGHT-.32,y+.132,z,.02);}});});shY.ok(ysA);},
-    table:async()=>{const g=await L('wooden_table_02');const t=fit(g.scene,{h:.82},'bottom',new THREE.Vector3(1.9,0,.6),0);t.scale.set(1.45,1,1.25);t.updateMatrixWorld(true);topT.ok(surfaces(t,1.9,.6).pop()||.82);await reveal(t);},
-    cab:async()=>{const g=await L('modern_wooden_cabinet');const c=fit(g.scene,{len:2.2},'bottom',new THREE.Vector3(RIGHT-.3,0,2.5),-Math.PI/2);topC.ok(surfaces(c,RIGHT-.3,2.5).pop()||.7);await reveal(c);},
-    lamp:async()=>{const g=await L('modern_ceiling_lamp_01');await reveal(...[[1.4,.6],[2.4,.6],[.1,2.4]].map(([x,z])=>fit(g.scene.clone(),{h:.95},'top',new THREE.Vector3(x,H,z),0)));},
-    pl2:async()=>{const g=await L('potted_plant_02');await reveal(fit(g.scene.clone(),{h:1.15},'bottom',new THREE.Vector3(-5.35,0,-3.35),0),fit(g.scene,{h:1.1},'bottom',new THREE.Vector3(5.35,0,3.55),2));},
+    table:async()=>{const g=await LI('wooden_table_02');const t=fit(g.scene,{h:.82},'bottom',new THREE.Vector3(1.9,0,.6),0);t.scale.set(1.45,1,1.25);t.updateMatrixWorld(true);topT.ok(surfaces(t,1.9,.6).pop()||.82);await reveal(t);},
+    cab:async()=>{const g=await LI('modern_wooden_cabinet');const c=fit(g.scene,{len:2.2},'bottom',new THREE.Vector3(RIGHT-.3,0,2.5),-Math.PI/2);topC.ok(surfaces(c,RIGHT-.3,2.5).pop()||.7);await reveal(c);},
+    lamp:async()=>{const g=await LI('modern_ceiling_lamp_01');await reveal(...[[1.4,.6],[2.4,.6],[.1,2.4]].map(([x,z])=>fit(g.scene.clone(),{h:.95},'top',new THREE.Vector3(x,H,z),0)));},
+    pl2:async()=>{const g=await LI('potted_plant_02');await reveal(fit(g.scene.clone(),{h:1.15},'bottom',new THREE.Vector3(-5.35,0,-3.35),0),fit(g.scene,{h:1.1},'bottom',new THREE.Vector3(5.35,0,3.55),2));},
     ott:one('Ottoman_01',{h:.45},'bottom',new THREE.Vector3(-3.7,0,2.2),.3),chair:one('mid_century_lounge_chair',{h:1.05},'bottom',new THREE.Vector3(-4.9,0,3.1),2.4),
     arm:one('modern_arm_chair_01',{h:.95},'bottom',new THREE.Vector3(3.6,0,-2.9),-.5),pl1:one('potted_plant_01',{h:1.5},'bottom',new THREE.Vector3(5.3,0,-3.35),1),stand:one('71b4be3734',{h:1.85},'bottom',new THREE.Vector3(-3.3,0,3.45),0)};
   let hung=0;const put=p=>async()=>{
@@ -409,7 +417,7 @@ async function stock(){
   const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand,loadStaff];
   $('strm').classList.add('on');
   await Promise.all(Array.from({length:4},async()=>{for(let j;(j=Q.shift());)try{await j();}catch(e){console.warn('vare',e);}}));
-  $('strm').classList.remove('on');window.BUTIK_ALL=true;
+  $('strm').classList.remove('on');window.BUTIK_ALL=true;sondeSnart();
 }
 
 /* ---------- bevægelse ---------- */
@@ -637,8 +645,7 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
  $('bagbtn').onclick=()=>{openD(true,false);showPart('bag')};$('infob').onclick=()=>{openD(true,true);showPart('info')};
  $('brandb').onclick=()=>{openD(true,true);showPart('brand');$('dt').textContent='Jeres varer';if(window.wTrack)wTrack('butik3d_brand',{})};
  const redraw=()=>{R.shadowMap.needsUpdate=true};
- $('bname').addEventListener('input',e=>{if(!SIGN)return;const t=(e.target.value.trim()||'KÆLDEREN').toUpperCase();const c=document.createElement('canvas');c.width=1400;c.height=220;const g=c.getContext('2d');g.fillStyle='#1d1915';let fs=170;g.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';while(g.measureText(t).width>1340&&fs>40){fs-=10;g.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';}g.textAlign='center';g.textBaseline='middle';g.fillText(t,700,118);
-   const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const old=SIGN.material.map;SIGN.material.map=tx;SIGN.material.needsUpdate=true;if(old)old.dispose();$('maplbl');document.querySelector('.logo').textContent=e.target.value.trim()||'Kælderen';});
+ $('bname').addEventListener('input',e=>{SIGN.tegn((e.target.value.trim()||'KÆLDEREN').toUpperCase());RUM.length&&!window.BUTIK_ALL||sondeSnart();document.querySelector('.logo').textContent=e.target.value.trim()||'Kælderen';});
  const posters=[];
  $('bimg').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,4);posters.forEach(m=>{scene.remove(m);m.material.map&&m.material.map.dispose()});posters.length=0;
    const xs=[-4.5,-1.5,1.5,4.5];fs.forEach((f,i)=>{const u=URL.createObjectURL(f);new THREE.TextureLoader().load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;const a=t.image.width/t.image.height;let w=1.1,h=w/a;if(h>1.5){h=1.5;w=h*a;}
@@ -658,7 +665,7 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
      toast(nm+' står på podiet midt i butikken');openD(false);
    },undefined,()=>{URL.revokeObjectURL(u);toast('Filen kunne ikke læses. Brug en .glb-fil.')});});
 }
-build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
+build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);sonde();R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
 <script src="/site.js?v=9" defer></script>

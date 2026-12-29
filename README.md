@@ -216,7 +216,7 @@ Safaris motor kan køre uden en iPhone: se tools/safari/README.md. Kør `tools/s
 
 Mæglersiden viser fem demoer i den rækkefølge, de bruges i et salg, og de linker til hinanden:
 1. Før det er bygget: Hus 07 (`byg.html`)
-2. Når der skal vælges: tårnet Vesterlys (`bolig-3d.html`). Etagevælgeren Strandparken (`etage.html`) er den enkle udgave og nævnes kun dér.
+2. Når der skal vælges: tårnet Vesterlys (`bolig-3d.html`). Den gamle etagevælger (`etage.html`) sender videre dertil.
 3. Når boligen er til salg: boligfilmen Villa Solhav (`bolig.html`)
 4. Før køberen flytter ind: Målfast (`indret-3d.html`)
 5. Til hele forretningen: Atrium Bolig (`skabeloner/husmodel.html`)
