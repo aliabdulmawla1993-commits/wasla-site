@@ -597,7 +597,7 @@ function frame(){
   const rolig=!viewing&&!down&&!intro&&!target&&turnTo==null&&vel.lengthSq()===0&&joyV.lengthSq()===0&&!Object.values(keys).some(Boolean)&&performance.now()-lastIn>400;
   if(rolig&&!nyt&&(rc2=!rc2))return;
   const dt=Math.min(clock.getDelta(),.1);
-  if(viewing){const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0&&!nyt)return;nyt=false;if(vk!==vKeyL){vKeyL=vk;vHold=40;}vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
+  if(viewing){const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0&&!nyt)return;nyt=false;if(vk!==vKeyL){vKeyL=vk;vHold=40;}/* varen drejer, og lyset står stille, så ryggen er lige så godt belyst som forsiden */vObj.rotation.y=-vYaw;vCam.position.set(0,vH+Math.sin(vPitch)*vDist,Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
   move(dt);skyggeTrin(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
 }
