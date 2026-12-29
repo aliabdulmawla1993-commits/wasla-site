@@ -46,7 +46,8 @@ function words(s){s=s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilse
  if(window.NOUR_RTL[L])s=s.replace(/Abu Dawud|Ibn Kathir|Tafsir|Ibn Ishaq|al-Anbiya|as-Saffat|al-Kahf|al-Fil|Bukhari|Muslim|Tirmidhi|Zamzam|Sira|Luqman|Yusuf|hasan/g,function(m){return NV[m]||m}).replace(/,/g,'،');
  return s}
 var X=function(d){var t=DICT.get(K(d));return t||d};
-/* skabeloner med tal og navne */
+/* skabeloner med tal og navne. På arabisk hedder det آيات fra 3 til 10 og ellers آية */
+var vers=function(n){n=n%100;return L==='ar'?(n>2&&n<11?'آيات':'آية'):(W.vers||'vers')};
 var TPL=[
  [/^Genfortalt\. Kilde: (.+)$/,function(m){return X('Genfortalt.')+' '+X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Kilde: (.+)$/,function(m){return X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
@@ -62,8 +63,8 @@ var TPL=[
  [/^(\d+)° fra nord$/,function(m){return m[1]+'° '+X('fra nord')}],
  [/^(\d+) min( · profet)?$/,function(m){return m[1]+' '+X('min')+(m[2]?' · '+X('profet'):'')}],
  [/^Hvad hedder (.+) på arabisk\?$/,function(m){return X('Hvad hedder')+' «'+(tr(m[1])||m[1])+'» '+X('på arabisk?')}],
- [/^Sura (\d+) · (\d+) vers$/,function(m){return (W.sura||'Sura')+' '+m[1]+' · '+m[2]+' '+(W.vers||'vers')}],
- [/^(\d+) vers · (Makkah|Madinah)(?: · ⭐ (\d+)\/(\d+) udenad)?$/,function(m){return m[2]+' · '+m[1]+' '+(W.vers||'vers')+(m[3]?' · ⭐ '+m[3]+'/'+m[4]:'')}],
+ [/^Sura (\d+) · (\d+) vers$/,function(m){return (W.sura||'Sura')+' '+m[1]+' · '+m[2]+' '+vers(m[2])}],
+ [/^(\d+) vers · (Makkah|Madinah)(?: · ⭐ (\d+)\/(\d+) udenad)?$/,function(m){return X(m[2])+' · '+m[1]+' '+vers(m[1])+(m[3]?' · ⭐ '+m[3]+'/'+m[4]:'')}],
  [/^Fortsæt: (.+) vers (\d+)$/,function(m){return '▶ '+m[1]+' · '+m[2]}],
  [/^Du fandt (\d+) af (\d+) (.+)$/,function(m){return X('Du fandt')+' '+m[1]+'/'+m[2]+' '+(tr(m[3])||m[3])}],
  [/^(.+) \(i morgen\)$/,function(m){return (tr(m[1])||m[1])+' ('+(tr('i morgen')||'i morgen')+')'}],

@@ -237,7 +237,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
 #film .fe{max-width:560px;text-align:center}#film .fe h3{font-size:30px}#film .fe p{margin:8px 0;font-size:18px}#film .fe .fea{font-size:26px;margin-top:10px}#film .fe .fe2{font-size:14px;color:#dfe4f8}#film .feb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 12px}
 #film.slut .fgr,#film.slut .fbt{display:none}
 #film .ord{display:inline-block;transition:transform .16s cubic-bezier(.3,2.2,.5,1),color .12s;color:#fff}
-#film .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}html[data-side=hjem] .vh{display:none}.fcap p{word-spacing:.14em}.ord.nu{transform:scale(1.07) translateY(-2px);color:#ffcf6b}
+#film .fcap p{word-spacing:.14em}#film .ord.nu{transform:scale(1.07) translateY(-2px);color:#ffcf6b}
+.vh{position:absolute!important;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}html[data-side=hjem] .vh{display:none}
 #film .fcap{font-size:25px}#film .fcap p{font-weight:600;-webkit-text-stroke:5px rgba(20,16,48,.85);paint-order:stroke fill;text-shadow:none}
 #film.laer .fend{background:linear-gradient(transparent 26%,rgba(8,12,34,.86) 52%);align-items:end;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
 #film .qz h3{font-size:clamp(25px,6.4vw,36px);text-wrap:balance}#film .qv{display:grid;gap:12px;margin:18px 0 8px}
@@ -1170,7 +1171,10 @@ t.oninput=function(){r.textContent=''};document.getElementById('mnf').onsubmit=f
 fetch('/nour/svar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:n,k:(document.querySelector('input[name=k]:checked')||{}).value,h:document.getElementById('mnh').value,t:t.value,l:window.NOUR_LANG||'da',website:document.getElementById('mnw').value})}).then(function(q){if(q.status===429){r.textContent="Du har allerede sendt flere svar i dag. Prøv igen i morgen.";return}if(!q.ok)throw 0;return q.json().then(function(j){if(!j.ok)throw 0;r.textContent="JazakAllahu khayran! Dit svar er modtaget.";t.value='';n=0;vis()})}).catch(function(){r.textContent="Det gik ikke igennem. Prøv igen senere."}).then(function(){b.disabled=false})}})();</script>
 <script>
 /* sider: hvert #navn viser kun sin egen side. Gamle links virker stadig, og tilbage-knappen går en side tilbage */
-(function(){var A=[].slice.call(document.querySelectorAll('[data-v]')),N=[].slice.call(document.querySelectorAll('nav.top a,.mnav a')),nu=null,pos={};
+(function(){if(typeof closeMod!=='function'){/* browseren er for gammel til siden: sig det i stedet for at vise en tom side */
+ var gl=document.createElement('div');gl.id='gammel';gl.style.cssText='margin:24px 20px;padding:18px 20px;border-radius:18px;background:#17224f;color:#fff;font:17px/1.5 sans-serif';gl.innerHTML='<p>Denne telefon, tablet eller browser er for gammel til Mit Nour. Opdatér den, eller åbn mitnour.com på en nyere.</p><p lang="en">This phone, tablet or browser is too old for Mit Nour. Please update it, or open mitnour.com on a newer one.</p><p lang="ar" dir="rtl">هذا الهاتف أو الجهاز اللوحي أو المتصفح قديم جدًا ولا يعمل عليه الموقع. حدّثه، أو افتح mitnour.com على جهاز أحدث.</p>';
+ var hd=document.querySelector('header');hd.parentNode.insertBefore(gl,hd.nextSibling);return}
+var A=[].slice.call(document.querySelectorAll('[data-v]')),N=[].slice.call(document.querySelectorAll('nav.top a,.mnav a')),nu=null,pos={};
 /* fanens og delingens navn følger siden */
 var TI=null;function titel(){if(!TI)return;var f=A.filter(function(x){return x.dataset.v===nu})[0],h=nu!=='hjem'&&f&&f.querySelector('h2');document.title=h?h.textContent.trim()+' – Mit Nour':TI}
 document.addEventListener('DOMContentLoaded',function(){TI=document.title;titel()});
