@@ -93,3 +93,4 @@
 /* træk et kort */
 .kt{display:flex;justify-content:center;gap:12px;margin:18px auto;max-width:380px}.kt button{flex:1;aspect-ratio:3/4.4;border:3px solid #ffcf6b88;border-radius:20px;background:radial-gradient(circle at 50% 50%,#4a5fc4,#24317a);font-size:48px;transition:transform .5s,opacity .5s}.kt button:nth-child(1){rotate:-6deg;translate:0 8px}.kt button:nth-child(3){rotate:6deg;translate:0 8px}.kt i{font-style:normal}.kt .valgt{transform:translateY(-24px) rotateY(90deg) scale(1.12)}
 @media(max-height:480px) and (orientation:landscape){.kt{max-width:240px;margin:6px auto}}
+.leg .lya{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.09);font-size:18px;margin-inline-start:auto}
