@@ -2,8 +2,14 @@
 import json,sys,os,base64,subprocess,glob
 os.chdir('/tmp/skud')
 for port in ('8102','8101','8103','8104','8105'):
-    try:L=[json.loads(x) for x in open(f'log-{port}.txt',encoding='utf8') if x.strip()]
+    # to skriver i loggen på én gang, så en linje kan blive ødelagt: spring den over
+    L=[]
+    try:T=open(f'log-{port}.txt',encoding='utf8',errors='replace').read().split('\n')
     except Exception as e:print('ingen log',port,e);continue
+    for x in T:
+        try:y=json.loads(x);L.append(y) if 'ur' in y and 'h' in y else None
+        except Exception:
+            if x.strip():print('ødelagt linje',port,x[:160])
     if not L:print('tom log',port);continue
     F={}
     for x in L:
@@ -42,3 +48,4 @@ for f in sorted(glob.glob('*.jpg')):
 # årsagen på iOS 18 og ordene på fire sprog
 # anden gang appen åbnes
 # den endelige udgave på iOS 18, 26 og 27
+# iOS 18 og 27 igen
