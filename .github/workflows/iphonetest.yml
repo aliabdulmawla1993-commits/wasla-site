@@ -6,9 +6,10 @@ on:
 permissions: {contents: read}
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {include: [{maskine: macos-15-intel, ios: '18'}, {maskine: xcode-27, ios: '27'}]}}
+    strategy: {fail-fast: false, matrix: {include: [{maskine: xcode-27, ios: '27', xcode: /Applications/Xcode_27.2.app}]}}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 45
+    env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}
     steps:
       - uses: actions/checkout@v4
       - name: Hent det, der er live, og læg rettelsen på
@@ -22,10 +23,11 @@ jobs:
           x=tuple(int(t) for t in re.search(r'Xcode ([\d.]+)',subprocess.check_output(['xcodebuild','-version']).decode())[1].split('.'))
           V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(${{ matrix.ios }}(?:-\d+)*)$',r)] if m for d in l if d['name'].startswith('iPhone'))
           V=[v for v in V if v[0][0]!=x[0] or v[0][:2]<=x[:2]]
-          n=max(v[0] for v in V);V=[v for v in V if v[0]==n];v=([v for v in V if re.match(r'iPhone \d+$',v[1])] or V)[-1];print(v[2])
+          import sys;print([v[:2] for v in V],file=sys.stderr);V=[v for v in V if re.match(r'iPhone \d+$',v[1])] or V
+          n=max(v[0] for v in V);v=[v for v in V if v[0]==n][-1];print(v[2])
           import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
           PY
-          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || { ls "$(xcode-select -p)/Applications"; open "$(xcode-select -p)/Applications/Simulator.app" || true; }; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || true; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
       - name: Byg prøven
         run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
       - name: Prøv

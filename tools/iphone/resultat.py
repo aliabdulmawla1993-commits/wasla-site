@@ -31,3 +31,4 @@ for f in sorted(glob.glob('*.jpg')):
 # iOS 27 og hjemmeskærmen på iOS 18, 29.12
 # iOS 27, anden gang
 # iOS 27, tredje gang
+# iOS 27, fjerde gang
