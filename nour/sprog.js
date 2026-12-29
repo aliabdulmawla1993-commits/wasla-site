@@ -50,7 +50,8 @@ var X=function(d){var t=DICT.get(K(d));return t||d};
 var TPL=[
  [/^Genfortalt\. Kilde: (.+)$/,function(m){return X('Genfortalt.')+' '+X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
  [/^Kilde: (.+)$/,function(m){return X('Kilde:')+' '+(tr(m[1])||words(m[1]))}],
- [/^Se filmen: (.+)$/,function(m){return X('Se filmen:')+' '+(tr(m[1])||m[1])}],
+ [/^Se og hør: hadith (\d+)$/,function(m){return X('Se og hør')+': '+X('Hadith')+' '+m[1]}],
+ [/^Se film: (.+)$/,function(m){return X('Se film')+': '+(tr(m[1])||m[1])}],
  [/^Næste: (.+)$/,function(m){return X('Næste:')+' '+(tr(m[1])||m[1])}],
  [/^Spørgsmål (\d+) af (\d+)$/,function(m){return X('Spørgsmål')+' '+m[1]+' / '+m[2]}],
  [/^(\d+) \/ (\d+) lært$/,function(m){return m[1]+' / '+m[2]+' '+X('lært')}],

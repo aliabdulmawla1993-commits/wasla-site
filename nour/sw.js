@@ -1,6 +1,6 @@
 // Mit Nour uden internet. Siden hentes altid frisk, når der er net, og tages ellers herfra. Lyd, billeder og kode gemmes første gang, de bruges.
 // C får et nyt navn ved hver udgivelse. F beholdes, så gemte historier ikke forsvinder, når siden bliver opdateret.
-const C='nour-v35',F='nour-fast';
+const C='nour-v36',F='nour-fast';
 const GRUND=['/nour/manifest.json','/nour/icon-192.png','/cases/nour-lyd/index.json','/cases/nour-lyd/tid.json','/cases/nour-quran/index.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.all([caches.open(C),caches.open(F)]).then(async([c,f])=>{
  await c.add(new Request('/nour/',{cache:'no-cache'}));
