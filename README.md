@@ -190,9 +190,6 @@ Alle kort står i `tools/cases/kort.json`: billede, link, mærkat, titel og teks
 - `forside` er kortene på forsiden. Hold det på fem: det første er stort, og de fire andre fylder rækkerne ud. De andre cases ligger på `/cases/`.
 - Ret ikke i kortene mellem de to mærker på forsiderne eller i `cases/index.html`: de bliver skrevet over. Top, kontakt og sidefod på `/cases/` hentes fra forsiden.
 - En ny case skal stå i `kort` og i netop én gruppe.
-- `udsnit` på et kort styrer, hvad der ses, når `/cases/` beskærer billedet (`object-position`).
-- Rigtige forretninger får deres egen side på tre sprog, `/cases/<navn>/`. Tekster, billeder og kundens farver står i `tools/cases/kunder.json`, og udseendet i `cases/kunde.css` (hæv `KCSS` i `byg.py`, når den ændres). Vis kun en forretning, når ejeren har sagt ja.
-- `link` i `kunder.json` er kundens egen adresse. Er den tom, er der ingen knap til kundens side, og siden er `noindex`, så Wasla ikke ligger foran kunden selv i Google. Sæt adressen ind, når kundens eget domæne virker, kør `byg.py`, og føj de tre sider til `sitemap.xml`.
 - "Alle cases" på en demo peger på `/cases/`. Menupunktet Cases peger på forsidens `#cases`.
 
 ## Øriget og Første uge i Danmark (cases/oeriget/ og cases/foerste-uge/)
