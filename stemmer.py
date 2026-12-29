@@ -25,7 +25,7 @@ def maal(f, t):
 
 if DEL == 0: print('målestok', sorted(maal('kendt/' + f, t)[0] for t, f in json.load(open('kendt/liste.json')).items()), flush=True)
 def gem(): json.dump(ud, open(f'{UD}maal-{DEL}.json', 'w'), ensure_ascii=False, indent=0)
-RUNDER = ((1, 2), (3, 4), (5, 6), (7, 8)) if UD == 'ud/' else tuple((k, k + 1) for k in range(11, 31, 2))
+RUNDER = ((1, 2), (3, 4), (5, 6), (7, 8)) if UD == 'ud/' else tuple((k, k + 1) for k in range(41, 71, 2))
 for runde, froe in enumerate(RUNDER):  # først to forsøg til alle, så flere til dem, der driller
     for t in T:
         if time.time() - START > GR: break
@@ -33,7 +33,7 @@ for runde, froe in enumerate(RUNDER):  # først to forsøg til alle, så flere t
         s = sig(t); s = s[0].upper() + s[1:] + ('' if s[-1] in '.!?"' else '.')
         for fr in froe:
             torch.manual_seed(fr * 100 + DEL)
-            try: w = m.generate(s, language_id='da', temperature=(0.6, 0.6, 0.45, 0.7)[runde % 4], cfg_weight=(0.5, 0.5, 0.5, 0.35)[runde % 4])[0].numpy()
+            try: w = m.generate(s, language_id='da', temperature=(0.55, 0.4, 0.7, 0.5)[runde % 4], cfg_weight=(0.5, 0.6, 0.4, 0.3)[runde % 4], exaggeration=(0.5, 0.4, 0.5, 0.35)[runde % 4])[0].numpy()
             except (IndexError, RuntimeError) as e: print('sprunget over', t[:40], type(e).__name__, flush=True); continue
             if len(w) / m.sr > 2.6 + .13 * len(t): continue
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(m.sr), '-ac', '1', '-i', '-', '-b:a', '64k', '/tmp/k.mp3'], input=w.astype(np.float32).tobytes(), check=True)
