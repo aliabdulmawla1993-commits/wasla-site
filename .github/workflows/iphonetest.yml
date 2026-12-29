@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {include: [{maskine: macos-15-intel, ios: '18'}, {maskine: xcode-27, ios: '27'}]}}
+    strategy: {fail-fast: false, matrix: {include: [{maskine: xcode-27, ios: '27'}]}}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 45
     steps:
@@ -15,11 +15,13 @@ jobs:
         run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site 59a71dd465d1f0ec962fe675a47593782b3fd361 && git checkout -q FETCH_HEAD && git log -1 --oneline && python3 "$GITHUB_WORKSPACE/tools/iphone/laas.py" /tmp/gammel
       - name: Start telefonen
         run: |
-          xcodebuild -version; xcrun simctl list runtimes | grep iOS
+          xcodebuild -version; xcrun simctl list runtimes | grep iOS; ls -d /Applications/Xcode*
           python3 - <<'PY' > /tmp/udid
-          import json,subprocess
+          import json,subprocess,re
           D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
-          V=sorted((tuple(int(x) for x in r.split('iOS-')[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-${{ matrix.ios }}-' in r for d in l if d['name'].startswith('iPhone'))
+          x=tuple(int(t) for t in re.search(r'Xcode ([\d.]+)',subprocess.check_output(['xcodebuild','-version']).decode())[1].split('.'))
+          V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(${{ matrix.ios }}(?:-\d+)*)$',r)] if m for d in l if d['name'].startswith('iPhone'))
+          V=[v for v in V if v[0][0]!=x[0] or v[0][:2]<=x[:2]]
           n=max(v[0] for v in V);v=[v for v in V if v[0]==n][0];print(v[2])
           import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
           PY

@@ -29,3 +29,4 @@ for f in sorted(glob.glob('*.jpg')):
 # kørt på den endelige udgave (oven på dhikr-rejserne)
 # kørt på den endelige udgave med pakker
 # iOS 27 og hjemmeskærmen på iOS 18, 29.12
+# iOS 27, anden gang
