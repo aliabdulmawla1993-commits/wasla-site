@@ -71,13 +71,20 @@ with sync_playwright() as p:
                 g.click(f'#legD .spk[data-r="{i}"]');g.wait_for_selector('#dh .dhm .go',timeout=45000);g.click('#dh [data-m="10"]');g.click('#dh .go');g.wait_for_timeout(1500)
                 if not g.evaluate('!!window.DHR'):P(navn+f': dhikr {id}: 3D findes ikke her, tæller uden billede',True);g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(700);continue
                 g.click('#dh .hop');g.wait_for_function('DHR.n>=1',timeout=45000,polling=200);g.click('#dh .med');g.wait_for_function('DHR.n>=3',timeout=90000,polling=200);P(navn+f': dhikr {id}: tæller med stemmen',True,g.evaluate('DHR.n'));g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(900);P(navn+f': dhikr {id}: lukket',g.evaluate("!document.querySelector('#dh')"))
-            for id in ('tael','mangler','duaer'):
-                g.evaluate("location.hash='leg'");g.wait_for_timeout(300);g.click(f'.spk[data-s="{id}"]');slut=False
-                for _ in range(400):
-                    r=g.evaluate("""()=>{const m=document.querySelector('#mod .mb');if(m.querySelector('.slut'))return 1;const b=[...m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!b.matches('.x,.sfi,.lys,.hh,.ok')&&!/^(🔊|🎬)/.test(b.textContent)),n=b.filter(x=>x.matches('.nx,#kl,.stb'));const v=n[0]||b[Math.floor(Math.random()*b.length)];v&&v.click();return 0}""")
-                    if r:slut=True;break
-                    g.wait_for_timeout(130)
-                P(navn+f': spillet {id} til ende',slut,g.evaluate("document.querySelector('#mod').getAttribute('aria-label')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+            # sandet gnides væk med fingeren, og alle 13 spil spilles til ende
+            g.evaluate("location.hash='leg'");g.wait_for_timeout(500);g.click('.spk[data-s="hvilken"]');g.wait_for_selector('.sandk canvas',timeout=20000);g.wait_for_timeout(500);x=g.locator('.sandk canvas').bounding_box()
+            g.mouse.move(x['x']+12,x['y']+12);g.mouse.down()
+            for r in range(9):g.mouse.move(x['x']+(x['width']-12 if r%2==0 else 12),x['y']+10+r*(x['height']-20)/8,steps=7)
+            g.mouse.up();g.wait_for_timeout(900);P(navn+': sandet er gnedet væk',g.evaluate("document.querySelector('.sandk canvas').classList.contains('vaek')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+            for id in g.evaluate("[...document.querySelectorAll('#legS .spk,#legA .spk')].map(b=>b.dataset.s)"):
+                g.evaluate("location.hash='leg'");g.wait_for_timeout(300);g.click(f'.spk[data-s="{id}"]');g.wait_for_timeout(700);slut=False;bred=''
+                for _ in range(900):
+                    r=g.evaluate("""()=>{const m=document.querySelector('#mod .mb');if(m.querySelector('.slut'))return 'slut';if(m.querySelectorAll('.ggb[aria-pressed="true"]').length===3)return 'slut';if(document.documentElement.scrollWidth>innerWidth+2)return 'bred';
+const b=[...m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!b.matches('.x,.sfi,.lys,.hh,#lh,#nej,.op,.ok')&&!/^(🔊|🎬)/.test(b.textContent)),n=b.filter(x=>x.matches('.nx,.svi,#ja,#se,#kl,#go,#sgo,.stb,.hj'));if(!b.length)return 'venter';(n[0]||b[Math.floor(Math.random()*b.length)]).click();return 'tryk'}""")
+                    if r=='slut':slut=True;break
+                    if r=='bred':bred='for bred'
+                    g.wait_for_timeout(200 if r=='venter' else 110)
+                P(navn+f': spillet {id} til ende',slut and not bred,bred or g.evaluate("document.querySelector('#mod').getAttribute('aria-label')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
         except Exception as e:P(navn+': nyt: '+str(e)[:300],False)
         print('vågen skærm:',g.evaluate('WL'));er=[x for x in er if not any(w in x.lower() for w in ('fetch','load failed','network'))];P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
@@ -87,3 +94,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # og med én pakke pr. historie
 # og med teksten, der går videre, når stemmen hænger
 # samlet udgave 9c90c28
+# samlet udgave 61e806e med de sjovere spil
