@@ -31,6 +31,7 @@ else:
         er=[]
         def side(c):
             g=c.new_page();g0=g.goto;g.goto=lambda u:g0(u,wait_until='domcontentloaded',timeout=60000);g.on('pageerror',lambda e:er.append(str(e)[:200]));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 and 'mitnour' in r.url else None);return g
+        c=K();g=side(c);g.goto(U+'/?sprog=da');v=g.evaluate("fetch('/nour/spil.js?v=3').then(r=>r.text()).then(t=>t.includes('dhikr.js?v=2'))");P('ny udgave er live',v);print('ny udgave live',v);c.close()
         # 1 sider og sprog
         for l in ('da','en','ar','ur','fa','ku','tr'):
             c=K();g=side(c);er.clear();g.goto(f'{U}/?sprog={l}');g.wait_for_selector('#legD .spk',state='attached');g.wait_for_timeout(1200)
@@ -62,7 +63,7 @@ else:
             g.click(f'#stories .sfilm[data-i="{i}"]')
             try: g.wait_for_function('window.NF&&NF.k>=0&&!AUD.paused&&AUD.currentTime>.4',timeout=45000);o=True
             except Exception as e: o=False
-            P(f'film {i}',o,g.evaluate("[window.NF&&NF.k,AUD.paused,AUD.currentTime,AUD.src.slice(-40)]"));g.click('#film .fx');g.wait_for_timeout(400);g.evaluate("window.NF=null")
+            P(f'film {i}',o,g.evaluate("[window.NF&&NF.k,AUD.paused,AUD.currentTime,AUD.src.slice(-40)]"));g.click('#film .fx');g.wait_for_timeout(4000);g.evaluate("window.NF=null")
         P('film fejl',not er,er[:4]);print(M,'film',N,flush=True)
         # 4 Koran, bøn, quiz
         g.evaluate("location.hash='bon'");g.wait_for_timeout(800)
