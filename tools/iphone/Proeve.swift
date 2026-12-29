@@ -50,15 +50,15 @@ final class Proeve: XCTestCase {
         }
         return false
     }
-    func startFilm(_ a: XCUIApplication, _ port: Int) -> Bool {
+    func startFilm(_ a: XCUIApplication, _ port: Int, _ gange: Int = 3) -> Bool {
         let k = a.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Se filmen: Nuh'")).firstMatch
         guard k.waitForExistence(timeout: 60) else { sig("fandt ikke filmen"); billede("0-ingen-film"); trae(a); return false }
         sov(4)
-        for forsoeg in 1...3 {
+        for forsoeg in 1...gange {
             let n = log(port).count
             sig("trykker på filmen, forsøg \(forsoeg), ramme \(k.frame)"); k.tap()
             if vent(120, "stemmen fortæller", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"tid\"") && $0.contains("\"pause\":false") } }) { return true }
-            billede("0-forsoeg-\(forsoeg)"); lukTips(a)
+            billede("0-forsoeg-\(forsoeg)"); if forsoeg == gange { break }; lukTips(a)
         }
         return false
     }
@@ -84,9 +84,13 @@ final class Proeve: XCTestCase {
 
     // Læg Mit Nour på hjemmeskærmen, åbn den derfra, og prøv det samme
     func test3Hjemmeskaerm() { paaHjemmeskaermen("hjemmeskaerm", 8102, "app", "Mit Nour") }
+    // hvad er årsagen, når stemmen udebliver på hjemmeskærmen? Kun start af filmen
+    func test5Start() { paaHjemmeskaermen("start", 8102, "app", "Mit Nour", kunStart: true) }
+    func test6UdenSw() { app.terminate(); paaHjemmeskaermen("udensw", 8103, "app", "Nour B", kunStart: true) }
+    func test7UdenClaim() { app.terminate(); paaHjemmeskaermen("udenclaim", 8104, "app", "Nour C", kunStart: true) }
     // den udgave, der er live nu, til sammenligning
     func test4LiveHjemmeskaerm() { app.terminate(); paaHjemmeskaermen("livehjem", 8101, "historier", "Nour") }
-    func paaHjemmeskaermen(_ n0: String, _ port: Int, _ side: String, _ titel: String) {
+    func paaHjemmeskaermen(_ n0: String, _ port: Int, _ side: String, _ titel: String, kunStart: Bool = false) {
         navn = n0; let foer = log(port).count
         XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=1#\(side)")!)
         vent(120, "siden er åben") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } || self.safari.webViews.staticTexts["Mit Nour på hjemmeskærmen"].exists }
@@ -100,12 +104,12 @@ final class Proeve: XCTestCase {
             del = safari.buttons["Share"].firstMatch
             if !del.waitForExistence(timeout: 8) { sig("fandt ikke Del"); trae(safari, 14000); return }
         }
-        del.tap(); sov(4); billede("c-del")
+        del.tap(); sov(8); billede("c-del")
         let til = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to Home Screen'")).firstMatch
         for i in 0..<6 where !(til.exists && til.isHittable) {
             let mere = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'View More'")).firstMatch
-            if i == 1 && mere.exists && mere.isHittable { mere.tap() } else { safari.swipeUp() }
-            sov(1.5)
+            if mere.exists && mere.isHittable { mere.tap() } else { safari.swipeUp() }
+            sov(i < 2 ? 4 : 2)
         }
         guard til.exists && til.isHittable else { sig("fandt ikke Add to Home Screen"); billede("d-ingen-tilfoej"); trae(safari, 14000); return }
         til.tap(); sov(4); billede("d-tilfoej")
@@ -127,7 +131,8 @@ final class Proeve: XCTestCase {
         let h = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
         if h.waitForExistence(timeout: 20) { h.tap() } else { sig("fandt ikke menuen"); trae(app); return }
         vent(30, "historierne er fremme") { self.log(port).dropFirst(n).contains { $0.contains("rullet frem") } }
-        guard startFilm(app, port) else { return }
+        guard startFilm(app, port, kunStart ? 1 : 3) else { sov(kunStart ? 60 : 0); billede("i-uden-stemme"); return }
+        if kunStart { sov(20); billede("i-med-stemme"); app.terminate(); return }
         laas(app, port, 50)
         // luk helt, og åbn igen: er der stadig lyd? (Apples fejl i 26.0 og 26.1)
         let m = log(port).count
@@ -155,6 +160,28 @@ final class Proeve: XCTestCase {
             if let e = e { sig("fandt \(n) (\(e.identifier) / \(e.label))"); return e }
         }
         return nil
+    }
+    func testSprog() {
+        let l = ProcessInfo.processInfo.environment["SPROG"] ?? "?"
+        navn = "sprog-\(l)"
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/nour/?sprog=\(l)&ny=3#app")!)
+        sov(25); for n in ["Continue", "Close"] { let b = safari.buttons[n].firstMatch; if b.exists && b.isHittable { b.tap(); sov(2) } }
+        billede("a")
+        func navnPaa(_ id: String) -> XCUIElement? { let e = safari.buttons[id].firstMatch; return e.waitForExistence(timeout: 6) ? e : nil }
+        var del = navnPaa("ShareButton")
+        if del == nil || !del!.isHittable {
+            if let m = navnPaa("MoreMenuButton") { print("SPROG \(l) | menu: \(m.label)"); m.tap(); sov(4); billede("b"); del = navnPaa("ShareButton") }
+            else { print("SPROG \(l) | knapper: " + safari.buttons.allElementsBoundByIndex.suffix(12).map { "\($0.identifier)=\($0.label)" }.joined(separator: " ; ")) }
+        }
+        guard let d = del else { sig("fandt ikke Del"); return }
+        print("SPROG \(l) | del: \(d.label)"); d.tap(); sov(9); billede("c")
+        let c = safari.cells.matching(identifier: "actionGroupCell")
+        print("SPROG \(l) | række: " + c.allElementsBoundByIndex.map { $0.label }.joined(separator: " ; "))
+        if c.count == 4 { c.element(boundBy: 3).tap(); sov(5) }
+        billede("d"); let alle = c.allElementsBoundByIndex.map { $0.label }
+        print("SPROG \(l) | alle: " + alle.joined(separator: " ; "))
+        let nr = alle.count > 7 ? 7 : alle.count - 1
+        if nr >= 0 { c.element(boundBy: nr).tap(); sov(10); billede("e"); let j = safari.buttons["AddToHomeScreenAddButton"].firstMatch; print("SPROG \(l) | valgte: \(alle[nr]) | knap: " + (j.exists ? j.label : "findes ikke")) }
     }
     func testDansk() {
         navn = "dansk"
