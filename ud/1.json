@@ -1,0 +1,692 @@
+{
+"28": [
+3.606,
+3.524,
+"otteogtyve",
+"otteogtyve"
+],
+"Bogstavet I": [
+0.107,
+0.1,
+"bogstavet i",
+"bogstavet i"
+],
+"Gå hen til Bo. Han har fået en god idé.": [
+0.098,
+0.138,
+"gåhentil bo han har fået en god ide",
+"gå hen til bo han har fået en god ide"
+],
+"Jeg har en lås, og jeg gemmer på en skat. Hvad er jeg?": [
+0.028,
+0.049,
+"jeg har en lås og jeg gimmer på en skat hvad er jeg",
+"jeg har en lås og jeg gemmer på en skat hvad er jeg"
+],
+"Stjernen er hjemme, så nu skal vi holde fest! Vil du hjælpe mig i butikken?": [
+0.076,
+0.088,
+"stjernen er hjemme så nu skal vi holde fest vid du hjælpe mig i botikken",
+"stjernen er hjemme så nu skal vi holde fest vil du hjælpe mig i butikken"
+],
+"kage": [
+0.367,
+0.365,
+"kæge",
+"kage"
+],
+"to søm": [
+0.374,
+0.381,
+"to søm",
+"to søm"
+],
+"Karen rækker hånden frem: \"Vi ses på mandag.\"": [
+0.088,
+0.092,
+"karen rækker hånden frem vis ses på mandag",
+"karen rækker hånden frem vis ses på mandag"
+],
+"Gå hen til Frida.": [
+0.138,
+0.146,
+"gå hen til fridag",
+"gå hen til frida"
+],
+"Gå tilbage til Viggo.": [
+0.03,
+0.031,
+"gå tilbage til viggo",
+"gå tilbage til viggo"
+],
+"Find materialer på stranden.": [
+0.028,
+0.049,
+"find materialer på stranden",
+"find materialer på stranden"
+],
+"Muren skal være præcis lige så høj som bølgen.": [
+0.022,
+0.021,
+"muren skal være præcis lige så høj som bølgen",
+"muren skal være præcis lige så høj som bølgen"
+],
+"To fiskere er derude. Sejl hen og hent dem begge, og sejl i havn. Tallet viser, hvor meget brændstof et felt koster. Den korteste vej er ikke altid den billigste.": [
+0.099,
+0.102,
+"to fisker er derud sejl hen og hent dem begge og sejl i havn tallet viser hvor meget brændstoffet feltkoster den korteste vej er ikke altid den biltigste",
+"to fisker er derud sejl hen og hente dem begge og sejl i havn tallet viser hvor meget brændstoffet feltkoster den korteste vej er ikke altid den biltigste"
+],
+"Muren holdt! I klarede det sammen.": [
+0.073,
+0.058,
+"muren holdt i klared det sammen",
+"muren holdt i klared det sammen"
+],
+"Dans med! Stå stille, når musikken stopper.": [
+0.069,
+0.09,
+"dans med stod stille når musikken stopper",
+"dans med ståd stille når musikken stopper"
+],
+"Hvad begynder ordet med?": [
+0.003,
+0.003,
+"hvad begynder ordet med",
+"hvad begynder ordet med"
+],
+"Hov! Kaptajn Krabbe stak af med min hammer. Fang ham!": [
+0.088,
+0.094,
+"hov kaptajn krabe stak af med min hammer fang ham",
+"hov kaptajn krabe stak af med min hammer fang ham"
+],
+"Lygterne har brug for ildfluer. Fang dem!": [
+0.039,
+0.036,
+"lygterne har brug for ilfluer fang dem",
+"lygterne har brug for ilfluer fang dem"
+],
+"Kaptajn Krabbe tog festkagen! Løb efter ham!": [
+0.095,
+0.092,
+"kaptajn krappe tog festkagen løb efter ham",
+"kaptajn krappe tog festkagen løb efter ham"
+],
+"Pærerne har numre. Hvilket kommer nu?": [
+0.06,
+0.058,
+"pæerne har numre hvilket kommer nu",
+"pæerne har numre hvilket kommer nu"
+],
+"Der har været en tyv på øen i nat. Kan du finde sporene?": [
+0.028,
+0.021,
+"der har været en tyv på øen i nat kan du finde sporene",
+"der har været en tyv på øen i nat kan du finde sporene"
+],
+"Alle mine kager er væk! Krabbens bande har gemt dem.": [
+0.093,
+0.094,
+"alle mine kager er væk krappens bande har gemt dem",
+"alle mine kager er væk krappens bande har gemt dem"
+],
+"Du så skjulestedet! Det ligger ved brønden.": [
+0.017,
+0.019,
+"du så skjulestedet det ligger ved brønden",
+"du så skjulestedet det ligger ved brønden"
+],
+"Læs brevet. Hvad står der?": [
+0.059,
+0.061,
+"læs brevet hvad står der",
+"læs brevet hvad står der"
+],
+"Alle er klar. I morgen gælder det!": [
+0.011,
+0.008,
+"alle er klar i morgen gælder det",
+"alle er klar i morgen gælder det"
+],
+"Flyv op, og væk stjernen!": [
+0.058,
+0.06,
+"flyv op og væk stjernen",
+"flyv op og væk stjernen"
+],
+"Der er dukket tandhjul op over hele øen. Vil du samle dem?": [
+0.004,
+0.005,
+"der er dukket tandhjul op over hele øen vil du samle dem",
+"der er dukket tandhjul op over hele øen vil du samle dem"
+],
+"Find dem alle!": [
+0.029,
+0.016,
+"find dem alle",
+"find dem alle"
+],
+"Jeg har tabt mine sedler. Hjælp!": [
+0.035,
+0.034,
+"jeg har tabt mine sedler hjælp",
+"jeg har tabt mine sedler hjælp"
+],
+"Efter ham! Tryk løs!": [
+0.051,
+0.065,
+"efter ham trykløs",
+"efter ham tryk løs"
+],
+"Krabben siger, at han er hurtigst på øen. Er han det?": [
+0.071,
+0.086,
+"krappen siger at han er hurtigst på øen er han det",
+"krappen siger at han er hurtigst på øen er han det"
+],
+"Gå, når han sover. Stå stille, når han vågner!": [
+0.087,
+0.068,
+"gå når han sover står stille når han vågner",
+"gånår han sover står stille når han vågner"
+],
+"Jeg har pakker, der skal ud. Er du hurtig?": [
+0.015,
+0.021,
+"jeg har pakker der skal ud er du hurtig",
+"jeg har pakker der skal ud er du hurtig"
+],
+"Du er fantastisk! Tusind tak.": [
+0.121,
+0.104,
+"du er fantastisk tusind tak",
+"du er fantastisk tusind tak"
+],
+"Kisten har en lås. Løs den!": [
+0.049,
+0.062,
+"kisten har en lås løs den",
+"kisten har en lås løs den"
+],
+"Flot fløjet! Nu lander I.": [
+0.032,
+0.036,
+"flot fløjet nu lander i",
+"flot fløjet nu lander i"
+],
+"Brændende varmt!": [
+0.08,
+0.071,
+"brændene varmt",
+"brændene varmt"
+],
+"Kast løs!": [
+0.117,
+0.106,
+"kast løs",
+"kast løs"
+],
+"Gå over broen, og find Luna i skoven.": [
+0.053,
+0.052,
+"går over broen og find luna i skoven",
+"gå over broen og find luna i skoven"
+],
+"Pip kan flyve ind efter krystallerne, men han skal have en plan. Vil du lave den?": [
+0.04,
+0.034,
+"pip kan flyve ind efter krystallerne men han skal have en plan vil du lave den",
+"pip kan flyve ind efter krystallerne men han skal have en plan vil du lave den"
+],
+"Gå hen til Frida, og hjælp hende med urene.": [
+0.055,
+0.05,
+"gå hen til frida og hjælp hende med urene",
+"gå hen til frida og hjalp hende med urene"
+],
+"Nu kan alle læse indbydelsen. Gå hjem til landsbyen, og pynt op til festen!": [
+0.02,
+0.019,
+"nu kan alle læse indbydelsen gå hjem til landsbyen og pynt op til festen",
+"nu kan alle læse indbydelsen gå hjem til landsbyen og pynt op til festen"
+],
+"Pip vil gerne ud at flyve igen. Laver du en plan?": [
+0.029,
+0.038,
+"pip vil gerne ud at flyve igen laver du en plan",
+"pip vil gerne ud at flyve igen laver du en plan"
+],
+"Jeg lyser i mørket, men jeg er ikke varm. Jeg vokser i hulen. Hvad er jeg?": [
+0.033,
+0.031,
+"jeg lyser i mørket men jeg er ikke varm jeg vokser i hunen hvad er jeg",
+"jeg lyser i mørket men jeg er ikke varm jeg vokser i hunen hvad er jeg"
+],
+"Hvilket tal kommer nu?": [
+0.035,
+0.035,
+"hvilket tal kommer nu",
+"hvilket tal kommer nu"
+],
+"Den første sten lyser. Sig ordet langsomt.": [
+0.063,
+0.046,
+"den første stin lyser sig ordet langsomt",
+"den første stin lyser sig ordet langsomt"
+],
+"Find ordet med stort bogstav. Det står først.": [
+0.077,
+0.109,
+"fin ordet med stort bogstav det står først",
+"find oret med stort bogstav det står først"
+],
+"Stormen har knækket broen. Dine fem venner har brug for dig.": [
+0.074,
+0.076,
+"stormen har knækket broen din ffemm venner har brug for dig",
+"stormen har knækket broen din ffemm venner har brug for dig"
+],
+"De ord rimer ikke. Lyt til slutningen.": [
+0.023,
+0.047,
+"de ord rimer ikke lyt tilslutningen",
+"de ord rimer ikke lyt til slutningen"
+],
+"Ups! Pip fløj ud over kanten.": [
+0.112,
+0.129,
+"ups pipfløj ud over kanten",
+"ups pipfløj ud over kanten"
+],
+"Tårnet kan ikke blive højere.": [
+0.007,
+0.004,
+"tårnet kan ikke blive højere",
+"tårnet kan ikke blive højere"
+],
+"Gå gennem krystalporten. Den lyser i hulen.": [
+0.067,
+0.078,
+"går gennem krystalporten den lyser i hulen",
+"gå gennem krystalporten den lyser i hulen"
+],
+"Luna har et ønske til dig.": [
+0.026,
+0.018,
+"luna har et ønske til dig",
+"luna har et ønske til dig"
+],
+"Det havde jeg ikke klaret alene. Tak!": [
+0.079,
+0.104,
+"det havde jeg ikke klaret atlene tak",
+"det havde jeg ikke klaret atlene tak"
+],
+"Jeg elsker blomster. Plant fire blomster på række.": [
+0.08,
+0.091,
+"jeg elsker blomster plandt fireire blomster på række",
+"jeg elsker blomster plandt fire blomster på række"
+],
+"Plant en lille skov. Der skal være fem grantræer.": [
+0.08,
+0.092,
+"plant en lille skov der skal være ffem grantræer",
+"plant en lille skov der skal være ffem grantræer"
+],
+"Viggo bor i en hule.": [
+0.05,
+0.045,
+"viggo bor i en hule",
+"vigo bor i en hule"
+],
+"Pip er lille, men han er modig.": [
+0.057,
+0.072,
+"pip er lille men han er modige",
+"pip er lille men han er modige"
+],
+"Skal vi flyve, eller skal vi gå?": [
+0.007,
+0.014,
+"skal vi flyve eller skal vi gå",
+"skal vi flyve eller skal vi gå"
+],
+"Hvis du finder nøglen, åbner porten sig.": [
+0.001,
+0.001,
+"hvis du finder nøglen åbner porten sig",
+"hvis du finder nøglen åbner porten sig"
+],
+"Selv om det regnede, gik vi en tur.": [
+0.043,
+0.05,
+"selvom det regnede gik vi en tur",
+"selv om det regnede gik vi en tur"
+],
+"Hvis det holder op med at regne i morgen, bygger vi videre.": [
+0.012,
+0.012,
+"hvis det holder op med at regne i morgen bygger vi videre",
+"hvis det holder op med at regne i morgen bygger vi videre"
+],
+"Hej! Min hammer er blå. Den ligger ved brønden.": [
+0.071,
+0.079,
+"hei min hammer er blå den ligger ved brønden",
+"hei min hammer er blå den ligger ved brønden"
+],
+"Hvor mange boller er der tilbage?": [
+0.009,
+0.013,
+"hvor mange boller er der tilbage",
+"hvor mange boller er der tilbage"
+],
+"Hvor mange krystaller havde Viggo før?": [
+0.078,
+0.08,
+"hvor mange krystaller havde vigo før",
+"hvor mange krystaller havde vigo før"
+],
+"Nu bygger I et fyrtårn sammen. Hver opgave, du løser, giver en ny sten.": [
+0.017,
+0.013,
+"nu bygger i et fyrtårn sammen hver opgave du løser giver en ny sten",
+"nu bygger i et fyrtårn sammen hver opgave du løser giver en ny sten"
+],
+"Fyrtårnet er færdigt! Det lyser for jer begge to.": [
+0.089,
+0.094,
+"fyrtårnet er færdigt det lyser for jeg begge too",
+"fyrtårnet er færdigt det lyser for jeg begge too"
+],
+"Hvad vil du give Nora?": [
+0.032,
+0.027,
+"hvad vil du give nora",
+"hvad vil du give nora"
+],
+"Send en gave": [
+0.06,
+0.028,
+"send en gave",
+"send en gave"
+],
+"Broen er færdig! Nu kan du besøge Freja.": [
+0.044,
+0.065,
+"broen er færdig nu kan du besøge freja",
+"broen er færdig nu kan du besøge freja"
+],
+"Freja har sendt dig en gave!": [
+0.078,
+0.07,
+"freja har sendt dig en gave",
+"freja har sendt dig en gave"
+],
+"Hvad vil du give Alma?": [
+0.033,
+0.347,
+"hvad vil du give adema",
+"hvad vil du give alma"
+],
+"Sådan!": [
+1.06,
+0.266,
+"sådan",
+"sådan"
+],
+"Du fik: Blå kappe!": [
+0.046,
+0.066,
+"du fik blå kapfe",
+"du fik blå kappe"
+],
+"Du fik: Hjertespor!": [
+0.017,
+0.013,
+"du fik hjertespor",
+"du fik hjertespor"
+],
+"Du tjente ikke noget denne gang.": [
+0.004,
+0.003,
+"du tjente ikke noget denne gang",
+"du tjente ikke noget denne gang"
+],
+"Tryk på felterne, og lav din egen musik.": [
+0.044,
+0.05,
+"tryk på felterne og lav din egen musik",
+"tryk på felterne og lav din egen musik"
+],
+"Tyven havde ikke lyserød trøje.": [
+0.048,
+0.046,
+"tyven havde ikke lyserød tøje",
+"tyven havde ikke lyserød tøje"
+],
+"Tyven havde ikke blå trøje.": [
+0.026,
+0.031,
+"tyven havde ikke blå trøje",
+"tyven havde ikke blå trøje"
+],
+"Tyven havde ikke kort hår.": [
+0.076,
+0.048,
+"tyven havde ikke kort hår",
+"tiven havde ikke kort hår"
+],
+"Tyven havde kasket.": [
+0.095,
+0.079,
+"tyven havde kasket",
+"tyven havde kasket"
+],
+"Tyven havde en rygsæk.": [
+0.04,
+0.041,
+"tyven havde en rygsæk",
+"tyven havde en rygsæk"
+],
+"Tyven havde en guitar.": [
+0.064,
+0.048,
+"tyven havde en guitar",
+"tyven havde en guitar"
+],
+"Tyvens hår var ikke brunt.": [
+0.106,
+0.146,
+"tivens hår var ikke brunt",
+"tyvens hår var ikke brunt"
+],
+"Rigtigt! Ida tog kompasset.": [
+0.034,
+0.034,
+"rigtigt ida tog kompasset",
+"rigtigt ida tog kompasset"
+],
+"Rigtigt! Sofus tog kompasset.": [
+0.071,
+0.081,
+"rigtigt sofus tog kompasset",
+"rigtigt sofhus tog kompasset"
+],
+"Klokken er otte.": [
+0.352,
+0.375,
+"klokken er otte",
+"klokken er otte"
+],
+"Klokken er halv otte.": [
+0.489,
+0.521,
+"klokken er halv otte",
+"klokken er halv otte"
+],
+"Klokken er halv tolv.": [
+0.51,
+0.577,
+"klokken er halv tolv",
+"klokken er halv tolv"
+],
+"Klokken er kvart over seks.": [
+0.579,
+0.561,
+"klokken er kvart over seks",
+"klokken er kvart over seks"
+],
+"Klokken er kvart over ti.": [
+0.345,
+0.334,
+"klokken er kvart over ti",
+"klokken er kvart over ti"
+],
+"Klokken er kvart i fire.": [
+0.357,
+0.381,
+"klokken er kvart i fire",
+"klokken er kvart i fire"
+],
+"Klokken er kvart i ni.": [
+0.235,
+0.224,
+"klokken er kvart i ni",
+"klokken er kvart i ni"
+],
+"Du samlede billedet: Palmeøen.": [
+0.046,
+0.048,
+"du samlede billedet palmeøen",
+"du samlede billedet palmeøen"
+],
+"Du samlede billedet: ko.": [
+0.073,
+0.075,
+"du samlede billedet k",
+"du samlede billedet k"
+],
+"Du samlede billedet: krokodille.": [
+0.064,
+0.078,
+"du samlede billedet krokodille",
+"du samlede billedet krokodille"
+],
+"Du samlede billedet: snegl.": [
+0.047,
+0.038,
+"du samlede billedet snejl",
+"du samlede billedet snejl"
+],
+"Du samlede 20 brikker.": [
+0.77,
+0.759,
+"du samlede tyve brikker",
+"du samlede tyve brikker"
+],
+"Du vandt 2 stjerner og 4 klodser i spillene.": [
+0.02,
+0.021,
+"du vandt to stjerner og fire klodser i spillene",
+"du vandt to stjerner og fire klodser i spillene"
+],
+"Du vandt 6 stjerner og 12 klodser i spillene.": [
+0.094,
+0.097,
+"du vandt seks stjerner og tolv klodser i spillene",
+"du vandt seks stjerner og tolv klodser i spillene"
+],
+"Du fandt alle par på 6 forsøg.": [
+0.067,
+0.064,
+"du fandt alle par på sek forsøg",
+"du fandt alle par på sek forsøg"
+],
+"Du fandt alle par på 10 forsøg.": [
+0.078,
+0.075,
+"du fandt alle par på ti forsøg",
+"du fandt alle par på ti forsøg"
+],
+"Du fandt alle par på 16 forsøg.": [
+0.597,
+0.593,
+"du fandt alle par på seksten forsøg",
+"du fandt alle par på seksten forsøg"
+],
+"Du fandt alle par på 20 forsøg.": [
+0.517,
+0.477,
+"du fandt alle par på tyve forsøg",
+"du fandt alle par på tyve forsøg"
+],
+"Du fandt alle par på 24 forsøg.": [
+1.655,
+1.699,
+"du fandt alle par på fireogtyve forsøg",
+"du fandt alle par på fireogtyve forsøg"
+],
+"I mangler 4 sten.": [
+0.069,
+0.071,
+"i mangler fire sten",
+"i mangler fire sten"
+],
+"I mangler 9 sten.": [
+0.167,
+0.136,
+"i mangler ni sten",
+"i mangler ni sten"
+],
+"I mangler 15 sten.": [
+0.583,
+0.622,
+"i mangler femten sten",
+"i mangler femten sten"
+],
+"I mangler 22 sten.": [
+1.737,
+1.866,
+"i mangler toogtyve sten",
+"i mangler toogtyve sten"
+],
+"Hullet er 8 felter langt.": [
+0.054,
+0.055,
+"hullet er otte felter langt",
+"hullet er otte felter langt"
+],
+"Hullet er 17 felter langt.": [
+0.338,
+0.419,
+"hullet er sytten felter langt",
+"hullet er sytten felter langt"
+],
+"Hullet er 25 felter langt.": [
+1.496,
+1.638,
+"hullet er femogtyve felter langt",
+"hullet er femogtyve felter langt"
+],
+"Hullet er 31 felter langt.": [
+1.967,
+2.104,
+"hullet er enogtredive felter langt",
+"hullet er enogtredive felter langt"
+],
+"Hullet er 40 felter langt.": [
+0.982,
+0.984,
+"hullet er fyrre felter langt",
+"hullet er fyrre felter langt"
+],
+"Hullet er 47 felter langt.": [
+2.752,
+2.975,
+"pullet er syvogfyrre felter langt",
+"hullet er syvogfyrre felter langt"
+]
+}
