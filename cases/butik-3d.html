@@ -34,15 +34,16 @@ a{color:inherit}
 .drawer{visibility:hidden;transition:transform .35s ease,visibility 0s .35s}.drawer.open{visibility:visible;transition:transform .35s ease}
 .ant{display:flex;align-items:center;gap:2px}.ant i{font-style:normal;font-weight:800;min-width:20px;text-align:center;color:#2a241e}.line .ant button{width:36px;height:36px;border-radius:50%;padding:0;background:rgba(0,0,0,.05)}
 .out .pil{display:none}@media(max-width:640px){.nav .out .ud{display:none}.nav .out .pil{display:inline}.nav .out{min-width:40px;justify-content:center}}.nav button .lg{margin-left:-2px}
-.nav button{white-space:nowrap}@media(max-width:480px){.nav .lg{display:none}.nav{gap:4px}.nav button{font-size:12px;padding:0 9px}.logo{font-size:17px}}
+.nav button{white-space:nowrap}@media(max-width:480px){.nav .lg{display:none}.nav{gap:4px}.nav button{font-size:12px;padding:0 9px}.logo{font-size:17px}}@media(max-width:374px){.top{padding-left:10px;padding-right:10px;gap:6px}.nav{gap:3px}.nav a,.nav button{padding:0 7px;font-size:11.5px;gap:4px}.nav .out{min-width:36px}.logo{font-size:15px}.nav .bag b{min-width:20px;height:20px}}
 .help{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:opacity .4s}
 .help kbd{font:700 11px/1 'Archivo';padding:3px 5px;border-radius:4px;background:rgba(255,255,255,.16)}
+@media (max-width:760px) and (pointer:fine){.help{white-space:normal;width:max-content;max-width:calc(100vw - 28px);text-align:center;border-radius:20px;bottom:calc(80px + env(safe-area-inset-bottom))}}
 body.moved .help{opacity:0;pointer-events:none}
 .tip{position:fixed;z-index:6;pointer-events:none;padding:7px 11px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;transform:translate(14px,14px);display:none}
 .tip span{font-weight:500;color:var(--mute);margin-left:6px}
 .joy{position:fixed;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:6;width:112px;height:112px;border-radius:50%;display:none;touch-action:none}
 .joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(251,246,238,.9);box-shadow:0 4px 18px rgba(0,0,0,.35)}
-@media (pointer:coarse){.joy{display:block}.help{left:auto;right:16px;transform:none;white-space:normal;max-width:210px;text-align:right}}
+@media (pointer:coarse){.joy{display:block}.help{left:auto;right:16px;transform:none;white-space:normal;max-width:min(210px,calc(100vw - 162px));text-align:right}}
 .card{position:fixed;z-index:8;right:clamp(14px,3vw,30px);top:50%;width:min(340px,calc(100% - 28px));transform:translate(0,-50%);border-radius:20px;padding:20px;background:var(--paper);color:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.45);display:none}
 .card.on{display:block}
 .card .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;color:#6b5f52}
@@ -98,6 +99,7 @@ body.carding .badge,body.viewing .badge,body.viewing .joy,body.viewing .help,bod
 @media(max-width:640px){body.carding .joy{display:none}}
 .load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--dark);transition:opacity .3s}
 .strm{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:4;padding:7px 14px;border-radius:999px;background:rgba(22,19,15,.72);color:#fbf6ee;font-size:12.5px;font-weight:600;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}.strm.on{opacity:1;visibility:visible;transition-delay:0s;transform:translate(-50%,0)}body.viewing .strm,body.carding .strm{opacity:0}
+@media (pointer:coarse){.strm{bottom:calc(150px + env(safe-area-inset-bottom))}.bfl input{font-size:16px}}
 .load.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
 .load div{width:min(320px,80vw);text-align:center}
 .load b{display:block;font:900 30px/1 'Archivo';letter-spacing:-.03em;margin-bottom:16px}
@@ -209,7 +211,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import * as BAGT from '/cases/bolig-3d-model.js?v=1';
+import * as BAGT from '/cases/bolig-3d-model.js?v=2';
 
 const $=id=>document.getElementById(id);
 const M='../media/butik/';
@@ -247,7 +249,7 @@ const P=[
 ];
 const CRED=[['Rock Jacket','Teliri','25711a832a344c2dbe0b592c9d98707b'],['Jacket (Final)','CMenaTabuada','73237e73f8c34eaab22194b4c594df34'],['Jacket','nancythompson','2c940d298d7e417fabbb0bea3324f7b7'],['Cloth Jacket','ravenkumquat','f880b45cde9f41cf9b4afbfe25ce9887'],['Coat','Lovric','6f1504578f9343d088643cdbce38903e'],['Corduroy Jacket','AutumnTullis','dfdeb2523f9548efa39981aec119233d'],['Leather Jacket','KendellRummage','2173363329634b739acc74150889dc16'],['Denim Jacket','k_Helferty99','1f11ec52bd8c4421abc18f45197c198e'],['Hoodie','virtualpandora','97611a53e3b846f69e0655b210f72b2f'],['Fleece Jacket','jonathanmillhauser','26e7c5710ca5471d9f5f977dd1499ea0'],['Cheap Shearling Jacket','nebulousflynn','7a83e42df056449cae4465039a73a691'],['Jeans Jacket','Sircher','4348be24475c45dd9a5bdf6e62ba7ebc'],['Checkered Jacket','artyomtarakanov','796531a764284083803f6f8d6030d249'],['Leather shoes','tranhongdiep','8dccfbfa736a4368932b856d45f40f69'],['Military Shoes Scan','petar.gachev','bf94969c3cbd4a828c06771ca523dcea'],['Photocatch Shoe','mosheca','6c79df0acb6d44c8b7616ce9e048ea75'],['Shoes','Cyril43','08158fa3333a4b288bd2746a6ba6f9e5'],['sneakers','abazibiz','689c29ec3a8a4f44b32f616bcb97cfaa'],['Leather Bag','maestronoov','c1969377971847a5aa98aab13613d424'],['Canvas Bag','RatATatKat','3316c1f3fc4e4f95adf05b1ee5478813'],['Baseball Cap','vanart','1c1d34d73fd94e6b9e8f82b1eb7194a0'],['Beanie Hat','shedmon','25cb3b0549d049dfb4f180c81e43be90'],['Hanger','CakeTheSnake','71b4be37340f411ba1b59b011f029e70']];
 $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]}${/^(25711a|4348be|689c29|6c79df|796531|7a83e4|73237e)/.test(c[2])?' (mærker fjernet)':''} · <a href="https://sketchfab.com/3d-models/${c[2]}" target="_blank" rel="noopener">Sketchfab</a> · CC BY 4.0</div>`).join('')+
- '<div>„Materials Variants Shoe“ · Khronos Group · CC BY 4.0</div><div>Møbler, planter, lamper, gulv, vægge og lys: Poly Haven · CC0</div>';
+ '<div>„Materials Variants Shoe“ · Khronos Group · CC BY 4.0</div><div>Møbler, planter, lamper og studielys: Poly Haven · CC0</div>';
 
 /* ---------- renderer ---------- */
 let R;
@@ -264,7 +266,6 @@ mgr.onProgress=(u,a,b)=>{$('bar').style.setProperty('--p',Math.round(a/b*100)+'%
 const gl=new GLTFLoader(mgr).setMeshoptDecoder(MeshoptDecoder);
 const tl=new THREE.TextureLoader(mgr);
 function tex(name,rep,srgb){const t=tl.load(M+name);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;}
-function pbr(base,rep,extra){return new THREE.MeshStandardMaterial(Object.assign({map:tex(base+'_diff.webp',rep,true),normalMap:tex(base+'_nor.webp',rep),roughnessMap:tex(base+'_rough.webp',rep)},extra||{}));}
 const envReady=new Promise(res=>new RGBELoader(mgr).load(M+'studio.hdr',h=>{h.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(h).texture;h.dispose();pm.dispose();res();},undefined,()=>res()));
 
 /* ---------- rummet ---------- */
@@ -295,9 +296,9 @@ function label(lines,w,h){const c=document.createElement('canvas');c.height=192;
 /* lysskiltet på bagvæggen. Samme funktion bruges, når man skriver sit eget navn */
 const SIGN=(()=>{const g=new THREE.Group(),mk=(w,h,add)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));g.add(m);return m;};const sk=mk(4.2,1.32,true),bo=mk(3.2,.5);sk.position.z=-.022;sk.renderOrder=1;bo.renderOrder=2;g.position.set(0,2.75,BACK+.045);scene.add(g);
  const set=(m,c)=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;m.material.map&&m.material.map.dispose();m.material.map=t;m.material.needsUpdate=true;};
- g.tegn=t=>{const c=document.createElement('canvas');c.width=1400;c.height=220;const x=c.getContext('2d');let fs=170;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';while(x.measureText(t).width>1340&&fs>40){fs-=10;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';}x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#ffb08a';x.strokeText(t,700,118);x.fillStyle='#fff4e6';x.fillText(t,700,118);set(bo,c);
+ g.tegn=t=>{const c=document.createElement('canvas');c.width=1400;c.height=220;const x=c.getContext('2d');let fs=170;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';while(x.measureText(t).width>1340&&fs>40){fs-=10;x.font='900 '+fs+'px Archivo, "Arial Black", sans-serif';}x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=6;x.strokeStyle='#6b3a28';x.strokeText(t,700,118);x.fillStyle='#231813';x.fillText(t,700,118);set(bo,c);
   /* skæret: bogstaverne gjort små og store igen giver en blød kant i alle browsere */
-  const a=document.createElement('canvas');a.width=92;a.height=29;const y=a.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,92,29);y.globalAlpha=.9;y.drawImage(c,11,9,70,11);const b=document.createElement('canvas');b.width=368;b.height=116;const z=b.getContext('2d');z.imageSmoothingQuality='high';z.fillStyle='#000';z.fillRect(0,0,368,116);z.globalCompositeOperation='lighter';for(const[dx,dy,o]of[[0,0,.30],[8,0,.16],[-8,0,.16],[0,7,.16],[0,-7,.16],[14,9,.09],[-14,-9,.09],[14,-9,.09],[-14,9,.09]]){z.globalAlpha=o;z.drawImage(a,dx,dy,368,116);}z.globalCompositeOperation='multiply';z.globalAlpha=1;z.fillStyle='#ff6a3c';z.fillRect(0,0,368,116);set(sk,b);};
+  const a=document.createElement('canvas');a.width=92;a.height=29;const y=a.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,92,29);y.globalAlpha=.9;const hv=document.createElement('canvas');hv.width=1400;hv.height=220;const q=hv.getContext('2d');q.drawImage(c,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,1400,220);y.drawImage(hv,11,9,70,11);const b=document.createElement('canvas');b.width=368;b.height=116;const z=b.getContext('2d');z.imageSmoothingQuality='high';z.fillStyle='#000';z.fillRect(0,0,368,116);z.globalCompositeOperation='lighter';for(const[dx,dy,o]of[[0,0,.26],[7,0,.14],[-7,0,.14],[0,6,.14],[0,-6,.14],[13,8,.07],[-13,-8,.07],[13,-8,.07],[-13,8,.07]]){z.globalAlpha=o;z.drawImage(a,dx,dy,368,116);}z.globalCompositeOperation='multiply';z.globalAlpha=1;z.fillStyle='#ff8a4c';z.fillRect(0,0,368,116);set(sk,b);};
  g.tegn('KÆLDEREN');return g;})();
 // stativ
 const chrome=new THREE.MeshStandardMaterial({color:0xdedad4,metalness:1,roughness:.18});
@@ -315,7 +316,7 @@ function block(cx,cz,sx,sz){OB.push([cx-sx/2,cx+sx/2,cz-sz/2,cz+sz/2]);}
 block(RACK.x,RACK.z,RACK.l+.1,.7);
 
 /* ---------- lys ---------- */
-scene.add(new THREE.HemisphereLight(0xfff4e6,0x3a3128,.35));
+scene.add(new THREE.HemisphereLight(0xfff4e6,0x6e6152,.62));
 const canM=new THREE.MeshStandardMaterial({color:0x151412,metalness:.5,roughness:.4});
 function spot(x,y,z,tx,ty,tz,int=60,ang=.55,sh=false){const s=new THREE.SpotLight(0xfff0dc,int,0,ang,.6,2);s.position.set(x,y,z);s.target.position.set(tx,ty,tz);scene.add(s,s.target);
   if(sh){s.castShadow=true;s.shadow.mapSize.set(coarse?512:1024,coarse?512:1024);s.shadow.bias=-.0004;s.shadow.normalBias=.02;}
@@ -328,7 +329,7 @@ for(const x of[-4.5,-2.7,-.9,.9,2.7,4.5])spot(x*.92,H-.12,-2.6,x,1.6,BACK,55,.42
 for(const z of[-2.6,-.85,.9,2.6])spot(-4.3,H-.12,z,LEFT,1.6,z,55,.42,z===.9);
 for(const z of[-1.7,.3])spot(4.3,H-.12,z,RIGHT,1,z,60,.55,z===-1.7);
 spot(4.3,H-.12,2.35,RIGHT,1.15,2.55,42,.62);
-spot(-1.8,H-.12,1.9,RACK.x,1.2,RACK.z,70,.6,true);
+spot(-1.8,H-.12,1.9,RACK.x,1.2,RACK.z,70,.6,true);spot(-1.9,H-.12,-1.35,RACK.x,1.3,RACK.z,30,.72); /* det sidste giver lys på ryggen af jakkerne */
 spot(1.9,H-.12,1.8,1.9,.8,.6,40,.6);
 
 /* ---------- lyskegler og støv i luften ---------- */
@@ -645,10 +646,10 @@ window.BUTIK={gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++
  $('bagbtn').onclick=()=>{openD(true,false);showPart('bag')};$('infob').onclick=()=>{openD(true,true);showPart('info')};
  $('brandb').onclick=()=>{openD(true,true);showPart('brand');$('dt').textContent='Jeres varer';if(window.wTrack)wTrack('butik3d_brand',{})};
  const redraw=()=>{R.shadowMap.needsUpdate=true};
- $('bname').addEventListener('input',e=>{SIGN.tegn((e.target.value.trim()||'KÆLDEREN').toUpperCase());RUM.length&&!window.BUTIK_ALL||sondeSnart();document.querySelector('.logo').textContent=e.target.value.trim()||'Kælderen';});
+ $('bname').addEventListener('input',e=>{SIGN.tegn((e.target.value.trim()||'KÆLDEREN').toUpperCase());if(window.BUTIK_ALL)sondeSnart();document.querySelector('.logo').textContent=e.target.value.trim()||'Kælderen';});
  const posters=[];
  $('bimg').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,4);posters.forEach(m=>{scene.remove(m);m.material.map&&m.material.map.dispose()});posters.length=0;
-   const xs=[-4.5,-1.5,1.5,4.5];fs.forEach((f,i)=>{const u=URL.createObjectURL(f);new THREE.TextureLoader().load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;const a=t.image.width/t.image.height;let w=1.1,h=w/a;if(h>1.5){h=1.5;w=h*a;}
+   const xs=[4.5,1.5,-1.5,-4.5]; /* 1, 2, 3, 4 fra venstre, når man vender sig mod vinduerne */fs.forEach((f,i)=>{const u=URL.createObjectURL(f);new THREE.TextureLoader().load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;const a=t.image.width/t.image.height;let w=1.1,h=w/a;if(h>1.5){h=1.5;w=h*a;}
      const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(xs[i],.35+(H-.95)/2+.1,D/2-.07);m.rotation.y=Math.PI;scene.add(m);posters.push(m);
      const fr=new THREE.Mesh(new THREE.PlaneGeometry(w+.08,h+.08),new THREE.MeshBasicMaterial({color:0xf7f3ec}));fr.position.set(0,0,-.005);m.add(fr);redraw();URL.revokeObjectURL(u);});});
    if(fs.length)toast(fs.length+(fs.length>1?' billeder hænger':' billede hænger')+' i vinduerne – vend dig om');});

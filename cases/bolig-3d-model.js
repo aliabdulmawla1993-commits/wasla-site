@@ -12,7 +12,7 @@ let nytCb=()=>{};export const vedNyt=f=>{nytCb=f;};const nyt=()=>nytCb();
 const MT={puds:['puds',.93,0,.35,.35],sildeben:['sildeben',.40,0,.35,1],'sildeben-moerk':['sildeben-moerk',.36,0,.35,1],travertin:['travertin',.34,0,.4,1],terrazzo:['terrazzo',.26,0,0,1],fliser:['fliser',.16,0,.6,1],groensten:['groensten',.14,0,0,1],marmor:['marmor',.13,0,0,1],eg:['eg',.52,0,0,.7],valnoed:['valnoed',.44,0,0,.8],deck:['deck',.6,0,.7,.5],linned:['linned',.96,0,.55,.25],boucle:['boucle',1,0,1.1,.2],taeppe:['taeppe',1,0,.9,.15],gardin:['linned',1,0,.3,.1],farve:[0,.55,0,0,.6],blank:[0,.12,0,0,1],metal:[0,.34,1,0,1],spejl:[0,.03,1,0,1],skaerm:[0,1,0,0,.1],blade:[0,.55,0,0,.5],kunst:['kunst',.8,0,0,.3],frost:[0,.6,0,0,.3],poolflise:['fliser',.25,0,.4,.4,0x57c3c4]};
 const HOV='varying vec3 vWp;varying vec3 vTone;varying vec3 vLys;varying vec2 vKuv;';
 export function bagt(g,kort,sk){
- const d=MT[g.mat]||MT.farve,o={roughness:d[1],metalness:d[2],side:g.ts?T.DoubleSide:T.FrontSide,dithering:true};
+ const d=MT[g.mat]||MT.farve,o={roughness:d[1],metalness:d[2],side:g.ts||g.mat==='spejl'?T.DoubleSide:T.FrontSide,dithering:true};
  if(d[0]){o.map=tex(d[0],true,g.mat!=='kunst');if(d[3]){o.normalMap=tex(d[0]+'-n',false);o.normalScale=new T.Vector2(d[3],d[3]);}}
  if(d[5])o.color=new T.Color(d[5]);const m=new T.MeshStandardMaterial(o);m.envMapIntensity=d[4];
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uSkK:{value:new T.Vector3(...sk.skK)},uSkP:{value:new T.Vector3(...sk.skP)},uTm:{value:g.tm||1},uKort:{value:kort&&kort.k},uTon:{value:kort&&kort.t}});

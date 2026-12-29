@@ -1,8 +1,8 @@
 /* Vesterlys: tårnet, etagerne og boligerne som én sammenhængende visning.
    Tre trin: tårn (drej hele huset) -> etage (løft det øverste af) -> rum (gå rundt i øjenhøjde).
    Tekster og boliger: bolig-3d-ord.js · lys og modeller: bolig-3d-model.js · himmel, hav og tårn: bolig-3d-verden.js · sådan bygges modellen: tools/taarn */
-import {T,U,start,hent} from './bolig-3d-model.js?v=1';
-import {verden,taarn,lod,stemning,kant,etageY,YP,N,Y1,FH} from './bolig-3d-verden.js?v=1';
+import {T,U,start,hent} from './bolig-3d-model.js?v=2';
+import {verden,taarn,lod,stemning,kant,etageY,YP,N,Y1,FH} from './bolig-3d-verden.js?v=2';
 import {X,BOLIGER,TYP} from './bolig-3d-ord.js?v=1';
 const $=i=>document.getElementById(i),PI=Math.PI,G=PI/180,kl=(v,a,b)=>Math.min(b,Math.max(a,v)),mi=(a,b,t)=>a+(b-a)*t,bloed=u=>{u=kl(u,0,1);return u*u*u*(u*(u*6-15)+10);},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),vend=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sm=(a,b,v)=>{v=kl((v-a)/(b-a),0,1);return v*v*(3-2*v);};
 const ROLIG=matchMedia('(prefers-reduced-motion: reduce)').matches,FIN=matchMedia('(hover:hover) and (pointer:fine)').matches;
