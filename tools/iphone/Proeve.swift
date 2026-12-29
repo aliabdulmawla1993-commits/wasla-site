@@ -141,7 +141,6 @@ final class Billeder: XCTestCase {
             let k = safari.webViews.buttons["Start prøven"].firstMatch
             guard k.waitForExistence(timeout: 60) else { print("TRIN \(b): ingen knap"); billede("\(b)-0"); continue }
             Thread.sleep(forTimeInterval: 5)
-            for n in ["Close", "Dismiss"] { let t = safari.buttons[n].firstMatch; if t.exists && t.identifier != "StopButton" && t.isHittable { t.tap(); Thread.sleep(forTimeInterval: 1) } }
             k.tap(); Thread.sleep(forTimeInterval: 8); billede("\(b)-1")
             XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); Thread.sleep(forTimeInterval: 8)
             XCUIDevice.shared.press(.home); Thread.sleep(forTimeInterval: 7); billede("\(b)-2")

@@ -2,7 +2,7 @@ name: iPhonetest
 on:
   push:
     branches: ['claude/nour-skaerm']
-    paths: ['tools/iphone/**']
+    paths: ['tools/iphone/resultat.py']
 permissions: {contents: read}
 jobs:
   iphone:
