@@ -91,6 +91,11 @@ for g in range(3):
 print('lys færdigt',round(time.time()-t0),'s',flush=True)
 LW=np.array([.2126,.7152,.0722]); VN=np.array(M.VARM); VN=VN/(VN@LW)
 gr=[Q[0]@LW,Q[1]@LW,(Q[2]/VN)@LW]; SK=[float(max(.05,np.percentile(x[ok],99.8))) for x in gr]; SK[2]=min(SK[2],4.0); print('skala',[round(x,2) for x in SK])
+if os.environ.get('TOMT'):     # samme skala som det fyldte rum, halv størrelse
+    SK=json.load(open(f'ud/{navn}.json'))['skK']
+    for i,x in enumerate(gr):
+        y=cv2.resize(np.sqrt(np.clip(x/SK[i],0,1)).astype(np.float32),(AW//2,AH//2),interpolation=cv2.INTER_AREA); cv2.imwrite(f'ud/{navn}0-l{i}.webp',np.clip(y*255+np.random.default_rng(i).uniform(-.35,.35,y.shape)+.5,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,92])
+    print('tomt rum, i alt',round(time.time()-t0),'s'); raise SystemExit
 for i,x in enumerate(gr):
     y=np.sqrt(np.clip(x/SK[i],0,1)); y=np.clip(y*255+np.random.default_rng(i).uniform(-.35,.35,y.shape)+.5,0,255).astype(np.uint8); cv2.imwrite(f'ud/{navn}-l{i}.webp',y,[cv2.IMWRITE_WEBP_QUALITY,94])
 tot=Q[0]*.4+Q[1]+Q[2]/VN; g_=(gr[0]*.4+gr[1]+gr[2])[...,None]; tn=np.clip((tot+.004)/(g_+.004),0,2)/2; cv2.imwrite(f'ud/{navn}-t.webp',(cv2.resize(tn,(AW//4,AH//4),interpolation=cv2.INTER_AREA)[...,::-1]*255+.5).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,88])

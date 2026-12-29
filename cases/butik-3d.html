@@ -276,7 +276,7 @@ function box(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
 const floor=plane(W,D,new THREE.MeshStandardMaterial({color:0xa9a49c,roughness:.7}),[0,0,0],[-Math.PI/2,0,0]);
 /* rummet: vægge, gulv, tæpper og lamper. Lyset er regnet ud på forhånd (se tools/butik), så telefonen ikke skal */
 const RUM=[],INV=[];let rumRT=null,SONDE=null;const inventar=o=>o.traverse(m=>{if(m.isMesh)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(!INV.includes(x)){INV.push(x);x.envMapIntensity=.95;if(rumRT)x.envMap=rumRT.texture;}});});
-async function rum(){BAGT.start(R);const U=BAGT.U;U.uSky.value.setRGB(.20,.34,.72);U.uSun.value.setRGB(1.06,.95,.80);U.uLamp.value.setRGB(7.6,6.35,5.0);U.uTaend.value=1;U.uMid.value=.5;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,D/2);U.uPP.value.set(0,1.5,.4);
+async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.relief=.9;BAGT.VALG.tomt=true;const U=BAGT.U;U.uSky.value.setRGB(.36,.55,1.0);U.uSun.value.setRGB(2.05,1.86,1.59);U.uLamp.value.setRGB(12.2,10.3,8.2);U.uVarer.value=0;U.uTaend.value=1;U.uMid.value=.5;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,D/2);U.uPP.value.set(0,1.5,.4);
  const {g}=await BAGT.hent('../butik/rum'),egne={mursten:[.86,.9,.35],beton:[.30,.35,1]};
  g.traverse(o=>{if(!o.isMesh)return;const m=o.material,e=egne[o.name];if(e){m.map=tex('t/'+o.name+'.webp',[1,1],true);m.normalMap=tex('t/'+o.name+'-n.webp',[1,1]);m.normalScale.set(e[1],e[1]);m.roughness=e[0];m.envMapIntensity=e[2];}if(m.isMeshStandardMaterial)RUM.push(m);o.matrixAutoUpdate=false;});
  scene.add(g);floor.visible=false;
@@ -284,6 +284,8 @@ async function rum(){BAGT.start(R);const U=BAGT.U;U.uSky.value.setRGB(.20,.34,.7
  const gt=tex('t/gade.webp',[2.6,1],true);gt.wrapS=THREE.MirroredRepeatWrapping;gt.wrapT=THREE.ClampToEdgeWrapping;gt.repeat.y=4.504;gt.offset.y=-3.378;plane(48,24,new THREE.MeshBasicMaterial({map:gt,toneMapped:false,fog:false}),[0,-6.325,10],[0,Math.PI,0],false); /* går langt ned, så man også ser vejen, når man står helt henne ved ruden */
  const gm=BAGT.glas(.03,.75);RUM.push(gm);const gp=plane(W-.1,H-.95,gm,[0,.35+(H-.95)/2,D/2-.03],[0,Math.PI,0],false);gp.renderOrder=5;
  await Promise.race([Promise.all([...new Set(RUM.flatMap(m=>[m.map,m.normalMap]).filter(Boolean))].map(t=>new Promise(k=>{const go=()=>t.image&&t.image.width?k():setTimeout(go,30);go();}))),new Promise(k=>setTimeout(k,4000))]);}
+/* skyggerne af varer og møbler falder på plads, når alt er hængt op. Ellers ville man se skygger af tøj, der ikke er kommet endnu */
+let alt=false;function skyggeTrin(dt){const v=BAGT.U.uVarer,m=.8;if(!alt||v.value>=m)return;v.value=still?m:Math.min(m,v.value+dt/1.6);}
 /* spejlinger i gulv og ruder: rummet fotograferes i seks retninger */
 function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=new THREE.PMREMGenerator(R);k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);pm.dispose();rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
 /* kan rummet ikke hentes, bygges et enkelt rum, så butikken stadig kan bruges */
@@ -375,7 +377,7 @@ async function reveal(...ws){for(const w of ws)w.visible=false;
     let n=0;for(const t of ts){R.initTexture(t);if(++n%2===0)await raf();}
     w.visible=true;await raf();}
   shadowSoon();}
-let soT=0;const sondeSnart=()=>{clearTimeout(soT);soT=setTimeout(()=>{if(!viewing)sonde();},600);};
+let soT=0;const sondeSnart=(ms=600)=>{clearTimeout(soT);soT=setTimeout(()=>{if(!viewing)sonde();},ms);};
 async function build(){await Promise.all([envReady,rum().catch(e=>{console.warn('rummet',e);if(!RUM.length)enkeltRum();})]);}
 async function stock(){
   try{await Promise.race([Promise.all([document.fonts.load('800 58px Archivo'),document.fonts.load('900 170px Archivo')]),new Promise(r=>setTimeout(r,1500))]);$('bname').dispatchEvent(new Event('input'));}catch(e){}
@@ -418,7 +420,7 @@ async function stock(){
   const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand,loadStaff];
   $('strm').classList.add('on');
   await Promise.all(Array.from({length:4},async()=>{for(let j;(j=Q.shift());)try{await j();}catch(e){console.warn('vare',e);}}));
-  $('strm').classList.remove('on');window.BUTIK_ALL=true;sondeSnart();
+  $('strm').classList.remove('on');window.BUTIK_ALL=true;alt=true;sondeSnart(1900);
 }
 
 /* ---------- bevægelse ---------- */
@@ -597,7 +599,7 @@ function frame(){
   const dt=Math.min(clock.getDelta(),.1);
   if(viewing){const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0&&!nyt)return;nyt=false;if(vk!==vKeyL){vKeyL=vk;vHold=40;}vCam.position.set(Math.sin(vYaw)*Math.cos(vPitch)*vDist,vH+Math.sin(vPitch)*vDist,Math.cos(vYaw)*Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
-  move(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
+  move(dt);skyggeTrin(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
 }
 let fc=0,rc2=false;
 

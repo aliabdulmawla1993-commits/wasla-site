@@ -225,7 +225,7 @@ Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/ca
 
 ## Tøjbutikken: rummet (cases/butik-3d.html, 29.12.2026)
 
-- Vægge, gulv, tæpper, rør og lamper ligger i `media/butik/rum.*` med lyset regnet ud på forhånd. Varer og møbler er færdige modeller og får lys på siden, men deres skygger ligger i rummet.
+- Vægge, gulv, tæpper, rør og lamper ligger i `media/butik/rum.*` med lyset regnet ud på forhånd. Varer og møbler er færdige modeller og får lys på siden, men deres skygger ligger i rummet. Til de er hængt op, vises lyset fra det tomme rum (`rum0-l?.webp`), og derefter falder skyggerne på plads (`skyggeTrin`).
 - Farverne bag varerne, tæpperne og væggen med sko står øverst i `tools/butik/plan_b.py`. Flyttes en vare, så kør `dump.mjs` først, og byg igen med `tools/butik/byg.sh`.
 - Lysskiltet tegnes af `SIGN.tegn(navn)`, både til "Kælderen" og til det navn, man selv skriver under Jeres varer.
 - Kan rummet ikke hentes, bygger `enkeltRum()` et enkelt rum, så butikken stadig virker.

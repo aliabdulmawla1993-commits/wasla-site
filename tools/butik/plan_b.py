@@ -60,7 +60,8 @@ def byg():
     spot(4.3,H-.12,2.35,6,1.15,2.55,34,.62)
     spot(-1.8,H-.12,1.9,-1.8,1.2,.6,46,.6); spot(1.9,H-.12,1.8,1.9,.8,.6,30,.6)
     # varer og møbler: kaster skygge og lys tilbage, men tegnes af siden selv
-    J=json.load(open('ud/inventar.json')); B=open('ud/inventar.bin','rb').read()
+    # TOMT=1: rummet uden varer, vises, til tøjet er hængt op, så der ikke står skygger af noget, der ikke er kommet endnu
+    J=[] if os.environ.get('TOMT') else json.load(open('ud/inventar.json')); B=b'' if not J else open('ud/inventar.bin','rb').read()
     for m in J:
         P=np.frombuffer(B,np.float32,m['nv']*3,m['p']).reshape(-1,3).astype(float); T=np.frombuffer(B,np.uint32,m['ni'],m['i']).reshape(-1,3).astype(int); a=P[T[:,0]]; f=np.cross(P[T[:,1]]-a,P[T[:,2]]-a); g=np.linalg.norm(f,axis=1)>1e-9; T=T[g]; f=f[g]
         if len(T)==0: continue
