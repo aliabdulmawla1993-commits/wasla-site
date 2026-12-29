@@ -240,7 +240,7 @@ export const REJSER=[
 {id:'have',g:"Drej vandhjulet rundt med fingeren, så haven får vand.",ic:'🌷',t:"Takkens have",s:'Muslim 223',f:"Profeten ﷺ sagde, at ordet Alhamdulillah fylder vægten.",o:[{id:'dhikr-have-ar',ar:"الْحَمْدُ لِلَّهِ",tr:"Alhamdulillah",da:"Al lovprisning tilkommer Allah."}]}];
 function rejser(){const g=$('#legD');if(!g)return;g.innerHTML=REJSER.map((r,i)=>`<button class="spk dhkort" data-r="${i}" style="background-image:linear-gradient(transparent 35%,#0b1030e6 82%),url(/nour/ill/dhikr-${r.id}.webp?v=2)"><b>${r.t}</b><small lang="ar" dir="rtl" class="ar" data-nt>${r.o.length>1?r.o.map(o=>o.ar).join(' · '):r.o[0].ar}</small></button>`).join('');
  let v=false;$$('#legD .spk').forEach(b=>b.onclick=()=>{if(v)return;v=true;b.setAttribute('aria-busy','true');try{window.NCTX||(window.NCTX=new(window.AudioContext||window.webkitAudioContext)());NCTX.resume&&NCTX.resume()}catch(e){}
-  import('/nour/dhikr.js?v=3').then(m=>m.aaben(REJSER,+b.dataset.r,{giv,luk:have})).catch(e=>{console.error(e);alert_(b)}).finally(()=>{v=false;b.removeAttribute('aria-busy')})})}
+  import('/nour/dhikr.js?v=4').then(m=>m.aaben(REJSER,+b.dataset.r,{giv,luk:have})).catch(e=>{console.error(e);alert_(b)}).finally(()=>{v=false;b.removeAttribute('aria-busy')})})}
 const alert_=b=>{const s=b.querySelector('small');s.removeAttribute('data-nt');s.removeAttribute('dir');s.className='';s.textContent='Det gik ikke igennem. Prøv igen senere.'};
 
 vis();rejser();
