@@ -32,3 +32,4 @@ for f in sorted(glob.glob('*.jpg')):
 # iOS 27, anden gang
 # iOS 27, tredje gang
 # iOS 27, fjerde gang
+# iOS 18, vent på Add

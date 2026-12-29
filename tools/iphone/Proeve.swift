@@ -108,7 +108,8 @@ final class Proeve: XCTestCase {
         til.tap(); sov(4); billede("d-tilfoej")
         let ja = safari.buttons["Add"].firstMatch
         guard ja.waitForExistence(timeout: 15) else { sig("fandt ikke Add"); trae(safari, 14000); return }
-        billede("d2-ark"); ja.tap()
+        vent(90, "Add kan trykkes") { ja.isEnabled }
+        sov(1); billede("d2-ark"); ja.tap()
         vent(40, "arket er lukket") { !ja.exists }
         sov(6); billede("d3-efter"); XCUIDevice.shared.press(.home); sov(4)
         let ikon = hjem.icons["Mit Nour"].firstMatch
