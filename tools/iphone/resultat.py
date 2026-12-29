@@ -1,7 +1,7 @@
 # læser telefonens egen log: hvor langt nåede historien, mens skærmen var låst?
 import json,sys,os,base64,subprocess,glob
 os.chdir('/tmp/skud')
-for port in ('8102','8101','8103','8104'):
+for port in ('8102','8101','8103','8104','8105'):
     try:L=[json.loads(x) for x in open(f'log-{port}.txt',encoding='utf8') if x.strip()]
     except Exception as e:print('ingen log',port,e);continue
     if not L:print('tom log',port);continue
@@ -41,3 +41,4 @@ for f in sorted(glob.glob('*.jpg')):
 # dansk telefon og lyden under lup
 # årsagen på iOS 18 og ordene på fire sprog
 # anden gang appen åbnes
+# den endelige udgave på iOS 18, 26 og 27

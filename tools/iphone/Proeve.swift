@@ -84,6 +84,15 @@ final class Proeve: XCTestCase {
         laas(safari, port, 50)
     }
     func test1NySafari() { iSafari("ny", 8102) }
+    // den første lydfil kommer aldrig: så skal det samlede spor tage over, uden at man trykker igen
+    func test8Haenger() {
+        navn = "haenger"; let port = 8105
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da#historier")!)
+        guard vent(120, "siden er åben", { self.log(port).contains { $0.contains("rullet frem") } }) else { billede("0-siden-aaben"); return }
+        lukTips(safari)
+        let ja = startFilm(safari, port, 1); sov(5); billede("1")
+        sig("STEMME \(ja ? "JA" : "NEJ") | " + String((log(port).first { $0.contains("\"h\":\"tid\"") && !$0.contains("\"k\":-1") } ?? "ingen lyd").prefix(230)))
+    }
     func test2RettelsenSafari() { iSafari("rettelsen", 8101) }
 
     // Læg Mit Nour på hjemmeskærmen, åbn den derfra, og prøv det samme

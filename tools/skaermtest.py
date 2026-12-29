@@ -1,5 +1,5 @@
 """Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>"""
-import sys,json,urllib.request
+import sys,json,urllib.request,urllib.parse
 from playwright.sync_api import sync_playwright
 PORT=sys.argv[1];ok=0;ned=[]
 K=lambda x:urllib.request.urlopen(f'http://localhost:{PORT}/__{x}').read()
@@ -47,9 +47,19 @@ with sync_playwright() as p:
             g.click('#stories .sfilm[data-i="15"]');g.wait_for_function("window.NF&&NF.k>=0&&AUD.src.startsWith('blob')&&AUD.currentTime>1.5",timeout=45000,polling=300);P(navn+': uden net: film med stemme',True,{'billede':g.evaluate("!!(NF.stage()&&NF.stage().b)")})
         except Exception as e:P(navn+': app: '+str(e)[:250],False)
         finally:K('op')
+        try:
+            # stemmen er sat i gang, men kommer ikke: sporet tager over, og ellers går historien videre som tekst
+            c.close();c=b.new_context(**(p.devices[enhed] if enhed else {'viewport':{'width':412,'height':800}}),locale='da-DK');g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:300]));g.add_init_script(FOER);Q=urllib.parse.quote;taler="!AUD.paused&&AUD.currentTime>.5"
+            g.goto(f'http://localhost:{PORT}/nour/?sprog=da#historier');g.wait_for_timeout(7000);i=g.evaluate('STORIES[5].id');K('haeng?re='+Q('historie-'+i+'-[0-9x]+\\.mp3|pakke\\.php'));g.click('#stories .sfilm[data-i="5"]');g.wait_for_function('window.NF&&NF.k===0',timeout=45000,polling=200);g.wait_for_timeout(1800);P(navn+': lydfil og pakke hænger, endnu ingen stemme',not g.evaluate(taler))
+            K('slip?kun='+Q('pakke'));g.wait_for_function(taler,timeout=20000,polling=200);P(navn+': … sporet tager over fra del 0',g.evaluate("AUD.src.startsWith('blob')&&NF.k===0"),g.evaluate('AUD.currentTime'));K('slip');g.click('#film .fx');g.wait_for_timeout(500)
+            K('haeng?re='+Q('\\.mp3|pakke\\.php'));g.click('#stories .sfilm[data-i="8"]');g.wait_for_function('window.NF&&NF.k===0',timeout=45000,polling=200);g.wait_for_function('NF.k>=1',timeout=45000,polling=200);P(navn+': alt hænger, historien går videre som tekst',len(g.evaluate("document.querySelector('.fcap').textContent"))>10)
+            K('slip');g.wait_for_function(taler,timeout=45000,polling=200);P(navn+': … og stemmen kommer tilbage',True,g.evaluate('NF.k'))
+        except Exception as e:P(navn+': hænger: '+str(e)[:250],False)
+        finally:K('slip')
         print('vågen skærm:',g.evaluate('WL'));er=[x for x in er if not any(w in x.lower() for w in ('fetch','load failed','network'))];P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 
 # kørt igen 28.12 på den endelige app-udgave
 # og igen oven på den nyeste udgave med flere rettelser
 # og med én pakke pr. historie
+# og med teksten, der går videre, når stemmen hænger
