@@ -55,7 +55,7 @@ final class Proeve: XCTestCase {
         sig("\(hvad): " + (e.waitForExistence(timeout: 20) ? e.label : "siden svarer ikke"))
     }
     func startFilm(_ a: XCUIApplication, _ port: Int, _ gange: Int = 3) -> Bool {
-        let k = a.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Se filmen: Nuh'")).firstMatch
+        let k = a.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Se filmen: Nuh' OR label BEGINSWITH 'Se film: Nuh'")).firstMatch
         guard k.waitForExistence(timeout: 60) else { sig("fandt ikke filmen"); billede("0-ingen-film"); trae(a); return false }
         sov(4)
         for forsoeg in 1...gange {
@@ -171,6 +171,30 @@ final class Proeve: XCTestCase {
         let h2 = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
         if h2.waitForExistence(timeout: 20) { h2.tap() }
         if startFilm(app, port) { sov(8); billede("h-film-igen"); sig("lyd også efter genåbning") }
+    }
+
+    // skift side mange gange: vokser 3D-øen på forsiden, og lukker telefonen siden?
+    func test9SiderNy() { skiftSider("sider-ny", 8102) }
+    func test9SiderLive() { skiftSider("sider-live", 8101) }
+    func skiftSider(_ n: String, _ port: Int) {
+        navn = n; let foer = log(port).count
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/?sprog=da&ny=\(port)")!)
+        guard vent(120, "forsiden er åben", { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } }) else { billede("0"); trae(safari); return }
+        lukTips(safari); vent(60, "øen lever") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"ØEN\"") } }
+        sov(3); billede("a-forside")
+        func tryk(_ s: String) {
+            let l = safari.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", s)).allElementsBoundByIndex.last { $0.isHittable }
+            if let l = l { l.tap() } else { sig("fandt ikke \(s)") }
+            sov(2.5)
+        }
+        for _ in 0..<2 { for s in ["Historier", "Koran", "Bøn", "Arabisk"] { tryk(s) } }
+        billede("b-efter-otte"); tryk("Hjem"); sov(4); billede("c-hjem")
+        let L = log(port).dropFirst(foer)
+        let maal = L.filter { $0.contains("\"h\":\"SIDE\"") }.compactMap { l -> String? in
+            guard let a = l.range(of: "\"laerred\":\"") else { return nil }
+            return String(l[a.upperBound...].prefix { $0 != "\"" })
+        }
+        sig("SIDER \(port): siden er åbnet \(L.filter { $0.contains("\"h\":\"åben\"") }.count) gang(e) | lærred " + maal.joined(separator: " → "))
     }
 
     // Hvad står der på en telefon, der er sat til dansk? Så passer ordene i vejledningen

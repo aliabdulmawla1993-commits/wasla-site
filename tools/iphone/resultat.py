@@ -50,3 +50,4 @@ for f in sorted(glob.glob('*.jpg')):
 # den endelige udgave på iOS 18, 26 og 27
 # iOS 18 og 27 igen
 # iOS 18 fra hjemmeskærmen med låst skærm
+# siderne skiftes mange gange, samlet udgave, 29.12

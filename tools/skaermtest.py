@@ -56,6 +56,29 @@ with sync_playwright() as p:
             K('slip');g.wait_for_function(taler,timeout=45000,polling=200);P(navn+': … og stemmen kommer tilbage',True,g.evaluate('NF.k'))
         except Exception as e:P(navn+': hænger: '+str(e)[:250],False)
         finally:K('slip')
+        try:
+            # 3D-øen må ikke vokse, duakortene vendes, dhikr-spil og almindelige spil i denne motor
+            c.close();c=b.new_context(**(p.devices[enhed] if enhed else {'viewport':{'width':412,'height':800}}),locale='da-DK');g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:300]));g.add_init_script(FOER)
+            g.goto(f'http://localhost:{PORT}/?sprog=da');g.wait_for_timeout(9000);m=lambda:g.evaluate("(c=>[c.width,c.height])(document.querySelector('#heroc'))");a=m();oe=g.evaluate("document.querySelector('.moon').classList.contains('live')")
+            for v in ('historier','koran','bon','duaer','hadith','leg','top'):g.evaluate(f"location.hash='{v}'");g.wait_for_timeout(450)
+            P(navn+': 3D-øen vokser ikke',max(m())<=max(a)+2,{'levende':oe,'før':a,'efter':m()});P(navn+': titel og overskrift',g.evaluate("(location.hash='koran',new Promise(r=>setTimeout(()=>r(/Koranen – Mit Nour$/.test(document.title)&&!!document.querySelector('main h1')),500)))"),g.evaluate('document.title'))
+            D="document.querySelector('.dua[data-i=\"0\"]')";vendt=lambda:g.evaluate(f"(c=>[c.classList.contains('flip'),c.querySelector('.f').inert,c.querySelector('.bk').inert].join())({D})")
+            g.evaluate("location.hash='duaer'");g.wait_for_timeout(700);g.click('.dua[data-i="0"] .dic');g.wait_for_timeout(900);P(navn+': duakort: tryk på kortet vender det',vendt()=='true,true,false',vendt())
+            n=g.evaluate('TALT.length');g.click('.dua[data-i="0"] .ly[data-l="ar"]');g.wait_for_timeout(1200);P(navn+': duakort: lyd fra bagsiden',g.evaluate('TALT.length')>n and vendt()=='true,true,false')
+            g.click('.dua[data-i="0"] .kan');g.wait_for_timeout(600);P(navn+': duakort: Kan den',vendt()=='true,true,false' and g.evaluate("document.querySelector('#dcount').textContent").startswith('1 / 12'));g.click('.dua[data-i="0"] .ti');g.wait_for_timeout(900);P(navn+': duakort: vend tilbage',vendt()=='false,false,true',vendt())
+            g.evaluate("location.hash='leg'");g.wait_for_timeout(700)
+            for i,id in ((0,'is'),(4,'palme'),(6,'lys')):
+                g.click(f'#legD .spk[data-r="{i}"]');g.wait_for_selector('#dh .dhm .go',timeout=45000);g.click('#dh [data-m="10"]');g.click('#dh .go');g.wait_for_timeout(1500)
+                if not g.evaluate('!!window.DHR'):P(navn+f': dhikr {id}: 3D findes ikke her, tæller uden billede',True);g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(700);continue
+                g.click('#dh .hop');g.wait_for_function('DHR.n>=1',timeout=45000,polling=200);g.click('#dh .med');g.wait_for_function('DHR.n>=3',timeout=90000,polling=200);P(navn+f': dhikr {id}: tæller med stemmen',True,g.evaluate('DHR.n'));g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(900);P(navn+f': dhikr {id}: lukket',g.evaluate("!document.querySelector('#dh')"))
+            for id in ('tael','mangler','duaer'):
+                g.evaluate("location.hash='leg'");g.wait_for_timeout(300);g.click(f'.spk[data-s="{id}"]');slut=False
+                for _ in range(400):
+                    r=g.evaluate("""()=>{const m=document.querySelector('#mod .mb');if(m.querySelector('.slut'))return 1;const b=[...m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!b.matches('.x,.sfi,.lys,.hh,.ok')&&!/^(🔊|🎬)/.test(b.textContent)),n=b.filter(x=>x.matches('.nx,#kl,.stb'));const v=n[0]||b[Math.floor(Math.random()*b.length)];v&&v.click();return 0}""")
+                    if r:slut=True;break
+                    g.wait_for_timeout(130)
+                P(navn+f': spillet {id} til ende',slut,g.evaluate("document.querySelector('#mod').getAttribute('aria-label')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+        except Exception as e:P(navn+': nyt: '+str(e)[:300],False)
         print('vågen skærm:',g.evaluate('WL'));er=[x for x in er if not any(w in x.lower() for w in ('fetch','load failed','network'))];P(navn+': ingen fejl på siden',not er,er[:3]);b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 
