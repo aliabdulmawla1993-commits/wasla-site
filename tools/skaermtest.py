@@ -86,3 +86,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # og igen oven på den nyeste udgave med flere rettelser
 # og med én pakke pr. historie
 # og med teksten, der går videre, når stemmen hænger
+# samlet udgave 9c90c28
