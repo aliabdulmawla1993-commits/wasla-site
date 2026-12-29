@@ -9,3 +9,4 @@ with sync_playwright() as p:
         for _ in range(3):g.evaluate("document.querySelector('#dh .hop').click()");g.wait_for_timeout(6500)
         print(i,g.inner_text('#dh .dhn').replace('\n',' '),flush=True);g.screenshot(path=f'/tmp/w-{i}.png');g.keyboard.press('Escape');g.wait_for_timeout(500)
     print('fejl',E);b.close()
+# kørt igen 29.12 kl. 20.35
