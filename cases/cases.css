@@ -1,0 +1,28 @@
+/* Alle cases (/cases/, /en/cases/, /ar/cases/). Siderne bygges af tools/cases/byg.py */
+.top,.top .logo,.top .menu a{color:#1b36c8}.top.sc{background:rgba(238,242,250,.96);box-shadow:0 1px 0 #cdd7ea}
+.top .menu [aria-current]{font-weight:700}
+.chero{padding:148px 0 14px;background:#eef2fa}
+.chero h1{font-size:clamp(44px,7.2vw,104px);line-height:.96;letter-spacing:-.05em;margin:0 0 22px;color:#131b4a;text-wrap:balance}
+.chero .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.5;max-width:36em;color:#38426f;margin:0}
+.hop{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hop a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:#fff;color:#1b36c8;font-weight:700;font-size:16px;text-decoration:none}
+.hop a:hover{background:#1b36c8;color:#fff}
+.gr{padding:62px 0 0;scroll-margin-top:40px}.gr:last-of-type{padding-bottom:0}
+.gr h2{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.035em;color:#131b4a;margin:0 0 22px}
+.rk{display:grid;gap:30px 20px;grid-template-columns:repeat(4,minmax(0,1fr))}.rk.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.rk.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:#131b4a;border-radius:22px}
+.kb{display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#dbe4fb}.n2 .kb{aspect-ratio:16/9}
+.kb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.75,.15,1)}.k:hover img{transform:scale(1.04)}
+.kt{display:flex;flex-direction:column;gap:4px}.kt small{font-size:15px;font-weight:600;color:#1b36c8}
+.kt b{font-size:24px;line-height:1.12;letter-spacing:-.03em}.n2 .kt b{font-size:30px}.k:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.kt span{font-size:16px;line-height:1.45;color:#454f7a;max-width:34em}
+#kontakt{margin-top:110px}
+[dir=rtl] :is(.chero h1,.gr h2,.kt b){letter-spacing:0;line-height:1.3}
+@media(max-width:1000px){.rk,.rk.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.rk.n3 .k:first-child{grid-column:span 2}.rk.n3 .k:first-child .kb{aspect-ratio:16/9}}
+/* Mobil: billedet til venstre og teksten ved siden af, så man kan overskue dem alle */
+@media(max-width:600px){.chero{padding-top:108px}.gr{padding-top:50px}
+.rk,.rk.n2,.rk.n3{grid-template-columns:minmax(0,1fr);gap:18px}.rk.n3 .k:first-child{grid-column:auto}
+.k{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}.kb,.n2 .kb,.rk.n3 .k:first-child .kb{aspect-ratio:1;border-radius:18px}
+.kt b,.n2 .kt b{font-size:20px}.kt span{font-size:15px}.kt{gap:2px}
+.hop{margin-inline:-28px;padding-inline:28px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hop::-webkit-scrollbar{display:none}.hop a{flex:none}#kontakt{margin-top:70px}}
+@media(prefers-reduced-motion:reduce){.kb img{transition:none}}

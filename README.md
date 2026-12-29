@@ -184,6 +184,24 @@ Regler, ingen tjeneste og ingen løbende udgift. `Spar.forstå(tekst)` giver han
 30 skabeloner har hver tre undersider (`skabeloner/<navn>-<side>.html`): ydelser, noget særligt for branchen med prisberegner, og kontakt. Teksterne står i `tools/sider/indhold1.py` og `indhold2.py`. Stil og prisberegner ligger i `under.css` og `under.js`.
 Efter rettelser, også i en skabelons menu, hoved eller fod: `python3 tools/sider/byg.py && npm i --no-save esbuild && node tools/hurtig/byg.mjs`. Det kan køres igen og igen og rører ikke resten af skabelonen. Undersiderne er `noindex`, fordi virksomhederne er opfundne.
 
+## Cases: ét sted at rette (tools/cases, 28.12.2026)
+
+Alle kort står i `tools/cases/kort.json`: billede, link, mærkat, titel og tekst på dansk, engelsk og arabisk. Derfra bygges både kortene på de tre forsider og siderne med alle cases (`/cases/`, `/en/cases/`, `/ar/cases/`).
+
+- Efter rettelser: `python3 tools/cases/byg.py`. `--tjek` skriver intet, men siger til, hvis noget er forældet, eller et link eller billede mangler.
+- `forside` er kortene på forsiden. Hold det på fem: det første er stort, og de fire andre fylder rækkerne ud. De andre cases ligger på `/cases/`.
+- Ret ikke i kortene mellem de to mærker på forsiderne eller i `cases/index.html`: de bliver skrevet over. Top, kontakt og sidefod på `/cases/` hentes fra forsiden.
+- En ny case skal stå i `kort` og i netop én gruppe.
+- "Alle cases" på en demo peger på `/cases/`. Menupunktet Cases peger på forsidens `#cases`.
+
+## Øriget og Første uge i Danmark (cases/oeriget/ og cases/foerste-uge/)
+
+`cases/oeriget/{oe,verden,eng,puslespil,stemme}` og `cases/foerste-uge/` bliver bygget og må ikke rettes i hånden her. Caseteksterne ligger i `cases/oeriget/index.html` (dansk) og `ord.js` (engelsk og arabisk).
+
+- Alt kører i den besøgendes browser: ingen server og ingen login. Børnene er opdigtede, og fremskridt gemmes kun på enheden. Børn bruger siderne, så `site.js` og `config.js` må ikke sættes ind her: ingen statistik og ingen cookies.
+- Direkte links: `cases/oeriget/verden/?barn=alma`, `oe/?barn=nora`, `eng/?barn=ella`, `puslespil/`. Casen kan åbnes med `?l=en` og `?l=ar`, sprogsiden med `?sprog=da`, `en` og `ar`.
+- Stemmen er lavet på computer og ligger som færdige lydfiler. Mangler en sætning, læser enhedens egen danske stemme den op.
+
 ## Bookingdemoen (cases/booking.html og cases/booking/)
 
 Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/case/build.mjs`) og må ikke rettes i hånden her. Motoren (`worker.js` og `*.gz`) bygges med `node demo/build.mjs --motor`: databasen er gjort færdig på forhånd, så den åbner på omkring et sekund, og filerne gemmes i browseren. Alt kører i den besøgendes browser med opdigtede virksomheder: ingen server, ingen mails og ingen betaling. Kortene på forsiderne (da, en, ar) er rettet direkte i HTML-filerne.
