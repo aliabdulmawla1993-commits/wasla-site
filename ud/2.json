@@ -1,587 +1,704 @@
 {
 "20": [
 4.1,
-2.35,
+2.618,
+"tyve",
 "tyve"
 ],
 "Kan": [
 0.534,
-0.287,
+0.549,
+"kan",
 "kan"
 ],
 "fra": [
 1.456,
-1.095,
-"frar"
+1.11,
+"frar",
+"fra"
 ],
 "Luna": [
 0.146,
-0.074,
+0.112,
+"luna",
 "luna"
 ],
 "måde": [
 0.307,
-0.309,
+0.327,
+"måde",
 "måde"
 ],
 "laver": [
 0.067,
-0.04,
+0.041,
+"laver",
 "laver"
 ],
 "porten": [
 0.026,
-0.017,
+0.015,
+"porten",
 "porten"
 ],
 "ellers": [
 0.191,
-0.476,
-"ellars"
+0.04,
+"ellers",
+"ellers"
 ],
 "stjerne": [
 0.005,
-0.006,
+0.004,
+"stjerne",
 "stjerne"
 ],
 "Bogstavet A": [
 0.041,
-0.033,
+0.031,
+"bogstavet a",
 "bogstavet a"
 ],
 "Bogstavet Y": [
 0.176,
-0.178,
-"bogstave y"
+0.177,
+"bogstavet y",
+"bogstavet y"
 ],
 "Hvem er yngst?": [
 0.022,
-0.012,
+0.013,
+"hvem er yngst",
 "hvem er yngst"
 ],
 "Giv elefanten mad.": [
 0.037,
-0.025,
+0.024,
+"giv elefanten mad",
 "giv elefanten mad"
 ],
 "Rigtigt! Det var møllen.": [
 0.008,
-0.004,
+0.011,
+"rigtigt det var møllen",
 "rigtigt det var møllen"
 ],
 "Pip": [
 0.364,
-0.073,
+0.064,
+"pip",
 "pip"
 ],
 "Tak": [
 0.447,
-0.191,
+0.259,
+"tak",
 "tak"
 ],
 "Hvor": [
 1.334,
-0.723,
+0.434,
+"hvor",
 "hvor"
 ],
 "nabo": [
 0.56,
-0.073,
+0.126,
+"nabo",
 "nabo"
 ],
 "bygge": [
 0.431,
-0.036,
+0.046,
+"bygge",
 "bygge"
 ],
 "endnu": [
 0.053,
-0.021,
+0.027,
+"endnu",
 "endnu"
 ],
 "kommer": [
 0.039,
-0.02,
+0.019,
+"kommer",
 "kommer"
 ],
 "blomster": [
 0.156,
-0.026,
+0.063,
+"blomster",
 "blomster"
 ],
 "Spil musik!": [
 0.347,
-0.064,
+0.085,
+"spil musik",
 "spil musik"
 ],
 "Bogstavet T": [
 0.089,
-0.084,
+0.072,
+"bogstavet t",
 "bogstavet t"
 ],
 "Han kedede sig": [
 0.031,
 0.023,
+"han kedede sig",
 "han kedede sig"
 ],
 "Hvor mange er der?": [
 0.004,
 0.002,
+"hvor mange er der",
 "hvor mange er der"
 ],
 "Rigtigt! Det var båden.": [
 0.044,
-0.026,
+0.041,
+"rigtigt det var båden",
 "rigtigt det var båden"
 ],
 "Vil du bygge et højt tårn?": [
 0.044,
-0.046,
+0.051,
+"vil du bygge et højt tårn",
 "vil du bygge et højt tårn"
 ],
 "Hullet er 32 felter langt.": [
 1.981,
-2.174,
+2.134,
+"hullet er toogtredive felter langt",
 "hullet er toogtredive felter langt"
 ],
 "22": [
 4.4,
-4.346,
+4.326,
+"toogtyve",
 "toogtyve"
 ],
 "70": [
 4.382,
-4.166,
+4.357,
+"halvfjerds",
 "halvfjerds"
 ],
 "set": [
 1.666,
-0.41,
+0.35,
+"set",
 "set"
 ],
 "mål": [
 0.104,
-0.041,
+0.049,
+"mål",
 "mål"
 ],
 "tale": [
 0.152,
-0.06,
+0.069,
+"tale",
 "tale"
 ],
 "Sikke": [
 0.264,
-0.236,
+0.193,
+"sikke",
 "sikke"
 ],
 "boede": [
 0.157,
-0.158,
+0.178,
+"bode",
 "boede"
 ],
 "videre": [
 0.035,
-0.034,
+0.04,
+"videre",
 "videre"
 ],
 "spurgte": [
 0.203,
-0.05,
+0.063,
+"spurgte",
 "spurgte"
 ],
 "En hammer": [
 0.043,
-0.028,
+0.02,
+"en hammer",
 "en hammer"
 ],
 "Bogstavet I": [
 0.107,
-0.134,
-"bogstavel i"
+0.15,
+"bogstavel i",
+"bogstavet i"
 ],
 "Hvad mangler?": [
 0.028,
-0.011,
+0.017,
+"hvad mangler",
 "hvad mangler"
 ],
 "Hvem gemmer sig?": [
 0.054,
-0.01,
+0.006,
+"hvem gemmer sig",
 "hvem gemmer sig"
 ],
 "Kan du se stjernen?": [
 0.007,
 0.009,
+"kan du se stjernen",
 "kan du se stjernen"
 ],
 "Hvorfor er porten låst?": [
 0.005,
 0.004,
+"hvorfor er porten låst",
 "hvorfor er porten låst"
 ],
 "Hvad er femten minus syv?": [
 1.142,
-1.333,
-"hver er femten minus syv"
+1.324,
+"hved er femten minus syv",
+"hvad er femten minus syv"
 ],
 "Hullet er 27 felter langt.": [
 1.861,
-2.031,
+2.01,
+"hullet er syvogtyve felter langt",
 "hullet er syvogtyve felter langt"
 ],
 "Det står der ikke i brevet.": [
 0.004,
-0.004,
+0.005,
+"det står der ikke i brevet",
 "det står der ikke i brevet"
 ],
 "17": [
 2.465,
-2.245,
+2.187,
+"syttenn",
 "sytten"
 ],
 "gik": [
 0.808,
-0.676,
+0.9,
+"gik",
 "gik"
 ],
 "Hvad": [
 0.159,
-0.051,
+0.068,
+"hvad",
 "hvad"
 ],
 "også": [
 0.039,
-0.018,
+0.019,
+"også",
 "også"
 ],
 "eller": [
 0.088,
-0.026,
+0.023,
+"eller",
 "eller"
 ],
 "boder": [
 0.03,
 0.023,
+"boder",
 "boder"
 ],
 "brødet": [
 0.929,
-0.102,
+0.134,
+"brødet",
 "brødet"
 ],
 "svarede": [
 0.765,
-0.274,
-"svarete"
+0.355,
+"svarede",
+"svarede"
 ],
 "Til hulen": [
 0.269,
-0.108,
+0.119,
+"til hulen",
 "til hulen"
 ],
 "Bogstavet J": [
 0.145,
-0.151,
+0.198,
+"bogstavet j",
 "bogstavet j"
 ],
 "Pip kan flyve.": [
 0.053,
-0.045,
+0.044,
+"pip kan flyve",
 "pip kan flyve"
 ],
 "Hvor er min nøgle?": [
 0.021,
-0.017,
+0.024,
+"hvor er min nøgle",
 "hvor er min nøgle"
 ],
 "Prøv det andet svar.": [
 0.061,
-0.057,
+0.06,
+"prøv det andet svar",
 "prøv det andet svar"
 ],
 "Hullet er 6 felter langt.": [
 0.062,
-0.062,
+0.048,
+"hullet er seks felter langt",
 "hullet er seks felter langt"
 ],
 "30": [
 3.309,
-3.347,
+3.274,
+"tredive",
 "tredive"
 ],
 "bor": [
 0.265,
-0.287,
+0.429,
+"bor",
 "bor"
 ],
 "Jeg": [
 0.065,
-0.06,
+0.064,
+"jeg",
 "jeg"
 ],
 "højt": [
 0.604,
-0.081,
+0.073,
+"højt",
 "højt"
 ],
 "kage": [
 0.367,
-0.62,
-"kæge"
+0.435,
+"kæge",
+"kage"
 ],
 "regne": [
 0.01,
 0.008,
+"regne",
 "regne"
 ],
 "finder": [
 0.105,
-0.099,
+0.113,
+"finder",
 "finder"
 ],
 "Den sov": [
 0.345,
-0.307,
-"den sog"
+0.28,
+"den sog",
+"den sov"
 ],
 "I kisten": [
 0.257,
-0.07,
+0.094,
+"i kisten",
 "i kisten"
 ],
 "Han er træt": [
 0.025,
-0.01,
+0.015,
+"han er træt",
 "han er træt"
 ],
 "Skriv: brød.": [
 0.043,
 0.044,
+"skriv brød",
 "skriv brød"
 ],
 "Hvor passer den?": [
 0.015,
-0.007,
+0.009,
+"hvor passer den",
 "hvor passer den"
 ],
 "Hvornår begyndte Frida?": [
 0.024,
-0.014,
+0.009,
+"hvornår begyndte frida",
 "hvornår begyndte frida"
 ],
 "Det ord er stavet rigtigt.": [
 0.009,
 0.007,
+"det ord er stavet rigtigt",
 "det ord er stavet rigtigt"
 ],
 "67": [
 4.313,
-4.348,
+4.432,
+"syvogtres",
 "syvogtres"
 ],
 "jeg": [
 0.065,
-0.06,
+0.061,
+"jeg",
 "jeg"
 ],
 "tårn": [
 0.093,
-0.031,
+0.027,
+"tårn",
 "tårn"
 ],
 "hund": [
 0.232,
-0.084,
+0.144,
+"hund",
 "hund"
 ],
 "lærer": [
 0.156,
-0.12,
+0.111,
+"lærer",
 "lærer"
 ],
 "hammer": [
 0.083,
-0.035,
+0.042,
+"hammer",
 "hammer"
 ],
 "Libanon": [
 0.015,
-0.008,
+0.009,
+"libanon",
 "libanon"
 ],
 "firkantet": [
 0.731,
-0.173,
+0.21,
+"firkantet",
 "firkantet"
 ],
 "Bogstavet X": [
 0.186,
-0.182,
+0.229,
+"bogstavet x",
 "bogstavet x"
 ],
 "Plantede roser": [
 0.049,
-0.054,
+0.078,
+"plantede roser",
 "plantede roser"
 ],
 "Hvem er kagen til?": [
 0.131,
-0.136,
+0.154,
+"hvem er kagen til",
 "hvem er kagen til"
 ],
 "Min mor hedder Sara.": [
 0.021,
-0.024,
+0.021,
+"min mor hedder sara",
 "min mor hedder sara"
 ],
 "Rigtigt!": [
 0.149,
-0.025,
+0.037,
+"rigtigt",
 "rigtigt"
 ],
 "Jeg lærer dansk lige nu.": [
 0.024,
-0.015,
+0.005,
+"jeg lærer dansk lige nu",
 "jeg lærer dansk lige nu"
 ],
 "ja tak det vil jeg gerne": [
 0.094,
-0.085,
+0.067,
+"ja tak det vil jeg gerne",
 "ja tak det vil jeg gerne"
 ],
 "Anton": [
 0.523,
-0.391,
+0.45,
+"anton",
 "anton"
 ],
 "Jeg kommer fra Libanon.": [
 0.006,
-0.002,
+0.003,
+"jeg kommer fra libanon",
 "jeg kommer fra libanon"
 ],
 "Jeg er lærer dansk lige nu.": [
 0.037,
-0.036,
+0.043,
+"jeg er lærer dansk lige nu",
 "jeg er lærer dansk lige nu"
 ],
 "Super! Vi spiser klokken seks.": [
 0.415,
-0.412,
+0.418,
+"super vi spiser klokken seks",
 "super vi spiser klokken seks"
 ],
 "Planen holder.": [
 0.005,
 0.004,
+"planen holder",
 "planen holder"
 ],
 "Fang fiskene.": [
 0.073,
-0.087,
+0.064,
+"fang fiskene",
 "fang fiskene"
 ],
 "Et ord er stavet forkert. Tryk på det.": [
 0.053,
-0.051,
+0.048,
+"et ord er stavet forkert tryk på det",
 "et ord er stavet forkert tryk på det"
 ],
 "Hej! Kender du Sofie?": [
 0.051,
-0.067,
+0.052,
+"hej kender du sofie",
 "hej kender du sofie"
 ],
 "Ja, hvem er lønnen?": [
 0.014,
-0.013,
+0.014,
+"ja hvem er lønnen",
 "ja hvem er lønnen"
 ],
 "Stav ordet på kassen.": [
 0.011,
-0.011,
+0.012,
+"stav ordet på kassen",
 "stav ordet på kassen"
 ],
 "kasse": [
 0.089,
-0.031,
+0.032,
+"kasse",
 "kasse"
 ],
 "Vinden har blandet alle ordene. Vil du sætte dem på plads?": [
 0.032,
-0.021,
+0.028,
+"vinden har blandet alle ordene vil du sætte dem på plads",
 "vinden har blandet alle ordene vil du sætte dem på plads"
 ],
 "Se, hvor meget tallet ændrer sig hver gang.": [
 0.014,
-0.021,
+0.016,
+"se hvor meget tallet ændrer sig hver gang",
 "se hvor meget tallet ændrer sig hver gang"
 ],
 "Tusind tak! Det er lige det, jeg ønskede mig.": [
 0.109,
-0.222,
-"tusind tak det er de det jeg ønskede mig"
+0.304,
+"tusind tak det er de det jeg øndskede mig",
+"tusind tak det er lige det jeg ønskede mig"
 ],
 "Tak! Kan du tale lidt langsommere?": [
 0.051,
-0.053,
+0.05,
+"tak kan du tale lidt langsommere",
 "tak kan du tale lidt langsommere"
 ],
 "glæder": [
 0.259,
-0.155,
+0.124,
+"glæder",
 "glæder"
 ],
 "Freja": [
 0.663,
-0.446,
+0.402,
+"freja",
 "freja"
 ],
 "Tak! Vi ses.": [
 0.024,
-0.027,
+0.02,
+"tak vi ses",
 "tak vi ses"
 ],
 "Tak. Det er dejligt at møde dig.": [
 0.013,
-0.01,
+0.013,
+"tak det er dejligt at møde dig",
 "tak det er dejligt at møde dig"
 ],
 "For en uge siden kunne du ikke sige \"hej\". Nu er du inviteret til middag.": [
 0.046,
-0.046,
-"for en uge siden kunne du ikke sige hej nu er du inviteret til midag"
+0.049,
+"for en uge siden kunne du ikke sige hej nu er du inviteret til middag",
+"for en uge siden kunne du ikke sige hej nu er du inviteret til middag"
 ],
 "sko": [
 0.436,
-0.291,
+0.248,
+"sko",
 "sko"
 ],
 "Gå hen til Bo. Han har fået en god idé.": [
 0.098,
-0.116,
-"gåhen til bo han har fået en god ide"
+0.161,
+"gåhenti bo han har fået en god ide",
+"gå hen til bo han har fået en god ide"
 ],
 "Ikke helt. Prøv igen.": [
 0.033,
-0.06,
+0.039,
+"ikke helt prøv igen",
 "ikke helt prøv igen"
 ],
 "Tak, i lige måde!": [
 0.029,
-0.028,
+0.024,
+"tak i lige måde",
 "tak i lige måde"
 ],
 "Ja tak, det vil jeg gerne.": [
 0.011,
 0.012,
+"ja tak det vil jeg gerne",
 "ja tak det vil jeg gerne"
 ],
 "Kranen kører! Godt gættet, kaptajn.": [
 0.022,
-0.019,
+0.015,
+"kranen kører godt gættet kaptajn",
 "kranen kører godt gættet kaptajn"
 ],
 "Stjernen er hjemme, så nu skal vi holde fest! Vil du hjælpe mig i butikken?": [
 0.076,
-0.081,
-"stjernene hjemme så nu skal vi holde fest vid du hjælpe mig i butikken"
+0.067,
+"stjernen er hjemme så nu skal vi holde fest ved du hjælpe mig i butikken",
+"stjernen er hjemme så nu skal vi holde fest vil du hjælpe mig i butikken"
 ]
 }
