@@ -4,8 +4,8 @@ const C='nour-v32',F='nour-fast';
 const GRUND=['/nour/manifest.json','/nour/icon-192.png','/cases/nour-lyd/index.json','/cases/nour-lyd/tid.json','/cases/nour-quran/index.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.all([caches.open(C),caches.open(F)]).then(async([c,f])=>{
  await c.add(new Request('/nour/',{cache:'no-cache'}));
- // kode og lister, der allerede ligger her, hentes på ny, så en udgivelse aldrig blander gammelt og nyt
- const g=(await f.keys()).map(k=>k.url).filter(u=>/\.(js|json|svg)(\?|$)/.test(u));
+ // koden, der allerede ligger her, hentes på ny, så en udgivelse aldrig blander gammelt og nyt. Resten ses efter, når det bruges
+ const g=(await f.keys()).map(k=>k.url).filter(u=>/\/nour\/[^?]*\.js(\?|$)/.test(u));
  await Promise.all([...new Set([...g,...GRUND.map(u=>new URL(u,location.origin).href)])].map(u=>frisk(f,u)))}).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('nour-')&&x!==C&&x!==F).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const frisk=(c,u)=>fetch(u,{cache:'no-cache'}).then(r=>r.status===200?gem(c,u,r):0).catch(()=>{});
@@ -21,9 +21,9 @@ const svar=(q,m)=>q.headers.has('range')?bid(q,m):m;
 // siden selv og lydlisterne: nettet først. Er nettet væk eller meget langsomt, bruges den gemte.
 async function netFoerst(q,navn,u){const c=await caches.open(navn),m=await c.match(u),net=fetch(q).then(r=>{if(r.status===200)c.put(u,r.clone());return r});
  if(!m)return net;net.catch(()=>{});return Promise.race([net,new Promise(r=>setTimeout(()=>r(m),5000))]).catch(()=>m)}
-// alt andet: den gemte først. Filer uden ?v= ses efter igen, når de er over et døgn gamle.
+// alt andet: den gemte først. Filer uden ?v= ses efter igen, når de er over et døgn gamle (ikoner: 14 dage).
 async function gemtFoerst(e,q,u){const c=await caches.open(F),m=await c.match(u.href);
- if(m){if(!/[?&]v=/.test(u.search)&&!(Date.now()-Date.parse(m.headers.get('date'))<864e5))ogsaa(e,frisk(c,u.href));return svar(q,m)}
+ if(m){if(!/[?&]v=/.test(u.search)&&!(Date.now()-Date.parse(m.headers.get('date'))<864e5*(u.pathname.endsWith('.svg')?14:1)))ogsaa(e,frisk(c,u.href));return svar(q,m)}
  try{const r=await fetch(q);if(r.status===200)ogsaa(e,gem(c,u.href,r.clone()));return r}
  catch(x){const g=await c.match(u.href,{ignoreSearch:true});if(g)return svar(q,g);throw x}}
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),p=u.pathname;if(q.method!=='GET'||u.origin!==location.origin||p.endsWith('.php'))return;
