@@ -16,5 +16,5 @@ def maal(f, t):
 
 
 for t, f in L:
-    s = sig.get(t, t); a = maal('raa/' + f, s)[0] if os.path.exists('raa/' + f) else None; b, h = maal('klar/' + f, s); ud[t] = [a, b, h]
+    s = sig.get(t, t); a, g = maal('raa/' + f, s) if os.path.exists('raa/' + f) else (None, None); b, h = maal('klar/' + f, s); ud[t] = [a, b, h, g]
 json.dump(ud, open(f'ud/{DEL}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0); print('færdig', len(ud), round(time.time() - START), 'sek')
