@@ -96,3 +96,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # samlet udgave 9c90c28
 # samlet udgave 61e806e med de sjovere spil
 # og a081057: lanternen, bogen og telefonen på langs
+# e775740, efter ChatGPTs første runde

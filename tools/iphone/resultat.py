@@ -53,3 +53,4 @@ for f in sorted(glob.glob('*.jpg')):
 # siderne skiftes mange gange, samlet udgave, 29.12
 # samlet udgave 9c90c28, rigtig denne gang
 # samlet udgave 61e806e med de sjovere spil
+# e775740, efter ChatGPTs første runde
