@@ -15,7 +15,7 @@ def vej(lp, y, tom):
             if s[n] == tom or n < 2 or s[n] == s[n - 2]: c[n] = -1e9
         m = np.stack([a, b, c]); k = m.argmax(0); tb[f] = k; d = m.max(0) + lp[f, s]
     n = N - 1 if d[N - 1] > d[N - 2] else N - 2; r = []
-    for f in range(F - 1, -1, -1): r.append(n); n -= tb[f, n]
+    for f in range(F - 1, -1, -1): r.append(n); n -= int(tb[f, n])
     r = r[::-1]; t = [f for f, n in enumerate(r) if s[n] != tom]; return t[0], t[-1]
 
 
