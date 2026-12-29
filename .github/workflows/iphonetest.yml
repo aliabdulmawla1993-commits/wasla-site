@@ -6,14 +6,21 @@ on:
 permissions: {contents: read}
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {include: [{maskine: xcode-27, ios: '27', xcode: /Applications/Xcode_27.2.app}]}}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test3Hjemmeskaerm test4LiveHjemmeskaerm'}
+          - {maskine: macos-15-intel, ios: '18', xcode: /Applications/Xcode.app, proever: 'test3Hjemmeskaerm test4LiveHjemmeskaerm'}
+          - {maskine: xcode-27, ios: '27', xcode: /Applications/Xcode_27.2.app, proever: 'testDansk', dansk: ja}
+          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'testDansk', dansk: ja}
     runs-on: ${{ matrix.maskine }}
-    timeout-minutes: 45
+    timeout-minutes: 65
     env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}
     steps:
       - uses: actions/checkout@v4
-      - name: Hent det, der er live, og læg rettelsen på
-        run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site 59a71dd465d1f0ec962fe675a47593782b3fd361 && git checkout -q FETCH_HEAD && git log -1 --oneline && python3 "$GITHUB_WORKSPACE/tools/iphone/laas.py" /tmp/gammel
+      - name: Hent det, der er live
+        run: mkdir /tmp/gammel && cd /tmp/gammel && git init -q && git fetch -q --depth 1 https://github.com/aliabdulmawla1993-commits/wasla-site 4e7a25d14fdea4877b014f71b37095f9962a0dfb && git checkout -q FETCH_HEAD && git log -1 --oneline
       - name: Start telefonen
         run: |
           xcodebuild -version; xcrun simctl list runtimes | grep iOS; ls -d /Applications/Xcode*
@@ -28,6 +35,11 @@ jobs:
           import sys;print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
           PY
           xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || true; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+      - name: Sæt telefonen til dansk
+        if: matrix.dansk == 'ja'
+        run: |
+          U="$(cat /tmp/udid)"; xcrun simctl spawn "$U" defaults write -g AppleLanguages -array da-DK en-US; xcrun simctl spawn "$U" defaults write -g AppleLocale da_DK
+          xcrun simctl shutdown "$U"; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b | tail -2
       - name: Byg prøven
         run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
       - name: Prøv
@@ -35,7 +47,7 @@ jobs:
           mkdir -p /tmp/skud
           node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt & node tools/iphone/server.mjs /tmp/gammel 8101 /tmp/skud/log-8101.txt &
           sleep 2; for i in 1 2 3 4; do xcrun simctl openurl "$(cat /tmp/udid)" http://localhost:8102/nour/icon-192.png && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; sleep 25
-          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Proeve/test1NySafari -only-testing:Proeve/Proeve/test3Hjemmeskaerm 2>&1 | grep -vE "^\s+t =|^$" | tail -900
+          cd tools/iphone && xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -parallel-testing-enabled NO $(for p in ${{ matrix.proever }}; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -1500
       - name: Resultat
         if: always()
         run: python3 tools/iphone/resultat.py

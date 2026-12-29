@@ -35,7 +35,7 @@ final class Proeve: XCTestCase {
     func trae(_ a: XCUIApplication, _ n: Int = 6000) { print("TRÆ \(navn)\n" + String(a.debugDescription.prefix(n)) + "\nTRÆ SLUT") }
     // Safaris egne tips lægger sig over siden første gang
     func lukTips(_ a: XCUIApplication) {
-        for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"] {
+        for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It", "Luk", "Ikke nu", "Fortsæt"] {
             let b = a.buttons[n].firstMatch
             if b.exists && b.identifier != "StopButton" && b.isHittable { b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sig("lukkede et tip: \(n)"); sov(1.5) }
         }
@@ -83,9 +83,12 @@ final class Proeve: XCTestCase {
     func test2RettelsenSafari() { iSafari("rettelsen", 8101) }
 
     // Læg Mit Nour på hjemmeskærmen, åbn den derfra, og prøv det samme
-    func test3Hjemmeskaerm() {
-        navn = "hjemmeskaerm"; let port = 8102; let foer = log(port).count
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=1#app")!)
+    func test3Hjemmeskaerm() { paaHjemmeskaermen("hjemmeskaerm", 8102, "app", "Mit Nour") }
+    // den udgave, der er live nu, til sammenligning
+    func test4LiveHjemmeskaerm() { app.terminate(); paaHjemmeskaermen("livehjem", 8101, "historier", "Nour") }
+    func paaHjemmeskaermen(_ n0: String, _ port: Int, _ side: String, _ titel: String) {
+        navn = n0; let foer = log(port).count
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=1#\(side)")!)
         vent(120, "siden er åben") { self.log(port).dropFirst(foer).contains { $0.contains("\"h\":\"åben\"") } || self.safari.webViews.staticTexts["Mit Nour på hjemmeskærmen"].exists }
         sov(5); lukTips(safari); billede("a-app-siden")
         var del = safari.buttons["Share"].firstMatch
@@ -112,7 +115,7 @@ final class Proeve: XCTestCase {
         sov(1); billede("d2-ark"); ja.tap()
         vent(40, "arket er lukket") { !ja.exists }
         sov(6); billede("d3-efter"); XCUIDevice.shared.press(.home); sov(4)
-        let ikon = hjem.icons["Mit Nour"].firstMatch
+        let ikon = hjem.icons[titel].firstMatch
         let fundet = findIkon(ikon)
         billede("e-hjemmeskaerm")
         guard fundet else { sig("fandt ikke ikonet"); trae(hjem, 9000); return }
@@ -136,6 +139,39 @@ final class Proeve: XCTestCase {
         let h2 = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Historier'")).firstMatch
         if h2.waitForExistence(timeout: 20) { h2.tap() }
         if startFilm(app, port) { sov(8); billede("h-film-igen"); sig("lyd også efter genåbning") }
+    }
+
+    // Hvad står der på en telefon, der er sat til dansk? Så passer ordene i vejledningen
+    func ord(_ t: String) {
+        print("ORD \(t)")
+        for l in safari.debugDescription.split(separator: "\n") where l.contains("label: '") && (l.contains("Button") || l.contains("Cell") || l.contains("MenuItem") || l.contains("StaticText") || l.contains("Switch")) {
+            let x = l.trimmingCharacters(in: .whitespaces); let d = x.components(separatedBy: ", ")
+            print("  ORD \(t) | \(d[0]) | " + d.dropFirst().filter { $0.hasPrefix("identifier") || $0.hasPrefix("label") || $0.hasPrefix("value") }.joined(separator: ", ").prefix(150))
+        }
+    }
+    func foerste(_ navne: [String]) -> XCUIElement? {
+        for n in navne {
+            let e = safari.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label == %@", n, n)).allElementsBoundByIndex.first { $0.isHittable }
+            if let e = e { sig("fandt \(n) (\(e.identifier) / \(e.label))"); return e }
+        }
+        return nil
+    }
+    func testDansk() {
+        navn = "dansk"
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/nour/?sprog=da&ny=2#app")!)
+        vent(120, "siden er åben") { self.safari.webViews.staticTexts["Mit Nour på hjemmeskærmen"].exists }
+        sov(8); lukTips(safari); billede("a"); ord("a")
+        let delnavne = ["ShareButton", "Share", "Del", "Del…", "Del …"]
+        var del = foerste(delnavne)
+        if del == nil, let m = foerste(["MoreMenuButton", "More", "Mere", "Page Menu", "Sidemenu", "PageFormatMenuButton"]) { m.tap(); sov(4); billede("b"); ord("b"); del = foerste(delnavne) }
+        guard let d = del else { sig("fandt ikke Del"); trae(safari, 14000); return }
+        d.tap(); sov(9); billede("c"); ord("c")
+        let maal = ["Føj til hjemmeskærm", "Add to Home Screen"]
+        var til = foerste(maal)
+        if til == nil, let v = foerste(["View More", "Vis mere", "Vis flere", "Se mere", "Se flere", "Mere", "More"]) { v.tap(); sov(5); billede("d"); ord("d"); til = foerste(maal) }
+        for i in 0..<5 where til == nil { safari.swipeUp(); sov(3); if i == 0 { billede("d2"); ord("d2") }; til = foerste(maal) }
+        guard let t = til else { sig("fandt ikke Føj til hjemmeskærm"); ord("slut"); return }
+        t.tap(); sov(12); billede("e"); ord("e")
     }
 }
 

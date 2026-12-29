@@ -2,6 +2,10 @@
 (()=>{const t0=Date.now(),id=Math.random().toString(36).slice(2,6),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,W={bedt:0,holdt:0,sluppet:0,fejl:''};
 const send=(h,x)=>{try{fetch('/__log',{method:'POST',keepalive:true,body:JSON.stringify({id,h,sek:+((Date.now()-t0)/1e3).toFixed(1),skjult:document.hidden,app,k:window.NF?NF.k:null,tid:+AUD.currentTime.toFixed(1),pause:AUD.paused,spor:AUD.src.slice(0,4)==='blob',...x})}).catch(()=>{})}catch(e){}};
 send('åben',{ua:navigator.userAgent,sikker:isSecureContext,bred:innerWidth,hoej:innerHeight,laasFindes:!!navigator.wakeLock,sw:!!navigator.serviceWorker});
+/* lyden under lup: rs = hvor meget af filen er klar (4 = nok), ns = 2, hvis der stadig hentes */
+const lup=()=>{try{return{rs:AUD.readyState,ns:AUD.networkState,buf:AUD.buffered.length?+AUD.buffered.end(AUD.buffered.length-1).toFixed(1):0,fil:(AUD.currentSrc||AUD.src).split('/').pop().slice(-40),ac:window.NCTX?NCTX.state+' '+NCTX.currentTime.toFixed(1):'',sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}}catch(e){return{}}};
+['loadstart','loadedmetadata','canplay','playing','waiting','stalled','suspend','abort','emptied'].forEach(h=>AUD.addEventListener(h,()=>{if(document.querySelector('#film'))send('lyd:'+h,lup())}));
+let staar=-1;setInterval(()=>{if(!AUD.paused&&AUD.currentTime===staar)send('STILLE',lup());staar=AUD.paused?-1:AUD.currentTime},4000);
 let sidst=0;AUD.addEventListener('timeupdate',()=>{if(Date.now()-sidst>2900){sidst=Date.now();send('tid')}});
 ['play','pause','ended','error'].forEach(h=>AUD.addEventListener(h,()=>send(h)));
 document.addEventListener('visibilitychange',()=>send(document.hidden?'SKJULT':'SYNLIG',{laas:{...W}}));

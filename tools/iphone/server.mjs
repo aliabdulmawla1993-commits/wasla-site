@@ -3,6 +3,8 @@ import http from 'http';import fs from 'fs';import path from 'path';
 const [,,rod,port,logfil]=process.argv,T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.mp3':'audio/mpeg','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.css':'text/css'};
 const spion=fs.readFileSync(new URL('./spion.js',import.meta.url));fs.writeFileSync(logfil,'');
 http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
+ /* hvornår blev lydfilerne bedt om, og hvornår var de sendt? */
+ if(/\.mp3$|pakke\.php$/.test(p)){const t=Date.now(),skriv=(h,x)=>{try{fs.appendFileSync(logfil,JSON.stringify({ur:Date.now(),h,fil:q.url.split('/').pop().slice(-60),bid:q.headers.range||'',til:q.headers['sec-fetch-dest']||'',...x})+'\n')}catch(e){}};skriv('> hentes');r.on('close',()=>skriv('< sendt',{ms:Date.now()-t,hele:r.writableFinished}))}
  if(p==='/__log'){let b='';q.on('data',d=>b+=d);q.on('end',()=>{try{fs.appendFileSync(logfil,JSON.stringify({ur:Date.now(),...JSON.parse(b)})+'\n')}catch(e){}r.writeHead(204);r.end()});return}
  if(p==='/__spion.js'){r.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'});return r.end(spion)}
  /* det samme svar som nour/pakke.php giver på webhotellet */
