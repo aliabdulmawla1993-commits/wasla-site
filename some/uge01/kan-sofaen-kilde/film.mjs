@@ -1,7 +1,7 @@
 // film.mjs stills 10,80 mappe | klip fra til fil.mp4 | foto x,y,z,a,p,fov lys N fil.jpg   (SK=skala)
 import { createRequire } from 'module'; import fs from 'fs'; import { spawn } from 'child_process'; import { SIDE, N } from './spor.mjs';
 const require = createRequire('/opt/npm-tools/node_modules/'); const { chromium } = require('playwright');
-const [,, slags, A, B, C, D] = process.argv, FPS = 30, R=(process.env.SIDEN||'/home/claude/wasla-site')+'/cases/';
+const [,, slags, A, B, C, D] = process.argv, FPS = 30, R=(process.env.SIDEN||'/arbejde/wasla-site')+'/cases/';
 const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--ignore-gpu-blocklist','--hide-scrollbars'] });
 const p = await b.newPage({ viewport:{width:540,height:960}, deviceScaleFactor:+(process.env.SK||2), isMobile:true, hasTouch:true });
 p.on('pageerror',e=>console.log('PAGEERROR',e.message)); p.on('console',m=>{if(m.type()==='error'&&!/gsi|accounts|ERR_TUNNEL/.test(m.text()))console.log('fejl',m.text().slice(0,200));});
