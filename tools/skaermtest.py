@@ -80,7 +80,7 @@ with sync_playwright() as p:
                 g.evaluate("location.hash='leg'");g.wait_for_timeout(300);g.click(f'.spk[data-s="{id}"]');g.wait_for_timeout(700);slut=False;bred=''
                 for _ in range(900):
                     r=g.evaluate("""()=>{const m=document.querySelector('#mod .mb');if(m.querySelector('.slut'))return 'slut';if(m.querySelectorAll('.ggb[aria-pressed="true"]').length===3)return 'slut';if(document.documentElement.scrollWidth>innerWidth+2)return 'bred';
-const b=[...m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!b.matches('.x,.sfi,.lys,.hh,#lh,#nej,.op,.ok')&&!/^(🔊|🎬)/.test(b.textContent)),n=b.filter(x=>x.matches('.nx,.svi,#ja,#se,#kl,#go,#sgo,.stb,.hj'));if(!b.length)return 'venter';(n[0]||b[Math.floor(Math.random()*b.length)]).click();return 'tryk'}""")
+const b=[...m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!b.matches('.x,.sfi,.lys,.hh,#lh,#nej,.op,.ok')&&!/^(🔊|🎬)/.test(b.textContent)),n=b.filter(x=>x.matches('.nx,.svi,#ja,#se,#kl,#go,#sgo,.stb,.hj'));if(!b.length)return 'venter';if(m.querySelector('.vk')&&Math.random()>.25){const aa=m.querySelector('.vk .op:not(.ok)'),k=b.filter(x=>x.matches('.vk button')),h=x=>x.querySelector('.ba').innerHTML,q=aa?k.find(x=>x!==aa&&h(x)===h(aa)):k[0];if(q){q.click();return 'tryk'}}(n[0]||b[Math.floor(Math.random()*b.length)]).click();return 'tryk'}""")
                     if r=='slut':slut=True;break
                     if r=='bred':bred='for bred'
                     g.wait_for_timeout(200 if r=='venter' else 110)
@@ -95,3 +95,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # og med teksten, der går videre, når stemmen hænger
 # samlet udgave 9c90c28
 # samlet udgave 61e806e med de sjovere spil
+# og a081057: lanternen, bogen og telefonen på langs
