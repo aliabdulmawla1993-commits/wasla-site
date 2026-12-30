@@ -20,8 +20,8 @@ def tape(txt,s=92):
   h=136;im=Image.new('RGBA',(w+90,h+20),(0,0,0,0));d=ImageDraw.Draw(im);r=np.random.default_rng(len(txt))
   L=[(6+r.integers(0,12),8+i*(h-4)/9) for i in range(10)];Rr=[(w+82-r.integers(0,12),8+i*(h-4)/9) for i in range(10)][::-1]
   d.polygon([(a+4,c+6) for a,c in L+Rr],fill=(60,38,15,90));d.polygon(L+Rr,fill=GUL+(255,));d.text((45+w/2,8+h/2),txt,font=f,fill=INK,anchor='mm');return im
-SC=[('1',8,None),('2',6,'Tegn rummene, og se m²'),('3',5,'Sæt døre og vinduer i'),('4',4,'Tryk 3D, og se huset'),('5',4,'Skift facaden'),('6',3,'Løft taget af'),('7',3,'Skær huset over'),('8',4,'Se, hvor skyggen falder'),('9',3,'Se rørene i et helt hotel')]
-C1=tape('Kan du tegne en streg?');C2=tape('Så kan du bygge i 3D');CP={k:tape(c) for k,_,c in SC if c}
+SC=[('1',8,None),('2',6,'Tegn rummene, og se m²'),('3',5,'Sæt døre og vinduer i'),('4',4,'Tryk 3D, og se huset'),('5',4,'Skift facaden'),('6',3,'Løft taget af'),('7',3,'Skær huset over'),('8',4,'Se, hvor skyggen falder'),('9',3,'Se rørene i et opdigtet hotel')]
+C1=tape('Kan du tegne en streg?');C2=tape('Så kan du tegne et hus i 3D');CP={k:tape(c) for k,_,c in SC if c}
 def baand(im,p): # målebånd som fremdrift
   d=ImageDraw.Draw(im);y0=312;x1=60+int(960*p);d.rectangle([60,y0,x1,y0+46],fill=(250,204,28));cm=0
   for i,xx in enumerate(range(60,x1-2,12)):
