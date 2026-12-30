@@ -493,7 +493,7 @@ document.write('<link rel="stylesheet" href="/nour/liv.css?v=8"'+(document.docum
 <div class="apane" data-t="vok" hidden><div class="grid" id="vinfo2"></div><div class="game" style="margin-top:16px"><div><div class="note" style="margin:0">Vælg et bogstav og hør det med a, i og u</div><select id="vsel" aria-label="Vælg bogstav"></select></div><div class="abc" id="syl" style="flex:1;grid-template-columns:repeat(3,90px)"></div></div></div>
 <div class="apane" data-t="ord" hidden><div class="qtabs" id="wgrp"></div><div class="words" id="words"></div></div>
 <div class="apane" data-t="tal" hidden><div class="words" id="nums"></div></div>
-<div class="apane" data-t="skriv" hidden><div class="skriv"><canvas id="pad" aria-label="Skriv bogstavet"></canvas><div class="skbar"><button class="btn b2" id="skp">←</button><b id="skl"></b><button class="btn b2" id="skn">→</button><button class="btn b2" id="sks">🔊</button><button class="btn b1" id="skc">Ryd</button></div><p class="note">Følg det gule bogstav med fingeren. Husk at starte fra højre.</p></div></div>
+<div class="apane" data-t="skriv" hidden><div class="skriv"><canvas id="pad" aria-label="Skriv bogstavet"></canvas><div class="skbar"><button class="btn b2" id="skp" aria-label="Tilbage">←</button><b id="skl"></b><button class="btn b2" id="skn" aria-label="Næste">→</button><button class="btn b2" id="sks" aria-label="Hør">🔊</button><button class="btn b1" id="skc">Ryd</button></div><p class="note">Følg det gule bogstav med fingeren. Husk at starte fra højre.</p></div></div>
 <div class="apane" data-t="spil" hidden>
 <div class="game"><div><div class="note" style="margin:0">Spil 1: Find bogstavet</div><div class="ask" id="gAsk">Tryk Start</div></div><span class="sc" id="gSc">0 point</span><button class="btn b1" id="gBtn">▶ Start</button></div>
 <div class="qz" style="margin-top:16px"><div class="note" style="margin:0 0 10px">Spil 2: Hvad hedder det på arabisk?</div><div id="wgame"><button class="btn b1" id="wstart">▶ Start ordspillet</button></div></div>
@@ -1055,7 +1055,7 @@ let LT=0;
 function arTab(t){$$('#atabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.apane').forEach(p=>p.hidden=p.dataset.t!==t);if(t==='skriv')setTimeout(drawGuide,30)}
 $$('#atabs button').forEach(b=>b.onclick=()=>arTab(b.dataset.t));
 /* former */
-$('#forms').innerHTML=ABC.map((a,i)=>{const L=a[0],nj=NONJOIN.includes(L);return `<div class="fm"><div class="fh"><b>${a[1]}</b><button class="ly" data-i="${i}">🔊</button></div><div class="frow"><span><i class="ar">${L}</i><small>alene</small></span><span><i class="ar">${nj?L:L+ZW}</i><small>først</small></span><span><i class="ar">${nj?ZW+L:ZW+L+ZW}</i><small>midt</small></span><span><i class="ar">${ZW+L}</i><small>sidst</small></span></div></div>`}).join('');
+$('#forms').innerHTML=ABC.map((a,i)=>{const L=a[0],nj=NONJOIN.includes(L);return `<div class="fm"><div class="fh"><b>${a[1]}</b><button class="ly" data-i="${i}" aria-label="Hør">🔊</button></div><div class="frow"><span><i class="ar">${L}</i><small>alene</small></span><span><i class="ar">${nj?L:L+ZW}</i><small>først</small></span><span><i class="ar">${nj?ZW+L:ZW+L+ZW}</i><small>midt</small></span><span><i class="ar">${ZW+L}</i><small>sidst</small></span></div></div>`}).join('');
 $$('#forms .ly').forEach(b=>b.onclick=()=>say(ANAME[+b.dataset.i],'ar-SA','bogstav-'+b.dataset.i));
 /* vokaler */
 $('#vinfo2').innerHTML=VOWEL_INFO.map(v=>`<div class="card vi"><div class="ar" style="font-size:44px;text-align:center">بـ${v.h}</div><h3>${v.n}</h3><p>${v.d}</p></div>`).join('');
