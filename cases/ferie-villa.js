@@ -8,6 +8,8 @@ export const UV={uSky:{value:new T.Color(1,1,1)},uSun:{value:new T.Color(1,1,1)}
 let R=null,aniso=4;const TX=new Map(),tl=new T.TextureLoader();
 export function start(r,boelger,ro){R=r;aniso=Math.min(8,r.capabilities.getMaxAnisotropy());UV.uN.value=boelger;UV.uVind.value=ro?0:1;}
 const tex=(u,srgb)=>{let t=TX.get(u);if(!t){t={};t.k=new Promise(ok=>{t.t=tl.load(u,q=>{R.initTexture(q);ok();},null,()=>ok());});if(srgb)t.t.colorSpace=T.SRGBColorSpace;t.t.wrapS=t.t.wrapT=T.RepeatWrapping;t.t.anisotropy=aniso;TX.set(u,t);}return t.t;};
+/* samme malede materialer til naboerne, i deres eget mål */
+export async function del(n,f){const a=tex(EGNE+n+'.webp?v=1',true),b=tex(EGNE+n+'-n.webp?v=1',false);await Promise.all([TX.get(EGNE+n+'.webp?v=1').k,TX.get(EGNE+n+'-n.webp?v=1').k]);if(!a.image)throw new Error(n);return[a,b].map(t=>{const q=t.clone();q.repeat.set(f,f);q.needsUpdate=true;return q;});}
 /* navn: [billede, ruhed, metal, normalstyrke, refleks, egen mappe] */
 const MT={planke:['planke',.40,0,.45,1,1],terrasse:['terrasse',.62,0,.75,.45,1],panel:['panel',.8,0,.6,.3,1],straa:['straa',1,0,1.15,.10,1],flet:['flet',.86,0,.9,.22,1],jute:['jute',1,0,1,.1,1],
  puds:['puds',.93,0,.5,.3],travertin:['travertin',.42,0,.4,.8],eg:['eg',.56,0,0,.55],linned:['linned',.96,0,.55,.22],boucle:['boucle',1,0,1.1,.2],gardin:['linned',1,0,.3,.1],farve:[0,.55,0,0,.5],blank:[0,.12,0,0,1],metal:[0,.34,1,0,1],spejl:[0,.03,1,0,1],skaerm:[0,1,0,0,.1],blade:[0,.5,0,0,.5],poolflise:['fliser',.25,0,.4,.4,0,0x57c3c4]};
