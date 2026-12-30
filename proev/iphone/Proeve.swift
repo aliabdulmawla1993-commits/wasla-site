@@ -4,6 +4,7 @@ import XCTest
 final class Proeve: XCTestCase {
     let app = XCUIApplication(bundleIdentifier: "com.mitnour.app"), hjem = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     var navn = ""
+    static var ingenKnap = false
 
     override func setUp() { continueAfterFailure = true }
     func sov(_ s: Double) { Thread.sleep(forTimeInterval: s) }
@@ -43,7 +44,7 @@ final class Proeve: XCTestCase {
         // pause og afspil på låseskærmen
         let p = hjem.buttons.matching(NSPredicate(format: "label ==[c] 'pause'")).firstMatch
         if p.waitForExistence(timeout: 6) { let m = log().count; p.tap(); sig(vent(8, { self.log().dropFirst(m).contains { $0.contains("\"h\":\"pause\"") } }), "pause fra låseskærmen"); let q = hjem.buttons.matching(NSPredicate(format: "label ==[c] 'play'")).firstMatch; if q.waitForExistence(timeout: 5) { q.tap() } }
-        else { sig(false, "ingen pauseknap på låseskærmen"); print(hjem.debugDescription.prefix(9000)) }
+        else { Self.ingenKnap = true } // test5Kontrol afgør, om det er appen eller simulatoren
         sov(3); XCUIDevice.shared.press(.home); sov(2); app.activate(); maerke("TILBAGE"); sov(5); billede("d-tilbage")
     }
     func test2Placering() {
@@ -56,6 +57,14 @@ final class Proeve: XCTestCase {
         let alle = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Maghrib'")).allElementsBoundByIndex.filter { $0.isHittable }
         (alle.last ?? k).tap(); sig(svar(["Allow", "Tillad"]), "telefonen spørger om beskeder")
         sig(vent(30, { self.log().dropFirst(n).contains { $0.range(of: "\"bud\":1[0-4]", options: .regularExpression) != nil } }), "påmindelser er lagt på telefonen"); sov(1); billede("b")
+    }
+    /// Viser simulatoren overhovedet knapper på låseskærmen? Kun hvis den gør, er det en fejl, at appens mangler.
+    func test5Kontrol() {
+        _ = aabn("kontrol"); sov(4); XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sov(6); XCUIDevice.shared.press(.home); sov(4); billede("laaseskaerm")
+        let kan = hjem.buttons.matching(NSPredicate(format: "label ==[c] 'pause'")).firstMatch.waitForExistence(timeout: 6)
+        if kan { sig(!Self.ingenKnap, "appens knapper på låseskærmen (kontrollen har dem)") }
+        else if Self.ingenKnap { print("PRØVE UVIST simulatoren viser slet ikke knapper på låseskærmen, heller ikke for Apples egen afspiller. Skal ses på en rigtig iPhone") }
+        XCUIDevice.shared.press(.home); sov(2)
     }
     func test4Laas() {
         _ = aabn("privatliv"); let k = app.webViews.links["Wasla"].firstMatch; guard k.waitForExistence(timeout: 20) else { return sig(false, "fandt ikke linket") }

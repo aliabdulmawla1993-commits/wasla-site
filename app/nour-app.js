@@ -153,7 +153,7 @@ function planlaeg() {
       var t = prayTimes(new Date(nu + d * 864e5), s[1], s[2], s[3]);
       BOEN.forEach(function (k) {
         if (!v[k] || t[k] - nu < 3e4 || ud.length > 59) return;
-        ud.push({ id: NR + ud.length, title: o.tid.replace('{b}', navn(k)), body: (ci === 'gps' ? '' : s[0] + ' · ') + fmt(t[k]), channelId: 'boen', isExactNotification: false, schedule: { at: t[k].toISOString(), allowWhileIdle: true } });
+        ud.push({ id: NR + ud.length, title: o.tid.replace('{b}', navn(k)), body: (ci === 'gps' ? '' : s[0] + ' · ') + fmt(t[k]), channelId: 'boen', isExactNotification: false, schedule: { at: new Date(+t[k]) /* skal være en dato: får iPhone tekst, viser den beskeden med det samme */, allowWhileIdle: true } });
       });
     }
     gem.set('nour_budt', nu);
@@ -169,9 +169,10 @@ function kort() {
   BOEN.forEach(function (b) {
     var l = lav('label', 'budb'), i = lav('input'), s = lav('span', '', navn(b)); i.type = 'checkbox'; i.value = b; l.append(i, s); r.append(l);
     i.onchange = function () {
-      var v = gem.get('nour_bud') || {}; if (i.checked) v[b] = 1; else delete v[b];
-      var videre = function () { ind.hidden = true; gem.set('nour_bud', Object.keys(v).length ? v : null); vis(); planlaeg().catch(function () {}) };
-      if (!i.checked) return videre();
+      var til = i.checked;
+      /* læs valgene igen til sidst: der kan være trykket på flere, mens telefonen spurgte om lov */
+      var videre = function () { var v = gem.get('nour_bud') || {}; if (til) v[b] = 1; else delete v[b]; ind.hidden = true; gem.set('nour_bud', Object.keys(v).length ? v : null); vis(); planlaeg().catch(function () {}) };
+      if (!til) return videre();
       besked('requestPermissions').then(function (p) { if (p.display === 'granted') return videre(); m.textContent = o.nej; ind.hidden = false; vis() }).catch(vis);
     };
   });

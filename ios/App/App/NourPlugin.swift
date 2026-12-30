@@ -1,6 +1,9 @@
 import AVFoundation
 import Capacitor
 import CoreLocation
+#if DEBUG
+import MediaPlayer
+#endif
 import UIKit
 import WebKit
 
@@ -19,9 +22,26 @@ final class NourController: CAPBridgeViewController {
         if let side = UserDefaults.standard.string(forKey: "side"), side.range(of: "^[a-z]+(:[0-9]+)?$", options: .regularExpression) != nil {
             let js = "window.NOUR_SIDE='\(side)';document.addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.src='/app/spion.js';document.body.append(s)})"
             webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            if side == "kontrol" { Self.kontrol() }
         }
         #endif
     }
+
+    #if DEBUG
+    /// Kontrol til prøven: lyd og låseskærm på Apples egen måde, uden om siden. Ses den heller ikke, viser simulatoren slet ikke knapperne.
+    private static var spiller: AVAudioPlayer?
+    private static func kontrol() {
+        guard let fil = Bundle.main.url(forResource: "historie-nuh-0", withExtension: "mp3", subdirectory: "public/cases/nour-lyd") else { return }
+        try? AVAudioSession.sharedInstance().setActive(true)
+        spiller = try? AVAudioPlayer(contentsOf: fil)
+        spiller?.numberOfLoops = -1
+        spiller?.play()
+        let knapper = MPRemoteCommandCenter.shared()
+        knapper.playCommand.addTarget { _ in Self.spiller?.play(); return .success }
+        knapper.pauseCommand.addTarget { _ in Self.spiller?.pause(); return .success }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = [MPMediaItemPropertyTitle: "Kontrol", MPMediaItemPropertyPlaybackDuration: 600, MPNowPlayingInfoPropertyPlaybackRate: 1]
+    }
+    #endif
 }
 
 /// Broen mellem siden og telefonen. Kaldes kun fra app/nour-app.js.

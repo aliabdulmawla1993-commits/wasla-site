@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prøver appen på en iPhone- og en iPad-simulator.  iphone.sh <App.app> <mappe til resultater>
-set -u; APP=$1; UD=$2; ID=com.mitnour.app; HER=$(cd "$(dirname "$0")" && pwd); mkdir -p /tmp/skud "$UD"; : > /tmp/skud/log.txt; FEJL=0
+set -u; APP=$(cd "$1" && pwd) || exit 1; mkdir -p "$2"; UD=$(cd "$2" && pwd); ID=com.mitnour.app; HER=$(cd "$(dirname "$0")" && pwd); mkdir -p /tmp/skud "$UD"; : > /tmp/skud/log.txt; FEJL=0
 find_() { xcrun simctl list devices available -j | python3 -c "
 import json,sys,re
 D=json.load(sys.stdin)['devices'];V=sorted((tuple(int(t) for t in re.search(r'iOS-(.*)',r)[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-' in r for d in l if re.match(sys.argv[1],d['name']))
@@ -32,12 +32,14 @@ for x in open('/tmp/skud/log.txt',encoding='utf8',errors='replace'):
 a=[i for i,x in enumerate(L) if x['h']=='### LÅST']; b=[i for i,x in enumerate(L) if x['h']=='### VÆKKES']
 if not(a and b): print('PRØVE FEJL telefonen blev ikke låst')
 else:
-    foer=[x for x in L[:a[-1]] if x['h']=='tid'][-1:]; inde=[x for x in L[a[-1]:b[-1]] if x['h']=='tid' and not x['pause']]; sek=(inde[-1]['ur']-L[a[-1]]['ur'])/1e3 if inde else 0
-    print('PRØVE','OK  ' if sek>45 else 'FEJL',f'stemmen fortsætter med låst telefon: {sek:.0f} af 55 s |','før',foer and (foer[0]['del'],foer[0]['tid']),'| sidst',inde and (inde[-1]['del'],inde[-1]['tid'],'skjult' if inde[-1]['skjult'] else 'synlig'))
+    # telefonen samler nogle af sidens linjer sammen, mens den er låst. Derfor tæller det, hvor langt fortællingen er nået, når den vækkes
+    foer=[x for x in L[:a[-1]] if x['h']=='tid'][-1:]; inde=[x for x in L[a[-1]:] if x['h']=='tid' and not x['pause']]; efter=[x for x in inde if x['ur']>=L[b[-1]]['ur']][:1]; inde=efter or inde[-1:]
+    gik=(inde[-1]['ur']-foer[0]['ur'])/1e3 if inde and foer else 0; laast=(L[b[-1]]['ur']-L[a[-1]]['ur'])/1e3; sek=inde[-1]['tid']-foer[0]['tid'] if gik else 0
+    print('PRØVE','OK  ' if efter and laast>50 and sek>gik-5 else 'FEJL',f'stemmen fortsætter med låst telefon i {laast:.0f} s: fortalt {sek:.0f} s på {gik:.0f} s |','før',foer and (foer[0]['del'],foer[0]['tid']),'| sidst',inde and (inde[-1]['del'],inde[-1]['tid'],'skjult' if inde[-1]['skjult'] else 'synlig'))
 for x in L:
     if x['h'] in ('KODEFEJL','AFVIST'): print('PRØVE FEJL',x['h'],x.get('t'))
 P
 # 3) iPad
-I=$(find_ 'iPad Pro 13|iPad Air 13|iPad'); D=$I; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; start da hjem; sleep 25; xcrun simctl io "$D" screenshot "$UD/i-ipad-forside.png"; start da film:2; sleep 14; xcrun simctl io "$D" screenshot "$UD/i-ipad-film.png"
+I=$(find_ 'iPad (Pro|Air) 13' || find_ 'iPad'); D=$I; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; start da hjem; sleep 25; xcrun simctl io "$D" screenshot "$UD/i-ipad-forside.png"; start da film:2; sleep 14; xcrun simctl io "$D" screenshot "$UD/i-ipad-film.png"
 ls ~/Library/Logs/DiagnosticReports/App*.ips >/dev/null 2>&1 && { echo "PRØVE FEJL appen lukkede ned"; cp ~/Library/Logs/DiagnosticReports/App*.ips "$UD/"; }
 cp /tmp/skud/* "$UD/" 2>/dev/null; exit 0

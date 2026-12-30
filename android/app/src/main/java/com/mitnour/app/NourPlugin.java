@@ -8,13 +8,13 @@ import android.content.Intent;
 import android.location.Location;
 import android.location.LocationManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.view.WindowManager;
 import androidx.core.content.ContextCompat;
+import androidx.core.util.Consumer;
 import androidx.core.location.LocationManagerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -24,6 +24,8 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Broen mellem siden og telefonen. Kaldes kun fra app/nour-app.js. */
 @CapacitorPlugin(name = "Nour", permissions = { @Permission(alias = "sted", strings = { Manifest.permission.ACCESS_COARSE_LOCATION }) })
@@ -77,43 +79,69 @@ public class NourPlugin extends Plugin {
         else call.reject("Ingen adgang til placeringen", "NEJ");
     }
 
+    /**
+     * Spørger alle de måder, telefonen kan finde sig selv på, og tager det første svar. Ikke alle telefoner har netværksplacering.
+     * Appen har kun lov til omtrentlig placering, så Android gør altid svaret groft, også når det kommer fra GPS.
+     */
     @SuppressLint("MissingPermission")
     private void find(PluginCall call) {
         LocationManager m = (LocationManager) getContext().getSystemService(Context.LOCATION_SERVICE);
-        String fra = null;
-        for (String p : new String[] { Build.VERSION.SDK_INT >= 31 ? LocationManager.FUSED_PROVIDER : LocationManager.NETWORK_PROVIDER, LocationManager.NETWORK_PROVIDER })
-            if (fra == null && m.getAllProviders().contains(p) && m.isProviderEnabled(p)) fra = p;
-        if (fra == null) {
+        List<String> veje = new ArrayList<>();
+        for (String p : new String[] { "fused", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER })
+            if (m.getAllProviders().contains(p) && m.isProviderEnabled(p)) veje.add(p);
+        if (veje.isEmpty()) {
             call.reject("Placeringen er slået fra på telefonen", "FRA");
             return;
         }
-        String p = fra;
         CancellationSignal stop = new CancellationSignal();
-        boolean[] svaret = { false };
         Handler ur = new Handler(Looper.getMainLooper());
-        java.util.function.Consumer<Location> svar = (x) -> {
+        // Alt herunder kører på hovedtråden, så de to felter kan ikke komme i vejen for hinanden
+        boolean[] svaret = { false };
+        int[] venter = { veje.size() };
+        Runnable giv = () -> {
             if (svaret[0]) return;
             svaret[0] = true;
-            Location l = x;
-            try {
-                if (l == null) l = m.getLastKnownLocation(p);
-            } catch (Exception e) {
-                // ingen gemt placering
-            }
+            stop.cancel();
+            Location l = sidste(m);
             if (l == null) call.reject("Placeringen blev ikke fundet", "TID");
-            else call.resolve(new JSObject().put("la", l.getLatitude()).put("lo", l.getLongitude()).put("n", l.getAccuracy()));
+            else svar(call, l);
+        };
+        Consumer<Location> kom = (l) -> {
+            venter[0]--;
+            if (svaret[0]) return;
+            if (l != null) {
+                svaret[0] = true;
+                stop.cancel();
+                svar(call, l);
+            } else if (venter[0] == 0) giv.run();
         };
         ur.post(() -> {
-            try {
-                LocationManagerCompat.getCurrentLocation(m, p, stop, ContextCompat.getMainExecutor(getContext()), svar::accept);
-            } catch (Exception e) {
-                svar.accept(null);
-            }
+            for (String p : veje)
+                try {
+                    LocationManagerCompat.getCurrentLocation(m, p, stop, ContextCompat.getMainExecutor(getContext()), kom);
+                } catch (Exception e) {
+                    kom.accept(null); // ældre Android giver ikke GPS til apps med omtrentlig placering
+                }
         });
-        ur.postDelayed(() -> {
-            stop.cancel();
-            svar.accept(null);
-        }, 12_000);
+        ur.postDelayed(giv, 12_000);
+    }
+
+    /** Den nyeste placering, telefonen allerede kender. Til bønnetider er den god nok. */
+    @SuppressLint("MissingPermission")
+    private static Location sidste(LocationManager m) {
+        Location bedst = null;
+        for (String p : m.getAllProviders())
+            try {
+                Location l = m.getLastKnownLocation(p);
+                if (l != null && (bedst == null || l.getTime() > bedst.getTime())) bedst = l;
+            } catch (Exception e) {
+                // ingen adgang til netop den
+            }
+        return bedst;
+    }
+
+    private static void svar(PluginCall call, Location l) {
+        call.resolve(new JSObject().put("la", l.getLatitude()).put("lo", l.getLongitude()).put("n", l.getAccuracy()));
     }
 
     // ── Ud af appen: kun efter forældrelåsen ──

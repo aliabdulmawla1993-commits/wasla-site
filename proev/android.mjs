@@ -42,7 +42,8 @@ const tilladt = sh(`dumpsys package ${ID} | grep -E "^ +android.permission|reque
 check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|EXACT_ALARM|READ_|AD_ID/.test(tilladt), "appen beder kun om det nødvendige");
 
 // Dansk, som de fleste vil bruge den
-await p.evaluate(() => localStorage.setItem("nour_lang", "da")); p.done(); p = await start(); shot("2-forside-dansk");
+await p.evaluate(() => localStorage.setItem("nour_lang", "da")); await wait(8000); /* telefonen gemmer med lidt forsinkelse */ p.done(); p = await start(); shot("2-forside-dansk");
+check(await p.evaluate(() => NOUR_LANG) === "da", "valgt sprog bliver husket, når appen lukkes");
 
 // ── Fortælling: skærmen låses undervejs ──
 await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot("3-historier");
@@ -72,7 +73,7 @@ await p.evaluate(() => { NOUR_TALE.vaelg("da"); location.hash = "leg"; }); await
 await p.evaluate(() => { location.hash = "koran"; }); await wait(2000); await p.evaluate(() => openSurah(112)); await wait(3000); await tryk(p, "#qall"); await wait(6000); shot("9-koran-uden-net");
 check(await p.evaluate(() => AUD.paused || !!AUD.error), "recitationen stopper roligt uden net");
 sh("cmd connectivity airplane-mode disable || (svc wifi enable; svc data enable)"); await wait(9000);
-await p.evaluate(() => { stopAll(); document.querySelector("#qall").click(); }); await wait(12_000); const q = await lyd(p); check(!q.pause && q.tid > .5, "recitationen spiller, når nettet er tilbage", JSON.stringify(q)); shot("9b-koran");
+await p.evaluate(() => { stopAll(); document.querySelector("#qall").click(); }); await wait(9000); const q0 = await lyd(p); await wait(3000); const q = await lyd(p); /* to målinger: versene er korte */ check(!q.pause && !q.fejl && (q.src !== q0.src || q.tid > q0.tid + 1), "recitationen spiller, når nettet er tilbage", JSON.stringify(q)); shot("9b-koran");
 await p.evaluate(() => { stopAll(); closeMod(); });
 
 // ── Bønnetider: kun omtrentlig placering ──
@@ -80,7 +81,7 @@ adb("emu", "geo", "fix", "10.2039", "56.1629"); await p.evaluate(() => { locatio
 await tryk(p, "#bon [data-gps]"); await wait(5000); shot("10-placering-spoerger");
 p.done(); sh(`pm grant ${ID} android.permission.ACCESS_COARSE_LOCATION`); await wait(1500); if (!front()) sh("input keyevent 4"); await wait(1500);
 p = await start(); for (let i = 0; i < 5; i++) { adb("emu", "geo", "fix", String(10.2039 + i / 1000), "56.1629"); await wait(1000); }
-await p.evaluate(() => { location.hash = "bon"; }); await wait(1200); await tryk(p, "#bon [data-gps]"); await wait(14_000); shot("11-bon");
+await p.evaluate(() => { location.hash = "bon"; }); await wait(1200); await tryk(p, "#bon [data-gps]"); for (let i = 0; i < 14; i++) { adb("emu", "geo", "fix", String(10.2039 + i / 1000), "56.1629"); await wait(1000); } shot("11-bon");
 const g = await p.evaluate(() => ({ ci, gps, note: document.querySelector("#ptNote").textContent, tekst: document.querySelector("#gpsM").textContent })); check(g.ci === "gps" && g.gps, "bønnetider efter placeringen", JSON.stringify(g));
 
 // ── Påmindelser ──
@@ -92,7 +93,8 @@ const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefon
 const naeste = await p.evaluate(() => Math.min(...["fajr", "dhuhr", "asr", "maghrib", "isha"].flatMap((k) => [0, 1].map((d) => +prayTimes(new Date(Date.now() + d * 864e5), ...sted().slice(1))[k])).filter((t) => t > Date.now() + 6e4)));
 p.done(); sh("input keyevent 3");
 try { adb("root"); await wait(6000); adb("wait-for-device"); sh("settings put global auto_time 0"); const d = new Date(naeste - 8000), n = (x) => String(x).padStart(2, "0"); sh(`date -u ${n(d.getUTCMonth() + 1)}${n(d.getUTCDate())}${n(d.getUTCHours())}${n(d.getUTCMinutes())}${d.getUTCFullYear()}.${n(d.getUTCSeconds())}`); } catch (x) { console.log("    uret kunne ikke flyttes", String(x).slice(0, 200)); }
-let kom = ""; for (let i = 0; i < 30 && !kom; i++) { await wait(10_000); kom = (sh("dumpsys notification --noredact | grep -a -A40 'pkg=com.mitnour.app' | grep -a -E 'android.(title|text)=' || true").match(/android\.t.*/g) || []).join(" | "); }
+let kom = ""; for (let i = 0; i < 75 && !kom; i++) { await wait(10_000); kom = (sh("dumpsys notification --noredact | grep -a -A40 'pkg=com.mitnour.app' | grep -a -E 'android.(title|text)=' || true").match(/android\.t.*/g) || []).join(" | "); }
+if (kom) console.log(`    beskeden var der ${Math.round((+sh("date +%s") * 1000 - naeste) / 1000)} sekunder efter bønnetiden`);
 sh("cmd statusbar expand-notifications"); await wait(2500); shot("13-besked"); check(/Det er tid til/.test(kom), "beskeden kommer ved bønnetid", kom); sh("cmd statusbar collapse");
 
 // ── Forældrelås ──
