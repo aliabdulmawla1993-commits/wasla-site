@@ -56,11 +56,33 @@ const naeste=(el,f)=>{const d=document.createElement('div');d.className='lgk';d.
 /* andre valgmuligheder, uden to med samme billede eller betydning */
 function andre(liste,ret,n,k){const ud=[],s=new Set([k(ret)]);for(const x of mix(liste)){if(ud.length===n)break;if(s.has(k(x)))continue;s.add(k(x));ud.push(x)}return ud}
 
+/* ---------- røre og trække: virker ens med finger og mus. Et tryk uden at trække er stadig et tryk ---------- */
+const under=(x,y,maal,b)=>document.elementsFromPoint(x,y).map(e=>e.closest(maal)).find(e=>e&&e!==b);
+const glid=(b,dx,dy,ms=320)=>{if(b.animate&&!ro())b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:ms,easing:'cubic-bezier(.3,.8,.4,1)'})};
+function traekbar(b,maal,slip){let p=null,x=0,y=0,d=false,stop=0,o=null;const ren=()=>{o&&o.classList.remove('over');o=null;b.classList.remove('loeft');b.style.transform='';p=null};
+ b.classList.add('tb');b.addEventListener('pointerdown',e=>{if(e.button||b.disabled||b.classList.contains('laast'))return;p=e.pointerId;x=e.clientX;y=e.clientY;d=false;try{b.setPointerCapture(p)}catch(_){}});
+ b.addEventListener('pointermove',e=>{if(p!==e.pointerId)return;const dx=e.clientX-x,dy=e.clientY-y;if(!d&&Math.hypot(dx,dy)<9)return;if(!d){d=true;b.classList.add('loeft');klang('luft')}b.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;const m=under(e.clientX,e.clientY,maal,b);if(m!==o){o&&o.classList.remove('over');o=m||null;o&&o.classList.add('over')}});
+ b.addEventListener('pointerup',e=>{if(p!==e.pointerId)return;const m=d&&under(e.clientX,e.clientY,maal,b),dx=e.clientX-x,dy=e.clientY-y,f=d;ren();if(!f)return;stop=e.timeStamp+400;if(!m||slip(m,dx,dy)!==true)glid(b,dx,dy)});
+ b.addEventListener('pointercancel',ren);b.addEventListener('click',e=>{if(e.detail&&e.timeStamp<stop){stop=0;e.preventDefault();e.stopImmediatePropagation()}},true)}
+/* første gang viser en finger, hvad man gør, så de små ikke behøver at læse */
+function visFinger(fra,til){if(!fra||!til||!fra.animate||ro())return;let vaek=false;const nej=()=>{vaek=true};addEventListener('pointerdown',nej,{capture:true,once:true});vent(900,()=>{removeEventListener('pointerdown',nej,true);if(vaek||!fra.isConnected||!til.isConnected)return;const a=fra.getBoundingClientRect(),c=til.getBoundingClientRect(),e=document.createElement('div'),x=c.x+c.width/2-a.x-a.width/2,y=c.y+c.height/2-a.y-a.height/2;e.className='nlfl finger';e.setAttribute('aria-hidden','true');e.textContent='👆';e.style.cssText=`left:${a.x+a.width/2-26}px;top:${a.y+a.height/2-10}px;width:52px;height:52px`;document.body.append(e);
+ const v=()=>{e.remove();removeEventListener('pointerdown',v,true);removeEventListener('scroll',v,true)};addEventListener('pointerdown',v,true);addEventListener('scroll',v,true);e.animate([{transform:'none',opacity:0},{transform:'none',opacity:1,offset:.15},{transform:`translate(${x}px,${y}px)`,opacity:1,offset:.8},{transform:`translate(${x}px,${y}px)`,opacity:0}],{duration:1900,iterations:2,easing:'ease-in-out'}).onfinish=v})}
+
 /* ---------- spil alene ---------- */
-function hoer(el,g){const R=mix(ORD).slice(0,8);let i=0,s=0;(function ny(){if(i>=R.length)return slut(el,g,s);const o=R[i],op=mix([o,...andre(i<4?ORD:ORD.filter(x=>x.g===o.g),o,i<4?2:3,x=>x.em)]);
- el.innerHTML=bar(i,R.length,s)+`<div class="lgm"><button class="stor hh" aria-label="Hør igen">🔊</button></div><div class="bil lan n${op.length}">${op.map(x=>`<button data-v0="${x.id}" aria-label="${x.da}">${x.em}</button>`).join('')}</div><div class="sv" aria-live="polite"></div>`;
+function hoer(el,g){const R=mix(ORD).slice(0,8);let i=0,s=0;(function ny(){if(i>=R.length)return slut(el,g,s);const o=R[i],op=mix([o,...andre(i<4?ORD:ORD.filter(x=>x.g===o.g),o,i<4?3:5,x=>x.em)]);
+ el.innerHTML=bar(i,R.length,s)+`<div class="lgm hhr"><button class="stor hh" aria-label="Hør igen">🔊</button><p class="lgq">Flyt lygten rundt i mørket, og tryk på det, du hørte.</p></div><div class="nat n${op.length}"><i class="nmn" aria-hidden="true"></i>${op.map((x,k)=>`<button data-v0="${x.id}" aria-label="${x.da}" style="--dx:${(k*37%5-2)*7}%;--dy:${(k*53%5-2)*6}%">${x.em}</button>`).join('')}<i class="lygte" aria-hidden="true" data-nt><b>🔦</b></i></div><div class="sv" aria-live="polite"></div>`;
  el.querySelector('.hh').onclick=()=>sigOrd(o);sigOrd(o);
- valg(el,o.id,f=>{if(f)s++;i++;el.querySelector('.sv').innerHTML=`<span class="ar">${o.ar}</span> <i data-nt>${o.tr}</i> · <b>${o.da}</b>`;sigOrd(o);vent(2400,ny)})})()}
+ const n=el.querySelector('.nat'),l=n.querySelector('.lygte');let X=0,Y=0,nk=null,roert=false;
+ const til=(x,y)=>{const b=n.getBoundingClientRect();X=Math.max(0,Math.min(b.width,x-b.x));Y=Math.max(0,Math.min(b.height,y-b.y));l.style.transform=`translate(${X}px,${Y}px)`},midt=b=>{const r=b.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},
+ lyst=b=>{const c=n.getBoundingClientRect(),m=midt(b);return Math.hypot(m[0]-c.x-X,m[1]-c.y-Y)<l.offsetWidth*.42};
+ const foerst=n.querySelector('button');til(...midt(foerst));l.classList.add('blid');if(!i)[1,2,0].forEach((k,j)=>vent(1300*(j+1),()=>{if(!roert)til(...midt(n.querySelectorAll('button')[k]))}));
+ const roer=()=>{if(!roert){roert=true;l.classList.remove('blid')}};
+ n.addEventListener('pointerdown',e=>{roer();const b=e.target.closest('button');nk={b,ok:!b||lyst(b),x:e.clientX,y:e.clientY};til(e.clientX,e.clientY)});
+ n.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||nk){roer();til(e.clientX,e.clientY)}});const slip=()=>setTimeout(()=>nk=null,60);n.addEventListener('pointerup',slip);n.addEventListener('pointercancel',slip);
+ n.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){roert=true;l.classList.add('blid');til(...midt(e.target))}});
+ /* et tryk i mørket tænder kun lyset; ligger tingen i lyset, er det et svar */
+ n.addEventListener('click',e=>{if(e.detail&&nk&&(!nk.ok||Math.hypot(e.clientX-nk.x,e.clientY-nk.y)>12)){e.stopPropagation();e.preventDefault()}},true);
+ valg(el,o.id,f=>{if(f)s++;i++;n.classList.add('dag');el.querySelector('.sv').innerHTML=`<span class="ar">${o.ar}</span> <i data-nt>${o.tr}</i> · <b>${o.da}</b>`;sigOrd(o);vent(2600,ny)})})()}
 
 function mangler(el,g){let i=0,s=0;const af=6;(function ny(){if(i>=af)return slut(el,g,s);const n=Math.min(4+Math.floor(i/2),6),v=andre(ORD,{em:'-'},n,x=>x.em),v1=v[0];
  el.innerHTML=bar(i,af,s)+`<p class="lgq">Se godt efter. Hvad ligger der?</p><div class="bakke"><div class="hus">${mix(v).map(x=>`<span>${x.em}</span>`).join('')}</div><div class="klaede" aria-hidden="true"></div></div><div class="lgk"><button class="btn b1" id="kl">Jeg er klar</button></div>`;
@@ -98,34 +120,61 @@ function raekke(el,g){const P=STORIES.map((s,i)=>i).filter(i=>!['tre','luqman'].
 /* når billederne ligger rigtigt, bladrer historien sig selv, mens den læses op */
 function minibog(el,s,N){const rk=el.querySelector('.rk');if(!rk)return;const d=document.createElement('div');d.className='mini';d.append(...[...rk.children].sort((a,b)=>a.dataset.k-b.dataset.k).map(c=>c.querySelector('img')),document.createElement('p'));rk.replaceWith(d);B().scrollTop=0;const I=d.querySelectorAll('img');(function vis(x){if(x>=N||!d.isConnected)return;I.forEach((m,j)=>m.classList.toggle('on',j===x));d.querySelector('p').textContent=s.p[x];let v=false;const f=()=>{if(!v){v=true;vis(x+1)}},t0=performance.now(),/* kommer stemmen ikke, bliver siden stående, så man selv kan læse */ videre=()=>vent(Math.max(500,1500+s.p[x].length*45-performance.now()+t0),f);lyt(`historie-${s.id}-${x+1}`,s.p[x],0,{end:videre,none:videre})})(0)}
 
-/* sand over billedet, som gnides væk med fingeren */
-function sand(c){const x=c.getContext('2d');x.fillStyle='#d9b478';x.fillRect(0,0,720,480);for(let i=0;i<9;i++){x.strokeStyle=i%2?'#c79f63':'#e8c994';x.lineWidth=10;x.beginPath();for(let a=0;a<=720;a+=20)x.lineTo(a,30+i*54+Math.sin(a/70+i)*12);x.stroke()}for(let i=0;i<2600;i++){x.fillStyle=['#b98f55','#f0d6a6','#cfa96c'][i%3];x.fillRect(Math.random()*720,Math.random()*480,3,3)}
- x.font='90px sans-serif';x.textAlign='center';x.globalAlpha=.85;x.fillText('👆',360,280);x.globalAlpha=1;x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=92;let p=null,n=0;
- const P=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.x)/b.width*720,(e.clientY-b.y)/b.height*480]},gn=e=>{const q=P(e);x.beginPath();x.moveTo(...(p||q));x.lineTo(q[0]+.1,q[1]);x.stroke();n+=p?Math.hypot(q[0]-p[0],q[1]-p[1]):20;p=q;if(Math.random()<.35)klang('sand');if(n>3600)c.classList.add('vaek')};
- c.onpointerdown=e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}p=null;gn(e)};c.onpointermove=e=>{if(p)gn(e)};c.onpointerup=c.onpointercancel=()=>p=null;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.add('vaek')}}}
-
+/* puslespil: brikkerne ligger på hinandens pladser; to brikker bytter, og en brik på sin rette plads sidder fast */
+function pusle(d,url,K,L,faerdig){const N=K*L;let pl;do{pl=mix([...Array(N).keys()])}while(pl.some((v,i)=>v===i));let valgt=null,slut=false;
+ d.innerHTML=pl.map((_,i)=>`<button data-i="${i}" aria-label="Brik"></button>`).join('');d.style.setProperty('--k',K);const B=[...d.children];
+ const mal=i=>{const v=pl[i],b=B[i];b.dataset.p=v;b.style.backgroundImage=`url("${url}")`;b.style.backgroundSize=`${K*100}% ${L*100}%`;b.style.backgroundPosition=`${v%K/(K-1)*100}% ${Math.floor(v/K)/(L-1)*100}%`;b.classList.toggle('laast',v===i)};
+ const hel=()=>{if(slut)return;slut=true;d.classList.add('hel');B.forEach(b=>b.disabled=true);klang('pop');gnist(d);faerdig()};
+ const byt=(a,b,traek)=>{const p=B[a].getBoundingClientRect(),q=B[b].getBoundingClientRect(),x=p.x-q.x,y=p.y-q.y;[pl[a],pl[b]]=[pl[b],pl[a]];mal(a);mal(b);glid(B[a],-x,-y);if(!traek)glid(B[b],x,y);const ok=[a,b].filter(i=>pl[i]===i);klang(ok.length?'pop':'trae');ok.forEach(i=>gnist(B[i],['✨'],5));if(pl.every((v,i)=>v===i))vent(ro()?0:350,hel)};
+ B.forEach((b,i)=>{mal(i);b.onclick=()=>{if(slut||pl[i]===i)return;if(valgt===null){valgt=i;b.classList.add('valgt');return}B[valgt].classList.remove('valgt');const v=valgt;valgt=null;if(v!==i)byt(v,i)};
+  traekbar(b,'.pus button:not(.laast)',m=>{if(valgt!==null){B[valgt].classList.remove('valgt');valgt=null}byt(i,+m.dataset.i,true);return true})});
+ return{hel(){pl=pl.map((_,i)=>i);B.forEach((_,i)=>mal(i));hel()}}}
 function hvilken(el,g){const R=mix(STORIES.map((_,i)=>i).filter(i=>STORIES[i].id!=='tre')).slice(0,6);let i=0,s=0;laer().catch(()=>({L:{}})).then(({L})=>{const t=tok;(function ny(){if(!lever(t))return;if(i>=R.length)return slut(el,g,s);const r=R[i],S=STORIES[r],op=mix([r,...andre(STORIES.map((_,x)=>x),r,2,x=>(STORIES[x].pr[0]||STORIES[x].id).replace(/ibrahim-ild/,'Ibrahim').replace(/musa-.*/,'Musa'))]);
- el.innerHTML=bar(i,R.length,s)+`<p class="lgq">Gnid sandet væk, og se, hvad der gemmer sig.</p><div class="sandk"><span class="glid stb1w"><img class="stb1" src="${ILL(S,COVER[S.id]??0)}" alt="" width="720" height="480"></span><canvas width="720" height="480" tabindex="0" role="button" aria-label="Gnid sandet væk, og se, hvad der gemmer sig."></canvas></div><div class="opts">${op.map(x=>`<div class="ov"><button class="opt" data-v0="${x}">${STORIES[x].t}</button><button class="lys" data-h="${x}" aria-label="Læs højt">🔊</button></div>`).join('')}</div>`;
- el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const q=STORIES[b.dataset.h];lyt(`historie-${q.id}-0`,q.t+'.')});
- const cv=el.querySelector('canvas');sand(cv);valg(el,r,f=>{if(f)s++;i++;cv.classList.add('vaek');const e=document.createElement('div');e.className='qex';e.innerHTML=(L[S.id]?.h?`<span>${L[S.id].h}</span> `:'')+'<button class="btn b2 sfi">🎬 Se som film</button>';el.append(e);e.querySelector('.sfi').onclick=()=>{giv(s);ud();openFilm(r)};naeste(el,ny)})})()})}
+ el.innerHTML=bar(i,R.length,s)+`<p class="lgq">Læg brikkerne på plads, så billedet bliver helt.</p><div class="pus"></div><div class="lgk"><button class="btn b2" id="helt">🖼️ <span>Vis hele billedet</span></button></div>`;
+ const P=pusle(el.querySelector('.pus'),ILL(S,COVER[S.id]??0),i<3?2:3,2,()=>{el.querySelector('#helt').parentNode.remove();el.querySelector('.lgq').textContent='Hvilken historie er det?';const d=document.createElement('div');d.className='opts';d.innerHTML=op.map(x=>`<div class="ov"><button class="opt" data-v0="${x}">${STORIES[x].t}</button><button class="lys" data-h="${x}" aria-label="Læs højt">🔊</button></div>`).join('');el.append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});
+  d.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const q=STORIES[b.dataset.h];lyt(`historie-${q.id}-0`,q.t+'.')});
+  valg(d,r,f=>{if(f)s++;i++;const e=document.createElement('div');e.className='qex';e.innerHTML=(L[S.id]?.h?`<span>${L[S.id].h}</span> `:'')+'<button class="btn b2 sfi">🎬 Se som film</button>';el.append(e);e.querySelector('.sfi').onclick=()=>{giv(s);ud();openFilm(r)};naeste(el,ny)})});
+ el.querySelector('#helt').onclick=()=>P.hel();if(!i){const b=el.querySelectorAll('.pus button');visFinger(b[0],b[+b[0].dataset.p])}})()})}
 
 /* duaer, der ligner hinanden, må ikke stå som muligheder på samme tid */
-const NAER=[[1,6],[1,3],[0,4],[6,3]];
-function duaer(el,g){const R=mix(DUAS.map((_,i)=>i)).slice(0,6);let i=0,s=0;(function ny(){if(i>=R.length)return slut(el,g,s);const k=R[i],op=mix([k,...mix(DUAS.map((_,x)=>x)).filter(x=>x!==k&&!NAER.some(p=>p.includes(x)&&p.includes(k))).slice(0,2)]);
- el.innerHTML=bar(i,R.length,s)+`<div class="doer" aria-hidden="true" data-nt><span>🌴</span><i></i><i></i></div><p class="lgq"><b>${DUAS[k].w}</b></p><div class="opts">${op.map(x=>`<div class="ov"><button class="opt du" data-v0="${x}"><span class="ar" lang="ar">${DUAS[x].ar}</span><i data-nt>${DUAS[x].tr.replace(/ – svar: .*/,'')}</i></button><button class="lys" data-h="${x}" aria-label="Hør">🔊</button></div>`).join('')}</div>`;
- el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>sigDua(+b.dataset.h));
- valg(el,k,f=>{if(f)s++;i++;el.querySelector('.doer').classList.add('aaben');sigDua(k);const e=document.createElement('div');e.className='qex';e.innerHTML=`<span>${DUAS[k].da}</span> <small>${DUAS[k].s}</small>`;el.append(e);naeste(el,ny)})})()}
+const NAER=[[1,6],[1,3],[0,4],[6,3],[4,11]];
+function duaer(el,g){let H;const strid=h=>h.some(a=>h.some(b=>NAER.some(p=>a!==b&&p.includes(a)&&p.includes(b))));do{const r=mix(DUAS.map((_,i)=>i));H=[0,3,6,9].map(k=>r.slice(k,k+3))}while(H.some(strid));let i=0,s=0;
+ (function ny(){if(i>=H.length)return slut(el,g,s);const h=H[i],hb=mix(h);let v=null,vd=null,n=0;const par=[],fejl=new Set();
+ el.innerHTML=bar(i*3,12,s)+`<p class="lgq">Træk en streg fra det, der sker, til den dua, der passer. Du kan også trykke på dem begge.</p><div class="streg"><svg aria-hidden="true"></svg><div class="ss">${h.map(k=>`<button class="sit" data-k="${k}"><i aria-hidden="true" data-nt>${DUAIC[k]}</i><b>${DUAS[k].w}</b></button>`).join('')}</div><div class="ds">${hb.map(k=>`<div class="dkk"><button class="dm" data-k="${k}"><span class="ar${DUAS[k].ar.length>60?' lang':''}" lang="ar">${DUAS[k].ar}</span><i data-nt>${DUAS[k].tr.replace(/ – svar: .*/,'')}</i></button><button class="lys" data-h="${k}" aria-label="Hør">🔊</button></div>`).join('')}</div></div><div class="sforkl" aria-live="polite"></div>`;
+ const d=el.querySelector('.streg'),sv=d.querySelector('svg'),sit=k=>d.querySelector(`.sit[data-k="${k}"]`),dm=k=>d.querySelector(`.dm[data-k="${k}"]`);
+ const kant=(b,mod)=>{const c=d.getBoundingClientRect(),r=b.getBoundingClientRect(),h=mod.getBoundingClientRect().x>r.x;return[(h?r.right:r.left)-c.x,r.y+r.height/2-c.y]};
+ const linje=(a,b,k)=>{const m=(a[0]+b[0])/2;return `<path class="${k}" d="M${a[0]} ${a[1]}C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}"/>`};
+ const tegn=ex=>{sv.innerHTML=par.map(k=>linje(kant(sit(k),dm(k)),kant(dm(k),sit(k)),'ok')).join('')+(ex||'')};
+ const ro2=new ResizeObserver(()=>d.isConnected?tegn():ro2.disconnect());ro2.observe(d);
+ const nulst=()=>{v=vd=null;d.querySelectorAll('.valgt,.over').forEach(x=>x.classList.remove('valgt','over'))};
+ const proev=(a,b)=>{nulst();const S=sit(a),D=dm(b);if(a!==b){fejl.add(a);klang('trae');tegn(linje(kant(S,D),kant(D,S),'nej'));S.classList.add('ryst');vent(600,()=>{S.classList.remove('ryst');tegn()});return}
+  par.push(a);n++;S.disabled=D.disabled=true;S.classList.add('fundet');D.classList.add('fundet');tegn();klang('pop');gnist(D);navigator.vibrate&&navigator.vibrate(25);if(!fejl.has(a)){s++;flyvStjerne(D);const t=el.querySelector('.lgb b');if(t)vent(ro()?0:800,()=>t.textContent='⭐ '+s)}
+  sigDua(a);el.querySelector('.sforkl').innerHTML=`<div class="qex"><span aria-hidden="true" data-nt>${DUAIC[a]}</span> <span>${DUAS[a].da}</span> <small>${DUAS[a].s}</small></div>`;if(n===3){i++;naeste(el,ny)}};
+ d.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>sigDua(+b.dataset.h));
+ d.querySelectorAll('.sit').forEach(b=>{let p=null,x=0,y=0,tr=false,stop=0;const k=+b.dataset.k;
+  b.onpointerdown=e=>{if(e.button||b.disabled)return;p=e.pointerId;x=e.clientX;y=e.clientY;tr=false;try{b.setPointerCapture(p)}catch(_){}};
+  b.onpointermove=e=>{if(p!==e.pointerId)return;if(!tr&&Math.hypot(e.clientX-x,e.clientY-y)<9)return;if(!tr){tr=true;nulst();b.classList.add('valgt')}const c=d.getBoundingClientRect();tegn(linje(kant(b,d.querySelector('.dm')),[e.clientX-c.x,e.clientY-c.y],'nu'));const m=under(e.clientX,e.clientY,'.dkk',b);d.querySelectorAll('.over').forEach(o=>o.classList.remove('over'));const q=m&&m.querySelector('.dm:not(:disabled)');q&&q.classList.add('over')};
+  b.onpointerup=e=>{if(p!==e.pointerId)return;p=null;if(!tr)return;stop=e.timeStamp+400;const m=under(e.clientX,e.clientY,'.dkk',b),q=m&&m.querySelector('.dm:not(:disabled)');if(q)proev(k,+q.dataset.k);else{nulst();tegn()}};b.onpointercancel=()=>{p=null;nulst();tegn()};
+  b.onclick=e=>{if(e.detail&&e.timeStamp<stop){stop=0;return}if(vd!==null)return proev(k,vd);const f=v===k;nulst();if(!f){v=k;b.classList.add('valgt')}}});
+ d.querySelectorAll('.dm').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(v!==null)return proev(v,k);const f=vd===k;nulst();if(!f){vd=k;b.classList.add('valgt')}});
+ if(!i)visFinger(sit(h[0]),dm(h[0]))})()}
+
 
 /* ---------- spil sammen ---------- */
 const TEGN=['🌙','⭐','🌴','🌷','🌊','⛰️'],ALD=['2–6','7–12','13+'];
 function vend(el,g){let n=1,l=0;(function op(){el.innerHTML=`<p class="lgq">Hvor mange er I?</p><div class="chip">${[1,2,3,4].map(x=>`<button data-n="${x}" class="${x===n?'on':''}" data-nt>${x}</button>`).join('')}</div><p class="lgq">Hvor svært skal det være?</p><div class="chip">${['Let','Mellem','Svær'].map((x,j)=>`<button data-l="${j}" class="${j===l?'on':''}">${x}</button>`).join('')}</div><div class="lgk"><button class="btn b1" id="go">▶ <span>Start</span></button></div>`;
   el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;op()});el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;op()});$('#go').onclick=spil})();
  function spil(){const v=andre(ORD.filter(x=>x.g!==3),{em:'-'},[6,6,8][l],x=>x.em),K=mix(v.flatMap(o=>[{o,b:0},{o,b:l?1:0}])),P=Array(n).fill(0);let tur=0,aab=[],laas=false,par=0;
-  el.innerHTML=`<div class="tur" data-nt aria-live="polite"></div><div class="vk">${K.map((k,i)=>`<button data-i="${i}" aria-label="Vend kortet"><span class="fo">🌙</span><span class="ba">${k.b?`<span class="ar" lang="ar">${k.o.ar}</span>`:k.o.em}</span></button>`).join('')}</div>`;
+  el.innerHTML=`<div class="tur" data-nt aria-live="polite"></div><p class="lgq lil">Læg et kort oven på et andet, eller tryk på to kort.</p><div class="vk">${K.map((k,i)=>`<button data-i="${i}" aria-label="Vend kortet"><span class="fo">🌙</span><span class="ba">${k.b?`<span class="ar" lang="ar">${k.o.ar}</span>`:k.o.em}</span></button>`).join('')}</div>`;
   const vis=()=>el.querySelector('.tur').innerHTML=P.map((p,i)=>`<b class="${i===tur?'on':''}">${TEGN[i]} ${p}</b>`).join('');vis();
-  el.querySelectorAll('.vk button').forEach(b=>b.onclick=()=>{if(laas||b.classList.contains('op'))return;b.classList.add('op');klang('luft');const k=K[b.dataset.i];sigOrd(k.o);aab.push(b);if(aab.length<2)return;const [x,y]=aab;aab=[];
-   if(K[x.dataset.i].o===K[y.dataset.i].o){x.classList.add('ok');y.classList.add('ok');P[tur]++;par++;vis();vent(420,()=>{klang('pop');gnist(x,['✨','⭐'],6);gnist(y,['✨','⭐'],6)});if(par===v.length)vent(1500,()=>slut(el,g,Math.min(par,6),n>1?`<div class="tur" data-nt>${P.map((p,i)=>`<b>${TEGN[i]} ${p}</b>`).join('')}</div><p>I fandt alle par sammen.</p>`:''))}
-   else{laas=true;vent(1200,()=>{x.classList.remove('op');y.classList.remove('op');laas=false;tur=(tur+1)%n;vis()})}})}}
+  const op=b=>{b.classList.add('op');klang('luft');sigOrd(K[b.dataset.i].o);aab.push(b);if(aab.length===2)doem()};
+  /* et par mødes på midten og går hjem igen med grøn kant */
+  const moed=(x,y)=>{if(ro()||!x.animate)return;const a=x.getBoundingClientRect(),c=y.getBoundingClientRect(),dx=(c.x-a.x)/2,dy=(c.y-a.y)/2,l=Math.hypot(dx,dy)||1,f=(l-a.width*.4)/l;[[x,1],[y,-1]].forEach(([b,r])=>{b.style.zIndex=5;b.animate([{transform:'none'},{transform:`translate(${dx*f*r}px,${dy*f*r}px) scale(1.12)`,offset:.35},{transform:`translate(${dx*f*r}px,${dy*f*r}px) scale(1.12)`,offset:.6},{transform:'none'}],{duration:1300,easing:'ease-in-out'}).onfinish=()=>b.style.zIndex=''})};
+  const doem=()=>{const [x,y]=aab;aab=[];laas=true;
+   if(K[x.dataset.i].o===K[y.dataset.i].o){vent(420,()=>{x.classList.add('ok','laast');y.classList.add('ok','laast');x.setAttribute('aria-label',K[x.dataset.i].o.da);y.setAttribute('aria-label',K[x.dataset.i].o.da);P[tur]++;par++;vis();moed(x,y);klang('pop');gnist(x,['✨','⭐'],6);gnist(y,['✨','⭐'],6);laas=false;if(par===v.length)vent(1900,()=>slut(el,g,Math.min(par,6),n>1?`<div class="tur" data-nt>${P.map((p,i)=>`<b>${TEGN[i]} ${p}</b>`).join('')}</div><p>I fandt alle par sammen.</p>`:''))})}
+   else vent(1400,()=>{x.classList.remove('op');y.classList.remove('op');laas=false;tur=(tur+1)%n;vis()})};
+  const kort=[...el.querySelectorAll('.vk button')];kort.forEach(b=>{b.onclick=()=>{if(!laas&&!b.classList.contains('op'))op(b)};
+   traekbar(b,'.vk button:not(.ok)',m=>{if(laas)return;if(aab.length){const k=aab[0];if(k!==b&&!b.classList.contains('op'))op(b);else if(k===b&&!m.classList.contains('op'))op(m);return}op(b);laas=true;vent(ro()?200:750,()=>{laas=false;op(m)})})});visFinger(kort[0],kort[5])}}
 
 function familie(el,g){let P=LS.get('nour_fam',null);if(!Array.isArray(P)||P.length<2||P.some(x=>!(x>=0&&x<3)))P=[0,2];let L1=null;const L0=laer().then(m=>L1=m.L).catch(()=>({}));
  (function op(){el.innerHTML=`<p class="lgq">Hvem er med? Vælg alder, så får alle spørgsmål, der passer.</p><div class="pl">${P.map((a,i)=>`<div><b data-nt>${TEGN[i]}</b><div class="chip" data-nt>${ALD.map((x,j)=>`<button data-p="${i}" data-a="${j}" class="${a===j?'on':''}">${x}</button>`).join('')}</div>${P.length>2?`<button class="fj" data-f="${i}" aria-label="Fjern spiller">✕</button>`:''}</div>`).join('')}</div><div class="lgk">${P.length<6?'<button class="btn b2" id="til">+ <span>En mere</span></button>':''}<button class="btn b1" id="go">▶ <span>Start</span></button></div>`;
@@ -135,10 +184,11 @@ function familie(el,g){let P=LS.get('nour_fam',null);if(!Array.isArray(P)||P.len
   const hent=a=>{for(;;){if(!D[a].length)D[a]=mix(Q[a]),D[a].forEach(x=>brugt.delete(x.q));const x=D[a].pop();if(!brugt.has(x.q)){brugt.add(x.q);return x}}};
   (function ny(){if(!lever(t0))return;if(n>=af){const s=S.reduce((a,b)=>a+b,0);return slut(el,g,Math.min(10,s),`<div class="tur" data-nt>${S.map((p,i)=>`<b>${TEGN[i]} ⭐ ${p}</b>`).join('')}</div><p>I samlede stjernerne sammen. Giv hinanden et kram eller en high five!</p>`)}
    const i=n%P.length,x=hent(P[i]),al=x.o.map((t,j)=>({t,j})),op=mix(P[i]===0?[al[x.a],mix(al.filter(o=>o.j!==x.a))[0]]:al);
-   el.innerHTML=bar(n,af,S.reduce((a,b)=>a+b,0),TEGN[i])+`<div class="lgm"><span class="hvm"><b data-nt>${TEGN[i]}</b> <span>Din tur!</span></span></div><div class="qq fq"><span>${x.q}</span> <button class="lys" aria-label="Læs højt">🔊</button></div><div class="opts">${op.map(o=>`<div class="ov"><button class="opt" data-v0="${o.j}">${o.t}</button><button class="lys" data-h="${o.j}" aria-label="Læs højt">🔊</button></div>`).join('')}</div><p class="note hjp" hidden>🤝 <span>Hjælp hinanden, og prøv igen.</span></p>`;
-   const laes=()=>lyt(x.iq,x.q);el.querySelector('.fq .lys').onclick=laes;el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>lyt((x.io||x.iq+'-')+b.dataset.h,x.o[b.dataset.h]));if(P[i]===0)laes();B().scrollTop=0;
+   el.innerHTML=bar(n,af,S.reduce((a,b)=>a+b,0),TEGN[i])+`<div class="famh"><span class="hvm"><b data-nt>${TEGN[i]}</b> <span>Din tur!</span></span><span class="fam" style="--l:${n/af}" aria-hidden="true" data-nt><i>🏮</i></span></div><p class="lgq lil">Træk svaret hen til lanternen, eller tryk på det.</p><div class="qq fq"><span>${x.q}</span> <button class="lys" aria-label="Læs højt">🔊</button></div><div class="opts">${op.map(o=>`<div class="ov"><button class="opt" data-v0="${o.j}">${o.t}</button><button class="lys" data-h="${o.j}" aria-label="Læs højt">🔊</button></div>`).join('')}</div><p class="note hjp" hidden>🤝 <span>Hjælp hinanden, og prøv igen.</span></p>`;
+   const laes=()=>lyt(x.iq,x.q);el.querySelector('.fq .lys').onclick=laes;el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>lyt((x.io||x.iq+'-')+b.dataset.h,x.o[b.dataset.h]));if(P[i]===0)laes();B().scrollTop=0;if(!n)vent(60,()=>visFinger(el.querySelector('.opt'),el.querySelector('.fam')));
    el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v0!==String(x.a))el.querySelector('.hjp').hidden=false}));
-   valg(el,x.a,()=>{S[i]++;n++;el.querySelector('.hjp').hidden=true;const e=document.createElement('div');e.className='qex';e.innerHTML=`<span>${x.e}</span>`;el.append(e);if(P[i]===0)lyt(x.ie,x.e);naeste(el,ny)})})()}}
+   const fam=el.querySelector('.fam'),kn=[...el.querySelectorAll('.opt')];kn.forEach(b=>traekbar(b,'.famh',()=>{b.click()}));
+   valg(el,x.a,()=>{S[i]++;n++;const r=el.querySelector('.opt.r');flyv(r,fam,'⭐');fam.style.setProperty('--l',n/af);el.querySelector('.hjp').hidden=true;const e=document.createElement('div');e.className='qex';e.innerHTML=`<span>${x.e}</span>`;el.append(e);if(P[i]===0)lyt(x.ie,x.e);naeste(el,ny)})})()}}
 
 /* tre kort med bagsiden opad: man vælger selv, hvilket der vendes */
 function traek(el,f){const d=document.createElement('div');d.className='kt';d.innerHTML=[0,1,2].map(()=>'<button aria-label="Vend kortet" data-nt><i>🌙</i></button>').join('');el.append(d);let v=false;d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(v)return;v=true;klang('luft');b.classList.add('valgt');vent(ro()?0:520,f)})}
@@ -174,7 +224,7 @@ export const SPIL=[
 {id:'gerning',ic:'🌱',t:'Dagens gode gerninger',r:'Tre små ting, I kan gøre i dag. Tryk, når de er gjort.',f:gerning}];
 
 function ud(){tok++;stopAll();B().className='mb'}
-export function vis(){const kort=g=>`<button class="spk" data-s="${g.id}"><span class="spi" aria-hidden="true">${g.ic}</span><b>${g.t}</b><small>${g.r}</small></button>`;
+export function vis(){const kort=g=>`<button class="spk spb" data-s="${g.id}"><img src="/nour/ill/spil-${g.id}.webp?v=1" alt="" width="540" height="360" loading="lazy"><b><span class="spi" aria-hidden="true">${g.ic}</span> ${g.t}</b><small>${g.r}</small></button>`;
  $('#legA').innerHTML=SPIL.filter(g=>g.a).map(kort).join('');$('#legS').innerHTML=SPIL.filter(g=>!g.a).map(kort).join('');
  $$('#leg .spk').forEach(b=>b.onclick=()=>start(SPIL.find(g=>g.id===b.dataset.s)));have();
  new MutationObserver(()=>{if(!M().classList.contains('on')&&B().classList.contains('leg')){ud();have()}}).observe(M(),{attributes:true,attributeFilter:['class']})}
@@ -190,7 +240,7 @@ export const REJSER=[
 {id:'have',g:"Drej vandhjulet rundt med fingeren, så haven får vand.",ic:'🌷',t:"Takkens have",s:'Muslim 223',f:"Profeten ﷺ sagde, at ordet Alhamdulillah fylder vægten.",o:[{id:'dhikr-have-ar',ar:"الْحَمْدُ لِلَّهِ",tr:"Alhamdulillah",da:"Al lovprisning tilkommer Allah."}]}];
 function rejser(){const g=$('#legD');if(!g)return;g.innerHTML=REJSER.map((r,i)=>`<button class="spk dhkort" data-r="${i}" style="background-image:linear-gradient(transparent 35%,#0b1030e6 82%),url(/nour/ill/dhikr-${r.id}.webp?v=2)"><b>${r.t}</b><small lang="ar" dir="rtl" class="ar" data-nt>${r.o.length>1?r.o.map(o=>o.ar).join(' · '):r.o[0].ar}</small></button>`).join('');
  let v=false;$$('#legD .spk').forEach(b=>b.onclick=()=>{if(v)return;v=true;b.setAttribute('aria-busy','true');try{window.NCTX||(window.NCTX=new(window.AudioContext||window.webkitAudioContext)());NCTX.resume&&NCTX.resume()}catch(e){}
-  import('/nour/dhikr.js?v=3').then(m=>m.aaben(REJSER,+b.dataset.r,{giv,luk:have})).catch(e=>{console.error(e);alert_(b)}).finally(()=>{v=false;b.removeAttribute('aria-busy')})})}
+  import('/nour/dhikr.js?v=4').then(m=>m.aaben(REJSER,+b.dataset.r,{giv,luk:have})).catch(e=>{console.error(e);alert_(b)}).finally(()=>{v=false;b.removeAttribute('aria-busy')})})}
 const alert_=b=>{const s=b.querySelector('small');s.removeAttribute('data-nt');s.removeAttribute('dir');s.className='';s.textContent='Det gik ikke igennem. Prøv igen senere.'};
 
 vis();rejser();
