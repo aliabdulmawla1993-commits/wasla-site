@@ -8,7 +8,7 @@
 /* 1) Den side, adressen peger på, vises fra første øjeblik, så intet hopper. Kender vi ikke navnet, finder koden nederst siden */
 (function(d,w){var h=location.hash.slice(1);d.dataset.side={alder:'foraeldre',qibla:'bon',leg:'quiz',dhikr:'quiz',have:'quiz',ordbog:'islam'}[h]||(/^historie-/.test(h)?'historier':/^(|top|alt|start|idag|vigtigt|privatliv)$/.test(h)?'hjem':/^(foraeldre|bon|historier|duaer|koran|hadith|arabisk|quiz|islam|mening|app)$/.test(h)?h:'');
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
-var V=w.NOUR_V='31',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
+var V=w.NOUR_V='32',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
 if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr'})[n.slice(0,2)]||'da'}
 if(!G.some(function(x){return x[0]===L}))L='da';
@@ -79,12 +79,12 @@ section.s{padding:70px 0}
 /* age */
 .ages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:760px){.ages{grid-template-columns:1fr}}
-.age{border-radius:24px;padding:24px;border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--tx);transition:transform .2s,border-color .2s}
+.age{border-radius:24px;padding:24px;border:1px solid var(--line);cursor:pointer;text-align:start;color:var(--tx);transition:transform .2s,border-color .2s}
 .age:hover{transform:translateY(-3px)}
 .age.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .age h3{font-size:26px;margin:6px 0}
 .age .n{font-family:Fredoka,FredokaF,sans-serif;font-size:14px;opacity:.8}
-.age ul{margin:12px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.age ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mut);font-size:15px}
 .a1{background:linear-gradient(160deg,#2b2a6b,#1a1f4f)}.a2{background:linear-gradient(160deg,#1d4a5c,#16304d)}.a3{background:linear-gradient(160deg,#4d2a4f,#271d48)}
 /* cards grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -92,7 +92,7 @@ section.s{padding:70px 0}
 .card h3{font-size:21px;margin-bottom:6px}
 .card p{color:var(--mut);margin:0;font-size:15px}
 .src{display:block;margin-top:12px;font-size:12.5px;color:var(--mint);font-weight:700}
-.story{cursor:pointer;text-align:left;color:var(--tx);min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s}
+.story{cursor:pointer;text-align:start;color:var(--tx);min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s}
 .story:hover{transform:translateY(-4px)}
 @media(max-width:600px){.story{min-height:150px}}
 .iko{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em}.story .ic{position:absolute;top:18px;right:18px;font-size:46px}
@@ -156,7 +156,7 @@ select{font:inherit;font-weight:700;background:var(--card);color:var(--tx);borde
 .qtabs button.on{background:var(--gold);color:#2a1d00;border-color:transparent}
 .qq{font-family:Fredoka,FredokaF,sans-serif;font-size:23px;margin-bottom:14px}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);font-weight:600}
+.opt{text-align:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);font-weight:600}
 .opt.r{background:var(--mint);color:#06302a}.opt.w{background:var(--rose);color:#3a0010}
 .qex{margin-top:12px;color:var(--mut);font-size:15px;min-height:24px}
 .qbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700;color:var(--mut)}
@@ -175,10 +175,10 @@ select{font:inherit;font-weight:700;background:var(--card);color:var(--tx);borde
 .dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 3s;z-index:59}
 .qsearch{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:13px 16px;font:inherit}
 .surs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.sur{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--tx)}
+.sur{display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--tx)}
 .sur:hover{border-color:var(--gold)}.sur .sn{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(255,207,107,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Fredoka,FredokaF,sans-serif;font-weight:700}
 .sur .sm{flex:1;display:flex;flex-direction:column}.sur small{color:var(--mut);font-size:12.5px}.sur .ar{font-size:22px;line-height:1.2}
-.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.qctl label{font-size:14px;color:var(--mut);font-weight:700}.qctl select{padding:7px 10px;margin-left:4px}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.qctl label{font-size:14px;color:var(--mut);font-weight:700}.qctl select{padding:7px 10px;margin-inline-start:4px}
 .qtg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:12px}.qtg input{accent-color:var(--gold)}
 .bism{text-align:center;font-size:28px;margin:6px 0 14px;color:var(--gold)}
 .ayah{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
@@ -210,14 +210,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- Nour Biograf ---------- */
-.story{padding:0;display:flex;flex-direction:column;text-align:left}
+.story{padding:0;display:flex;flex-direction:column;text-align:start}
 .sfilm{position:relative;display:block;width:100%;border:0;padding:0;background:#1a2558;aspect-ratio:3/2;overflow:hidden}
 .sfilm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .sfilm:hover img{transform:scale(1.05)}
 .sfilm .pl{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:var(--gold);color:#2a1d00;border-radius:999px;padding:9px 15px 9px 12px;font:600 15px Fredoka,FredokaF,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .pl svg{width:15px;height:15px;fill:currentColor}
 .sfilm .stj{position:absolute;left:12px;top:12px;background:rgba(13,20,51,.78);color:#fff;border-radius:999px;padding:4px 10px;font:600 13px Fredoka,FredokaF,sans-serif}
-.stxt{flex:1;border:0;background:none;color:inherit;text-align:left;padding:16px 20px 20px;display:block;width:100%}
+.stxt{flex:1;border:0;background:none;color:inherit;text-align:start;padding:16px 20px 20px;display:block;width:100%}
+[dir=rtl] .sfilm .pl{right:auto;left:12px;padding:9px 12px 9px 15px}[dir=rtl] .sfilm .stj{left:auto;right:12px}
 .stxt .les{display:inline-block;margin-top:10px;font:600 15px Fredoka,FredokaF,sans-serif;color:var(--gold)}
 .hd2{padding-top:0}.hd2 .sfilm{margin:0 -22px 16px;width:calc(100% + 44px)}
 .mb .st img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin:14px 0 4px;display:block;background:#1a2558}
@@ -261,9 +262,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
 #film .qv .ja{background:#5fd58d;box-shadow:0 6px 0 #2f9a5a;animation:fpop .5s}#film .qv .nej{background:#ffb3b3;box-shadow:0 6px 0 #d47c7c;animation:ryst .35s}#film .qv button:disabled:not(.nej){opacity:.45}
 @keyframes ryst{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #film .skip{border:0;background:none;color:#dfe4f8;font:600 15px Nunito,NunitoF,sans-serif;padding:10px;text-decoration:underline}
-#film .od h4{margin:0;font:600 18px Fredoka,FredokaF,sans-serif;color:#7fe3c4}#film .oa{border:0;background:none;color:#ffcf6b;font:700 clamp(76px,22vw,120px)/1.35 Amiri,serif;padding:0 20px}#film .ou{font:600 26px Fredoka,FredokaF,sans-serif}#film .om{font-size:21px;color:#e4e8fb}
-@media(orientation:landscape){#film.laer .fend{place-items:center end;padding-right:8vw;background:linear-gradient(90deg,transparent 25%,rgba(8,12,34,.86) 58%)}}
-@media(orientation:landscape) and (max-height:520px){#film .fti{gap:7px;padding:56px 24px 12px}#film .fti h2{font-size:32px}#film .fti .fly{margin-top:2px}#film .fcap{min-height:3em;font-size:18px}#film .fna{position:absolute;right:16px;bottom:14px;margin:0}#film .fct .fpl{width:52px;height:52px}#film .fct button{width:44px;height:44px}}
+#film .od h4{margin:0;font:600 18px Fredoka,FredokaF,sans-serif;color:#7fe3c4}#film .oa{border:0;background:none;color:#ffcf6b;font:700 clamp(76px,22vw,120px)/1.7 Amiri,serif;padding:0 20px}#film .ou{font:600 26px Fredoka,FredokaF,sans-serif}#film .om{font-size:21px;color:#e4e8fb}
+/* ligger skærmen ned, står lanternen til venstre og spørgsmålet til højre, også på arabisk, urdu og persisk; det begynder under knapperne */
+@media(orientation:landscape){#film.laer .fend{place-items:center end;padding:68px 8vw 24px 20px;background:linear-gradient(90deg,transparent 25%,rgba(8,12,34,.86) 58%)}[dir=rtl] #film.laer .fend{justify-items:start}}
+#film .fbars,#film .fct{direction:ltr}[dir=rtl] #skp,[dir=rtl] #skn{transform:scaleX(-1)}
+@media(orientation:landscape) and (max-height:520px){#film .fti{gap:7px;padding:56px 24px 12px}#film .fti h2{font-size:32px}#film .fti .fly{margin-top:2px}#film .fcap{min-height:3em;font-size:18px}#film .fna{position:absolute;right:16px;bottom:14px;margin:0}#film .fct .fpl{width:52px;height:52px}#film .fct button{width:44px;height:44px}#film .qz{padding:12px 18px 8px}#film .qz h3{font-size:22px}#film .qz br{display:none}#film .qv{gap:9px;margin:10px 0 12px}#film .qv button{padding:9px 14px;font-size:17px;border-radius:14px;box-shadow:0 4px 0 #b9bfe6}#film .fe p.svt{font-size:16px;margin:6px 0}#film .oa{font-size:72px}#film .od .feb{margin:8px 0}}
 @media(prefers-reduced-motion:reduce){#film .fcap p,#film .fst.pop{animation:none}}
 .lng{position:relative}.lngb{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);border-radius:999px;padding:8px 12px;font:600 14px Nunito,NunitoF,sans-serif;cursor:pointer;white-space:nowrap}
 .lngm{position:absolute;top:calc(100% + 6px);inset-inline-end:0;background:#141c44;border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;min-width:150px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:60}
@@ -309,13 +312,13 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 .fl{grid-template-columns:1fr 1fr;gap:10px}.fl a{border-radius:18px;aspect-ratio:1/1}.fl span{inset-inline:12px;bottom:11px}.fl b{font-size:19px}.fl small{font-size:13px}
 .np{padding:14px 18px;gap:6px 14px}.np .btn{margin-inline-start:auto}}
 @media(max-width:860px){.fl a:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}}.story .stxt{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.story .stxt br{display:none}.story .stxt .les{margin-top:auto;padding-top:12px}
-@media(max-width:600px){#stories{grid-template-columns:1fr 1fr;gap:10px}#stories .card{border-radius:18px;min-height:0}#stories .stxt{padding:11px 12px 14px}#stories h3{font-size:16.5px;line-height:1.22;margin:0}#stories .src,#stories br{display:none}#stories .les{margin-top:8px;font-size:14px}#stories .sfilm .pl{right:8px;bottom:8px;font-size:0;gap:0;padding:10px;border-radius:50%}#stories .sfilm .pl svg{width:17px;height:17px}#stories .sfilm .stj{left:8px;top:8px;font-size:12px}
+@media(max-width:600px){#stories{grid-template-columns:1fr 1fr;gap:10px}#stories .card{border-radius:18px;min-height:0}#stories .stxt{padding:11px 12px 14px}#stories h3{font-size:16.5px;line-height:1.22;margin:0}#stories .src,#stories br{display:none}#stories .les{margin-top:8px;font-size:14px}#stories .sfilm .pl{right:8px;bottom:8px;font-size:0;gap:0;padding:10px;border-radius:50%}#stories .sfilm .pl svg{width:17px;height:17px}#stories .sfilm .stj{left:8px;top:8px;font-size:12px}[dir=rtl] #stories .sfilm .pl{right:auto;left:8px}[dir=rtl] #stories .sfilm .stj{left:auto;right:8px}
 #duas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none}#duas::-webkit-scrollbar{display:none}#duas .dua{flex:0 0 84%;scroll-snap-align:center;height:330px}
 .dua .ar{font-size:27px}.abc{grid-template-columns:repeat(4,1fr)}}
 .disc summary{cursor:pointer;font-weight:700}.disc[open] summary{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.skift .vis{animation:none}}
 @media(max-width:370px){.mnav{padding-inline:0}.mnav a{min-width:0!important;flex:1 1 0;padding-inline:0;font-size:10px;overflow:hidden;text-align:center}#abc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#abc>*{min-width:0;padding-inline:2px}}
-.ly{min-height:44px;padding:8px 14px}.dua,#duas .dua{height:444px}@media(max-width:700px){.dua,#duas .dua{height:446px}}.dua .lb{min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;cursor:pointer;font-family:inherit}.dua .lb.ti{right:auto;left:14px;min-width:44px;min-height:44px;bottom:10px;justify-content:center;padding:0;font-size:19px}.dua .bk.lang .tr,.dua .bk.lang .da{font-size:14px;line-height:1.38}.dua.ok .lb.ti{background:rgba(0,0,0,.2);color:var(--mut);border-color:var(--line)}
+.ly{min-height:44px;padding:8px 14px}.dua,#duas .dua{height:444px}@media(max-width:700px){.dua,#duas .dua{height:446px}}.dua .lb{min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;cursor:pointer;font-family:inherit}.dua .lb.ti{right:auto;left:14px;min-width:44px;min-height:44px;bottom:10px;justify-content:center;padding:0;font-size:19px}[dir=rtl] .dua .lb{right:auto;left:14px}[dir=rtl] .dua .lb.ti{left:auto;right:14px}.dua .bk.lang .tr,.dua .bk.lang .da{font-size:14px;line-height:1.38}.dua.ok .lb.ti{background:rgba(0,0,0,.2);color:var(--mut);border-color:var(--line)}
 .dua .f{align-items:center;text-align:center;padding-bottom:64px}.dua .dic{display:grid;place-items:center;width:132px;height:132px;margin-bottom:14px;border-radius:50%;font-size:62px;line-height:1;background:radial-gradient(circle,rgba(255,207,107,.24),rgba(255,207,107,0) 70%)}.dua .f .w{font-size:17px}.dua .lang .dic{width:84px;height:84px;font-size:42px;margin-bottom:6px}
 /* ---------- leg og lær ---------- */
 .hd>.btn,.lng{flex:none;white-space:nowrap}nav.top{min-width:0}
@@ -362,7 +365,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 @media(prefers-reduced-motion:reduce){.bob button,.hvb .ny,.ryst{animation:none}}
 </style>
 <script>/* kun spillene bruger liv.css, så de andre sider venter ikke på den */
-document.write('<link rel="stylesheet" href="/nour/liv.css?v=6"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
+document.write('<link rel="stylesheet" href="/nour/liv.css?v=8"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
 <link rel="canonical" href="https://mitnour.com/">
 <meta property="og:title" content="Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk">
 <meta property="og:description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
@@ -497,7 +500,7 @@ document.write('<link rel="stylesheet" href="/nour/liv.css?v=6"'+(document.docum
 <section class="s" id="leg" data-v="quiz"><div class="wrap">
 <div class="sh"><div><span class="tag">Leg og lær</span><h2>Lær med sjov og hygge</h2><p>Korte spil uden tidspres og uden minuspoint. Tryk på et spil for at begynde.</p></div></div>
 <h3 class="lgt" id="dhikr">Dhikr-spil</h3><p class="lgi">Dhikr er at huske Allah. Her er otte forskellige spil. Stemmen siger ordene, hver gang I gør noget i spillet. Sig dem med, roligt og tydeligt. <span>Stederne i spillene er helt almindelige steder på jorden. De viser ikke Paradis.</span> <span>I vælger selv, hvor mange gange. Har Profeten ﷺ nævnt et tal, står det ved spillet.</span></p><div class="spg dhg" id="legD"></div>
-<h3 class="lgt">Sammen</h3><div class="spg" id="legS"></div>
+<p class="lgi">Tallet på kortet viser, hvilken alder spillet passer til. De mindste spiller bedst sammen med en voksen.</p><h3 class="lgt">Sammen</h3><div class="spg" id="legS"></div>
 <div class="card hv" id="have"></div>
 <h3 class="lgt">Alene</h3><div class="spg" id="legA"></div>
 </div></section>
@@ -571,7 +574,7 @@ function toast2(el,m,ms=2600){const t=document.createElement('div');t.className=
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* del siden eller én historie. Et link til en historie (#historie-nuh) åbner den, når nogen trykker på det */
-async function del(b,title,hash){const url='https://mitnour.com/'+hash;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url)}catch(e){return}if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}
+async function del(b,title,sti){const url='https://mitnour.com/'+sti;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url)}catch(e){return}if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}
 
 /* ---------- sky ---------- */
 (()=>{const c=$('#sky'),x=c.getContext('2d');let st=[],vt=0;function rs(){vt=0;const w=Math.round(c.offsetWidth*devicePixelRatio),h=Math.round(c.offsetHeight*devicePixelRatio);if(!w||!h||(w===c.width&&h===c.height))return;c.width=w;c.height=h;st=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,p:Math.random()*6}));if(rm)igen()}const maal=()=>{vt=vt||requestAnimationFrame(rs)};maal();addEventListener('resize',maal);
@@ -907,7 +910,7 @@ let dimT;
 const billede=u=>[{src:u,sizes:'720x480',type:'image/webp'},{src:'/nour/icon-512.png',sizes:'512x512',type:'image/png'}];
 function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">${s.pr.length?'Profethistorie':'Godnathistorie'}</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="sef">🎬 Se som film</button><button class="btn b2" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button><button class="btn b2" id="dls">📤 Del historien</button></div><div class="tale" data-tale></div><div class="note" id="vinfo" style="margin:0 0 10px"></div><div class="st">${fuld(s).map(o=>`${o.x?'':`<img src="/nour/ill/${s.id}-${o.k}.webp?v=7" alt="" loading="lazy" width="720" height="480">`}<p>${o.t}</p>`).join('')}</div><div class="snak" id="snak"></div><div class="vs" id="svs"><div class="note">Henter verset …</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span>${LAERDE[s.id]?`<details class="qf"><summary>📚 Hvad siger de lærde?</summary><div class="qfb">${LAERDE[s.id].map(x=>`<p style="margin:0 0 10px">${x}</p>`).join('')}</div></details>`:''}<div style="display:flex;gap:8px;margin-top:16px">${i>0?`<button class="btn b2" id="prv">← ${STORIES[i-1].t}</button>`:''}${i<STORIES.length-1?`<button class="btn b2" id="nxt">${STORIES[i+1].t} →</button>`:''}</div>`;
  $('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;
- snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);$('#dls').onclick=()=>del($('#dls'),s.t,'#historie-'+s.id);$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
+ snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);/* historie/<id>/ viser billede og titel, hvor linket bliver delt, og åbner så historien her */$('#dls').onclick=()=>del($('#dls'),s.t,'historie/'+s.id+'/'+(NOUR_LANG==='da'?'':NOUR_LANG+'/'));$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
  quranSurah(sn).then(q=>{const v=q[an-1];const TL={ar:['ar','التفسير الميسر'],ur:['ur','فتح محمد جالندھری'],fa:['fa','IslamHouse'],ku:['ku','Burhan Muhammad-Amin'],tr:['tr','Diyanet İşleri']}[window.NOUR_LANG];if(TL)quranT(TL[0],sn).then(t=>{const e=$('#svs .svd');if(e&&t[an-1]){e.textContent=t[an-1]+' ';const i=document.createElement('i');i.textContent='('+TL[1]+')';e.append(i)}}).catch(()=>{});$('#svs').innerHTML=`<div class="ar">${v.a}</div><div class="svd" dir="auto" style="text-align:center;color:var(--mut);margin:6px 0;font-size:14px">${v.d} <i>(Saheeh International)</i></div><div style="text-align:center"><button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button></div>${TAFD.replace('</summary>',window.NOUR_LANG==='da'?' på engelsk</summary>':'</summary>')}`;const te=$('#svs .qf');te.ontoggle=()=>te.open&&visTafsir(te,{en:'en',ar:'ar',ur:'ur',fa:'fa',ku:'ku',tr:'tr'}[window.NOUR_LANG]||'en',sn,an);
   $('#rcv').onclick=e=>{const b=e.currentTarget;stopAll();const tok={stop(){AUD.pause();AUD.onended=null}};CUR=tok;AUD.src=recUrl(sn,an);AUD.onended=()=>{b.textContent='🎧 Hør verset (recitation) · '+s.ref};b.textContent='⏸ Afspiller …';AUD.play().catch(()=>{})}}).catch(()=>{$('#svs').innerHTML=`<div class="note">Koranen ${s.ref}</div>`});
  const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
@@ -1208,7 +1211,7 @@ var A=[].slice.call(document.querySelectorAll('[data-v]')),N=[].slice.call(docum
 /* fanens og delingens navn følger siden */
 var TI=null;function titel(){if(!TI)return;var f=A.filter(function(x){return x.dataset.v===nu})[0],h=nu!=='hjem'&&f&&f.querySelector('h2');document.title=h?h.textContent.trim()+' – Mit Nour':TI}
 document.addEventListener('DOMContentLoaded',function(){TI=document.title;titel()});
-function gaa(first){var id=decodeURIComponent(location.hash.slice(1))||'top',el=document.getElementById(id);if(!el||!(el.closest('[data-v]')||el.closest('footer'))){id='top';el=document.getElementById(id)}
+function gaa(first){var id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}id=id||'top';var el=document.getElementById(id);if(!el||!(el.closest('[data-v]')||el.closest('footer'))){id='top';el=document.getElementById(id)}
  var h=el.closest('[data-v]'),v=h?h.dataset.v:(nu||'hjem'),ny=v!==nu;
  if(ny){if(v==='mening'&&nu){var q=document.getElementById('mnh');q.value=nu;if(!q.value||nu==='hjem')q.value='alt'}if(typeof stopAll==='function'&&!first&&!document.getElementById('film'))stopAll();if(!first)document.documentElement.classList.add('skift');A.forEach(function(x){x.classList.toggle('vis',x.dataset.v===v)});nu=v;document.documentElement.dataset.side=v;titel();document.getElementById('vigtigt').open=v==='hjem';
   N.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('[data-v]');if(d&&d.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});dispatchEvent(new Event('resize'))}
@@ -1230,6 +1233,6 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=11"></script>
+<script type="module" src="/nour/spil.js?v=12"></script>
 </body>
 </html>

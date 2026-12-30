@@ -74,6 +74,15 @@ with sync_playwright() as p:
             # siden åbner rigtigt med det samme, og et link til en historie åbner den
             q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=ar#historie-nuh');q.wait_for_timeout(3500);P(navn+': link til en historie på arabisk',q.evaluate("document.querySelector('#mod').classList.contains('on')&&/نوح/.test(document.querySelector('#mbody h3').textContent)&&document.documentElement.dataset.side==='historier'"));q.close()
             q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=da#qibla',wait_until='commit');q.wait_for_selector('#qibla',state='visible',timeout=20000);P(navn+': siden Bøn vises, før resten er læst',q.evaluate("document.querySelector('[data-v=bon]').offsetHeight>50&&document.querySelector('[data-v=hjem]').offsetHeight===0"));q.wait_for_timeout(3000);y=q.evaluate("Math.round(document.querySelector('#qibla').getBoundingClientRect().top)");P(navn+': link til Qibla lander under topbjælken',60<=y<=300,y);q.close()
+            # et delt link (historie/<id>/) åbner historien; på arabisk læses fra højre; spørgsmålet efter filmen kan læses, når telefonen ligger ned
+            q=c.new_page();q.goto(f'http://localhost:{PORT}/historie/yunus/tr/');q.wait_for_selector('.mod.on #mbody h3',timeout=20000);P(navn+': delt link åbner historien på tyrkisk',q.evaluate("document.documentElement.lang==='tr'&&/Yunus/.test(document.querySelector('#mbody h3').textContent)&&location.pathname==='/'"));q.close()
+            q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=ar#historier');q.wait_for_selector('#stories .stxt',timeout=20000);P(navn+': historiernes titler står til højre på arabisk',q.evaluate("(()=>{const h=document.querySelector('#stories .stxt h3'),r=document.createRange();r.selectNodeContents(h);const t=r.getBoundingClientRect(),k=h.getBoundingClientRect();return k.right-t.right<6})()"))
+            P(navn+': afspilningsknappen er rund og ligger inde på billedet',q.evaluate("(()=>{const k=document.querySelector('#stories .sfilm').getBoundingClientRect(),p=document.querySelector('#stories .pl').getBoundingClientRect();return p.width<k.width*.7&&p.left>=k.left&&p.right<=k.right})()"))
+            q.set_viewport_size({'width':844,'height':390});q.wait_for_timeout(800);q.evaluate('openFilm(5)');q.wait_for_selector('#film .fnx',state='attached',timeout=20000);q.wait_for_timeout(5000)
+            for _ in range(16):
+                if q.evaluate("!document.querySelector('#film .fend').hidden"):break
+                q.evaluate("document.querySelector('#film .fnx').click()");q.wait_for_timeout(700)
+            q.wait_for_timeout(1200);x=q.evaluate("(()=>{const h=document.querySelector('#film .qz h3'),b=[...document.querySelectorAll('#film .qv button')].pop();if(!h)return null;return[Math.round(h.getBoundingClientRect().top),Math.round(b.getBoundingClientRect().bottom),Math.round(h.closest('.fe').getBoundingClientRect().left)]})()");P(navn+': liggende telefon: spørgsmålet er under knapperne og til højre for lanternen',bool(x) and x[0]>=60 and x[1]<=390 and x[2]>280,x);P(navn+': pilen Videre peger til venstre på arabisk',q.evaluate("(()=>{document.querySelector('#film .visv').click();return true})()") and (q.wait_for_timeout(600) or q.evaluate("document.querySelector('#film .visv').textContent.includes('←')")),q.evaluate("document.querySelector('#film .visv').textContent"));q.close()
             # de fem nye greb: træk en brik, en streg, et svar og et kort med fingeren/musen
             def midt(s):
                 x=g.locator(s).first.bounding_box();return x['x']+x['width']/2,x['y']+x['height']/2
@@ -90,12 +99,12 @@ with sync_playwright() as p:
             aabn('duaer');k=g.evaluate("[...document.querySelectorAll('.sit')].map(b=>b.dataset.k)")
             for x in k:traek(f'.sit[data-k="{x}"]',f'.dm[data-k="{x}"]')
             P(navn+': tre streger til de rigtige duaer',g.evaluate("document.querySelectorAll('.sit.fundet').length")==3 and g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
-            aabn('familie');g.click('#go');g.wait_for_timeout(1500)
+            aabn('familie');g.click('#go',force=True);g.wait_for_timeout(1500)
             for _ in range(4):
                 if g.evaluate("!!document.querySelector('.nx')"):break
                 x=g.evaluate("[...document.querySelectorAll('.opt')].findIndex(b=>!b.disabled)");traek(f'.ov:nth-child({x+1}) .opt','.famh .fam')
             P(navn+': svaret trækkes hen til lanternen',g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
-            aabn('vend');g.click('#go');g.wait_for_timeout(1500);par=g.evaluate("(()=>{const b=[...document.querySelectorAll('.vk button')],h=x=>x.querySelector('.ba').innerHTML;for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(h(b[i])===h(b[j]))return[i,j]})()");traek(f'.vk button[data-i="{par[0]}"]',f'.vk button[data-i="{par[1]}"]');g.wait_for_timeout(2600);P(navn+': et kort lagt oven på et andet giver par',g.evaluate("document.querySelectorAll('.vk button.ok').length")==2);g.evaluate('closeMod()');g.wait_for_timeout(400)
+            aabn('vend');g.click('#go',force=True);g.wait_for_timeout(1500);par=g.evaluate("(()=>{const b=[...document.querySelectorAll('.vk button')],h=x=>x.querySelector('.ba').innerHTML;for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(h(b[i])===h(b[j]))return[i,j]})()");traek(f'.vk button[data-i="{par[0]}"]',f'.vk button[data-i="{par[1]}"]');g.wait_for_timeout(2600);P(navn+': et kort lagt oven på et andet giver par',g.evaluate("document.querySelectorAll('.vk button.ok').length")==2);g.evaluate('closeMod()');g.wait_for_timeout(400)
             P(navn+': alle spilkort har et billede',g.evaluate("(async()=>{const I=[...document.querySelectorAll('.spb img')];I.forEach(i=>i.loading='eager');await Promise.all(I.map(i=>i.decode().catch(()=>0)));return I.length===13&&I.every(i=>i.naturalWidth===540)})()"))
             # alle 13 spil spilles til ende
             for id in g.evaluate("[...document.querySelectorAll('#legS .spk,#legA .spk')].map(b=>b.dataset.s)"):

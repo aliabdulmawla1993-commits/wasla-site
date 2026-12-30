@@ -59,6 +59,7 @@ var TPL=[
 function tr(s){if(L==='da'||s==null)return null;var k=K(s);if(!k)return null;
  var t=DICT.get(k);if(t)return t;if(FAERDIG.has(k))return null;
  var a=(k.match(LEAD)||[''])[0],b=(k.slice(a.length).match(TRAIL)||[''])[0],c=k.slice(a.length,k.length-b.length);
+ if(window.NOUR_RTL[L]){var om=function(m){return m==='→'?'←':'→'};a=a.replace(/[←→]/g,om);b=b.replace(/[←→]/g,om)}/* frem er til venstre på arabisk, urdu og persisk */
  if(c&&(a||b)){t=DICT.get(c)||DICT.get(c.replace(/[:.]$/,''));if(t)return a+t+b}
  if(c&&/^["“»«].*["”«»]$/.test(c)){t=DICT.get(c.slice(1,-1));if(t)return a+'"'+t+'"'+b}
  for(var i=0;i<TPL.length;i++){var m=c.match(TPL[i][0]);if(m)return a+TPL[i][1](m)+b}
