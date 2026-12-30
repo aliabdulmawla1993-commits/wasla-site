@@ -55,3 +55,4 @@ for f in sorted(glob.glob('*.jpg')):
 # samlet udgave 61e806e med de sjovere spil
 # e775740, efter ChatGPTs første runde
 # claude/nour-hurtig fb320357: hurtig åbning, delte links, læseretning
+# claude/nour-hurtig dcc92346: spil på små skærme, delemenu
