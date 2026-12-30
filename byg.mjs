@@ -31,7 +31,11 @@ const o = JSON.parse(fs.readFileSync(path.join(her, "butik/oplysninger.json"), "
 const af = { da: "Mit Nour udgives af", en: "Mit Nour is published by", ar: "ينشر نور:" }, skriv = { da: "Skriv til", en: "Write to", ar: "راسلونا على" };
 fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/\{\{(kontakt|udgiver)\.(da|en|ar)\}\}/g, (_, hvad, l) => hvad === "kontakt" ? (o.mail ? `${skriv[l]} <a href="mailto:${o.mail}">${o.mail}</a>.` : o.kontakt_nu[l]) : o.udgiver ? `${af[l]} ${o.udgiver}.` : ""));
 if (process.env.UDGIV && !(o.udgiver && o.mail)) stop("udgiver og mail mangler i butik/oplysninger.json");
-let sha = ""; try { sha = execFileSync("git", ["-C", side, "rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch { /* ikke et git-udtjek */ }
+// Samme tekst som side på mitnour.com/privatliv/ (begge butikker kræver en adresse):  PRIVATLIV=<mappe med siden> node byg.mjs <mappe med siden>
+if (process.env.PRIVATLIV) { fs.mkdirSync(path.join(process.env.PRIVATLIV, "privatliv"), { recursive: true }); fs.copyFileSync(p, path.join(process.env.PRIVATLIV, "privatliv/index.html")); }
+const git = (...a) => { try { return execFileSync("git", ["-C", side, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } }; // tom, hvis det ikke er et git-udtjek
+const sha = git("rev-parse", "--short", "HEAD");
+if (process.env.UDGIV && git("rev-parse", "HEAD") !== git("rev-parse", "origin/mitnour")) stop("kun den udgave, der er live på mitnour.com, må sendes til butikkerne: hent grenen mitnour igen");
 fs.writeFileSync(path.join(www, "app/version.json"), JSON.stringify({ app: o.version, build: o.build, side: sha }));
 
 // Alt, siden henter, skal ligge i appen
