@@ -7,7 +7,7 @@ export function vaegge(P,E){ /* giver [{h:1|0 (langs x), k (midte), a, b, t, ydr
   for(const[k,s]of linjer){s.sort((a,b)=>a[0]-b[0]);const u=[];for(const q of s){const l=u[u.length-1];if(l&&q[0]<=l[1])l[1]=Math.max(l[1],q[1]);else u.push([...q])}
    const ydre=k===0||k===L;
    for(const[a,b]of u){const huller=E.hul.filter(o=>o[3]===(h?'h':'l')&&(h?o[2]:o[1])===k&&(h?o[1]:o[2])>=a&&(h?o[1]:o[2])<=b).map(o=>({s:o[0],m:h?o[1]:o[2],b:o[4]})).sort((x,y)=>x.m-y.m);
-    ud.push({h,k:ydre?(k?k-YV/2:YV/2):k,a:ydre?a:a-(a?IV/2:0),b:ydre?b:b+(b===(h?P.b:P.d)?0:IV/2),t:ydre?YV:IV,ydre,nord:k===0,huller})}}}
+    ud.push({h,k:ydre?(k?k-YV/2:YV/2):k,a:ydre?a:a?a-IV/2:10,b:ydre?b:b===(h?P.b:P.d)?b-10:b+IV/2,t:ydre?YV:IV,ydre,nord:k===0,huller})}}}
  return ud}
 export const netto=(P,r)=>{const[,,x,y,w,d]=r;return{x0:x+(x?IV/2:YV),y0:y+(y?IV/2:YV),x1:x+w-(x+w===P.b?YV:IV/2),y1:y+d-(y+d===P.d?YV:IV/2)}};
 export const areal=(P,r)=>{const n=netto(P,r);return(n.x1-n.x0)*(n.y1-n.y0)/1e4};
