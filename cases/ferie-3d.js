@@ -8,29 +8,29 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
 
 /* ---------- tekster ---------- */
-const T={da:{back:'Alle cases',day:'Dag',eve:'Solnedgang',night:'Nat',by:'Fiktiv demo fra',stages:['Øen','Villa','Værelse','Udsigt','Terrasse','Havet'],
+const T={da:{back:'Alle cases',day:'Dag',eve:'Solnedgang',night:'Nat',by:'Fiktiv demo fra',stages:['Øen','Stranden','Villa','Værelse','Udsigt','Terrasse','Havet'],strand:['Strandbaren','Et par minutter fra villaen. Bålet bliver tændt, når solen går ned.','Tilbage til øen'],bk:'Book',ret:'Ret dato',mere:'Vis dato og pris',fold:'Vis mindre',gulv:'Tryk på gulvet for at gå derhen.',
  facts:v=>`Villa ${v.no} · ${v.m2} m² · ${v.pers} personer`,total:(n,g)=>`${n} ${n===1?'nat':'nætter'} · ${g} ${g===1?'gæst':'gæster'}`,g:g=>`${g} ${g===1?'gæst':'gæster'}`,full:'Optaget på de datoer',small:v=>`Plads til højst ${v.pers}`,next:d=>`Vis ledig fra ${d}`,bigger:'Vis en større villa',book:'Book villaen',
  hint:'Træk for at se dig omkring. Rul for at gå videre.',dh:'Sådan ser bookingen ud',rows:['Villa','Ankomst','Afrejse','Gæster','Villa i alt'],sum:'I alt',
  demo:'Solvig er en opdigtet ferieø, og der er ikke booket noget. På jeres side kobler vi jeres egne rum, priser, kalender og betaling på.',call:'Ring 60 48 44 70',write:'Skriv til Wasla',prev:'Forrige villa',nxt:'Næste villa',close:'Luk',pin:(v,f)=>`Villa ${v.no}, ${v.n}${f?', optaget':''}`,rail:'Gå gennem villaen',
  plan:'Dato, gæster og tilvalg',ch:'Vælg jeres ophold',tip:'Tryk på ankomst og derefter afrejse.',tip2:'Vælg nu afrejsedagen.',guests:'Gæster',less:'Færre gæster',more:'Flere gæster',extras:'Tilvalg',done:'Vis villaen',wd:['ma','ti','on','to','fr','lø','sø'],pm:'Forrige måned',nm:'Næste måned',
  ex:['Morgenmad på terrassen','Vandfly fra fastlandet','Snorkeltur med guide'],exu:['pr. person pr. dag','pr. person','pr. person'],tour:'Se turen',stop:'Stop turen',menu:'Menu',lng:'Sprog',snd:'Havlyd',share:'Kopiér link til denne visning',copied:'Linket er kopieret',brand:'Prøv med jeres navn',bh:'Skriv navnet på jeres hotel. Det kommer med i linket, når I deler det.',load:'Gør øen klar …',
- cap:['Tolv villaer. Tryk på den, I vil se.','Gå hele vejen rundt om villaen, før I booker.','Kig ind i værelset.','Det er den udsigt, I vågner til.','Terrassen, mens solen går ned.','Og et hop i lagunen, lige fra stigen.','Sådan ser villaen ud om aftenen.'],
+ cap:['Tolv villaer. Tryk på den, I vil se.','Gå hele vejen rundt om villaen, før I booker.','Kig ind i værelset.','Det er den udsigt, I vågner til.','Terrassen, mens solen går ned.','Og et hop i lagunen, lige fra stigen.','Strandbaren, når bålet er tændt.','Sådan ser villaen ud om aftenen.'],
  types:{s:['Strandvilla','Trin direkte ned i sandet. Palmerne giver skygge om eftermiddagen.'],l:['Lagunevilla','På pæle over det lave vand, med glasgulv og stige ned til lagunen.'],h:['Horisontvilla','Yderst på broen med egen pool, badekar og frit udsyn til havet.']}},
-en:{back:'All cases',day:'Day',eve:'Sunset',night:'Night',by:'Fictional demo by',stages:['Island','Villa','Room','View','Terrace','Sea'],
+en:{back:'All cases',day:'Day',eve:'Sunset',night:'Night',by:'Fictional demo by',stages:['Island','Beach','Villa','Room','View','Terrace','Sea'],strand:['The beach bar','A few minutes from the villa. The fire is lit as the sun goes down.','Back to the island'],bk:'Book',ret:'Change dates',mere:'Show dates and price',fold:'Show less',gulv:'Tap the floor to walk there.',
  facts:v=>`Villa ${v.no} · ${v.m2} m² · sleeps ${v.pers}`,total:(n,g)=>`${n} night${n===1?'':'s'} · ${g} guest${g===1?'':'s'}`,g:g=>`${g} guest${g===1?'':'s'}`,full:'Taken on those dates',small:v=>`Sleeps ${v.pers} at most`,next:d=>`Show free from ${d}`,bigger:'Show a larger villa',book:'Book this villa',
  hint:'Drag to look around. Scroll to move on.',dh:'This is what booking looks like',rows:['Villa','Arrival','Departure','Guests','Villa total'],sum:'Total',
  demo:'Solvig is a made-up island, and nothing has been booked. On your site we connect your own rooms, prices, calendar and payment.',call:'Call +45 60 48 44 70',write:'Write to Wasla',prev:'Previous villa',nxt:'Next villa',close:'Close',pin:(v,f)=>`Villa ${v.no}, ${v.n}${f?', taken':''}`,rail:'Walk through the villa',
  plan:'Dates, guests and extras',ch:'Choose your stay',tip:'Tap your arrival, then your departure.',tip2:'Now choose the departure day.',guests:'Guests',less:'Fewer guests',more:'More guests',extras:'Extras',done:'Show the villa',wd:['Mo','Tu','We','Th','Fr','Sa','Su'],pm:'Previous month',nm:'Next month',
  ex:['Breakfast on the terrace','Seaplane from the mainland','Guided snorkel trip'],exu:['per person per day','per person','per person'],tour:'Play the tour',stop:'Stop the tour',menu:'Menu',lng:'Language',snd:'Sea sounds',share:'Copy link to this view',copied:'Link copied',brand:'Try it with your name',bh:'Type the name of your hotel. It is included in the link when you share it.',load:'Getting the island ready …',
- cap:['Twelve villas. Tap the one you want to see.','Walk all the way around it before you book.','Take a look inside the room.','This is the view you wake up to.','The terrace as the sun goes down.','And a dip in the lagoon, straight from the ladder.','This is the villa in the evening.'],
+ cap:['Twelve villas. Tap the one you want to see.','Walk all the way around it before you book.','Take a look inside the room.','This is the view you wake up to.','The terrace as the sun goes down.','And a dip in the lagoon, straight from the ladder.','The beach bar, once the fire is lit.','This is the villa in the evening.'],
  types:{s:['Beach villa','Steps straight down to the sand. The palms give shade in the afternoon.'],l:['Lagoon villa','On stilts above the shallow water, with a glass floor and a ladder to the lagoon.'],h:['Horizon villa','At the end of the jetty, with a private pool, a bathtub and open sea ahead.']}},
-ar:{back:'كل الأعمال',day:'نهار',eve:'غروب',night:'ليل',by:'عرض خيالي من',stages:['الجزيرة','الفيلا','الغرفة','الإطلالة','الشرفة','البحر'],
+ar:{back:'كل الأعمال',day:'نهار',eve:'غروب',night:'ليل',by:'عرض خيالي من',stages:['الجزيرة','الشاطئ','الفيلا','الغرفة','الإطلالة','الشرفة','البحر'],strand:['بار الشاطئ','على بعد دقائق من الفيلا. تُشعل النار عند الغروب.','العودة إلى الجزيرة'],bk:'احجز',ret:'غيّر التاريخ',mere:'اعرض التاريخ والسعر',fold:'اعرض أقل',gulv:'اضغط على الأرضية لتمشي إليها.',
  facts:v=>`فيلا ${v.no} · ${v.m2} م² · حتى ${v.pers} أشخاص`,total:(n,g)=>`الليالي: ${n} · الضيوف: ${g}`,g:g=>`الضيوف: ${g}`,full:'محجوزة في هذه التواريخ',small:v=>`تتسع لـ ${v.pers} كحد أقصى`,next:d=>`متاحة من ${d}`,bigger:'اعرض فيلا أكبر',book:'احجز الفيلا',
  hint:'اسحب لتنظر حولك. مرّر للمتابعة.',dh:'هكذا يبدو الحجز',rows:['الفيلا','الوصول','المغادرة','الضيوف','سعر الفيلا'],sum:'المجموع',
  demo:'سولفيغ جزيرة خيالية، ولم يتم حجز أي شيء. في موقعكم نربط غرفكم وأسعاركم وتقويمكم والدفع.',call:'اتصل 60 48 44 70',write:'اكتب إلى Wasla',prev:'الفيلا السابقة',nxt:'الفيلا التالية',close:'إغلاق',pin:(v,f)=>`فيلا ${v.no}، ${v.n}${f?'، محجوزة':''}`,rail:'تجوّل في الفيلا',
  plan:'التاريخ والضيوف والإضافات',ch:'اختر إقامتك',tip:'اضغط على يوم الوصول ثم يوم المغادرة.',tip2:'اختر الآن يوم المغادرة.',guests:'الضيوف',less:'ضيوف أقل',more:'ضيوف أكثر',extras:'إضافات',done:'اعرض الفيلا',wd:['إث','ثل','أر','خم','جم','سب','أح'],pm:'الشهر السابق',nm:'الشهر التالي',
  ex:['فطور على الشرفة','طائرة مائية من البر','جولة غطس مع مرشد'],exu:['للشخص في اليوم','للشخص','للشخص'],tour:'شاهد الجولة',stop:'أوقف الجولة',menu:'القائمة',lng:'اللغة',snd:'صوت البحر',share:'انسخ رابط هذا المشهد',copied:'تم نسخ الرابط',brand:'جرّبه باسمكم',bh:'اكتب اسم فندقكم. سيظهر في الرابط عند مشاركته.',load:'نجهّز الجزيرة …',
- cap:['اثنتا عشرة فيلا. اضغط على التي تريد رؤيتها.','تجوّل حول الفيلا قبل أن تحجز.','ألقِ نظرة داخل الغرفة.','هذه هي الإطلالة التي تستيقظ عليها.','الشرفة عند الغروب.','وقفزة في البحيرة مباشرة من السلّم.','هكذا تبدو الفيلا في المساء.'],
+ cap:['اثنتا عشرة فيلا. اضغط على التي تريد رؤيتها.','تجوّل حول الفيلا قبل أن تحجز.','ألقِ نظرة داخل الغرفة.','هذه هي الإطلالة التي تستيقظ عليها.','الشرفة عند الغروب.','وقفزة في البحيرة مباشرة من السلّم.','بار الشاطئ حين تُشعل النار.','هكذا تبدو الفيلا في المساء.'],
  types:{s:['فيلا الشاطئ','درجات تنزل مباشرة إلى الرمل، والنخيل يمنح الظل بعد الظهر.'],l:['فيلا البحيرة','على أعمدة فوق الماء الضحل، بأرضية زجاجية وسلّم إلى البحيرة.'],h:['فيلا الأفق','في نهاية الجسر، بمسبح خاص وحوض استحمام وإطلالة مفتوحة على البحر.']}}};
 const Q=new URLSearchParams(location.hash.slice(1));
 let L='da';try{L=localStorage.getItem('solvig-lang');}catch(e){}if(T[Q.get('l')])L=Q.get('l');if(!T[L])L='da';
@@ -53,8 +53,8 @@ function H(x,z){const d=Math.hypot(x,z),a=Math.atan2(z,x);
  for(const[ix,iz,r]of ISL){const q=Math.hypot(x-ix,z-iz)-r*(1+.18*Math.sin(3*Math.atan2(z-iz,x-ix)+ix));if(q<34)h=q<0?e(q,2.6):mix(e(q,2.6),h,sm(4,34,q));}
  const rr=205+9*Math.sin(a*5)+6*Math.sin(a*11+1);            /* rev, derefter dybt hav */
  h+=Math.exp(-Math.pow((d-rr)/9,2))*2.7;if(d>rr+6)h=mix(h,-42,sm(rr+6,rr+75,d));
- if(h>1.1&&d<90)for(const v of VIL)if(v.k==='s'){              /* strandvillaerne står på plant sand: bakken må ikke gå op gennem gulvet */
-  const c=Math.cos(v.ry),s=Math.sin(v.ry),lx=(x-v.x)*c-(z-v.z)*s,lz=(x-v.x)*s+(z-v.z)*c,q=Math.hypot(Math.max(0,Math.abs(lx)-7.6),lz>0?Math.max(0,lz-7):Math.max(0,-lz-9));if(q<14)h=Math.min(h,1.1+q*.5+q*q*.05);}
+ if(h>1.1&&d<90)for(const v of PLAN){              /* strandvillaerne står på plant sand: bakken må ikke gå op gennem gulvet */
+  const c=Math.cos(v.ry),s=Math.sin(v.ry),lx=(x-v.x)*c-(z-v.z)*s,lz=(x-v.x)*s+(z-v.z)*c,q=Math.hypot(Math.max(0,Math.abs(lx)-(v.k==='b'?8.6:7.6)),lz>0?Math.max(0,lz-7):Math.max(0,-lz-(v.k==='b'?5.5:9)));if(q<14)h=Math.min(h,1.1+q*.5+q*q*.05);}
  return h;}
 
 /* ---------- villaer ---------- */
@@ -64,6 +64,8 @@ for(const g of[204,176])add('s',g*RAD,coast(g*RAD)-13,64,2,2450);
 for(const g of[143,128,113,98,83])add('l',g*RAD,VR,72,3,3250);
 for(const g of[66,50,34])add('h',g*RAD,VR+1,96,4,4650);
 for(const g of[10,-16])add('s',g*RAD,coast(g*RAD)-13,64,2,2450);
+const BAR={k:'b',a:71*RAD,y:1.32};{const q=coast(BAR.a)-15.5;BAR.x=Math.cos(BAR.a)*q;BAR.z=Math.sin(BAR.a)*q;BAR.ry=Math.atan2(Math.cos(BAR.a),Math.sin(BAR.a));BAR.q=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),BAR.ry);BAR.w=p=>p.clone().applyQuaternion(BAR.q).add(V(BAR.x,BAR.y,BAR.z));}
+const PLAN=[...VIL.filter(v=>v.k==='s'),BAR];
 VIL.forEach((v,i)=>{v.no=i+1;v.q=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),v.ry);v.w=p=>p.clone().applyQuaternion(v.q).add(V(v.x,v.y,v.z));});
 
 /* ---------- renderer ---------- */
@@ -110,7 +112,7 @@ const M={deck:S({map:tDeck}),wall:S({map:tWall,roughness:.7}),thatch:S({map:tTha
  lamp:new THREE.MeshStandardMaterial({color:0xfff1d6,emissive:0xffb765,emissiveIntensity:.25}),rug:S({map:tRug,roughness:1}),leaf:S({color:0x3e7d3a,side:2,roughness:.6}),pot:S({color:0xf0ebe0}),
  pool:new THREE.MeshStandardMaterial({color:0x0fb4c6,roughness:.22,metalness:.05,transparent:true,opacity:.72,normalMap:tN,normalScale:new THREE.Vector2(.07,.07),envMapIntensity:1.3})};
 
-const TON={deck:new THREE.Color(1,1,1),wall:new THREE.Color(1,1,1)};M.curt=S({map:tCloth,side:2});M.kant=S({color:0x6b5231,side:2,roughness:1});
+const TON={deck:new THREE.Color(1,1,1),wall:new THREE.Color(1,1,1)};M.curt=S({map:tCloth,side:2});M.kant=S({color:0x86683e,side:2,roughness:1});
 const wind=(m,body)=>{m.onBeforeCompile=q=>{q.uniforms.uT=U.uT;q.vertexShader='uniform float uT;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip=instanceMatrix[3].xyz;\n'+body+'\n#endif');};m.customProgramCacheKey=()=>body;return m;};
 const SWAY='float k=clamp(position.y/7.,0.,1.2);k*=k;float a=uT*.9+ip.x*.06+ip.z*.05;transformed.x+=(sin(a)*.22+sin(a*2.3+ip.x)*.07)*k;transformed.z+=cos(a*.8+1.)*.16*k;';
 wind(M.curt,'float k=1.-clamp(position.y/2.7,0.,1.);transformed.z+=(sin(uT*1.1+ip.x+position.x*2.)*.16+.1)*k*k;');
@@ -118,18 +120,20 @@ wind(M.curt,'float k=1.-clamp(position.y/2.7,0.,1.);transformed.z+=(sin(uT*1.1+i
 function taglag(put,ox,z0,z1,y0,yt,rx,n=10){const zc=(z0+z1)/2,A=V(-ox,y0,z0),B=V(ox,y0,z0),C=V(ox,y0,z1),D=V(-ox,y0,z1),E=V(-rx,yt,zc),G=V(rx,yt,zc),p=[],u=[],nn=[],ned=[],nu=[];
  for(const[a,b,ga,gb]of[[D,C,E,G],[B,A,G,E],[C,B,G,G],[A,D,E,E]]){const e=b.clone().sub(a).normalize(),no=V().crossVectors(e,ga.clone().sub(a)).normalize(),op=V().crossVectors(no,e);
   for(let i=0;i<n;i++){const f0=i/n,f1=Math.min(1,(i+1.35)/n),q0=[a.clone().lerp(ga,f0),b.clone().lerp(gb,f0)],q1=[a.clone().lerp(ga,f1),b.clone().lerp(gb,f1)],L=q0[0].distanceTo(q0[1]),m=Math.max(2,Math.round(L/.62)),U0=[];
-   for(let j=0;j<=m;j++){const t=j/m,h=(j%m?hash(i*7.3+j,L)*.13:.04),c=q0[0].clone().lerp(q0[1],t).addScaledVector(op,-h).addScaledVector(no,.115+hash(j,i+L)*.03),d=q1[0].clone().lerp(q1[1],t).addScaledVector(no,.02);U0.push([c,d,c.clone().addScaledVector(no,-.13).addScaledVector(op,.05),t*L+i*.37]);}
+   for(let j=0;j<=m;j++){const t=j/m,h=(j%m?hash(i*7.3+j,L)*.13:.04),c=q0[0].clone().lerp(q0[1],t).addScaledVector(op,-h).addScaledVector(no,.075+hash(j,i+L)*.022),d=q1[0].clone().lerp(q1[1],t).addScaledVector(no,.02);U0.push([c,d,c.clone().addScaledVector(no,-.06).addScaledVector(op,.03),t*L+i*.37]);}
    for(let j=0;j<m;j++){const[c,d,k,x]=U0[j],[c2,d2,k2,x2]=U0[j+1];for(const[v,uu,vv]of[[c,x,0],[c2,x2,0],[d2,x2,.55],[c,x,0],[d2,x2,.55],[d,x,.55]]){p.push(v.x,v.y,v.z);u.push(uu/2.1,vv/2.1+i*.31);nn.push(no.x,no.y,no.z);}
     for(const v of[k,k2,c2,k,c2,c]){ned.push(v.x,v.y,v.z);nu.push(0,0);}}}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));put('thatch',g);
  const s=new THREE.BufferGeometry();s.setAttribute('position',new THREE.Float32BufferAttribute(ned,3));s.setAttribute('uv',new THREE.Float32BufferAttribute(nu,2));s.computeVertexNormals();put('kant',s);
  const r=new THREE.CylinderGeometry(.2,.2,rx*2+.5,9).rotateZ(Math.PI/2);r.translate(0,yt+.08,zc);put('thatch',r);}
 /* ---------- byg én villa pr. type og gentag den ---------- */
-function build(k){const P={};const put=(m,g)=>{(P[m]??=[]).push(g.index?g.toNonIndexed():g);};
+function vaerk(){const P={};const put=(m,g)=>{(P[m]??=[]).push(g.index?g.toNonIndexed():g);};
  const box=(m,x0,x1,y0,y1,z0,z1,s=1.6,turn)=>{const w=x1-x0,h=y1-y0,d=z1-z0,g=new THREE.BoxGeometry(w,h,d),u=g.attributes.uv,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
   for(let f=0;f<6;f++)for(let i=0;i<4;i++){const a=u.getX(f*4+i)*D[f][0]/s,b=u.getY(f*4+i)*D[f][1]/s;turn?u.setXY(f*4+i,b,a):u.setXY(f*4+i,a,b);}g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);put(m,g);};
  const cyl=(m,x,z,y0,y1,r,r2=r,n=10)=>{const g=new THREE.CylinderGeometry(r2,r,y1-y0,n);g.translate(x,(y0+y1)/2,z);put(m,g);};
  const soft=(m,x,y,z,w,h,d,p=.35)=>{const g=new THREE.SphereGeometry(1,18,12),a=g.attributes.position,e=v=>Math.sign(v)*Math.pow(Math.abs(v),p);for(let i=0;i<a.count;i++)a.setXYZ(i,e(a.getX(i))*w/2,e(a.getY(i))*h/2,e(a.getZ(i))*d/2);g.computeVertexNormals();g.translate(x,y,z);put(m,g);};
+ return{P,put,box,cyl,soft};}
+function build(k){const{P,put,box,cyl,soft}=vaerk();
  const water=k!=='s',big=k==='h',W=big?5.4:4.6,F=big?8.2:6.6,DW=W+1.5;
  /* gulv, terrasse, pool */
  if(k==='l'){const a=2.05,b=3.85,c=-4.5,d=-2.7;box('deck',-W,a,-.24,0,-7,0,1.7);box('deck',b,W,-.24,0,-7,0,1.7);box('deck',a,b,-.24,0,-7,c,1.7);box('deck',a,b,-.24,0,d,0,1.7);box('glass',a,b,-.05,-.005,c,d);for(const q of[a,b])box('dark',q-.05,q+.05,-.06,.02,c-.05,d+.05);for(const q of[c,d])box('dark',a,b,-.06,.02,q-.05,q+.05);}
@@ -200,8 +204,9 @@ const LAND=[],GRUND=[];
  land(0,0,196,coarse?150:210);for(const[x,z,r]of ISL)land(x,z,r*3.2,44);
  }
 /* palmer og jungle: ferie-groent.js. fri() holder villaer, trapper og broen fri */
-const fri=(x,z,r)=>VIL.some(v=>{const q=V(x-v.x,0,z-v.z).applyQuaternion(v.q.clone().invert());return Math.abs(q.x)<7+r&&q.z>-9-r&&q.z<(v.k==='s'?34:10)+r;})||(Math.abs(x)<3+r&&z>40);
-const GR=await groent({R,scene,H,VIL,ISL,coast,coarse,U,fri,LAND});
+const fri=(x,z,r)=>{const b=V(x-BAR.x,0,z-BAR.z).applyQuaternion(BAR.q.clone().invert());return Math.abs(b.x)<(b.z>3?20:8)+r&&b.z>-5.4-r&&b.z<22;};
+const fri0=(x,z,r)=>fri(x,z,r)||VIL.some(v=>{const q=V(x-v.x,0,z-v.z).applyQuaternion(v.q.clone().invert());return Math.abs(q.x)<7+r&&q.z>-9-r&&q.z<(v.k==='s'?34:10)+r;})||(Math.abs(x)<3+r&&z>40);
+const GR=await groent({R,scene,H,VIL,BAR,ISL,coast,coarse,U,fri:fri0,LAND});
 
 /* ---------- vand ---------- */
 const SZ=620,HN=coarse?448:640;
@@ -274,16 +279,16 @@ for(const b of boats){b[0].traverse(o=>{o.castShadow=false;});scene.add(b[0]);}s
 const NB=coarse?12:20,birds=(()=>{const p=[];for(const s of[-1,1])p.push(0,0,.32,s*.62,.0,.1,0,0,-.2, s*.62,0,.1,s*1.25,0,-.22,s*.5,0,-.14);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();const m=wind(new THREE.MeshBasicMaterial({color:0xf4f6f4,side:2}),'float fl=sin(uT*5.+ip.y*3.+float(gl_InstanceID)*1.7);float ax=abs(position.x);transformed.y+=ax*fl*.42-ax*ax*fl*.12;');const i=new THREE.InstancedMesh(g,m,NB);i.frustumCulled=false;scene.add(i);return i;})();
 
 /* ---------- under vandet: bund, koraller og dyr ligger i ferie-hav.js ---------- */
-let HAV=null;const fm=new THREE.Matrix4(),fv=V(),fs=V(),fq=new THREE.Quaternion();
+let HAV=null,ST=null;const fm=new THREE.Matrix4(),fv=V(),fs=V(),fq=new THREE.Quaternion();
 const havKlar=()=>{if(HAV)HAV.stil(VIL[sel],dive(VIL[sel]),kig5(VIL[sel]));};
 let _un=null;const uwC=new THREE.Color();
 function deep(){const u=cam.position.y<-.02;uwC.setRGB(.0055,.225,.335).multiplyScalar(.13+.87*Math.min(1,cur.lit*1.05)).multiply(cur.ti);
- if(u!==_un){const first=_un===null;_un=u;if(HAV){HAV.g.visible=u;if(u){havKlar();if(!first&&!still)HAV.plask(cam.position);}}sky.visible=sea.visible=glow.visible=birds.visible=fly.visible=!u;for(const b of boats)b[0].visible=!u;document.body.classList.toggle('deep',u);R.shadowMap.needsUpdate=true;if(!first&&!still){const f=$('splash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}wet&&wet(u);}
- if(u){scene.background=uwC;scene.fog.color.copy(uwC);scene.fog.near=.5;scene.fog.far=23;M.dark.color.setHex(0x6d6a48);hemi.color.setRGB(.58,.90,.96);hemi.intensity=cur.hi*.80;sun.intensity=cur.si*.95;for(const o of LAND)o.visible=false;}else{M.dark.color.setHex(0x9a7248);sun.intensity=cur.si;for(const o of LAND)o.visible=true;scene.background=null;scene.fog.color.copy(cur.h);scene.fog.near=600;scene.fog.far=3400;hemi.color.copy(cur.hs);hemi.intensity=cur.hi;}}
+ if(u!==_un){const first=_un===null;_un=u;if(HAV){HAV.g.visible=u;if(u){havKlar();if(!first&&!still)HAV.plask(cam.position);}}sky.visible=sea.visible=glow.visible=birds.visible=fly.visible=!u;ST&&ST.vis(!u);for(const b of boats)b[0].visible=!u;document.body.classList.toggle('deep',u);R.shadowMap.needsUpdate=true;if(!first&&!still){const f=$('splash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}wet&&wet(u);}
+ if(u){scene.background=uwC;scene.fog.color.copy(uwC);scene.fog.near=.5;scene.fog.far=23;M.dark.color.setHex(0x6d6a48);hemi.color.setRGB(.58,.90,.96);hemi.intensity=cur.hi*.80;sun.intensity=cur.si*.95;for(const o of LAND)o.visible=false;}else{M.dark.color.setHex(0x9a7248).multiply(cur.kd);sun.intensity=cur.si;for(const o of LAND)o.visible=true;scene.background=null;scene.fog.color.copy(cur.h);scene.fog.near=600;scene.fog.far=3400;hemi.color.copy(cur.hs);hemi.intensity=cur.hi;}}
 let wet=null;
 function life(dt){const T=T0;deep();if(HAV&&p>2.6&&swT>=1)havKlar();
  if(_un){HAV&&HAV.liv(dt,cam,uwC);}
- else{for(const[b,R0,sp,ph]of boats){const a=T*sp+ph;b.position.set(Math.cos(a)*R0,Math.sin(T*.9+ph)*.12-.1,Math.sin(a)*R0);b.rotation.set(Math.sin(T*.8+ph)*.025,Math.atan2(-Math.sin(a)*sp,Math.cos(a)*sp),R0>200?Math.sin(T*.5+ph)*.04+.07:Math.sin(T+ph)*.02);}
+ else{ST&&ST.liv(T,cur.ni);for(const[b,R0,sp,ph]of boats){const a=T*sp+ph;b.position.set(Math.cos(a)*R0,Math.sin(T*.9+ph)*.12-.1,Math.sin(a)*R0);b.rotation.set(Math.sin(T*.8+ph)*.025,Math.atan2(-Math.sin(a)*sp,Math.cos(a)*sp),R0>200?Math.sin(T*.5+ph)*.04+.07:Math.sin(T+ph)*.02);}
   const a=T*.085+3.6,R1=215;fly.position.set(Math.cos(a)*R1,46+Math.sin(a*2)*12,Math.sin(a)*R1*.8+10);fly.rotation.set(0,Math.atan2(-Math.sin(a),Math.cos(a)*.8),0);fly.rotateZ(.28);
   for(let i=0;i<NB;i++){const g=i%3,a=T*(.1+g*.02)+g*2.2+Math.floor(i/3)*.055,R2=62+g*32+(i%4)*2.5;fv.set(Math.cos(a)*R2+8,19+g*5+Math.sin(T*.6+i)*1.2,Math.sin(a)*R2+22);fq.setFromAxisAngle(UP,Math.atan2(-Math.sin(a),Math.cos(a)));fs.setScalar(1.15);birds.setMatrixAt(i,fm.compose(fv,fq,fs));}birds.instanceMatrix.needsUpdate=true;}}
 
@@ -292,7 +297,7 @@ const sun=new THREE.DirectionalLight(0xffffff,3),hemi=new THREE.HemisphereLight(
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.05;scene.add(sun,sun.target,hemi,pIn,pOut);
 const C=h=>new THREE.Color(h),K=(a,b,c)=>new THREE.Color(a,b,c);
 const MODE=[{z:C(0x0f63bd),h:C(0xa9dcec),sd:V(-.42,.74,.52),sc:C(0xffefcf),si:3.9,hs:C(0xdff2ff),hg:C(0xd8cda8),hi:1.05,lit:1,ni:0,ti:C(0xffffff),lamp:.25,pin:5,ex:.92,vs:K(1.45,1.56,1.72),va:K(3.1,2.85,2.4),vb:K(0,0,0),vl:K(.40,.29,.19),vo:.45,vk:K(.42,.52,.48),kt:K(1,1,1),kd:K(1,1,1),oj:1.12,lu:3.3},
- {z:C(0x4a5f9c),h:C(0xffb184),sd:V(-.2,.12,.98),sc:C(0xff9a52),si:2.9,hs:C(0xc9b3d6),hg:C(0xd99e78),hi:1.0,lit:.66,ni:.3,ti:C(0xffd2b4),lamp:1.6,pin:16,ex:.95,vs:K(1.0,.78,.76),va:K(0,0,0),vb:K(3.4,1.66,.70),vl:K(2.6,1.75,1.06),vo:1,vk:K(.55,.30,.14),kt:K(1.5,2.35,2.1),kd:K(1.25,1.75,1.6),oj:1.05,lu:1.75},
+ {z:C(0x4a5f9c),h:C(0xffb184),sd:V(-.2,.12,.98),sc:C(0xff9a52),si:2.9,hs:C(0xdcc8d2),hg:C(0xd9a884),hi:1.12,lit:.66,ni:.3,ti:C(0xffd2b4),lamp:1.6,pin:16,ex:.95,vs:K(1.0,.78,.76),va:K(0,0,0),vb:K(3.4,1.66,.70),vl:K(2.6,1.75,1.06),vo:1,vk:K(.55,.30,.14),kt:K(1.5,2.35,2.1),kd:K(1.25,1.75,1.6),oj:1.05,lu:1.75},
  {z:C(0x050d26),h:C(0x1b3357),sd:V(-.35,.5,.8),sc:C(0xa9c3ff),si:.5,hs:C(0x54709f),hg:C(0x24344f),hi:.5,lit:.13,ni:1,ti:C(0x8fb0dd),lamp:3.2,pin:30,ex:1.12,vs:K(.12,.16,.31),va:K(.11,.17,.34),vb:K(0,0,0),vl:K(5.6,3.75,2.25),vo:1,vk:K(.03,.045,.07),kt:K(1,1,1),kd:K(1,1,1),oj:1.05,lu:1.35}];
 MODE.forEach(m=>m.sd.normalize());
 const cur={...MODE[0]};for(const k in cur)if(cur[k].clone)cur[k]=cur[k].clone();
@@ -301,13 +306,13 @@ function env(){envDrej=drej;const e=pm.fromScene(envS,0,.1,5000);scene.environme
 /* solen følger den villa, man står i: aftensolen går altid ned foran terrassen, og det bagte lys passer */
 let drej=0,envDrej=0,oje=1,lukke=1.3;const solMod=(o,a)=>o.copy(cur.sd).normalize().applyAxisAngle(UP,a);
 const skL={matrixWorld:new THREE.Matrix4(),target:{matrixWorld:new THREE.Matrix4()}},skM=sun.shadow.updateMatrices.bind(sun.shadow);sun.shadow.updateMatrices=()=>skM(skL);
-function solFoelg(){const a=VIL[prevSel].ry,b=VIL[sel].ry;let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));drej=(a+d*(swT<1?sm(0,1,swT):1))*sm(.15,.95,p);solMod(U.uSun.value,drej);sun.position.copy(sun.target.position).addScaledVector(U.uSun.value,100);
+function solFoelg(){const a=VIL[prevSel].ry,b=VIL[sel].ry;let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));drej=p<0?BAR.ry*sm(.15,.95,-p):(a+d*(swT<1?sm(0,1,swT):1))*sm(.15,.95,p);solMod(U.uSun.value,drej);sun.position.copy(sun.target.position).addScaledVector(U.uSun.value,100);
  if(mT>=1&&swT>=1&&Math.abs(p-pT)<.02&&Math.abs(drej-envDrej)>.01)env();}
-function applyLight(){U.uZ.value.copy(cur.z);U.uHz.value.copy(cur.h);solMod(U.uSun.value,drej);U.uSunC.value.copy(cur.sc).multiplyScalar(cur.si/3.9);U.uLit.value=cur.lit;U.uNight.value=cur.ni;U.uTint.value.copy(cur.ti);scene.fog.color.copy(cur.h);sun.color.copy(cur.sc);sun.intensity=cur.si;hemi.color.copy(cur.hs);hemi.groundColor.copy(cur.hg);hemi.intensity=cur.hi;M.thatch.color.copy(cur.kt);M.kant.color.setHex(0x6b5231).multiply(cur.kt);M.deck.color.copy(cur.kd).multiply(TON.deck);M.wall.color.copy(cur.kd).multiply(TON.wall);M.lamp.emissiveIntensity=cur.lamp;pIn.intensity=cur.pin;pOut.intensity=cur.ni*18;M.pool.emissive.setRGB(.02,.5,.55);M.pool.emissiveIntensity=cur.ni*.75;R.toneMappingExposure=cur.ex*oje;}
+function applyLight(){U.uZ.value.copy(cur.z);U.uHz.value.copy(cur.h);solMod(U.uSun.value,drej);U.uSunC.value.copy(cur.sc).multiplyScalar(cur.si/3.9);U.uLit.value=cur.lit;U.uNight.value=cur.ni;U.uTint.value.copy(cur.ti);scene.fog.color.copy(cur.h);sun.color.copy(cur.sc);sun.intensity=cur.si;hemi.color.copy(cur.hs);hemi.groundColor.copy(cur.hg);hemi.intensity=cur.hi;M.thatch.color.copy(cur.kt);M.kant.color.setHex(0x86683e).multiply(cur.kt);M.deck.color.copy(cur.kd).multiply(TON.deck);M.wall.color.copy(cur.kd).multiply(TON.wall);M.lamp.emissiveIntensity=cur.lamp;pIn.intensity=cur.pin*LF;pOut.intensity=LF>1?(cur.ni>.05?14+cur.ni*22:0):cur.ni*18;M.pool.emissive.setRGB(.02,.5,.55);M.pool.emissiveIntensity=cur.ni*.75;R.toneMappingExposure=cur.ex*oje;}
 function setMode(i){mode=i;from={};for(const k in cur)from[k]=cur[k].clone?cur[k].clone():cur[k];mT=still?1:0;if(still)lerpMode(1);for(const b of $('tod').children)b.setAttribute('aria-pressed',b.dataset.m==i);}
 function lerpMode(q){const m=MODE[mode];for(const k in cur)cur[k].isColor||cur[k].isVector3?cur[k].copy(from[k]).lerp(m[k],q):cur[k]=mix(from[k],m[k],q);applyLight();if(q===1)env();shadowFor(true);}
 let shKey='';const skD=V(0,1,0);
-function shadowFor(force){const near=pT>.45,k=near?'v'+sel:'o';if(k===shKey&&!force)return;shKey=k;const v=VIL[sel],c=near?V(v.x,1.5,v.z):V(0,0,18),r=near?21:138,s=sun.shadow.camera;sun.target.position.copy(c);sun.position.copy(c).addScaledVector(U.uSun.value,100);solMod(skD,near?v.ry:0);skL.target.matrixWorld.makeTranslation(c.x,c.y,c.z);skL.matrixWorld.makeTranslation(c.x+skD.x*(near?70:320),c.y+skD.y*(near?70:320),c.z+skD.z*(near?70:320));s.left=s.bottom=-r;s.right=s.top=r;s.near=1;s.far=near?150:640;s.updateProjectionMatrix();sun.shadow.normalBias=near?.03:.35;sun.shadow.bias=near?-.0004:-.0012;sun.target.updateMatrixWorld();R.shadowMap.needsUpdate=true;}
+function shadowFor(force){const near=Math.abs(pT)>.45,k=pT<-.45?'b':near?'v'+sel:'o';if(k===shKey&&!force)return;shKey=k;const v=pT<-.45?BAR:VIL[sel];GR&&GR.taet(v.x,v.z,coarse?34:48);const c=near?V(v.x,1.5,v.z):V(0,0,18),r=near?21:138,s=sun.shadow.camera;sun.target.position.copy(c);sun.position.copy(c).addScaledVector(U.uSun.value,100);solMod(skD,near?v.ry:0);skL.target.matrixWorld.makeTranslation(c.x,c.y,c.z);skL.matrixWorld.makeTranslation(c.x+skD.x*(near?70:320),c.y+skD.y*(near?70:320),c.z+skD.z*(near?70:320));s.left=s.bottom=-r;s.right=s.top=r;s.near=1;s.far=near?150:640;s.updateProjectionMatrix();sun.shadow.normalBias=near?.03:.35;sun.shadow.bias=near?-.0004:-.0012;sun.target.updateMatrixWorld();R.shadowMap.needsUpdate=true;}
 
 /* ---------- kamera: 0 øen · 1 villaen · 2 værelset · 3 udsigten · 4 terrassen ---------- */
 let intro=still?1:0,sel=5,prevSel=5,swT=1,p=0,pT=0,az=.12,el=.36,zoom=1,lx=0,ly=0,lxT=0,lyT=0,auto=!still;
@@ -315,12 +320,14 @@ const mL=new THREE.Matrix4(),UP=V(0,1,0),look=(a,b)=>new THREE.Quaternion().setF
 const portrait=()=>innerWidth/innerHeight<.85;
 const dive=v=>v.k==='s'?[-6,53]:v.k==='h'?[-9,13]:[-8.5,11.5],kig5=v=>{const o=dive(v);return[o[0]+7,o[1]-2.6];};
 function pose(s,v){const W=v.k==='h'?5.4:4.6,big=v.k==='h';
+ if(s===-1){const a=BAR.w(V(...(portrait()?[2.6,.95,15.6]:[4.6,.80,13.4]))),b=BAR.w(V(...(portrait()?[-.35,.72,2]:[-.5,.86,1])));return[a,look(a,b),portrait()?64:56];}
  if(s===5){const o=dive(v),a=v.w(V(o[0],0,o[1]));a.y=-1.18;const b=v.w(V(o[0]+7,0,o[1]-2.6));b.y=-1.9;return[a,look(a,b),portrait()?80:66];}
  if(s===0){const d=(portrait()?345:276)*zoom*(1+1.25*Math.pow(1-intro,3)),t=V(0,2,portrait()?30:26),q=V(Math.sin(az)*Math.cos(el)*d,Math.sin(el+.3*Math.pow(1-intro,2))*d,Math.cos(az)*Math.cos(el)*d).add(t);return[q,look(q,t),portrait()?46:42];}
- const L=s===1?(portrait()?[[8,8.2,30],[0,1.2,0],50]:[[11,6.6,20],[.4,1.1,0],44]):s===2?[[.55,1.62,.9],[-.05,1.05,-6.4],portrait()?76:62]:s===3?[[W-1.7,1.58,-6.1],[-.7,1.02,4],portrait()?80:70]:[[big?.7:1.1,1.68,.35],[-1.3,big?.55:.7,9],portrait()?78:70];
+ const L=s===1?(portrait()?[[8,7.6,27.5],[0,1.0,.4],52]:[[11,6.6,20],[.4,1.1,0],44]):s===2?[[.55,1.62,.9],[-.05,1.05,-6.4],portrait()?76:62]:s===3?[[W-1.7,1.58,-6.1],[-.7,1.02,4],portrait()?80:70]:[[big?.7:1.1,1.68,.35],[-1.3,big?.55:.7,9],portrait()?78:70];
  const a=v.w(V(...L[0])),b=v.w(V(...L[1]));return[a,look(a,b),L[2]];}
 const qa=new THREE.Quaternion(),pa=V();let fov=42;
-function camAt(x,v){const i=Math.min(4,Math.floor(x)),f=x-i,e=sm(0,1,f),A=pose(i,v),B=pose(i+1,v);
+function camAt(x,v){if(x<0){const e=sm(0,1,-x),A=pose(0,v),B=pose(-1,v),h=Math.pow(1-e,1.6);pa.lerpVectors(B[0],A[0],h);pa.y=mix(B[0].y,A[0].y,Math.pow(1-e,1.25));qa.slerpQuaternions(A[1],B[1],e);fov=mix(A[2],B[2],e);return[pa.clone(),qa.clone()];}
+ const i=Math.min(4,Math.floor(x)),f=x-i,e=sm(0,1,f),A=pose(i,v),B=pose(i+1,v);
  if(i===0){const h=Math.pow(1-e,1.6);pa.lerpVectors(B[0],A[0],h);pa.y=mix(B[0].y,A[0].y,Math.pow(1-e,1.25));qa.slerpQuaternions(A[1],B[1],e);}
  else if(i===1){const m=v.w(V(3.2,3,10));pa.set(0,0,0).addScaledVector(A[0],(1-e)*(1-e)).addScaledVector(m,2*e*(1-e)).addScaledVector(B[0],e*e);qa.slerpQuaternions(A[1],B[1],e);}
  else if(i===2){const m=v.w(V(2.2,1.6,-1.6));pa.set(0,0,0).addScaledVector(A[0],(1-e)*(1-e)).addScaledVector(m,2*e*(1-e)).addScaledVector(B[0],e*e);qa.slerpQuaternions(A[1],B[1],sm(.12,1,e));}
@@ -328,15 +335,16 @@ function camAt(x,v){const i=Math.min(4,Math.floor(x)),f=x-i,e=sm(0,1,f),A=pose(i
  else{const m=v.w(V(1.7,1.62,-2.4));pa.set(0,0,0).addScaledVector(A[0],(1-e)*(1-e)).addScaledVector(m,2*e*(1-e)).addScaledVector(B[0],e*e);qa.slerpQuaternions(A[1],B[1],e);}
  fov=mix(A[2],B[2],e);return[pa.clone(),qa.clone()];}
 const eu=new THREE.Euler(0,0,0,'YXZ');
-function camera(dt){p+=(pT-p)*(still?1:1-Math.exp(-dt*(pT===0||p<1?2.1:2.7)));if(Math.abs(pT-p)<.0006)p=pT;
+function camera(dt){p+=(pT-p)*(still?1:1-Math.exp(-dt*(pT<=0||p<1?2.1:2.7)));if(Math.abs(pT-p)<.0006)p=pT;
  let[a,q]=camAt(p,VIL[sel]);
  if(swT<1){swT=Math.min(1,swT+dt/(still?.001:1.9));const e=sm(0,1,swT),[a0,q0]=camAt(p,VIL[prevSel]);const lift=Math.sin(Math.PI*e)*sm(.4,1,p)*(8+a.distanceTo(a0)*.16);a.lerpVectors(a0,a,e);a.y+=lift;q=q0.slerp(q,e);if(swT===1)shadowFor();}
- const k=1-Math.exp(-dt*9);lx+=(lxT-lx)*k;ly+=(lyT-ly)*k;const w=sm(.55,1,p);
+ const k=1-Math.exp(-dt*9);lx+=(lxT-lx)*k;ly+=(lyT-ly)*k;const w=sm(.55,1,Math.abs(p));
  cam.position.copy(a);eu.setFromQuaternion(q);eu.y+=lx*w;eu.x=clamp(eu.x+ly*w,-1.2,1.1);eu.z=0;cam.quaternion.setFromEuler(eu);
- if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}}
-function go(s,keep){if(!keep)endTour();pT=clamp(s,0,5);lxT=lyT=0;document.body.classList.add('moved');auto=false;rail();shadowLater();if(s===0)zoom=1;}
-let shT=0;function shadowLater(){clearTimeout(shT);shT=setTimeout(()=>shadowFor(),still?0:pT>0?260:900);}
-function lights(){const v=VIL[sel];GR&&GR.taet(v.x,v.z,coarse?34:48);pIn.position.copy(v.w(V(0,2.3,-3)));pOut.position.copy(v.w(V(0,2.2,3.4)));}
+ const u=sm(0,1,Math.abs(p));if(cam.fov!==fov||Math.abs(u-udsK)>.0005){cam.fov=fov;udsnit(u);}}
+let udsK=0;function udsnit(k){udsK=k;const w=innerWidth,h=innerHeight;if(w>760)cam.setViewOffset(w,h,-Math.min(170,w*.065)*(1-k*.8),0,w,h);else cam.setViewOffset(w,h,0,h*mix(.1,-.012,k),w,h);cam.updateProjectionMatrix();}
+function go(s,keep){if(!keep)endTour();s=clamp(s,-1,5);if(s*pT<0){blid(1);p=s;}pT=s;lxT=lyT=0;document.body.classList.add('moved');auto=false;rail();lights();shadowLater();if(s===0)zoom=1;}
+let shT=0;function shadowLater(){clearTimeout(shT);shT=setTimeout(()=>shadowFor(),still?0:pT!==0?260:900);}
+let LF=1;function lights(){const v=VIL[sel];LF=pT<0?1.9:1;pOut.distance=pT<0?22:16;if(pT<0){pIn.position.copy(BAR.w(V(0,2.35,.1)));pOut.position.copy(BAR.w(V(0,.55,9.6)));pIn.intensity=cur.pin*LF;pOut.intensity=(cur.ni>.05?14+cur.ni*22:0);return;}pIn.intensity=cur.pin;pOut.intensity=cur.ni*18;pIn.position.copy(v.w(V(0,2.3,-3)));pOut.position.copy(v.w(V(0,2.2,3.4)));}
 function pick(i,fly){endTour();i=(i+VIL.length)%VIL.length;if(i!==sel){prevSel=sel;sel=i;swT=p<.02||still?1:0;lights();shKey='';shadowLater();}lxT=lyT=0;ui();if(fly&&pT===0)go(1);}
 
 /* ---------- styring ---------- */
@@ -347,8 +355,8 @@ cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;pt.set(e.po
  const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;dr.m+=Math.abs(dx)+Math.abs(dy);if(dr.m>12)document.body.classList.add('moved');
  if(pT===0){az-=dx*.0025;el=clamp(el+dy*.0025,.16,1.15);}else{const k=.0022*cam.fov/45*1.4;lxT+=dx*k;lyT=clamp(lyT+dy*k,-.9,.9);if(pT===1){lxT=clamp(lxT,-.7,.7);}}});
 const up=e=>{pt.delete(e.pointerId);if(!pt.size)cv.classList.remove('drag');};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-let wa=0,wl=0;cv.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n-wl<650)return;wa=n-(cv._w||0)>250?0:wa;cv._w=n;wa+=e.deltaY*(e.deltaMode?30:1);if(Math.abs(wa)>45){wl=n;go(Math.round(pT)+(wa>0?1:-1));wa=0;}},{passive:false});
-cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.14,0],ArrowRight:[-.14,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){e.preventDefault();auto=false;if(pT===0){az-=k[0];el=clamp(el+k[1],.16,1.15);}else{lxT+=k[0];lyT=clamp(lyT+k[1],-.9,.9);}}else if(e.key==='Enter')go(Math.round(pT)+1);else if(e.key==='Escape')go(0);});
+let wa=0,wl=0;cv.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n-wl<650||pT===0&&e.deltaY<0)return;wa=n-(cv._w||0)>250?0:wa;cv._w=n;wa+=e.deltaY*(e.deltaMode?30:1);if(Math.abs(wa)>45){wl=n;go(Math.round(pT)+(wa>0?1:-1));wa=0;}},{passive:false});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.14,0],ArrowRight:[-.14,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){e.preventDefault();auto=false;if(pT===0){az-=k[0];el=clamp(el+k[1],.16,1.15);}else{lxT+=k[0];lyT=clamp(lyT+k[1],-.9,.9);}}else if(e.key==='Enter')go(pT<0?0:Math.round(pT)+1);else if(e.key==='Escape')go(0);});
 
 /* ---------- booking (demo) ---------- */
 const DAY=864e5,iso=d=>new Date(d-new Date(d).getTimezoneOffset()*6e4).toISOString().slice(0,10),mid=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12).getTime();},plus=(d,n)=>{const q=new Date(d);q.setDate(q.getDate()+n);return q.getTime();},DN=d=>Math.round((d-new Date(d).getTimezoneOffset()*6e4)/DAY);
@@ -361,10 +369,13 @@ const LOC=()=>({da:'da-DK',en:'en-GB',ar:'ar-u-nu-latn-ca-gregory'})[L];
 const kr=n=>L==='en'?'DKK '+n.toLocaleString('en-GB'):n.toLocaleString('da-DK')+(L==='ar'?' كرونة':' kr.'),dt=(d,y)=>new Date(d).toLocaleDateString(LOC(),{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}),ds=d=>new Date(d).toLocaleDateString(LOC(),{day:'numeric',month:'short'});
 const okv=v=>v.pers>=guests&&free(v,start,nights),sumv=v=>v.pr*nights+EX.reduce((a,_,i)=>a+(ext[i]?exP(i):0),0);
 const PIN=VIL.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pin';b.textContent=v.no;b.onclick=()=>pick(i,true);$('pins').append(b);return b;});
-function rail(){[...$('rail').children].forEach((b,i)=>i===Math.round(pT)?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('pins').classList.toggle('off',pT>0);}
+const STOP=[0,-1,1,2,3,4,5];let aaben=false;const slank=()=>{const c=document.body.classList;c.toggle('slank',pT>0&&!aaben);c.toggle('inde',pT>0);c.toggle('strand',pT<0);};
+const barPin=document.createElement('button');barPin.type='button';barPin.className='pin bar';barPin.onclick=()=>go(-1);$('pins').append(barPin);
+function rail(){slank();[...$('rail').children].forEach((b,i)=>STOP[i]===Math.round(pT)?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('pins').classList.toggle('off',pT!==0);}
 function ui(){const v=VIL[sel],x=t(),fit=v.pers>=guests,ok=okv(v);for(const w of VIL)w.n=x.types[w.k][0];
  $('vn').textContent=v.n;$('vf').textContent=x.facts(v);$('vd').textContent=x.types[v.k][1];$('pd').textContent=`${ds(start)} – ${ds(plus(start,nights))}`;$('pg').textContent=x.g(guests);
  $('sum').className='sum'+(ok?'':' no');$('tot').textContent=ok?kr(sumv(v)):fit?x.full:x.small(v);$('pn').textContent=ok?x.total(nights,guests):'';$('cta').textContent=ok?x.book:fit?x.next(dt(nextFree(v,start,nights))):x.bigger;
+ $('sn').textContent=v.n;$('sp').textContent=ok?`${kr(sumv(v))} · ${x.total(nights,guests).split(' · ')[0]}`:fit?x.full:x.small(v);$('sb').textContent=ok?x.bk:x.ret;
  PIN.forEach((b,i)=>{const f=!okv(VIL[i]);b.classList.toggle('full',f);b.setAttribute('aria-pressed',i===sel);b.setAttribute('aria-label',x.pin(VIL[i],f));});if($('cal').open)cal();}
 /* kalender */
 let cm=null;
@@ -387,14 +398,15 @@ $('plan').onclick=()=>{endTour();cm=null;picking=false;$('cal').showModal();cal(
 $('cta').onclick=()=>{endTour();const v=VIL[sel],x=t();if(v.pers<guests){let b=VIL.findIndex(w=>okv(w));if(b<0)b=VIL.findIndex(w=>w.pers>=guests);return pick(b);}if(!free(v,start,nights)){start=nextFree(v,start,nights);return ui();}
  $('dh').textContent=x.dh;const R1=[[x.rows[0],`${v.no} · ${v.n}`],[x.rows[1],dt(start,1)],[x.rows[2],dt(plus(start,nights),1)],[x.rows[3],guests],[x.rows[4],kr(v.pr*nights)],...EX.flatMap((_,i)=>ext[i]?[[x.ex[i],kr(exP(i))]]:[]),[x.sum,kr(sumv(v))]];
  $('dd').replaceChildren(...R1.flatMap(([a,b])=>{const m=document.createElement('dt'),n=document.createElement('dd');m.textContent=a;n.textContent=b;return[m,n];}));$('dlg').showModal();};
+$('si').onclick=()=>{endTour();aaben=true;slank();$('fold').focus();};$('fold').onclick=()=>{aaben=false;slank();$('si').focus();};$('sb').onclick=()=>okv(VIL[sel])?$('cta').onclick():$('plan').onclick();$('spr').onclick=()=>pick(sel-1);$('sne').onclick=()=>pick(sel+1);$('op').onclick=()=>go(0);
 $('dx').onclick=()=>$('dlg').close();for(const d of['dlg','cal'])$(d).addEventListener('click',e=>{if(e.target===$(d))d==='cal'?$('cok').onclick():$(d).close();});
 
 /* ---------- automatisk rundtur ---------- */
-let tour=null;const STEPS=[[0,0,5.5],[1,0,6],[2,0,5.5],[3,0,6],[4,1,7],[5,0,8],[1,2,7],[0,1,5.5]];
+let tour=null;const STEPS=[[0,0,5.5],[1,0,6],[2,0,5.5],[3,0,6],[4,1,7],[5,0,8],[-1,1,7],[1,2,7],[0,1,5.5]];
 function startTour(){if(intro<1)intro=1;tour={i:-1,t:0};document.body.classList.add('tour');auto=true;}
 function endTour(){if(!tour)return;tour=null;document.body.classList.remove('tour');$('cap').textContent='';auto=false;}
-function tourStep(dt){if(!tour)return;if((tour.t-=dt)<=0){tour.i++;const s=STEPS[tour.i];if(!s){endTour();return;}tour.t=s[2];go(s[0],true);auto=true;if(mode!==s[1])setMode(s[1]);const c=t().cap;$('cap').textContent=tour.i===7?'':c[tour.i];}
- if(pT>0&&Math.abs(pT-p)<.05)lxT+=dt*(pT===5?-.03:.022);}
+function tourStep(dt){if(!tour)return;if((tour.t-=dt)<=0){tour.i++;const s=STEPS[tour.i];if(!s){endTour();return;}tour.t=s[2];go(s[0],true);auto=true;if(mode!==s[1])setMode(s[1]);const c=t().cap;$('cap').textContent=c[tour.i]||'';}
+ if(pT!==0&&Math.abs(pT-p)<.05)lxT+=dt*(pT===5?-.03:.022);}
 $('play').onclick=()=>tour?endTour():startTour();$('stop').onclick=endTour;
 
 /* ---------- havlyd, lavet i browseren ---------- */
@@ -417,13 +429,13 @@ $('bn').value=brand;$('bn').oninput=e=>{brand=e.target.value.trim().slice(0,24);
 function url(){const q=new URLSearchParams({v:sel+1,s:Math.round(pT),m:mode,d:iso(start),k:nights,g:guests,e:ext.reduce((a,b,i)=>a+(b?1<<i:0),0),l:L});if(brand)q.set('n',brand);return location.origin+location.pathname+'#'+q;}
 $('share').onclick=async()=>{const u=url();history.replaceState(null,'',u);try{await navigator.clipboard.writeText(u);$('share').textContent=t().copied;}catch(e){prompt(t().share,u);}setTimeout(()=>$('share').textContent=t().share,2200);};
 function lang(){const x=t();document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===L);$('hint').textContent=x.hint;
- $('rail').setAttribute('aria-label',x.rail);$('rail').replaceChildren(...x.stages.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>go(i);return b;}));
- for(const[i,k]of[['prev','prev'],['next','nxt'],['gm','less'],['gp','more'],['dx','close'],['cx','close'],['pm','pm'],['nmo','nm'],['mb','menu']])$(i).setAttribute('aria-label',x[k]);name();rail();ui();}
+ $('rail').setAttribute('aria-label',x.rail);$('rail').replaceChildren(...x.stages.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>go(STOP[i]);return b;}));
+ for(const[i,k]of[['prev','prev'],['next','nxt'],['gm','less'],['gp','more'],['dx','close'],['cx','close'],['pm','pm'],['nmo','nm'],['mb','menu'],['spr','prev'],['sne','nxt'],['si','mere'],['fold','fold']])$(i).setAttribute('aria-label',x[k]);$('stn').textContent=x.strand[0];$('std').textContent=x.strand[1];$('op').textContent=x.strand[2];barPin.textContent=x.strand[0];name();rail();ui();}
 for(const b of $('lang').children)b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('solvig-lang',L);}catch(e){}lang();};
 $('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);for(const b of $('tod').children)b.onclick=()=>{endTour();setMode(+b.dataset.m);};
 /* start fra delelink */
 {const n=(k,a,b)=>{const q=parseInt(Q.get(k),10);return q>=a&&q<=b?q:null;},v=n('v',1,VIL.length),d=Q.get('d');if(v)sel=prevSel=v-1;const g=n('g',1,4),k=n('k',1,28);if(g)guests=g;const e=n('e',0,7);if(e!==null)ext=ext.map((_,i)=>!!(e>>i&1));if(k)nights=k;if(/^\d{4}-\d\d-\d\d$/.test(d||'')){const q=mid(d);if(q>today&&q<LAST)start=q;}else if(!free(VIL[sel],start,nights))start=nextFree(VIL[sel],start,nights);
- const st=n('s',0,5),m=n('m',0,2);if(st){p=pT=st;intro=1;auto=false;}if(m)setTimeout(()=>setMode(m),0);}
+ const st=n('s',-1,5),m=n('m',0,2);if(st){p=pT=st;intro=1;auto=false;}if(m)setTimeout(()=>setMode(m),0);}
 
 /* ---------- villaen tæt på: den fine udgave afløser den enkle, når den er hentet ---------- */
 const FINE={},NUL=new THREE.Matrix4().makeScale(0,0,0);let fin=null;
@@ -435,7 +447,7 @@ function sonde(){if(!fin||p<1.05||_un||mT<1||swT<1||Math.abs(drej-envDrej)>.02)r
  for(const q of vis)q[0].visible=false;U2.uBox.value=0;kuK.position.copy(fin.w(V(0,1.5,-3.2)));kuK.updateMatrixWorld(true);const nu=R.shadowMap.needsUpdate;R.shadowMap.needsUpdate=false;R.setRenderTarget(kuT,sj);R.clear();R.render(scene,kuK.children[sj]);R.setRenderTarget(null);R.shadowMap.needsUpdate=nu;for(const q of vis)q[0].visible=q[1];U2.uBox.value=b;
  if(++sj===6){sj=0;const e=pm.fromCubemap(kuT.texture);rumRT&&rumRT.dispose();rumRT=e;rumE=e.texture;sondeK=k;FV.omgivelser(rumE,scene.environment,inde);}}
 /* den fine villa toner ind over den enkle, hvis man allerede står der */
-let slet=0;function blid(){if(still||p<.3||!nytB)return;const f=$('blid');f.width=cv.width;f.height=cv.height;R.render(scene,cam);try{f.getContext('2d').drawImage(cv,0,0);}catch(e){return;}f.style.transition='none';f.style.opacity=1;void f.offsetWidth;f.style.transition='opacity .8s ease';f.style.opacity=0;clearTimeout(slet);slet=setTimeout(()=>{f.width=f.height=1;},1000);}
+let slet=0;function blid(alt){if(still||!alt&&(p<.3||!nytB))return;const f=$('blid');f.width=cv.width;f.height=cv.height;R.render(scene,cam);try{f.getContext('2d').drawImage(cv,0,0);}catch(e){return;}f.style.transition='none';f.style.opacity=1;void f.offsetWidth;f.style.transition='opacity .8s ease';f.style.opacity=0;clearTimeout(slet);slet=setTimeout(()=>{f.width=f.height=1;},1000);}
 let inde=false,nytB=false;const lp=V(),ld=V();
 function fineVilla(dt){if(!FV)return;const v=p>.12?VIL[swT<.5?prevSel:sel]:null;if(pT>0||p>.12)hentFin(VIL[sel].k);
  const g=v&&FINE[v.k];if(g?fin!==v:fin){if(fin){enkel(fin,true);FINE[fin.k].visible=false;}fin=null;sj=0;if(g){fin=v;enkel(v,false);g.position.set(v.x,v.y,v.z);g.rotation.y=v.ry;g.visible=true;g.updateMatrixWorld(true);const W=v.k==='h'?5.4:4.6,q=FV.UV;q.uYaw.value.set(Math.cos(v.ry),Math.sin(v.ry));q.uB0.value.set(-W+.18,0,-6.82);q.uB1.value.set(W-.18,3.4,0);q.uVand.value=v.k==='s'?-99:-v.y;}shKey='';shadowFor(true);sondeK='';}
@@ -448,9 +460,10 @@ function fineVilla(dt){if(!FV)return;const v=p>.12?VIL[swT<.5?prevSel:sel]:null;
 /* ---------- løkke ---------- */
 let nyt=false;
 function resize(){nyt=true;const w=innerWidth,h=innerHeight;R.setPixelRatio(PR);R.setSize(w,h,false);cam.aspect=w/h;
- if(w>760)cam.setViewOffset(w,h,-Math.min(170,w*.065),0,w,h);else cam.setViewOffset(w,h,0,h*.1,w,h);cam.updateProjectionMatrix();}
+ udsnit(sm(0,1,Math.abs(p)));}
 addEventListener('resize',resize);
-const tv=V();function pins(){if(pT>0&&p>.3)return;cam.updateMatrixWorld();const w=innerWidth,h=innerHeight;VIL.forEach((v,i)=>{tv.set(v.x,v.y+8,v.z).project(cam);PIN[i].style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;PIN[i].style.display=tv.z<1?'':'none';});}
+const tv=V();function pins(){if(pT!==0&&Math.abs(p)>.3)return;cam.updateMatrixWorld();const w=innerWidth,h=innerHeight;VIL.forEach((v,i)=>{tv.set(v.x,v.y+8,v.z).project(cam);PIN[i].style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;PIN[i].style.display=tv.z<1?'':'none';});
+ tv.set(BAR.x,BAR.y+9,BAR.z).project(cam);barPin.style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;}
 let last=0,T0=0;
 const skarp=waslaSkarp(R,{max:PRMAX,min:.8,klar:()=>!!window.SOLVIG_OK,fejl:fejl3d,set:v=>{PR=v;resize();}});
 function step(dt,skip){if(!still)T0+=dt;U.uT.value=T0;M.pool.normalMap.offset.set(0,0);if(intro<1)intro=Math.min(1,intro+dt/5);if(auto&&pT===0)az+=dt*.022;tourStep(dt);if(mT<1){mT=Math.min(1,mT+dt/1.6);lerpMode(sm(0,1,mT));}camera(dt);solFoelg();life(dt);fineVilla(dt);pins();if(!skip)R.render(scene,cam);}
@@ -460,8 +473,9 @@ function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return
  const rolig=!_un&&n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1;if(rolig&&!nyt&&(halv=!halv))return;
  const d=last?Math.min((n-last)/1000,.1):.016;last=n;skarp(d,!rolig);nyt=false;step(d);}
 pT0=0;await pause();applyLight();env();pT0=0;await pause();resize();lang();lights();deep();shadowFor(true);
-window.SOLVIG={hav:()=>!!HAV,havG:()=>HAV&&HAV.g,tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,fin:()=>fin&&fin.no,sonde:()=>sondeK,kig:(a,b)=>{lx=lxT=a;ly=lyT=b;},get p(){return p}};
+window.SOLVIG={hav:()=>!!HAV,havG:()=>HAV&&HAV.g,tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lights();lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,fin:()=>fin&&fin.no,sonde:()=>sondeK,kig:(a,b)=>{lx=lxT=a;ly=lyT=b;},get p(){return p}};
 await waslaVarm(R,scene,cam,THREE);step(.016);$('load').classList.add('done');
 if(!window.SOLVIG_STOP)requestAnimationFrame(frame);window.SOLVIG_OK=true;
 import('/cases/ferie-villa.js?v=2').then(m=>{m.start(R,tN,still);FV=m;if(m.del)for(const[a,b,f,n]of[['thatch','straa',2.1,1.1],['deck','terrasse',1.7/1.96,.7],['wall','panel',1.6/1.3,.6]])m.del(b,f).then(([t,k])=>{const q=M[a];q.map=t;q.normalMap=k;q.normalScale=new THREE.Vector2(n,n);q.needsUpdate=true;if(a==='wall')TON.wall.setRGB(.74,.53,.35);if(a==='deck')TON.deck.setRGB(.92,.83,.72);applyLight();nyt=true;}).catch(()=>{});m.omgivelser(null,scene.environment,false);for(const o of [sky,sea,...GRUND])m.forMaal(()=>R.compileAsync(o,cam,scene),kuT);nytB=true;if(!(navigator.connection&&navigator.connection.saveData)||pT>0)hentFin(VIL[sel].k);}).catch(()=>{});
+import('/cases/ferie-strand.js?v=1').then(m=>{ST=m.strand({scene,H,coast,M,S,U,vaerk,taglag,hull,BAR,coarse,skaer:glow.material});ST.liv(T0,cur.ni);shKey='';shadowFor(true);nyt=true;}).catch(e=>{console.warn('stranden kunne ikke hentes',e&&e.message);});
 import('/cases/ferie-hav.js?v=1').then(m=>m.hav({R,U,tN,tSand,H,coarse,still,pause})).then(async h=>{h.stil(VIL[sel],dive(VIL[sel]),kig5(VIL[sel]));await h.varm(cam,scene).catch(()=>{});scene.add(h.g);HAV=h;_un=null;}).catch(e=>{console.warn('havet kunne ikke hentes',e&&e.message);});

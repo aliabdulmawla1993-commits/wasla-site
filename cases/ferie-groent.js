@@ -7,7 +7,7 @@ let seed=41;const r=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;
 const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
 const billede=new T.TextureLoader().loadAsync('/media/ferie/groent.webp?v=1').catch(()=>null);
 
-export async function groent({R,scene,H,VIL,ISL,coast,coarse,U,fri,LAND}){
+export async function groent({R,scene,H,VIL,BAR,ISL,coast,coarse,U,fri,LAND}){
  const map=await billede;if(!map)return null;map.colorSpace=T.SRGBColorSpace;map.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
  const m=new T.MeshStandardMaterial({map,vertexColors:true,alphaTest:.5,alphaToCoverage:true,side:T.DoubleSide,roughness:.62,envMapIntensity:.32});
  m.onBeforeCompile=q=>{q.uniforms.uT=U.uT;q.uniforms.uSu=U.uSun;q.uniforms.uSuC=U.uSunC;
@@ -61,6 +61,7 @@ export async function groent({R,scene,H,VIL,ISL,coast,coarse,U,fri,LAND}){
 
  /* bakken bag strandvillaerne */
  for(const v of VIL)if(v.k==='s')proev(coarse?46:80,()=>{const l=V((r()-.5)*40,0,-10.5-r()*24).applyQuaternion(v.q);return[v.x+l.x,v.z+l.z];},(x,z,h)=>{const t=r()<.5?0:r()<.45?2:r()<.6?3:1;if(h<1.2||fri(x,z,t===1?3.4:t?1.7:2.2))return false;BU[t].push([x,h-.05,z,.7+r()*.35]);return true;});
+ proev(coarse?60:100,()=>{const l=V((r()-.5)*44,0,-6.6-r()*26).applyQuaternion(BAR.q);return[BAR.x+l.x,BAR.z+l.z];},(x,z,h)=>{const t=r()<.5?0:r()<.45?2:r()<.6?3:1;if(h<1.0||fri(x,z,t===1?2.6:t?.9:1.6))return false;BU[t].push([x,h-.05,z,.7+r()*.35]);return true;});
  const q=new T.Quaternion(),e=new T.Euler(),M=new T.Matrix4(),c=new T.Color(),p=V(),s3=V(),ny2=(g,n)=>{const i=new T.InstancedMesh(g,m,n);i.castShadow=i.receiveShadow=true;i.frustumCulled=false;i.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);scene.add(i);LAND.push(i);return i;};
  [busk,trae,lav,banan].forEach((g,t)=>{const L=BU[t],i=ny2(g,L.length);L.forEach((o,k)=>{const a=hs(o[0],o[2]),s=(o[3]||1)*[1.25+a*1.35,.8+a*.6,.75+a*.65,.85+a*.6][t];e.set((hs(o[2],k)-.5)*.2,a*39,0);i.setMatrixAt(k,M.compose(p.set(o[0],o[1]-.08,o[2]),q.setFromEuler(e),s3.set(s,s*(.85+hs(k,o[0])*.4),s)));const b=hs(k,4),l=.80+hs(o[0],k)*.42;i.setColorAt(k,c.setRGB(l*(.85+b*.35),l,l*(.78+b*.2)));});});
  const G=FORM.map((f,k)=>{const L=PA.filter(o=>o.f===k);return{L,fuld:ny2(palme(f,true),L.length),enkel:ny2(palme(f,false),L.length)};});let her=null;
