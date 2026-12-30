@@ -2,11 +2,13 @@
 export const SIDE = '(' + (function(){
 const B=window.BOLIG,kl=(v,a,b)=>Math.max(a,Math.min(b,v)),mi=(a,b,t)=>a+(b-a)*t,bl=t=>{t=kl(t,0,1);return t*t*(3-2*t);},ud=t=>1-Math.pow(1-kl(t,0,1),3),ind=t=>Math.pow(kl(t,0,1),2.2);
 const css=`#top,#bund,#etv,#komp,#hjaelp,#besked,#vent,#kort{visibility:hidden!important}#load{display:none!important}#skygge{background:none!important}
-.pin{transition:none!important}.pin>span{font-size:20px!important;gap:10px!important;padding:9px 17px!important;min-height:46px!important;background:rgba(24,18,30,.86)!important;color:#fff6e9!important}.pin i{width:12px!important;height:12px!important}.pin small{display:none!important}.pin.peg>span{background:#fff6e9!important;color:#1f1b26!important}
+.pin{transition:none!important}.pin>span{font-size:20px!important;gap:10px!important;padding:9px 17px!important;min-height:46px!important;background:rgba(24,18,30,.86)!important;color:#fff6e9!important}.pin i{width:12px!important;height:12px!important}.pin small{font-size:19px!important;opacity:.95!important}.pin .pr{display:none!important}.pin.peg>span{background:#fff6e9!important;color:#1f1b26!important}
 #tid{display:grid!important;visibility:visible!important;position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:290px!important;width:236px;transform:translateX(-50%) scale(1.42)!important;transform-origin:50% 100%;opacity:0}
 #film{position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:'Schibsted Grotesk',sans-serif;color:#fff;overflow:hidden}
 #film .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,30,.46),rgba(20,14,30,.2) 30%,rgba(20,14,30,0) 46%)}
 #film .adr{position:absolute;left:34px;top:120px;display:flex;align-items:center;gap:8px;background:rgba(255,250,242,.95);color:#1d1a2b;font-weight:650;font-size:17px;border-radius:99px;padding:8px 16px 8px 12px}
+#film .fik{position:absolute;left:167px;top:120px;background:rgba(20,16,34,.82);color:#fff;font-weight:700;font-size:19px;line-height:1.3;border-radius:99px;padding:6px 17px 7px 16px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+#film .cap.sm div{font-size:40px;padding:8px 14px 10px}
 #film .cap{position:absolute;left:34px;top:176px}#film .cap div{position:relative;width:max-content;margin-bottom:5px;font-weight:800;letter-spacing:-.022em;line-height:1;font-size:46px;padding:8px 15px 11px;background:#1b36c8;border-radius:9px}
 #film .tap{position:absolute;left:0;top:0;width:0;height:0}#film .tap i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}#film .tap .p{width:52px;height:52px;background:rgba(255,255,255,.62);box-shadow:0 0 0 2.5px #fff,0 6px 22px rgba(0,0,0,.35)}#film .tap .b{width:52px;height:52px;border:3px solid #fff}
 #film .sl{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(14,16,44,.74),rgba(14,16,44,.5) 44%,rgba(14,16,44,0) 60%)}#film .sl>*{position:absolute;left:34px}
@@ -15,8 +17,8 @@ const css=`#top,#bund,#etv,#komp,#hjaelp,#besked,#vent,#kort{visibility:hidden!i
 #film .note{top:503px;font-weight:550;font-size:17px;opacity:.86}`;
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
 const F=document.createElement('div');F.id='film';document.body.append(F);
-const CAP=[[0,74,['Gå en tur i boligen,','før du booker','fremvisning.']],[78,147,['Vælg en etage']],[151,222,['Se, hvad der','er ledigt']],[228,297,['Gå ind']],[301,371,['Kig dig omkring']],[376,447,['Skift til aften']],[451,522,['Øverst: penthouse','med bålsted']]];
-F.innerHTML='<div class="gr"></div><div class="adr"><svg width="15" height="17" viewBox="0 0 15 17"><rect x="1" y="7" width="13" height="9.4" rx="2.4" fill="#1d1a2b"/><path d="M4 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#1d1a2b" stroke-width="2"/></svg>wasla.dk</div>'+CAP.map(c=>'<div class="cap">'+c[2].map(l=>'<div>'+l+'</div>').join('')+'</div>').join('')+'<div class="tap"><i class="b"></i><i class="p"></i></div><div class="sl"><div class="logo"><svg width="66" height="43" viewBox="0 0 34 22"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#ffb07a"/></svg>Wasla</div><h2>Skal vi lave<br>din bolig?</h2><div class="cta"><b>wasla.dk</b><b>Ring 60 48 44 70</b></div><div class="note">Demo fra Wasla. Tårnet er opdigtet.</div></div>';
+const CAP=[[0,74,['Gå en tur i boligen,','før du booker','fremvisning.']],[78,147,['Vælg en etage']],[151,222,['Se, hvad der','er ledigt']],[228,297,['Gå ind']],[301,371,['Kig dig omkring']],[376,447,['Skift til aften']],[451,522,['Øverst: se','penthouselejligheden','med bålsted']]];
+F.innerHTML='<div class="gr"></div><div class="adr"><svg width="15" height="17" viewBox="0 0 15 17"><rect x="1" y="7" width="13" height="9.4" rx="2.4" fill="#1d1a2b"/><path d="M4 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#1d1a2b" stroke-width="2"/></svg>wasla.dk</div><div class="fik">Fiktiv 3D-demo fra Wasla</div>'+CAP.map(c=>'<div class="cap'+(c[0]===451?' sm':'')+'">'+c[2].map(l=>'<div>'+l+'</div>').join('')+'</div>').join('')+'<div class="tap"><i class="b"></i><i class="p"></i></div><div class="sl"><div class="logo"><svg width="66" height="43" viewBox="0 0 34 22"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#ffb07a"/></svg>Wasla</div><h2>Skal vi lave<br>din bolig?</h2><div class="cta"><b>wasla.dk</b><b>Ring 60 48 44 70</b></div><div class="note">Demo fra Wasla. Tårnet er opdigtet.</div></div>';
 const q=s=>F.querySelector(s),caps=[...F.querySelectorAll('.cap')],tid=document.getElementById('tid'),pins=document.getElementById('pins'),v=new B.T.Vector3;
 /* ti: hvor på skærmen er et punkt i verden? */
 const paa=(X,Y,Z)=>{v.set(X,Y,Z).project(B.kam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];};
@@ -42,7 +44,7 @@ async billede(i,tegn){window.FSKIP=!tegn;const o=B.o,t=B.oT,g=B.g;
  if(!tegn)return;
  /* tekster */
  caps.forEach((c,n)=>{const[a,z]=CAP[n];c.style.display=i>=a&&i<=z?'block':'none';[...c.children].forEach((l,j)=>{const u=n?ud((i-a-j*3)/8):1,w=bl((i-(z-5))/5);l.style.clipPath=`inset(0 ${(1-u)*100}% 0 0 round 9px)`;l.style.opacity=1-w;l.style.transform=`translateY(${-12*w}px)`;});});
- q('.gr').style.opacity=i<525?1:0;q('.adr').style.opacity=i<525?1:0;
+ q('.gr').style.opacity=i<525?1:0;q('.adr').style.opacity=q('.fik').style.opacity=i<525?1:0;
  /* mærker på etagen */
  pins.style.opacity=i>=150&&i<225?ud((i-150)/9)*(1-bl((i-219)/6)):0;[...document.querySelectorAll('.pin')].forEach(p=>p.classList.toggle('peg',i>=221&&/9\. tv/.test(p.textContent)));
  /* fingeren */
