@@ -8,7 +8,7 @@
 /* 1) Den side, adressen peger på, vises fra første øjeblik, så intet hopper. Kender vi ikke navnet, finder koden nederst siden */
 (function(d,w){var h=location.hash.slice(1);d.dataset.side={alder:'foraeldre',qibla:'bon',leg:'quiz',dhikr:'quiz',have:'quiz',ordbog:'islam'}[h]||(/^historie-/.test(h)?'historier':/^(|top|alt|start|idag|vigtigt|privatliv)$/.test(h)?'hjem':/^(foraeldre|bon|historier|duaer|koran|hadith|arabisk|quiz|islam|mening|app)$/.test(h)?h:'');
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
-var V=w.NOUR_V='31',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
+var V=w.NOUR_V='32',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
 if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr'})[n.slice(0,2)]||'da'}
 if(!G.some(function(x){return x[0]===L}))L='da';
@@ -362,7 +362,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 @media(prefers-reduced-motion:reduce){.bob button,.hvb .ny,.ryst{animation:none}}
 </style>
 <script>/* kun spillene bruger liv.css, så de andre sider venter ikke på den */
-document.write('<link rel="stylesheet" href="/nour/liv.css?v=6"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
+document.write('<link rel="stylesheet" href="/nour/liv.css?v=8"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
 <link rel="canonical" href="https://mitnour.com/">
 <meta property="og:title" content="Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk">
 <meta property="og:description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
@@ -571,7 +571,7 @@ function toast2(el,m,ms=2600){const t=document.createElement('div');t.className=
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* del siden eller én historie. Et link til en historie (#historie-nuh) åbner den, når nogen trykker på det */
-async function del(b,title,hash){const url='https://mitnour.com/'+hash;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url)}catch(e){return}if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}
+async function del(b,title,sti){const url='https://mitnour.com/'+sti;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url)}catch(e){return}if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}
 
 /* ---------- sky ---------- */
 (()=>{const c=$('#sky'),x=c.getContext('2d');let st=[],vt=0;function rs(){vt=0;const w=Math.round(c.offsetWidth*devicePixelRatio),h=Math.round(c.offsetHeight*devicePixelRatio);if(!w||!h||(w===c.width&&h===c.height))return;c.width=w;c.height=h;st=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,p:Math.random()*6}));if(rm)igen()}const maal=()=>{vt=vt||requestAnimationFrame(rs)};maal();addEventListener('resize',maal);
@@ -907,7 +907,7 @@ let dimT;
 const billede=u=>[{src:u,sizes:'720x480',type:'image/webp'},{src:'/nour/icon-512.png',sizes:'512x512',type:'image/png'}];
 function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">${s.pr.length?'Profethistorie':'Godnathistorie'}</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="sef">🎬 Se som film</button><button class="btn b2" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button><button class="btn b2" id="dls">📤 Del historien</button></div><div class="tale" data-tale></div><div class="note" id="vinfo" style="margin:0 0 10px"></div><div class="st">${fuld(s).map(o=>`${o.x?'':`<img src="/nour/ill/${s.id}-${o.k}.webp?v=7" alt="" loading="lazy" width="720" height="480">`}<p>${o.t}</p>`).join('')}</div><div class="snak" id="snak"></div><div class="vs" id="svs"><div class="note">Henter verset …</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span>${LAERDE[s.id]?`<details class="qf"><summary>📚 Hvad siger de lærde?</summary><div class="qfb">${LAERDE[s.id].map(x=>`<p style="margin:0 0 10px">${x}</p>`).join('')}</div></details>`:''}<div style="display:flex;gap:8px;margin-top:16px">${i>0?`<button class="btn b2" id="prv">← ${STORIES[i-1].t}</button>`:''}${i<STORIES.length-1?`<button class="btn b2" id="nxt">${STORIES[i+1].t} →</button>`:''}</div>`;
  $('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;
- snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);$('#dls').onclick=()=>del($('#dls'),s.t,'#historie-'+s.id);$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
+ snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);/* historie/<id>/ viser billede og titel, hvor linket bliver delt, og åbner så historien her */$('#dls').onclick=()=>del($('#dls'),s.t,'historie/'+s.id+'/'+(NOUR_LANG==='da'?'':NOUR_LANG+'/'));$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
  quranSurah(sn).then(q=>{const v=q[an-1];const TL={ar:['ar','التفسير الميسر'],ur:['ur','فتح محمد جالندھری'],fa:['fa','IslamHouse'],ku:['ku','Burhan Muhammad-Amin'],tr:['tr','Diyanet İşleri']}[window.NOUR_LANG];if(TL)quranT(TL[0],sn).then(t=>{const e=$('#svs .svd');if(e&&t[an-1]){e.textContent=t[an-1]+' ';const i=document.createElement('i');i.textContent='('+TL[1]+')';e.append(i)}}).catch(()=>{});$('#svs').innerHTML=`<div class="ar">${v.a}</div><div class="svd" dir="auto" style="text-align:center;color:var(--mut);margin:6px 0;font-size:14px">${v.d} <i>(Saheeh International)</i></div><div style="text-align:center"><button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button></div>${TAFD.replace('</summary>',window.NOUR_LANG==='da'?' på engelsk</summary>':'</summary>')}`;const te=$('#svs .qf');te.ontoggle=()=>te.open&&visTafsir(te,{en:'en',ar:'ar',ur:'ur',fa:'fa',ku:'ku',tr:'tr'}[window.NOUR_LANG]||'en',sn,an);
   $('#rcv').onclick=e=>{const b=e.currentTarget;stopAll();const tok={stop(){AUD.pause();AUD.onended=null}};CUR=tok;AUD.src=recUrl(sn,an);AUD.onended=()=>{b.textContent='🎧 Hør verset (recitation) · '+s.ref};b.textContent='⏸ Afspiller …';AUD.play().catch(()=>{})}}).catch(()=>{$('#svs').innerHTML=`<div class="note">Koranen ${s.ref}</div>`});
  const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
@@ -1230,6 +1230,6 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=11"></script>
+<script type="module" src="/nour/spil.js?v=12"></script>
 </body>
 </html>
