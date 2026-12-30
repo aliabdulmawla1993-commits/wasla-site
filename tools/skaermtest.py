@@ -71,11 +71,33 @@ with sync_playwright() as p:
                 g.click(f'#legD .spk[data-r="{i}"]');g.wait_for_selector('#dh .dhm .go',timeout=45000);g.click('#dh [data-m="10"]');g.click('#dh .go');g.wait_for_timeout(1500)
                 if not g.evaluate('!!window.DHR'):P(navn+f': dhikr {id}: 3D findes ikke her, tæller uden billede',True);g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(700);continue
                 g.click('#dh .hop');g.wait_for_function('DHR.n>=1',timeout=45000,polling=200);g.click('#dh .med');g.wait_for_function('DHR.n>=3',timeout=90000,polling=200);P(navn+f': dhikr {id}: tæller med stemmen',True,g.evaluate('DHR.n'));g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(900);P(navn+f': dhikr {id}: lukket',g.evaluate("!document.querySelector('#dh')"))
-            # sandet gnides væk med fingeren, og alle 13 spil spilles til ende
-            g.evaluate("location.hash='leg'");g.wait_for_timeout(500);g.click('.spk[data-s="hvilken"]');g.wait_for_selector('.sandk canvas',timeout=20000);g.wait_for_timeout(500);x=g.locator('.sandk canvas').bounding_box()
-            g.mouse.move(x['x']+12,x['y']+12);g.mouse.down()
-            for r in range(9):g.mouse.move(x['x']+(x['width']-12 if r%2==0 else 12),x['y']+10+r*(x['height']-20)/8,steps=7)
-            g.mouse.up();g.wait_for_timeout(900);P(navn+': sandet er gnedet væk',g.evaluate("document.querySelector('.sandk canvas').classList.contains('vaek')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+            # siden åbner rigtigt med det samme, og et link til en historie åbner den
+            q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=ar#historie-nuh');q.wait_for_timeout(3500);P(navn+': link til en historie på arabisk',q.evaluate("document.querySelector('#mod').classList.contains('on')&&/نوح/.test(document.querySelector('#mbody h3').textContent)&&document.documentElement.dataset.side==='historier'"));q.close()
+            q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=da#qibla',wait_until='commit');q.wait_for_selector('#qibla',state='visible',timeout=20000);P(navn+': siden Bøn vises, før resten er læst',q.evaluate("document.querySelector('[data-v=bon]').offsetHeight>50&&document.querySelector('[data-v=hjem]').offsetHeight===0"));q.wait_for_timeout(3000);y=q.evaluate("Math.round(document.querySelector('#qibla').getBoundingClientRect().top)");P(navn+': link til Qibla lander under topbjælken',60<=y<=300,y);q.close()
+            # de fem nye greb: træk en brik, en streg, et svar og et kort med fingeren/musen
+            def midt(s):
+                x=g.locator(s).first.bounding_box();return x['x']+x['width']/2,x['y']+x['height']/2
+            def traek(a,b,n=9):
+                A=midt(a);B=midt(b);g.mouse.move(*A);g.mouse.down();g.mouse.move((A[0]*2+B[0])/3,(A[1]*2+B[1])/3,steps=n);g.mouse.move(*B,steps=n);g.mouse.up();g.wait_for_timeout(500)
+            def aabn(id):
+                g.evaluate("location.hash='leg'");g.wait_for_timeout(400);g.click(f'.spk[data-s="{id}"]');g.wait_for_timeout(900)
+            aabn('hvilken');g.wait_for_selector('.pus button',timeout=20000)
+            for _ in range(8):
+                v=g.evaluate("(()=>{const b=[...document.querySelectorAll('.pus button')],i=b.findIndex((x,j)=>+x.dataset.p!==j);return i<0||document.querySelector('.pus.hel')?null:[i,+b[i].dataset.p]})()")
+                if not v:break
+                traek(f'.pus button[data-i="{v[0]}"]',f'.pus button[data-i="{v[1]}"]')
+            g.wait_for_selector('.opts .opt',timeout=6000);P(navn+': puslespillet samles ved at trække',True);g.evaluate('closeMod()');g.wait_for_timeout(400)
+            aabn('duaer');k=g.evaluate("[...document.querySelectorAll('.sit')].map(b=>b.dataset.k)")
+            for x in k:traek(f'.sit[data-k="{x}"]',f'.dm[data-k="{x}"]')
+            P(navn+': tre streger til de rigtige duaer',g.evaluate("document.querySelectorAll('.sit.fundet').length")==3 and g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+            aabn('familie');g.click('#go');g.wait_for_timeout(1500)
+            for _ in range(4):
+                if g.evaluate("!!document.querySelector('.nx')"):break
+                x=g.evaluate("[...document.querySelectorAll('.opt')].findIndex(b=>!b.disabled)");traek(f'.ov:nth-child({x+1}) .opt','.famh .fam')
+            P(navn+': svaret trækkes hen til lanternen',g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
+            aabn('vend');g.click('#go');g.wait_for_timeout(1500);par=g.evaluate("(()=>{const b=[...document.querySelectorAll('.vk button')],h=x=>x.querySelector('.ba').innerHTML;for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(h(b[i])===h(b[j]))return[i,j]})()");traek(f'.vk button[data-i="{par[0]}"]',f'.vk button[data-i="{par[1]}"]');g.wait_for_timeout(2600);P(navn+': et kort lagt oven på et andet giver par',g.evaluate("document.querySelectorAll('.vk button.ok').length")==2);g.evaluate('closeMod()');g.wait_for_timeout(400)
+            P(navn+': alle spilkort har et billede',g.evaluate("(async()=>{const I=[...document.querySelectorAll('.spb img')];I.forEach(i=>i.loading='eager');await Promise.all(I.map(i=>i.decode().catch(()=>0)));return I.length===13&&I.every(i=>i.naturalWidth===540)})()"))
+            # alle 13 spil spilles til ende
             for id in g.evaluate("[...document.querySelectorAll('#legS .spk,#legA .spk')].map(b=>b.dataset.s)"):
                 g.evaluate("location.hash='leg'");g.wait_for_timeout(300);g.click(f'.spk[data-s="{id}"]');g.wait_for_timeout(700);slut=False;bred=''
                 for _ in range(900):
@@ -97,3 +119,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # samlet udgave 61e806e med de sjovere spil
 # og a081057: lanternen, bogen og telefonen på langs
 # e775740, efter ChatGPTs første runde
+# 30.12: fem nye spil, billeder på kortene, link til én historie, og siden der ikke hopper
