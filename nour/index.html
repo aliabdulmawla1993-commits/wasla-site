@@ -1208,7 +1208,7 @@ var A=[].slice.call(document.querySelectorAll('[data-v]')),N=[].slice.call(docum
 /* fanens og delingens navn følger siden */
 var TI=null;function titel(){if(!TI)return;var f=A.filter(function(x){return x.dataset.v===nu})[0],h=nu!=='hjem'&&f&&f.querySelector('h2');document.title=h?h.textContent.trim()+' – Mit Nour':TI}
 document.addEventListener('DOMContentLoaded',function(){TI=document.title;titel()});
-function gaa(first){var id=decodeURIComponent(location.hash.slice(1))||'top',el=document.getElementById(id);if(!el||!(el.closest('[data-v]')||el.closest('footer'))){id='top';el=document.getElementById(id)}
+function gaa(first){var id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}id=id||'top';var el=document.getElementById(id);if(!el||!(el.closest('[data-v]')||el.closest('footer'))){id='top';el=document.getElementById(id)}
  var h=el.closest('[data-v]'),v=h?h.dataset.v:(nu||'hjem'),ny=v!==nu;
  if(ny){if(v==='mening'&&nu){var q=document.getElementById('mnh');q.value=nu;if(!q.value||nu==='hjem')q.value='alt'}if(typeof stopAll==='function'&&!first&&!document.getElementById('film'))stopAll();if(!first)document.documentElement.classList.add('skift');A.forEach(function(x){x.classList.toggle('vis',x.dataset.v===v)});nu=v;document.documentElement.dataset.side=v;titel();document.getElementById('vigtigt').open=v==='hjem';
   N.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('[data-v]');if(d&&d.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});dispatchEvent(new Event('resize'))}
