@@ -27,3 +27,4 @@ with sync_playwright() as p:
         dk=[] if L=='da' else g.evaluate("()=>{const D=new Set(window.NOUR_DA);const o=[];const w=document.createTreeWalker(document.querySelector('#mbody'),4);while(w.nextNode()){const s=w.currentNode.data.trim();if(s.length>5&&/[æøå]|\\b(og|det|er)\\b/i.test(s)&&!w.currentNode.parentElement.closest('[data-nt]'))o.push(s.slice(0,60))}return o}")
         print(L,eng,i,r,round(time.time()-t),'s bred',br,'| dansk',dk[:3],flush=True);g.evaluate('closeMod()');g.wait_for_timeout(200)
     print('fejl',E);b.close()
+# kørt på den udgave, der er live (5174ad3)

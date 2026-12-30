@@ -1,0 +1,49 @@
+name: Telefontest (mitnour.com)
+on:
+  push:
+    branches: ['claude/nour-rettelser']
+    paths: ['tools/iphone/**','tools/android/**','.github/workflows/telefontest.yml']
+permissions: {contents: read}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          I="system-images;android-35;google_apis;x86_64"
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          yes | sdkmanager "$I" emulator platform-tools >/dev/null
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6
+          emulator -avd t -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -memory 4096 -cores 4 >/tmp/emu.txt 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          cd tools/android && npm i --no-save puppeteer-core@24 >/dev/null && timeout 1200 node spil.mjs
+      - if: always()
+        run: pip install -q pillow --break-system-packages; python3 tools/skud.py
+  apple:
+    strategy:
+      fail-fast: false
+      matrix: {enhed: [iPhone, iPad]}
+    runs-on: macos-26
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY' > /tmp/udid
+          import json,subprocess,re,sys
+          D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          x=tuple(int(t) for t in re.search(r'Xcode ([\d.]+)',subprocess.check_output(['xcodebuild','-version']).decode())[1].split('.'))
+          V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(\d+(?:-\d+)*)$',r)] if m for d in l if d['name'].startswith('${{ matrix.enhed }}'))
+          V=[v for v in V if v[0][:2]<=x[:2]] or V;n=max(v[0] for v in V);W=[v for v in V if v[0]==n];W=[v for v in W if re.match(r'iPhone \d+$|iPad \(',v[1])] or W;v=W[-1];print(v[2]);print('ENHED',v[1],'iOS',v[0],file=sys.stderr)
+          PY
+          U=$(cat /tmp/udid); mkdir -p /tmp/skud; xcrun simctl boot $U; open -a Simulator || true; xcrun simctl bootstatus $U -b | tail -1
+          cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -30
+          for i in 1 2 3 4; do xcrun simctl openurl $U https://mitnour.com/nour/icon-192.png && break; sleep 30; done; sleep 25
+          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO 2>&1 | grep -E "PRØVE|SITUATION|DUAER|error:|Test Case.*(failed|passed)" | tail -80
+      - if: always()
+        run: pip3 install -q pillow --break-system-packages; python3 tools/skud.py
