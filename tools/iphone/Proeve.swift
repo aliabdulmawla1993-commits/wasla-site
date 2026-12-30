@@ -174,6 +174,18 @@ final class Proeve: XCTestCase {
     }
 
     // skift side mange gange: vokser 3D-øen på forsiden, og lukker telefonen siden?
+    // et delt link åbner historien, og knappen Del åbner telefonens delemenu
+    func test10Del() {
+        navn = "del"
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/historie/nuh/")!)
+        let t = safari.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Nuh (AS) og den store båd")).firstMatch
+        let b = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Del historien")).firstMatch
+        let aaben = t.waitForExistence(timeout: 90); lukTips(safari)
+        sig("DEL historien er åben: \(aaben) | knappen er der: \(b.waitForExistence(timeout: 15))"); billede("1-historie")
+        guard b.exists else { trae(safari); return }
+        b.tap(); sov(5)
+        sig("DEL delemenuen: \(safari.otherElements["ActivityListView"].firstMatch.exists || XCUIApplication(bundleIdentifier: "com.apple.springboard").otherElements["ActivityListView"].firstMatch.exists)"); billede("2-delemenu")
+    }
     func test9SiderNy() { skiftSider("sider-ny", 8102) }
     func test9SiderLive() { skiftSider("sider-live", 8101) }
     func skiftSider(_ n: String, _ port: Int) {
