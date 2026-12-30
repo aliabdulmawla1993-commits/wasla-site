@@ -1,6 +1,6 @@
 /* Nour – sprog. Dansk er grundsproget. De andre sprog ligger i /nour/sprog/<kode>.js som en liste, der står i samme rækkefølge som da.js. */
 (function(){
-var V='29';
+var V='30';
 var LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']];
 var RTL={ar:1,ur:1,fa:1};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -59,9 +59,9 @@ var TPL=[
  [/^(\d+) point$/,function(m){return m[1]+' '+X('point')}],
  [/^Du fik (\d+) ud af (\d+)(.*)$/,function(m){return m[1]+' / '+m[2]+(tr(m[3])||m[3])}],
  [/^([\d.,]+) km til Kaaba fra din position$/,function(m){return m[1]+' '+X('km til Kaaba fra din position')}],
- [/^([\d.,]+) km til Kaaba fra (.+)$/,function(m){return m[1]+' '+X('km til Kaaba fra')+' '+m[2]}],
+ [/^([\d.,]+) km til Kaaba fra (.+)$/,function(m){return m[1]+' '+X('km til Kaaba fra')+' '+X(m[2])}],
  [/^(\d+)° fra nord$/,function(m){return m[1]+'° '+X('fra nord')}],
- [/^(\d+) min( · profet)?$/,function(m){return m[1]+' '+X('min')+(m[2]?' · '+X('profet'):'')}],
+ [/^(\d+) min( · profet)?$/,function(m){return (L==='ar'&&m[1]==='2'?'دقيقتان':m[1]+' '+X('min'))+(m[2]?' · '+X('profet'):'')}],
  [/^Hvad hedder (.+) på arabisk\?$/,function(m){return X('Hvad hedder')+' «'+(tr(m[1])||m[1])+'» '+X('på arabisk?')}],
  [/^Sura (\d+) · (\d+) vers$/,function(m){return (W.sura||'Sura')+' '+m[1]+' · '+m[2]+' '+vers(m[2])}],
  [/^(\d+) vers · (Makkah|Madinah)(?: · ⭐ (\d+)\/(\d+) udenad)?$/,function(m){return X(m[2])+' · '+m[1]+' '+vers(m[1])+(m[3]?' · ⭐ '+m[3]+'/'+m[4]:'')}],
