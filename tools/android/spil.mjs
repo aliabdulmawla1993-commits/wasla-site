@@ -6,9 +6,9 @@ fs.mkdirSync("/tmp/skud",{recursive:true});await wait(20000);
 sh("settings put global hide_error_dialogs 1; input keyevent 82");sh("echo 'chrome --disable-fre --no-first-run --no-default-browser-check --disable-notifications' > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true");
 console.log(sh("dumpsys package com.android.chrome | grep versionName | head -1"),sh("getprop ro.build.version.release"));
 sh("am start -W -a android.intent.action.VIEW -d 'https://mitnour.com/?sprog=da#leg' com.android.chrome");
-let b,p;for(let i=0;i<40&&!p;i++){await wait(2500);try{adb("forward","tcp:9222","localabstract:chrome_devtools_remote");b=await puppeteer.connect({browserURL:"http://127.0.0.1:9222",defaultViewport:null,protocolTimeout:90000});p=(await b.pages()).find(x=>x.url().includes("mitnour"))}catch{}}
+let b,p;for(let i=0;i<90&&!p;i++){await wait(2500);try{adb("forward","tcp:9222","localabstract:chrome_devtools_remote");b=await puppeteer.connect({browserURL:"http://127.0.0.1:9222",defaultViewport:null,protocolTimeout:90000});p=(await b.pages()).find(x=>x.url().includes("mitnour"));if(!p){if(i%10==0)console.log("faner",(await b.pages()).map(x=>x.url()));if(i%30==29)sh("am start -a android.intent.action.VIEW -d 'https://mitnour.com/?sprog=da#leg' com.android.chrome")}}catch(e){if(i%10==0)console.log("venter",String(e).slice(0,160))}}
 if(!p){shot("99");console.log("PRØVE FEJL ingen side i Chrome");process.exit(1)}
-const E=[];p.on("pageerror",e=>E.push(String(e).slice(0,200)));await p.waitForSelector("#legA .spk",{timeout:60000});await wait(3000);
+const E=[];p.on("pageerror",e=>E.push(String(e).slice(0,200)));await p.waitForSelector("#legA .spk",{timeout:240000});await wait(3000);
 console.log("telefon",await p.evaluate(()=>navigator.userAgent+" | "+innerWidth+"x"+innerHeight+" @"+devicePixelRatio));
 // hvor sidder siden på skærmen?
 await p.evaluate(()=>addEventListener("pointerdown",e=>window.PD=[e.clientX,e.clientY,e.pointerType],true));

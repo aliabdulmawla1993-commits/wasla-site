@@ -28,7 +28,10 @@ final class Proeve: XCTestCase {
         guard k.waitForExistence(timeout: 90) else { P(false, "\(navn): kortet kom ikke"); billede("\(id)-0"); return false }
         sov(4); lukTips()
         for _ in 0..<12 { if k.isHittable && k.frame.midY < safari.frame.height * 0.8 { break }; safari.swipeUp(velocity: 700); sov(1) }
-        k.tap(); sov(3); return true
+        for i in 0..<4 { if k.waitForExistence(timeout: 25) { break }; billede("\(id)-vaek\(i)"); print("PRØVE NOTE \(navn): kortet forsvandt, \(i)"); if i == 3 { print(String(safari.debugDescription.prefix(3500))); return false }; safari.swipeDown(); sov(2) }
+        k.tap(); sov(3)
+        for n in ["Start"] { let b = safari.webViews.buttons.matching(NSPredicate(format: "label ENDSWITH %@", n)).firstMatch; if id != "dhikr" && b.exists && b.isHittable { b.tap(); sov(3) } }
+        return true
     }
     func test1Lygte() {
         guard aabn("hoer", "Hør og find") else { return }
@@ -62,9 +65,13 @@ final class Proeve: XCTestCase {
         let sit = safari.webViews.buttons.allElementsBoundByIndex.filter { e in e.frame.midX < safari.frame.width * 0.4 && e.frame.width > 60 && e.frame.height > 60 && e.frame.minY > 0 }
         print("SITUATIONER", sit.map { $0.label }, alle.count)
         let hoer = knapper("Hør"); print("DUAER", hoer.count)
-        for s in sit { for d in hoer { if med("Næste").exists { break }
-            if d.frame.maxY > safari.frame.height * 0.9 { pkt(safari.frame.width * 0.75, safari.frame.height * 0.7).press(forDuration: 0.05, thenDragTo: pkt(safari.frame.width * 0.75, safari.frame.height * 0.45)); sov(1) }
-            traek(midt(s), pkt(d.frame.midX, d.frame.minY - 24)) } }
+        ude: for runde in 0..<2 { for s in sit { for (i, d) in hoer.enumerated() {
+            if med("Næste").exists { break ude }
+            if max(d.frame.maxY, s.frame.maxY) > safari.frame.height * 0.9 { pkt(safari.frame.width * 0.75, safari.frame.height * 0.7).press(forDuration: 0.05, thenDragTo: pkt(safari.frame.width * 0.75, safari.frame.height * 0.45)); sov(1) }
+            if min(d.frame.minY - 60, s.frame.minY) < 60 { pkt(safari.frame.width * 0.75, safari.frame.height * 0.45).press(forDuration: 0.05, thenDragTo: pkt(safari.frame.width * 0.75, safari.frame.height * 0.7)); sov(1) }
+            let fra = s.frame, til = d.frame
+            traek(midt(s), pkt(til.midX, til.minY - 24)); print("DUAER runde \(runde) \(s.label) -> \(i) fra \(fra) til \(til) kan trykkes: \(s.isEnabled)")
+            if runde == 0 && i == 0 { billede("duaer-1\(s.label.prefix(12).replacingOccurrences(of: " ", with: ""))") } } } }
         sov(1); billede("duaer-2"); P(med("Næste").exists, "Find duaen: tre streger trukket med fingeren")
     }
     func test4Familie() {
