@@ -97,6 +97,7 @@ with sync_playwright() as p:
                 traek(f'.pus button[data-i="{v[0]}"]',f'.pus button[data-i="{v[1]}"]')
             g.wait_for_selector('.opts .opt',timeout=6000);P(navn+': puslespillet samles ved at trække',True);g.evaluate('closeMod()');g.wait_for_timeout(400)
             aabn('duaer');k=g.evaluate("[...document.querySelectorAll('.sit')].map(b=>b.dataset.k)")
+            x=g.evaluate("(()=>{const b=[...document.querySelectorAll('.dm,.sit')].map(e=>Math.round(e.getBoundingClientRect().bottom));return[Math.max(...b),innerHeight]})()");P(navn+': Find duaen kan ses på én gang',x[0]<=x[1]+4,x)
             for x in k:traek(f'.sit[data-k="{x}"]',f'.dm[data-k="{x}"]')
             P(navn+': tre streger til de rigtige duaer',g.evaluate("document.querySelectorAll('.sit.fundet').length")==3 and g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
             aabn('familie');g.click('#go',force=True);g.wait_for_timeout(1500)

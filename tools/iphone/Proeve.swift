@@ -180,7 +180,7 @@ final class Proeve: XCTestCase {
         XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/historie/nuh/")!)
         let t = safari.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Nuh (AS) og den store båd")).firstMatch
         let b = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Del historien")).firstMatch
-        let aaben = t.waitForExistence(timeout: 90); lukTips(safari)
+        let aaben = t.waitForExistence(timeout: 90)  // ikke lukTips her: historiens egen knap hedder også Luk
         sig("DEL historien er åben: \(aaben) | knappen er der: \(b.waitForExistence(timeout: 15))"); billede("1-historie")
         guard b.exists else { trae(safari); return }
         b.tap(); sov(5)
