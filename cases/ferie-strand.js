@@ -3,7 +3,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z),mi=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 let seed=71;const r=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
-export function strand({scene,H,coast,M,S,U,vaerk,taglag,hull,BAR,coarse,skaer}){
+export function strand({scene,H,coast,M,S,U,vaerk,aare,taglag,hull,BAR,coarse,skaer}){
  const G=[],GL=[],glo=(p,s)=>{const w=BAR.w(p);GL.push([w.x,w.y,w.z,s]);},farve=S({vertexColors:true,roughness:.55}),flaske=new T.MeshStandardMaterial({vertexColors:true,roughness:.12,metalness:0,envMapIntensity:1.3});
  const mal=(g,h)=>{const c=new T.Color(h),a=new Float32Array(g.attributes.position.count*3);for(let i=0;i<a.length;i+=3){a[i]=c.r;a[i+1]=c.g;a[i+2]=c.b;}g.setAttribute('color',new T.BufferAttribute(a,3));return g;};
  const saml=(L,kol)=>mergeGeometries(L.map(x=>{x=x.index?x.toNonIndexed():x;for(const n in x.attributes)if(!['position','normal','uv',kol&&'color'].includes(n))x.deleteAttribute(n);return x;}));
@@ -11,7 +11,7 @@ export function strand({scene,H,coast,M,S,U,vaerk,taglag,hull,BAR,coarse,skaer})
  const mx=(x,y,z,ry,s=1)=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromAxisAngle(V(0,1,0),ry),V(s,s,s));
 
  /* ---------- strandbaren ---------- */
- {const {P,put,box,cyl,soft}=vaerk(),pf=(g,h,m='farve')=>put(m,mal(g,h)),stang=(a,b,R1,m='dark')=>{const d=b.clone().sub(a),g=new T.CylinderGeometry(R1,R1,d.length(),8);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);put(m,g);};
+ {const {P,put,box,cyl,soft}=vaerk(),pf=(g,h,m='farve')=>put(m,mal(g,h)),stang=(a,b,R1,m='dark')=>{const d=b.clone().sub(a),g=aare(new T.CylinderGeometry(R1,R1,d.length(),8),d.length(),R1);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);put(m,g);};
   box('deck',-7.6,7.6,-.16,0,-4.7,3.4,1.7);box('dark',-7.6,7.6,-1.3,-.16,3.28,3.4);for(const s of[-7.6,7.48])box('dark',s,s+.12,-1.3,-.16,-4.7,3.4);for(let i=0;i<3;i++)box('deck',-2.2,2.2,-.30-i*.17,-.20-i*.17,3.4+i*.34,3.78+i*.34,1.7);
   taglag(put,6.9,-4.9,2.5,2.95,6.1,3.1,11);
   for(const x of[-5.8,0,5.8])for(const z of[-4.1,1.7]){cyl('dark',x,z,-.1,3.1,.135,.12,10);if(z>0)for(const s of[-1,1])if(Math.abs(x+s*.8)<6.4)stang(V(x,2.35,z),V(x+s*.8,3.02,z),.05);}
