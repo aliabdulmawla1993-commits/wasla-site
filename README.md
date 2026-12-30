@@ -250,7 +250,7 @@ Hus 07 bruger three r128, hvor farver ikke omregnes af sig selv. Brug `LI('#hex'
 
 Atrium Boligs otte opdigtede boliger har hver sin side. Alt kommer fra `boliger/data.js`: tekster, priser, rum, åbninger og møbler i cm.
 - Ret i `boliger/data.js`, og kør `node tools/boliger/byg.mjs`. Siderne må ikke rettes i hånden. Scriptet stopper, hvis et billede mangler, eller hvis Vesterlys ikke passer med tårnets egne tal.
-- `boliger/plan.js` laver vægge og plantegning, `boliger/bolig-3d.js` er 3D-visningen (oppefra, gå indenfor, flyt møbler), og `boliger/side.js` er resten af siden og listen på `skabeloner/husmodel.html`. Møblerne er Målfasts (`cases/indret-ting.js`).
+- `boliger/plan.js` laver vægge og plantegning, `boliger/bolig-3d.js` er 3D-visningen (oppefra, gå indenfor, flyt møbler, tag, rundvisning, sol, farver og eget møbel med tjek af gulvplads og smalleste dør), og `boliger/side.js` er resten af siden og listen på `skabeloner/husmodel.html`. Møblerne er Målfasts (`cases/indret-ting.js`).
 - Nye 3D-billeder: start en server i roden på port 8080, og kør `python3 tools/boliger/billeder.py <id>`. Den skriver også, om der er rum, man ikke kan gå ind i.
 - Links: `/boliger/boegevej/#3d=stue` åbner rummet i 3D, `#3d=1.sov1` er 1. sal. Prøv alt med `python3 tools/boliger/proev.py`.
 - `/boliger/` uden navn sender stadig videre til mæglersiden.
