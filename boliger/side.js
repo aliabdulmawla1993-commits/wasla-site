@@ -1,5 +1,5 @@
 /* Boligsiden: billeder, plan, 3D, regnestykke, favorit, deling og listen med boliger */
-import {BOLIGER,RAEKKE,kr} from './data.js?v=2';
+import {BOLIGER,RAEKKE,kr} from './data.js?v=3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],id=document.body.dataset.b,B=BOLIGER.find(b=>b.id===id);
 const NG='w_hfav2',fav=()=>{try{return JSON.parse(localStorage.getItem(NG)||'[]')}catch(e){return window.__f||[]}},gemFav=l=>{window.__f=l;try{localStorage.setItem(NG,JSON.stringify(l))}catch(e){}},skift=i=>{const l=fav(),n=l.indexOf(i);n<0?l.push(i):l.splice(n,1);gemFav(l);return n<0};
 const sig=t=>{const s=$('#svar');if(s)s.textContent=t};
