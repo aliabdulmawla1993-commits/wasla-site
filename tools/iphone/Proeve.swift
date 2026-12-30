@@ -12,7 +12,7 @@ final class Proeve: XCTestCase {
     }
     func P(_ ok: Bool, _ s: String) { print("\(ok ? "PRØVE OK  " : "PRØVE FEJL") \(s)") }
     func lukTips() {
-        for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"] {
+        for n in (UIDevice.current.userInterfaceIdiom == .pad ? ["Not Now", "Got It"] : ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"]) {
             let b = safari.buttons[n].firstMatch
             if b.exists && b.identifier != "StopButton" && b.isHittable { b.tap(); sov(1.5) }
         }

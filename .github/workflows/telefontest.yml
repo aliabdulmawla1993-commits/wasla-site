@@ -28,7 +28,7 @@ jobs:
   apple:
     strategy:
       fail-fast: false
-      matrix: {enhed: [iPhone]}
+      matrix: {enhed: [iPad]}
     runs-on: macos-26
     timeout-minutes: 65
     steps:
