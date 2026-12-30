@@ -224,7 +224,7 @@ export const SPIL=[
 {id:'gerning',ic:'🌱',t:'Dagens gode gerninger',r:'Tre små ting, I kan gøre i dag. Tryk, når de er gjort.',f:gerning}];
 
 function ud(){tok++;stopAll();B().className='mb'}
-export function vis(){const ALDER={hoer:3,mangler:3,bobler:4,tael:3,bygord:6,raekke:5,hvilken:4,duaer:6,familie:2,vend:3,forklar:5,snakke:3,gerning:4},kort=g=>`<button class="spk" data-s="${g.id}"><i class="ald" dir="ltr" data-nt>${ALDER[g.id]}+</i><span class="spi" aria-hidden="true">${g.ic}</span><b>${g.t}</b><small>${g.r}</small></button>`;
+export function vis(){const ALDER={hoer:3,mangler:3,bobler:4,tael:3,bygord:6,raekke:5,hvilken:4,duaer:6,familie:2,vend:3,forklar:5,snakke:3,gerning:4},kort=g=>`<button class="spk spb" data-s="${g.id}"><img src="/nour/ill/spil-${g.id}.webp?v=1" alt="" width="540" height="360" loading="lazy"><i class="ald" dir="ltr" data-nt>${ALDER[g.id]}+</i><b><span class="spi" aria-hidden="true">${g.ic}</span> ${g.t}</b><small>${g.r}</small></button>`;
  $('#legA').innerHTML=SPIL.filter(g=>g.a).map(kort).join('');$('#legS').innerHTML=SPIL.filter(g=>!g.a).map(kort).join('');
  $$('#leg .spk').forEach(b=>b.onclick=()=>start(SPIL.find(g=>g.id===b.dataset.s)));have();
  new MutationObserver(()=>{if(!M().classList.contains('on')&&B().classList.contains('leg')){ud();have()}}).observe(M(),{attributes:true,attributeFilter:['class']})}
