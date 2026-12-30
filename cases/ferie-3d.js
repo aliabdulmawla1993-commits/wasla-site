@@ -7,7 +7,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
 
 /* ---------- tekster ---------- */
-const T={da:{back:'Alle cases',day:'Dag',eve:'Solnedgang',night:'Nat',by:'Demo fra',stages:['Øen','Villa','Værelse','Udsigt','Terrasse','Havet'],
+const T={da:{back:'Alle cases',day:'Dag',eve:'Solnedgang',night:'Nat',by:'Fiktiv demo fra',stages:['Øen','Villa','Værelse','Udsigt','Terrasse','Havet'],
  facts:v=>`Villa ${v.no} · ${v.m2} m² · ${v.pers} personer`,total:(n,g)=>`${n} ${n===1?'nat':'nætter'} · ${g} ${g===1?'gæst':'gæster'}`,g:g=>`${g} ${g===1?'gæst':'gæster'}`,full:'Optaget på de datoer',small:v=>`Plads til højst ${v.pers}`,next:d=>`Vis ledig fra ${d}`,bigger:'Vis en større villa',book:'Book villaen',
  hint:'Træk for at se dig omkring. Rul for at gå videre.',dh:'Sådan ser bookingen ud',rows:['Villa','Ankomst','Afrejse','Gæster','Villa i alt'],sum:'I alt',
  demo:'Solvig er en opdigtet ferieø, og der er ikke booket noget. På jeres side kobler vi jeres egne rum, priser, kalender og betaling på.',call:'Ring 60 48 44 70',write:'Skriv til Wasla',prev:'Forrige villa',nxt:'Næste villa',close:'Luk',pin:(v,f)=>`Villa ${v.no}, ${v.n}${f?', optaget':''}`,rail:'Gå gennem villaen',
@@ -15,7 +15,7 @@ const T={da:{back:'Alle cases',day:'Dag',eve:'Solnedgang',night:'Nat',by:'Demo f
  ex:['Morgenmad på terrassen','Vandfly fra fastlandet','Snorkeltur med guide'],exu:['pr. person pr. dag','pr. person','pr. person'],tour:'Se turen',stop:'Stop turen',menu:'Menu',lng:'Sprog',snd:'Havlyd',share:'Kopiér link til denne visning',copied:'Linket er kopieret',brand:'Prøv med jeres navn',bh:'Skriv navnet på jeres hotel. Det kommer med i linket, når I deler det.',load:'Gør øen klar …',
  cap:['Tolv villaer. Tryk på den, I vil se.','Gå hele vejen rundt om villaen, før I booker.','Kig ind i værelset.','Det er den udsigt, I vågner til.','Terrassen, mens solen går ned.','Og et hop i lagunen, lige fra stigen.','Sådan ser villaen ud om aftenen.'],
  types:{s:['Strandvilla','Trin direkte ned i sandet. Palmerne giver skygge om eftermiddagen.'],l:['Lagunevilla','På pæle over det lave vand, med glasgulv og stige ned til lagunen.'],h:['Horisontvilla','Yderst på broen med egen pool, badekar og frit udsyn til havet.']}},
-en:{back:'All cases',day:'Day',eve:'Sunset',night:'Night',by:'Demo by',stages:['Island','Villa','Room','View','Terrace','Sea'],
+en:{back:'All cases',day:'Day',eve:'Sunset',night:'Night',by:'Fictional demo by',stages:['Island','Villa','Room','View','Terrace','Sea'],
  facts:v=>`Villa ${v.no} · ${v.m2} m² · sleeps ${v.pers}`,total:(n,g)=>`${n} night${n===1?'':'s'} · ${g} guest${g===1?'':'s'}`,g:g=>`${g} guest${g===1?'':'s'}`,full:'Taken on those dates',small:v=>`Sleeps ${v.pers} at most`,next:d=>`Show free from ${d}`,bigger:'Show a larger villa',book:'Book this villa',
  hint:'Drag to look around. Scroll to move on.',dh:'This is what booking looks like',rows:['Villa','Arrival','Departure','Guests','Villa total'],sum:'Total',
  demo:'Solvig is a made-up island, and nothing has been booked. On your site we connect your own rooms, prices, calendar and payment.',call:'Call +45 60 48 44 70',write:'Write to Wasla',prev:'Previous villa',nxt:'Next villa',close:'Close',pin:(v,f)=>`Villa ${v.no}, ${v.n}${f?', taken':''}`,rail:'Walk through the villa',
@@ -23,7 +23,7 @@ en:{back:'All cases',day:'Day',eve:'Sunset',night:'Night',by:'Demo by',stages:['
  ex:['Breakfast on the terrace','Seaplane from the mainland','Guided snorkel trip'],exu:['per person per day','per person','per person'],tour:'Play the tour',stop:'Stop the tour',menu:'Menu',lng:'Language',snd:'Sea sounds',share:'Copy link to this view',copied:'Link copied',brand:'Try it with your name',bh:'Type the name of your hotel. It is included in the link when you share it.',load:'Getting the island ready …',
  cap:['Twelve villas. Tap the one you want to see.','Walk all the way around it before you book.','Take a look inside the room.','This is the view you wake up to.','The terrace as the sun goes down.','And a dip in the lagoon, straight from the ladder.','This is the villa in the evening.'],
  types:{s:['Beach villa','Steps straight down to the sand. The palms give shade in the afternoon.'],l:['Lagoon villa','On stilts above the shallow water, with a glass floor and a ladder to the lagoon.'],h:['Horizon villa','At the end of the jetty, with a private pool, a bathtub and open sea ahead.']}},
-ar:{back:'كل الأعمال',day:'نهار',eve:'غروب',night:'ليل',by:'عرض من',stages:['الجزيرة','الفيلا','الغرفة','الإطلالة','الشرفة','البحر'],
+ar:{back:'كل الأعمال',day:'نهار',eve:'غروب',night:'ليل',by:'عرض خيالي من',stages:['الجزيرة','الفيلا','الغرفة','الإطلالة','الشرفة','البحر'],
  facts:v=>`فيلا ${v.no} · ${v.m2} م² · حتى ${v.pers} أشخاص`,total:(n,g)=>`الليالي: ${n} · الضيوف: ${g}`,g:g=>`الضيوف: ${g}`,full:'محجوزة في هذه التواريخ',small:v=>`تتسع لـ ${v.pers} كحد أقصى`,next:d=>`متاحة من ${d}`,bigger:'اعرض فيلا أكبر',book:'احجز الفيلا',
  hint:'اسحب لتنظر حولك. مرّر للمتابعة.',dh:'هكذا يبدو الحجز',rows:['الفيلا','الوصول','المغادرة','الضيوف','سعر الفيلا'],sum:'المجموع',
  demo:'سولفيغ جزيرة خيالية، ولم يتم حجز أي شيء. في موقعكم نربط غرفكم وأسعاركم وتقويمكم والدفع.',call:'اتصل 60 48 44 70',write:'اكتب إلى Wasla',prev:'الفيلا السابقة',nxt:'الفيلا التالية',close:'إغلاق',pin:(v,f)=>`فيلا ${v.no}، ${v.n}${f?'، محجوزة':''}`,rail:'تجوّل في الفيلا',
@@ -93,6 +93,16 @@ const tN=(()=>{const n=256,hh=new Float32Array(n*n),w=[];for(let i=0;i<34;i++){c
  const x=new THREE.DataTexture(d,n,n);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.magFilter=THREE.LinearFilter;x.minFilter=THREE.LinearMipmapLinearFilter;x.generateMipmaps=true;x.anisotropy=8;x.needsUpdate=true;return x;})();
 
 /* ---------- materialer ---------- */
+/* tåge: over vandet dis i horisonten; under vandet forsvinder det røde først, og det blå er lysest opad (samme formel som i ferie-hav.js) */
+THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG
+ if(fogNear<1.){float hu=0.;
+ #if defined(STANDARD)||defined(PHONG)||defined(LAMBERT)
+ hu=dot(normalize(-vViewPosition),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz));
+ #endif
+ vec3 hv=fogColor*mix(vec3(.50,.58,.66),vec3(1.9,1.5,1.36),smoothstep(-.6,.8,hu));float hd=max(0.,vFogDepth-.5);
+ gl_FragColor.rgb=gl_FragColor.rgb*exp(-hd*vec3(.150,.050,.040))+hv*(1.-exp(-hd*.088));}
+ else gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(fogNear,fogFar,vFogDepth));
+#endif`;
 const S=(o)=>new THREE.MeshStandardMaterial({roughness:.85,envMapIntensity:.35,...o});
 const M={deck:S({map:tDeck}),wall:S({map:tWall,roughness:.7}),thatch:S({map:tThatch,roughness:1,side:2}),dark:S({color:0x4a3527}),white:S({map:tCloth}),teal:S({color:0x1c6b77}),coral:S({color:0xe4633f}),tile:S({color:0x57c9cb,roughness:.3}),
  glass:new THREE.MeshStandardMaterial({color:0xcfeef2,roughness:.04,metalness:.1,transparent:true,opacity:.17,depthWrite:false,envMapIntensity:1.6}),
@@ -122,7 +132,7 @@ function build(k){const P={};const put=(m,g)=>{(P[m]??=[]).push(g.index?g.toNonI
  else box('deck',-DW,DW,-.24,0,0,F,1.7);
  if(water){for(const x of[-W+.3,0,W-.3])for(const z of[-6.6,-3.3,.2])cyl('dark',x,z,-7,-.2,.15);for(const x of[-DW+.3,0,DW-.3])cyl('dark',x,F-.4,-7,-.2,.14);
   box('dark',-DW,DW,-.42,-.24,F-.2,F);box('dark',-DW,DW,-.42,-.24,0,.2);
-  for(const x of[-DW+.6,-DW+1.3])cyl('dark',x,F+.05,-2.6,.95,.035,.035,8);for(let y=-2;y<.1;y+=.36)box('deck',-DW+.6,-DW+1.3,y,y+.05,F-.02,F+.14);
+  for(const x of[-DW+.6,-DW+1.3])cyl('dark',x,F+.05,-3.55,.95,.035,.035,8);for(let y=-3.44;y<.1;y+=.36)box('deck',-DW+.6,-DW+1.3,y,y+.05,F-.02,F+.14);
   box('deck',-.85,.85,-.22,0,-14.2,-7,1.7,1);for(const z of[-9,-12])for(const x of[-.7,.7])cyl('dark',x,z,-7,-.2,.1);}
  else{box('dark',-W+.2,W-.2,-1.4,-.2,-6.8,F-.4);for(let i=0;i<4;i++)box('deck',-1.6,1.6,-.24-i*.26,-.1-i*.26,F+i*.36,F+.42+i*.36,1.7);}
  /* vægge og glas */
@@ -266,49 +276,16 @@ const boats=[[sail(),262,.0105,.6],[sail(),300,-.0085,2.7],[speed(),168,.06,.2]]
 for(const b of boats){b[0].traverse(o=>{o.castShadow=false;});scene.add(b[0]);}scene.add(fly);
 const NB=coarse?12:20,birds=(()=>{const p=[];for(const s of[-1,1])p.push(0,0,.32,s*.62,.0,.1,0,0,-.2, s*.62,0,.1,s*1.25,0,-.22,s*.5,0,-.14);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();const m=wind(new THREE.MeshBasicMaterial({color:0xf4f6f4,side:2}),'float fl=sin(uT*5.+ip.y*3.+float(gl_InstanceID)*1.7);float ax=abs(position.x);transformed.y+=ax*fl*.42-ax*ax*fl*.12;');const i=new THREE.InstancedMesh(g,m,NB);i.frustumCulled=false;scene.add(i);return i;})();
 
-/* ---------- under vandet ---------- */
-const deepG=new THREE.Group();scene.add(deepG);deepG.visible=false;
-const caus=(m)=>{const o=m.onBeforeCompile;m.onBeforeCompile=q=>{o&&o(q);q.uniforms.uT=U.uT;q.uniforms.uN2={value:tN};q.uniforms.uLit2=U.uLit;q.vertexShader='varying vec3 wq;\n'+q.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 w4=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw4=instanceMatrix*w4;\n#endif\nwq=(modelMatrix*w4).xyz;');if(!/uniform float uT;/.test(q.fragmentShader))q.fragmentShader='uniform float uT,uLit2;uniform sampler2D uN2;varying vec3 wq;\n'+q.fragmentShader.replace('#include <opaque_fragment>','float c1=texture2D(uN2,wq.xz*.085+uT*vec2(.021,.013)).z,c2=texture2D(uN2,wq.xz*.11-uT*vec2(.017,.024)).z;float cs=pow(clamp(1.-abs(c1+c2-1.)*2.6,0.,1.),5.);outgoingLight+=diffuseColor.rgb*cs*1.5*uLit2*vec3(.8,1.,.92);\n#include <opaque_fragment>');};const k=m.customProgramCacheKey();m.customProgramCacheKey=()=>'c'+k;return m;};
-const bedG=new THREE.PlaneGeometry(76,76,coarse?70:96,coarse?70:96).rotateX(-Math.PI/2),bed=new THREE.Mesh(bedG,caus(S({color:0xdccb9c,map:tSand,roughness:1})));bed.receiveShadow=true;deepG.add(bed);{const u=bedG.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*26,u.getY(i)*26);}
-const top=new THREE.Mesh(new THREE.PlaneGeometry(130,130).rotateX(Math.PI/2),new THREE.ShaderMaterial({uniforms:{...U,uC:{value:new THREE.Color()}},side:2,vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
- fragmentShader:`uniform float uT,uLit;uniform sampler2D uN;uniform vec3 uC,uHz,uSun,uSunC;varying vec3 w;void main(){vec3 v=normalize(w-cameraPosition);vec3 a=texture2D(uN,w.xz*.09+uT*vec2(.02,.012)).xyz-.5,b=texture2D(uN,w.xz*.21-uT*vec2(.026,.03)).xyz-.5;vec2 s=a.xy*.5+b.xy*.45;float up=v.y+dot(s,v.xz)*.9;float win=smoothstep(.36,.62,up);vec3 c=mix(uC*1.15,mix(uHz,vec3(1.),.35)*(.12+uLit),win);c+=vec3(.75,1.,.95)*pow(clamp(1.-abs(a.z+b.z)*2.2,0.,1.),4.)*.4*uLit;vec3 r=normalize(vec3(v.x+s.x*.7,v.y,v.z+s.y*.7));c+=uSunC*pow(max(dot(r,uSun),0.),40.)*1.8;float D=length(w-cameraPosition);c=mix(c,uC,smoothstep(5.,30.,D));gl_FragColor=vec4(c,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
- }`}));deepG.add(top);
-/* koraller */
-const CO=(()=>{const L=[],tube=(a,b,r)=>{const d=V().subVectors(b,a),g=new THREE.CylinderGeometry(r*.62,r,d.length(),5,1,true);g.translate(0,d.length()/2,0);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));g.translate(a.x,a.y,a.z);return g;};
- {const G=[],br=(a,d,l,r,n)=>{const b=a.clone().addScaledVector(d,l);G.push(tube(a,b,r));if(n)for(let i=0;i<4;i++)br(b,d.clone().add(V(rnd()-.5,rnd()*.35,rnd()-.5).multiplyScalar(1.25)).normalize(),l*.74,r*.66,n-1);else{const s=new THREE.SphereGeometry(r*.68,6,4);s.translate(b.x,b.y,b.z);G.push(s);}};for(let i=0;i<6;i++){const a=i*1.047+rnd()*.5;br(V(0,-.05,0),V(Math.cos(a)*.75,1,Math.sin(a)*.75).normalize(),.36,.07,2);}L.push([mergeGeometries(G),[0xff7a5c,0xe85d75,0xf3a64b]]);}
- {const g=new THREE.SphereGeometry(.55,44,26),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),k=1+.055*Math.sin(17*x+5*Math.sin(9*z+3*y))+.03*Math.sin(23*z+6*y);a.setXYZ(i,x*k,y*k*.72,z*k);}g.computeVertexNormals();L.push([g,[0xc9a24a,0x7fb069,0xb86f9c]]);}
- {const G=[];for(let i=0;i<9;i++){const a=rnd()*6.283,r=rnd()*.34,h=.35+rnd()*.6,g=new THREE.LatheGeometry([[.05,0],[.09,h*.5],[.13,h],[.105,h+.015],[.07,h*.6]].map(q=>new THREE.Vector2(...q)),10);g.rotateZ(Math.cos(a)*-.22);g.rotateX(Math.sin(a)*.22);g.translate(Math.cos(a)*r,-.03,Math.sin(a)*r);G.push(g);}L.push([mergeGeometries(G),[0x8d6bc4,0x4c8fd0,0xe0b23f]]);}
- {const G=[];for(let i=0;i<7;i++){const h=.12+i*.13,g=new THREE.CylinderGeometry(.62-i*.07,.2,.09,22,1);const a=g.attributes.position;for(let j=0;j<a.count;j++){const q=Math.atan2(a.getZ(j),a.getX(j));a.setY(j,a.getY(j)+.018*Math.sin(q*4+i));}g.computeVertexNormals();g.translate(Math.cos(i*2.4)*.16,h,Math.sin(i*2.4)*.16);G.push(g);}L.push([mergeGeometries(G),[0xb9824f,0xd98a5b,0x8a6fa8]]);}
- {const G=[];for(let i=0;i<26;i++){const h=.35+rnd()*.5,g=new THREE.PlaneGeometry(.05,h,1,4);g.translate(0,h/2,0);g.rotateY(rnd()*3.1);g.translate((rnd()-.5)*.7,0,(rnd()-.5)*.7);G.push(g);}L.push([mergeGeometries(G),[0x3f7a3c,0x5d8c3a,0x2f6e4c]]);}
- return L.map(([g,c],i)=>{const m=new THREE.InstancedMesh(g,caus(i===4?wind(S({side:2}),'transformed.x+=sin(uT*1.6+ip.x*2.+ip.z)*.22*position.y*position.y*1.8;'):S({roughness:.75})),i===4?90:46);m.receiveShadow=true;m.frustumCulled=false;deepG.add(m);return[m,c];});})();
-/* fisk */
-const NF=coarse?90:170,fishG=(()=>{const b=new THREE.SphereGeometry(1,14,10);b.scale(.034,.088,.17);const p=[0,0,-.17,0,.1,-.31,0,-.1,-.31, 0,.08,.06,0,.17,-.08,0,.07,-.12, 0,-.08,.02,0,-.15,-.08,0,-.06,-.1],q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.computeVertexNormals();q.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(18).fill(0),2));return mergeGeometries([b.toNonIndexed(),q]);})();
-const fishM=wind(S({side:2,roughness:.35,envMapIntensity:.7}),'transformed.x+=sin(uT*9.+float(gl_InstanceID)*1.3+position.z*9.)*.045*smoothstep(.12,-.3,position.z);');
-fishM.onBeforeCompile=(o=>q=>{o(q);q.vertexShader='varying vec3 fp;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfp=position;');q.fragmentShader='varying vec3 fp;\n'+q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat st=smoothstep(.012,.0,abs(abs(fp.z-.01)-.07)-.016);float cl=step(.9,diffuseColor.r)*step(diffuseColor.g,.4);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95),st*.9*cl);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.05,.2),(1.-cl)*smoothstep(.03,.06,fp.y)*.75);diffuseColor.rgb*=mix(1.15,.75,smoothstep(-.08,.1,fp.y));if(length(vec2(fp.z-.135,fp.y-.02))<.016)diffuseColor.rgb=vec3(.02);');})(fishM.onBeforeCompile);
-const fish=new THREE.InstancedMesh(fishG,fishM,NF);fish.frustumCulled=false;deepG.add(fish);
-{const c=new THREE.Color(),P=[0xff8a1f,0xffd23f,0x3a8dff,0xf5f2e8,0xff5d73];for(let i=0;i<NF;i++)fish.setColorAt(i,c.setHex(P[i<NF*.45?0:i<NF*.75?1:i%5]));}
-/* skildpadde */
-const turtle=(()=>{const g=new THREE.Group(),sh=S({color:0x6d7f3f,roughness:.6}),sk=S({color:0xa9b27a});const a=new THREE.SphereGeometry(.5,24,14);a.scale(.86,.36,1.05);part(g,a,sh);const b=new THREE.SphereGeometry(.46,20,10);b.scale(.86,.2,1.05);part(g,b,sk,0,-.08,0);const h=new THREE.SphereGeometry(.14,14,10);h.scale(.85,.85,1.3);part(g,h,sk,0,.03,.66);g.f=[];for(const s of[-1,1]){const w=new THREE.SphereGeometry(.3,12,8);w.scale(1.35,.12,.5);w.translate(s*.34,0,-.08);g.f.push(part(g,w,sk,s*.34,-.03,.34,0,s*.35,0));const e=new THREE.SphereGeometry(.16,10,6);e.scale(1.1,.14,.7);part(g,e,sk,s*.36,-.05,-.46,0,-s*.6,0);}deepG.add(g);return g;})();
-/* lysstråler og svævende korn */
-const rays=(()=>{const G=[];for(let i=0;i<13;i++){const w=.5+rnd()*1.1,g=new THREE.PlaneGeometry(w,7,1,1);g.rotateY(rnd()*3.14);g.translate((rnd()-.5)*24,-1.6,(rnd()-.5)*24);G.push(g);}const m=new THREE.Mesh(mergeGeometries(G),new THREE.ShaderMaterial({uniforms:{uT:U.uT,uLit:U.uLit},transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 u;varying float d,h;void main(){u=uv;h=position.x+position.z;vec3 q=position;q.x+=(q.y+1.)*-.35;vec4 m=modelViewMatrix*vec4(q,1.);d=-m.z;gl_Position=projectionMatrix*m;}',fragmentShader:'varying vec2 u;varying float d,h;uniform float uT,uLit;void main(){float a=smoothstep(0.,.5,u.x)*smoothstep(1.,.5,u.x)*u.y*(.55+.45*sin(uT*.7+h));gl_FragColor=vec4(vec3(.6,1.,.93)*a*.17*uLit*smoothstep(1.,4.,d)*smoothstep(26.,10.,d),1.);}'}));m.renderOrder=8;m.frustumCulled=false;deepG.add(m);return m;})();
-const dust=(()=>{const p=[];for(let i=0;i<420;i++)p.push((rnd()-.5)*18,-2.6*rnd(),(rnd()-.5)*18);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xd9fff6,size:.018,transparent:true,opacity:.55,depthWrite:false}));m.frustumCulled=false;deepG.add(m);return m;})();
-const rc=V(),fq=new THREE.Quaternion(),fm=new THREE.Matrix4(),fv=V(),fd=V(),fs=V();
-const bn=(coarse?70:96)+1,bh=(x,z)=>{const i=clamp(Math.round((x-bed.position.x)/76*(bn-1)+(bn-1)/2),0,bn-1),j=clamp(Math.round((z-bed.position.z)/76*(bn-1)+(bn-1)/2),0,bn-1);return bedG.attributes.position.getY(j*bn+i);};
-function reef(){const v=VIL[sel],o=dive(v),c=v.w(V(o[0]+7,0,o[1]-1));rc.set(c.x,0,c.z);bed.position.set(c.x,.015,c.z);top.position.set(c.x,0,c.z);rays.position.set(c.x,0,c.z);dust.position.set(c.x,0,c.z);
- const a=bedG.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,Math.max(-9,H(c.x+a.getX(i),c.z+a.getZ(i))));a.needsUpdate=true;bedG.computeVertexNormals();
- const cp=v.w(V(o[0],0,o[1])),col=new THREE.Color(),e=new THREE.Euler();CO.forEach(([m,cs],k)=>{for(let i=0;i<m.count;i++){let x,z,n=0;do{const cl=(i+k)%8,ca=cl*2.4+v.no,cr=2+cl*1.35,q=hash(i+n*31,k*7+v.no)*6.283,w=Math.sqrt(hash(i+n*17,k+3))*2.6;x=c.x+Math.cos(ca)*cr+Math.cos(q)*w;z=c.z+Math.sin(ca)*cr+Math.sin(q)*w;n++;}while(n<14&&(Math.hypot(x-cp.x,z-cp.z)<2.1||H(x,z)>-1.1));
-   const h=H(x,z),sc=h>-1.1?0:Math.min(.45+hash(i,k*3+1)*.85,(-h-.35)*.8);e.set((hash(i,2)-.5)*.3,hash(i,5)*6.283,(hash(i,8)-.5)*.3);fm.compose(fv.set(x,h-.03,z),fq.setFromEuler(e),fs.set(sc,sc*(.8+hash(i,4)*.5),sc));m.setMatrixAt(i,fm);m.setColorAt(i,col.setHex(cs[i%3]).multiplyScalar(.8+hash(i,k)*.35));}m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;});}
+/* ---------- under vandet: bund, koraller og dyr ligger i ferie-hav.js ---------- */
+let HAV=null;const fm=new THREE.Matrix4(),fv=V(),fs=V(),fq=new THREE.Quaternion();
+const havKlar=()=>{if(HAV)HAV.stil(VIL[sel],dive(VIL[sel]),kig5(VIL[sel]));};
 let _un=null;const uwC=new THREE.Color();
-function deep(){const u=cam.position.y<-.02;uwC.setRGB(.006,.29,.39).multiplyScalar(.16+.84*Math.min(1,cur.lit*1.05)).multiply(cur.ti);top.material.uniforms.uC.value.copy(uwC);
- if(u!==_un){const first=_un===null;_un=u;deepG.visible=u;sky.visible=sea.visible=glow.visible=birds.visible=fly.visible=!u;for(const b of boats)b[0].visible=!u;document.body.classList.toggle('deep',u);if(!first&&!still){const f=$('splash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}wet&&wet(u);}
- if(u){scene.background=uwC;scene.fog.color.copy(uwC);scene.fog.near=.5;scene.fog.far=23;hemi.color.setRGB(.42,.86,.98);hemi.intensity=cur.hi*.95;sun.intensity=cur.si*.62;for(const o of LAND)o.visible=false;}else{sun.intensity=cur.si;for(const o of LAND)o.visible=true;scene.background=null;scene.fog.color.copy(cur.h);scene.fog.near=600;scene.fog.far=3400;hemi.color.copy(cur.hs);hemi.intensity=cur.hi;}}
+function deep(){const u=cam.position.y<-.02;uwC.setRGB(.0055,.225,.335).multiplyScalar(.13+.87*Math.min(1,cur.lit*1.05)).multiply(cur.ti);
+ if(u!==_un){const first=_un===null;_un=u;if(HAV){HAV.g.visible=u;if(u){havKlar();if(!first&&!still)HAV.plask(cam.position);}}sky.visible=sea.visible=glow.visible=birds.visible=fly.visible=!u;for(const b of boats)b[0].visible=!u;document.body.classList.toggle('deep',u);R.shadowMap.needsUpdate=true;if(!first&&!still){const f=$('splash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}wet&&wet(u);}
+ if(u){scene.background=uwC;scene.fog.color.copy(uwC);scene.fog.near=.5;scene.fog.far=23;M.dark.color.setHex(0x6d6a48);hemi.color.setRGB(.58,.90,.96);hemi.intensity=cur.hi*.80;sun.intensity=cur.si*.95;for(const o of LAND)o.visible=false;}else{M.dark.color.setHex(0x4a3527);sun.intensity=cur.si;for(const o of LAND)o.visible=true;scene.background=null;scene.fog.color.copy(cur.h);scene.fog.near=600;scene.fog.far=3400;hemi.color.copy(cur.hs);hemi.intensity=cur.hi;}}
 let wet=null;
-function life(dt){const T=T0;deep();
- if(_un){for(let i=0;i<NF;i++){const g=i<NF*.45?0:i<NF*.75?1:2,sp=[.34,.26,.16][g],R0=[3.4,5.2,2.5+hash(i,1)*9][g],ph=(g===2?hash(i,2)*6.283:hash(i,2)*1.5)+g*2.1,a=T*sp*(g===2?(i%2?1:-1)*(.6+hash(i,6)):1)+ph,rr=R0+(hash(i,3)-.5)*2+Math.sin(T*.5+i)*.3,dir=g===2&&!(i%2)?-1:1;
-   const x=rc.x+Math.cos(a)*rr,z=rc.z+Math.sin(a)*rr*.8;let y=-1.5+(hash(i,4)-.5)*1.1+Math.sin(T*.7+i*1.7)*.12;y=Math.max(y,bh(x,z)+.28);y=Math.min(y,-.3);fd.set(-Math.sin(a)*dir,0,Math.cos(a)*.8*dir);fq.setFromAxisAngle(UP,Math.atan2(fd.x,fd.z));const s=(.55+hash(i,5)*(g===2?.8:.3))*sm(1.1,2.6,Math.hypot(x-cam.position.x,z-cam.position.z));fish.setMatrixAt(i,fm.compose(fv.set(x,y,z),fq,fs.set(s,s,s)));}fish.instanceMatrix.needsUpdate=true;
-  const a=T*.11+1,x=rc.x+Math.cos(a)*5.6,z=rc.z+Math.sin(a)*4.6;turtle.position.set(x,Math.max(-1.35+Math.sin(T*.4)*.2,bh(x,z)+.4),z);turtle.rotation.set(Math.sin(T*.4)*-.08,Math.atan2(-Math.sin(a)*5.6,Math.cos(a)*4.6),.12);turtle.f.forEach((f,i)=>{f.rotation.z=Math.sin(T*1.7)*.55*(i?1:-1);});dust.position.y=Math.sin(T*.2)*.1;}
+function life(dt){const T=T0;deep();if(HAV&&p>2.6&&swT>=1)havKlar();
+ if(_un){HAV&&HAV.liv(dt,cam,uwC);}
  else{for(const[b,R0,sp,ph]of boats){const a=T*sp+ph;b.position.set(Math.cos(a)*R0,Math.sin(T*.9+ph)*.12-.1,Math.sin(a)*R0);b.rotation.set(Math.sin(T*.8+ph)*.025,Math.atan2(-Math.sin(a)*sp,Math.cos(a)*sp),R0>200?Math.sin(T*.5+ph)*.04+.07:Math.sin(T+ph)*.02);}
   const a=T*.085+3.6,R1=215;fly.position.set(Math.cos(a)*R1,46+Math.sin(a*2)*12,Math.sin(a)*R1*.8+10);fly.rotation.set(0,Math.atan2(-Math.sin(a),Math.cos(a)*.8),0);fly.rotateZ(.28);
   for(let i=0;i<NB;i++){const g=i%3,a=T*(.1+g*.02)+g*2.2+Math.floor(i/3)*.055,R2=62+g*32+(i%4)*2.5;fv.set(Math.cos(a)*R2+8,19+g*5+Math.sin(T*.6+i)*1.2,Math.sin(a)*R2+22);fq.setFromAxisAngle(UP,Math.atan2(-Math.sin(a),Math.cos(a)));fs.setScalar(1.15);birds.setMatrixAt(i,fm.compose(fv,fq,fs));}birds.instanceMatrix.needsUpdate=true;}}
@@ -339,9 +316,9 @@ function shadowFor(force){const near=pT>.45,k=near?'v'+sel:'o';if(k===shKey&&!fo
 let intro=still?1:0,sel=5,prevSel=5,swT=1,p=0,pT=0,az=.12,el=.36,zoom=1,lx=0,ly=0,lxT=0,lyT=0,auto=!still;
 const mL=new THREE.Matrix4(),UP=V(0,1,0),look=(a,b)=>new THREE.Quaternion().setFromRotationMatrix(mL.lookAt(a,b,UP));
 const portrait=()=>innerWidth/innerHeight<.85;
-const dive=v=>v.k==='s'?[-6,53]:v.k==='h'?[-9,13]:[-8.5,11.5];
+const dive=v=>v.k==='s'?[-6,53]:v.k==='h'?[-9,13]:[-8.5,11.5],kig5=v=>{const o=dive(v);return[o[0]+7,o[1]-2.6];};
 function pose(s,v){const W=v.k==='h'?5.4:4.6,big=v.k==='h';
- if(s===5){const o=dive(v),a=v.w(V(o[0],0,o[1]));a.y=-1.05;const b=v.w(V(o[0]+7,0,o[1]-2.6));b.y=-1.75;return[a,look(a,b),portrait()?78:68];}
+ if(s===5){const o=dive(v),a=v.w(V(o[0],0,o[1]));a.y=-1.18;const b=v.w(V(o[0]+7,0,o[1]-2.6));b.y=-1.9;return[a,look(a,b),portrait()?80:66];}
  if(s===0){const d=(portrait()?345:276)*zoom*(1+1.25*Math.pow(1-intro,3)),t=V(0,2,portrait()?30:26),q=V(Math.sin(az)*Math.cos(el)*d,Math.sin(el+.3*Math.pow(1-intro,2))*d,Math.cos(az)*Math.cos(el)*d).add(t);return[q,look(q,t),portrait()?46:42];}
  const L=s===1?(portrait()?[[8,8.2,30],[0,1.2,0],50]:[[11,6.6,20],[.4,1.1,0],44]):s===2?[[.55,1.62,.9],[-.05,1.05,-6.4],portrait()?76:62]:s===3?[[W-1.7,1.58,-6.1],[-.7,1.02,4],portrait()?80:70]:[[big?.7:1.1,1.68,.35],[-1.3,big?.55:.7,9],portrait()?78:70];
  const a=v.w(V(...L[0])),b=v.w(V(...L[1]));return[a,look(a,b),L[2]];}
@@ -363,7 +340,7 @@ function camera(dt){p+=(pT-p)*(still?1:1-Math.exp(-dt*(pT===0||p<1?2.1:2.7)));if
 function go(s,keep){if(!keep)endTour();pT=clamp(s,0,5);lxT=lyT=0;document.body.classList.add('moved');auto=false;rail();shadowLater();if(s===0)zoom=1;}
 let shT=0;function shadowLater(){clearTimeout(shT);shT=setTimeout(()=>shadowFor(),still?0:pT>0?260:900);}
 function lights(){const v=VIL[sel];pIn.position.copy(v.w(V(0,2.3,-3)));pOut.position.copy(v.w(V(0,2.2,3.4)));}
-function pick(i,fly){endTour();i=(i+VIL.length)%VIL.length;if(i!==sel){prevSel=sel;sel=i;swT=p<.02||still?1:0;lights();shKey='';shadowLater();reef();}lxT=lyT=0;ui();if(fly&&pT===0)go(1);}
+function pick(i,fly){endTour();i=(i+VIL.length)%VIL.length;if(i!==sel){prevSel=sel;sel=i;swT=p<.02||still?1:0;lights();shKey='';shadowLater();}lxT=lyT=0;ui();if(fly&&pT===0)go(1);}
 
 /* ---------- styring ---------- */
 const cv=$('gl');let dr=null,pt=new Map(),pd=0;
@@ -482,11 +459,12 @@ const skarp=waslaSkarp(R,{max:PRMAX,min:.8,klar:()=>!!window.SOLVIG_OK,fejl:fejl
 function step(dt,skip){if(!still)T0+=dt;U.uT.value=T0;M.pool.normalMap.offset.set(0,0);if(intro<1)intro=Math.min(1,intro+dt/5);if(auto&&pT===0)az+=dt*.022;tourStep(dt);if(mT<1){mT=Math.min(1,mT+dt/1.6);lerpMode(sm(0,1,mT));}camera(dt);solFoelg();life(dt);fineVilla(dt);pins();if(!skip)R.render(scene,cam);}
 let halv=false,sidst=performance.now()+6000;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(k=>addEventListener(k,()=>{sidst=performance.now();},{passive:true}));
 function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return;}
- /* i ro: hvert andet billede. Alt bevæger sig stadig, men telefonen bliver ikke varm */
- const rolig=n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1;if(rolig&&!nyt&&(halv=!halv))return;
+ /* i ro: hvert andet billede (under vandet er der altid liv). Alt bevæger sig stadig, men telefonen bliver ikke varm */
+ const rolig=!_un&&n-sidst>2500&&Math.abs(p-pT)<.001&&mT>=1;if(rolig&&!nyt&&(halv=!halv))return;
  const d=last?Math.min((n-last)/1000,.1):.016;last=n;skarp(d,!rolig);nyt=false;step(d);}
-pT0=0;await pause();applyLight();env();pT0=0;await pause();resize();lang();lights();reef();deep();shadowFor(true);
-window.SOLVIG={tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();reef();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,fin:()=>fin&&fin.no,sonde:()=>sondeK,kig:(a,b)=>{lx=lxT=a;ly=lyT=b;},get p(){return p}};
+pT0=0;await pause();applyLight();env();pT0=0;await pause();resize();lang();lights();deep();shadowFor(true);
+window.SOLVIG={hav:()=>!!HAV,havG:()=>HAV&&HAV.g,tour:()=>startTour(),tick:n=>{for(let i=0;i<n;i++)step(.05,1);step(.01);},go,pick,setMode,step,jump(s,i,m){auto=false;intro=1;if(i!=null){sel=prevSel=i;swT=1;lights();ui();}if(m!=null){setMode(m);mT=1;lerpMode(1);}pT=p=s;_un=null;lx=ly=lxT=lyT=0;shKey='';shadowFor(true);rail();step(.001);},info:()=>R.info.render,fin:()=>fin&&fin.no,sonde:()=>sondeK,kig:(a,b)=>{lx=lxT=a;ly=lyT=b;},get p(){return p}};
 await waslaVarm(R,scene,cam,THREE);step(.016);$('load').classList.add('done');
 if(!window.SOLVIG_STOP)requestAnimationFrame(frame);window.SOLVIG_OK=true;
 import('/cases/ferie-villa.js?v=1').then(m=>{m.start(R,tN,still);FV=m;m.omgivelser(null,scene.environment,false);for(const o of [sky,sea,...GRUND])m.forMaal(()=>R.compileAsync(o,cam,scene),kuT);nytB=true;if(!(navigator.connection&&navigator.connection.saveData)||pT>0)hentFin(VIL[sel].k);}).catch(()=>{});
+import('/cases/ferie-hav.js?v=1').then(m=>m.hav({R,U,tN,tSand,H,coarse,still,pause})).then(async h=>{h.stil(VIL[sel],dive(VIL[sel]),kig5(VIL[sel]));await h.varm(cam,scene).catch(()=>{});scene.add(h.g);HAV=h;_un=null;}).catch(e=>{console.warn('havet kunne ikke hentes',e&&e.message);});
