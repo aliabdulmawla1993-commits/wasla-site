@@ -118,3 +118,11 @@
 .ald{position:relative;align-self:flex-end;margin:-14px 12px 0;font:600 15px/1 Fredoka,sans-serif;padding:6px 10px;border-radius:99px;background:#ffcf6b;color:#2a1d00;box-shadow:0 2px 8px rgba(8,12,34,.4)}.spb img{margin-bottom:0}
 .kv{display:block;margin-top:4px;font-size:12.5px;color:#ffe3a0}
 .pus button,.sit{position:relative}.pus:not(.hel) .laast::after,.sit.fundet::after,.dm.fundet::after,.vk .ok .ba::after{content:"✓";position:absolute;top:5px;inset-inline-end:5px;width:24px;height:24px;border-radius:50%;background:#7fe3c4;color:#0b2a20;font:700 16px/24px sans-serif;text-align:center;z-index:3}.sit.fundet::after,.dm.fundet::after,.vk .ok .ba::after{top:-8px;inset-inline-end:-8px}.mb.leg{-webkit-user-select:none;user-select:none}
+/* telefoner med browserens bjælker fremme: alt det, man skal trykke på eller trække hen til, skal kunne ses på én gang */
+.ds{grid-auto-rows:auto;align-content:space-between}
+@media(max-height:760px) and (max-width:600px){.lgq.gen{display:none}.leg .lgq{font-size:16px;line-height:1.35;margin:4px 0 10px}.lgb.sti{height:38px;margin-bottom:6px}
+.streg{grid-template-columns:minmax(0,30fr) minmax(0,62fr);column-gap:8%}.ss,.ds{gap:8px}.sit{padding:6px 4px;border-radius:16px}.sit i{font-size:32px}.sit b{font-size:14px;line-height:1.25}.dm{min-height:0;padding:4px 8px 40px;border-radius:16px}.dm .ar{font-size:18px;line-height:1.6}.dm .ar.lang{font-size:16px}.dm i{font-size:12px;line-height:1.3}.dkk .lys{bottom:2px;width:38px;height:38px}
+.rk{gap:8px}.rkb img{aspect-ratio:16/9}.rkb p{font-size:12.5px;line-height:1.35;padding:6px 9px 9px}}
+/* titel og knapper på samme linje, når skærmen er lav. Første gang står reglen der stadig, og den kan altid høres på højttaleren */
+@media(max-height:690px) and (max-width:600px){.mb.leg{padding-top:calc(8px + env(safe-area-inset-top))}.leg:not(.foerst) .lgh{display:flex;align-items:center;gap:10px;margin-bottom:2px}.leg:not(.foerst) .lgh h3{font-size:20px;margin:0}.leg:not(.foerst) .lgr{gap:6px}.leg:not(.foerst) .lgr p{display:none}}
+@media(max-height:640px) and (max-width:600px){.leg .fam{width:60px;height:60px}.leg .fam i{font-size:36px}.leg .fq{padding:12px 14px}}
