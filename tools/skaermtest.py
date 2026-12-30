@@ -102,7 +102,7 @@ with sync_playwright() as p:
             aabn('familie');g.click('#go',force=True);g.wait_for_timeout(1500)
             for _ in range(4):
                 if g.evaluate("!!document.querySelector('.nx')"):break
-                x=g.evaluate("[...document.querySelectorAll('.opt')].findIndex(b=>!b.disabled)");traek(f'.ov:nth-child({x+1}) .opt','.famh .fam')
+                x=g.evaluate("[...document.querySelectorAll('#mod .opt')].findIndex(b=>!b.disabled)");traek(f'.ov:nth-child({x+1}) .opt','.famh .fam')
             P(navn+': svaret trækkes hen til lanternen',g.evaluate("!!document.querySelector('.nx')"));g.evaluate('closeMod()');g.wait_for_timeout(400)
             aabn('vend');g.click('#go',force=True);g.wait_for_timeout(1500);par=g.evaluate("(()=>{const b=[...document.querySelectorAll('.vk button')],h=x=>x.querySelector('.ba').innerHTML;for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(h(b[i])===h(b[j]))return[i,j]})()");traek(f'.vk button[data-i="{par[0]}"]',f'.vk button[data-i="{par[1]}"]');g.wait_for_timeout(2600);P(navn+': et kort lagt oven på et andet giver par',g.evaluate("document.querySelectorAll('.vk button.ok').length")==2);g.evaluate('closeMod()');g.wait_for_timeout(400)
             P(navn+': alle spilkort har et billede',g.evaluate("(async()=>{const I=[...document.querySelectorAll('.spb img')];I.forEach(i=>i.loading='eager');await Promise.all(I.map(i=>i.decode().catch(()=>0)));return I.length===13&&I.every(i=>i.naturalWidth===540)})()"))
