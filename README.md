@@ -23,5 +23,5 @@ Hver gang der skubbes, bygger `.github/workflows/nour-app.yml` begge apps og pr�
 1. Konti hos Apple og Google (kun Ali kan oprette og betale dem).
 2. `udgiver` og `mail` i `butik/oplysninger.json`. Uden dem stopper `UDGIV=1 node byg.mjs`.
 3. Oplæsningen på siden skal være lavet med en stemme, vi må bruge i en app (se noten om Alis stemme). Den følger selv med, når den er skiftet på siden.
-4. Prøve på en rigtig iPhone og Android. De to kontrollanter skal have sagt ja.
+4. Prøve på en rigtig iPhone og Android. Se især på pause fra iPhones låseskærm: i simulatoren (30.12.2026) sover siden, når telefonen har været låst i ca. 40 sekunder. Fortællingen kører videre, men pausen når først siden, når telefonen åbnes. De to kontrollanter skal have sagt ja.
 5. Nøglen til Android laves uden for projektet og gives med `NOUR_NOEGLE` og `NOUR_KODE`.
