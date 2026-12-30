@@ -23,4 +23,5 @@ Hver gang der skubbes, bygger `.github/workflows/nour-app.yml` begge apps og pr�
 - `UDGIV=1 node byg.mjs side` bygger kun den udgave, der er live på mitnour.com, og kræver `udgiver` og `mail` i `butik/oplysninger.json`.
 - `PRIVATLIV=side node byg.mjs side` lægger privatlivspolitikken i mappen med siden (mitnour.com/privatliv/).
 - Nøglen til Android ligger uden for projektet og gives med `NOUR_NOEGLE` og `NOUR_KODE`.
-- Tekster, skærmbilleder og svar til butikkernes skemaer ligger i `butik/`.
+- Tekster og svar til butikkernes skemaer ligger i `butik/`.
+- Billeder til butikkerne laves af appen selv med `butik/lav-billeder/lav.py` og ligger færdige på grenen `nour-app-billeder`. Lav dem om, når siden har ændret sig.
