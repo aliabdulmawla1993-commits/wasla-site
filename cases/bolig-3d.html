@@ -45,20 +45,21 @@ body.dag:not(.inde) #skygge{background:radial-gradient(60vw 72vh at var(--hj) 10
 /* iPhone: teksten vokser ikke af sig selv på tværs, og et langt tryk på en knap markerer ikke teksten */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,.pil,.rund,.pin{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* luft om linjerne, så skyggen og de arabiske prikker under linjen ikke skæres af */
-#mrk{pointer-events:none}#mrk b,#mrk span{padding:7px 13px;margin:-7px -13px}
+#mrk{pointer-events:none}#mrk i{font-style:normal}@media (max-width:385px){#mrk i{display:none}}@media (max-width:420px){html[lang=ar] #mrk i{display:none}}@media (max-width:340px){#mrk span{font-size:11.5px}}/* smalle telefoner: kun "Fiktiv demo", så teksten ikke klippes */#mrk b,#mrk span{padding:7px 13px;margin:-7px -13px}
 #komp{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;direction:ltr}#komp svg{width:36px;height:36px}body.inde #komp,body.dukke #komp{opacity:1}
 #book .k{display:none}#top .hoejre{margin-inline-start:auto;flex:none;display:flex;gap:8px}
 html[dir=rtl] #hjem svg{transform:scaleX(-1)}
 /* bund */
 #bund{position:fixed;left:0;right:0;bottom:0;padding:0 var(--l) var(--b);display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;pointer-events:none;z-index:4}#bund>*{pointer-events:auto}
 #tit{max-width:560px;text-shadow:0 1px 18px rgba(20,14,24,.45);pointer-events:none!important}#tit button{pointer-events:auto}/* teksten må ikke fange tryk: på mobil ligger etagevælgeren ved siden af overskriften */
+#fik{width:max-content;max-width:100%;margin:0 0 9px;padding:4px 11px 5px;border-radius:8px;background:var(--creme);color:var(--moerk);text-shadow:none;font-size:13.5px;font-weight:650;line-height:1.3}
 #ov{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--mute);min-height:1.45em}#ov i{width:9px;height:9px;border-radius:50%;flex:none}
 h1{overflow-wrap:anywhere;font-weight:750;font-size:clamp(42px,5.6vw,92px);line-height:.98;letter-spacing:-.05em;margin:2px 0 8px;text-wrap:balance}html[lang=ar] h1{letter-spacing:0;line-height:1.25;font-size:clamp(34px,4.4vw,68px)}
 body:not(.taarn) h1{font-size:clamp(32px,3.7vw,56px)}
 #su{font-size:clamp(15px,1.15vw,18px);color:var(--mute);max-width:44ch}
 #tal{display:flex;gap:26px;margin:16px 0 0;padding:0}#tal div{display:flex;flex-direction:column-reverse}#tal dd{margin:0;font-weight:750;font-size:26px;letter-spacing:-.03em;line-height:1.1}#tal dt{font-size:13px;color:var(--mute)}
 #knap{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-body:not(.taarn) #tal,body.inde #knap,body.dukke #bol{display:none}
+body:not(.taarn) #tal,body.inde #knap,body.dukke #bol,body:not(.taarn) #fik{display:none}
 /* rumvælger: en horisont med solen på det rum, man står i */
 #nav{position:relative;display:flex;align-items:center;gap:2px;direction:ltr;padding:0 4px;border-radius:99px;background:var(--flade);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--streg)}#nav[hidden]{display:none}
 #nav button{position:relative;width:42px;height:46px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;z-index:1;border-radius:99px;color:var(--mute);transition:color .25s}#nav button:hover{color:#fff}#nav button[aria-current=true]{color:var(--moerk)}#nav svg{width:18px;height:18px;vertical-align:-3px}
@@ -107,7 +108,8 @@ form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight
  body:not(.taarn) h1{font-size:34px;margin:0 0 3px}body:not(.taarn) #su{font-size:14.5px}#knap .pil{flex:1}#etv{top:auto;bottom:calc(var(--b) + 152px);transform:none;grid-auto-flow:column;align-items:center}#etv button{width:42px;height:42px}#etv #enr{width:38px}#etv #ened{order:-1}#etv #eop{order:1}body.solaaben #etv{bottom:calc(var(--b) + 248px)}body.dukke #skygge{background:linear-gradient(0deg,rgba(24,18,28,.9),rgba(24,18,28,.7) 205px,rgba(24,18,28,0) 345px),linear-gradient(180deg,rgba(24,18,28,.46),rgba(24,18,28,0) 19%)}body.dukke.dag:not(.inde) #skygge{background:linear-gradient(0deg,rgba(16,34,56,.9),rgba(16,34,56,.7) 205px,rgba(16,34,56,0) 345px),linear-gradient(180deg,rgba(16,34,56,.46),rgba(16,34,56,0) 19%)}body.inde #skygge{background:linear-gradient(0deg,rgba(24,18,28,.76),rgba(24,18,28,.53) 200px,rgba(24,18,28,0) 330px),linear-gradient(180deg,rgba(24,18,28,.42),rgba(24,18,28,0) 17%)}body:not(.taarn) #su{color:var(--creme)}body.dukke #ov,body.dukke h1{padding-inline-end:144px}#plan svg{max-height:47dvh}#book .l{display:none}#book .k{display:inline}.filt{gap:6px}.filt button{padding:0 11px;font-size:13.5px}
  #hjaelp{bottom:auto;top:calc(var(--t) + 96px);font-size:13.5px}body.taarn #hjaelp{top:calc(var(--t) + 62px)}
  #ark{inset:auto 0 0 0;width:auto;max-height:84dvh;border-radius:26px 26px 0 0;transform:translateY(105%)!important}#ark.on{transform:none!important}#ark[data-n=liste]{max-height:64dvh}#ark[data-n=plan]{max-height:78dvh}
- .pin small{display:none}#kort{display:none}}
+ #kort{display:none}}
+@media (max-width:1000px),(max-height:480px){.pin .pr{display:none}}
 @media (max-width:760px) and (min-height:481px) and (max-height:760px){body.solaaben #etv{opacity:0!important;visibility:hidden}}/* ét panel ad gangen på lave telefoner */
 @media (max-width:760px) and (min-height:481px) and (max-height:700px){#tal{display:none}#knap{margin-top:12px}}
 @media (max-height:480px){h1{font-size:30px!important;margin:0}#tal,#su{display:none}#knap{margin-top:8px}#tid{display:none}body.solaaben #tid{display:grid!important}#solknap,body.taarn #solknap{display:inline-flex}#ud{display:none!important}#hjaelp{bottom:auto;top:calc(var(--t) + 54px)}#etv{top:46%}body.solaaben #etv{top:38%}#etv button{height:40px}#bund{row-gap:8px}.pil{min-height:42px}.rund{width:42px}#nav button{height:42px}}
@@ -127,7 +129,7 @@ form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight
 <div id="etv" role="group"><button id="eop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="enr" type="button"></button><button id="ened" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <p id="hjaelp" class="vk"></p>
 <div id="bund">
- <div id="tit"><p id="ov"></p><h1 id="h"></h1><p id="su"></p><dl id="tal"></dl><div id="knap"><button class="pil lys" id="ind" type="button"><span>Gå indenfor</span></button><button class="pil" id="bol" type="button"><span>Se boligerne</span></button></div></div>
+ <div id="tit"><p id="fik"></p><p id="ov"></p><h1 id="h"></h1><p id="su"></p><dl id="tal"></dl><div id="knap"><button class="pil lys" id="ind" type="button"><span>Gå indenfor</span></button><button class="pil" id="bol" type="button"><span>Se boligerne</span></button></div></div>
  <div id="nav" hidden></div>
  <div id="hoejre">
   <div id="tid"><input id="ur" type="range" min="0" max="2" step="0.01" value="1"><div><button type="button" data-t="0"></button><button type="button" data-t="1"></button><button type="button" data-t="2"></button></div></div>
@@ -141,7 +143,7 @@ form{display:grid;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight
 <div id="vent" class="pil"></div>
 <div id="load"><b>Vesterlys</b><i></i><span>Tænder lyset</span></div>
 <noscript><p style="position:fixed;inset:0;z-index:40;background:#2a2430;padding:40px">Siden viser lejligheder i 3D og kræver JavaScript. Ring til Wasla på 60 48 44 70.</p></noscript>
-<script type="module" src="bolig-3d.js?v=1"></script>
+<script type="module" src="bolig-3d.js?v=2"></script>
 <script src="/site.js?v=9" defer></script>
 </body>
 </html>
