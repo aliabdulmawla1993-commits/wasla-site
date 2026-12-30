@@ -210,7 +210,7 @@ export function film(o,ui,ctx){AC=ctx||AC;const N=o.parts.length,SI=i=>o.parts[M
  ui.lukFilm=close;loop();
  /* titlens lydfil hentes først, så historien starter hurtigt */
  if(AUD.readyState>3)hentSpor();else{const h=()=>{clearTimeout(u);AUD.removeEventListener('canplaythrough',h);if(!dead)hentSpor()},u=setTimeout(h,1500);AUD.addEventListener('canplaythrough',h)}
- return{quiz:()=>{if(tok)tok.stop();done()},start(){if(dead)return;laaseskaerm({title:o.title,artwork:billede(o.parts[0].img)},{play(){playing||bt.onclick()},pause(){playing&&bt.onclick()},previoustrack(){go(k<N&&inde()>3?k:k-1)},nexttrack(){k<N&&go(k+1)}});
+ return{quiz:()=>{if(tok)tok.stop();done()},start(){if(dead)return;laaseskaerm({title:o.title,artwork:billede(o.kort||o.parts[0].img)},{play(){playing||bt.onclick()},pause(){playing&&bt.onclick()},previoustrack(){go(k<N&&inde()>3?k:k-1)},nexttrack(){k<N&&go(k+1)}});
   /* sporet er næsten altid hentet, mens titlen vises. Ellers ventes der højst 1,5 sekund på det */
   let g=()=>{g=()=>{};if(!dead&&k<0)go(0)};if(document.hidden)g();else{hentSpor().then(()=>g());setTimeout(()=>g(),1500)}},preview(){k=0;scene();k=-1},close,go,get k(){return k},stage:()=>st}}
 /* forsidens levende ø */
