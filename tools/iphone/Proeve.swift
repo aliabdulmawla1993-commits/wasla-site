@@ -23,7 +23,7 @@ final class Proeve: XCTestCase {
     func midt(_ e: XCUIElement) -> XCUICoordinate { pkt(e.frame.midX, e.frame.midY) }
     func traek(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.1); sov(0.8) }
     func aabn(_ id: String, _ navn: String) -> Bool {
-        XCUIDevice.shared.system.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!)
+        safari.terminate(); sov(1); safari.launch(); sov(2); safari.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!)
         let k = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", navn)).firstMatch
         guard k.waitForExistence(timeout: 90) else { P(false, "\(navn): kortet kom ikke"); billede("\(id)-0"); return false }
         sov(4); lukTips()
