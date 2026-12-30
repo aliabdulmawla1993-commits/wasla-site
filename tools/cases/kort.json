@@ -1,7 +1,8 @@
 {
- "forside": ["sikkertrafikant", "booking", "qr-menu", "bolig-3d", "oeriget"],
+ "forside": ["sikkertrafikant", "frisoer-number-1", "booking", "qr-menu", "bolig-3d"],
  "grupper": [
-  {"id": "kunder", "da": "Vores egne projekter", "en": "Our own projects", "ar": "مشاريعنا الخاصة", "kort": ["sikkertrafikant", "parkai", "flykrav", "nordic-glow"]},
+  {"id": "forretninger", "da": "Rigtige forretninger", "en": "Real businesses", "ar": "أنشطة تجارية حقيقية", "kort": ["sikkertrafikant", "frisoer-number-1"]},
+  {"id": "kunder", "da": "Vores egne projekter", "en": "Our own projects", "ar": "مشاريعنا الخاصة", "kort": ["parkai", "flykrav", "nordic-glow"]},
   {"id": "booking", "da": "Booking og menu", "en": "Booking and menus", "ar": "الحجز وقوائم الطعام", "kort": ["booking", "qr-menu"]},
   {"id": "butikker", "da": "Butikker", "en": "Shops", "ar": "المتاجر", "kort": ["butik-3d", "sneaker-3d", "stativ-3d", "legetoej-3d"]},
   {"id": "boliger", "da": "Boliger og byggeri", "en": "Homes and construction", "ar": "العقارات والبناء", "kort": ["bolig-3d", "maegler", "indret-3d", "byggeri-3d"]},
@@ -12,10 +13,18 @@
   "sikkertrafikant": {
    "billede": "/media/case/sikkertrafikant-900.webp",
    "srcset": "/media/case/sikkertrafikant-600.webp 600w, /media/case/sikkertrafikant-900.webp 900w",
-   "lille": "/media/case/sikkertrafikant-lille.webp",
+   "lille": "/media/case/sikkertrafikant-lille.webp", "udsnit": "50% 0%",
    "da": {"link": "https://sikkertrafikant.dk", "tag": "Egen køreskole", "titel": "SikkerTrafikant", "tekst": "Alis egen køreskole i Lyngby. 5,0 på Google med 107 anmeldelser."},
    "en": {"link": "https://sikkertrafikant.dk", "tag": "Our own school", "titel": "SikkerTrafikant", "tekst": "Ali’s own driving school in Lyngby. 5.0 on Google with 107 reviews."},
    "ar": {"link": "https://sikkertrafikant.dk", "tag": "مدرستنا", "titel": "SikkerTrafikant", "tekst": "مدرسة القيادة الخاصة بعلي في لينغبي. 5.0 على جوجل مع 107 تقييمات."}
+  },
+  "frisoer-number-1": {
+   "billede": "/media/case/number1-kort-600.webp",
+   "srcset": "/media/case/number1-kort-600.webp 600w, /media/case/number1-kort-1200.webp 1200w",
+   "lille": "/media/case/number1-lille.webp", "udsnit": "9% 50%",
+   "da": {"link": "/cases/frisoer-number-1/", "tag": "Rigtig salon", "titel": "Frisør Number 1", "tekst": "Kunden ser prisen, regner besøget ud og går videre til booking. Salonen ligger i Kokkedal."},
+   "en": {"link": "/en/cases/frisoer-number-1/", "tag": "Real salon", "titel": "Frisør Number 1", "tekst": "Customers can see the price, calculate the cost of their visit and continue to the salon’s booking system. A hair salon in Kokkedal."},
+   "ar": {"link": "/ar/cases/frisoer-number-1/", "tag": "صالون حقيقي", "titel": "Frisør Number 1", "tekst": "يرى الزبون السعر ويحسب زيارته وينتقل إلى الحجز. صالون حلاقة في كوكيدال."}
   },
   "bio": {
    "billede": "/media/px/7991126-800.webp",
