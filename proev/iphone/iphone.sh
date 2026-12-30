@@ -1,11 +1,14 @@
 #!/bin/bash
 # Prøver appen på en iPhone- og en iPad-simulator.  iphone.sh <App.app> <mappe til resultater>
+trin() { echo "TRIN $(date +%H:%M:%S) $*"; }
+# Simulatoren kan gå i stå. Så stopper trinnet, og resten bliver prøvet alligevel:  hoejst <sekunder> <kommando>
+hoejst() { perl -e 'alarm shift; exec @ARGV or exit 127' "$@"; }
 set -u; APP=$(cd "$1" && pwd) || exit 1; mkdir -p "$2"; UD=$(cd "$2" && pwd); ID=com.mitnour.app; HER=$(cd "$(dirname "$0")" && pwd); mkdir -p /tmp/skud "$UD"; : > /tmp/skud/log.txt; FEJL=0
 find_() { xcrun simctl list devices available -j | python3 -c "
 import json,sys,re
 D=json.load(sys.stdin)['devices'];V=sorted((tuple(int(t) for t in re.search(r'iOS-(.*)',r)[1].split('-')),d['name'],d['udid']) for r,l in D.items() if 'iOS-' in r for d in l if re.match(sys.argv[1],d['name']))
 print(V[-1][2]);print('TELEFON',V[-1][1],'iOS',V[-1][0],file=sys.stderr)" "$1"; }
-D=$(find_ 'iPhone \d+$'); xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; xcrun simctl location "$D" set 56.1629,10.2039
+trin iPhone starter; D=$(find_ 'iPhone \d+$'); xcrun simctl boot "$D"; hoejst 600 xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; xcrun simctl location "$D" set 56.1629,10.2039
 start() { xcrun simctl launch --terminate-running-process "$D" $ID -AppleLanguages "($1)" -AppleLocale "$1" -side "$2" >/dev/null; }
 # 1) det, iPhone gør anderledes
 xcrun simctl privacy "$D" grant location $ID; start da hjem; sleep 25; xcrun simctl io "$D" screenshot "$UD/i-1-forside.png"
@@ -22,7 +25,8 @@ for k in x:
 for l in ar en tr; do start $l hjem; sleep 7; xcrun simctl io "$D" screenshot "$UD/i-sprog-$l.png"; done; start ar film:2; sleep 14; xcrun simctl io "$D" screenshot "$UD/i-film-ar.png"
 xcrun simctl terminate "$D" $ID; xcrun simctl privacy "$D" reset all $ID
 # 2) rigtige tryk og låst telefon
-cd "$HER" && xcodebuild test -project Proeve.xcodeproj -scheme Proeve -destination "id=$D" -derivedDataPath /tmp/ddp -parallel-testing-enabled NO 2>&1 | tee /tmp/skud/xcuitest.txt | grep -E "PRØVE|error:|Test Case.*(passed|failed)|TEST (SUCC|FAIL)|BUILD FAILED"
+trin rigtige tryk og låst telefon; cd "$HER" && hoejst 2700 xcodebuild test -project Proeve.xcodeproj -scheme Proeve -destination "id=$D" -derivedDataPath /tmp/ddp -parallel-testing-enabled NO 2>&1 | tee /tmp/skud/xcuitest.txt | grep -E "PRØVE|error:|Test Case.*(passed|failed)|TEST (SUCC|FAIL)|BUILD FAILED"
+grep -qE 'TEST (SUCC|FAIL)' /tmp/skud/xcuitest.txt || echo 'PRØVE FEJL prøven med rigtige tryk blev ikke færdig'
 python3 - <<'P'
 import json
 L=[]
@@ -40,6 +44,6 @@ for x in L:
     if x['h'] in ('KODEFEJL','AFVIST'): print('PRØVE FEJL',x['h'],x.get('t'))
 P
 # 3) iPad
-I=$(find_ 'iPad (Pro|Air) 13' || find_ 'iPad'); D=$I; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; start da hjem; sleep 25; xcrun simctl io "$D" screenshot "$UD/i-ipad-forside.png"; start da film:2; sleep 14; xcrun simctl io "$D" screenshot "$UD/i-ipad-film.png"
+trin iPad; xcrun simctl shutdown "$D"; I=$(find_ 'iPad (Pro|Air) 13' || find_ 'iPad'); D=$I; xcrun simctl boot "$D"; hoejst 600 xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"; start da hjem; sleep 25; xcrun simctl io "$D" screenshot "$UD/i-ipad-forside.png"; start da film:2; sleep 14; xcrun simctl io "$D" screenshot "$UD/i-ipad-film.png"
 ls ~/Library/Logs/DiagnosticReports/App*.ips >/dev/null 2>&1 && { echo "PRØVE FEJL appen lukkede ned"; cp ~/Library/Logs/DiagnosticReports/App*.ips "$UD/"; }
-cp /tmp/skud/* "$UD/" 2>/dev/null; exit 0
+trin færdig; cp /tmp/skud/* "$UD/" 2>/dev/null; exit 0

@@ -57,7 +57,7 @@ jobs:
   iphone:
     needs: side
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -71,22 +71,35 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a ud/iphone-byg.txt | grep -E "error:|warning: .*App/App|BUILD" | tail -40
       - name: Prøv på iPhone og iPad
+        timeout-minutes: 85
         run: bash proev/iphone/iphone.sh dd/Build/Products/Debug-iphonesimulator/App.app "$PWD/ud" 2>&1 | tee ud/iphone-proeve.txt
-      - name: Byg den udgave, der skal udgives (uden underskrift)
-        if: always()
-        run: |
-          node byg.mjs side && ! test -e www/app/spion.js
-          set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ddr CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ud/iphone-udgave.txt | grep -E "error:|BUILD" | tail -20
-          du -sh ddr/Build/Products/Release-iphoneos/App.app | tee -a ud/iphone-udgave.txt; ls ddr/Build/Products/Release-iphoneos/App.app | head -60 | tee -a ud/iphone-udgave.txt
       - name: Bedømmelse
         if: always()
         run: "! grep -q 'PRØVE FEJL' ud/iphone-proeve.txt && grep -q 'PRØVE OK' ud/iphone-proeve.txt"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: iphone, path: ud, retention-days: 7 }
+  iphone-udgave: # den udgave, der skal udgives, uden underskrift
+    needs: side
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.side.outputs.gren }}", path: side }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && node byg.mjs side && ! test -e www/app/spion.js
+      - name: Byg
+        run: |
+          mkdir -p ud; set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ddr CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ud/iphone-udgave.txt | grep -E "error:|BUILD" | tail -20
+          A=ddr/Build/Products/Release-iphoneos/App.app; test -f $A/PrivacyInfo.xcprivacy; du -sh $A | tee -a ud/iphone-udgave.txt; ls $A | head -60 | tee -a ud/iphone-udgave.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: iphone-udgave, path: ud, retention-days: 7 }
   resultat:
-    needs: [android, iphone]
+    needs: [android, iphone, iphone-udgave]
     if: always()
     runs-on: ubuntu-latest
     steps:
