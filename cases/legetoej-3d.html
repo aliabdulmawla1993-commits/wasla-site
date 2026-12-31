@@ -256,7 +256,7 @@ import {figur} from '/cases/figur.js?v=1';
 const $=id=>document.getElementById(id);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
-const M='/media/legetoej/',V='4';
+const M='/media/legetoej/',V='5';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 
 /* ---------- renderer ---------- */
@@ -497,7 +497,8 @@ $('fk').onclick=()=>visFane('k');$('fo').onclick=()=>visFane('o');
 function openD(o,f='k'){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('open',o);if(o){visFane(f);$('close').focus();}}
 $('bagbtn').onclick=()=>openD(true,'k');$('infob').onclick=()=>openD(true,'i');$('close').onclick=$('scrim').onclick=()=>openD(false);
 $('pay').onclick=e=>{e.preventDefault();toast(bag.length?'Det her er en demo, så der bliver ikke trukket penge.':'Kurven er tom');};renderBag();
-/* har man fået et link til en ønskeseddel? */
+/* har man fået et link til en ønskeseddel eller en model? Åbnes det i den samme fane, hentes siden igen */
+addEventListener('hashchange',()=>{if(/(byg|oensker)=/.test(location.hash))location.reload();});
 let gaest=null,bygGaest=null,bygNavn='';{const h=new URLSearchParams(location.hash.slice(1)),bk=h.get('byg')||'';if(/^([\w-]{4}){1,400}$/.test(bk)){bygGaest=bk;bygNavn=(h.get('navn')||'').slice(0,40);}const l=(h.get('oensker')||'').split(',').filter(k=>/^[0-7]\.[0-5]$/.test(k));if(l.length){oensk=[...new Set(l)];gaest=(h.get('navn')||'').slice(0,40);$('onavn').value=gaest;}else try{const g=JSON.parse(localStorage.getItem('klodsen-oensker')||'null');if(g&&Array.isArray(g.l)){oensk=g.l.filter(k=>/^[0-7]\.[0-5]$/.test(k));$('onavn').value=g.n||'';}}catch(e){}}renderOen();
 $('credits').innerHTML=[['Toy Car','Guido Odendahl','CC0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Frida, dyrene, butikken og resten af legetøjet','Wasla','bygget til denne demo'],['Træ og nogle af overfladerne','Poly Haven','CC0']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
 

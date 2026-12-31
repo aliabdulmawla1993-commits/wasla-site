@@ -281,12 +281,12 @@ footer b{color:var(--amber);letter-spacing:.12em}
 
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
 <link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/bio-sal.js?v=2">
-<script src="/lib/tempo.js?v=ced14b"></script>
+<script src="/lib/tempo.js?v=v2"></script>
 <script type="module">
 import * as T from 'three';
 import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=2';
 const $=s=>document.querySelector(s),kl=(v,a,b)=>Math.min(b,Math.max(a,v)),kr=n=>n.toLocaleString('da-DK')+' kr.';
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='1';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='2';
 /* ---------- film: alle seks er lavet i vores egne 3D-verdener ---------- */
 const FILMS=[
  {id:'kaiju',t:'Kaiju Nat',sal:'Sal 1 · Storsal',m:'Monsterfilm · 1 t 52 min · Tilladt over 11',d:'Hun er 60 meter høj, gul og vil bare bade.',v:['Klodsen','legetoej-3d'],c:['#0b1a2a','#ffcf33'],f:'kj'},
@@ -319,7 +319,7 @@ let SAL=null,cam=null,klar=false;const FARVE={fri:new T.Color(0x86202c),prem:new
 const MAERKE=[];let hover=-1,wcM=[];
 function mal3d(){if(!SAL)return;const nede=st.mode=='pov';/* når man sidder ned, er ens egne sæder almindeligt læder */for(const s of seats){const p=SAL.NR.get(s.i);if(p){p.f.copy(s.sel&&!nede?FARVE.sel:s.taken?FARVE.opt:s.prem?FARVE.prem:FARVE.fri);p.gl=s.sel?(nede?0:.55):s.i===hover&&!s.taken?.8:0;p.la=s===siddeI?laen:0;}}
  wcM.forEach(([s,m])=>{m.material.color.set(s.sel?0x2fe0a0:s.taken?0x3a3a40:s.i===hover?0x8fb2ff:0x3d7bff);});
- const v=seats.filter(s=>s.sel);MAERKE.forEach((m,k)=>{const s=v[k];m.visible=!!s&&s!==siddeI;if(s)m.position.set(s.x,s.y+1.62,s.z+.2);});SAL.snavs();}
+ const v=seats.filter(s=>s.sel);MAERKE.forEach((m,k)=>{const s=v[k];m.visible=!!s&&!nede;if(s)m.position.set(s.x,s.y+1.62,s.z+.2);});SAL.snavs();}
 function publ(){if(SAL)SAL.publikum(seats.filter(s=>s.taken&&SAL.NR.has(s.i)).map(s=>SAL.NR.get(s.i)),st.mode=='pov'&&siddeI?siddeI.row:99);}
 let siddeI=null,laen=0,laenM=0,hej=0;/* hej: sidemanden kigger kort på dig, når du har sat dig */
 function paint(){mal3d();kort2();}
@@ -433,7 +433,7 @@ if(R)(async()=>{
  import('/cases/bio-ting.js?v=1').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
  function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;brudt();if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(stage);size();
- const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
+ const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage,vagt:1});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
  SAL.lys();paint();publ();/* åbningen: først ser man folk i salen forfra, så svinger kameraet rundt, mens lyset går ned og forhænget op */
  if(!still)Object.assign(st,AAB[0]);{const o=pose();cam.position.copy(o.p);look.copy(o.l);cam.fov=o.f;}
  function loop(now){requestAnimationFrame(loop);const busy=dragging||!!fl||aab&&now>aab||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300||Math.abs(laen-laenM)>.002||Math.abs(SAL.N2.aab-SAL.N2.aabM)>.002;if(!tp(now,busy))return;const dt=Math.min(.05,(now-last)/1000);last=now;SAL.U.uT.value=still?2:now/1000%600;
