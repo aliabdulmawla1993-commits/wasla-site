@@ -171,7 +171,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <div id="fB"><video id="fV" playsinline loop controls></video><div class="pay"><button type="button" id="fDel">Del filmen</button><button type="button" id="fGem">Gem</button><button type="button" id="fOm">Lav den igen</button></div></div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Slå JavaScript til for at se stadion i 3D.</p></noscript>
-<script src="/lib/tempo.js?v=ced14b"></script>
+<script src="/lib/tempo.js?v=v2"></script>
 <script type="module">
 import * as T from 'three';
 import {lavStadion,U} from '/cases/stadion-3d.js?v=2';
@@ -376,7 +376,7 @@ if(R)(async()=>{
  const venM=(()=>{if(!venS.length)return null;const c=document.createElement('canvas');c.width=320;c.height=112;const x=c.getContext('2d');x.fillStyle='#ff5a3c';x.fillRect(0,0,320,84);x.beginPath();x.moveTo(136,83);x.lineTo(184,83);x.lineTo(160,110);x.closePath();x.fill();x.fillStyle='#fff';x.font='800 58px "Barlow Condensed",Arial Narrow,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(venS.length>1?'Dine venner':'Din ven',160,45);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false,toneMapped:false})),a=seats[venS[0]],b=seats[venS[venS.length-1]];s.scale.set(.24,.084,1);s.position.set((a.x+b.x)/2,a.yb+1.46,(a.z+b.z)/2);s.renderOrder=21;s.visible=false;W.S.add(s);return s;})();
  let venFra=0;function venTrin(dt){if(!venM)return;venM.visible=kam==='plads'&&!fl;if(venT<0||fl||kam!=='plads')return;if(traek||still){venT=-1;return;}if(venT===0)venFra=st.ly;venT+=dt;const n=venM.position,d=Math.atan2(n.x-st.eye.x,n.z-st.eye.z),v=Math.atan2(Math.sin(d-venFra),Math.cos(d-venFra)),g=k=>k*k*(3-2*k),k=venT<.7?0:venT<2.1?g((venT-.7)/1.4):venT<4.1?1:venT<5.6?1-g((venT-4.1)/1.5):0;st.ly=venFra+v*.98*k;if(venT>=5.6)venT=-1;}
  function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}addEventListener('resize',()=>{size();if(kam==='over'&&smal())Object.assign(st,maalO());});size();
- const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,coarse?1.5:1.6),min:.75,set:size,el:cv});let last=performance.now(),inp=0,uv=[0,0],hN=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
+ const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,coarse?1.5:1.6),min:.75,set:size,el:cv,vagt:1});let last=performance.now(),inp=0,uv=[0,0],hN=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
  Object.assign(st,maalO());const o0=pose('over');if(still||linkS>=0&&innerWidth<1){}
  cam.position.copy(o0.p);look.copy(o0.l);cam.fov=o0.f;
  const introP=[new T.Vector3(230,58,262),new T.Vector3(150,96,210)],T0=5200;let intro=still?0:performance.now(),tt=0;
