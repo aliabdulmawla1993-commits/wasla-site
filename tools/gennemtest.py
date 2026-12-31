@@ -1,4 +1,4 @@
-"""Siden /gennemlaes/ i motorerne fra iPhone, Android og Firefox: læs, ret, gem, genindlæs og send.  python3 gennemtest.py <port>"""
+"""Siden /gennemlaes/ i motorerne fra iPhone, Android og Firefox: læs, ret, gem, genindlæs og send.  python3 gennemtest.py <port>""" 
 import sys,json
 from playwright.sync_api import sync_playwright
 U=f'http://localhost:{sys.argv[1]}/gennemlaes/';ok=0;ned=[]
