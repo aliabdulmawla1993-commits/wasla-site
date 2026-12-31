@@ -142,7 +142,7 @@ body.viewing .bub{display:none}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Wasla Butik – gå rundt i en 3D-tøjbutik", "description": "Gå rundt i butikken på nettet: ægte 3D-tøj og sko, kig tæt på, se pris og læg i kurven. En demo til tøj- og skobutikker fra Wasla.", "url": "https://wasla.dk/cases/butik-3d.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/cases/"}, {"@type": "ListItem", "position": 3, "name": "Wasla Butik", "item": "https://wasla.dk/cases/butik-3d.html"}]}]</script>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=4"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=5"></script><script src="/lib/skarp.js?v=1"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=4"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=6"></script><script src="/lib/skarp.js?v=1"></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Kælderen – gå rundt i en 3D-tøjbutik</h1>
@@ -248,7 +248,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 import {ting} from '/cases/butik-ting.js?v=1';
 import {figur} from '/cases/figur.js?v=1';
 
@@ -314,8 +314,8 @@ function box(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
 /* gulvet, man trykker på for at gå. Det, man ser, er rummet nedenfor */
 const floor=plane(W,D,new THREE.MeshStandardMaterial({color:0xa9a49c,roughness:.7}),[0,0,0],[-Math.PI/2,0,0]);
 /* rummet: vægge, gulv, tæpper og lamper. Lyset er regnet ud på forhånd (se tools/butik), så telefonen ikke skal */
-const RUM=[],INV=[];let rumRT=null,SONDE=null;const inventar=o=>o.traverse(m=>{if(m.isMesh)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(!INV.includes(x)){INV.push(x);x.envMapIntensity=.95;if(rumRT)x.envMap=rumRT.texture;}});});
-async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.relief=.9;BAGT.VALG.tomt=true;const U=BAGT.U;U.uSky.value.setRGB(.36,.55,1.0);U.uSun.value.setRGB(2.05,1.86,1.59);U.uLamp.value.setRGB(12.2,10.3,8.2);U.uVarer.value=0;U.uTaend.value=1;U.uMid.value=.5;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,D/2);U.uPP.value.set(0,1.5,.4);
+const RUM=[],INV=[];let rumRT=null,SONDE=null,PMG=null;const inventar=o=>o.traverse(m=>{if(m.isMesh)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(!INV.includes(x)){INV.push(x);x.envMapIntensity=.95;if(rumRT)x.envMap=rumRT.texture;}});});
+async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.faelles=true;BAGT.VALG.relief=.9;BAGT.VALG.tomt=true;const U=BAGT.U;U.uSky.value.setRGB(.36,.55,1.0);U.uSun.value.setRGB(2.05,1.86,1.59);U.uLamp.value.setRGB(12.2,10.3,8.2);U.uVarer.value=0;U.uTaend.value=1;U.uMid.value=.5;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,D/2);U.uPP.value.set(0,1.5,.4);
  const {g}=await BAGT.hent('../butik/rum'),egne={mursten:[.86,.9,.35],beton:[.30,.35,1]};
  g.traverse(o=>{if(!o.isMesh)return;const m=o.material,e=egne[o.name];if(e){m.map=tex('t/'+o.name+'.webp',[1,1],true);m.normalMap=tex('t/'+o.name+'-n.webp',[1,1]);m.normalScale.set(e[1],e[1]);m.roughness=e[0];m.envMapIntensity=e[2];}if(m.isMeshStandardMaterial)RUM.push(m);o.matrixAutoUpdate=false;});
  scene.add(g);floor.visible=false;
@@ -326,7 +326,7 @@ async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.relief=.9;BA
 /* skyggerne af varer og møbler falder på plads, når alt er hængt op. Ellers ville man se skygger af tøj, der ikke er kommet endnu */
 let alt=false;function skyggeTrin(dt){const v=BAGT.U.uVarer,m=.8;if(!alt||v.value>=m)return;v.value=still?m:Math.min(m,v.value+dt/1.6);}
 /* spejlinger i gulv og ruder: rummet fotograferes i seks retninger */
-function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=new THREE.PMREMGenerator(R);k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);pm.dispose();rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
+function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=PMG||(PMG=new THREE.PMREMGenerator(R));k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
 /* kan rummet ikke hentes, bygges et enkelt rum, så butikken stadig kan bruges */
 function enkeltRum(){const v=new THREE.MeshStandardMaterial({color:0xf2ede6,roughness:.9}),f=new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.6,roughness:.4});plane(W,D,new THREE.MeshStandardMaterial({color:0x26221e,roughness:.95}),[0,H,0],[Math.PI/2,0,0],false);plane(W,H,v,[0,H/2,BACK],[0,0,0]);plane(D,H,v,[LEFT,H/2,0],[0,Math.PI/2,0]);plane(D,H,v,[RIGHT,H/2,0],[0,-Math.PI/2,0]);box(W,.6,.1,v,0,H-.3,D/2);box(W,.35,.1,v,0,.175,D/2);plane(W-.2,H-.95,new THREE.MeshStandardMaterial({color:0x0a0d10,metalness:.2,roughness:.05}),[0,.35+(H-.95)/2,D/2-.01],[0,Math.PI,0],false);for(const x of[-6,-3,0,3,6])box(.08,H-.95,.12,f,x,.35+(H-.95)/2,D/2-.02);}
 function label(lines,w,h){const c=document.createElement('canvas');c.height=192;c.width=Math.round(192*w/h);const g=c.getContext('2d');
@@ -428,7 +428,7 @@ async function reveal(...ws){for(const w of ws)w.visible=false;
     w.visible=true;await raf();}
   shadowSoon();}
 let soT=0;/* shaderne til spejlbilledet gøres klar i baggrunden, så siden ikke hakker, når det tages */
-async function sondeVarm(ms=8000){if(!SONDE)return;const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{R.compile(scene,cam);}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
+async function sondeVarm(ms=8000){SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}));const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{R.compile(scene,cam);}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
 const sondeSnart=(ms=600)=>{clearTimeout(soT);soT=setTimeout(async()=>{if(viewing)return;await sondeVarm();if(!viewing)sonde();},ms);};
 async function build(){await Promise.all([envReady,rum().catch(e=>{console.warn('rummet',e);if(!RUM.length)enkeltRum();})]);}
 async function stock(){
@@ -443,7 +443,7 @@ async function stock(){
     shelf:async()=>{const g=await LI('steel_frame_shelves_01');const sh=[-1.7,.3].map((z,i)=>fit(i?g.scene.clone():g.scene,{h:1.75},'bottom',new THREE.Vector3(RIGHT-.32,0,z),-Math.PI/2));
       const ysA=sh.map((s,i)=>surfaces(s,RIGHT-.32,i?.3:-1.7));await reveal(...sh);
       ysA.forEach((ys,i)=>{const zc=i?.3:-1.7;[0,1,ys.length-1].forEach(lv=>{const y=ys[lv];if(y==null)return;const n=lv===ys.length-1?2:3;for(let k=0;k<n;k++){const z=zc-.36+k*.36;sbox(RIGHT-.32,y+.002,z,(k%2?.04:-.03));if(lv===0)sbox(RIGHT-.32,y+.132,z,.02);}});});shY.ok(ysA);},
-    table:async()=>{const g=await LI('wooden_table_02');const t=fit(g.scene,{h:.82},'bottom',new THREE.Vector3(1.9,0,.6),0);t.scale.set(1.45,1,1.25);t.updateMatrixWorld(true);const ty=surfaces(t,1.9,.6).pop()||.82;topT.ok(ty);await reveal(t);const tb=new THREE.Box3().setFromObject(t);TG.stak(tb.min.x+.24,ty+.002,.42,.06,[0x24514e,0x3f7370,0xc39a4e,0xd9cdb8,0xa9502f]);TG.stak(tb.max.x-.24,ty+.002,.72,-.08,[0x34345a,0x8a4434,0xddd3c2,0x66745a]);},
+    table:async()=>{const g=await LI('wooden_table_02');const t=fit(g.scene,{h:.82},'bottom',new THREE.Vector3(1.9,0,.6),0);t.scale.set(1.45,1,1.25);t.updateMatrixWorld(true);const ty=surfaces(t,1.9,.6).pop()||.82;topT.ok(ty);await reveal(t);const tb=new THREE.Box3().setFromObject(t);await reveal(TG.stak(tb.min.x+.24,ty+.002,.42,.06,[0x24514e,0x3f7370,0xc39a4e,0xd9cdb8,0xa9502f]),TG.stak(tb.max.x-.24,ty+.002,.72,-.08,[0x34345a,0x8a4434,0xddd3c2,0x66745a]));},
     cab:async()=>{const g=await LI('modern_wooden_cabinet');const c=fit(g.scene,{len:2.2},'bottom',new THREE.Vector3(RIGHT-.3,0,2.5),-Math.PI/2);topC.ok(surfaces(c,RIGHT-.3,2.5).pop()||.7);await reveal(c);},
     lamp:async()=>{const g=await LI('modern_ceiling_lamp_01');await reveal(...[[1.4,.6],[2.4,.6],[.1,2.4]].map(([x,z])=>fit(g.scene.clone(),{h:.95},'top',new THREE.Vector3(x,H,z),0)));},
     pl2:async()=>{const g=await LI('potted_plant_02');await reveal(fit(g.scene.clone(),{h:1.15},'bottom',new THREE.Vector3(-5.35,0,-3.35),0),fit(g.scene,{h:1.1},'bottom',new THREE.Vector3(5.35,0,3.55),2));},
@@ -574,19 +574,21 @@ function openCard(w){svingSkub(w);const p=w.userData.p;if(p.look)return openLook
   size=sizes.length===1?sizes[0]:null;
   const sz=$('csz');sz.innerHTML='';sizes.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-pressed',s===size);b.onclick=()=>{size=s;[...sz.children].forEach(c=>c.setAttribute('aria-pressed',c===b));};sz.appendChild(b);});
   $('cg').hidden=true;$('cguide').hidden=!/^(Jakke|Frakke|Hættetrøje|Skjorte)$/.test(p.k);$('cguide').setAttribute('aria-expanded',false);
-  const pas=passer(p);$('cpas').hidden=!pas.length;$('cprov').hidden=!RK.some(r=>r[2].includes(p));$('cpt').replaceChildren(...pas.map(q=>{const b=document.createElement('button'),i=document.createElement('img');b.type='button';b.setAttribute('aria-label',q.n);b.title=q.n+' · '+fmt(q.p);i.alt='';i.src=TG.lille(q);b.append(i);b.onclick=()=>{const w=VAEG(q);if(w)openCard(w);};return b;}));
+  const pas=passer(p);$('cpas').hidden=!pas.length;$('cprov').hidden=!RK.some(r=>r[2].includes(p));$('cpt').replaceChildren(...pas.map(q=>{const b=document.createElement('button'),i=document.createElement('img');b.type='button';b.setAttribute('aria-label',q.n);b.title=q.n+' · '+fmt(q.p);i.alt='';TG.paa(i,q);b.append(i);b.onclick=()=>{const w=VAEG(q);if(w)openCard(w);};return b;}));
   const sw=$('csw');sw.innerHTML='';sw.hidden=!(p.vars||p.farver);
   if(p.farver)p.farver.forEach(([n,h,vis],i)=>{const b=document.createElement('button'),k=document.createElement('i');b.type='button';k.style.background=vis;b.append(k,n);b.setAttribute('aria-pressed',i===(p.fi||0));b.onclick=()=>{p.fi=i;TG.farv(p,h);[...sw.children].forEach(c=>c.setAttribute('aria-pressed',c===b));vKeyL='';nyt=true;};sw.appendChild(b);});
   if(p.vars)p.vars.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=VN[v.toLowerCase()]||v;b.setAttribute('aria-pressed',i===p.vi);
     b.onclick=()=>{p.vi=i;[...sw.children].forEach(c=>c.setAttribute('aria-pressed',c===b));selVar(p.gltf,p.gltf.scene,i);};sw.appendChild(b);});
-  $('card').classList.add('on');document.body.classList.add('carding');
+  $('card').classList.add('on');document.body.classList.add('carding');klarTil3D(p);
   if(window.wTrack)wTrack('butik3d_vare',{vare:p.n});}
+/* mens kortet læses, gøres farverne og 3D-visningen klar, så der ikke er noget at vente på */
+function klarTil3D(p){if(p.k3||!p.obj)return;p.k3=1;setTimeout(async()=>{vScene.environment=scene.environment;TG.byg3(vFloor,vCam,vScene);TG.byg3(p.obj,vCam,vScene);await TG.faerdige();if(p.farver)await TG.farvKlar(p,[[cam,scene,null],[vCam,vScene,null],[cam,scene,SONDE]]);nyt=true;},350);}
 function closeCard(){for(const i of['card','look','kas'])$(i).classList.remove('on');document.body.classList.remove('carding');cur=null;if(kasT==='faerdig')nyKurv();}
 $('cardx').onclick=closeCard;
 function addCur(){if(!cur)return false;const p=cur.userData.p;if(!size){toast('Vælg en størrelse');return false;}
   iKurv(p,size);TG.flyv(viewing?null:VAEG(p));toast(p.n+' er lagt i kurven');if(window.wTrack)wTrack('butik3d_kurv',{vare:p.n});return true;}
 $('cadd').onclick=()=>{if(addCur())closeCard();};
-function iKurv(p,s){bag.push({f:p.f,n:p.n,s,v:vaerdi(p),p:p.p,b:p.obj&&p.f?TG.lille(p):''});renderBag();const k=$('bagbtn');k.classList.remove('hop');void k.offsetWidth;k.classList.add('hop');}
+function iKurv(p,s){const x={f:p.f,n:p.n,s,v:vaerdi(p),p:p.p,b:''};bag.push(x);renderBag();if(p.obj&&p.f)TG.billede(p).then(b=>{x.b=b;if(bag.includes(x))renderBag();});const k=$('bagbtn');k.classList.remove('hop');void k.offsetWidth;k.classList.add('hop');}
 /* størrelse ud fra højde og vægt */
 const str=(h,v)=>['XS','S','M','L','XL'][Math.max(0,Math.min(4,Math.round((v-50)/14*.72+(h-162)/13*.42)))];
 const guide=()=>{const h=+$('cghi').value,v=+$('cgvi').value,s=str(h,v);$('cgh').textContent=h+' cm';$('cgv').textContent=v+' kg';$('cgr').textContent='Vi foreslår str. '+s;const b=[...$('csz').children].find(c=>c.textContent===s);if(b)b.click();};
@@ -596,7 +598,7 @@ $('cghi').oninput=$('cgvi').oninput=guide;$('cguide').onclick=()=>{const o=$('cg
 const LK={o:af('73237e73f8'),s:af('8dccfbfa73'),t:af('c196937797'),h:null},RK=[['o','Overdel',P.filter(p=>p.at==='wall'||p.at==='rack')],['s','Sko',P.filter(p=>p.k==='Sko')],['t','Taske',[...P.filter(p=>p.k==='Taske'),null]],['h','Hovedtøj',[null,...P.filter(p=>p.k==='Hovedbeklædning')]]];
 let lkT=0;const klaedPaa=(ms=20)=>{clearTimeout(lkT);lkT=setTimeout(()=>{TG.klaed(TG.midte,LK);TG.klaed(TG.proeve,LK);shadowSoon();nyt=true;},ms);};
 function tegnLook(){$('lookr').replaceChildren(...RK.map(([k,navn,L])=>{const p=LK[k],r=document.createElement('div');r.className='lr';const pil=(t,d,l)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l+' '+navn.toLowerCase());b.onclick=()=>{const T=L.filter(q=>!q||q.obj);LK[k]=T[(T.indexOf(LK[k])+d+T.length)%T.length];klaedPaa(dukkeTur());tegnLook();const i=RK.findIndex(q=>q[0]===k);$('lookr').children[i].querySelectorAll('button')[d>0?1:0].focus({preventScroll:true});};return b;};
-  const i=document.createElement(p?'img':'em');if(p){i.alt='';i.src=TG.lille(p);}const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=p?p.n:'Uden '+navn.toLowerCase();s.textContent=p?[fmt(p.p),vaerdi(p)].filter(Boolean).join(' · '):navn;d.append(b,s);r.append(pil('‹',-1,'Forrige'),i,d,pil('›',1,'Næste'));return r;}));
+  const i=document.createElement(p?'img':'em');if(p){i.alt='';TG.paa(i,p);}const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=p?p.n:'Uden '+navn.toLowerCase();s.textContent=p?[fmt(p.p),vaerdi(p)].filter(Boolean).join(' · '):navn;d.append(b,s);r.append(pil('‹',-1,'Forrige'),i,d,pil('›',1,'Næste'));return r;}));
  const V=Object.values(LK).filter(Boolean);$('lookn').textContent=V.length+(V.length===1?' vare':' varer');$('lookp').textContent=fmt(V.reduce((a,p)=>a+p.p,0));}
 function openLook(){closeCard();tipOff();tegnLook();$('look').classList.add('on');document.body.classList.add('carding');const m=innerWidth<=640;gaaOgSe(m?3.42:3.4,m?-2.1:-2.3,m?-1.0:-1.26,m?-.50:-.17);if(!DU.vist){DU.vist=true;setTimeout(()=>{if($('look').classList.contains('on'))toast('Træk for at dreje dukken');},1100);}if(window.wTrack)wTrack('butik3d_look',{});}
 /* del dit look: dukken og en mærkeseddel med varer og priser (butik-look.js) */
@@ -729,11 +731,11 @@ async function loadStaff(){
   /* Jonas er vores egen: en skrædderdukke af lærred med hænder af træ (tools/figur) */
   const g=await load('jonas');
   staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;m.material.envMapIntensity=.9;if(m.material.map)m.material.map.anisotropy=8;}});
-  staffW=new THREE.Group();staffW.add(staff);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);block(STAFF.x,STAFF.z,.5,.5);
+  staffW=new THREE.Group();staffW.add(staff);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;staffW.visible=false;scene.add(staffW);block(STAFF.x,STAFF.z,.5,.5);
   // blød skygge under fødderne
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64);
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(STAFF.x,.012,STAFF.z);scene.add(sh);
-  R.compileAsync(staffW,cam,scene).catch(()=>{});FIG=figur(g,{still});
+  FIG=figur(g,{still});TG.byg3(staffW,cam,scene);await TG.faerdige();staffW.visible=true;
   drawMap();
 }
 const nod=()=>FIG&&FIG.goer('agree');
@@ -783,7 +785,7 @@ window.BUTIK={kunder:()=>KU,TG,LK,openLook,openKasse,iKurv,P,bag,klaedPaa,gaaTil
      toast(nm+' står på podiet midt i butikken');openD(false);
    },undefined,()=>{URL.revokeObjectURL(u);toast('Filen kunne ikke læses. Brug en .glb-fil.')});});
 }
-build().then(async()=>{drawMap();move(0);await waslaVarm(R,scene,cam,THREE);sonde();R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
+build().then(async()=>{drawMap();move(0);await sondeVarm();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.BUTIK_OK=true;stock();})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.BUTIK_ERR=String(e);});
 </script>
 <script src="/site.js?v=10" defer></script>

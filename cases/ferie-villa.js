@@ -2,7 +2,7 @@
    Lyset er regnet ud på forhånd (se tools/ferie) i fire lag: himmel, dagsol, lamper og aftensol. Derfor kan man skifte tid på dagen uden at telefonen skal regne på skygger.
    Kan den fine villa ikke hentes, bliver den enkle fra ferie-3d.js stående. */
 import * as T from 'three';
-import {_gz} from '/cases/bolig-3d-model.js?v=2';
+import {_gz} from '/cases/bolig-3d-model.js?v=3';
 const M='/media/ferie/v/',V='1',EGNE='/media/ferie/t/',FAELLES='/media/taarn/t/';
 export const UV={uSky:{value:new T.Color(1,1,1)},uSun:{value:new T.Color(1,1,1)},uSunB:{value:new T.Color(0,0,0)},uLamp:{value:new T.Color(1,1,1)},uTaend:{value:0},uT:{value:0},uRef:{value:1},uMid:{value:.35},uBox:{value:0},uB0:{value:new T.Vector3()},uB1:{value:new T.Vector3()},uPP:{value:new T.Vector3(0,1.5,-3.2)},uYaw:{value:new T.Vector2(1,0)},uKaus:{value:new T.Color(0,0,0)},uN:{value:null},uVind:{value:1},uInd:{value:1},uVand:{value:-99}};
 let R=null,aniso=4;const TX=new Map(),tl=new T.TextureLoader();

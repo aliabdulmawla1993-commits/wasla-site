@@ -281,11 +281,11 @@ footer b{color:var(--amber);letter-spacing:.12em}
 </div></div>
 
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
-<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/bio-sal.js?v=2">
-<script src="/lib/tempo.js?v=v3"></script>
+<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=3"><link rel="modulepreload" href="/cases/bio-sal.js?v=3">
+<script src="/lib/tempo.js?v=v4"></script>
 <script type="module">
 import * as T from 'three';
-import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=2';
+import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=3';
 const $=s=>document.querySelector(s),kl=(v,a,b)=>Math.min(b,Math.max(a,v)),kr=n=>n.toLocaleString('da-DK')+' kr.';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='2';
 /* ---------- film: alle seks er lavet i vores egne 3D-verdener ---------- */
@@ -437,7 +437,7 @@ if(R)(async()=>{
  seats.filter(s=>s.wc).forEach(s=>{const q=new T.Mesh(new T.PlaneGeometry(.86,.86).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:wt,transparent:true,color:0x3d7bff,opacity:.9,polygonOffset:true,polygonOffsetFactor:-2}));q.position.set(s.x,.006,s.z-.1);SAL.S.add(q);wcM.push([s,q]);});
  const mt=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#2fe0a0';x.beginPath();x.arc(48,40,34,0,7);x.fill();x.beginPath();x.moveTo(34,66);x.lineTo(48,92);x.lineTo(62,66);x.fill();x.strokeStyle='#05281b';x.lineWidth=8;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(33,41);x.lineTo(44,52);x.lineTo(64,29);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
  for(let i=0;i<8;i++){const s=new T.Sprite(new T.SpriteMaterial({map:mt,toneMapped:false,depthTest:false,transparent:true}));s.scale.set(.62,.62,1);s.center.set(.5,.05);s.visible=false;s.renderOrder=12;SAL.S.add(s);MAERKE.push(s);}
- import('/cases/bio-ting.js?v=1').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
+ import('/cases/bio-ting.js?v=2').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
  function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;brudt();if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(stage);size();
  const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage,vagt:()=>linkH(seats.filter(s=>s.sel))});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
@@ -449,7 +449,7 @@ if(R)(async()=>{
   if(Math.abs(laen-laenM)>.001){laen+=(laenM-laen)*(1-Math.exp(-dt*3.2));if(Math.abs(laen-laenM)<.003)laen=laenM;if(siddeI){const p=SAL.NR.get(siddeI.i);if(p){p.la=laen;SAL.snavs();}}}
   const P=pose();if(fl){const k=kl((now-fl.t0)/fl.d,0,1),e=ease(k);cam.position.lerpVectors(fl.p,P.p,e);cam.position.y+=Math.sin(Math.PI*e)*Math.min(1.1,Math.max(0,11.7-Math.max(fl.p.y,P.p.y)));look.lerpVectors(fl.l,P.l,e);cam.fov=fl.f+(P.f-fl.f)*e;if(k>=1)fl=null;}else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
   cam.updateProjectionMatrix();cam.lookAt(look);mt2-=dt;if(mt2<=0){mt2=.066;SAL.maalFilm(.45);}SAL.lys(dt);{const v=Math.abs(Math.atan2(Math.sin(st.ly-Math.PI),Math.cos(st.ly-Math.PI))),m=st.mode=='pov'&&!still&&(v>.7||now>hej&&now<hej+2600)?1:0;SAL.uKig.value+=(m-SAL.uKig.value)*(1-Math.exp(-dt*(m?2.6:2)));}SAL.fordel(cam);salTrin();R.render(SAL.S,cam);if(!klar){klar=true;window.BIO_OK=1;$('#load').classList.add('vk');bar.style.transform='scaleX(1)';}}
- $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;aab=performance.now()+1500;setTimeout(()=>{lysM();vis(film,true);},2800);}else{vis(film,true).then(()=>SAL.lys());}
+ await waslaKlar(R,SAL.S,cam);last=performance.now();$('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;aab=performance.now()+1500;setTimeout(()=>{lysM();vis(film,true);},2800);}else{vis(film,true).then(()=>SAL.lys());}
  fraLink();
  window.BIO={get SL(){return SL;},get paa(){return paaL;},R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
 })();

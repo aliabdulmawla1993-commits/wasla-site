@@ -1,6 +1,6 @@
 /* Popcorn, sodavand og nachos til armlænet. Modellerne er bygget i tools/bio/ting_s.py */
 import * as T from 'three';
-import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 export async function hentTing(SAL){
  const b=await(await fetch('/media/bio/ting.bin?v=1')).arrayBuffer(),u='DecompressionStream' in window?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):BAGT._gz(b);
  const hl=new DataView(u.buffer,u.byteOffset).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),o=u.byteOffset+4+hl;

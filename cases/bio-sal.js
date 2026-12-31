@@ -1,7 +1,7 @@
 /* Biografsalen i 3D. Lyset er regnet ud på forhånd i tre lag: salens lamper og lærredets to halvdele (se tools/bio).
    Mens filmen kører, måles billedets farver, og så skifter lyset på vægge, loft og sæder sammen med filmen. */
 import * as T from 'three';
-import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 const M='/media/bio/',V='1',U=BAGT.U;
 export const MAAL={W:13.8,ZF:-10.6,ZB:17.4,H:14,SW:24,SH:10,SY:6.8,SZ:-10.28,ROWS:13,PER:20,SP:1.08,AISLE:1.1};
 const{W,ZF,ZB,H,SW,SH,SY,SZ,ROWS,PER,SP,AISLE}=MAAL;

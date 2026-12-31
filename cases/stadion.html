@@ -96,7 +96,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Stadion: se banen fra din plads i 3D · Wasla case", "description": "Skriv jeres klub, og se tribunen vende kortene. Vælg en plads, og se banen derfra, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/stadion.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/cases/"}, {"@type": "ListItem", "position": 3, "name": "Wasla Stadion", "item": "https://wasla.dk/cases/stadion.html"}]}]</script>
 <script>window.WASLA_DEMO=1</script>
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
-<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/stadion-3d.js?v=2"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=2"><link rel="modulepreload" href="/cases/stadion-data.js?v=2">
+<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=3"><link rel="modulepreload" href="/cases/stadion-3d.js?v=2"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=3"><link rel="modulepreload" href="/cases/stadion-data.js?v=2">
 </head>
 <body>
 <h1 class="vh">Vælg plads på et stadion i 3D, og se banen derfra. Demo fra Wasla</h1>
@@ -172,11 +172,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <div id="fB"><video id="fV" playsinline loop controls></video><div class="pay"><button type="button" id="fDel">Del filmen</button><button type="button" id="fGem">Gem</button><button type="button" id="fOm">Lav den igen</button></div></div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Slå JavaScript til for at se stadion i 3D.</p></noscript>
-<script src="/lib/tempo.js?v=v3"></script>
+<script src="/lib/tempo.js?v=v4"></script>
 <script type="module">
 import * as T from 'three';
 import {lavStadion,U} from '/cases/stadion-3d.js?v=2';
-import {lavKamp} from '/cases/stadion-kamp.js?v=2';
+import {lavKamp} from '/cases/stadion-kamp.js?v=3';
 import {seats,secs,rowsOf,RINGS,CATS,GEBYR,DEL,LT,GANG,pt,kr,secFree,groupFor,bestIn,afstand} from '/cases/stadion-data.js?v=2';
 const $=s=>document.querySelector(s),kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),bl=(a,b,t)=>a+(b-a)*t,PI=Math.PI,TAU=PI*2,ens=v=>v.toLocaleString('da-DK');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,smal=()=>innerWidth<=860||innerHeight<=560;
@@ -406,7 +406,9 @@ if(R)(async()=>{
   maerke.visible=sel>=0&&kam==='over'&&!intro;if(maerke.visible){const a=seats[grp[0]],z=seats[grp[grp.length-1]];maerke.position.set((a.x+z.x)/2,a.yb,(a.z+z.z)/2);const s=kl(cam.position.distanceTo(maerke.position)/95,.35,2);maerke.scale.setScalar(s);maerke.userData.k.position.y=7+Math.sin(now*.004)*.35;maerke.userData.k.rotation.y=now*.0012;}
   if(hovE&&!traek&&!fl&&!intro&&kam==='over'&&hN%2===0)hoverV(find(hovE),hovE);else if(hov>=0&&(kam!=='over'||fl)){hoverV(-1);}
   R.render(W.S,cam);if(!klar){klar=true;window.STADION_OK=1;$('#load').classList.add('vk');cv.classList.add('on');if(linkS>=0)setTimeout(()=>{vaelg(linkS);if(venS.length){const a=seats[venS[0]].num,b=seats[venS[venS.length-1]].num;venT=0;TXT(venS.length>1?'Dine venner':'Din ven',`Sæde ${a===b?a:a+'–'+b}. Du har sæde ${seats[linkS].num}`,false,9000);}},still?0:T0+500);}}
- requestAnimationFrame(loop);
+ await waslaKlar(R,W.S,cam);intro=still?0:performance.now();last=performance.now();requestAnimationFrame(loop);
+ /* storskærmen ses først, når man sidder ned: dens udgave gøres klar imens */
+ setTimeout(()=>{G.klarSkaerm&&G.klarSkaerm().catch(()=>{});},still?200:2500);
  /* optagelsen: tre indstillinger på 8,6 sekunder. Kampen står stille imens */
  async function startKlip(){if(klip||!G.KLIP.n||!KMIME||fl&&!still)return;luk();if(side.classList.contains('on')&&smal())panel(false);klipKnap(false);if(vis!=='kamp')visning('kamp');
   const p=asp()<.85,c=document.createElement('canvas');c.width=p?720:1280;c.height=p?1280:720;c.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';document.body.append(c);const i=G.KLIP.info,stream=c.captureStream(30);let lyd=null;
