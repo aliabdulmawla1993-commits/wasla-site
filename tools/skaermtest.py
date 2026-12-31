@@ -75,7 +75,13 @@ with sync_playwright() as p:
             q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=ar#historie-nuh');q.wait_for_timeout(3500);P(navn+': link til en historie på arabisk',q.evaluate("document.querySelector('#mod').classList.contains('on')&&/نوح/.test(document.querySelector('#mbody h3').textContent)&&document.documentElement.dataset.side==='historier'"));q.close()
             q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=da#qibla',wait_until='commit');q.wait_for_selector('#qibla',state='visible',timeout=20000);P(navn+': siden Bøn vises, før resten er læst',q.evaluate("document.querySelector('[data-v=bon]').offsetHeight>50&&document.querySelector('[data-v=hjem]').offsetHeight===0"));q.wait_for_timeout(3000);y=q.evaluate("Math.round(document.querySelector('#qibla').getBoundingClientRect().top)");P(navn+': link til Qibla lander under topbjælken',60<=y<=300,y);q.close()
             # et delt link (historie/<id>/) åbner historien; på arabisk læses fra højre; spørgsmålet efter filmen kan læses, når telefonen ligger ned
-            q=c.new_page();q.goto(f'http://localhost:{PORT}/historie/yunus/tr/');q.wait_for_selector('.mod.on #mbody h3',timeout=20000);P(navn+': delt link åbner historien på tyrkisk',q.evaluate("document.documentElement.lang==='tr'&&/Yunus/.test(document.querySelector('#mbody h3').textContent)&&location.pathname==='/'"));q.close()
+            q=c.new_page();q.goto(f'http://localhost:{PORT}/historie/yunus/tr/');q.wait_for_selector('.mod.on #mbody h3, a.film',timeout=20000)
+            if q.query_selector('a.film'):
+                P(navn+': delt link viser historiens egen side på tyrkisk',q.evaluate("document.documentElement.lang==='tr'&&/Yunus/.test(document.querySelector('h1').textContent)&&document.querySelectorAll('.st p').length>4&&document.documentElement.scrollWidth<=innerWidth"));q.click('a.film')
+                try: q.wait_for_selector('#film.klar .fstart',timeout=25000);q.click('.fstart');q.wait_for_function('window.NF&&NF.k>=0&&!AUD.paused&&AUD.currentTime>.4',timeout=40000);P(navn+': og filmen fortæller derfra',q.evaluate("NOUR_LANG==='tr'"))
+                except Exception as e: P(navn+': og filmen fortæller derfra',False,repr(e)[:200])
+            else: P(navn+': delt link åbner historien på tyrkisk',q.evaluate("document.documentElement.lang==='tr'&&/Yunus/.test(document.querySelector('#mbody h3').textContent)&&location.pathname==='/'"))
+            q.close()
             # delemenuen siger nej: linket kopieres. Siger telefonen også nej til det, står linket markeret under knappen
             q=c.new_page();q.add_init_script("try{Object.defineProperty(Navigator.prototype,'share',{configurable:true,value:async()=>{throw new DOMException('x','NotAllowedError')}})}catch(e){}")
             FELT="(()=>{const i=document.querySelector('#mbody .dlk input');return{t:document.querySelector('#dls').textContent,felt:i?i.value:null,valgt:i?i.value.slice(i.selectionStart,i.selectionEnd):null}})()";NUH='https://mitnour.com/historie/nuh/'
@@ -140,3 +146,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # 31.12 kl. 14: fem tekster oversat (4019a2a)
 # 31.12 kl. 14.30: delt link på langsomt net (9c20500)
 # claude/nour-hurtig 04bcedf5: tilbage på delte links og browserens oversætter
+# historiernes egne sider (nour-v56) i alle tre motorer
