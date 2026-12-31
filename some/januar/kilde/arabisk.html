@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(sg.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:Kufi;src:url(kufi.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(isi.woff2);font-style:italic}
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1920px;background:rgb(24,51,198);color:#fefefe;position:relative;overflow:hidden}
+.s{position:absolute;inset:0;display:none}
+.a{position:absolute;right:110px;text-align:right;direction:rtl;font-family:SG,Kufi;font-weight:700;white-space:nowrap}
+.p{color:rgb(253,173,121)}
+.d{position:absolute;font-family:SG;font-weight:450;color:rgba(255,255,255,.78);white-space:nowrap}
+.chip{position:absolute;height:158px;border-radius:79px;background:#fdfefd;color:#101646;font:750 82px/158px SG,Kufi;padding:0 76px;letter-spacing:-.01em;white-space:nowrap}
+.chip.k{background:rgb(253,173,121);letter-spacing:0;line-height:146px}
+</style><body>
+<div class="s" id="s1"><div id="z1" style="position:absolute;inset:0">
+ <div class="a" style="top:600px;font-size:138px;line-height:192px">هل لديك محل<br>في <span class="p">الدنمارك</span>؟</div>
+ <div class="d" style="left:78px;top:1040px;font-size:50px;line-height:64px">Har du en butik i Danmark?</div>
+ <div id="b1" class="a" style="right:104px;top:1256px;height:176px;border-radius:45px;background:#fdfefd;color:#101646;font-size:60px;line-height:164px;padding:0 48px">هذا الفيديو لك 👇</div></div></div>
+<div class="s" id="s3"><div class="a" style="right:112px;top:352px;font-size:104px;line-height:142px">موقع بالأسعار<br>والحجز، حتى عندما<br>يكون محلك <span class="p">مغلقًا</span>.</div></div>
+<div class="s" id="s4"><div class="a" style="right:112px;top:352px;font-size:104px;line-height:142px" id="h4">ونحن نتحدّث <span class="p">لغتك</span>.</div>
+ <div class="d" style="left:81px;top:538px;font-size:42px;line-height:54px">Vi taler dit sprog.</div>
+ <div class="chip k" style="left:80px;top:680px">العربية</div><div class="chip" style="left:210px;top:872px">Dansk</div><div class="chip" style="left:80px;top:1064px">English</div></div>
+<div class="s" id="s5"><div class="a" style="right:112px;top:562px;font-size:150px;line-height:200px">تحدّث معنا<br><span class="p">بالعربية</span>.</div>
+ <div id="k5" class="a" style="top:1080px;height:189px;border-radius:95px;background:rgb(253,173,121);color:#101646;font-size:66px;line-height:176px;padding:0 60px">اتصل بعلي: <span dir="ltr" style="letter-spacing:-.01em">60 48 44 70</span></div>
+ <div id="u5" class="a" style="top:1310px;font-size:46px;line-height:74px;font-weight:450;color:rgba(255,255,255,.84)">موقع ابتداءً من <span dir="ltr">9.495 kr.</span> بدون الضريبة<br><span dir="ltr">wasla.dk</span></div></div>
+<img src="logo.png" style="position:absolute;left:60px;top:240px">
+<script>
+const $=q=>document.querySelector(q),E=(n,a,l)=>{let x=Math.max(0,Math.min(1,(n-a)/l));return 1-Math.pow(1-x,3)};
+function ind(e,n,a,l=9,h=44){const x=E(n,a,l);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*h}px)`}
+function vis(i){for(const s of document.querySelectorAll('.s'))s.style.display=s.id==i?'block':'none'}
+function tegn(n){
+ if(n<72){vis('s1');$('#z1').style.transform=`scale(${1+.022*n/71})`;$('#z1').style.transformOrigin='540px 900px';ind($('#b1'),n,14)}
+ else if(n>=168&&n<300)vis('s3');
+ else if(n>=300&&n<366){vis('s4');document.querySelectorAll('#s4 .chip').forEach((c,i)=>ind(c,n-300,7+7*i))}
+ else if(n>=366){vis('s5');ind($('#k5'),n-366,10);ind($('#u5'),n-366,24)}
+}
+const E4=true;
+document.fonts.load('700 50px Kufi','ع').then(()=>Promise.all([document.fonts.load('700 50px SG'),document.fonts.load('450 50px SG')])).then(()=>document.fonts.ready).then(()=>{window.klar=true});
+</script>

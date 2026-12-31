@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:SG;src:url(sg.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:Kufi;src:url(kufi.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(isi.woff2);font-style:italic}
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;background:rgb(24,51,198);color:#fefefe;position:relative;overflow:hidden}
+.h{position:absolute;left:80px;font-family:SG;font-weight:800;letter-spacing:-.047em;white-space:nowrap}i{font-family:IS;font-weight:400;letter-spacing:-.02em;color:rgb(253,173,121)}
+</style><body>
+<div class="h" id="a" style="top:386px;font-size:132px;line-height:136px">Hold telefonen<br>hen til <i>kortet</i>.</div>
+<div class="h" id="b" style="top:366px;font-size:112px;line-height:116px">Så åbner siden,<br>hvor du skriver<br><i style="font-size:120px">anmeldelsen</i>.</div>
+<script>const $=q=>document.querySelector(q),E=(n,a,l)=>{let x=Math.max(0,Math.min(1,(n-a)/l));return 1-Math.pow(1-x,3)};
+function ind(e,n,a,l=9,h=44){const x=E(n,a,l);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*h}px)`}
+function vis(i){for(const s of document.querySelectorAll(".s"))s.style.display=s.id==i?"block":"none"}
+Promise.all(["700 50px SG","italic 50px IS","700 50px Kufi","800 50px Inter","450 50px Inter"].map(f=>document.fonts.load(f,f.includes("Kufi")?"ع":"Aå"))).then(()=>document.fonts.ready).then(()=>{window.klar=true});
+function tegn(n){$('#a').style.opacity=Math.max(0,Math.min(1,(229-n)/5));ind($('#b'),n,229,8,34)}</script>
