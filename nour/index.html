@@ -10,7 +10,9 @@
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
 var V=w.NOUR_V='34',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
-if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr'})[n.slice(0,2)]||'da'}
+if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr',da:'da'})[n.slice(0,2)];
+/* er telefonen på et sprog, vi ikke har, eller på engelsk, vises siden på dansk i Danmark og på engelsk alle andre steder. Valget huskes, så sproget ikke skifter på ferien, og den, der har brugt siden før, beholder dansk */
+if(!L)try{var m=localStorage;L=m.getItem('nour_sted');if(!L)m.setItem('nour_sted',L=m.length||/^(nb|nn|no|fo|kl)\b/.test(n)||/bot|crawl|spider|facebookexternalhit/i.test(navigator.userAgent)||/^(Europe\/Copenhagen|Atlantic\/Faroe|America\/(Nuuk|Godthab|Danmarkshavn|Scoresbysund|Thule)|)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'da':'en')}catch(e){L='da'}}
 if(!G.some(function(x){return x[0]===L}))L='da';
 if(q)try{localStorage.setItem('nour_lang',q)}catch(e){}
 w.NOUR_LANG=L;w.NOUR_LOC=({da:'da-DK',en:'en-GB',ar:'ar',ur:'ur-PK',fa:'fa-IR',ku:'ku',tr:'tr-TR'})[L];w.NOUR_SPROG={};
