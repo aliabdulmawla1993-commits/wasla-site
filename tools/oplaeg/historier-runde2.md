@@ -16,7 +16,7 @@ Koden: https://github.com/aliabdulmawla1993-commits/wasla-site/compare/claude/no
 
 DEL 2: EN SIDE, HVOR EN IMAM KAN LÆSE MED
 Vi mangler stadig en imam eller islamlærer, og for urdu, persisk, kurdisk og tyrkisk mangler vi folk, der har sproget som modersmål. Derfor har vi bygget en lille side til dem: mitnour.com/gennemlaes. Den er ikke udgivet.
-- Den viser alle tekster på de syv sprog: 26 historier med spørgsmål og svar, 12 duaer, 6 hadith, "Forstå islam", ordbogen, 44 quizspørgsmål og de otte dhikr-spil. På dansk er de fire nye ramadantekster også med, mærket "ikke på siden endnu".
+- Den viser alle tekster på de syv sprog: 26 historier med spørgsmål og svar, 12 duaer, 6 hadith, "Forstå islam", ordbogen, 44 quizspørgsmål og de otte dhikr-spil. De fire nye ramadantekster er også med, mærket "ikke på siden endnu".
 - Man læser én tekst ad gangen. Man trykker "Det er rigtigt", eller man trykker på det afsnit, der er forkert, og skriver, hvad der skal stå. Telefonen husker, hvor langt man er.
 - Til sidst trykker man Send. Navn og arbejde er frivilligt, og man siger selv ja til, at navnet må stå på siden. Der står: "Vi får kun det, du skriver her, og hvilke tekster du har læst. Vi bruger det til at rette siden. Skriv til os, hvis det skal slettes."
 - Intet bliver rettet af sig selv. Vi slår hver rettelse op i kilderne, før den kommer på siden.

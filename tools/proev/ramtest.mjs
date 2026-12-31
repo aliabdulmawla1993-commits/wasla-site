@@ -38,10 +38,12 @@ T('30 forskellige historier',new Set(set).size===30,String(new Set(set).size));T
 
 // 5. datoer og gemte tal, der ikke passer
 await saet({s:dag(31),t:[1,2],g:[]});T('efter ramadan kan alt åbnes',await g.ev(`document.querySelectorAll('.rlb.ikke').length`)===0&&await g.ev(`!document.querySelector('#rami')`)===true);
-await saet({s:dag(-3),t:[],g:[]});T('før ramadan: kun den første kan prøves',await g.ev(`document.querySelectorAll('.rlb.kan').length`)===0&&await g.ev(`!!document.querySelector('#ramp')`)===true);
+await saet({s:dag(-3),t:[],g:[]});T('før ramadan: kun den første kan prøves',await g.ev(`document.querySelectorAll('.rlb.rkan').length`)===0&&await g.ev(`!!document.querySelector('#ramp')`)===true);
 await saet({s:dag(100),t:[1,2,3],g:[1]});T('sidste års kalender bliver til en ny',await g.ev(`!!document.querySelector('#ramd')`)===true&&await g.ev(`document.querySelectorAll('.rlb.til').length`)===0);
-await saet({s:dag(1),t:[],g:[]});T('første aften',await g.ev(`document.querySelectorAll('.rlb.kan').length`)===1);
+await saet({s:dag(1),t:[],g:[]});T('første aften',await g.ev(`document.querySelectorAll('.rlb.rkan').length`)===1);
 for(const x of ['{','null','[]','{"s":5}','{"s":"2027-02-30","t":"x"}','{"s":"2027-02-08"}']){await saet(x);T('gemt tal i stykker: '+x,await g.ev(`document.querySelectorAll('.rlb').length`)===30)}
+// duakortenes knapper må ikke overtage lanternernes: kortene tegnes forfra, hver gang man trykker "Kan den"
+await saet({s:dag(3),t:[],g:[]});await g.ev(`renderDuas()`);await g.klik('.rlb.rkan[data-n="2"]');await vent(1300);T('lanternen kan tændes, efter at duakortene er tegnet igen',await g.ev(`document.querySelector('#mod').classList.contains('on')&&/Aften 2/.test(document.querySelector('#mbody .tag').textContent)`)&&!g.er.length,g.er.join(' / ').slice(0,200));await g.ev(`closeMod()`);await vent(200);
 // ret dagen: de tændte bliver
 await saet({s:dag(6),t:[1,2,3],g:[2]});await g.klik('#ramr');await vent(300);await g.ev(`(()=>{const i=document.querySelector('#ramd');i.value='${dag(5)}';document.querySelector('#ramg').click()})()`);await vent(300);const e=await laes();T('dagen kan rettes, og de tændte bliver',e.s===dag(5)&&e.t.length===3&&e.g.length===1,JSON.stringify(e));
 await g.klik('#ramr');await vent(200);await g.ev(`location.hash='historier'`);await vent(500);await g.ev(`location.hash='ramadan'`);await vent(700);const f=await laes();T('fortryder man rettelsen, er alt der stadig',f&&f.s===dag(5)&&f.t.length===3&&await g.ev(`document.querySelectorAll('.rlb.til').length`)===3,JSON.stringify(f)+' tændte '+await g.ev(`document.querySelectorAll('.rlb.til').length`));
