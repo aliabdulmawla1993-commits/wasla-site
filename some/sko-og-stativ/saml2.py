@@ -30,7 +30,7 @@ HERO=[8,38,65,97,128,170]
 CR=[fr('ta',i) for i in HERO];BG=[c.getpixel((12,1300)) for c in CR]
 SK=[c.crop((40,500,1040,1160)) for c in CR];HS=[c.crop((0,185,1080,1185)).resize((842,780)) for c in CR]
 WH=(255,250,240);BL=(24,20,40)
-S={k:sticker('bagel',v,WH,BL,64) for k,v in {'g':'Ligner din webshop det her?','s1':'Stryg til siden','s2':'Hele siden skifter farve','b':'Lad kunden lave sin egen','c':'Og ned i kurven'}.items()}
+S={k:sticker('bagel',v,WH,BL,64) for k,v in {'g':'Ligner din webshop det her?','s1':'Stryg til siden','s2':'Hele siden skifter farve','b':'Lad kunden vælge sine egne farver','c':'Og ned i kurven'}.items()}
 GR=Image.new('RGB',(W,H),(250,250,250));d=ImageDraw.Draw(GR);d.rectangle([0,0,W,130],fill='white');d.line([0,130,W,130],fill=(225,225,225),width=3)
 d.text((50,65),'Webshop',font=F('sch700',40),fill=(150,150,150),anchor='lm');d.text((1030,65),'Kurv (0)',font=F('sch700',32),fill=(170,170,170),anchor='rm')
 for i in range(6):
@@ -61,7 +61,7 @@ def trin(n):
   for i,l in enumerate(['Demo fra Wasla. Mærke, butik og priser er opdigtede.','Man kan ikke købe noget.','3D-model af skoen: Shopify, CC BY 4.0, farver ændret.']): d.text((540,1520+i*42),l,font=F('sch700',30),fill=fg,anchor='mm')
   return im
 RO=(212,46,18);NV=(27,24,54)
-B={k:sticker('sch900',v,NV,(255,255,255),14,78) for k,v in {'a1':'Kan din webshop det her?','a2':'Skub til stativet','b':'Tag jakken ned','c':'Vend den om','d':'Kig tæt på','e':'Og ned i posen'}.items()}
+B={k:sticker('sch900',v,NV,(255,255,255),14,78) for k,v in {'a1':'Kan din webshop det her?','a2':'Skub til stativet','b':'Tryk på jakken','c':'Vend den om','d':'Kig tæt på','e':'Læg den i posen'}.items()}
 def boejle(n):
   for k,l,c in [('ba',128,None),('bb',64,'b'),('bc',48,'c'),('bd',48,'d'),('be',80,'e')]:
     if n<l:
