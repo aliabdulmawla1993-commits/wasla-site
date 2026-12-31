@@ -8,7 +8,7 @@ ud/udgaver.json           = navn og versionsnummer på hver oversættelse
 import json, os, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-VALG = {"en": "english_saheeh", "ur": "urdu_junagarhi", "fa": "persian_ih", "ku": "kurdish_bamoki", "tr": "turkish_rwwad"}
+VALG = {"ar": "arabic_moyassar", "en": "english_saheeh", "ur": "urdu_junagarhi", "fa": "persian_ih", "ku": "kurdish_bamoki", "tr": "turkish_rwwad"}
 
 
 def hent(sti):
