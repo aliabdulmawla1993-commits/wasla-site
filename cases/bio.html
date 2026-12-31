@@ -399,7 +399,7 @@ cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){if(e.p
  const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);idle=0;mrk.classList.remove('on');
  if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(pinch/d);pinch=d;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(mid)pan(m[0]-mid[0],m[1]-mid[1]);mid=m;return;}
  if(moved<4)return;fl=null;if(panBtn&&st.mode=='over'){pan(dx,dy);return;}
- if(st.mode=='over'){vy=-dx*.0052;vp=dy*.0042;st.yaw+=vy;st.pitch=kl(st.pitch+vp,-.05,1.25);}else{const k=(cam.fov/60);vy=dx*.0036*k;vp=dy*.0031*k;st.ly+=vy;st.lp=kl(st.lp+vp,-1.2,.9);}});
+ if(st.mode=='over'){vy=-dx*.0052;vp=dy*.0042;st.yaw+=vy;st.pitch=kl(st.pitch+vp,-.05,1.25);}else{const k=(cam.fov/60);vy=-dx*.0036*k;vp=-dy*.0031*k;st.ly+=vy;st.lp=kl(st.lp+vp,-1.2,.9);}});
 function up(e){const was=pts.size;pts.delete(e.pointerId);if(!pts.size){dragging=false;mid=null;}if(was>1||moved>8)return;vy=vp=0;const s=pick(e);if(!s||s===siddeI)return;tapSeat(s);}
 function tapSeat(s,fraKort){if(s.taken){toast('Pladsen er optaget');return;}if(!s.sel&&seats.filter(x=>x.sel).length>=8){toast('Højst 8 billetter pr. køb');return;}s.sel=!s.sel;paint();cart();if(s.sel){goSeat(s,fraKort);if(s.wc)toast('Kørestolsplads. Din ledsager sidder ved siden af');}else{toast(`${s.short} fjernet`);if(st.mode=='pov')goOver();}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)dragging=false;});cv.addEventListener('pointerleave',()=>{mrk.classList.remove('on');if(hover>=0){hover=-1;mal3d();}});

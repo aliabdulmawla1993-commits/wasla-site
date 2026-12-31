@@ -16,3 +16,10 @@ Først: `python3 tools/test/server.py &` viser siden på http://127.0.0.1:8126 (
 | `node billeder.mjs 1280 1` | finder billeder, der er for små til deres plads |
 
 Datoer: `DATO=2027-01-02T10:00 node kunde.mjs 390` prøver siden, som den ser ud en anden dag. Safari: se `tools/safari`.
+
+## Retninger i 3D (fast regel, må ikke vendes igen)
+
+- Går man rundt eller sidder på en plads: trækker man til højre, kigger man til højre. Trækker man op, kigger man op.
+- Ser man noget udefra (hus, tårn, sal, vare): tingen følger fingeren. Piletasterne gør det samme som et træk.
+- Hjul op og to fingre fra hinanden er altid tættere på eller frem. Hjul ned og to fingre sammen er længere væk eller tilbage.
+- Prøv det efter enhver ændring i en 3D-side: start en server i roden på port 8102, og kør `node tools/test/retning.mjs . 8102` og `node tools/test/retning-udefra.mjs . 8102`. Et navn til sidst, fx `butik,bio`, prøver kun de sider.

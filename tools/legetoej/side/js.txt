@@ -190,7 +190,13 @@ cv.addEventListener('pointermove',e=>{if(viewing){stFlyt(e);return;}if(down&&e.p
  if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item&&h.item.userData.klaver)$('tip').style.display='none';else if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
 cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item&&h.item.userData.klaver){closeCard();KLAV.tryk(h.p.x,h.p.z);}else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
 cv.addEventListener('pointercancel',()=>{down=null;st.ned=null;cv.classList.remove('drag');});
-cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
+function trinFrem(st){const[x,z]=collide(pos.x-Math.sin(yaw)*st,pos.y-Math.cos(yaw)*st);pos.set(x,z);target=null;ring.visible=false;document.body.classList.add('moved');}
+cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing){st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));return;}intro=null;rute.length=0;trinFrem(-Math.sign(e.deltaY)*.35);},{passive:false});
+/* to fingre: spred dem for at gå frem, saml dem for at gå tilbage */
+{const kn=new Map();let kd=0;const af=()=>{const[a,b]=[...kn.values()];return Math.hypot(a[0]-b[0],a[1]-b[1]);};
+ cv.addEventListener('pointerdown',e=>{if(viewing){kn.clear();return;}kn.set(e.pointerId,[e.clientX,e.clientY]);if(kn.size===2){kd=af();down=null;cv.classList.remove('drag');}});
+ cv.addEventListener('pointermove',e=>{if(!kn.has(e.pointerId))return;kn.set(e.pointerId,[e.clientX,e.clientY]);if(kn.size===2){const d=af();trinFrem((d-kd)*.012);kd=d;}});
+ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>kn.delete(e.pointerId));}
 @@RUTE@@
 
 /* ---------- varekort, kurv og ønskeseddel ---------- */
