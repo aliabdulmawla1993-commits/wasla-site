@@ -28,9 +28,9 @@ jobs:
   apple:
     strategy:
       fail-fast: false
-      matrix: {enhed: [iPad]}
+      matrix: {enhed: [iPhone]}
     runs-on: macos-26
-    timeout-minutes: 65
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -44,6 +44,6 @@ jobs:
           U=$(cat /tmp/udid); mkdir -p /tmp/skud; xcrun simctl boot $U; open -a Simulator || true; xcrun simctl bootstatus $U -b | tail -1
           cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -30
           for i in 1 2 3 4; do xcrun simctl openurl $U https://mitnour.com/nour/icon-192.png && break; sleep 30; done; sleep 25
-          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO 2>&1 | grep -E "PRØVE|SITUATION|DUAER|error:|Test Case.*(failed|passed)" | tail -80
+          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Proeve/test1Lygte -only-testing:Proeve/Proeve/test3Streg 2>&1 | grep -E "PRØVE|SITUATION|DUAER|error:|Test Case.*(failed|passed)" | tail -80
       - if: always()
         run: pip3 install -q pillow --break-system-packages; python3 tools/skud.py

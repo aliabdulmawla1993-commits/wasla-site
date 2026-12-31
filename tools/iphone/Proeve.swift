@@ -23,7 +23,7 @@ final class Proeve: XCTestCase {
     func midt(_ e: XCUIElement) -> XCUICoordinate { pkt(e.frame.midX, e.frame.midY) }
     func traek(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.1); sov(0.8) }
     func aabn(_ id: String, _ navn: String) -> Bool {
-        safari.terminate(); sov(1); safari.launch(); sov(2); safari.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!)
+        if UIDevice.current.userInterfaceIdiom == .pad { safari.terminate(); sov(1); safari.launch(); sov(2) }; XCUIDevice.shared.system.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!)
         let k = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", navn)).firstMatch
         guard k.waitForExistence(timeout: 90) else { P(false, "\(navn): kortet kom ikke"); billede("\(id)-0"); return false }
         sov(4); lukTips()
@@ -65,7 +65,7 @@ final class Proeve: XCTestCase {
         let sit = safari.webViews.buttons.allElementsBoundByIndex.filter { e in e.frame.midX < safari.frame.width * 0.4 && e.frame.width > 60 && e.frame.height > 60 && e.frame.minY > 0 }
         print("SITUATIONER", sit.map { $0.label }, alle.count)
         let hoer = knapper("Hør"); print("DUAER", hoer.count)
-        ude: for runde in 0..<2 { for s in sit { for (i, d) in hoer.enumerated() {
+        ude: for runde in 0..<1 { for s in sit { for (i, d) in hoer.enumerated() {
             if med("Næste").exists { break ude }
             if max(d.frame.maxY, s.frame.maxY) > safari.frame.height * 0.9 { pkt(safari.frame.width * 0.75, safari.frame.height * 0.7).press(forDuration: 0.05, thenDragTo: pkt(safari.frame.width * 0.75, safari.frame.height * 0.45)); sov(1) }
             if min(d.frame.minY - 60, s.frame.minY) < 60 { pkt(safari.frame.width * 0.75, safari.frame.height * 0.45).press(forDuration: 0.05, thenDragTo: pkt(safari.frame.width * 0.75, safari.frame.height * 0.7)); sov(1) }
