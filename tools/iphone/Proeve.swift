@@ -53,7 +53,9 @@ final class Proeve: XCTestCase {
     func punkt(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
         safari.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: x, dy: y))
     }
+    static var tips = 0
     func lukTips() {
+        Proeve.tips += 1; if Proeve.tips > 3 { return } // Safaris egne tip kommer kun de første gange
         for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"] {
             let b = safari.buttons[n].firstMatch
             if b.exists && b.identifier != "StopButton" && b.isHittable { b.tap(); sig("lukkede et tip: \(n)"); sov(1.5) }
@@ -80,7 +82,7 @@ final class Proeve: XCTestCase {
     }
     func fart(_ hvor: String) { sov(4.5); sig("BILLEDER I SEKUNDET, \(hvor): \(js("return window.__fps+' · bredde '+document.documentElement.scrollWidth+' af '+innerWidth")))") }
     func aabn(_ side: String, _ klar: String, _ sek: Double = 200) -> Bool {
-        sti = side.components(separatedBy: "?")[0]
+        sti = side.components(separatedBy: "?")[0].components(separatedBy: "#")[0]
         XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/\(side)")!)
         sov(5); lukTips()
         guard ventJs("åbner", klar, sek) else { billede("aabner-ikke"); return false }
@@ -118,6 +120,8 @@ final class Proeve: XCTestCase {
         billede("start"); ventJs("alle varer er hentet", "window.BUTIK_ALL", 200); fart("butikken")
         js("BUTIK.skip();return 1"); traek(0.75, 0.4, 0.35, 0.4); billede("traek")
         js("BUTIK.openLook();return 1"); sov(14); billede("look"); fart("prøverummet")
+        let r0 = js("return BUTIK.TG.proeve.rotation.y.toFixed(2)"); traek(0.3, 0.3, 0.75, 0.3); sov(1.5); sig("dukken drejer: \(r0) -> \(js("return BUTIK.TG.proeve.rotation.y.toFixed(2)"))"); billede("dukken-drejet")
+        tryk("#lookr .lr:first-child button:last-child", 3); billede("naeste-jakke")
         if tryk("#lookd", 5) { billede("maerkeseddel"); if tryk("#ldd", 2) { delemenu("look") }; tryk("#ldx", 2) }
         tryk("#looka", 3)
         js("BUTIK.openKasse();return 1"); sov(7); billede("kassen"); tryk("#kb", 9); billede("bon")
@@ -128,10 +132,14 @@ final class Proeve: XCTestCase {
         navn = "klodsen"
         guard aabn("cases/legetoej-3d.html", "window.TOY_OK") else { return }
         billede("start"); fart("butikken"); js("TOY.skip();return 1"); traek(0.75, 0.4, 0.35, 0.4)
-        js("TOY.aabnByg();return 1"); sov(7); billede("byggebord"); tryk("#bhus", 6); billede("hus"); fart("byggebordet"); tryk("#bkob", 4); billede("i-kurven")
+        js("TOY.aabnByg();return 1"); sov(7); billede("byggebord"); tryk("#bhus", 12); billede("hus"); fart("byggebordet")
+        if tryk("#bsend", 2) { delemenu("model") }
+        let kode = js("return TOY.kodB()"); sig("modellen fylder \(kode.count) tegn")
+        tryk("#bkob", 4); billede("i-kurven")
         js("TOY.stLuk();return 1"); sov(2)
         js("const q=TOY.items.find(o=>o.userData.p&&o.userData.p.model);TOY.openCard(q);return q.userData.p.n"); sov(4); billede("vare"); tryk("#c3d", 6); billede("vare-i-3d"); traek(0.7, 0.45, 0.35, 0.45)
         js("TOY.stLuk();return 1"); sov(2); tryk("#bagbtn", 3); billede("kurv"); tryk("#close", 2); paaTvaers("klodsen")
+        if kode.count > 8, aabn("cases/legetoej-3d.html#byg=\(kode)&navn=Sofie", "window.TOY_OK&&TOY.BY.l.length>70", 220) { sig("vennen ser: " + js("return document.getElementById('stt').textContent+', '+TOY.BY.l.length+' klodser'")); billede("vens-model") }
     }
     func testBiograf() {
         navn = "biograf"
@@ -140,6 +148,7 @@ final class Proeve: XCTestCase {
         billede("start"); sig(js(film)); fart("salen"); sig(js(film)); billede("salen"); sov(4); sig(js(film)); billede("salen2")
         if tryk("#best", 6) { sig(js(film)); billede("plads"); sov(4); sig(js(film)); billede("plads2") }
         fart("pladsen"); tryk("#laen", 4); sig(js(film)); tryk("#pop", 3); billede("popcorn"); traek(0.7, 0.35, 0.25, 0.35); sig(js(film)); billede("kig-til-siden")
+        tryk("#lyd", 3); sig("lyden: " + js("const v=[...BIO.VID.values()][0].v;return 'salen='+(BIO.SL?BIO.SL.A.state:'ingen')+' filmen er slået '+(v.muted?'fra':'til')+', kører='+!v.paused"))
         if tryk("#del", 2) { delemenu("udsigt") }
         tryk("#pay", 4); billede("koeb"); paaTvaers("biograf")
     }
@@ -156,6 +165,7 @@ final class Proeve: XCTestCase {
             sig("filmen: " + js("return ST.kFil?ST.kFil.type+' '+ST.kFil.size+' byte':'ingen'")); if tryk("#fDel", 2) { delemenu("film") }; tryk("#fX", 2)
         }
         paaTvaers("stadion")
+        if aabn("cases/stadion.html#sektion=115&raekke=8&saede=7&antal=2&ven=1", "window.STADION_OK&&ST.sel>=0&&ST.kam==='plads'", 220) { sov(4.5); billede("ven-til-siden"); sig("vennen: " + js("const n=i=>ST.seats[i].num;return 'sidder på '+ST.ven.map(n)+', jeg på '+ST.grp.map(n)")); sov(4); billede("ven-banen") }
     }
     func testTaarn() {
         navn = "taarn"
