@@ -798,6 +798,7 @@ function play(ids,parts,lang,cb={}){stopNu();if(!Array.isArray(ids))ids=parts.ma
    const spil=n=>{AUD.src=HUM[ids[k]];AUD.play().catch(e=>{if(e.name==='AbortError'&&!tok.stopped)return;if(e.name!=='NotSupportedError'||tok.stopped||n>2||!navigator.onLine)return slut();setTimeout(()=>{if(!tok.stopped)spil(n+1)},800*2**n)})};spil(0)};nx();
    /* kommer første del ikke i gang, fordi nettet eller telefonen ikke svarer, bruges sporet, så snart det er hentet */
    const vagt=()=>{if(tok.stopped||k||tok.S||AUD.currentTime>.05)return;if(S&&!AUD.paused)spor();else setTimeout(vagt,500)};if(ids.length>2)setTimeout(vagt,3e3);return tok}
+ if(!$('#film'))TAVS.af(); /* telefonens egen stemme skal ikke have det stille spor kørende */
  if(!HAS_TTS){cb.none&&cb.none();CUR=null;return tok}
  const v=bestVoice(lang.slice(0,2));
  if(!v){cb.none&&cb.none();CUR=null;return tok}
@@ -1278,7 +1279,7 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=15"></script>
+<script type="module" src="/nour/spil.js?v=16"></script>
 <script type="module">
 /* i de tre uger op til ramadan, i selve måneden og ved eid ligger ramadankalenderen øverst på forsiden */
 try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}),x=Object.fromEntries(f.formatToParts(new Date()).map(p=>[p.type,+p.value]));if(/^islamic/.test(f.resolvedOptions().calendar)&&(x.month===9||x.month===8&&x.day>8||x.month===10&&x.day<4))import('/nour/ramadan.js?v=1').then(m=>m.kort()).catch(()=>{})}catch(e){}
