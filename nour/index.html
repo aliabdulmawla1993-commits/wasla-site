@@ -328,7 +328,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 /* ---------- nour som app ---------- */
 .apk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:900px}.apk .card h3{font-size:22px;margin-bottom:8px}.apk p{margin:0;color:var(--mut)}.apk .btn{margin-top:16px}.apk ol{margin:0;padding-inline-start:22px;color:var(--mut)}.apk li{margin:7px 0}.apk .note{margin-top:12px}.apk #apGl{margin:0 0 14px;color:var(--tx);border-inline-start:3px solid var(--gold);padding-inline-start:12px}.apk #apGl[hidden]{display:none}.apk .btn[disabled]{opacity:.6}
 #app[data-st=klar] [data-a]:not([data-a~=klar]),#app[data-st=iphone] [data-a]:not([data-a~=iphone]),#app[data-st=andre] [data-a]:not([data-a~=andre]),#app[data-st=indbygget] [data-a]:not([data-a~=indbygget]),#app[data-st=inde] [data-a]:not([data-a~=inde]){display:none!important}
-.apb{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:16px}.apb[hidden]{display:none}.apb i{display:block;height:100%;width:0;background:var(--mint);border-radius:8px;transition:width .25s}.apk #apM{margin-top:12px;color:var(--mint);font-weight:700}.apk #apM.nej{color:var(--rose)}.apk #apM:empty{display:none}.idk{display:flex;flex-wrap:wrap;gap:10px}
+.apb{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:16px}.apb[hidden]{display:none}.apb i{display:block;height:100%;width:0;background:var(--mint);border-radius:8px;transition:width .25s}.apk #apM{margin-top:12px;color:var(--mint);font-weight:700}.apk #apM.nej{color:var(--rose)}.apk #apM:empty{display:none}.idk{display:flex;flex-wrap:wrap;gap:10px}.dlk{flex:1 1 100%;display:block;margin-top:8px;font-weight:700;text-align:start}.dlk input{display:block;width:100%;margin-top:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;color:var(--tx);font:inherit;font-size:16px;padding:12px 14px}
 .sp-ar .bgo{display:none}.pl .chip button{direction:ltr}
 .lgt{font-size:26px;margin:0 0 14px}#dhikr{scroll-margin-top:92px}@media(min-width:900px){.spg.dhg{grid-template-columns:repeat(4,1fr)}}@media(min-width:700px){#legA{grid-template-columns:repeat(4,1fr)}}.lgi{color:var(--mut);margin:-6px 0 14px;max-width:640px}.spk.dhkort{background-size:cover;background-position:center;justify-content:flex-end;min-height:210px;text-shadow:0 2px 8px #050822}.spk.dhkort .ar{font-size:19px;line-height:1.7;color:#ffe3a0;width:100%;text-align:start}.spk[aria-busy]{opacity:.6}.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
 .spk{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;background:linear-gradient(150deg,#223076,#18224f);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--tx);transition:transform .2s,border-color .2s}.spk:hover,.spk:focus-visible{transform:translateY(-3px);border-color:var(--gold)}
@@ -367,7 +367,7 @@ nav.top a[aria-current]{background:rgba(255,207,107,.16);color:var(--gold)}.mnav
 @media(prefers-reduced-motion:reduce){.bob button,.hvb .ny,.ryst{animation:none}}
 </style>
 <script>/* kun spillene bruger liv.css, så de andre sider venter ikke på den */
-document.write('<link rel="stylesheet" href="/nour/liv.css?v=8"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
+document.write('<link rel="stylesheet" href="/nour/liv.css?v=9"'+(document.documentElement.dataset.side==='quiz'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
 <link rel="canonical" href="https://mitnour.com/">
 <meta property="og:title" content="Mit Nour – godnathistorier, duaer, hadith og arabisk for børn på dansk">
 <meta property="og:description" content="Nour er en rolig, gratis side for muslimske børn og familier i Danmark: godnathistorier, duaer, hadith med kilde, bønnetider, Qibla, arabisk fra 0 og quiz.">
@@ -576,7 +576,11 @@ function toast2(el,m,ms=2600){const t=document.createElement('div');t.className=
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* del siden eller én historie. Et link til en historie (#historie-nuh) åbner den, når nogen trykker på det */
-async function del(b,title,sti){const url='https://mitnour.com/'+sti;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url)}catch(e){return}if(b.dataset.t)return;b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}
+async function del(b,title,sti){const url='https://mitnour.com/'+sti;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(/^(Abort|InvalidState)Error$/.test(e.name))return/* man lukkede selv delemenuen, eller den er allerede åben */}
+ if(await kopier(b,url)&&!b.dataset.t){b.dataset.t=b.textContent;b.textContent='✅ Linket er kopieret';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},2600)}}
+/* inde i andre apps siger browseren tit nej til at dele og kopiere: så prøves den gamle måde, og ellers bliver linket stående under knappen, så man selv kan kopiere det */
+async function kopier(b,url){try{await navigator.clipboard.writeText(url);return true}catch(e){}
+ let l=b.parentNode.querySelector('.dlk'),ok=false;if(!l){l=document.createElement('label');l.className='dlk';l.innerHTML='Kopiér linket<input readonly dir="ltr">';b.after(l)}const i=l.lastChild;i.value=url;i.focus();i.setSelectionRange(0,url.length);try{ok=document.execCommand('copy')}catch(e){}if(ok){l.remove();b.focus({preventScroll:true})}return ok}
 
 /* ---------- sky ---------- */
 (()=>{const c=$('#sky'),x=c.getContext('2d');let st=[],vt=0;function rs(){vt=0;const w=Math.round(c.offsetWidth*devicePixelRatio),h=Math.round(c.offsetHeight*devicePixelRatio);if(!w||!h||(w===c.width&&h===c.height))return;c.width=w;c.height=h;st=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,p:Math.random()*6}));if(rm)igen()}const maal=()=>{vt=vt||requestAnimationFrame(rs)};maal();addEventListener('resize',maal);
@@ -892,7 +896,7 @@ let sFilter='alle';
 /* ---------- Nour Biograf: film.js hentes først, når den skal bruges ---------- */
 const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 /* forsiden viser aldrig mennesker, når titlen nævner en profet, så ingen figur kan forveksles med ham (f: filmens scene uden mennesker) */
-const COVER={adam:2,nuh:3,hud:'f',salih:'f','ibrahim-stjerner':1,'ibrahim-ild':'f',lut:2,ismail:1,'ishaq-yaqub':1,ayyub:3,shuayb:1,'musa-kurv':2,'musa-farao':'f','musa-hav':'f',dawud:2,sulayman:1,ilyas:1,yunus:2,zakariya:3,isa:1,muhammad:4,hulen:2,luqman:3};
+const COVER={adam:2,nuh:3,hud:'f',salih:'f','ibrahim-stjerner':1,'ibrahim-ild':'f',lut:2,ismail:1,'ishaq-yaqub':1,ayyub:3,shuayb:1,'musa-kurv':2,'musa-farao':'f','musa-hav':'f',dawud:2,sulayman:1,ilyas:'f',yunus:2,zakariya:3,isa:1,muhammad:4,hulen:2,luqman:3};
 const forside=s=>`/nour/ill/${s.id}-${COVER[s.id]??0}.webp?v=7`;
 const STILLE='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 let FM=null;const filmMod=()=>FM||(FM=import('/nour/film.js?v=23').catch(e=>{FM=null;throw e}));
@@ -913,6 +917,7 @@ function renderStories(){const list=STORIES.map((s,i)=>({s,i})).filter(o=>sFilte
 let dimT;
 const billede=u=>[{src:u,sizes:'720x480',type:'image/webp'},{src:'/nour/icon-512.png',sizes:'512x512',type:'image/png'}];
 /* tilbage og frem: på arabisk, urdu og persisk læses fra højre */
+/* tilbage og frem. Titlerne i STORIES er allerede oversat, så sprog.js rører ikke pilene her */
 const PIL=NOUR_RTL[NOUR_LANG]?['→','←']:['←','→'];
 function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">${s.pr.length?'Profethistorie':'Godnathistorie'}</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="sef">🎬 Se som film</button><button class="btn b2" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button><button class="btn b2" id="dls">📤 Del historien</button></div><div class="tale" data-tale></div><div class="note" id="vinfo" style="margin:0 0 10px"></div><div class="st">${fuld(s).map(o=>`${o.x?'':`<img src="/nour/ill/${s.id}-${o.k}.webp?v=7" alt="" loading="lazy" width="720" height="480">`}<p>${o.t}</p>`).join('')}</div><div class="snak" id="snak"></div><div class="vs" id="svs"><div class="note">Henter verset …</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span>${LAERDE[s.id]?`<details class="qf"><summary>📚 Hvad siger de lærde?</summary><div class="qfb">${LAERDE[s.id].map(x=>`<p style="margin:0 0 10px">${x}</p>`).join('')}</div></details>`:''}<div style="display:flex;gap:8px;margin-top:16px">${i>0?`<button class="btn b2" id="prv">${PIL[0]} ${STORIES[i-1].t}</button>`:''}${i<STORIES.length-1?`<button class="btn b2" id="nxt">${STORIES[i+1].t} ${PIL[1]}</button>`:''}</div>`;
  $('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;
@@ -1183,7 +1188,7 @@ function hentet(){const o=location.origin;return[...new Set(performance.getEntri
  $('#apBtn').onclick=()=>{if(!inst)return;const i=inst;inst=null;i.prompt();i.userChoice.then(st,st)};
  /* Apples egne fejl: fra hjemmeskærmen kan siden først holde skærmen tændt fra iOS 18.4, og i 26.0 og 26.1 kan lyden mangle (rettet i 26.2). I de versioner beder vi om at opdatere først */
  const iv=/Version\/(\d+)\.(\d+)/.exec(navigator.userAgent)||/ OS (\d+)_(\d+)/.exec(navigator.userAgent),nr=iv?iv[1]*100+ +iv[2]:0;$('#apGl').hidden=!(IOS&&nr&&(nr<1804||nr===2600||nr===2601));
- $('#apLink').onclick=async()=>{try{await navigator.clipboard.writeText('https://mitnour.com/#app');toast2($('#apLink'),'Linket er kopieret')}catch(e){}};
+ $('#apLink').onclick=async()=>{const b=$('#apLink');if(await kopier(b,'https://mitnour.com/#app'))toast2(b,'Linket er kopieret')};
  const sig=(t,nej)=>{m.textContent=t;m.classList.toggle('nej',!!nej)},vis=q=>{B.hidden=false;B.firstElementChild.style.width=Math.round(q*100)+'%';B.setAttribute('aria-valuenow',Math.round(q*100))};
  if(LS.get('nour_gemt',null))sig('Historierne er gemt og virker nu uden internet.');
  if(!('serviceWorker'in navigator&&'caches'in window))$('#apNet').remove();
@@ -1243,6 +1248,6 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=12"></script>
+<script type="module" src="/nour/spil.js?v=13"></script>
 </body>
 </html>

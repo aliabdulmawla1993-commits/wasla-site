@@ -73,7 +73,7 @@ function hoer(el,g){const R=mix(ORD).slice(0,8);let i=0,s=0;(function ny(){if(i>
  el.innerHTML=bar(i,R.length,s)+`<div class="lgm hhr"><button class="stor hh" aria-label="Hør igen">🔊</button><p class="lgq">Flyt lygten rundt i mørket, og tryk på det, du hørte.</p></div><div class="nat n${op.length}"><i class="nmn" aria-hidden="true"></i>${op.map((x,k)=>`<button data-v0="${x.id}" aria-label="${x.da}" style="--dx:${(k*37%5-2)*7}%;--dy:${(k*53%5-2)*6}%">${x.em}</button>`).join('')}<i class="lygte" aria-hidden="true" data-nt><b>🔦</b></i></div><div class="sv" aria-live="polite"></div>`;
  el.querySelector('.hh').onclick=()=>sigOrd(o);sigOrd(o);
  const n=el.querySelector('.nat'),l=n.querySelector('.lygte');let X=0,Y=0,nk=null,roert=false;
- const til=(x,y)=>{const b=n.getBoundingClientRect();X=Math.max(0,Math.min(b.width,x-b.x));Y=Math.max(0,Math.min(b.height,y-b.y));l.style.transform=`translate(${X}px,${Y}px)`},midt=b=>{const r=b.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},
+ const til=(x,y)=>{const b=n.getBoundingClientRect();X=Math.max(0,Math.min(b.width,x-b.x));Y=Math.max(0,Math.min(b.height,y-b.y));l.style.transform=`translate(${X}px,${Y}px)`;n.style.setProperty('--lx',X+'px');n.style.setProperty('--ly',Y+'px')},midt=b=>{const r=b.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},
  lyst=b=>{const c=n.getBoundingClientRect(),m=midt(b);return Math.hypot(m[0]-c.x-X,m[1]-c.y-Y)<l.offsetWidth*.42};
  const foerst=n.querySelector('button');til(...midt(foerst));l.classList.add('blid');if(!i)[1,2,0].forEach((k,j)=>vent(1300*(j+1),()=>{if(!roert)til(...midt(n.querySelectorAll('button')[k]))}));
  const roer=()=>{if(!roert){roert=true;l.classList.remove('blid')}};
