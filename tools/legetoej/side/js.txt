@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=2';
-import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';
+import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';import {klaver,SANGE} from '/cases/legetoej-klaver.js?v=1';
 import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
 import {figur} from '/cases/figur.js?v=1';
 
@@ -87,11 +87,23 @@ const P={
  horse:{n:'Trækhest i træ',k:'Baby og småbørn',p:149,a:'1+',d:'Malet træhest på fire hjul. Den nikker, når barnet trækker den i snoren.'},
  mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro i malet træ med papegøje, flamingo og stork. Fuglene basker stille med vingerne, mens de svæver rundt over sengen.'},
  balls:{n:'Hoppebold',k:'Udeleg og sport',p:29,a:'3+',d:'Blød hoppebold. Findes i seks farver i boldbassinet. Tryk på boldene, så hopper de.'},
- bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'}};
+ bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'},
+ klaver:{n:'Regnbueklaver til gulvet',k:'Kreativ',p:599,a:'3+',sang:1,d:'Gå hen over tangenterne, så lyser de og spiller. Vælg Lær en sang, så lyser den næste tone.'}};
 const stock=p=>{const n=3+[...p.n].reduce((a,c)=>a+c.charCodeAt(0),0)%16;return n<6?'Kun '+n+' tilbage i butikken':'På lager i butikken · '+n+' stk.';};
 
 /* små lyde, når man trykker */
 let AC=null;const lyd=(f,d=.12,v=.14,art='sine',f2=f,efter=0)=>{try{AC=AC||new(window.AudioContext||webkitAudioContext)();const t=AC.currentTime+efter,o=AC.createOscillator(),g=AC.createGain();o.type=art;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}};
+/* gulvklaveret (cases/legetoej-klaver.js): gå hen over det, tryk på det, eller følg lyset */
+let KLAV=null,klavVaagen=false,sangNr=0,koe=0;const klang=(f,v)=>{if(AC&&AC.state!=='running'){try{AC.resume();}catch(e){}if(koe++)return;}else koe=0;lyd(f,1.25,v,'triangle',f);lyd(f*2,.5,v*.34,'sine',f*2);lyd(f*4.01,.12,v*.18,'sine',f*4.01);};
+addEventListener('pointerup',()=>{if(!KLAV||!KLAV.naer(pos))return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();if(AC.state!=='running')AC.resume();}catch(e){}});
+addEventListener('keydown',e=>{if(!KLAV||viewing||!/^Digit[1-8]$/.test(e.code)||e.target.closest&&e.target.closest('input')||!KLAV.naer(pos))return;KLAV.nr(+e.code[5]-1);});
+function bygKlaver(){KLAV=klaver({THREE,scene,x:1.35,z:4.35,tone:klang,still});const w={userData:{p:P.klaver,klaver:1}};KLAV.flader.forEach(m=>{pick.push(m);ROOT.set(m,w);});
+ /* skiltet står bag tangenterne, så det ikke dækker dem */
+ const s=tag('Regnbueklaver','599 kr.',.78,.262,3.722),f=new THREE.Mesh(new THREE.BoxGeometry(.66,.27,.02),mat(0x2a3047,.6)),b=new THREE.Mesh(new THREE.BoxGeometry(.30,.13,.05),mat(0x2a3047,.6));s.scale.setScalar(1.32);f.position.set(.78,.262,3.708);b.position.set(.78,.066,3.700);scene.add(f,b);felt(P.klaver,.78,.06,3.70,.70,.36,.10,()=>{if(!KLAV.sang)KLAV.loeb();});}
+const foranKlaver=()=>goTo(1.35,innerWidth<innerHeight?8.05:6.9,new THREE.Vector3(1.35,.05,4.35));
+function laerSang(){const s=SANGE[sangNr++%SANGE.length];closeCard();foranKlaver();$('sang').hidden=false;$('sangn').textContent=s.n;$('sangu').style.width='0';toast('Tryk på den tangent, der lyser');
+ KLAV.laer(s,(k,n)=>{$('sangu').style.width=k/n*100+'%';},()=>{setTimeout(()=>{$('sang').hidden=true;},900);toast('Flot spillet!');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>klang(f,.10),260+i*110));KU&&KU.alle.forEach(a=>{if(a.d<9)a.o.vink();});if(FIG)nod();});}
+$('csang').onclick=laerSang;$('sangx').onclick=()=>{KLAV&&KLAV.stop();$('sang').hidden=true;};
 const toej={tog(){lyd(620,.42,.10,'triangle',600);lyd(780,.42,.10,'triangle',760);train.fart=3.4;},rap(){lyd(420,.13,.16,'sawtooth',240);lyd(430,.15,.16,'sawtooth',230,.18);AEND.hop=1;},bolde(x,z){hop(x,z);for(let i=0;i<7;i++)lyd(260+Math.random()*340,.09,.10,'sine',150,i*.045);},race(){RACE.fart=3.1;lyd(110,.9,.10,'sawtooth',330);},robot(){lyd(660,.07,.10,'square',660);lyd(880,.07,.10,'square',880,.09);lyd(1180,.12,.10,'square',1180,.18);}};
 
 /* nyheder på podierne og det, der bevæger sig */
@@ -115,6 +127,7 @@ async function features(){
  {const x=1.8,z=-1.5,y=3.1,hang=new THREE.Group();hang.position.set(x,y,z);scene.add(hang);const sn=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,H-y,6),mat(0xffffff,.5));sn.position.y=(H-y)/2;hang.add(sn);const ring2=new THREE.Mesh(new THREE.TorusGeometry(.9,.015,6,48),mat(0xfff4e0,.5));ring2.rotation.x=Math.PI/2;hang.add(ring2);
   [[parrot,0],[flam,2.1],[stork,4.2]].forEach(([g,a])=>{const w=new THREE.Group();const o=g.scene;o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());o.scale.multiplyScalar(.45/Math.max(s.x,s.z));w.add(o);w.position.set(Math.cos(a)*.9,-.35,Math.sin(a)*.9);w.rotation.y=-a;hang.add(w);const mx=new THREE.AnimationMixer(o);const ac=mx.clipAction(g.animations[0]);ac.timeScale=.5;ac.play();mixers.push(mx);});
   spin.push({uro:hang});reg(hang,P.mobile,new THREE.Vector3(x,2.6,z));}
+ bygKlaver();
  /* toget under loftet */
  ['lok','vogn','vogn2','vogn3'].forEach((n,i)=>{const c=new THREE.Group(),m=tp.lav(n);m.scale.setScalar(2.55);c.add(m);train.g.add(c);train.cars.push(c);});scene.add(train.g);reg(train.g,VARE[1][1],new THREE.Vector3(0,3.55,-8.4));train.g.userData.leg=()=>toej.tog();
  /* racerbilerne */
@@ -174,8 +187,8 @@ function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);r
 cv.addEventListener('pointerdown',e=>{if(viewing){stNed(e);return;}intro=null;down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(x){}$('find').classList.remove('on');$('findb').setAttribute('aria-expanded','false');});
 let hovT=0;
 cv.addEventListener('pointermove',e=>{if(viewing){stFlyt(e);return;}if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6){pitchTo=null;cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
- if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
-cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
+ if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item&&h.item.userData.klaver)$('tip').style.display='none';else if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
+cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item&&h.item.userData.klaver){closeCard();KLAV.tryk(h.p.x,h.p.z);}else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
 cv.addEventListener('pointercancel',()=>{down=null;st.ned=null;cv.classList.remove('drag');});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
 @@RUTE@@
@@ -184,7 +197,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.m
 let cur=null;const bag=[];let oensk=[];
 const foto=(el,p)=>{if(p.foto){el.style.backgroundImage=`url(${p.foto})`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.hidden=false;}else if(p.celle){el.hidden=false;const[i,j]=p.celle,w=el.clientWidth||el._w||100,h=el.clientHeight||el._h||86,sk=w/352;el.style.backgroundImage=`url(${M}t/aesker.webp?v=${V})`;el.style.backgroundSize=`${2816*sk}px ${2112*h/304}px`;el.style.backgroundPosition=`${-i*w}px ${-j*352*h/304}px`;}else el.hidden=true;};
 function openCard(w){cur=w;const p=w.userData.p;$('tip').style.display='none';$('ckind').textContent=p.k;$('cname').innerHTML='';$('cname').append(p.n);const a=document.createElement('span');a.className='age';a.textContent=p.a;$('cname').append(a);
- $('cdesc').textContent=p.d;$('cstock').textContent=stock(p);$('cprice').textContent=fmt(p.p);$('c3d').hidden=!p.model;$('coen').hidden=!p.celle;hjerte();$('card').classList.add('on');document.body.classList.add('carding');foto($('cfoto'),p);}
+ $('cdesc').textContent=p.d;$('cstock').textContent=stock(p);$('cprice').textContent=fmt(p.p);$('c3d').hidden=!p.model;$('csang').hidden=!p.sang;$('coen').hidden=!p.celle;hjerte();$('card').classList.add('on');document.body.classList.add('carding');foto($('cfoto'),p);}
 function closeCard(){$('card').classList.remove('on');document.body.classList.remove('carding');cur=null;}
 $('cardx').onclick=closeCard;
 $('cadd').onclick=()=>{if(!cur)return;bag.push(cur.userData.p);renderBag();lyd(720,.09,.10,'sine',1040);toast('Lagt i kurven: '+cur.userData.p.n);};
@@ -213,7 +226,7 @@ let gaest=null;{const h=new URLSearchParams(location.hash.slice(1)),l=(h.get('oe
 $('credits').innerHTML=[['Toy Car','Guido Odendahl','CC0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Frida, dyrene, butikken og resten af legetøjet','Wasla','bygget til denne demo'],['Træ og nogle af overfladerne','Poly Haven','CC0']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
 
 /* ---------- find vare ---------- */
-function gaaTilVare(p,c){const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
+function gaaTilVare(p,c){if(p.sang){intro=null;foranKlaver();return;}const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
  const tries=[[0,1.45],[.9,1.15],[-.9,1.15],[1.45,0],[-1.45,0],[0,-1.45],[1.9,0],[-1.9,0],[0,1.9]].map(([a,b],i)=>[q.x+a,q.z+b,i*.12]);if(!c&&s&&(s.n[0]||s.n[1]))tries.unshift([q.x+s.n[0]*1.35,q.z+s.n[1]*1.35,-1]);let best=tries[0],bd=1e9;for(const t of tries){const[x,z]=collide(t[0],t[1]);const e=t[2]+Math.hypot(x-t[0],z-t[1])*1.5+Math.hypot(x-pos.x,z-pos.y)*.04;if(e<bd){bd=e;best=[x,z];}}
  goTo(best[0],best[1],q);if(!still)toast('Går hen til: '+p.n);}
 const SPEC=()=>items.map(i=>i.userData.p).filter((p,i,a)=>!p.celle&&!p.byg&&a.indexOf(p)===i);
@@ -291,11 +304,11 @@ function trin(dt,t){if(aften!==aftenM){aften+=Math.sign(aftenM-aften)*dt/1.1;if(
  move(dt);
  if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.uro)s.uro.rotation.y+=dt*.25;}
   train.fart+=(1-train.fart)*Math.min(1,dt*.45);train.t+=dt*.9*train.fart;togNu();raceTrin(dt);AEND.hop*=1-Math.min(1,dt*1.3);for(const[w,i]of AEND.l){w.position.y=.440+Math.sin(t*1.6+i)*.010+Math.abs(Math.sin(t*9+i*2))*.05*AEND.hop;w.rotation.z=Math.sin(t*1.3+i)*.06;w.rotation.y+=dt*(.05+.9*AEND.hop)*(i%2?1:-1);}BAGT.U.uT.value=t;boldTrin(dt);}
- nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);}
+ nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);if(KLAV)klavVaagen=KLAV.trin(dt,t,pos);}
 function frame(){if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
  if(viewing){stTrin(Math.min(clock.getDelta(),.1));return;}
- const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
-window.TOY={kunder:()=>KU,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
+ const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0&&!klavVaagen;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
+window.TOY={kunder:()=>KU,klaver:()=>KLAV,laerSang,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
 document.fonts&&document.fonts.load('400 34px Bagel').then(()=>SKAERM.tegn()).catch(()=>{});
 lysNu(0);
 Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e)).then(()=>hentKunder()).catch(e=>console.warn('kunder',e&&e.message));})

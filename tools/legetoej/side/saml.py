@@ -8,12 +8,12 @@ rute=mellem('function naeste(){','/* ---------- varekort og kurv ---------- */')
 kort=mellem('/* ---------- kort ---------- */','/* ---------- nærmeste vare ---------- */')
 naer=mellem('/* ---------- nærmeste vare ---------- */','/* ---------- loop ---------- */')
 def en(t,a,b,n=1): assert t.count(a)==n,(t.count(a),a[:80]); return t.replace(a,b)
-kort=en(kort,"['Nyheder',-9.9,9.1],['Bolde',-2.6,6.2],['Kasse',10.6,8.2]]","['Nyheder',-9.6,8.95],['Bolde',-2.6,6.2],['Kasse',10.6,7.9],['Byg selv',6.95,-1.4],['Racer',11.9,2.65]]")
+kort=en(kort,"['Nyheder',-9.9,9.1],['Bolde',-2.6,6.2],['Kasse',10.6,8.2]]","['Nyheder',-9.6,8.95],['Bolde',-2.6,6.2],['Kasse',10.6,7.9],['Byg selv',6.95,-1.4],['Klaver',1.35,5.75],['Racer',11.9,2.65]]")
 kort=en(kort,"if(!c||c.y>3)continue;mx.beginPath();mx.arc(X(c.x),Z(c.z),6,0,7);","if(!c||c.y>3)continue;mx.beginPath();mx.arc(X(c.x),Z(c.z),5,0,7);")
 kort=en(kort,"rgba(255,204,51,.95)","rgba(246,185,44,.95)")
 naer=en(naer,"$('nearp').textContent=fmt(best.userData.p.p);","$('nearp').textContent=best.userData.p.byg?'byg selv':fmt(best.userData.p.p);")
 naer=en(naer,"nearB.onclick=()=>{if(nearW)openCard(nearW);};","nearB.onclick=()=>{if(!nearW)return;const u=nearW.userData;if(u.p.byg)aabnByg();else{if(u.leg)u.leg(null);openCard(nearW);}};")
-naer=en(naer,"if(!c||c.y>3)continue;const dx","if(!c||c.y>3)continue;const dx")
+naer=en(naer,"let best=null,bd=3.2;if(!down&&","let best=null,bd=3.2;if(!(KLAV&&KLAV.sang)&&!down&&")
 bev=en(bev,"if(e.code==='Escape'){if($('drawer')","if(e.code==='Escape'){if(viewing)stLuk();else if($('drawer')")
 bev=en(bev,"addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;keys[e.code]=true;","addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input')&&e.code!=='Escape')return;if(viewing&&e.code!=='Escape')return;keys[e.code]=true;")
 bev=en(bev,"$('find').classList.remove('on');}});","$('find').classList.remove('on');$('findb').setAttribute('aria-expanded','false');}});")
@@ -35,7 +35,7 @@ ny=en(ny,'''  <button type="button" class="x" id="cardx" aria-label="Luk">×</bu
   <p id="cdesc"></p>
   <p class="stock" id="cstock"></p>
   <div class="row"><button type="button" class="btn d" id="cadd">Læg i kurv</button><button type="button" class="btn l" id="coen" aria-pressed="false">♡ Ønsk</button></div>
-  <div class="row r2"><button type="button" class="lk" id="c3d">Se i 3D</button><button type="button" class="lk" id="cgo">Gå hen til den</button></div>''')
+  <div class="row r2"><button type="button" class="lk" id="csang" hidden>Lær en sang</button><button type="button" class="lk" id="c3d">Se i 3D</button><button type="button" class="lk" id="cgo">Gå hen til den</button></div>''')
 ny=en(ny,'''  <h2 id="dtitle"><span id="dt">Kurv</span> <button type="button" id="close">Luk</button></h2>
 ''','''  <h2 id="dtitle"><span id="dt">Kurv</span> <button type="button" id="close">Luk</button></h2>
   <div class="faner" id="faner" role="tablist"><button type="button" role="tab" id="fk" aria-selected="true">Kurv <b></b></button><button type="button" role="tab" id="fo" aria-selected="false">Ønskeseddel <b></b></button></div>
@@ -91,10 +91,12 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
 .bl{display:flex;justify-content:space-between;align-items:center;gap:6px}.bk,.bf{display:flex;gap:6px}.bk button{display:grid;place-items:center;width:58px;height:48px;border-radius:12px;border:1.5px solid rgba(35,40,60,.14)}.bk button[aria-pressed=true]{border-color:var(--dark);background:rgba(35,40,60,.07)}.bk i{display:grid;gap:3px}.bk i b{width:7px;height:7px;border-radius:50%;background:var(--dark)}
 .bf{margin-top:9px;justify-content:space-between}.bf button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.bf button::before{content:'';width:32px;height:32px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 1.5px rgba(35,40,60,.16)}.bf button[aria-pressed=true]::before{outline:3px solid var(--dark);outline-offset:2px}
 #bdrej[aria-pressed=true]{color:#b3301c}#bn{margin:8px 0 0;font-weight:800;font-size:15px}.br{display:flex;justify-content:space-between;gap:4px;margin-bottom:4px}
+[hidden]{display:none!important}.sang{position:fixed;left:50%;top:calc(118px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:#fffaf2;color:#23283c;box-shadow:0 8px 26px rgba(40,50,70,.22);white-space:nowrap;font-size:15px}.sang i{width:min(34vw,150px);height:8px;border-radius:9px;background:rgba(35,40,60,.13);overflow:hidden}.sang u{display:block;height:100%;width:0;border-radius:9px;background:#e0442c;transition:width .2s}.sang button{min-height:40px;padding:0 14px;border-radius:999px;background:#23283c;color:#fffaf2;font-weight:800;font-size:14px}@media(max-width:640px){.sang{top:calc(178px + env(safe-area-inset-top))}}
 @media(min-width:760px){.sb.byg{left:auto;right:clamp(16px,3vw,34px);transform:none;width:360px}}
 @media(max-width:640px){.card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;padding:14px}.card p{font-size:14px;margin-bottom:6px}.cfoto{width:98px;height:85px}.card h2{font-size:22px}body.carding .joy,body.carding .help,body.carding .badge{display:none}}
 @media(max-height:520px){.card{top:auto;bottom:10px;transform:none;max-height:calc(100% - 20px);overflow:auto}.sthj{display:none}.aften{top:calc(64px + env(safe-area-inset-top));left:calc(clamp(14px,3vw,30px) + 188px)}.sb.byg{bottom:10px;max-height:calc(100% - 84px);overflow:auto}}
 '''
-ny=en(ny,'https://wasla.dk/media/og/legetoej-3d.jpg"','https://wasla.dk/media/og/legetoej-3d.jpg?v=2"')
+ny=en(ny,'https://wasla.dk/media/og/legetoej-3d.jpg"','https://wasla.dk/media/og/legetoej-3d.jpg?v=3"')
+ny=en(ny,'<div class="toast" id="toast"></div>','<div class="toast" id="toast"></div>\n<div class="sang" id="sang" hidden><b id="sangn"></b><i><u id="sangu"></u></i><button type="button" id="sangx">Stop</button></div>')
 k=ny.index('</style>\n<script>window.WASLA_DEMO=1'); ny=ny[:k]+css+ny[k:]
 open('/home/claude/demoer/cases/legetoej-3d.html','w',encoding='utf-8').write(ny); print('side',len(ny))

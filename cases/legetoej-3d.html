@@ -15,7 +15,7 @@
 <meta property="og:description" content="Gange med varer, nyheder på podier, boldbassin og tog under loftet. Tryk på en vare og læg den i kurven.">
 <meta property="og:url" content="https://wasla.dk/cases/legetoej-3d.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://wasla.dk/media/og/legetoej-3d.jpg?v=2">
+<meta property="og:image" content="https://wasla.dk/media/og/legetoej-3d.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 
@@ -164,6 +164,7 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
 .bl{display:flex;justify-content:space-between;align-items:center;gap:6px}.bk,.bf{display:flex;gap:6px}.bk button{display:grid;place-items:center;width:58px;height:48px;border-radius:12px;border:1.5px solid rgba(35,40,60,.14)}.bk button[aria-pressed=true]{border-color:var(--dark);background:rgba(35,40,60,.07)}.bk i{display:grid;gap:3px}.bk i b{width:7px;height:7px;border-radius:50%;background:var(--dark)}
 .bf{margin-top:9px;justify-content:space-between}.bf button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.bf button::before{content:'';width:32px;height:32px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 1.5px rgba(35,40,60,.16)}.bf button[aria-pressed=true]::before{outline:3px solid var(--dark);outline-offset:2px}
 #bdrej[aria-pressed=true]{color:#b3301c}#bn{margin:8px 0 0;font-weight:800;font-size:15px}.br{display:flex;justify-content:space-between;gap:4px;margin-bottom:4px}
+[hidden]{display:none!important}.sang{position:fixed;left:50%;top:calc(118px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:#fffaf2;color:#23283c;box-shadow:0 8px 26px rgba(40,50,70,.22);white-space:nowrap;font-size:15px}.sang i{width:min(34vw,150px);height:8px;border-radius:9px;background:rgba(35,40,60,.13);overflow:hidden}.sang u{display:block;height:100%;width:0;border-radius:9px;background:#e0442c;transition:width .2s}.sang button{min-height:40px;padding:0 14px;border-radius:999px;background:#23283c;color:#fffaf2;font-weight:800;font-size:14px}@media(max-width:640px){.sang{top:calc(178px + env(safe-area-inset-top))}}
 @media(min-width:760px){.sb.byg{left:auto;right:clamp(16px,3vw,34px);transform:none;width:360px}}
 @media(max-width:640px){.card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;padding:14px}.card p{font-size:14px;margin-bottom:6px}.cfoto{width:98px;height:85px}.card h2{font-size:22px}body.carding .joy,body.carding .help,body.carding .badge{display:none}}
 @media(max-height:520px){.card{top:auto;bottom:10px;transform:none;max-height:calc(100% - 20px);overflow:auto}.sthj{display:none}.aften{top:calc(64px + env(safe-area-inset-top));left:calc(clamp(14px,3vw,30px) + 188px)}.sb.byg{bottom:10px;max-height:calc(100% - 84px);overflow:auto}}
@@ -202,7 +203,7 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
   <p id="cdesc"></p>
   <p class="stock" id="cstock"></p>
   <div class="row"><button type="button" class="btn d" id="cadd">Læg i kurv</button><button type="button" class="btn l" id="coen" aria-pressed="false">♡ Ønsk</button></div>
-  <div class="row r2"><button type="button" class="lk" id="c3d">Se i 3D</button><button type="button" class="lk" id="cgo">Gå hen til den</button></div>
+  <div class="row r2"><button type="button" class="lk" id="csang" hidden>Lær en sang</button><button type="button" class="lk" id="c3d">Se i 3D</button><button type="button" class="lk" id="cgo">Gå hen til den</button></div>
 </section>
 
 <section class="studie" id="studie" aria-live="polite">
@@ -239,6 +240,7 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
   <div class="wcta"><b>Vil I have en butik som denne?</b>Wasla bygger den med jeres egne varer og jeres egen indretning. Ring til Ali på <a href="tel:+4560484470">60 48 44 70</a> eller <a href="/#kontakt">skriv her</a>.</div>
 </aside>
 <div class="toast" id="toast"></div>
+<div class="sang" id="sang" hidden><b id="sangn"></b><i><u id="sangu"></u></i><button type="button" id="sangx">Stop</button></div>
 
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/loaders/GLTFLoader.js":"/lib/three160.js?v=745530","three/addons/loaders/RGBELoader.js":"/lib/three160.js?v=745530","three/addons/libs/meshopt_decoder.module.js":"/lib/three160.js?v=745530","three/addons/controls/OrbitControls.js":"/lib/three160.js?v=745530","three/addons/environments/RoomEnvironment.js":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
 <script type="module">
@@ -246,7 +248,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=2';
-import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';
+import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';import {klaver,SANGE} from '/cases/legetoej-klaver.js?v=1';
 import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
 import {figur} from '/cases/figur.js?v=1';
 
@@ -331,11 +333,23 @@ const P={
  horse:{n:'Trækhest i træ',k:'Baby og småbørn',p:149,a:'1+',d:'Malet træhest på fire hjul. Den nikker, når barnet trækker den i snoren.'},
  mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro i malet træ med papegøje, flamingo og stork. Fuglene basker stille med vingerne, mens de svæver rundt over sengen.'},
  balls:{n:'Hoppebold',k:'Udeleg og sport',p:29,a:'3+',d:'Blød hoppebold. Findes i seks farver i boldbassinet. Tryk på boldene, så hopper de.'},
- bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'}};
+ bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'},
+ klaver:{n:'Regnbueklaver til gulvet',k:'Kreativ',p:599,a:'3+',sang:1,d:'Gå hen over tangenterne, så lyser de og spiller. Vælg Lær en sang, så lyser den næste tone.'}};
 const stock=p=>{const n=3+[...p.n].reduce((a,c)=>a+c.charCodeAt(0),0)%16;return n<6?'Kun '+n+' tilbage i butikken':'På lager i butikken · '+n+' stk.';};
 
 /* små lyde, når man trykker */
 let AC=null;const lyd=(f,d=.12,v=.14,art='sine',f2=f,efter=0)=>{try{AC=AC||new(window.AudioContext||webkitAudioContext)();const t=AC.currentTime+efter,o=AC.createOscillator(),g=AC.createGain();o.type=art;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}};
+/* gulvklaveret (cases/legetoej-klaver.js): gå hen over det, tryk på det, eller følg lyset */
+let KLAV=null,klavVaagen=false,sangNr=0,koe=0;const klang=(f,v)=>{if(AC&&AC.state!=='running'){try{AC.resume();}catch(e){}if(koe++)return;}else koe=0;lyd(f,1.25,v,'triangle',f);lyd(f*2,.5,v*.34,'sine',f*2);lyd(f*4.01,.12,v*.18,'sine',f*4.01);};
+addEventListener('pointerup',()=>{if(!KLAV||!KLAV.naer(pos))return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();if(AC.state!=='running')AC.resume();}catch(e){}});
+addEventListener('keydown',e=>{if(!KLAV||viewing||!/^Digit[1-8]$/.test(e.code)||e.target.closest&&e.target.closest('input')||!KLAV.naer(pos))return;KLAV.nr(+e.code[5]-1);});
+function bygKlaver(){KLAV=klaver({THREE,scene,x:1.35,z:4.35,tone:klang,still});const w={userData:{p:P.klaver,klaver:1}};KLAV.flader.forEach(m=>{pick.push(m);ROOT.set(m,w);});
+ /* skiltet står bag tangenterne, så det ikke dækker dem */
+ const s=tag('Regnbueklaver','599 kr.',.78,.262,3.722),f=new THREE.Mesh(new THREE.BoxGeometry(.66,.27,.02),mat(0x2a3047,.6)),b=new THREE.Mesh(new THREE.BoxGeometry(.30,.13,.05),mat(0x2a3047,.6));s.scale.setScalar(1.32);f.position.set(.78,.262,3.708);b.position.set(.78,.066,3.700);scene.add(f,b);felt(P.klaver,.78,.06,3.70,.70,.36,.10,()=>{if(!KLAV.sang)KLAV.loeb();});}
+const foranKlaver=()=>goTo(1.35,innerWidth<innerHeight?8.05:6.9,new THREE.Vector3(1.35,.05,4.35));
+function laerSang(){const s=SANGE[sangNr++%SANGE.length];closeCard();foranKlaver();$('sang').hidden=false;$('sangn').textContent=s.n;$('sangu').style.width='0';toast('Tryk på den tangent, der lyser');
+ KLAV.laer(s,(k,n)=>{$('sangu').style.width=k/n*100+'%';},()=>{setTimeout(()=>{$('sang').hidden=true;},900);toast('Flot spillet!');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>klang(f,.10),260+i*110));KU&&KU.alle.forEach(a=>{if(a.d<9)a.o.vink();});if(FIG)nod();});}
+$('csang').onclick=laerSang;$('sangx').onclick=()=>{KLAV&&KLAV.stop();$('sang').hidden=true;};
 const toej={tog(){lyd(620,.42,.10,'triangle',600);lyd(780,.42,.10,'triangle',760);train.fart=3.4;},rap(){lyd(420,.13,.16,'sawtooth',240);lyd(430,.15,.16,'sawtooth',230,.18);AEND.hop=1;},bolde(x,z){hop(x,z);for(let i=0;i<7;i++)lyd(260+Math.random()*340,.09,.10,'sine',150,i*.045);},race(){RACE.fart=3.1;lyd(110,.9,.10,'sawtooth',330);},robot(){lyd(660,.07,.10,'square',660);lyd(880,.07,.10,'square',880,.09);lyd(1180,.12,.10,'square',1180,.18);}};
 
 /* nyheder på podierne og det, der bevæger sig */
@@ -359,6 +373,7 @@ async function features(){
  {const x=1.8,z=-1.5,y=3.1,hang=new THREE.Group();hang.position.set(x,y,z);scene.add(hang);const sn=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,H-y,6),mat(0xffffff,.5));sn.position.y=(H-y)/2;hang.add(sn);const ring2=new THREE.Mesh(new THREE.TorusGeometry(.9,.015,6,48),mat(0xfff4e0,.5));ring2.rotation.x=Math.PI/2;hang.add(ring2);
   [[parrot,0],[flam,2.1],[stork,4.2]].forEach(([g,a])=>{const w=new THREE.Group();const o=g.scene;o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());o.scale.multiplyScalar(.45/Math.max(s.x,s.z));w.add(o);w.position.set(Math.cos(a)*.9,-.35,Math.sin(a)*.9);w.rotation.y=-a;hang.add(w);const mx=new THREE.AnimationMixer(o);const ac=mx.clipAction(g.animations[0]);ac.timeScale=.5;ac.play();mixers.push(mx);});
   spin.push({uro:hang});reg(hang,P.mobile,new THREE.Vector3(x,2.6,z));}
+ bygKlaver();
  /* toget under loftet */
  ['lok','vogn','vogn2','vogn3'].forEach((n,i)=>{const c=new THREE.Group(),m=tp.lav(n);m.scale.setScalar(2.55);c.add(m);train.g.add(c);train.cars.push(c);});scene.add(train.g);reg(train.g,VARE[1][1],new THREE.Vector3(0,3.55,-8.4));train.g.userData.leg=()=>toej.tog();
  /* racerbilerne */
@@ -441,8 +456,8 @@ function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);r
 cv.addEventListener('pointerdown',e=>{if(viewing){stNed(e);return;}intro=null;down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(x){}$('find').classList.remove('on');$('findb').setAttribute('aria-expanded','false');});
 let hovT=0;
 cv.addEventListener('pointermove',e=>{if(viewing){stFlyt(e);return;}if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6){pitchTo=null;cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
- if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
-cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
+ if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item&&h.item.userData.klaver)$('tip').style.display='none';else if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
+cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item&&h.item.userData.klaver){closeCard();KLAV.tryk(h.p.x,h.p.z);}else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
 cv.addEventListener('pointercancel',()=>{down=null;st.ned=null;cv.classList.remove('drag');});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
 function naeste(){const s=rute.shift();if(!s){target=null;ring.visible=false;if(slutSe){const f=slutSe;turnTo=Math.atan2(-(f.x-pos.x),-(f.z-pos.y));const d=Math.max(.6,Math.hypot(f.x-pos.x,f.z-pos.y));pitchTo=Math.max(-.62,Math.min(.5,Math.atan2(f.y-EYE,d)));slutSe=null;}return;}
@@ -457,7 +472,7 @@ function goTo(x,z,face){VEJ=VEJ||waslaVej(LEFT,RIGHT,BACK,FRONT,OB,.36);const[a,
 let cur=null;const bag=[];let oensk=[];
 const foto=(el,p)=>{if(p.foto){el.style.backgroundImage=`url(${p.foto})`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.hidden=false;}else if(p.celle){el.hidden=false;const[i,j]=p.celle,w=el.clientWidth||el._w||100,h=el.clientHeight||el._h||86,sk=w/352;el.style.backgroundImage=`url(${M}t/aesker.webp?v=${V})`;el.style.backgroundSize=`${2816*sk}px ${2112*h/304}px`;el.style.backgroundPosition=`${-i*w}px ${-j*352*h/304}px`;}else el.hidden=true;};
 function openCard(w){cur=w;const p=w.userData.p;$('tip').style.display='none';$('ckind').textContent=p.k;$('cname').innerHTML='';$('cname').append(p.n);const a=document.createElement('span');a.className='age';a.textContent=p.a;$('cname').append(a);
- $('cdesc').textContent=p.d;$('cstock').textContent=stock(p);$('cprice').textContent=fmt(p.p);$('c3d').hidden=!p.model;$('coen').hidden=!p.celle;hjerte();$('card').classList.add('on');document.body.classList.add('carding');foto($('cfoto'),p);}
+ $('cdesc').textContent=p.d;$('cstock').textContent=stock(p);$('cprice').textContent=fmt(p.p);$('c3d').hidden=!p.model;$('csang').hidden=!p.sang;$('coen').hidden=!p.celle;hjerte();$('card').classList.add('on');document.body.classList.add('carding');foto($('cfoto'),p);}
 function closeCard(){$('card').classList.remove('on');document.body.classList.remove('carding');cur=null;}
 $('cardx').onclick=closeCard;
 $('cadd').onclick=()=>{if(!cur)return;bag.push(cur.userData.p);renderBag();lyd(720,.09,.10,'sine',1040);toast('Lagt i kurven: '+cur.userData.p.n);};
@@ -486,7 +501,7 @@ let gaest=null;{const h=new URLSearchParams(location.hash.slice(1)),l=(h.get('oe
 $('credits').innerHTML=[['Toy Car','Guido Odendahl','CC0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Frida, dyrene, butikken og resten af legetøjet','Wasla','bygget til denne demo'],['Træ og nogle af overfladerne','Poly Haven','CC0']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
 
 /* ---------- find vare ---------- */
-function gaaTilVare(p,c){const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
+function gaaTilVare(p,c){if(p.sang){intro=null;foranKlaver();return;}const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
  const tries=[[0,1.45],[.9,1.15],[-.9,1.15],[1.45,0],[-1.45,0],[0,-1.45],[1.9,0],[-1.9,0],[0,1.9]].map(([a,b],i)=>[q.x+a,q.z+b,i*.12]);if(!c&&s&&(s.n[0]||s.n[1]))tries.unshift([q.x+s.n[0]*1.35,q.z+s.n[1]*1.35,-1]);let best=tries[0],bd=1e9;for(const t of tries){const[x,z]=collide(t[0],t[1]);const e=t[2]+Math.hypot(x-t[0],z-t[1])*1.5+Math.hypot(x-pos.x,z-pos.y)*.04;if(e<bd){bd=e;best=[x,z];}}
  goTo(best[0],best[1],q);if(!still)toast('Går hen til: '+p.n);}
 const SPEC=()=>items.map(i=>i.userData.p).filter((p,i,a)=>!p.celle&&!p.byg&&a.indexOf(p)===i);
@@ -497,7 +512,7 @@ $('findb').onclick=e=>{e.stopPropagation();const f=$('find');f.classList.toggle(
 
 /* ---------- kort ---------- */
 const mapC=$('map'),mx=mapC.getContext('2d');
-const ZONES=[['Klodser',-10.75,-2.5,1],['Biler',-8.2,-2.5,1],['Spil',-6.05,-2.5,1],['Figurer',-3.5,-2.5,1],['Bamser',-1.35,-2.5,1],['Baby',1.2,-2.5,1],['Kreativ',3.35,-3,1],['Udeleg',-7,-8.7],['Kreativ',6.5,-8.7],['Nyheder',-9.6,8.95],['Bolde',-2.6,6.2],['Kasse',10.6,7.9],['Byg selv',6.95,-1.4],['Racer',11.9,2.65]];
+const ZONES=[['Klodser',-10.75,-2.5,1],['Biler',-8.2,-2.5,1],['Spil',-6.05,-2.5,1],['Figurer',-3.5,-2.5,1],['Bamser',-1.35,-2.5,1],['Baby',1.2,-2.5,1],['Kreativ',3.35,-3,1],['Udeleg',-7,-8.7],['Kreativ',6.5,-8.7],['Nyheder',-9.6,8.95],['Bolde',-2.6,6.2],['Kasse',10.6,7.9],['Byg selv',6.95,-1.4],['Klaver',1.35,5.75],['Racer',11.9,2.65]];
 function drawMap(){const w=mapC.width,h=mapC.height,sx=w/W,sz=h/D,X=x=>(x-LEFT)*sx,Z=z=>(z-BACK)*sz;mx.clearRect(0,0,w,h);mx.fillStyle='rgba(255,255,255,.06)';mx.fillRect(0,0,w,h);mx.strokeStyle='rgba(255,250,242,.4)';mx.lineWidth=2;mx.strokeRect(1,1,w-2,h-2);
  mx.fillStyle='rgba(255,250,242,.18)';for(const o of OB)mx.fillRect(X(o[0]),Z(o[2]),(o[1]-o[0])*sx,(o[3]-o[2])*sz);
  mx.fillStyle='rgba(246,185,44,.95)';for(const it of items){const c=it.userData.c;if(!c||c.y>3)continue;mx.beginPath();mx.arc(X(c.x),Z(c.z),5,0,7);mx.fill();}
@@ -510,7 +525,7 @@ mapC.addEventListener('pointerdown',e=>{const r=mapC.getBoundingClientRect();con
 
 /* ---------- nærmeste vare ---------- */
 const nearB=$('near'),tv=new THREE.Vector3();let nearW=null;nearB.onclick=()=>{if(!nearW)return;const u=nearW.userData;if(u.p.byg)aabnByg();else{if(u.leg)u.leg(null);openCard(nearW);}};
-function nearTick(){let best=null,bd=3.2;if(!down&&!$('card').classList.contains('on')&&!intro){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);for(const it of items){const c=it.userData.c;if(!c||c.y>3)continue;const dx=c.x-pos.x,dz=c.z-pos.y,d=Math.hypot(dx,dz);if(d>bd||d<.2)continue;if((dx*fx+dz*fz)/d<.8)continue;best=it;bd=d;}}
+function nearTick(){let best=null,bd=3.2;if(!(KLAV&&KLAV.sang)&&!down&&!$('card').classList.contains('on')&&!intro){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);for(const it of items){const c=it.userData.c;if(!c||c.y>3)continue;const dx=c.x-pos.x,dz=c.z-pos.y,d=Math.hypot(dx,dz);if(d>bd||d<.2)continue;if((dx*fx+dz*fz)/d<.8)continue;best=it;bd=d;}}
  if(best!==nearW){nearW=best;if(best){$('nearn').textContent=best.userData.p.n;$('nearp').textContent=best.userData.p.byg?'byg selv':fmt(best.userData.p.p);}}
  if(!best){nearB.classList.remove('on');return;}tv.copy(best.userData.c);tv.y+=.45;tv.project(cam);if(tv.z>1||Math.abs(tv.x)>1.1||Math.abs(tv.y)>1.1){nearB.classList.remove('on');return;}nearB.classList.add('on');const hb=nearB.offsetWidth/2+10;nearB.style.left=Math.max(hb,Math.min(innerWidth-hb,(tv.x+1)/2*innerWidth))+'px';nearB.style.top=((1-tv.y)/2*innerHeight)+'px';}
 
@@ -579,11 +594,11 @@ function trin(dt,t){if(aften!==aftenM){aften+=Math.sign(aftenM-aften)*dt/1.1;if(
  move(dt);
  if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.uro)s.uro.rotation.y+=dt*.25;}
   train.fart+=(1-train.fart)*Math.min(1,dt*.45);train.t+=dt*.9*train.fart;togNu();raceTrin(dt);AEND.hop*=1-Math.min(1,dt*1.3);for(const[w,i]of AEND.l){w.position.y=.440+Math.sin(t*1.6+i)*.010+Math.abs(Math.sin(t*9+i*2))*.05*AEND.hop;w.rotation.z=Math.sin(t*1.3+i)*.06;w.rotation.y+=dt*(.05+.9*AEND.hop)*(i%2?1:-1);}BAGT.U.uT.value=t;boldTrin(dt);}
- nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);}
+ nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);if(KLAV)klavVaagen=KLAV.trin(dt,t,pos);}
 function frame(){if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
  if(viewing){stTrin(Math.min(clock.getDelta(),.1));return;}
- const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
-window.TOY={kunder:()=>KU,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
+ const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0&&!klavVaagen;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
+window.TOY={kunder:()=>KU,klaver:()=>KLAV,laerSang,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
 document.fonts&&document.fonts.load('400 34px Bagel').then(()=>SKAERM.tegn()).catch(()=>{});
 lysNu(0);
 Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e)).then(()=>hentKunder()).catch(e=>console.warn('kunder',e&&e.message));})
