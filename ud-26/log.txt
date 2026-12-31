@@ -1,0 +1,87 @@
+SAFARI 26.5 26.5 iPhone 17
+foer / {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /en/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /ar/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /some.html {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /qr-menu/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /qr-menu/?l=ar {"tlf": ["BAGVENDT", "BAGVENDT"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /menu/ {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /hjemmeside-til-restaurant/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /cases/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/bil.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/bureau.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/burger.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/cykel.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/dyk.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/fodbold.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/frisor.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/gourmet.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 6, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/hifi.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 5, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/husmodel.html {"tlf": [], "fejl": [], "smaa": ["dhp 14px"], "ud": [], "varer": 0, "bred": 0, "felt": true, "zoom": [1, 1]}
+foer /skabeloner/jul.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/julelatte.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/kaffe.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 6, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/konditori.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/koreskole.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/kursus.html {"tlf": [], "fejl": [], "smaa": ["q 15px"], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/mobler.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/mode.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/nybyggeri.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/parfume.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/pizza.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/restaurant.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/sauna.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/skonhed.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/skraedder.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/smykker.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/sneaker.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/sodavand.html {"tlf": [], "fejl": [], "smaa": ["dsort 14px"], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "DÆKKET af IMG.", "lukket": "kunne ikke trykkes: Message: "}
+foer /skabeloner/studie-2.html {"tlf": [], "fejl": [], "smaa": ["SELECT 14px"], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/studie.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/taco.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/ur.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+foer /skabeloner/vaskeri.html {"tlf": [], "fejl": [], "smaa": [], "ud": [3], "varer": 0, "bred": 0, "felt": false}
+nu / {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /en/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /ar/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /some.html {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /qr-menu/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /qr-menu/?l=ar {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /menu/ {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /hjemmeside-til-restaurant/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /cases/ {"tlf": ["ok", "ok"], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/bil.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/bureau.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/burger.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/cykel.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/dyk.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/fodbold.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/frisor.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/gourmet.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 6, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/hifi.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 5, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/husmodel.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": true, "zoom": [1, 1]}
+nu /skabeloner/jul.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/julelatte.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/kaffe.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 6, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/konditori.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/koreskole.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/kursus.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/mobler.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/mode.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/nybyggeri.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/parfume.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/pizza.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/restaurant.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/sauna.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/skonhed.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/skraedder.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/smykker.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/sneaker.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/sodavand.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 4, "bred": 0, "felt": false, "kryds": "frit", "lukket": false}
+nu /skabeloner/studie-2.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/studie.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/taco.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/ur.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+nu /skabeloner/vaskeri.html {"tlf": [], "fejl": [], "smaa": [], "ud": [], "varer": 0, "bred": 0, "felt": false}
+CHAT zoom 1
+CHAT svar Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?
