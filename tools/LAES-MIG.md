@@ -26,3 +26,4 @@ Grenen er kun til prøver og må ikke flettes ind i `mitnour`.
 - `proev/laesehent.mjs` tager nu også versenes noter med (QuranEnc.com), og `laesesider.mjs` viser dem under verset
 - `/gennemlaes/` (grenen `claude/nour-gennemlaes`): `proev/gennemlaes.html` er siden, `proev/gennemhent.mjs <port> <data fra laesehent> <mappe> [mappe med ramadankalenderen]` laver `<sprog>.json` med alle tekster, og `proev/glsprog.py <mappe>` lægger linket på siden. Kør `gennemhent.mjs` igen, hver gang en tekst på siden er ændret. `proev/gennemtest.mjs` prøver det hele (kræver PHP på port 8171)
 - `proev/ramtekster.py <mappe>`: de fire nye historier til ramadan på seks sprog (udkast). Ændres den danske tekst, så ret oversættelsen her, og kør den igen
+- `indexnow.py`: fortæller Bing m.fl. om siderne i sidekortet. Nøglefilen ligger i roden af siden. Når siderne er live: skriv datoen i `tools/indexnow-nu.txt`, og skub, så kører den på GitHub
