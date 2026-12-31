@@ -2,7 +2,7 @@
    Lyset er regnet ud på forhånd (se tools/taarn) i tre lag: himmel, sol og lamper. Derfor kan man skrue på tiden uden at telefonen skal regne på skygger. */
 import * as T from '/lib/three160.js?v=745530';
 const M='/media/taarn/',V='1';
-export const U={uSky:{value:new T.Color(1,1,1)},uSun:{value:new T.Color(1,1,1)},uLamp:{value:new T.Color(1,1,1)},uTaend:{value:1},uFok:{value:new T.Vector4(-99,-99,99,99)},uDaemp:{value:0},uPP:{value:new T.Vector3()},uB0:{value:new T.Vector3()},uB1:{value:new T.Vector3()},uBox:{value:0},uMid:{value:.35},uRef:{value:1},uT:{value:0},uVis:{value:1},uH:{value:800}};
+export const U={uSky:{value:new T.Color(1,1,1)},uSun:{value:new T.Color(1,1,1)},uLamp:{value:new T.Color(1,1,1)},uTaend:{value:1},uVarer:{value:1},uFok:{value:new T.Vector4(-99,-99,99,99)},uDaemp:{value:0},uPP:{value:new T.Vector3()},uB0:{value:new T.Vector3()},uB1:{value:new T.Vector3()},uBox:{value:0},uMid:{value:.35},uRef:{value:1},uT:{value:0},uVis:{value:1},uH:{value:800}};
 let R,aniso=4;const TX=new Map();
 const tl=new T.TextureLoader();
 export function start(r){R=r;aniso=Math.min(8,r.capabilities.getMaxAnisotropy());}
@@ -11,16 +11,28 @@ let nytCb=()=>{};export const vedNyt=f=>{nytCb=f;};const nyt=()=>nytCb();
 /* navn: [billede, ruhed, metal, normalstyrke, refleks] */
 const MT={puds:['puds',.93,0,.35,.35],sildeben:['sildeben',.40,0,.35,1],'sildeben-moerk':['sildeben-moerk',.36,0,.35,1],travertin:['travertin',.34,0,.4,1],terrazzo:['terrazzo',.26,0,0,1],fliser:['fliser',.16,0,.6,1],groensten:['groensten',.14,0,0,1],marmor:['marmor',.13,0,0,1],eg:['eg',.52,0,0,.7],valnoed:['valnoed',.44,0,0,.8],deck:['deck',.6,0,.7,.5],linned:['linned',.96,0,.55,.25],boucle:['boucle',1,0,1.1,.2],taeppe:['taeppe',1,0,.9,.15],gardin:['linned',1,0,.3,.1],farve:[0,.55,0,0,.6],blank:[0,.12,0,0,1],metal:[0,.34,1,0,1],spejl:[0,.03,1,0,1],skaerm:[0,1,0,0,.1],blade:[0,.55,0,0,.5],kunst:['kunst',.8,0,0,.3],frost:[0,.6,0,0,.3],poolflise:['fliser',.25,0,.4,.4,0x57c3c4]};
 const HOV='varying vec3 vWp;varying vec3 vTone;varying vec3 vLys;varying vec2 vKuv;';
+/* har scenen sine egne lamper (tøjbutikken), sættes lamper til false: så lægges de ikke oven i det lys, der er regnet ud, og telefonen slipper for at regne på dem.
+   relief: hvor meget murens fuger og andre strukturer skal træde frem i lyset oppefra (0-1).
+   tomt: hent også lyset i det tomme rum (navn0-l?.webp). U.uVarer blander fra tomt (0) til fyldt (1) */
+export const VALG={lamper:true,relief:0,tomt:false};
+const LYS0=`vec3 geometryPosition=-vViewPosition;vec3 geometryNormal=normal;vec3 geometryViewDir=normalize(vViewPosition);vec3 geometryClearcoatNormal=vec3(0.);
+#ifdef RE_IndirectDiffuse
+vec3 iblIrradiance=vec3(0.);vec3 irradiance=vec3(0.);
+#endif
+#ifdef RE_IndirectSpecular
+vec3 radiance=vec3(0.);vec3 clearcoatRadiance=vec3(0.);
+#endif
+`;const begynd=()=>VALG.lamper?'#include <lights_fragment_begin>':LYS0;
 export function bagt(g,kort,sk){
- const d=MT[g.mat]||MT.farve,o={roughness:d[1],metalness:d[2],side:g.ts?T.DoubleSide:T.FrontSide,dithering:true};
+ const d=MT[g.mat]||MT.farve,o={roughness:d[1],metalness:d[2],side:g.ts||g.mat==='spejl'?T.DoubleSide:T.FrontSide,dithering:true};
  if(d[0]){o.map=tex(d[0],true,g.mat!=='kunst');if(d[3]){o.normalMap=tex(d[0]+'-n',false);o.normalScale=new T.Vector2(d[3],d[3]);}}
  if(d[5])o.color=new T.Color(d[5]);const m=new T.MeshStandardMaterial(o);m.envMapIntensity=d[4];
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uSkK:{value:new T.Vector3(...sk.skK)},uSkP:{value:new T.Vector3(...sk.skP)},uTm:{value:g.tm||1},uKort:{value:kort&&kort.k},uTon:{value:kort&&kort.t}});
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uSkK:{value:new T.Vector3(...sk.skK)},uSkP:{value:new T.Vector3(...sk.skP)},uTm:{value:g.tm||1},uKort:{value:kort&&kort.k},uTon:{value:kort&&kort.t}},kort&&kort.k0?{uKort0:{value:kort.k0}}:{});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HOV+(g.t?'attribute vec4 tone;':'')+(g.v?'attribute vec2 kuv;':'attribute vec4 lys;')+'uniform float uTm;uniform vec3 uSkP;')
    .replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;'+(g.t?'vTone=tone.rgb*tone.rgb*uTm;':'vTone=vec3(1.);')+(g.v?'vKuv=kuv;vLys=vec3(0.);':'vKuv=vec2(0.);vLys=lys.rgb*lys.rgb*uSkP;'));
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+HOV+'uniform vec3 uSky,uSun,uLamp,uSkK,uPP,uB0,uB1;uniform vec4 uFok;uniform float uDaemp,uBox,uMid,uRef,uTaend;uniform sampler2D uKort,uTon;')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+HOV+'uniform vec3 uSky,uSun,uLamp,uSkK,uPP,uB0,uB1;uniform vec4 uFok;uniform float uDaemp,uBox,uMid,uRef,uTaend;uniform sampler2D uKort,uTon;'+(kort&&kort.k0?'uniform sampler2D uKort0;uniform float uVarer;':''))
    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=vTone;')
-   .replace('#include <lights_fragment_maps>',(g.v?'vec3 g3=texture2D(uKort,vKuv).rgb;g3*=g3*uSkK;vec3 bl=(g3.r*uSky+g3.g*uSun+g3.b*uLamp)*texture2D(uTon,vKuv).rgb*2.;':'vec3 bl=vLys.r*uSky+vLys.g*uSun+vLys.b*uLamp;'+(g.mat==='skaerm'?'bl+=vec3(1.7,1.15,.68)*uTaend;':''))+`
+   .replace('#include <lights_fragment_begin>',begynd()).replace('#include <lights_fragment_maps>',(g.v?'vec3 g3='+(kort&&kort.k0?'mix(texture2D(uKort0,vKuv).rgb,texture2D(uKort,vKuv).rgb,uVarer)':'texture2D(uKort,vKuv).rgb')+';g3*=g3*uSkK;vec3 bl=(g3.r*uSky+g3.g*uSun+g3.b*uLamp)*texture2D(uTon,vKuv).rgb*2.;':'vec3 bl=vLys.r*uSky+vLys.g*uSun+vLys.b*uLamp;'+(g.mat==='skaerm'?'bl+=vec3(1.7,1.15,.68)*uTaend;':''))+(VALG.relief?'\n#ifdef USE_NORMALMAP\n{vec3 lo=normalize(nonPerturbedNormal*.6+(viewMatrix*vec4(0.,1.,0.,0.)).xyz*.8);bl*=clamp(mix(1.,max(dot(normal,lo),0.)/max(dot(nonPerturbedNormal,lo),.15),'+VALG.relief.toFixed(2)+'),.25,1.9);}\n#endif\n':'')+`
     irradiance+=bl*PI;
     {vec3 rr=reflect(-geometryViewDir,geometryNormal);rr=normalize(mix(rr,geometryNormal,material.roughness*material.roughness));rr=inverseTransformDirection(rr,viewMatrix);
      if(uBox>.5){vec3 a=(uB1-vWp)/rr,b=(uB0-vWp)/rr,q=max(a,b);rr=vWp+rr*min(min(q.x,q.y),q.z)-uPP;}
@@ -29,17 +41,17 @@ export function bagt(g,kort,sk){
      #endif
     }`)
    .replace('#include <tonemapping_fragment>','{float f=step(uFok.x,vWp.x)*step(uFok.y,vWp.z)*step(vWp.x,uFok.z)*step(vWp.z,uFok.w);gl_FragColor.rgb*=mix(1.,.2,uDaemp*(1.-f));}\n#include <tonemapping_fragment>');};
- m.customProgramCacheKey=()=>'b'+(g.t?1:0)+(g.v?1:0)+(g.mat==='skaerm'?'s':'');return m;}
+ m.customProgramCacheKey=()=>'b'+(g.t?1:0)+(g.v?1:0)+(g.mat==='skaerm'?'s':'')+(VALG.lamper?'':'0')+(VALG.relief?'r':'')+(kort&&kort.k0?'t':'');return m;}
 /* glas: spejling oven på det, man ser igennem */
 export function glas(op=.05,styrke=1,frost=0){const m=new T.MeshStandardMaterial({color:frost?0xf4f6f4:0xffffff,roughness:frost?.5:.04,metalness:0,transparent:true,opacity:op,depthWrite:false,side:T.DoubleSide});m.envMapIntensity=styrke;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform vec3 uSky,uSun,uLamp,uPP,uB0,uB1;uniform float uBox,uRef;').replace('#include <opaque_fragment>',`vec3 gd=uSky*.35+uSun*.05;vec3 rr=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);if(uBox>.5){vec3 a=(uB1-vWp)/rr,b=(uB0-vWp)/rr,q=max(a,b);rr=vWp+rr*min(min(q.x,q.y),q.z)-uPP;}
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform vec3 uSky,uSun,uLamp,uPP,uB0,uB1;uniform float uBox,uRef;').replace('#include <lights_fragment_begin>',begynd()).replace('#include <opaque_fragment>',`vec3 gd=uSky*.35+uSun*.05;vec3 rr=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);if(uBox>.5){vec3 a=(uB1-vWp)/rr,b=(uB0-vWp)/rr,q=max(a,b);rr=vWp+rr*min(min(q.x,q.y),q.z)-uPP;}
    vec3 re=vec3(0.);
    #ifdef USE_ENVMAP
    re=textureCubeUV(envMap,rr,roughnessFactor).rgb;
    #endif
    float fr=(.06+.94*pow(1.-min(abs(dot(geometryViewDir,geometryNormal)),1.),5.))*envMapIntensity;fr=min(fr,.92);float al=1.-(1.-fr)*(1.-opacity);outgoingLight=(re*fr+gd*opacity*(1.-fr))/max(al,.001);diffuseColor.a=al;
-   #include <opaque_fragment>`);};m.customProgramCacheKey=()=>'glas';return m;}
+   #include <opaque_fragment>`);};m.customProgramCacheKey=()=>'glas'+(VALG.lamper?'':'0');return m;}
 export function lampe(){const m=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 tone;varying vec3 vTone;varying float vNv;').replace('#include <project_vertex>','#include <project_vertex>\nvTone=tone.rgb*tone.rgb;vNv=abs(dot(normalize(normalMatrix*normal),normalize(mvPosition.xyz)));');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vTone;varying float vNv;uniform float uTaend;uniform vec3 uSky;').replace('#include <color_fragment>','float st=max(max(vTone.r,vTone.g),max(vTone.b,.001));vec3 lt=vTone/st;float fo=.35+.65*vNv;diffuseColor.rgb=mix(vec3(.62)*uSky*(.55+.45*vNv),(lt*(.9+2.6*sqrt(st))+.10)*fo,uTaend);');};m.customProgramCacheKey=()=>'lampe';return m;}
 /* bølger: små fliselagte normaler, brugt til pool og hav */
 let bn=null;export function boelger(){if(bn)return bn;const n=128,h=new Float32Array(n*n),w=[];let sd=9;const r=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<26;i++){const a=r()*6.283,f=1.5+r()*r()*13;w.push([Math.round(Math.cos(a)*f),Math.round(Math.sin(a)*f),r()*6.283,1/(1.5+f*.8)]);}
@@ -77,11 +89,11 @@ export const _gz=gz;
 /* udpakningen kører i WebAssembly. Er det slået fra i browseren, bruges den samme udpakning i ren kode */
 let dek=null;const afkoder=()=>dek??=(async()=>{try{await T.MeshoptDecoder.ready;if(T.MeshoptDecoder.decodeVertexBuffer)return T.MeshoptDecoder;}catch(e){}return(await import('/lib/meshopt-ren.js?v=1')).MeshoptDecoder;})();
 export async function hent(n,frem){
- const [D,raw,k,t]=await Promise.all([afkoder(),fetch(M+n+'.bin?v='+V).then(async r=>{if(!r.ok)throw new Error(n);const tot=+r.headers.get('content-length')||0;if(!r.body||!tot||!frem)return r.arrayBuffer();const rd=r.body.getReader(),ch=[];let l=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);l+=value.length;frem(l/tot);}return new Blob(ch).arrayBuffer();}),n.endsWith('-lod')?null:lyskort(n+'-l'),n.endsWith('-lod')?null:tl.loadAsync(M+n+'-t.webp?v='+V)]);
+ const [D,raw,k,t,k0]=await Promise.all([afkoder(),fetch(M+n+'.bin?v='+V).then(async r=>{if(!r.ok)throw new Error(n);const tot=+r.headers.get('content-length')||0;if(!r.body||!tot||!frem)return r.arrayBuffer();const rd=r.body.getReader(),ch=[];let l=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);l+=value.length;frem(l/tot);}return new Blob(ch).arrayBuffer();}),n.endsWith('-lod')?null:lyskort(n+'-l'),n.endsWith('-lod')?null:tl.loadAsync(M+n+'-t.webp?v='+V),VALG.tomt?lyskort(n+'0-l').catch(()=>null):null]);
  if(t){t.flipY=false;t.generateMipmaps=false;t.minFilter=T.LinearFilter;}
  const B=await pakUd(raw),hl=new DataView(B.buffer,B.byteOffset).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(B.subarray(4,4+hl))),o0=4+hl;
  const ud=(r,n,s)=>{const a=new Uint8Array(n*s);D.decodeVertexBuffer(a,n,s,B.subarray(o0+r[0],o0+r[0]+r[1]));return a;};
- const grp=new T.Group(),lag={},kort={k,t};
+ const grp=new T.Group(),lag={},kort={k,t,k0};
  for(const g of J.grp){const G=new T.BufferGeometry(),p=new Uint16Array(ud(g.p,g.nv,8).buffer),P=new Float32Array(g.nv*3),e=[0,1,2].map(i=>(J.hi[i]-J.lo[i])/65535);for(let i=0;i<g.nv;i++)for(let c=0;c<3;c++)P[i*3+c]=J.lo[c]+p[i*4+c]*e[c];
   G.setAttribute('position',new T.BufferAttribute(P,3));if(g.n)G.setAttribute('normal',new T.BufferAttribute(new Int8Array(ud(g.n,g.nv,4).buffer),4,true));
   if(g.u){const u=new Uint16Array(ud(g.u,g.nv,4).buffer),Q=new Float32Array(g.nv*2);for(let i=0;i<g.nv;i++){Q[i*2]=g.ul[0]+u[i*2]*(g.uh[0]-g.ul[0])/65535;Q[i*2+1]=g.ul[1]+u[i*2+1]*(g.uh[1]-g.ul[1])/65535;}G.setAttribute('uv',new T.BufferAttribute(Q,2));}

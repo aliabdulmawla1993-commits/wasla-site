@@ -403,7 +403,7 @@ async function stock(){
     hung++;const st=$('strm');st.textContent='Hænger varer op · '+hung+' af '+P.length;if(hung===P.length)st.classList.remove('on');
   };
   const T=(q)=>P.filter(q).map(put),mid=P.filter(p=>p.w==='back').sort((a,b)=>Math.abs(a.x)-Math.abs(b.x)).map(put);
-  const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand,loadStaff];
+  const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand];
   $('strm').classList.add('on');
   await Promise.all(Array.from({length:4},async()=>{for(let j;(j=Q.shift());)try{await j();}catch(e){console.warn('vare',e);}}));
   $('strm').classList.remove('on');window.BUTIK_ALL=true;
@@ -595,20 +595,6 @@ const STAFF={x:4.72,z:2.45,ry:-Math.PI/2};
 const LINES=['Hej og velkommen i Kælderen! 👋','Tryk på en jakke, så kan du se den helt tæt på.','Brug kortet, hvis du vil hen til en bestemt afdeling.','Sig til, hvis du vil have hjælp til størrelsen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();
 bub.onclick=()=>staffTalk(true);
-async function loadStaff(){
-  const [g,aj]=await Promise.all([load('medarbejder'),fetch(M+'medarbejder-anim.json').then(r=>r.json())]);
-  staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{x.envMapIntensity=.9;if(x.map)x.map.anisotropy=4;});}});
-  staffW=fit(staff,{h:1.8},'bottom',new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);block(STAFF.x,STAFF.z,.55,.55);
-  // blød skygge under fødderne
-  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64);
-  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(STAFF.x,.012,STAFF.z);scene.add(sh);
-  R.compileAsync(staffW,cam,scene).catch(()=>{});mixer=new THREE.AnimationMixer(staff);
-  aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>{acts[cl.name]=mixer.clipAction(cl);});
-  if(acts.idle){acts.idle.play();acts.idle.time=Math.random()*2;}
-  if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);acts.agree.clampWhenFinished=false;}
-  mixer.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});
-  drawMap();
-}
 function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
 function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(force||bubI===0)nod();}
 function staffTick(dt){if(!staff)return;mixer.update(still?0:dt);
