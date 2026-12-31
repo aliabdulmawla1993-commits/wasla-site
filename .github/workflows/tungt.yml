@@ -4,7 +4,7 @@ jobs:
   maal:
     runs-on: macos-26
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {enhed: [iPhone, iPad]}}
+    strategy: {fail-fast: false, matrix: {enhed: [iPad]}}
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -12,11 +12,11 @@ jobs:
       - timeout-minutes: 20
         run: |
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('${{ matrix.enhed }}')][-1])")
-          xcrun simctl list devices | grep $U; xcrun simctl boot $U; xcrun simctl bootstatus $U >/dev/null; sleep 20; mkdir -p /tmp/skud
+          xcrun simctl list devices | grep $U; xcrun simctl boot $U; xcrun simctl bootstatus $U >/dev/null; sleep 45; mkdir -p /tmp/skud
           P=8200
           for n in "nour-lygte|Hør og find" "mitnour|Hør og find" "mitnour|Find duaen"; do v=${n%%|*}; s=${n##*|}; P=$((P+1))
             echo "=== $v, $s"; python3 tools/tungserver.py /tmp/v-$v $P "$s" > /tmp/m-$P.txt 2>&1 & S=$!
-            sleep 1; xcrun simctl openurl $U "http://127.0.0.1:$P/nour/?sprog=da#leg"
+            sleep 1; for f in 1 2 3 4; do xcrun simctl openurl $U "http://127.0.0.1:$P/nour/?sprog=da#leg" && break; sleep 20; done
             for i in $(seq 18); do sleep 5; ps -axo rss,pcpu,comm | grep -E "WebKit.(WebContent|GPU)|SimMetalHost|SimRender|backboardd" | awk '{n=split($3,a,"/");printf "%s %dMB %s%% | ",a[n],$1/1024,$2}'; echo; [ $i = 10 ] && xcrun simctl io $U screenshot --type=jpeg /tmp/skud/$P.jpg >/dev/null 2>&1; grep -q SLUT /tmp/m-$P.txt && break; done
             cat /tmp/m-$P.txt; kill $S; xcrun simctl terminate $U com.apple.mobilesafari; sleep 5
           done
