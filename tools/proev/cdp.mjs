@@ -2,7 +2,7 @@
 import {spawn} from 'child_process';import fs from 'fs';import os from 'os';import path from 'path';
 export const vent=ms=>new Promise(r=>setTimeout(r,ms));
 const CH='/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-export async function start({port=9333,vp=[390,780],args=[]}={}){
+export async function start({port=9333,vp=[390,780],args=[]}={}){port+=+(process.env.CDP_PLUS||0);/* to runder ad gangen må ikke bruge samme browser */
  const d=fs.mkdtempSync(path.join(os.tmpdir(),'nour-'));const exe=fs.existsSync(CH)?CH:'/usr/bin/google-chrome';
  const p=spawn(exe,['--no-sandbox',`--remote-debugging-port=${port}`,`--user-data-dir=${d}`,'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost',`--window-size=${vp[0]},${vp[1]+90}`,...args,'about:blank'],{stdio:'ignore'});
  let v;for(let i=0;i<60;i++){try{v=await(await fetch(`http://localhost:${port}/json/version`)).json();break}catch(e){await vent(250)}}
