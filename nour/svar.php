@@ -19,7 +19,7 @@ $mere=[]; if($gl){
  $ret=[]; foreach(array_slice(is_array($d['ret']??null)?$d['ret']:[],0,60) as $x){ if(!is_array($x)||!$id($x['i']??null)) continue; $n=$x['n']??''; $y=$r($x['r']??'',1000);
   if($y===''||!is_string($n)||!preg_match('/^[a-z]?\d{0,2}$/D',$n)) continue; $ret[]=['i'=>$x['i'],'n'=>$n,'u'=>$r($x['u']??'',160),'r'=>$y]; }
  if(!$ok&&!$ret) ud(400,['ok'=>false]);
- $mere=['ser'=>($d['ser']??'')==='sprog'?'sprog':'indhold','navn'=>$r($d['navn']??'',80),'rolle'=>$r($d['rolle']??'',80),'vis'=>($d['vis']??false)===true,'ok'=>$ok,'ret'=>$ret];
+ $navn=$r($d['navn']??'',80); $mere=['ser'=>($d['ser']??'')==='sprog'?'sprog':'indhold','navn'=>$navn,'rolle'=>$r($d['rolle']??'',80),'vis'=>$navn!==''&&($d['vis']??false)===true,'ok'=>$ok,'ret'=>$ret];
  $t='Gennemlæsning: '.count($ok).' læst, '.count($ret).' rettelser'; }
 if($s<0||$s>5||($s===0&&mb_strlen($t)<3)) ud(400,['ok'=>false]);
 $k=$d['k']??''; if(!$gl&&!in_array($k,['ros','forbedring','kritik','fejl','oenske','andet'],true)) $k='andet';
