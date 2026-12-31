@@ -25,6 +25,6 @@ TRYGT FOR FAMILIEN
 • Alt indhold ligger i appen og virker uden internet
 • Links ud af appen ligger bag en forældrelås
 
-Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en AI-genereret version af Alis stemme (Ali står bag Mit Nour). På de andre sprog er de tekst. Koranen er tekst og bliver aldrig læst op af en kunstig stemme.
+Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en AI-genereret version af Alis stemme (Ali står bag Mit Nour). På de andre sprog er de tekst. De arabiske bogstaver, ord og tal bliver sagt af telefonens egen arabiske stemme, hvis den har en. Koranen er tekst og bliver aldrig læst op af en kunstig stemme.
 
 Historiernes kilder er angivet. Appen er endnu ikke gennemgået af en imam eller islamlærer. Ser I en fejl, så skriv til os i appen.

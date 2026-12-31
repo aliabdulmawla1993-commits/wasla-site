@@ -25,6 +25,6 @@ SAFE FOR THE FAMILY
 • All content is inside the app and works without internet
 • Links out of the app are behind a parental gate
 
-The app is in Danish, English, Arabic, Urdu, Persian, Kurdish and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Quran is text and is never read by an artificial voice.
+The app is in Danish, English, Arabic, Urdu, Persian, Kurdish and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Arabic letters, words and numbers are spoken by the phone's own Arabic voice, if it has one. The Quran is text and is never read by an artificial voice.
 
 The sources of the stories are given. The app has not yet been reviewed by an imam or a teacher of Islam. If you spot a mistake, write to us in the app.
