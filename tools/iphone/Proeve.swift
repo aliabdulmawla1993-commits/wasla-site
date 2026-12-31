@@ -117,8 +117,9 @@ final class Proeve: XCTestCase {
         guard aabn("cases/butik-3d.html", "window.BUTIK_OK") else { return }
         billede("start"); ventJs("alle varer er hentet", "window.BUTIK_ALL", 200); fart("butikken")
         js("BUTIK.skip();return 1"); traek(0.75, 0.4, 0.35, 0.4); billede("traek")
-        js("BUTIK.openLook();return 1"); sov(9); billede("look"); fart("prøverummet")
-        tryk("#looka", 3); if tryk("#lookd", 5) { billede("maerkeseddel"); if tryk("#ldd", 2) { delemenu("look") }; tryk("#ldx", 2) }
+        js("BUTIK.openLook();return 1"); sov(14); billede("look"); fart("prøverummet")
+        if tryk("#lookd", 5) { billede("maerkeseddel"); if tryk("#ldd", 2) { delemenu("look") }; tryk("#ldx", 2) }
+        tryk("#looka", 3)
         js("BUTIK.openKasse();return 1"); sov(7); billede("kassen"); tryk("#kb", 9); billede("bon")
         sig("kassen siger: " + js("return document.getElementById('kh').textContent+' / '+document.getElementById('kt').textContent"))
         tryk("#kasx", 2); paaTvaers("butik")
@@ -129,14 +130,16 @@ final class Proeve: XCTestCase {
         billede("start"); fart("butikken"); js("TOY.skip();return 1"); traek(0.75, 0.4, 0.35, 0.4)
         js("TOY.aabnByg();return 1"); sov(7); billede("byggebord"); tryk("#bhus", 6); billede("hus"); fart("byggebordet"); tryk("#bkob", 4); billede("i-kurven")
         js("TOY.stLuk();return 1"); sov(2)
-        js("const v=TOY.VARE.find(v=>v.model)||TOY.VARE[0];TOY.aabnVis(v);return v.n||v.t"); sov(6); billede("vare-i-3d"); traek(0.7, 0.45, 0.35, 0.45)
+        js("const q=TOY.items.find(o=>o.userData.p&&o.userData.p.model);TOY.openCard(q);return q.userData.p.n"); sov(4); billede("vare"); tryk("#c3d", 6); billede("vare-i-3d"); traek(0.7, 0.45, 0.35, 0.45)
         js("TOY.stLuk();return 1"); sov(2); tryk("#bagbtn", 3); billede("kurv"); tryk("#close", 2); paaTvaers("klodsen")
     }
     func testBiograf() {
         navn = "biograf"
         guard aabn("cases/bio.html", "window.BIO_OK") else { return }
-        billede("start"); fart("salen"); if tryk("#best", 6) { billede("plads") }
-        fart("pladsen"); tryk("#laen", 4); tryk("#pop", 3); billede("popcorn"); traek(0.7, 0.35, 0.25, 0.35); billede("kig-til-siden")
+        let film = "const o=[...BIO.VID.values()][0],v=o&&o.v;return v?'film: står stille='+v.paused+' tid='+v.currentTime.toFixed(1)+' klar='+v.readyState+' | lærred='+(BIO.paa&&BIO.paa.tagName)+' lys='+BIO.SAL.N2.filmM+' forhæng='+BIO.SAL.N2.aabM:'ingen film'"
+        billede("start"); sig(js(film)); fart("salen"); sig(js(film)); billede("salen"); sov(4); sig(js(film)); billede("salen2")
+        if tryk("#best", 6) { sig(js(film)); billede("plads"); sov(4); sig(js(film)); billede("plads2") }
+        fart("pladsen"); tryk("#laen", 4); sig(js(film)); tryk("#pop", 3); billede("popcorn"); traek(0.7, 0.35, 0.25, 0.35); sig(js(film)); billede("kig-til-siden")
         if tryk("#del", 2) { delemenu("udsigt") }
         tryk("#pay", 4); billede("koeb"); paaTvaers("biograf")
     }
@@ -147,7 +150,11 @@ final class Proeve: XCTestCase {
         fart("pladsen")
         sig("PLADSEN I 3D: " + js("const i=ST.grp[Math.floor((ST.grp.length-1)/2)],s=ST.seats[i],e=ST.st.eye;return 'afstand '+Math.hypot(s.x-e.x,s.z-e.z).toFixed(2)+' m, øjet '+(e.y-(s.yb??s.y)).toFixed(2)+' m over sædet, sektion '+s.sec+' række '+s.row+' plads '+s.num"))
         sig("OPTAGER: " + js("return typeof MediaRecorder+' '+['video/mp4','video/webm'].map(t=>t+'='+(window.MediaRecorder?MediaRecorder.isTypeSupported(t):'-')).join(' ')"))
-        tryk("#fMaal", 14); billede("maal"); if tryk("#delM", 22) { billede("film"); if tryk("#fDel", 2) { delemenu("film") }; tryk("#fX", 2) }
+        tryk("#fMaal", 6); billede("angreb")
+        if ventJs("knappen til filmen kommer", "!document.getElementById('delM').hidden", 90) {
+            billede("maal"); tryk("#delM", 6); billede("optager"); ventJs("filmen er færdig", "ST.kFil", 120); sov(2); billede("film")
+            sig("filmen: " + js("return ST.kFil?ST.kFil.type+' '+ST.kFil.size+' byte':'ingen'")); if tryk("#fDel", 2) { delemenu("film") }; tryk("#fX", 2)
+        }
         paaTvaers("stadion")
     }
     func testTaarn() {

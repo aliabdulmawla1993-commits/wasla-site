@@ -197,7 +197,7 @@ function klubUI(){const d=del3(KL.navn);udehold(d.kort);const r=document.documen
 
 /* ---------- billetterne: kort, kategorier og valg ---------- */
 let filt=0,vis='kamp',sel=-1,grp=[],qty=2,W=null,G=null,klar=false;const EGEN=()=>new Set(grp),FS=(()=>{const l=secs[121].list;return seats[l[l.length>>1]].s;})(),friAlt=seats.reduce((a,s)=>a+(s.sold?0:1),0);
-$('#fri').textContent=`${ens(friAlt)} ledige.`;
+$('#fri').textContent=`${ens(friAlt)} af ${ens(seats.length)} er ledige.`;
 const flade=sc=>{const Tt=sc.ring,i=Tt.d0-.5,y=Tt.d0+Tt.dr*(Tt.rows-1)+.5,g=.9/LT,a=sc.s0+g,b=sc.s1-g,P=[],n=sc.pos==='corner'?9:1;for(let j=0;j<=n;j++)P.push(pt(i,a+(b-a)*j/n));for(let j=n;j>=0;j--)P.push(pt(y,a+(b-a)*j/n));return'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';};
 $('#map').innerHTML=`<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"><rect x="-57" y="-38.5" width="114" height="77" rx="2" fill="#256b2d" stroke="none"/><rect x="-52.5" y="-34" width="105" height="68"/><path d="M0-34V34M-52.5-20.2h16.5v40.4h-16.5M52.5-20.2h-16.5v40.4h16.5"/><circle r="9.2"/></g>`+Object.values(secs).map(sc=>`<path d="${flade(sc)}" data-s="${sc.id}" fill="${CATS[sc.cat].c}" tabindex="0" role="button" aria-label="Sektion ${sc.id}, ${kr(CATS[sc.cat].p)}, ${secFree(sc)} ledige"/>`).join('')+'<circle id="dot" r="3" fill="#ff5a3c" stroke="#fff" stroke-width="1.2" style="display:none;pointer-events:none"/>';
 const KAPN='Tryk på en sektion, og vælg dit sæde.';$('#mapcap').textContent=KAPN;
