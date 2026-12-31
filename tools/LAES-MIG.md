@@ -15,3 +15,6 @@ Grenen er kun til prøver og må ikke flettes ind i `mitnour`.
 - `proev/kortrunde.sh`: den korte række efter små ændringer i tekster
 - `proev/tilbage.mjs <port> <sprog>`: telefonens tilbage-knap i film, historie, sura, spil og delt link
 - `proev/tekster.mjs <port> [ar]`: rundtur på hele siden; finder tekst, der stadig er dansk. `proev/kodetekst.mjs` finder tekster i koden uden oversættelse (kræver acorn og acorn-walk)
+- `proev/senliste.mjs <port> <sprog>`: delt link på langsomt net, hvor listen over stemmer kommer for sent. `proev/langsomt.mjs <port> <sprog>`: hver side på langsomt net; der må ikke komme fejlbeskeder undervejs
+- `proev/fuldrunde.sh`: hele rækken før en udgivelse
+- `proev/laesehent.mjs <port> <fil>` og derefter `proev/laesesider.mjs <mappe> <fil> <dato>`: laver siderne `historie/<id>/[<sprog>/]` og `sitemap.xml` igen. Kør dem, hver gang en historie, et svar eller en kilde er ændret. `proev/laesetest.mjs <port> <fil>` efterprøver dem ord for ord
