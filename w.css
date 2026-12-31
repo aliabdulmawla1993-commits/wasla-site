@@ -152,7 +152,7 @@ blockquote em{color:var(--green)}
 .action p.mut{margin-top:24px;font-size:18px}
 .clinks{display:flex;flex-direction:column;gap:6px;margin-top:30px}
 .clinks a{font-size:22px;font-weight:700;text-decoration:none;border-bottom:1px solid #4a63e2;padding:12px 0;display:flex;justify-content:space-between}
-.clinks a:after{content:"→";color:var(--mint);transition:transform .3s}.clinks a:hover:after{transform:translateX(6px)}
+.clinks a:after{content:"→";color:var(--mint);transition:transform .3s}.clinks a:hover:after{transform:translateX(6px)}[dir=rtl] .clinks a:after{content:"←"}[dir=rtl] .clinks a:hover:after{transform:translateX(-6px)}
 .card{background:var(--ink2);border:1px solid #4a63e2;border-radius:var(--r);padding:32px}
 .card form{display:flex;flex-direction:column}
 label{font-size:14px;color:var(--mut);margin:14px 0 6px}

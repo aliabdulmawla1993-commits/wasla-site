@@ -75,21 +75,22 @@ FANER = {
     'priser': (('Priser', 'Prices', 'الأسعار'), None),
     'om': (('Om', 'About', 'من نحن'), None),
 }
+AAR = 2027  # årstallet i sidefoden på alle sider
 KUN_DANSK = ('frisoer', 'restaurant', 'butik', 'maegler', 'koereskole')  # branchesiderne findes kun på dansk: på engelsk og arabisk er Brancher en fane uden undersider
 X = {
     'da': dict(menu='Menu', hjem='Wasla forside', under='Vis sider under ', book='Book en snak', skriv='Send en besked', ord='Wasla er arabisk og betyder forbindelse.',
                hjemmesider='Hjemmesider', ydelser='Ydelser', wasla='Wasla', steder='Webdesigner i', guider='Godt at vide', wa='WhatsApp',
-               fine='© 2026 Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.',
+               fine=f'© {AAR} Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.',
                g=[('guide', 'Hvad koster en hjemmeside?'), ('sikker', 'Case: SikkerTrafikant'), ('saelg', 'Sælg bolig uden mægler'), ('sammen', 'Sådan arbejder vi')],
                rest=[('om', 'Om Wasla'), ('cases', 'Cases'), ('eksempler', '33 eksempler'), ('priser', 'Priser og pakker'), ('sprogpriser', 'Priser på fem sprog'), ('vilkaar', 'Handelsbetingelser'), ('privat', 'Privatlivspolitik')]),
     'en': dict(menu='Menu', hjem='Wasla home', under='Show pages under ', book='Book a chat', skriv='Send a message', ord='Wasla is Arabic for connection.',
                hjemmesider='Websites', ydelser='Services', wasla='Wasla', steder='', guider='In Danish', wa='WhatsApp',
-               fine='© 2026 Wasla · wasla.dk · Photos in the examples are from Pexels.',
+               fine=f'© {AAR} Wasla · wasla.dk · Photos in the examples are from Pexels.',
                g=[('guide', 'What does a website cost?'), ('sikker', 'Case: SikkerTrafikant'), ('saelg', 'Sell your home yourself')],
                rest=[('om', 'About Wasla'), ('cases', 'Cases'), ('eksempler', '33 examples'), ('priser', 'Prices and packages'), ('sprogpriser', 'Prices in five languages'), ('vilkaar', 'Terms of sale (Danish)'), ('privat', 'Privacy policy (Danish)')]),
     'ar': dict(menu='القائمة', hjem='الصفحة الرئيسية لوصلة', under='اعرض صفحات ', book='احجز محادثة', skriv='أرسل رسالة', ord='وصلة كلمة عربية تعني التواصل.',
                hjemmesider='المواقع', ydelser='الخدمات', wasla='وصلة', steder='', guider='بالدنماركية', wa='واتساب',
-               fine='© 2026 وصلة · wasla.dk · صور الأمثلة من Pexels.',
+               fine=f'© {AAR} وصلة · wasla.dk · صور الأمثلة من Pexels.',
                g=[('guide', 'كم يكلف الموقع؟'), ('sikker', 'دراسة حالة: SikkerTrafikant'), ('saelg', 'بع منزلك بنفسك')],
                rest=[('om', 'من نحن'), ('cases', 'أعمالنا'), ('eksempler', '33 مثالًا'), ('priser', 'الأسعار والباقات'), ('sprogpriser', 'الأسعار بخمس لغات'), ('vilkaar', 'شروط البيع (بالدنماركية)'), ('privat', 'سياسة الخصوصية (بالدنماركية)')]),
 }

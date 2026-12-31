@@ -34,7 +34,7 @@
  .top .menu.faner>a[aria-current]::after,.top .menu.faner .mi>a[aria-current]::after,.top .menu.faner .mi>a.her::after{background:#ffb07c;opacity:1}
  header.top.sc .menu.faner,header.top.navopen .menu.faner{display:none}
  /* siderne begynder lidt længere nede, så fanerne ikke ligger oven på teksten */
- .lhero,.chero,.khero,.mhero{padding-top:150px}
+ .lhero,.chero,.khero,.mhero{padding-top:150px}.qhero{padding-top:138px}
 }
 
 /* sidefoden */

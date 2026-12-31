@@ -11,7 +11,7 @@ window.WASLA_CONFIG = {
 ```
 
 Ret filen direkte på GitHub (blyanten), tryk "Commit changes", og siden er opdateret efter ca. 1 minut.
-Når du har ændret `config.js`, så hæv tallet i `?v=1` i `tools/post.py` (V['config']) og kør trinnene under "Byg siden", eller bed os om det, så browsere henter den nye fil.
+Når du har ændret `config.js`, så hæv `config` i `V` i `tools/faner/byg.py`, og kør den, så browsere henter den nye fil.
 
 ---
 
@@ -101,35 +101,34 @@ Uden nøgle bruger målingen Googles fælles kvote og fejler ofte med 429. Så v
 
 ---
 
-## Byg siden
+## Siderne og fanerne (tools/faner, 1.1.2027)
 
-Flere sider er genereret af Python-scripts. Ret i scriptet, ikke i HTML-filen, ellers overskrives rettelsen:
+Siden har faner øverst og en side til hver ydelse, på dansk, engelsk og arabisk. Ret i kilden, og kør `python3 tools/faner/byg.py`. Se `git diff`, før noget lægges ud.
 
-| Fil | Bygges af |
+| Det vil du rette | Her står det |
 |---|---|
-| `index.html` | `tools/ro/home.py` |
-| `en/index.html`, `ar/index.html` | `tools/ro/i18n_build.py` (oversættelser i `tools/ro/i18n.py`) |
-| `webdesigner-*/`, `hjemmeside-til-*/`, `hvad-koster-en-hjemmeside/`, `case-sikkertrafikant/` | `tools/ro/local.py` |
-| `skabeloner.html`, `skabeloner/*.html` | `tools/ro/build.py` |
+| Fanerne, menuen, sidefoden, sidernes adresser, ydelsernes navne og priser, årstallet | `tools/faner/menu.py` |
+| Teksten på en side og de korte afsnit på forsiden | `tools/faner/da.py`, `en.py` og `ar.py` |
+| Afsnit, som flere sider deler (Sådan foregår det, pakkerne, gratis tjek) | `tools/faner/dele/<sprog>/` |
+| De 33 eksempler og sammenligningen af pakkerne | `tools/faner/eksempler.json` og `pakker.json` |
+| Udseendet | `faner.css` (faner og sidefod), `side.css` (siderne), `w.css` (forsiden) |
 
-> **Vigtigt (23. dec. 2026):** Flere sider er siden rettet i hånden. Kører man scripterne nu, forsvinder omkring 800 linjer, især i `skabeloner/`. Ret derfor teksten både i scriptet og i HTML-filen, og tjek `git diff`, før noget udgives.
+- `byg.py` skriver ydelsessiderne, sætter samme menu og sidefod på de sider, der er skrevet i hånden (brancher, byer, guider, vilkår og de tre forsider), fylder forsidens afsnit mellem `<!-- faner:… -->`, opdaterer `sitemap.xml` og kører `tools/cases/byg.py`.
+- `python3 tools/faner/byg.py --tjek` skriver intet, men siger til, hvis noget er forældet, et link eller et anker mangler, eller en titel eller beskrivelse er for lang til Google.
+- Ny side: giv den en adresse på alle tre sprog i `S` og et navn i `N` (menu.py), sæt den i en fane i `FANER`, og skriv teksten i `da.py`, `en.py` og `ar.py`. Findes en side kun på dansk, så skriv den i `KUN_DANSK`.
+- Hver side skal kunne noget, de andre ikke kan: sit eget søgeord i titel og overskrift, egne svar og et eksempel. Lav ikke to sider om det samme.
+- Rettes en css- eller js-fil, så hæv dens nummer i `V` i `byg.py`.
+- Gamle links til forsiden, fx `/#priser`, sendes videre af linjen øverst i de tre forsider. Lad den stå.
+- Brancher, byer og guider rettes direkte i deres egen `index.html`. Skabelonerne har deres egne værktøjer, se længere nede.
+- Kør ikke `tools/ro/home.py`, `i18n_build.py`, `local.py` eller `build.py`. De laver de gamle udgaver af siderne.
 
-Kør i rækkefølge:
-
-```
-python3 tools/ro/home.py
-python3 tools/ro/i18n_build.py
-python3 tools/ro/local.py
-python3 tools/post.py
-```
-
-`tools/post.py` sætter favicon, `config.js`, `site.js` (mobilmenu, ring-knap, bundbjælke, samtykke) og `leads.js` på alle Waslas egne sider.
+`tools/post.py` sætter favicon, `config.js`, `site.js` og `leads.js` på en helt ny side, der er skrevet i hånden.
 
 ## Til redaktøren
 
 **Tekster:** Skriv kun det, vi kan dokumentere. Ejerskab: "Det er jeres, når det er betalt. I beholder det, I har betalt for." "Cirka 14 dage" har altid forbeholdet "når vi har jeres tekster, billeder og godkendelser". Lov ikke et bestemt antal kunder eller en bestemt placering på Google. Vi svarer på dansk, arabisk og engelsk; prissiden kan også læses på kurdisk og tyrkisk. SikkerTrafikant omtales som Alis egen køreskole. Bogføring: "Ali gennemgår selv hver post". Foto: "vi tager billeder". Google Analytics starter først efter ja.
 
-FAQ-svarene ligger i `tools/ro/local.py` (og direkte i `some.html`). De er gennemgået 28. dec. 2026.
+Svarene på spørgsmål ligger i `tools/faner/da.py`, `en.py` og `ar.py`. På brancher, byer, guider og `some.html` står de i selve siden, både i teksten og i data til Google: ret begge steder.
 
 ## Status (17. dec. 2026)
 - GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
@@ -190,12 +189,12 @@ Alle kort står i `tools/cases/kort.json`: billede, link, mærkat, titel og teks
 
 - Efter rettelser: `python3 tools/cases/byg.py`. `--tjek` skriver intet, men siger til, hvis noget er forældet, eller et link eller billede mangler.
 - `forside` er kortene på forsiden. Hold det på fem: det første er stort, og de fire andre fylder rækkerne ud. De andre cases ligger på `/cases/`.
-- Ret ikke i kortene mellem de to mærker på forsiderne eller i `cases/index.html`: de bliver skrevet over. Top, kontakt og sidefod på `/cases/` hentes fra forsiden.
+- Ret ikke i kortene mellem de to mærker på forsiderne eller i `cases/index.html`: de bliver skrevet over. Top og sidefod på `/cases/` kommer fra `tools/faner/menu.py` og kontakten fra forsiden.
 - En ny case skal stå i `kort` og i netop én gruppe.
 - `udsnit` på et kort styrer, hvad der ses, når `/cases/` beskærer billedet (`object-position`).
 - Rigtige forretninger får deres egen side på tre sprog, `/cases/<navn>/`. Tekster, billeder og kundens farver står i `tools/cases/kunder.json`, og udseendet i `cases/kunde.css` (hæv `KCSS` i `byg.py`, når den ændres). Vis kun en forretning, når ejeren har sagt ja.
 - `link` i `kunder.json` er kundens egen adresse. Er den tom, er der ingen knap til kundens side, sætningen i `udenlink` står nederst, og siden er `noindex`, så Wasla ikke ligger foran kunden selv i Google. Sæt adressen ind, når kundens eget domæne virker, kør `byg.py`, og føj de tre sider til `sitemap.xml`.
-- "Alle cases" på en demo peger på `/cases/`. Menupunktet Cases peger på forsidens `#cases`.
+- "Alle cases" på en demo peger på `/cases/`. Det samme gør fanen Cases.
 
 ## Øriget og Første uge i Danmark (cases/oeriget/ og cases/foerste-uge/)
 
@@ -244,7 +243,7 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 - Listen til tjeneren er altid på dansk først. Har gæsten valgt noget fra, står det i rødt øverst og ved de retter, der alligevel indeholder det.
 - `/qr-menu/` er siden til ejeren (engelsk og arabisk med `?l=en` og `?l=ar`). Den danske tekst står i HTML'en, de to andre sprog i `tekst.js`. `side.js` styrer prøven, prisknapperne og print. `skilt.js` tegner skiltene (`kurt`, `enkel`, `fliser`, `tern`, `markise`) til skærm, billede og papir.
 - `lib/qr.js` laver selve koden uden tjenester udefra: `QR.svg(tekst)`, `QR.bedst(tekst)` og `QR.dele(tekst)`. Koden kan kun scannes, når øjnene kigger lige ud, så `QR.liv(el)` lader dem altid falde til ro. Ret ikke i mønsteret uden at scanne resultatet bagefter.
-- Pris (28.12.2026): kun QR-menuen 1.995 kr. én gang og derefter 95 kr./md. ekskl. moms, 1 måneds opsigelse. Med: hele menukortet ind (op til 100 retter), dansk, engelsk og arabisk, allergener efter kundens oplysninger, navn og farver, QR-skilte til alle borde og op til 5 rettelser om måneden. Uden for prisen: fotos, andre sprog og en side, hvor ejeren selv retter. QR-menuen er med i en ny hjemmeside. Prisen står på `/qr-menu/`, de tre forsider (ydelser og engangspris), `/hjemmeside-til-restaurant/`, prislisten i `alt.html` (`EXTRAS` på fem sprog), vilkårene og i chatten (`wchat.js`). Ret alle steder på én gang.
+- Pris (28.12.2026): kun QR-menuen 1.995 kr. én gang og derefter 95 kr./md. ekskl. moms, 1 måneds opsigelse. Med: hele menukortet ind (op til 100 retter), dansk, engelsk og arabisk, allergener efter kundens oplysninger, navn og farver, QR-skilte til alle borde og op til 5 rettelser om måneden. Uden for prisen: fotos, andre sprog og en side, hvor ejeren selv retter. QR-menuen er med i en ny hjemmeside. Prisen står på `/qr-menu/`, i `tools/faner/` (`menu.py` og prislisten på de tre sprog), på `/hjemmeside-til-restaurant/`, prislisten i `alt.html` (`EXTRAS` på fem sprog), vilkårene og i chatten (`wchat.js`). Ret alle steder på én gang.
 - Til en rigtig kunde: kopiér `menu/` over på kundens side, skriv retterne i `retter.js`, og fjern bjælken og linjerne med "Eksempel". Lad kunden læse allergenerne igennem, før koden kommer på bordet.
 
 ## Prøv siden som kunde (tools/test, 29.12.2026)

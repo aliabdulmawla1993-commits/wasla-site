@@ -24,7 +24,7 @@ ORD = {
     'en': dict(faq=('Questions', 'What people', 'usually ask.'), ogsaa='Read more', laes='Read more', pil='→', proev='Try the example', alle='See all', ring='Call +45 60 48 44 70'),
     'ar': dict(faq=('أسئلة', 'أكثر ما', 'نُسأل عنه.'), ogsaa='اقرأ أيضًا', laes='اقرأ المزيد', pil='←', proev='جرّب المثال', alle='شاهد الكل', ring='اتصل <bdi dir="ltr">+45 60 48 44 70</bdi>'),
 }
-QRFINE = {'da': '© 2026 Wasla · wasla.dk · Stederne i eksemplerne er opdigtede. Fotos fra Pexels.', 'en': '© 2026 Wasla · wasla.dk · The places in the examples are made up. Photos from Pexels.', 'ar': '© 2026 وصلة · wasla.dk · الأماكن في الأمثلة غير حقيقية. الصور من Pexels.'}
+QRFINE = {'da': f'© {M.AAR} Wasla · wasla.dk · Stederne i eksemplerne er opdigtede. Fotos fra Pexels.', 'en': f'© {M.AAR} Wasla · wasla.dk · The places in the examples are made up. Photos from Pexels.', 'ar': f'© {M.AAR} وصلة · wasla.dk · الأماكن في الأمثلة غير حقيقية. الصور من Pexels.'}
 stop = lambda t: sys.exit('STOP: ' + t)
 
 
@@ -270,7 +270,7 @@ def haandskrevne():
 
 
 def versioner(s):
-    for n, k in (('w.css', 'w'), ('w.js', 'wjs'), ('site.js', 'site'), ('leads.js', 'leads'), ('wchat.js', 'wchat'), ('flade.css', 'flade'), ('faner.css', 'faner')):
+    for n, k in (('w.css', 'w'), ('w.js', 'wjs'), ('site.js', 'site'), ('leads.js', 'leads'), ('wchat.js', 'wchat'), ('flade.css', 'flade'), ('faner.css', 'faner'), ('config.js', 'config')):
         s = re.sub(r'((?:href|src)="/?)' + re.escape(n) + r'\?v=\d+"', rf'\g<1>{n}?v={V[k]}"', s)
     return s
 
@@ -287,6 +287,7 @@ def ret(p, s):
     if f0:
         fine = [x for x in re.findall(r'<p class="fine[^"]*"[^>]*>(.*?)</p>', f0.group(0), re.S) if 'hreflang' not in x]
         fine = re.sub(r'<span class="yr">(\d+)</span>', r'\1', fine[-1]) if fine else None
+        if fine: fine = re.sub(r'© \d{4}\b', f'© {M.AAR}', fine)
         ny = M.fod(l, n, stor='class="mega"' in f0.group(0), fine=fine)
         if n == 'qr':  # siden skifter selv sprog: sidefoden findes på alle tre, og qr-menu/side.js viser den rigtige
             ny = '\n'.join(M.fod(x, 'qr', fine=QRFINE[x]).replace('<footer ', f'<footer data-l="{x}" lang="{x}" dir="{"rtl" if x == "ar" else "ltr"}"{"" if x == "da" else " hidden"} ', 1) for x in SPROG)

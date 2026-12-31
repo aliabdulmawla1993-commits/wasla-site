@@ -66,10 +66,13 @@
   /* Link i bunden af siden, så valget altid kan ændres */
   document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('[data-cookies]'); if (k && C.GA_ID) { e.preventDefault(); askConsent(); var j = document.querySelector('.wcons button'); if (j) j.focus(); } });
   function cookieLink() {
-    var p = document.querySelectorAll('footer a[href*="privatliv"]'); p = p[p.length - 1];
-    if (!p || !C.GA_ID || window.WASLA_DEMO || document.querySelector('footer [data-cookies]')) return;
-    var a = p.cloneNode(false); a.removeAttribute('id'); a.removeAttribute('data-t'); a.href = '/privatliv.html#cookies'; a.setAttribute('data-cookies', ''); a.textContent = X.ck;
-    p.parentNode.insertBefore(a, p.nextSibling); p.parentNode.insertBefore(document.createTextNode(' '), a);
+    if (!C.GA_ID || window.WASLA_DEMO) return;
+    document.querySelectorAll('footer').forEach(function (f) { /* QR-siden har en sidefod på hvert sprog */
+      var p = f.querySelectorAll('a[href*="privatliv"]'); p = p[p.length - 1];
+      if (!p || f.querySelector('[data-cookies]')) return;
+      var a = p.cloneNode(false); a.removeAttribute('id'); a.removeAttribute('data-t'); a.href = '/privatliv.html#cookies'; a.setAttribute('data-cookies', ''); a.textContent = X.ck;
+      p.parentNode.insertBefore(a, p.nextSibling); p.parentNode.insertBefore(document.createTextNode(' '), a);
+    });
   }
 
   /* ---------- Årstallet nederst på siden følger med ---------- */
