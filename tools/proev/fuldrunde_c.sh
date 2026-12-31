@@ -42,6 +42,6 @@ k smaa node smaa.mjs 8104
 k udenphp node udenphp.mjs
 k sura node sura.mjs $M samlet
 k tekster node tekster.mjs 8104 ar
-k laesetest node laesetest.mjs 8104 /tmp/laes/data.json /home/claude/samlet
+k laesetest node laesetest.mjs 8104 ${1:-/tmp/laes/data.json} /home/claude/samlet
 k stedsprog node stedsprog.mjs 8104
 echo FAERDIG >> /tmp/res/FULD

@@ -146,4 +146,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # 31.12 kl. 14: fem tekster oversat (4019a2a)
 # 31.12 kl. 14.30: delt link på langsomt net (9c20500)
 # claude/nour-hurtig 04bcedf5: tilbage på delte links og browserens oversætter
-# historiernes egne sider (nour-v56) i alle tre motorer
+# historiernes egne sider sammen med den nye oplæsning og oversættelserne (nour-v60)
