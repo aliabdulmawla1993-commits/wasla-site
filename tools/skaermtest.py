@@ -136,3 +136,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # e775740, efter ChatGPTs første runde
 # 30.12: fem nye spil, billeder på kortene, link til én historie, og siden der ikke hopper
 # 31.12: deling, der får nej, og lygten i Hør og find
+# 31.12 kl. 13: den stille lyd, spil på bærbare, suraens vindue (413fa16)
