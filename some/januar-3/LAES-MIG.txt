@@ -1,6 +1,6 @@
 To film til Wasla: "Gæt butikken" og "En hjemmeside er en burger".
 Byg igen: start en server med hjemmesiden på port 8126, og kør
   node film.mjs /arbejde/gaet 0 25.2 /arbejde/gaet/raa.mp4
-  node film.mjs /arbejde/burger 0 28.5 /arbejde/burger/raa.mp4
+  node film.mjs /arbejde/burger 0 33 /arbejde/burger/raa.mp4
 Lyden: python3 lyd/mambo.py og python3 lyd/rock.py. Læg den på med ffmpeg.
 Til "Gæt butikken" skal der ligge et billede af hver side som m_navn.jpg (624x1350).
