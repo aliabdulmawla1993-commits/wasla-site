@@ -39,7 +39,9 @@ else:
     # telefonen samler nogle af sidens linjer sammen, mens den er låst, og den første linje bagefter kan være skrevet, efter at der er trykket pause. Derfor tæller det, hvor langt fortællingen er nået, når den vækkes
     foer=[x for x in L[:a[-1]] if x['h']=='tid'][-1:]; inde=[x for x in L[a[-1]:] if x['h']=='tid']; efter=[x for x in inde if x['ur']>=L[b[-1]]['ur']][:1]; inde=efter or inde[-1:]
     gik=(inde[-1]['ur']-foer[0]['ur'])/1e3 if inde and foer else 0; laast=(L[b[-1]]['ur']-L[a[-1]]['ur'])/1e3; sek=inde[-1]['tid']-foer[0]['tid'] if gik else 0
-    print('PRØVE','OK  ' if efter and laast>50 and sek>gik-5 else 'FEJL',f'stemmen fortsætter med låst telefon i {laast:.0f} s: fortalt {sek:.0f} s på {gik:.0f} s |','før',foer and (foer[0]['del'],foer[0]['tid']),'| sidst',inde and (inde[-1]['del'],inde[-1]['tid'],'skjult' if inde[-1]['skjult'] else 'synlig'))
+    # er historien fortalt færdig, mens telefonen var låst, er der ikke mere at fortælle, og så kan uret være gået længere end stemmen
+    faerdig=any(x['h']=='ended' and x['spor'] for x in L[a[-1]:]) and sek>laast
+    print('PRØVE','OK  ' if efter and laast>50 and (sek>gik-5 or faerdig) else 'FEJL',f'stemmen fortsætter med låst telefon i {laast:.0f} s: fortalt {sek:.0f} s på {gik:.0f} s'+(' og historien blev fortalt færdig' if faerdig else '')+' |','før',foer and (foer[0]['del'],foer[0]['tid']),'| sidst',inde and (inde[-1]['del'],inde[-1]['tid'],'skjult' if inde[-1]['skjult'] else 'synlig'))
 for x in L:
     if x['h'] in ('KODEFEJL','AFVIST'): print('PRØVE FEJL',x['h'],x.get('t'))
 P
