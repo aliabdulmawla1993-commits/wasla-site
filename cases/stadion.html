@@ -70,12 +70,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 @media (max-width:860px),(max-height:560px){
  #top{padding:10px;gap:8px}#bug{height:40px;font-size:21px;line-height:40px}#bug .t{padding:0 9px}#bA,#bB{line-height:38px;border-bottom-width:3px}#bug .s{padding:0 9px;min-width:54px}#bug .u{padding:0 9px;min-width:42px}#bug img{width:22px;height:25px;margin:0 -2px 0 8px}#hjem{margin-left:auto;height:40px;padding:0 10px}#hjem b{display:none}#bug{flex:none}#top{flex-wrap:wrap;right:70px}#hjem{margin:0}#faa{order:3;margin:0;min-height:40px;padding:0 13px;font-size:14px;background:#fff;color:#0a1020}
  #nt{left:0;top:106px;font-size:18px;line-height:36px}#rep{top:106px;left:auto;right:74px;transform:none;font-size:21px;line-height:34px}#toast{top:62px}
- #side{left:0;right:0;top:auto;bottom:0;width:auto;max-height:min(86dvh,720px);z-index:12;visibility:hidden;transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;padding-bottom:env(safe-area-inset-bottom);background:#0a1020;border-top:6px solid var(--ka);border-radius:0}#side.on{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#sluk{display:block}
+ #side{left:0;right:0;top:auto;bottom:0;width:auto;max-height:min(86dvh,720px);z-index:12;visibility:hidden;transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;padding-bottom:env(safe-area-inset-bottom);background:rgba(10,16,32,.985)/* ikke helt tæt: ellers tror browseren, at panelet dækker banen */;border-top:6px solid var(--ka);border-radius:0}#side.on{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#sluk{display:block}
  #side.on.klub{max-height:min(58dvh,480px)}#map{max-width:420px;margin:0 auto}
  #bar{left:0;right:0;bottom:0;border-left:0;border-top:5px solid var(--ka);border-radius:0;min-height:0;padding-bottom:env(safe-area-inset-bottom)}#tom{padding:12px;display:grid;gap:10px;font-size:15px}.mk{display:grid;grid-template-columns:1fr 1fr}
- #info{display:grid;grid-template-columns:1fr auto;gap:10px 14px;padding:12px}dl{gap:18px}dd{font-size:33px}.pr{margin:0;text-align:right}.pr b{font-size:26px}.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.25fr}.acts button{padding:0 6px;min-height:50px}
+ #info{display:grid;grid-template-columns:1fr auto;gap:10px 14px;padding:12px}dl{gap:18px}dd{font-size:33px}.pr{margin:0;text-align:right}.pr b{font-size:26px}.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.25fr}.acts button,#buy{padding:0 6px;min-height:50px}
  #kam{left:0;right:0;bottom:var(--bh,130px);border-radius:0;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,rgba(6,9,18,.72));padding:22px 8px 8px}#kam::-webkit-scrollbar{display:none}#kam button{flex:none;background:var(--fl);font-size:17px;padding:0 13px 0 11px}#kam [aria-pressed=true]{background:#1c2744}
  #fx{left:auto;right:8px;top:10px;transform:none}#fx .tlf{display:grid}#fx button{width:52px;min-height:49px;font-size:12px}#fx svg{width:21px;height:21px}
+ #fx{transition:opacity .25s}.klubo #fx{opacity:0;pointer-events:none}
  .box{max-height:calc(100dvh - 20px)}.lag{padding:10px}.pb{width:32px;height:36px}
 }
 @media (max-height:560px){#fx{display:flex;top:10px;bottom:auto}#fx button{width:48px;min-height:44px}#top{right:320px;flex-wrap:nowrap}#nt{top:58px}#rep{top:58px}#kam{right:0;padding:8px}#tom{display:flex}#info{display:flex}.acts{display:flex}.acts button{padding:0 14px;min-height:46px}#side,#side.on.klub{left:auto;width:380px;top:0;max-height:none;bottom:0}}
@@ -170,6 +171,8 @@ import {lavKamp} from '/cases/stadion-kamp.js?v=1';
 import {seats,secs,rowsOf,RINGS,CATS,GEBYR,DEL,LT,GANG,pt,kr,secFree,groupFor,bestIn,afstand} from '/cases/stadion-data.js?v=1';
 const $=s=>document.querySelector(s),kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),bl=(a,b,t)=>a+(b-a)*t,PI=Math.PI,TAU=PI*2,ens=v=>v.toLocaleString('da-DK');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,smal=()=>innerWidth<=860||innerHeight<=560;
+/* tiden på siden. Ved optagelse af film styres den billede for billede */
+let filmT=-1;const nu=()=>filmT>=0?filmT:performance.now();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600);};
 
 /* ---------- klubben: navn, farver og våben ---------- */
@@ -223,7 +226,9 @@ document.querySelectorAll('.lag').forEach(d=>{d.addEventListener('pointerdown',e
 $('#skift').onclick=()=>aabn(seats[sel].sec);$('#saet').onclick=()=>kam==='plads'?tilKam('over'):saetDig();
 /* panelet i siden (på telefon kommer det op nedefra) */
 const side=$('#side');function fane(k){$('#tB').setAttribute('aria-selected',!k);$('#tK').setAttribute('aria-selected',k);$('#pB').hidden=k;$('#pK').hidden=!k;side.classList.toggle('klub',k);if(k&&klar&&kam!=='over'&&kam!=='tv')tilKam('over');}
-const panel=(v,k)=>{if(k!==undefined)fane(k);side.classList.toggle('on',v);};$('#tB').onclick=()=>fane(false);$('#tK').onclick=()=>fane(true);$('#sluk').onclick=()=>panel(false);$('#aB').onclick=()=>panel(true,false);$('#aK').onclick=$('#fKlub').onclick=()=>panel(true,true);$('#fKort').onclick=()=>panel(true,false);
+/* på telefon flytter kameraet hen, så hele tribunen med navnet kan ses over panelet */
+const klubO=()=>smal()&&side.classList.contains('on')&&side.classList.contains('klub');
+const panel=(v,k)=>{const f=klubO();if(k!==undefined)fane(k);side.classList.toggle('on',v);document.body.classList.toggle('klubo',klubO());if(klar&&kam==='over'&&f!==klubO())fly(800);};$('#tB').onclick=()=>panel(side.classList.contains('on'),false);$('#tK').onclick=()=>panel(side.classList.contains('on'),true);$('#sluk').onclick=()=>panel(false);$('#aB').onclick=()=>panel(true,false);$('#aK').onclick=$('#fKlub').onclick=()=>panel(true,true);$('#fKort').onclick=()=>panel(true,false);
 
 /* ---------- jeres klub ---------- */
 $('#pal').innerHTML=PAL.map((p,i)=>`<button type="button" data-i="${i}" style="background:${p[1]};--p:${p[2]}" aria-label="${p[0]}" aria-pressed="${!i}"></button>`).join('');
@@ -241,17 +246,17 @@ const delP=()=>{const s=seats[sel];del(`sektion=${s.sec}&raekke=${s.row}&saede=$
 const st={yaw:-.2,pitch:.52,dist:118,px:0,pz:0,pf:1,ly:0,lp:0,eye:new T.Vector3()};let kam='over',cam=null,fl=null,idle=0,vy=0,vp=0,traek=false;const KAMPK=['tv','spider','maal'],look=new T.Vector3(),bB=new T.Vector3(),sp=new T.Vector3(0,12,30),tvX=0,maalS=1;let tvx=0,ms=1;
 const asp=()=>innerWidth/innerHeight,vf=(h,a,b)=>kl(2*Math.atan(Math.tan(h*PI/360)/asp())*180/PI,a,b);
 /* hvor meget af skærmen panelet og bjælken dækker. Billedet rykkes derefter, så midten er fri */
-function rum(){if(window.ST&&ST.frit)return[0,0];const w=innerWidth,h=innerHeight,s=smal();if(s){const b=$('#bar').offsetHeight+(h>560?46:0),op=side.classList.contains('on')&&side.classList.contains('klub')?Math.min(h*.58,480):0;return h>560?[kam==='over'||kam==='plads'?22:0,(Math.max(b,op)-58)/2]:[0,0];}return[350/2,(100-60)/2];}
-function maalO(){const p=asp()<.85;return{yaw:p?-.12:-.2,pitch:p?.60:.52,dist:p?kl(116/asp(),170,268):kl(222/asp(),118,190),px:0,pz:p?4:0};}
+function rum(){if(window.ST&&ST.frit)return[0,0];const w=innerWidth,h=innerHeight,s=smal();if(s){const b=$('#bar').offsetHeight+(h>560?46:0),op=klubO()?Math.min(h*.58,480):0;return h>560?[klubO()?0:kam==='over'||kam==='plads'?22:0,klubO()?(op-96)/2:(b-58)/2]:[0,kam==='over'?14:0];}return w<1181?[316/2,kam==='over'?-14:0]:[350/2,(100-60)/2];}
+function maalO(){const p=asp()<.85;return{yaw:p?-.12:-.2,pitch:p?.60:.52,dist:(p?kl(116/asp(),170,268):kl(222/asp(),118,190))*(innerHeight<=560?1.18:innerWidth>860&&innerWidth<1181?1.12:1),px:0,pz:p?4:0};}
 function pose(k=kam){const r={p:new T.Vector3(),l:new T.Vector3(),f:44};const b=bB;
- if(k==='over'){const c=Math.cos(st.pitch);r.l.set(st.px,3,st.pz-3);r.p.set(st.px+st.dist*Math.sin(st.yaw)*c,3+st.dist*Math.sin(st.pitch),st.pz-3+st.dist*Math.cos(st.yaw)*c);r.f=asp()<.85?48:44;}
+ if(k==='over'){const c=Math.cos(st.pitch);r.l.set(st.px,3,st.pz-3);r.p.set(st.px+st.dist*Math.sin(st.yaw)*c,3+st.dist*Math.sin(st.pitch),st.pz-3+st.dist*Math.cos(st.yaw)*c);r.f=asp()<.85?48:44;if(klubO()){const d=Math.max(120,60/(Math.tan(24*PI/180)*Math.min(asp(),1.1)));r.l.set(0,7,-47);r.p.set(0,7+d*.44,-47+d*.9);r.f=48;}}
  else if(k==='plads'){r.p.copy(st.eye);const c=Math.cos(st.lp);r.l.set(st.eye.x+Math.sin(st.ly)*c*20,st.eye.y+Math.sin(st.lp)*20,st.eye.z+Math.cos(st.ly)*c*20);r.f=kl(vf(asp()<.85?44:78,40,78)*st.pf,14,95);}
  else if(k==='tv'){r.p.set(tvx*.42,18.4,67.5);r.l.set(tvx,.5,b.z*.55-2);r.f=vf(asp()<.85?26:42,17,60)*st.pf;}
  else if(k==='spider'){r.p.copy(sp);r.l.set(b.x,.8,b.z);r.f=vf(asp()<.85?48:70,34,80)*st.pf;}
  else{r.p.set(ms*61.2,4.6,kl(b.z*.2,-6,6)-3);r.l.set(b.x,1,b.z);r.f=vf(asp()<.85?34:58,24,70)*st.pf;}
  if(KAMPK.includes(k)&&G&&G.REP.akt&&G.K.repB){const q=G.K.repB,e=Math.sign(G.K.maalAf===0?1:-1);r.p.set(e*59.6,3.4,-5.2*Math.sign(q[2]||1));r.l.set(q[0],.7+q[1]*.5,q[2]);r.f=vf(asp()<.85?34:54,24,66);}
  return r;}
-function fly(ms2,h=0){if(!cam)return;fl={p:cam.position.clone(),l:look.clone(),f:cam.fov,t0:performance.now(),d:still?1:ms2,h};}
+function fly(ms2,h=0){if(!cam)return;fl={p:cam.position.clone(),l:look.clone(),f:cam.fov,t0:nu(),d:still?1:ms2,h};}
 function tilKam(k){if(k==='plads'&&sel<0){const l=Object.values(secs).filter(s=>s.cat===1);for(const sc of[...l].sort((a,b)=>b.k-a.k)){const b=bestIn(sc,qty);if(b>=0){vaelg(b);toast('Vi har fundet nogle gode pladser til dig');return;}}return;}
  if(k==='plads'){saetDig();return;}const fra=kam;kam=k;st.pf=1;vy=vp=0;tipVaek();if(k==='over'){Object.assign(st,maalO());if(sel>=0){const s=seats[sel];st.yaw=Math.atan2(-s.x*.5,Math.max(30,-s.z));}}knapper();
  if(KAMPK.includes(k)){if(vis!=='kamp')visning('kamp');if(k==='spider'&&fra!=='spider')spiderHen(1);if(KAMPK.includes(fra)){fl=null;}else fly(1900,fra==='plads'?6:0);}else fly(fra==='plads'?2100:1700,fra==='plads'?18:4);naerFolk();}
@@ -337,7 +342,8 @@ if(R)(async()=>{
  Object.assign(st,maalO());const o0=pose('over');if(still||linkS>=0&&innerWidth<1){}
  cam.position.copy(o0.p);look.copy(o0.l);cam.fov=o0.f;
  const introP=[new T.Vector3(230,58,262),new T.Vector3(150,96,210)],T0=5200;let intro=still?0:performance.now(),tt=0;
- function loop(now){requestAnimationFrame(loop);if(!tp(now,true))return;const dt=Math.min(.05,(now-last)/1000);last=now;tt+=vil?dt:0;if(document.hidden)return;
+ function loop(now){requestAnimationFrame(loop);if(filmT>=0||!tp(now,true))return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden)billed(now,dt);}
+ function billed(now,dt){tt+=vil?dt:0;
   W.opdater(vil?tt%3600:2.2,dt);
   const rep=KAMPK.includes(kam);G.opdater(tt,dt,{reprise:rep,fjern:coarse&&(kam==='over'||kam==='plads'&&st.eye.y>14),skaerm:!coarse||kam!=='over'});
   /* bolden og kameraerne følger blødt med */
@@ -348,7 +354,6 @@ if(R)(async()=>{
   /* resultat og ur */
   if((hN=(hN+1)%12)===0){$('#bS').textContent=`${G.K.score[0]}–${G.K.score[1]}`;$('#bU').textContent=`${Math.min(90,1+Math.floor(G.K.ur))}'`;}
   if(!traek&&!fl&&!intro){if(Math.abs(vy)+Math.abs(vp)>1e-5){if(kam==='over'){st.yaw+=vy;st.pitch+=vp;graense();}else if(kam==='plads'){st.ly+=vy;st.lp=kl(st.lp+vp,-1.1,.9);}vy*=.9;vp*=.9;}idle+=dt;if(kam==='over'&&idle>6&&!still&&!side.classList.contains('on'))st.yaw+=Math.sin(now*.00016)*.0005;}
-  if(kam==='over'&&smal()&&side.classList.contains('on')&&side.classList.contains('klub')){st.yaw=bl(st.yaw,0,e*.5);}
   const P=pose();if(intro){const k=kl((now-intro)/T0),q=k*k*(3-2*k),u=1-q;cam.position.set(0,0,0).addScaledVector(introP[0],u*u).addScaledVector(introP[1],2*u*q).addScaledVector(P.p,q*q);look.set(0,14*u+P.l.y*q,P.l.z*q);cam.fov=bl(asp()<.85?56:40,P.f,q);if(k>=1){intro=0;}if(k>.52&&!W.introT){W.introT=1;W.tifo(KL.raab,del3(KL.navn).stort,KL.a,KL.b,KL.m);}}
   else if(fl){const k=kl((now-fl.t0)/fl.d),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(fl.p,P.p,q);cam.position.y+=Math.sin(PI*q)*fl.h;look.lerpVectors(fl.l,P.l,q);cam.fov=bl(fl.f,P.f,q);if(k>=1){fl=null;if(kam==='plads')naerFolk();}}
   else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
@@ -359,7 +364,7 @@ if(R)(async()=>{
   if(hovE&&!traek&&!fl&&!intro&&kam==='over'&&hN%2===0)hoverV(find(hovE),hovE);else if(hov>=0&&(kam!=='over'||fl)){hoverV(-1);}
   R.render(W.S,cam);if(!klar){klar=true;window.STADION_OK=1;$('#load').classList.add('vk');cv.classList.add('on');if(linkS>=0)setTimeout(()=>{vaelg(linkS);},still?0:T0+500);}}
  requestAnimationFrame(loop);
- window.ST={R,W,G,U,cam,st,seats,secs,KL,vaelg,tilKam,saetDig,aabn,visning,foto,pose,get kam(){return kam;},get grp(){return grp;},get sel(){return sel;},get intro(){return intro;},set intro(v){intro=v;},get fl(){return fl;},set fl(v){fl=v;},nyKlub,maalO,find,look};
+ window.ST={film(){filmT=performance.now();return filmT;},trin(dt=1/30){filmT+=dt*1000;billed(filmT,dt);},R,W,G,U,cam,st,seats,secs,KL,vaelg,tilKam,saetDig,aabn,visning,foto,pose,get kam(){return kam;},get grp(){return grp;},get sel(){return sel;},get intro(){return intro;},set intro(v){intro=v;},get fl(){return fl;},set fl(v){fl=v;},nyKlub,maalO,find,look};
 })();
 </script>
 <script src="/site.js?v=9" defer></script>

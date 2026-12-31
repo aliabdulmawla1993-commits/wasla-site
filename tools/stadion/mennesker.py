@@ -33,7 +33,7 @@ def fan(p,P,T):
     return np.stack(np.broadcast_arrays(hud,ha,top,ben,kl,sko),0)
 def strib(p,P,T):
     """tørklædets striber 0/1"""
-    D=np.array(P['D']); w=np.array(P['W']); op=(np.abs(p[...,1]-w[1])<.22)&(np.abs(p[...,2]-w[2])<.05)&(P.get('tk',0)==1); s=np.where(op,np.sin(p[...,0]*2*np.pi/.25+1.57)>0,np.sin(p[...,1]*2*np.pi/.085)>0); hue=(p[...,1]>D[1]+.02)&~op; return np.where(hue,p[...,1]>D[1]+.075 if T.get('hue') else False,s)
+    D=np.array(P['D']); w=np.array(P['W']); op=(np.abs(p[...,1]-w[1])<.22)&(np.abs(p[...,2]-w[2])<.05)&(P.get('tk',0)==1); s=np.where(op,np.sin(p[...,0]*2*np.pi/.25+1.57)>0,np.sin(p[...,1]*2*np.pi/.085)>0); hue=(p[...,1]>D[1]+.02)&~op; return np.where(hue,(p[...,1]<D[1]+.068)|(p[...,1]>D[1]+.128) if T.get('hue') else False,s)
 LY=enh((.12,.80,.55))
 def skygge(f,p,n):
     o=0
@@ -89,7 +89,7 @@ if 'spiller' in HV:
     def hud(p):
         q=sp(p); d=smin(ell(p,HO,(.074,.106,.092)),kap(p,NK-A(0,.05,0),HO-A(0,.04,.018),.054,.050),.03); d=smin(d,ell(p,HO+A(0,-.062,.030),(.052,.042,.056)),.03); d=smin(d,ell(p,HO+A(0,-.010,.090),(.012,.021,.016)),.012); d=np.minimum(d,ell(q,HO+A(.077,-.010,-.006),(.012,.028,.018)))
         a=smin(kap(q,SK,AL,.052,.043),ell(q,AL*.62+SK*.38,(.050,.085,.052)),.02); a=smin(a,kap(q,AL,HA,.041,.029),.02); a=smin(a,ell(q,AL*.70+HA*.30+A(0,0,.004),(.043,.075,.044)),.02); dd=enh(HA-AL); a=smin(a,ell(q,HA+dd*.055,(.022,.052,.040)),.016); a=smin(a,kap(q,HA+dd*.05+A(0,0,.02),HA+dd*.085+A(-.006,0,.042),.012,.010),.012)
-        l=smin(kap(q,HF,KN,.084,.056),ell(q,HF*.60+KN*.40+A(0,0,.020),(.074,.17,.078)),.03); l=smin(l,ell(q,KN+A(0,.0,.022),(.046,.056,.046)),.02); l=smin(l,kap(q,KN,KN*.6+AN*.4,.054,.050),.02); return np.minimum(np.minimum(d,a),l)
+        l=smin(kap(q,HF,KN,.062,.056),ell(q,HF*.50+KN*.50+A(0,0,.016),(.064,.15,.068)),.03); l=smin(l,ell(q,KN+A(0,.0,.022),(.046,.056,.046)),.02); l=smin(l,kap(q,KN,KN*.6+AN*.4,.054,.050),.02); return np.minimum(np.minimum(d,a),l)
     def haar(p): e=p-A(*HO); d=smax(ell(p,HO+A(0,.022,-.010),(.083,.102,.101)),np.minimum(e[...,2]-.034,.066-e[...,1]),.012); return smax(d,-e[...,1]-.045,.01)-.0015*np.sin(p[...,0]*160)*np.sin(p[...,2]*140)
     def troje(p):
         q=sp(p); d=smin(ell(p,(0,1.345,.002),(.172,.165,.118)),ell(p,(0,1.12,-.004),(.150,.185,.108)),.09); d=smin(d,kap(q,(0,1.44,-.012),SK+A(-.012,-.004,0),.066,.064),.05); d=smin(d,smax(cyl(p,(0,1.00,-.004),.168,.10,.01),0*p[...,0]-9,.01)*1. if 0 else ell(p,(0,1.02,-.004),(.168,.13,.124)),.06); e=SK*.42+AL*.58; ar=kap(q,SK,e,.069,.074); t=((q-A(*SK))@A(*enh(AL-SK))); ar=smax(ar,t-.165,.004); d=smin(d,ar,.030); d=d+fold(p,46,.0032)*ss(1.42,1.2,p[...,1]); d=smax(d,.945-p[...,1],.004); hals=ell(p,NK+A(0,.018,.010),(.064,.055,.070)); return smax(d,-hals,.006)
@@ -99,11 +99,11 @@ if 'spiller' in HV:
     DEL=[('hud',0,hud,(-.42,.40,-.20),(.42,1.78,.24),.0085),('troje',1,troje,(-.36,.90,-.20),(.36,1.56,.20),.0085),('shorts',2,shorts,(-.28,.63,-.20),(.28,1.04,.20),.0085),('stroemper',3,stroemper,(-.22,.04,-.14),(.22,.47,.12),.0075),('stoevler',4,stoevler,(-.20,-.02,-.16),(.20,.13,.20),.0065),('haar',5,haar,(-.12,1.55,-.14),(.12,1.80,.14),.0075)]
     def vgt(p,m):
         n=len(p); W=np.zeros((n,len(KNO)),F); x,y,z=p.T; h=(x>0); sg=np.where(h,1.,-1.); q=np.stack([np.abs(x),y,z],1)
-        ta=(q-A(*SK))@A(*enh(AL-SK)); u=lg((q-A(*SK))-ta[:,None]*A(*enh(AL-SK))); arm=ss(-.035,.075,ta)*ss(.135,.175,np.abs(x))*(m in(0,1))*(y>.72)*(1.0 if m==1 else 1)
-        if m==0: arm=np.where((np.abs(x)>.15)&(y>.80)&(y<1.50),np.maximum(arm,ss(.02,.05,ta)),0)
+        ta=(q-A(*SK))@A(*enh(AL-SK)); u=lg((q-A(*SK))-ta[:,None]*A(*enh(AL-SK))); arm=ss(-.035,.075,ta)*ss(.135,.175,np.abs(x))*(m in(0,1))*(y>.72)*(ss(1.18,1.24,y) if m==1 else 1)
+        if m==0: arm=np.where((np.abs(x)>np.where(y<1.06,.212,.15))&(y>.70)&(y<1.50),np.maximum(arm,ss(.02,.05,ta)),0)      # hænderne hænger ud for hoften i hvilestillingen
         if m in(2,3,4,5): arm=arm*0
         te=(q-A(*AL))@A(*enh(HA-AL)); un=ss(-.045,.045,te); lb=(y<1.0)&(arm==0)&(m!=1)&(m!=5); lk=ss(1.0,.90,y) if m==2 else np.where(lb,1.,0.); lk=lk*ss(0,.03,np.abs(x)) if m==2 else lk; kn=ss(.560,.455,y); an=ss(.125,.065,y) if m!=4 else ss(.14,.09,y)
-        if m==0: lk=np.where((y<1.0)&(np.abs(x)<.26)&(arm<.01),1.,0.)
+        if m==0: lk=np.where((y<1.02)&(arm<.01),1.,0.)
         r=1-arm-lk; hov=ss(1.49,1.545,y) if m!=1 else 0*y; br=ss(1.0,1.18,y); W[:,2]=r*hov; W[:,1]=r*(1-hov)*br; W[:,0]=r*(1-hov)*(1-br)
         for s,(a,b,l,k_,f_) in((-1,(3,4,7,8,9)),(1,(5,6,10,11,12))):
             i=sg==s; W[i,a]=(arm*(1-un))[i]; W[i,b]=(arm*un)[i]; W[i,l]=(lk*(1-kn))[i]; W[i,k_]=(lk*kn*(1-an))[i]; W[i,f_]=(lk*kn*an)[i]
@@ -115,6 +115,5 @@ if 'spiller' in HV:
         o=np.ones(len(P)); D=0
         for t,k in((.012,.25),(.035,.35),(.08,.35)): D=D+k*np.clip((t-np.minimum.reduce([g(P+N*t) for nn,mm,g,*_ in DEL if nn!=n or 1]))/t,0,1)
         o=np.clip(1-D,.25,1); mm=np.full(len(P),m); 
-        if m==0: q=np.stack([np.abs(P[:,0]),P[:,1],P[:,2]],1); mm=np.where((((q-A(*HA))@A(*enh(HA-AL)))>.012)&(np.abs(P[:,0])>.2),7,mm)
         U.append(dict(navn=n,P=np.round(P,5).tolist(),N=np.round(N,4).tolist(),T=T.tolist(),K=mm.astype(int).tolist(),J=J.astype(int).tolist(),W=np.round(w,4).tolist(),O=np.round(o,3).tolist())); print(n,len(T),flush=True)
     json.dump(dict(knogler=[dict(n=n,far=f,p=[float(x) for x in p]) for n,f,p in KNO],dele=U),open('ud/spiller_raa.json','w'))

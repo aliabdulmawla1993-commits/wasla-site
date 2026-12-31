@@ -25,9 +25,9 @@
   },
   "stadion": {
    "billede": "/media/case/stadion.webp",
-   "da": {"link": "/cases/stadion.html", "tag": "3D-demo", "titel": "Stadion", "tekst": "Drej arenaen og se banen fra jeres plads."},
-   "en": {"link": "/cases/stadion.html", "tag": "3D demo", "titel": "Stadium", "tekst": "Rotate the arena and see the pitch from your seat."},
-   "ar": {"link": "/cases/stadion.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "ملعب", "tekst": "أدر الملعب وشاهد أرض الملعب من مقعدك."}
+   "da": {"link": "/cases/stadion.html", "tag": "3D-demo", "titel": "Stadion i 3D", "tekst": "Skriv jeres klub, og tribunen vender kortene. Sæt dig på pladsen, og se kampen derfra."},
+   "en": {"link": "/cases/stadion.html", "tag": "3D demo", "titel": "Stadium in 3D", "tekst": "Type your club’s name and the stand turns its cards. Take your seat and watch the match from there."},
+   "ar": {"link": "/cases/stadion.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "ملعب ثلاثي الأبعاد", "tekst": "اكتب اسم ناديكم فتقلب المدرجات بطاقاتها. اجلس في مقعدك وشاهد المباراة منه."}
   },
   "bolig-3d": {
    "billede": "/media/case/vesterlys-etage-600.webp",
