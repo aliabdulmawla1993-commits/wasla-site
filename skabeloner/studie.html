@@ -76,7 +76,7 @@ canvas{display:block;width:100%}
 .k.gr{background:#3f5454}.k.valgt{background:#526b6a}
 .sek{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px 2px;justify-items:center;padding-bottom:8px;border-bottom:1px solid #35494a}
 .sek>b{grid-column:1/-1;font:500 13px/1 BC;color:var(--mut);display:flex;justify-content:space-between;width:100%;align-items:center}
-.sek>b button{background:#2b3a39;border:0;border-radius:2px;width:26px;height:13px;position:relative;padding:0}.sek>b button:after{content:"";position:absolute;left:2px;top:2px;width:10px;height:9px;border-radius:1px;background:#6f7f7b;transition:left .1s}.sek>b button.på:after{left:14px;background:#f3cf73}
+.sek>b button{background:#2b3a39;border:0;border-radius:2px;width:26px;height:13px;position:relative;padding:0}.sek>b button:before{content:"";position:absolute;inset:-9px -5px}.sek>b button:after{content:"";position:absolute;left:2px;top:2px;width:10px;height:9px;border-radius:1px;background:#6f7f7b;transition:left .1s}.sek>b button.på:after{left:14px;background:#f3cf73}
 .kn{width:34px;text-align:center;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 .kn i{display:block;width:32px;height:32px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--hat,#d8d2c0) 0 9px,#2a2f2d 9.6px 100%);box-shadow:0 3px 5px #0008,0 0 0 1px #1a1f1e;position:relative;transform:rotate(var(--v,0deg))}
 .kn i:after{content:"";position:absolute;left:50%;top:1px;width:2.4px;height:14px;margin-left:-1.2px;background:#f5f1e4;border-radius:1px}
@@ -91,7 +91,7 @@ canvas{display:block;width:100%}
 .gr .fd s{background:linear-gradient(#6b2a20,#c14a3b 12%,#a93a2c 44%,#f3e9d8 47% 53%,#a93a2c 56%,#c95848 88%,#5c221a)}
 .flyv .fd s{transition:top 1.1s cubic-bezier(.3,.1,.2,1)}
 .mt{background:#0e1211;border-radius:2px;height:100%}
-.tape{width:100%;background:var(--tape);color:#1d1c18;font:12.5px/1.2 Tus,cursive;text-align:center;padding:7px 2px 6px;border:0;border-radius:1px;box-shadow:0 1px 2px #0006;transform:rotate(-.6deg);overflow:hidden;white-space:nowrap;min-height:29px}
+.tape{width:100%;background:var(--tape);color:#1d1c18;font:12.5px/1.2 Tus,cursive;letter-spacing:-.03em;text-align:center;padding:7px 1px 6px;border:0;border-radius:1px;box-shadow:0 1px 2px #0006;transform:rotate(-.6deg);overflow:hidden;white-space:nowrap;min-height:29px}
 .k:nth-child(3n) .tape{transform:rotate(.7deg)}
 .mst{height:100%;border-left:3px solid #324443;padding:12px 18px 14px;background:#33474680;display:flex;flex-direction:column;gap:12px}
 .mst h3{font:600 20px BC;display:flex;justify-content:space-between;align-items:center}
@@ -180,18 +180,18 @@ body.manuel #man{display:flex}body.manuel #auto,body.manuel .nyt,body.manuel .hv
  <div id="auto" data-smal data-genre="soul" aria-label="Automatisk producer, mix og master"></div>
  <div id="spar" class="spar" aria-label="Chat med teknikeren"></div>
  <div class="bro">
-  <div class="tr"><button class="tk" type="button" id="hjem" aria-label="Til start">|◀</button><button class="tk" type="button" id="spil" aria-label="Afspil eller stop">Spil</button><button class="tk rec" type="button" id="rec">Optag</button><button class="tk" type="button" id="løkke" aria-pressed="false">Løkke</button></div>
+  <div class="tr"><button class="tk" type="button" id="hjem" aria-label="Til start">|◀</button><button class="tk" type="button" id="spil" aria-label="Spil eller stop">Spil</button><button class="tk rec" type="button" id="rec">Optag</button><button class="tk" type="button" id="løkke" aria-pressed="false">Løkke</button></div>
   <div class="tæl"><div><span id="takt">1.1</span><small>takt</small></div><div><span id="tid">0:00,0</span><small>tid</small></div></div>
   <div class="felter"><label>Tempo <input type="number" id="bpm" min="50" max="200" step="1"></label><label>Swing <input type="number" id="swing" min="50" max="72" step="1"> %</label><button class="lille" type="button" id="klik" aria-pressed="false">Klik</button><button class="lille" type="button" id="fort">Fortryd</button><button class="lille" type="button" id="igen">Gentag</button><label class="lille" style="cursor:pointer">Hent egne spor<input type="file" id="fil" accept="audio/*,.wav,.aif,.aiff,.flac" multiple hidden></label><button class="lille" type="button" id="eks">Eksportér</button><button class="lille" type="button" id="forfra">Start forfra</button></div>
   <div class="info" id="info" aria-live="off">Dobbelttryk på en knap giver pultens eget valg tilbage</div>
  </div>
  <div class="dæk">
   <div class="dækhoved"><h3>Sangen</h3><button class="lille på" type="button" data-ark="klip">Klip</button><button class="lille" type="button" data-ark="auto">Niveau over tid</button><span class="plads"></span><button class="lille" type="button" id="delk" hidden>Klip over ved stregen</button><button class="lille" type="button" id="sletk" hidden>Slet klippet</button><button class="lille" type="button" id="plusdel">Tilføj del</button><button class="lille" type="button" id="minusdel">Fjern sidste del</button></div>
-  <div class="papir"><canvas id="ark" aria-label="Sangens opbygning. Tryk øverst for at vælge del, tryk i et felt for at slå sporet til eller fra."></canvas></div>
+  <div class="papir" tabindex="0"><canvas id="ark" aria-label="Sangens opbygning. Tryk øverst for at vælge del, tryk i et felt for at slå sporet til eller fra."></canvas></div>
  </div>
  <div class="dæk">
   <div class="dækhoved"><h3>Noder i del</h3><span id="dele" style="display:flex;gap:6px"></span><span class="plads"></span><label class="felter">Rulle <select id="tsp"></select></label><label class="felter">Lyd <select id="tlyd"></select></label></div>
-  <div class="noder"><div class="navne"><div class="n" id="tnavne"></div><div class="papir"><canvas id="tromme" aria-label="Trommer. Tryk for slag, træk op og ned for anslag."></canvas></div></div><div class="papir"><canvas id="rulle" aria-label="Noder. Tryk for at sætte, træk for at flytte, tryk igen for at slette."></canvas></div></div>
+  <div class="noder"><div class="navne"><div class="n" id="tnavne"></div><div class="papir" tabindex="0"><canvas id="tromme" aria-label="Trommer. Tryk for slag, træk op og ned for anslag."></canvas></div></div><div class="papir" tabindex="0"><canvas id="rulle" aria-label="Noder. Tryk for at sætte, træk for at flytte, tryk igen for at slette."></canvas></div></div>
  </div>
  <div class="bord"><div class="kanaler" id="kanaler"></div><div id="mst"></div></div>
 </section>

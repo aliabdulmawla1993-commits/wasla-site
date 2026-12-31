@@ -2,12 +2,12 @@
 ORG_ID = 'https://wasla.dk/#org'
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": ORG_ID, "name": "Wasla", "url": "https://wasla.dk/",
        "logo": "https://wasla.dk/some/profilbillede.png", "image": "https://wasla.dk/og-wasla.jpg", "telephone": "+45 60 48 44 70",
-       "founder": {"@type": "Person", "name": "Ali"}, "areaServed": "DK", "knowsLanguage": ["da", "ar", "en", "ku", "tr"],
+       "founder": {"@type": "Person", "name": "Ali"}, "areaServed": "DK", "knowsLanguage": ["da", "ar", "en"],
        "description": "Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.", "priceRange": "795–11.995 kr.",
        "sameAs": ["https://www.instagram.com/wasla_danmark/", "https://www.facebook.com/1451032071432465"]}
 # (navn, beskrivelse, laveste pris, enhed) – samme priser som på forsiden
 SERVICES = [
- ('Hjemmeside', 'Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage.', 9495, None),
+ ('Hjemmeside', 'Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.', 9495, None),
  ('Drift af hjemmeside', 'Vi flytter, retter og passer jeres nuværende side.', 245, 'MON'),
  ('Synlig på Google', 'Google-profil sat op og passet, svar på anmeldelser og NFC-skilt.', 1795, 'MON'),
  ('Sociale medier', '3 opslag og 3 stories om ugen på Facebook, Instagram og TikTok.', 795, 'MON'),

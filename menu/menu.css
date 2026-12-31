@@ -23,6 +23,8 @@ bdi.kr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ex{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 10px;background:#131b4a;color:#eef2fa;font:500 13px/1.35 var(--bf);padding:9px 14px;text-decoration:none;text-align:center}
 .ex b{color:#ffb07c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .indlejret .ex,.indlejret .fod a{display:none}
+/* telefonen på ejerens side: ingen grå rullebjælke på Windows; man ruller med hjul, finger og taster */
+html:has(>.indlejret){scrollbar-width:none}
 
 .hoved{position:relative;padding:0 20px 26px;text-align:center}
 .baand{position:absolute;inset:0 0 auto;height:var(--bh);background-image:var(--baand);background-position:50% 0}
@@ -82,7 +84,7 @@ bdi.kr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .raek:first-of-type{border-top:0;padding-top:4px}
 .raek .aab{flex:1;min-width:0;text-align:start}
 .raek .top{display:flex;align-items:baseline;gap:8px}
-.raek h3{font:var(--hw) calc(21px*var(--hs))/1.25 var(--hf)}
+.raek h3{font:var(--hw) calc(21px*var(--hs))/1.25 var(--hf);min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .raek .prik{flex:1;border-bottom:2px dotted var(--lin);min-width:14px;transform:translateY(-4px)}
 .raek .kort{color:var(--mut);font-size:15px;line-height:1.45;margin-top:2px}
 .raek .pris{font-weight:600}

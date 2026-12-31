@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {T} from './byggeri-3d-tekst.js?v=4';
+import {T} from './byggeri-3d-tekst.js?v=5';
 import {bygninger,skift} from './byggeri-valg.js?v=2';
 import {Plan} from './byggeri-plan.js?v=1';
 import {toIFC,hent} from './byggeri-gem.js?v=1';

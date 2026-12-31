@@ -16,13 +16,13 @@
 @media(max-width:900px){.plans{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}.steps div{border-top:1px solid var(--tx);padding-top:14px}.steps div::before{counter-increment:s;content:counter(s);display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.calc input[type=range]{padding:0;border:0;accent-color:var(--ac)}.calc .out div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.calc .out b{font-weight:500}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.calc input[type=range]{padding:0;border:0;accent-color:var(--ac);height:36px}.calc .out div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.calc .out b{font-weight:500}
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:500}details p{color:var(--mut);margin:10px 0 0}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v=4"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Sociale medier", "description": "Wasla laver opslag, stories og reels på Facebook, Instagram og TikTok, svarer kunderne og sender en rapport hver måned.", "serviceType": "Sociale medier", "provider": {"@id": "https://wasla.dk/#org"}, "areaServed": "DK", "url": "https://wasla.dk/some.html", "offers": {"@type": "Offer", "priceCurrency": "DKK", "price": "795", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "795", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Skal vi godkende alt, før det bliver lagt op?", "acceptedAnswer": {"@type": "Answer", "text": "Kun hvis I vil. I kan få hvert opslag til godkendelse med ét tryk, eller lade os køre det selv."}}, {"@type": "Question", "name": "Hvad med billeder og video af vores forretning?", "acceptedAnswer": {"@type": "Answer", "text": "Send billeder og videoer fra mobilen, så gør vi dem klar. Med Fuld kontrol kommer vi ud og optager hvert kvartal."}}, {"@type": "Question", "name": "Er der binding?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. I betaler måned for måned og kan opsige med 1 måneds varsel."}}, {"@type": "Question", "name": "Hvem ejer profilerne?", "acceptedAnswer": {"@type": "Answer", "text": "I gør. Vi får adgang som administrator, men profiler, følgere og indhold er jeres."}}, {"@type": "Question", "name": "Kan I lave indhold på andre sprog end dansk?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Dansk, arabisk, engelsk, kurdisk og tyrkisk, også flere sprog i samme opslag."}}, {"@type": "Question", "name": "Lover I et bestemt antal følgere eller kunder?", "acceptedAnswer": {"@type": "Answer", "text": "Nej, det kan ingen ærligt love. Vi lover at levere det aftalte hver uge og vise jer resultaterne hver måned."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Sociale medier", "description": "Wasla laver opslag, stories og reels på Facebook, Instagram og TikTok, svarer kunderne og sender en rapport hver måned.", "serviceType": "Sociale medier", "provider": {"@id": "https://wasla.dk/#org"}, "areaServed": "DK", "url": "https://wasla.dk/some.html", "offers": {"@type": "Offer", "priceCurrency": "DKK", "price": "795", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "795", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Skal vi godkende alt, før det bliver lagt op?", "acceptedAnswer": {"@type": "Answer", "text": "Kun hvis I vil. I kan få hvert opslag til godkendelse med ét tryk, eller lade os køre det selv."}}, {"@type": "Question", "name": "Hvad med billeder og video af vores forretning?", "acceptedAnswer": {"@type": "Answer", "text": "Send billeder og videoer fra mobilen, så gør vi dem klar. Med Fuld kontrol kommer vi ud og optager hvert kvartal."}}, {"@type": "Question", "name": "Er der binding?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. I betaler måned for måned og kan opsige med 1 måneds varsel."}}, {"@type": "Question", "name": "Hvem ejer profilerne?", "acceptedAnswer": {"@type": "Answer", "text": "I gør. Vi får adgang som administrator, men profiler, følgere og indhold er jeres."}}, {"@type": "Question", "name": "Kan I lave indhold på andre sprog end dansk?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, på arabisk og engelsk, også flere sprog i samme opslag. Andre sprog efter aftale."}}, {"@type": "Question", "name": "Lover I et bestemt antal følgere eller kunder?", "acceptedAnswer": {"@type": "Answer", "text": "Nej, det kan ingen ærligt love. Vi lover at levere det aftalte hver uge og vise jer resultaterne hver måned."}}]}]</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -36,7 +36,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <p class="lead">Facebook, Instagram og TikTok. Vi laver opslag, stories og reels, svarer på kommentarer og beskeder og sender jer en kort rapport hver måned.</p>
 <div class="act"><a class="btn" href="#start">Kom i gang fra 795 kr./md.</a><a class="link" href="#pakker">Se pakkerne</a></div></div>
 <div class="photo"><img srcset="/media/px/16466496-600.webp 600w, /media/px/16466496-700.webp 700w, /media/px/16466496-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/16466496-1200.webp" alt="Barista i en lokal kaffebar" width="1200" height="1500" fetchpriority="high"></div>
-</div><div class="wrap"><div class="facts"><div><b>Første opslag på 7 dage</b><span>Efter et kort opstartsmøde</span></div><div><b>1 måneds opsigelse</b><span>Ingen binding</span></div><div><b>Fem sprog</b><span>Dansk, arabisk, engelsk, kurdisk og tyrkisk</span></div></div></div></section>
+</div><div class="wrap"><div class="facts"><div><b>Første opslag typisk inden for 7 dage</b><span>Efter et kort opstartsmøde</span></div><div><b>1 måneds opsigelse</b><span>Ingen binding</span></div><div><b>Tre sprog</b><span>Dansk, arabisk og engelsk</span></div></div></div></section>
 
 <section class="sec"><div class="wrap">
 <div class="head fade"><h2>Det tager vi os af</h2><p>I behøver ikke skrive en eneste tekst. Vil I godkende opslagene først, kan I gøre det med ét tryk.</p></div>
@@ -46,14 +46,14 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <div class="row"><b>Reels og stories</b><span class="d">Korte videoer til mobilen med undertekster.</span></div>
 <div class="row"><b>Svar til kunderne</b><span class="d">Kommentarer og beskeder besvares venligt i jeres navn.</span></div>
 <div class="row"><b>Rapport hver måned</b><span class="d">Rækkevidde, nye følgere og henvendelser på én side.</span></div>
-<div class="row"><b>I ejer alt</b><span class="d">Profiler og indhold står i jeres navn, også hvis I stopper.</span></div>
+<div class="row"><b>Det er jeres</b><span class="d">Profiler og indhold er jeres, når det er betalt, også hvis I stopper.</span></div>
 </div></div></section>
 
 <section class="sec" id="pakker"><div class="wrap">
 <div class="head fade"><h2>Tre pakker</h2><p>0 kr. i opstart og ingen binding. Priserne er ekskl. moms. Annoncebudget betales direkte til Meta og TikTok.</p></div>
 <div class="plans fade">
 <div class="plan"><h3>Start</h3><span class="mut sm">Til jer, der skal være synlige</span><div class="pr">795 kr./md.</div><span class="mut sm">Facebook og Instagram</span><ul><li>3 opslag om ugen</li><li>3 stories om ugen</li><li>Vi skriver og designer det hele</li><li>Profilerne sat op</li><li>Månedsrapport</li></ul><a class="btn ghost" href="#start" data-p="Start">Vælg Start</a></div>
-<div class="plan hi"><h3>Vækst</h3><span class="mut sm">Mest valgt</span><div class="pr">1.495 kr./md.</div><span class="mut sm">Facebook, Instagram og TikTok</span><ul><li>5 opslag om ugen</li><li>Stories hver dag</li><li>2 reels eller TikToks om ugen</li><li>Vi svarer på kommentarer og beskeder</li><li>Månedsrapport</li></ul><a class="btn" href="#start" data-p="Vækst">Vælg Vækst</a></div>
+<div class="plan hi"><h3>Vækst</h3><span class="mut sm">Anbefalet</span><div class="pr">1.495 kr./md.</div><span class="mut sm">Facebook, Instagram og TikTok</span><ul><li>5 opslag om ugen</li><li>Stories hver dag</li><li>2 reels eller TikToks om ugen</li><li>Vi svarer på kommentarer og beskeder</li><li>Månedsrapport</li></ul><a class="btn" href="#start" data-p="Vækst">Vælg Vækst</a></div>
 <div class="plan"><h3>Fuld kontrol</h3><span class="mut sm">Vi tager det hele</span><div class="pr">2.495 kr./md.</div><span class="mut sm">Facebook, Instagram og TikTok</span><ul><li>Et opslag hver dag</li><li>4 reels eller TikToks om ugen</li><li>Svar også om aftenen</li><li>Optagedag hos jer hvert kvartal</li><li>Annoncer sat op og styret</li></ul><a class="btn ghost" href="#start" data-p="Fuld kontrol">Vælg Fuld kontrol</a></div>
 </div>
 <p class="sm mut mt fade">Opslag, billeder, videoer og reels laves med AI ud fra jeres forretning og det materiale, I selv sender. Video filmet hos jer koster fra 3.995 kr., og en fotodag fra 4.695 kr. Fuld kontrol har en optagedag hvert kvartal med i prisen.</p>
@@ -66,8 +66,8 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 </div></section>
 
 <section class="sec" id="saadan"><div class="wrap">
-<div class="head fade"><h2>Fra ja til første opslag på 7 dage</h2></div>
-<div class="steps fade"><div><b>Skriv jer op</b><p class="mut sm">Formularen tager ét minut.</p></div><div><b>Kort opstartsmøde</b><p class="mut sm">20 minutter om kunder, tilbud og stil.</p></div><div><b>Vi får adgang</b><p class="mut sm">Som administrator. I beholder ejerskabet.</p></div><div><b>Vi går i gang</b><p class="mut sm">Første opslag inden for 7 dage.</p></div></div>
+<div class="head fade"><h2>Fra ja til første opslag, typisk inden for 7 dage</h2></div>
+<div class="steps fade"><div><b>Skriv jer op</b><p class="mut sm">Formularen tager ét minut.</p></div><div><b>Kort opstartsmøde</b><p class="mut sm">20 minutter om kunder, tilbud og stil.</p></div><div><b>Vi får adgang</b><p class="mut sm">Som administrator. I beholder ejerskabet.</p></div><div><b>Vi går i gang</b><p class="mut sm">Første opslag typisk inden for 7 dage.</p></div></div>
 </div></section>
 
 <section class="sec" id="spoergsmaal"><div class="wrap" style="max-width:820px">
@@ -77,12 +77,12 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <details><summary>Hvad med billeder og video af vores forretning?</summary><p>Send billeder og videoer fra mobilen, så gør vi dem klar. Med Fuld kontrol kommer vi ud og optager hvert kvartal.</p></details>
 <details><summary>Er der binding?</summary><p>Nej. I betaler måned for måned og kan opsige med 1 måneds varsel.</p></details>
 <details><summary>Hvem ejer profilerne?</summary><p>I gør. Vi får adgang som administrator, men profiler, følgere og indhold er jeres.</p></details>
-<details><summary>Kan I lave indhold på andre sprog end dansk?</summary><p>Ja. Dansk, arabisk, engelsk, kurdisk og tyrkisk, også flere sprog i samme opslag.</p></details>
+<details><summary>Kan I lave indhold på andre sprog end dansk?</summary><p>Ja, på arabisk og engelsk, også flere sprog i samme opslag. Andre sprog efter aftale.</p></details>
 <details><summary>Lover I et bestemt antal følgere eller kunder?</summary><p>Nej, det kan ingen ærligt love. Vi lover at levere det aftalte hver uge og vise jer resultaterne hver måned.</p></details>
 </div></div></section>
 
 <section class="sec" id="start"><div class="wrap action fade">
-<div><h2>Kom i gang</h2><p class="mut mt">Skriv jer op, så ringer Ali inden for én hverdag og aftaler et kort opstartsmøde. Det er ikke bindende.</p><p><a class="link" href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></p><p><a class="link" href="tel:+4560484470">Ring 60 48 44 70</a></p></div>
+<div><h2>Kom i gang</h2><p class="mut mt">Skriv jer op, så ringer Ali typisk inden for én hverdag og aftaler et kort opstartsmøde. Det er ikke bindende.</p><p><a class="link" href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a></p><p><a class="link" href="tel:+4560484470">Ring 60 48 44 70</a></p></div>
 <div class="card"><form id="fm"><label for="n">Navn</label><input id="n" required autocomplete="name"><label for="f">Virksomhed og branche</label><input id="f" required placeholder="Fx Salon Nora, frisør i Lyngby"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"><label for="pk">Pakke</label><select id="pk"><option>Vækst – 1.495 kr./md.</option><option>Start – 795 kr./md.</option><option>Fuld kontrol – 2.495 kr./md.</option><option>Ved ikke endnu</option></select><label for="l">Link til jeres Facebook eller Instagram (valgfrit)</label><input id="l" placeholder="facebook.com/… eller @…"><button class="btn mt" type="submit" style="width:100%">Skriv mig op</button></form>
 <div class="done" id="ok" role="status"></div><p class="sm mut mt">Vi bruger kun oplysningerne til at kontakte jer. Læs <a href="privatliv.html">privatlivspolitikken</a>.</p></div>
 </div></section>
@@ -99,13 +99,13 @@ $('fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,
  var wa='<a href="https://wa.me/4560484470?text='+encodeURIComponent('Hej Ali. '+v('n')+', '+v('f')+', tlf. '+v('t')+'. Interesseret i '+v('pk'))+'" target="_blank" rel="noopener">skriv på WhatsApp</a>';
  b.disabled=true;ok.classList.remove('on');
  (window.WaslaLead?WaslaLead.send({type:'sociale medier',navn:v('n'),telefon:v('t'),virksomhed:v('f'),besked:'Pakke: '+v('pk')+'\nProfil: '+(v('l')||'-')}):Promise.reject()).then(function(r){
-  ok.innerHTML=r.confirmed?'Tak! Beskeden er modtaget, og Ali ringer inden for én hverdag. Vil du have svar hurtigere, så '+wa+'.':'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så '+wa+'.';
+  ok.innerHTML=r.confirmed?'Tak! Beskeden er modtaget, og Ali ringer typisk inden for én hverdag. Vil du have svar hurtigere, så '+wa+'.':'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så '+wa+'.';
   if(r.confirmed&&window.wTrack)wTrack('generate_lead',{method:'some'})},function(){ok.innerHTML='Beskeden kunne ikke sendes lige nu. Du kan i stedet '+wa+' eller ringe på <a href="tel:+4560484470">60 48 44 70</a>.';b.disabled=false}).then(function(){ok.classList.add('on')})});
 })();
 </script>
-<script src="wchat.js?v=8" defer></script>
-<script src="/leads.js?v=4" defer></script>
-<script src="/site.js?v=9" defer></script>
+<script src="wchat.js?v=9" defer></script>
+<script src="/leads.js?v=5" defer></script>
+<script src="/site.js?v=10" defer></script>
 <script src="/mikro.js?v=1" data-m="tilt ghost:trace" defer></script>
 </body>
 </html>

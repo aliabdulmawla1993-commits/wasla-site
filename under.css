@@ -45,9 +45,11 @@
  .umenu a{flex:none;padding:11px 15px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-size:15px;line-height:1.35;background:var(--card)}
  .umenu a[aria-current]{background:var(--ac);color:var(--ac-tx);border-color:var(--ac)}
  .uh .wrap,.uspl,.ube,.uko,.ufaq,.ugo,.utr.v0,.utr.v2{grid-template-columns:minmax(0,1fr)}
+ [data-s=husmodel] .ui .pr{white-space:normal;max-width:48vw}
  .ui{grid-template-columns:minmax(0,1fr) auto}.ui p{grid-column:1/3;grid-row:2}
  .upar{grid-template-columns:1.4fr 1fr;gap:8px}.upar .uph{height:52vw}
  .uwide .uph{aspect-ratio:4/3}.uspl .uph{aspect-ratio:4/3}
  .utr.v1>div{grid-template-columns:1fr}.utr.v2>div{margin-top:0!important}.ugo a{min-height:0;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.ugo a{transition:none}}
+@media(max-width:360px){.ube label.o b{white-space:normal;text-align:end}}

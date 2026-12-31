@@ -85,14 +85,15 @@ def klodser(s=0):
 def _ter(x,y,z,b,t,ry=0):
     with ved(x,y,z,ry): rkasse(b,b,b,0,0,0,'farve',t,r=.0045,seg=1)
 def knopklods(nx,nz,t,x=0,y=0,z=0,u=.04,ry=0,hh=.048,n=12):
+    """Klodsens egen klods: bløde kanter og lave, firkantede knopper"""
     with ved(x,y,z,ry):
-        rkasse(u*nx-.001,hh,u*nz-.001,0,0,0,'blank2',t,r=.002,seg=1,sub=.2)
+        rkasse(u*nx-.0012,hh,u*nz-.0012,0,0,0,'blank2',t,r=.0062,seg=2,sub=.2)
         for i in range(nx):
-            for j in range(nz): cyl(u*.30,u*.21,(i-(nx-1)/2)*u,hh,(j-(nz-1)/2)*u,'blank2',t,n=n,b=.0012,bund=False)
+            for j in range(nz): rkasse(u*.54,u*.15,u*.54,(i-(nx-1)/2)*u,hh-.0004,(j-(nz-1)/2)*u,'blank2',t,r=.0034,seg=1,sub=1.)
 def knoptaarn():
     f=[ROED,GUL,BLAA,GROEN,HVID,PINK]; k=0
     for l,(nx,nz) in enumerate(((4,3),(4,3),(3,3),(3,2),(2,2),(2,2),(1,1))):
-        if nx>=3: knopklods(nx-2,nz,f[k%6],-.04*(1 if nx==4 else .5),l*.048,0); knopklods(2,nz,f[(k+1)%6],.04*(1 if nx==4 else .5) if nx==4 else .04*.5,l*.048,0); k+=2
+        if nx>=3: knopklods(nx-2,nz,f[k%6],-.04,l*.048,0); knopklods(2,nz,f[(k+1)%6],.04 if nx==4 else .02,l*.048,0); k+=2
         else: knopklods(nx,nz,f[k%6],0,l*.048,0,ry=.0); k+=1
 def robot(c=MYNTE):
     rkasse(.120,.130,.080,0,.085,0,'farve',c,r=.012); rkasse(.095,.075,.074,0,.232,0,'farve',CREME,r=.012); cyl(.012,.018,0,.215,0,'metal',GRAA,n=12); rkasse(.070,.046,.006,0,.140,.040,'farve',CREME,r=.004,seg=1)
