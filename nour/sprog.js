@@ -39,6 +39,7 @@ var TPL=[
  [/^Spørgsmål (\d+) af (\d+)$/,function(m){return X('Spørgsmål')+' '+m[1]+' / '+m[2]}],
  [/^(\d+) \/ (\d+) lært$/,function(m){return m[1]+' / '+m[2]+' '+X('lært')}],
  [/^(\d+) point$/,function(m){return m[1]+' '+X('point')}],
+ [/^Runde (\d+)$/,function(m){return X('Runde')+' '+m[1]}],
  [/^Du fik (\d+) ud af (\d+)(.*)$/,function(m){return m[1]+' / '+m[2]+(tr(m[3])||m[3])}],
  [/^([\d.,]+) km til Kaaba fra din position$/,function(m){return m[1]+' '+X('km til Kaaba fra din position')}],
  [/^([\d.,]+) km til Kaaba fra (.+)$/,function(m){return m[1]+' '+X('km til Kaaba fra')+' '+X(m[2])}],
