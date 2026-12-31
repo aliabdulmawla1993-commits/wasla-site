@@ -39,7 +39,7 @@ const el=(t,k,h='')=>{const e=document.createElement(t);if(k[0]==='.')e.classNam
 const foto2=el('div','#foto2','<img id="b0"><img id="b1">');
 const o1=el('div','.ord','<span>Kan</span> <span>sofaen</span><br><span>være</span> <span>der?</span>');
 const baand=document.createElementNS('http://www.w3.org/2000/svg','svg');baand.id='baand';baand.setAttribute('viewBox','0 0 540 960');lag.append(baand);
-const g=['Tag et foto','Byg stuen i 3D','Indtast rummets mål,\\nog se, hvordan møblet\\nkan se ud i rummet.','Prøv farver og gulv','Se en 3D-udgave,\\nfør du køber'].map((t,k)=>{const e=el('div','.gul',t);if(k===2)e.style.cssText='font-size:51px;line-height:.98';return e});
+const g=['Tag et foto','Byg stuen i 3D','Indtast målene på\\nrummet og møblet,\\nog se, om der er plads.','Prøv farver og gulv','Se en 3D-udgave,\\nfør du køber'].map((t,k)=>{const e=el('div','.gul',t);if(k===2)e.style.cssText='font-size:51px;line-height:.98';return e});
 const felt=el('div','#felt','<b></b><i>Gør det</i>'),st=el('div','#stempel');
 const slut=el('div','#slut','<svg viewBox="0 0 250 110"><path id="bue" d="M28 82C58 8 176 8 214 76" fill="none" stroke="#eef2fa" stroke-width="17" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/><circle id="p1" cx="28" cy="84" r="20" fill="#eef2fa"/><circle id="p2" cx="218" cy="84" r="20" fill="#ffb07c"/></svg><h2>Prøv med<br><em>din egen stue.</em></h2><p>wasla.dk/stue</p><small>Fotoet bliver på din telefon.</small>');
 // måling i fotoets egne punkter (540 bred, foto 0..540 x 300..660)
