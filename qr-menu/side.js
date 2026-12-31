@@ -91,12 +91,20 @@
   ['link', 'wifinavn', 'nkode', 'borde'].forEach(function (f) { $(f).addEventListener('input', tegn); });
   ['link', 'wifinavn'].forEach(function (f) { $(f).addEventListener('change', function () { roert = !!this.value.trim(); tegn(); }); });
   function filnavn() { return T.fil + '-' + ($('snavn').value.trim().toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa').normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || S.maal) + '.png'; }
+  /* Åbnet inde i Instagram, Facebook og lignende kan siden hverken printe eller hente filer. Så vises skiltet som et billede, man kan holde fingeren på og gemme */
+  var iApp = /FBA[NV]|FB_IAB|Instagram|Messenger|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|\bLine\//i.test(navigator.userAgent);
+  function visBillede() {
+    var c = document.createElement('canvas'), d = $('gemvis');
+    if (!d) { d = document.createElement('dialog'); d.id = 'gemvis'; d.className = 'gemvis'; d.setAttribute('aria-label', T.skilt); body.appendChild(d); d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.gluk')) d.close(); }); }
+    Skilt.tegn(c, 1240, valg(antal() ? 1 : 0)); d.innerHTML = '<div><button type="button" class="gluk" aria-label="' + T.luk + '">&times;</button><p>' + T.hold + '</p><img alt="' + T.skilt + '" src="' + c.toDataURL('image/png') + '"></div>';
+    if (!d.open) d.showModal();
+  }
   $('png').addEventListener('click', function () {
-    if (!klarTil()) return; var c = document.createElement('canvas'); Skilt.tegn(c, { a6: 1240, a5: 1748, a4: 2480 }[$('str').value], valg(antal() ? 1 : 0));
+    if (!klarTil()) return; if (iApp) return visBillede(); var c = document.createElement('canvas'); Skilt.tegn(c, { a6: 1240, a5: 1748, a4: 2480 }[$('str').value], valg(antal() ? 1 : 0));
     c.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filnavn(); body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/png');
   });
   $('sform').addEventListener('submit', function (e) {
-    e.preventDefault(); if (!klarTil()) return; var k = $('print'), str = $('str').value, n = antal(), F = { a6: [4, 95, 1122, 105, 148.5, 2, 'portrait', 210, 297], a5: [2, 138, 1630, 148.5, 210, 2, 'landscape', 297, 210], a4: [1, 196, 2315, 210, 297, 1, 'portrait', 210, 297] }[str];
+    e.preventDefault(); if (!klarTil()) return; if (iApp) return visBillede(); var k = $('print'), str = $('str').value, n = antal(), F = { a6: [4, 95, 1122, 105, 148.5, 2, 'portrait', 210, 297], a5: [2, 138, 1630, 148.5, 210, 2, 'landscape', 297, 210], a4: [1, 196, 2315, 210, 297, 1, 'portrait', 210, 297] }[str];
     k.disabled = true; k.textContent = T.printer;
     setTimeout(function () {
       /* ens skilte fylder et helt ark, nummererede får hver sit bord */
