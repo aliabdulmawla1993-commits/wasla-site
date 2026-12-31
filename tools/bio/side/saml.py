@@ -27,7 +27,7 @@ sk('<p class="demo">Priser, snacks og betaling er eksempler i denne demo.</p>','
 BESK='Sæt dig på din egen plads i en 3D-biograf, og se filmen derfra, før du køber billetten. Seks film fra Waslas egne 3D-verdener. En demo fra Wasla.'
 sk('Wasla Biograf: vælg film og sæde i en 3D-sal og se lærredet fra netop din plads, før du køber billetten. En demo fra Wasla.',BESK,3)
 sk('Biograf – 3D billetkøb · Wasla case','Biograf: vælg plads i en 3D-sal · Wasla case',2)
-sk('https://wasla.dk/media/og/bio.jpg','https://wasla.dk/media/og/bio.jpg?v=2')
+sk('https://wasla.dk/media/og/bio.jpg','https://wasla.dk/media/og/bio.jpg?v=3')
 # modeller lavet af andre: listen hentes fra tøjbutikken, hvor filmen „Den sidste kunde" er optaget
 import json,html
 b=open('/home/claude/demoer/cases/butik-3d.html',encoding='utf-8').read(); m=re.search(r"const CRED=(\[\[.*?\]\]);",b,re.S); L=json.loads(m.group(1).replace("\\'","\u0001").replace('"','\\"').replace("'",'"').replace("\u0001","'"))

@@ -95,5 +95,6 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
 @media(max-width:640px){.card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;padding:14px}.card p{font-size:14px;margin-bottom:6px}.cfoto{width:98px;height:85px}.card h2{font-size:22px}body.carding .joy,body.carding .help,body.carding .badge{display:none}}
 @media(max-height:520px){.card{top:auto;bottom:10px;transform:none;max-height:calc(100% - 20px);overflow:auto}.sthj{display:none}.aften{top:calc(64px + env(safe-area-inset-top));left:calc(clamp(14px,3vw,30px) + 188px)}.sb.byg{bottom:10px;max-height:calc(100% - 84px);overflow:auto}}
 '''
+ny=en(ny,'https://wasla.dk/media/og/legetoej-3d.jpg"','https://wasla.dk/media/og/legetoej-3d.jpg?v=2"')
 k=ny.index('</style>\n<script>window.WASLA_DEMO=1'); ny=ny[:k]+css+ny[k:]
 open('/home/claude/demoer/cases/legetoej-3d.html','w',encoding='utf-8').write(ny); print('side',len(ny))
