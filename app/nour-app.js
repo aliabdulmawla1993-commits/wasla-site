@@ -196,7 +196,7 @@ D.addEventListener('DOMContentLoaded', function () { setTimeout(function () {
   if (p) { var a = lav('a', '', O().priv); a.href = '/app/privatliv.html?l=' + (window.NOUR_LANG || 'en'); a.setAttribute('data-nt', ''); p.append(D.createElement('br'), a) }
   /* recitationen hentes fra nettet. Er det væk, så sig det */
   var A = lyd();
-  if (A) A.addEventListener('error', function () { if (/^https:\/\/everyayah/.test(A.src)) besked2(O().net) });
+  if (A) A.addEventListener('error', function () { if (/^https:\/\/cdn\.islamic\.network/.test(A.src)) besked2(O().net) });
 }, 0) });
 function besked2(t) { var b = lav('div', 'budt', t); b.setAttribute('role', 'status'); b.setAttribute('data-nt', ''); D.body.append(b); setTimeout(function () { b.remove() }, 3500) }
 })();

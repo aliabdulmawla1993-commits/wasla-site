@@ -28,7 +28,7 @@
     await proev("mp3", async () => { const r = await fetch("/cases/nour-lyd/bogstav-0.mp3"), b = await r.arrayBuffer(); return r.status + " " + b.byteLength; });
     await proev("json", async () => (await fetch("/cases/nour-quran/2.json")).status);
     await proev("pakke", async () => (await fetch("/nour/pakke.php?h=nuh&l=da&d=film&v=16")).status);
-    for (const l of ["da", "en", "ar", "ur", "fa", "tr"]) await proev("lyd-" + l, async () => {
+    for (const l of ["da", "en", "ar"]) await proev("lyd-" + l, async () => {
       await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2", "historie-nuh-3"], ["a", "b", "c", "d"], l); await sov(3500); const a = AUD.currentTime; AUD.currentTime = Math.max(0, AUD.duration - .6); await sov(4500);
       const x = `${a > .8 ? "ok" : "STILLE"} ${a.toFixed(1)} s, spor ${AUD.src.startsWith("blob") ? "ja" : "NEJ"} ved ${AUD.currentTime.toFixed(1)} s`; stopAll(); return x; });
     await proev("vaagen", async () => { const l = await navigator.wakeLock.request("screen"); await l.release(); return "ok"; });

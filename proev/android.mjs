@@ -66,7 +66,7 @@ await wait(1500); check(!/LydService/.test(sh(`dumpsys activity services ${ID}`)
 
 // ── Uden internet: alt undtagen recitationen ──
 sh("cmd connectivity airplane-mode enable || (svc wifi disable; svc data disable)"); await wait(3000); p.done(); p = await start();
-for (const l of ["da", "en", "ar", "ur", "fa", "tr"]) {
+for (const l of ["da", "en", "ar"]) {
   const r = await p.evaluate(async (l) => { await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2"], ["a", "b", "c"], l); await new Promise((r) => setTimeout(r, 4000)); const x = { tid: AUD.currentTime, src: AUD.src.split("/").slice(-2).join("/") }; stopAll(); return x; }, l);
   check(r.tid > 1, `oplæsning uden net: ${l}`, JSON.stringify(r));
 }

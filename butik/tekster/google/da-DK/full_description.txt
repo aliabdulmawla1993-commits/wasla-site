@@ -25,6 +25,6 @@ TRYGT FOR FAMILIEN
 • Historier, spil og Koranens tekst virker uden internet
 • Links ud af appen ligger bag en forældrelås
 
-På dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk, med oplæsning på alle sprogene undtagen kurdisk. Oplæsningens stemmer er lavet på computer. Koranen bliver reciteret af Mishary Alafasy.
+Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en kunstig stemme. På de andre sprog er de tekst. Koranen bliver reciteret af Mishary Alafasy.
 
-Alt har en kilde, og vi arbejder på at få det hele gennemgået af en imam eller islamlærer. Ser I en fejl, så skriv til os i appen.
+Kilden står under hver historie, men en imam eller islamlærer har ikke gennemgået appen endnu. Ser I en fejl, så skriv til os i appen.

@@ -21,6 +21,19 @@ let h = fs.readFileSync(path.join(side, "nour/index.html"), "utf8");
 const byt = (fra, til, navn) => { const n = h.split(fra).length - 1; if (n !== 1) stop(`${navn}: fandt ${n} steder i nour/index.html. Siden er ændret, så ret byg.mjs`); h = h.replace(fra, () => til); };
 byt("<script>document.documentElement.classList.add('js')</script>", `<link rel="stylesheet" href="/app/nour-app.css"><script>document.documentElement.classList.add('js')</script><script src="/app/nour-app.js"></script>`, "appens lag");
 byt('<link rel="manifest" href="/nour/manifest.json">', "", "manifest");
+// Første udgave læser kun op på dansk, engelsk og arabisk. Urdu, persisk, kurdisk og tyrkisk er tekst; dér er oplæsningen på engelsk, til man vælger en anden
+byt("['ar','العربية'],['ur','اردو'],['fa','فارسی'],['tr','Türkçe']]", "['ar','العربية']]", "oplæsningens sprog");
+byt("return f(v)||f(window.NOUR_LANG)||'da'})()", "return f(v)||f(window.NOUR_LANG)||'en'})()", "oplæsningens første sprog");
+for (const l of ["ur", "fa", "tr"]) fs.rmSync(path.join(www, "cases/nour-lyd", l), { recursive: true, force: true });
+
+// Recitationen hentes hos Islamic Network, for dér står der i vilkårene, at den må afspilles i apps til personlig brug og undervisning (alquran.cloud/terms-and-conditions).
+// De tæller versene fra 1 til 6236 gennem hele Koranen; vi tæller dem i vores egne filer, så numrene altid passer
+const vers = Array.from({ length: 114 }, (_, i) => JSON.parse(fs.readFileSync(path.join(www, `cases/nour-quran/${i + 1}.json`), "utf8"))).map((s) => (Array.isArray(s) ? s : s.v ?? s.verses ?? s.a).length);
+if (vers.reduce((a, b) => a + b, 0) !== 6236) stop("Koranens vers er ikke 6236");
+byt("const recUrl=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;", `const FOER=${JSON.stringify(vers.reduce((r, n) => [...r, r.at(-1) + n], [0]).slice(0, 114))},recUrl=(s,a)=>\`https://cdn.islamic.network/quran/audio/128/ar.alafasy/\${FOER[s-1]+ +a}.mp3\`;`, "recitationens adresse");
+const kilde = (s) => s.replaceAll("(everyayah.com)", "(Islamic Network, alquran.cloud)");
+h = kilde(h);
+for (const f of fs.readdirSync(path.join(www, "nour/sprog"))) { const q = path.join(www, "nour/sprog", f); fs.writeFileSync(q, kilde(fs.readFileSync(q, "utf8"))); }
 h = h.replace(/<meta property="og:[^>]*>\s*/g, "").replace(/<link rel="(canonical|apple-touch-icon)"[^>]*>\s*/g, "");
 fs.writeFileSync(path.join(www, "index.html"), h);
 
@@ -42,7 +55,7 @@ fs.writeFileSync(path.join(www, "app/version.json"), JSON.stringify({ app: o.ver
 const mangler = new Set(), findes = (u) => { if (!fs.existsSync(path.join(www, u.split(/[?#]/)[0]))) mangler.add(u); };
 for (const f of [path.join(www, "index.html"), ...fs.readdirSync(path.join(www, "nour")).filter((x) => x.endsWith(".js")).map((x) => path.join(www, "nour", x))])
   for (const m of fs.readFileSync(f, "utf8").matchAll(/["'(`](\/(?:nour|cases|app)\/[\w./-]+\.(?:json|js|css|webp|png|svg|woff2|mp3))/g)) findes(m[1]);
-for (const l of ["", "en/", "ar/", "ur/", "fa/", "tr/"]) for (const id of JSON.parse(fs.readFileSync(path.join(www, "cases/nour-lyd", l, "index.json"), "utf8"))) findes(`/cases/nour-lyd/${l}${id}.mp3`);
+for (const l of ["", "en/", "ar/"]) for (const id of JSON.parse(fs.readFileSync(path.join(www, "cases/nour-lyd", l, "index.json"), "utf8"))) findes(`/cases/nour-lyd/${l}${id}.mp3`);
 for (let s = 1; s <= 114; s++) for (const m of ["", "t/ar/", "t/fa/", "t/ku/", "t/tr/", "t/ur/", "tafsir/ar/", "tafsir/en/"]) if (fs.existsSync(path.join(side, "cases/nour-quran", m))) findes(`/cases/nour-quran/${m}${s}.json`);
 for (const u of ["/nour/manifest.json", "/nour/icon-512.png"]) mangler.delete(u);
 if (mangler.size) stop(`${mangler.size} filer mangler i appen: ${[...mangler].slice(0, 12).join(", ")}`);

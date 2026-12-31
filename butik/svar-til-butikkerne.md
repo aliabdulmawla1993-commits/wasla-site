@@ -1,12 +1,14 @@
 # Svar til skemaerne hos Apple og Google (Mit Nour)
 
-Alt her er tjekket mod appens kode 30.12.2026. Ændrer appen sig, så ret svarene, før en ny udgave bliver sendt.
+Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svarene, før en ny udgave bliver sendt.
 
 ## Fælles
 - Gratis, ingen køb i appen, ingen reklamer, intet login. Alle lande.
 - Kategori: Uddannelse. Nr. 2 hos Apple: Bøger.
 - Privatlivspolitik: https://mitnour.com/privatliv/ (samme tekst ligger i appen under "Privatliv og kontakt")
-- Forhandler efter EU's regler (DSA): nej, gratis og uden indtægt. Det er udgiveren, der svarer på det.
+- Udgiver: Sikkertrafikant ApS (navn i butikken: Ali Abdul-Mawla). Kontakt: sikkertrafikant@gmail.com og https://mitnour.com/#mening
+- Forhandler efter EU's regler (DSA): appen er gratis og uden indtægt, men udgiveren er et firma. Det er udgiveren, der svarer på det.
+- Kunstigt lavet indhold: historierne bliver læst op på dansk, engelsk og arabisk af en kunstig stemme, der er lavet efter udgiverens egen stemme med hans samtykke. Det står i appen og i butiksteksten. Koranen, duaer og hadith på arabisk bliver aldrig læst op af den.
 
 ## Google Play
 - **Målgruppe:** 5 år og derunder, 6-8, 9-12, 13-15, 16-17 og 18+. Appen er til hele familien, ikke kun til børn. Derfor må den bede om omtrentlig placering. Den beder aldrig om præcis placering.
@@ -18,7 +20,16 @@ Alt her er tjekket mod appens kode 30.12.2026. Ændrer appen sig, så ret svaren
 ## Apple
 - **Aldersmærke:** nej til alt. Giver 4+. Ikke "Made for Kids": appen er for hele familien, og navn og tekster siger ikke "for børn".
 - **Privatliv (mærkat):** "Customer Support", ikke knyttet til personen, ikke til sporing. Kun til at appen virker.
-- **Rettigheder til indhold:** ja, appen viser andres indhold: Koranens tekst (Tanzil), oversættelser og recitation. Kilderne står i appen.
+- **Rettigheder til indhold:** ja, appen viser andres indhold, og den må bruge det:
+
+| Indhold | Kilde | Vilkår (læst 31.12.2026) |
+|---|---|---|
+| Koranens arabiske tekst | Tanzil | Må kopieres og vises, når teksten ikke ændres, og kilden står der |
+| Oversættelser (Saheeh International, Jalandhry, IslamHouse, Burhan Muhammad-Amin, Diyanet) | Tanzil | Kun til brug uden fortjeneste. Appen er gratis, uden reklamer og køb |
+| Al-Mukhtasar og as-Saadi (forklaringer) | QuranEnc.com | Må genudgives uændret, når udgiver, kilde og versionsnummer står der |
+| Recitation, Mishary Alafasy | Islamic Network (alquran.cloud) | Må afspilles i apps til personlig brug og undervisning. Recitatoren har ophavsret og kan bede om at få den fjernet |
+| Stemmen, der læser historierne | Lavet efter udgiverens egen optagelse | Motorens licens (Open RAIL-M) tillader det, når det fremgår, at stemmen er kunstig |
+
 - **Kryptering:** nej (kun almindelig https). Står allerede i appen.
 - **Noter til anmelderen:**
 
@@ -26,7 +37,9 @@ Alt her er tjekket mod appens kode 30.12.2026. Ændrer appen sig, så ret svaren
 >
 > The app starts in the phone's language (Danish, English, Arabic, Urdu, Persian, Kurdish or Turkish, otherwise English). You can change it with the globe at the top.
 >
-> All stories, games and the text of the Quran are inside the app and work in airplane mode. Only the Quran recitation (everyayah.com) and the feedback form use the internet.
+> All stories, games and the text of the Quran are inside the app and work in airplane mode. Only the Quran recitation (streamed from Islamic Network, alquran.cloud) and the feedback form use the internet.
+>
+> Voice: the stories are read aloud in Danish, English and Arabic by an artificial voice modelled on the publisher's own voice, with his consent. The app says so. In Urdu, Persian, Kurdish and Turkish the stories are text, and the voice can be set to one of the three languages. The Quran is recited by a real reciter.
 >
 > Background audio: open Stories, play a story and lock the phone. The voice continues, and the lock screen has a picture and controls.
 >

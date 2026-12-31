@@ -25,6 +25,6 @@ SAFE FOR THE FAMILY
 • Stories, games and the text of the Quran work without internet
 • Links out of the app are behind a parental gate
 
-In Danish, English, Arabic, Urdu, Persian, Kurdish and Turkish, read aloud in all of them except Kurdish. The storytelling voices are made by computer. The Quran is recited by Mishary Alafasy.
+The app is in Danish, English, Arabic, Urdu, Persian, Kurdish and Turkish. The stories are read aloud in Danish, English and Arabic by an artificial voice. In the other languages they are text. The Quran is recited by Mishary Alafasy.
 
-Everything has a source, and we are working on having it all reviewed by an imam or a teacher of Islam. If you spot a mistake, write to us in the app.
+The source is shown under every story, but an imam or a teacher of Islam has not reviewed the app yet. If you spot a mistake, write to us in the app.
