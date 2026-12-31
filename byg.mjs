@@ -25,6 +25,15 @@ byt('<link rel="manifest" href="/nour/manifest.json">', "", "manifest");
 byt("['ar','العربية'],['ur','اردو'],['fa','فارسی'],['tr','Türkçe']]", "['ar','العربية']]", "oplæsningens sprog");
 byt("return f(v)||f(window.NOUR_LANG)||'da'})()", "return f(v)||f(window.NOUR_LANG)||'en'})()", "oplæsningens første sprog");
 for (const l of ["ur", "fa", "tr"]) fs.rmSync(path.join(www, "cases/nour-lyd", l), { recursive: true, force: true });
+// Klip, som siden ikke bruger mere, skal ikke med. Og til butikkerne må der kun være lyd, vi har ret til: Alis stemme på dansk, engelsk og arabisk (stemme.json lægges sammen med den nye lyd)
+const lyd = path.join(www, "cases/nour-lyd"), json = (f) => JSON.parse(fs.readFileSync(path.join(lyd, f), "utf8")), hvem = fs.existsSync(path.join(lyd, "stemme.json")) ? json("stemme.json") : null;
+if (process.env.UDGIV && !hvem) stop("oplæsningen er ikke Alis stemme endnu (cases/nour-lyd/stemme.json mangler)");
+if (hvem) { // arabiske bogstaver, ord, duaer, hadith og dhikr skal være indtalt af ham selv. Mangler et klip, er det kun tekst
+  const egne = new Set(hvem.indtalt), ar = new Set(json("tekster.json").filter((x) => x.lang === "ar" && !egne.has(x.id)).map((x) => x.id));
+  fs.writeFileSync(path.join(lyd, "index.json"), JSON.stringify(json("index.json").filter((id) => !ar.has(id))));
+  if (ar.size) console.log(`${ar.size} arabiske klip er ikke indtalt endnu og er kun tekst`);
+}
+for (const l of ["", "en", "ar"]) { const med = new Set(json(path.join(l, "index.json"))); for (const f of fs.readdirSync(path.join(lyd, l))) if (f.endsWith(".mp3") && !med.has(f.slice(0, -4))) fs.rmSync(path.join(lyd, l, f)); }
 
 // Recitationen hentes hos Islamic Network, for dér står der i vilkårene, at den må afspilles i apps til personlig brug og undervisning (alquran.cloud/terms-and-conditions).
 // De tæller versene fra 1 til 6236 gennem hele Koranen; vi tæller dem i vores egne filer, så numrene altid passer
