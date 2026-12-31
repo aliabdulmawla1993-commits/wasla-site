@@ -155,7 +155,7 @@ let KU=null;async function hentKunder(){if(navigator.connection&&navigator.conne
   {n:'leo',st:'leger',x:4.62,z:5.46,ry:Math.PI,ser:[4.6,.6,4.4]},
   {n:'ida',st:'gulv',x:-3.2,y:-.10,z:5.75,ry:.7,ser:[-.4,1.5,6.6],skygge:false,fri:true},
   {n:'clara',st:'staa',x:-.52,z:5.05,ry:-1.05,ser:[-2.7,.9,6.2],ting:'pose',posef:0x3a8bd6},
-  {n:'david',st:'leger',x:10.56,z:-.2,ry:Math.PI/2,ser:[11.9,.9,-.4]}]});nyt=true;drawMap();}
+  {n:'david',st:'leger',x:12.0,z:-3.02,ry:0,ser:[12.05,.75,-1.2]}]});nyt=true;drawMap();}
 async function loadStaff(){const g=await new Promise((res,rej)=>gl.load(M+'frida.glb?v='+V,res,undefined,rej)),sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material.map)m.material.map.anisotropy=8;}});await waslaVarm(R,sg,cam,THREE,scene);
  sg.scale.setScalar(1.17);staff=sg;staffW=new THREE.Group();staffW.add(sg);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);FIG=figur(g,{still});}
 const nod=()=>FIG&&FIG.goer('agree');
