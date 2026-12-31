@@ -97,6 +97,22 @@ final class Proeve: XCTestCase {
         sig("DELEMENU, \(hvad): \(ja ? "JA" : "NEJ")"); billede("del-\(hvad)")
         for n in ["Close", "header.closeButton"] { let b = safari.buttons[n].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
         sov(2.5)
+        // nogle menuer lukker kun, når man trykker ved siden af dem
+        for _ in 0..<4 {
+            if !safari.otherElements["ActivityListView"].firstMatch.exists && !hjem.otherElements["ActivityListView"].firstMatch.exists { return }
+            let f = safari.windows.firstMatch.frame; punkt(f.width * 0.5, 70).tap(); sov(2)
+        }
+        sig("DELEMENUEN, \(hvad): blev ikke lukket")
+    }
+    // kunden svarer på en besked og kommer tilbage: tegner siden stadig?
+    func vaekOgTilbage(_ hvad: String, _ klar: String) {
+        XCUIDevice.shared.press(.home); sov(14); safari.activate(); sov(6)
+        sig("VÆK OG TILBAGE, \(hvad): klar=\(js("return !!(\(klar))"))"); fart("\(hvad) efter hjemmeskærmen"); billede("tilbage-\(hvad)")
+    }
+    // telefonen smider billedet væk for altid: hentes siden igen?
+    func mistet(_ hvad: String, _ klar: String) {
+        js("for(const c of document.querySelectorAll('canvas')){if(c.width<200)continue;const g=c.getContext('webgl2');const x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext()};return 1"); sov(9)
+        ventJs("mistet billede, \(hvad): er tilbage", klar + "&&[...document.querySelectorAll('canvas')].filter(c=>c.width>200).every(c=>{const g=c.getContext('webgl2');return !g||!g.isContextLost()})", 90); sov(3); billede("mistet-\(hvad)")
     }
     func paaTvaers(_ hvad: String) {
         XCUIDevice.shared.orientation = .landscapeLeft; sov(5); billede("paa-tvaers-\(hvad)")
@@ -126,7 +142,7 @@ final class Proeve: XCTestCase {
         tryk("#looka", 3)
         js("BUTIK.openKasse();return 1"); sov(7); billede("kassen"); tryk("#kb", 9); billede("bon")
         sig("kassen siger: " + js("return document.getElementById('kh').textContent+' / '+document.getElementById('kt').textContent"))
-        tryk("#kasx", 2); paaTvaers("butik")
+        tryk("#kasx", 2); paaTvaers("butik"); vaekOgTilbage("butik", "window.BUTIK_OK"); mistet("butik", "window.BUTIK_OK")
     }
     func testKlodsen() {
         navn = "klodsen"
@@ -140,6 +156,7 @@ final class Proeve: XCTestCase {
         js("const q=TOY.items.find(o=>o.userData.p&&o.userData.p.model);TOY.openCard(q);return q.userData.p.n"); sov(4); billede("vare"); tryk("#c3d", 6); billede("vare-i-3d"); traek(0.7, 0.45, 0.35, 0.45)
         js("TOY.stLuk();return 1"); sov(2); tryk("#bagbtn", 3); billede("kurv"); tryk("#close", 2); paaTvaers("klodsen")
         if kode.count > 8, aabn("cases/legetoej-3d.html#byg=\(kode)&navn=Sofie", "window.TOY_OK&&TOY.BY.l.length>70", 220) { sig("vennen ser: " + js("return document.getElementById('stt').textContent+', '+TOY.BY.l.length+' klodser'")); billede("vens-model") }
+        vaekOgTilbage("klodsen", "window.TOY_OK"); mistet("klodsen", "window.TOY_OK")
     }
     func testBiograf() {
         navn = "biograf"
@@ -150,7 +167,7 @@ final class Proeve: XCTestCase {
         fart("pladsen"); tryk("#laen", 4); sig(js(film)); tryk("#pop", 3); billede("popcorn"); traek(0.7, 0.35, 0.25, 0.35); sig(js(film)); billede("kig-til-siden")
         tryk("#lyd", 3); sig("lyden: " + js("const v=[...BIO.VID.values()][0].v;return 'salen='+(BIO.SL?BIO.SL.A.state:'ingen')+' filmen er slået '+(v.muted?'fra':'til')+', kører='+!v.paused"))
         if tryk("#del", 2) { delemenu("udsigt") }
-        tryk("#pay", 4); billede("koeb"); paaTvaers("biograf")
+        tryk("#pay", 4); billede("koeb"); paaTvaers("biograf"); vaekOgTilbage("biograf", "window.BIO_OK"); sig(js(film)); mistet("biograf", "window.BIO_OK")
     }
     func testStadion() {
         navn = "stadion"
@@ -166,6 +183,7 @@ final class Proeve: XCTestCase {
         }
         paaTvaers("stadion")
         if aabn("cases/stadion.html#sektion=115&raekke=8&saede=7&antal=2&ven=1", "window.STADION_OK&&ST.sel>=0&&ST.kam==='plads'", 220) { sov(4.5); billede("ven-til-siden"); sig("vennen: " + js("const n=i=>ST.seats[i].num;return 'sidder på '+ST.ven.map(n)+', jeg på '+ST.grp.map(n)")); sov(4); billede("ven-banen") }
+        vaekOgTilbage("stadion", "window.STADION_OK"); mistet("stadion", "window.STADION_OK")
     }
     func testTaarn() {
         navn = "taarn"
