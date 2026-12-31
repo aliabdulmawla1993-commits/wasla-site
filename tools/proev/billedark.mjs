@@ -1,0 +1,7 @@
+// billedark til dem, der ser det igennem: node billedark.mjs <ud-mappe>. Kræver server 8106 (siden) og 8111 (/tmp/kortrod med ark.html)
+import {start,vent} from './cdp.mjs';import fs from 'fs';const ud=process.argv[2];fs.mkdirSync(ud,{recursive:true});const B=await start({port:9870});
+const p=await B.side('http://localhost:8106/nour/#leg');await p.mobil(390,844);await vent(3000);
+const T=JSON.parse(await p.ev(`JSON.stringify({historier:STORIES.map(s=>({t:s.t,b:'/historie/'+s.id+'.jpg'})),forsider:STORIES.filter(s=>COVER[s.id]==='f').map(s=>({t:s.t,b:'/nour/ill/'+s.id+'-f.webp'})),spil:[...document.querySelectorAll('#leg .spb')].map(b=>({t:b.querySelector('b,h3,strong')?.textContent||b.dataset.s,b:'/nour/ill/spil-'+b.dataset.s+'.webp'}))})`));
+console.log(T.historier.length,T.forsider.length,T.spil.length,T.spil.map(x=>x.t).join(', '));fs.writeFileSync('/tmp/kortrod/titler.json',JSON.stringify(T));
+for(const a of ['historier','forsider','spil']){const g=await B.side('http://localhost:8111/ark.html?a='+a);await g.send('Emulation.setDeviceMetricsOverride',{width:1672,height:900,deviceScaleFactor:1,mobile:false});let h=0;for(let i=0;i<60&&!h;i++){await vent(300);h=await g.ev('window.KLAR||0')}await g.send('Emulation.setDeviceMetricsOverride',{width:1672,height:h,deviceScaleFactor:1,mobile:false});await vent(300);await g.foto(`${ud}/${a}.jpg`);console.log(a,h)}
+await B.luk();process.exit(0);

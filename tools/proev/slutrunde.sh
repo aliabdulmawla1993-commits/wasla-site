@@ -6,6 +6,8 @@ k offline4 node offline4.mjs
 k faelde node faelde.mjs 8104
 k del node del.mjs 8104
 k delside node delside.mjs 8104
+k delfejl node delfejl.mjs 8104
+k pile node pile.mjs 8104
 k skift node skift.mjs 8104
 k adresse node adresse.mjs 8104
 k tast5da node tast5.mjs 8104 da
