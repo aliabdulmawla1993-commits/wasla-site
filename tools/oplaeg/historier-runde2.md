@@ -10,6 +10,7 @@ DEL 1: SIDERNE TIL HISTORIERNE
 Det her er nyt, siden du så dem:
 a) Kilden under hver historie kan trykkes på: vers åbner hos quran.com og hadith hos sunnah.com, i et nyt vindue.
 b) Er telefonens sprog ikke et af de syv, eller er det engelsk, åbner mitnour.com på dansk i Danmark og på engelsk i alle andre lande. Før åbnede den altid på dansk. Man kan stadig selv vælge sprog, og valget huskes.
+c) Når siderne er live, får Bing og de andre søgemaskiner bag IndexNow listen over dem. Google læser selv sidekortet.
 
 Prøvet: alle 182 sider ord for ord, 42 prøverækker på hele siden og motorerne fra iPhone, Android og Firefox, uden fejl.
 Koden: https://github.com/aliabdulmawla1993-commits/wasla-site/compare/claude/nour-kilder...claude/nour-laes
@@ -21,9 +22,9 @@ Vi mangler stadig en imam eller islamlærer, og for urdu, persisk, kurdisk og ty
 - Til sidst trykker man Send. Navn og arbejde er frivilligt, og man siger selv ja til, at navnet må stå på siden. Der står: "Vi får kun det, du skriver her, og hvilke tekster du har læst. Vi bruger det til at rette siden. Skriv til os, hvis det skal slettes."
 - Intet bliver rettet af sig selv. Vi slår hver rettelse op i kilderne, før den kommer på siden.
 - Google finder den ikke. Under "Skriv til os" og "Om indholdet og kilderne" kommer der et link: "Er du imam eller islamlærer, eller er et af sidens andre sprog dit modersmål? Hjælp os med at læse teksterne igennem."
-Prøvet: 105 prøver uden fejl på alle sprog, også når nettet eller serveren svigter.
+Prøvet: 105 prøver uden fejl på alle sprog, også når nettet eller serveren svigter, og 72 i motorerne fra iPhone, Android og Firefox.
 Billede: https://raw.githubusercontent.com/aliabdulmawla1993-commits/wasla-site/claude/nour-skaerm/tools/ark/gennemlaes.jpg
 Koden: https://github.com/aliabdulmawla1993-commits/wasla-site/compare/claude/nour-laes...claude/nour-gennemlaes
 Er det en god måde at få teksterne læst på, og er der noget i ordlyden eller i det, vi gemmer, der skal ændres?
 
-Nævn kun det, der er forkert, og skriv den rettede ordlyd. Højst 150 ord på dansk. Slut med tre linjer: SIDERNE: UDGIV JA eller NEJ. KILDER OG SPROG (a og b): JA eller NEJ. GENNEMLÆSNING: UDGIV JA eller NEJ.
+Nævn kun det, der er forkert, og skriv den rettede ordlyd. Højst 150 ord på dansk. Slut med tre linjer: SIDERNE: UDGIV JA eller NEJ. KILDER, SPROG OG SØGEMASKINER (a, b og c): JA eller NEJ. GENNEMLÆSNING: UDGIV JA eller NEJ.
