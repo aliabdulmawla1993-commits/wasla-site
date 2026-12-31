@@ -23,10 +23,11 @@ final class Proeve: XCTestCase {
     func midt(_ e: XCUIElement) -> XCUICoordinate { pkt(e.frame.midX, e.frame.midY) }
     func traek(_ a: XCUICoordinate, _ b: XCUICoordinate) { a.press(forDuration: 0.05, thenDragTo: b, withVelocity: 500, thenHoldForDuration: 0.1); sov(0.8) }
     func aabn(_ id: String, _ navn: String) -> Bool {
-        if UIDevice.current.userInterfaceIdiom == .pad { safari.terminate(); sov(1); safari.launch(); sov(2) }; XCUIDevice.shared.system.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!)
+        if UIDevice.current.userInterfaceIdiom == .pad { safari.activate(); sov(3); for n in ["Luk"] { let b = safari.webViews.buttons[n].firstMatch; if b.exists && b.isHittable { b.tap(); sov(2) } }; for _ in 0..<4 { safari.swipeDown(velocity: 1500) } }
+        else { XCUIDevice.shared.system.open(URL(string: "https://mitnour.com/?sprog=da&t=\(id)\(Int(Date().timeIntervalSince1970))#leg")!) }
         let k = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", navn)).firstMatch
         guard k.waitForExistence(timeout: 90) else { P(false, "\(navn): kortet kom ikke"); billede("\(id)-0"); return false }
-        sov(4); lukTips()
+        sov(4); if UIDevice.current.userInterfaceIdiom != .pad { lukTips() }
         for _ in 0..<12 { if k.isHittable && k.frame.midY < safari.frame.height * 0.8 { break }; safari.swipeUp(velocity: 700); sov(1) }
         for i in 0..<4 { if k.waitForExistence(timeout: 25) { break }; billede("\(id)-vaek\(i)"); print("PRØVE NOTE \(navn): kortet forsvandt, \(i)"); if i == 3 { print(String(safari.debugDescription.prefix(3500))); return false }; safari.swipeDown(); sov(2) }
         k.tap(); sov(3)
