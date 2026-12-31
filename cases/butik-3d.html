@@ -291,6 +291,7 @@ $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]}${/^(25711a|732
  '<div>„Materials Variants Shoe“ af Shopify · CC BY 4.0</div><div>Møbler, planter, lamper og studielys: Poly Haven · CC0</div><div style="margin-top:8px"><a href="/navne/" target="_blank" rel="noopener">Alle navne, kilder og ændringer</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.da" target="_blank" rel="noopener">Læs licensen CC BY 4.0</a></div>';
 
 /* ---------- renderer ---------- */
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(THREE);lysSkygge(THREE);
 let R;
 try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;}catch(e){fail();throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
@@ -326,7 +327,10 @@ async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.faelles=true
 /* skyggerne af varer og møbler falder på plads, når alt er hængt op. Ellers ville man se skygger af tøj, der ikke er kommet endnu */
 let alt=false;function skyggeTrin(dt){const v=BAGT.U.uVarer,m=.8;if(!alt||v.value>=m)return;v.value=still?m:Math.min(m,v.value+dt/1.6);}
 /* spejlinger i gulv og ruder: rummet fotograferes i seks retninger */
-function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=PMG||(PMG=new THREE.PMREMGenerator(R));k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
+const spejlM=new Map();
+function spejlFoto(paa){const gem=[];scene.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;const m=o.material;if(!m.isMeshStandardMaterial||RUM.includes(m))return;let q=spejlM.get(m);if(!q){q=new THREE.MeshBasicMaterial({map:m.map||hvidT,side:THREE.DoubleSide,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite});spejlM.set(m,q);}q.color.copy(m.color).multiplyScalar(m.metalness>.8?.30:.55);if(m.map&&q.map!==m.map)q.map=m.map;gem.push([o,m]);o.material=q;});try{paa();}finally{for(const[o,m]of gem)o.material=m;}}
+const hvidT=(()=>{const t=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t;})();
+function sonde(){if(!RUM.length)return;const U=BAGT.U,b=U.uBox.value,k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=PMG||(PMG=new THREE.PMREMGenerator(R));k.position.set(0,1.5,.4);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);spejlFoto(()=>k.update(R,scene));scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;for(const m of INV)m.envMap=e.texture;}
 /* kan rummet ikke hentes, bygges et enkelt rum, så butikken stadig kan bruges */
 function enkeltRum(){const v=new THREE.MeshStandardMaterial({color:0xf2ede6,roughness:.9}),f=new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.6,roughness:.4});plane(W,D,new THREE.MeshStandardMaterial({color:0x26221e,roughness:.95}),[0,H,0],[Math.PI/2,0,0],false);plane(W,H,v,[0,H/2,BACK],[0,0,0]);plane(D,H,v,[LEFT,H/2,0],[0,Math.PI/2,0]);plane(D,H,v,[RIGHT,H/2,0],[0,-Math.PI/2,0]);box(W,.6,.1,v,0,H-.3,D/2);box(W,.35,.1,v,0,.175,D/2);plane(W-.2,H-.95,new THREE.MeshStandardMaterial({color:0x0a0d10,metalness:.2,roughness:.05}),[0,.35+(H-.95)/2,D/2-.01],[0,Math.PI,0],false);for(const x of[-6,-3,0,3,6])box(.08,H-.95,.12,f,x,.35+(H-.95)/2,D/2-.02);}
 function label(lines,w,h){const c=document.createElement('canvas');c.height=192;c.width=Math.round(192*w/h);const g=c.getContext('2d');
@@ -428,7 +432,7 @@ async function reveal(...ws){for(const w of ws)w.visible=false;
     w.visible=true;await raf();}
   shadowSoon();}
 let soT=0;/* shaderne til spejlbilledet gøres klar i baggrunden, så siden ikke hakker, når det tages */
-async function sondeVarm(ms=8000){SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}));const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{R.compile(scene,cam);}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
+async function sondeVarm(ms=8000){SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}));const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{spejlFoto(()=>R.compile(scene,cam));}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
 const sondeSnart=(ms=600)=>{clearTimeout(soT);soT=setTimeout(async()=>{if(viewing)return;await sondeVarm();if(!viewing)sonde();},ms);};
 async function build(){await Promise.all([envReady,rum().catch(e=>{console.warn('rummet',e);if(!RUM.length)enkeltRum();})]);}
 async function stock(){
