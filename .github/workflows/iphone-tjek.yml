@@ -1,0 +1,38 @@
+name: iPhone-tjek
+on:
+  push:
+    branches: ['iphone-tjek']
+permissions: {contents: write}
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {maskine: macos-15, ios: '18'}
+          - {maskine: macos-latest, ios: '26'}
+    runs-on: ${{ matrix.maskine }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hent udgaven på main
+        run: git clone -q --depth 1 --branch main https://github.com/${{ github.repository }} /tmp/gammel && mkdir -p /tmp/gammel/tools/test && cp tools/test/server.py /tmp/gammel/tools/test/ && git -C /tmp/gammel log -1 --oneline
+      - name: Start telefonen
+        run: |
+          python3 - <<'PY' > /tmp/udid
+          import json,subprocess,re,sys
+          D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(${{ matrix.ios }}(?:-\d+)*)$',r)] if m for d in l if re.match(r'iPhone \d+$',d['name']))
+          print([v[:2] for v in V],file=sys.stderr); print(V[-1][2]); print('TELEFON',V[-1][:2],file=sys.stderr)
+          PY
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || true; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -1; sudo safaridriver --enable
+      - name: Prøv
+        run: |
+          pip3 install -q --break-system-packages selenium
+          python3 tools/test/server.py 8126 & python3 /tmp/gammel/tools/test/server.py 8101 &
+          sleep 3; python3 tools/test/iphone.py "$(cat /tmp/udid)" "$PWD/ud-${{ matrix.ios }}" 2>&1 | tee /tmp/log.txt; mkdir -p ud-${{ matrix.ios }}; cp /tmp/log.txt ud-${{ matrix.ios }}/log.txt
+      - name: Gem resultatet
+        if: always()
+        run: |
+          mkdir -p /tmp/ud && cp -R ud-${{ matrix.ios }} /tmp/ud/ 2>/dev/null || true; cd /tmp/ud && git init -q && git checkout -q -b r && git add -A && git -c user.name=Wasla -c user.email=aliabdulmawla1993-commits@users.noreply.github.com commit -qm "Resultat iOS ${{ matrix.ios }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:iphone-resultat-${{ matrix.ios }}"
