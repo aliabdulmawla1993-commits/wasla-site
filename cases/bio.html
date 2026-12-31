@@ -319,7 +319,7 @@ let SAL=null,cam=null,klar=false;const FARVE={fri:new T.Color(0x86202c),prem:new
 const MAERKE=[];let hover=-1,wcM=[];
 function mal3d(){if(!SAL)return;const nede=st.mode=='pov';/* når man sidder ned, er ens egne sæder almindeligt læder */for(const s of seats){const p=SAL.NR.get(s.i);if(p){p.f.copy(s.sel&&!nede?FARVE.sel:s.taken?FARVE.opt:s.prem?FARVE.prem:FARVE.fri);p.gl=s.sel?(nede?0:.55):s.i===hover&&!s.taken?.8:0;p.la=s===siddeI?laen:0;}}
  wcM.forEach(([s,m])=>{m.material.color.set(s.sel?0x2fe0a0:s.taken?0x3a3a40:s.i===hover?0x8fb2ff:0x3d7bff);});
- const v=seats.filter(s=>s.sel);MAERKE.forEach((m,k)=>{const s=v[k];m.visible=!!s&&s!==siddeI;if(s)m.position.set(s.x,s.y+1.62,s.z+.2);});SAL.snavs();}
+ const v=seats.filter(s=>s.sel);MAERKE.forEach((m,k)=>{const s=v[k];m.visible=!!s&&!nede;if(s)m.position.set(s.x,s.y+1.62,s.z+.2);});SAL.snavs();}
 function publ(){if(SAL)SAL.publikum(seats.filter(s=>s.taken&&SAL.NR.has(s.i)).map(s=>SAL.NR.get(s.i)),st.mode=='pov'&&siddeI?siddeI.row:99);}
 let siddeI=null,laen=0,laenM=0,hej=0;/* hej: sidemanden kigger kort på dig, når du har sat dig */
 function paint(){mal3d();kort2();}
