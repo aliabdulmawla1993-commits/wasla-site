@@ -3,6 +3,7 @@ name: Oversættelser fra QuranEnc
 on:
   push:
     branches: [nour-oversaettelser-hent]
+    paths: [hent.py]
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
