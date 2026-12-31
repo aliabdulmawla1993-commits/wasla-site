@@ -113,7 +113,7 @@
 /* vendespil */
 .vk button{cursor:grab}.vk .ok{cursor:default}
 @media(max-height:480px) and (orientation:landscape){.nat{height:calc(100dvh - 196px);min-height:170px;--r:170px;grid-template-columns:repeat(4,1fr)}.nat.n6{grid-template-columns:repeat(6,1fr)}.nat button{font-size:56px}.pus{max-width:min(100%,calc((100dvh - 120px)*1.5))}.pus.hel{max-width:260px}.fam{width:56px;height:56px}.fam i{font-size:32px}.ss,.ds{gap:8px}.dm{min-height:84px}}
-@media(min-width:760px) and (min-height:620px){.nat{--r:320px;height:min(calc(100vh - 400px),620px);max-width:900px;margin-inline:auto}.nat button{font-size:112px}.lygte b{font-size:52px;left:50px;top:44px}.hhr{justify-content:center}.hhr .lgq{flex:none;max-width:520px}.lgq.lil{font-size:19px;text-align:center}.pus{max-width:min(860px,78vh)}.pus.hel{max-width:min(560px,52vh)}.streg{max-width:860px;margin-inline:auto}.sit i{font-size:62px}.sit b{font-size:21px}.dm .ar{font-size:29px}.dm .ar.lang{font-size:23px}.dm i{font-size:16px}.dm{min-height:128px}.fam{width:112px;height:112px}.fam i{font-size:68px}}
+@media(min-width:760px) and (min-height:620px){.nat{--r:320px;height:min(calc(100vh - 460px),620px);max-width:900px;margin-inline:auto}.nat button{font-size:112px}.lygte b{font-size:52px;left:50px;top:44px}.hhr{justify-content:center}.hhr .lgq{flex:none;max-width:520px}.lgq.lil{font-size:19px;text-align:center}.pus{max-width:min(860px,78vh)}.pus.hel{max-width:min(560px,52vh)}.streg{max-width:860px;margin-inline:auto}.sit i{font-size:62px}.sit b{font-size:21px}.dm .ar{font-size:29px}.dm .ar.lang{font-size:23px}.dm i{font-size:16px}.dm{min-height:128px}.fam{width:112px;height:112px}.fam i{font-size:68px}}
 @media(min-width:760px) and (min-height:620px) and (max-height:900px){.sit i{font-size:42px}.sit b{font-size:18px}.dm .ar{font-size:24px;line-height:1.55}.dm .ar.lang{font-size:19px}.dm i{font-size:14px}.dm{min-height:112px;padding-bottom:46px;padding-top:6px}.streg .ss,.streg .ds{gap:10px}}
 /* alder på billedets nederste kant, så mærket hverken dækker en figur eller titlen, og et flueben ud over farven, så man også kan se det uden at skelne grønt */
 .ald{position:relative;align-self:flex-end;margin:-14px 12px 0;font:600 15px/1 Fredoka,sans-serif;padding:6px 10px;border-radius:99px;background:#ffcf6b;color:#2a1d00;box-shadow:0 2px 8px rgba(8,12,34,.4)}.spb img{margin-bottom:0}
@@ -127,3 +127,16 @@
 /* titel og knapper på samme linje, når skærmen er lav. Første gang står reglen der stadig, og den kan altid høres på højttaleren */
 @media(max-height:690px) and (max-width:600px){.mb.leg{padding-top:calc(8px + env(safe-area-inset-top))}.leg:not(.foerst) .lgh{display:flex;align-items:center;gap:10px;margin-bottom:2px}.leg:not(.foerst) .lgh h3{font-size:20px;margin:0}.leg:not(.foerst) .lgr{gap:6px}.leg:not(.foerst) .lgr p{display:none}}
 @media(max-height:640px) and (max-width:600px){.leg .fam{width:60px;height:60px}.leg .fam i{font-size:36px}.leg .fq{padding:12px 14px}}
+/* bærbare computere og iPad på langs: god bredde, men lav skærm. Titel, regel og knapper står på én linje, og feltet får resten af højden, så man ikke skal rulle */
+@media(min-width:760px) and (min-height:481px) and (max-height:980px){.mod:has(.leg){padding:10px}.mb.leg{max-height:calc(100dvh - 20px);padding:12px 32px 16px}
+.leg .lgh{display:flex;align-items:center;gap:16px;margin-bottom:2px;padding-inline-end:58px}.leg .lgh h3{flex:none;font-size:26px;margin:0}.leg .lgr{flex:1;min-width:0}.leg .lgr p{font-size:16px;line-height:1.3}
+.lgb.sti{height:36px;margin-bottom:4px}.leg .lgq{font-size:19px;line-height:1.35;margin:4px 0 8px}.leg .lgm{padding:2px 0 6px}.leg .stor.hh{width:72px;height:72px;font-size:32px}
+.leg:has(.bob) .lgm{display:flex;align-items:center;justify-content:center;gap:14px}.leg .bob.soe{--h:calc(100dvh - 224px)}
+.nat{height:calc(100dvh - 274px);--r:270px}.nat button{font-size:92px}
+.pus{max-width:min(860px,calc((100dvh - 256px)*1.5))}.pus.hel{max-width:min(560px,48vh)}.vk{max-width:calc(100dvh - 196px)}
+.leg .vkst{height:clamp(110px,calc(100dvh - 480px),200px)}
+.leg .bgb.moerk{font-size:clamp(84px,17vh,150px)}.leg .bri button{width:92px;height:96px;font-size:50px}
+.leg .fam{width:70px;height:70px}.leg .fam i{font-size:42px}.famh{margin-bottom:4px;padding:2px 14px}.leg .fq{font-size:22px;padding:10px 16px;margin-bottom:8px}.leg .opt{font-size:18px;min-height:52px;padding:10px 16px}.leg .opts{gap:8px}
+.leg .bakke{padding:22px 20px}.leg .kurv{min-height:120px}}
+@media(min-width:1000px) and (min-height:481px) and (max-height:980px){.leg .rk{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+@media(min-width:760px) and (min-height:481px) and (max-height:620px){.sit{padding:6px 4px}.sit i{font-size:30px}.sit b{font-size:15px}.dm{min-height:0;padding:4px 8px 38px}.dm .ar{font-size:19px;line-height:1.55}.dm .ar.lang{font-size:16px}.dm i{font-size:12.5px}.ss,.ds{gap:8px}.dkk .lys{width:36px;height:36px;bottom:2px}.leg .vkst{height:96px}}
