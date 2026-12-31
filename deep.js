@@ -115,7 +115,7 @@ function initBook(){
       (W.deposit?'<p class="dhint">'+esc(W.deposit)+'</p>':'')+'<div class="drow"><button class="link dback" type="button">← Tilbage</button><button class="btn" type="submit">Bekræft booking</button></div></form>'}
     if(step===4){var d=DD[st.d],s=S[st.s],who=st.t<0?(T.length&&!W.people&&!W.cap?'Første ledige':''):T[st.t][0];
       h='<div class="ddone"><div class="dok">✓</div><h3>Du er booket</h3><p><b>'+esc(s[0])+'</b>'+(W.people?' · '+st.people+' personer':'')+'<br>'+DS[d.getDay()]+'. '+d.getDate()+'. '+MN[d.getMonth()]+' kl. '+hm(st.time)+(who?' · '+esc(who):'')+(s[2]?'<br>'+kr(s[2]*(W.people?1:1)):'')+'</p>'+
-      '<div class="drow c"><button class="btn" type="button" id="dics">Tilføj til kalender</button><button class="link" type="button" id="dnew">Ny booking</button></div><p class="dnote">Demo: der er ikke sendt nogen sms, og tiden er ikke reserveret. Kalenderfilen virker dog i din egen kalender.</p></div>'}
+      '<div class="drow c"><button class="btn" type="button" id="dics">Tilføj til kalender</button><button class="link" type="button" id="dnew">Ny booking</button></div><p class="dnote">Demo: der er hverken sendt sms eller mail, og tiden er ikke reserveret. Kalenderfilen virker dog i din egen kalender.</p></div>'}
     box.innerHTML=h;
     $$('.dsvc button',box).forEach(function(b){b.onclick=function(){st.s=+b.dataset.i;st.time=null;draw()}});
     $$('.dstaff button',box).forEach(function(b){b.onclick=function(){st.t=+b.dataset.t;st.time=null;draw()}});
