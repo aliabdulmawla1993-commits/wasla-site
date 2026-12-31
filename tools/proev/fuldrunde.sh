@@ -8,6 +8,10 @@ k straksda node straks.mjs 8104 da
 k straksku node straks.mjs 8104 ku
 k tilbageda node tilbage.mjs 8104 da
 k tilbagear node tilbage.mjs 8104 ar
+k oversaeten node oversaet.mjs 8104 en
+k oversaetar node oversaet.mjs 8104 ar
+k oversaettr node oversaet.mjs 8104 tr
+k laase node laase.mjs 8104
 k tryk node tryk.mjs $M samlet
 k graense node graense.mjs $M samlet
 k surafold node surafold.mjs 8104

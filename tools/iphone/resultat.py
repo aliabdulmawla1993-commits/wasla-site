@@ -60,3 +60,4 @@ for f in sorted(glob.glob('*.jpg')):
 # det stille spor: låst lige efter trykket på langsomt net
 # Safaris tilbage-knap og strøget fra kanten, udgaven 9c205009
 # strøget på delte links, også når Safari genbruger fanen, udgaven 04bcedf5
+# iOS 26: strøget på flere måder, og fem gange låst lige efter trykket

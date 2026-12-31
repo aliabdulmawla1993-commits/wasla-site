@@ -207,9 +207,13 @@ final class Proeve: XCTestCase {
         for n in ["BackButton", "Back"] { let b = safari.buttons[n].firstMatch; if b.exists && b.isHittable && b.isEnabled { b.tap(); return true } }
         return false
     }
-    func stryg() {
-        let a = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.0, dy: 0.42)), b = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.42))
-        a.press(forDuration: 0.06, thenDragTo: b, withVelocity: .fast, thenHoldForDuration: 0)
+    // iOS 26 mærker ikke altid et meget hurtigt strøg fra simulatoren, så der prøves på flere måder, til siden er lukket
+    func stryg(_ port: Int = 8102) {
+        for (nr, m) in [(0.0, 0.06, XCUIGestureVelocity.fast), (0.004, 0.1, .default), (0.012, 0.02, XCUIGestureVelocity(500)), (0.0, 0.3, XCUIGestureVelocity(300))].enumerated() {
+            let a = safari.coordinate(withNormalizedOffset: CGVector(dx: m.0, dy: 0.6)), b = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.6))
+            a.press(forDuration: m.1, thenDragTo: b, withVelocity: m.2, thenHoldForDuration: 0)
+            if vent(5, "strøg \(nr + 1) mærket", { self.iRo(port) }) { return }
+        }
     }
     func test13Tilbage() {
         navn = "tilbage"; let port = 8102
