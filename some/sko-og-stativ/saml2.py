@@ -18,9 +18,9 @@ def fit(n,s,txt,w):
   while f.getlength(txt)>w:s-=2;f=F(n,s)
   return f
 def sticker(font,txt,bg,fg,rad,s=84):
-  f=fit(font,s,txt,900);w=int(f.getlength(txt))+84;im=Image.new('RGBA',(w+16,196),(0,0,0,0));d=ImageDraw.Draw(im)
+  f=fit(font,s,txt,900);w=max(int(f.getlength(txt))+84,int(F('sch700',28).getlength('Demo fra Wasla. Man kan ikke købe noget.'))+60);im=Image.new('RGBA',(w+16,196),(0,0,0,0));d=ImageDraw.Draw(im)
   d.rounded_rectangle([8,12,w+8,140],rad,fill=(0,0,0,70));d.rounded_rectangle([4,4,w+4,132],rad,fill=bg);d.text((w/2+4,68),txt,font=f,fill=fg,anchor='mm')
-  g=F('sch700',28);q='Fiktiv demo fra Wasla';b=int(g.getlength(q))+36;x=(w+8-b)/2;d.rounded_rectangle([x,146,x+b,190],22 if rad>40 else 6,fill=fg);d.text((x+b/2,167),q,font=g,fill=bg,anchor='mm');return im
+  g=F('sch700',28);q='Demo fra Wasla. Man kan ikke købe noget.';b=int(g.getlength(q))+36;x=(w+8-b)/2;d.rounded_rectangle([x,146,x+b,190],22 if rad>40 else 6,fill=fg);d.text((x+b/2,167),q,font=g,fill=bg,anchor='mm');return im
 def put(im,st,t,cy,vip):
   s=1 if t>.22 else max(.05,1-math.exp(-t*22)*math.cos(t*30));c=st if s==1 else st.resize((max(1,int(st.width*s)),max(1,int(st.height*s))),Image.BICUBIC)
   c=c.rotate(vip,expand=True,resample=Image.BICUBIC);im.paste(c,(540-c.width//2,int(cy-c.height/2)),c)
@@ -30,7 +30,7 @@ HERO=[8,38,65,97,128,170]
 CR=[fr('ta',i) for i in HERO];BG=[c.getpixel((12,1300)) for c in CR]
 SK=[c.crop((40,500,1040,1160)) for c in CR];HS=[c.crop((0,185,1080,1185)).resize((842,780)) for c in CR]
 WH=(255,250,240);BL=(24,20,40)
-S={k:sticker('bagel',v,WH,BL,64) for k,v in {'g':'Ligner din webshop det her?','s1':'Swipe engang','s2':'Hele siden skifter farve','b':'Lad kunden lave sin egen','c':'Og ned i kurven'}.items()}
+S={k:sticker('bagel',v,WH,BL,64) for k,v in {'g':'Ligner din webshop det her?','s1':'Stryg til siden','s2':'Hele siden skifter farve','b':'Lad kunden lave sin egen','c':'Og ned i kurven'}.items()}
 GR=Image.new('RGB',(W,H),(250,250,250));d=ImageDraw.Draw(GR);d.rectangle([0,0,W,130],fill='white');d.line([0,130,W,130],fill=(225,225,225),width=3)
 d.text((50,65),'Webshop',font=F('sch700',40),fill=(150,150,150),anchor='lm');d.text((1030,65),'Kurv (0)',font=F('sch700',32),fill=(170,170,170),anchor='rm')
 for i in range(6):
@@ -54,11 +54,11 @@ def trin(n):
   n-=150
   if n<75:
     i=int(n/75*74);im=fr('tc',i);fing(im,M['tc'][i]);put(im,S['c'],n/30,1250,-2);return im
-  n-=75;j=min(6,n//15)%6;bg=BG[j];fg=BL if lum(bg)>120 else WH;im=Image.new('RGB',(W,H),bg);im.paste(HS[j],(119,170));d=ImageDraw.Draw(im)
+  n-=75;j=min(6,n//24)%6;bg=BG[j];fg=BL if lum(bg)>120 else WH;im=Image.new('RGB',(W,H),bg);im.paste(HS[j],(119,170));d=ImageDraw.Draw(im)
   logo(im,540,100,3.2,fg)
   for i,l in enumerate(['Skal jeres varer','have sådan en side?']): d.text((540,1010+i*108),l,font=F('bagel',98),fill=fg,anchor='mm')
   d.rounded_rectangle([210,1225,870,1335],55,fill=fg);d.text((540,1280),'wasla.dk/cases',font=F('bagel',60),fill=bg,anchor='mm');d.text((540,1420),'60 48 44 70',font=F('bagel',84),fill=fg,anchor='mm')
-  for i,l in enumerate(['Demo fra Wasla. Mærket, skoen og prisen er opdigtede.','3D-model: Shopify, CC BY 4.0, med nye farver.']): d.text((540,1520+i*42),l,font=F('sch700',30),fill=fg,anchor='mm')
+  for i,l in enumerate(['Demo fra Wasla. Mærke, butik og priser er opdigtede.','Man kan ikke købe noget.','3D-model af skoen: Shopify, CC BY 4.0, farver ændret.']): d.text((540,1520+i*42),l,font=F('sch700',30),fill=fg,anchor='mm')
   return im
 RO=(212,46,18);NV=(27,24,54)
 B={k:sticker('sch900',v,NV,(255,255,255),14,78) for k,v in {'a1':'Kan din webshop det her?','a2':'Skub til stativet','b':'Tag jakken ned','c':'Vend den om','d':'Kig tæt på','e':'Og ned i posen'}.items()}
@@ -77,10 +77,10 @@ def boejle(n):
   d.rounded_rectangle([210,y0+620,870,y0+735],14,fill=RO);d.text((540,y0+677),'wasla.dk/cases',font=F('sch900',60),fill='white',anchor='mm');d.text((540,y0+840),'60 48 44 70',font=F('sch900',90),fill=NV,anchor='mm')
   for i in range(46):
     r=[3,5,2,6,3,2,4,2,5,3][i%10];bx=240+i*13;d.rectangle([bx,y0+940,bx+r,y0+1060],fill=NV)
-  for i,l in enumerate(['Demo fra Wasla. Butikken, varerne','og priserne er opdigtede.','3D-tøj: CC BY 4.0, navnene står på siden.']): d.text((540,y0+1125+i*46),l,font=F('sch700',32),fill=(80,84,110),anchor='mm')
+  for i,l in enumerate(['Demo. Butik og priser er opdigtede.','Man kan ikke købe noget.','3D-tøj: CC BY 4.0, tilpasset. Navne på siden.']): d.text((540,y0+1125+i*46),l,font=F('sch700',32),fill=(80,84,110),anchor='mm')
   return im
 if __name__=='__main__':
-  fn,N,ly,ud={'trin':(trin,570,'lyd_trin.wav','Wasla-reel-sko.mp4'),'b':(boejle,480,'lyd_boejle.wav','Wasla-reel-toejstativ.mp4')}[sys.argv[1]]
+  fn,N,ly,ud={'trin':(trin,630,'lyd_trin.wav','Wasla-reel-sko.mp4'),'b':(boejle,540,'lyd_boejle.wav','Wasla-reel-toejstativ.mp4')}[sys.argv[1]]
   if len(sys.argv)>2:
     I=[fn(int(s)).resize((324,576)) for s in sys.argv[2:]];A=Image.new('RGB',(324*len(I),576))
     for i,q in enumerate(I):A.paste(q,(324*i,0))

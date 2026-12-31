@@ -24,9 +24,9 @@ def trin(put,r): # boblende funk, saal-knirk
   for i,m in enumerate([72,76,79,76]): put(boble(m-12),i*.5,.18)
   put(np.sin(2*np.pi*90*T(.4))*np.exp(-T(.4)*9),1.9,.2)
   CH=[([57,60,64,67],33),([62,65,69,72],38),([55,59,62,65],31),([60,64,67,71],36)]
-  for k in range(17):
+  for k in range(19):
     t0=2+k; c,ro=CH[(k//2)%4]
-    if k>=16: break
+    if k>=18: break
     for q in(0,1): put(kick(),t0+q*b,.95)
     put(clap(r),t0+b,.55)
     for q in range(8): put(hat(r,.09 if q%4==2 else .035),t0+q*.125,.16 if q%4==2 else .09,.3)
@@ -34,7 +34,7 @@ def trin(put,r): # boblende funk, saal-knirk
     for o in(.25,.625): put(stab(c),t0+o,.075,-.25)
     for o,j in[(0,0),(.125,2),(.375,3),(.75,1)]: put(boble(c[j]+24),t0+o,.16,.35)
     if k<6 or 11<=k<12: put(knirk(k%2),t0+.92,.10,-.4)
-  put(kick(),18,1);put(stab([57,60,64,67,72]),18,.12)
+  put(kick(),20,1);put(stab([57,60,64,67,72]),20,.12)
 def boejle(put,r): # disco med boejleklir
   b=16/30
   def st(ms,d):t=T(d);v=1+.006*np.sin(2*np.pi*5.5*t);return sum(fl(sawtooth(2*np.pi*np.cumsum(hz(m)*v*(1+q))/SR),500,5200) for m in ms for q in(-.004,.004))*np.minimum(1,t*25)*np.minimum(1,(d-t)*14)
@@ -42,9 +42,9 @@ def boejle(put,r): # disco med boejleklir
   def gt(ms):t=T(.09);return sum(fl(sawtooth(2*np.pi*hz(m)*t),900,4200) for m in ms)*np.exp(-t*38)
   def klir():t=T(.25);return sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*k) for f,a,k in[(3140,.5,30),(4870,.4,38),(6920,.25,50)])
   CH=[([65,69,72],41),([67,70,74],43),([69,72,76],45),([70,74,77],46)]
-  for k in range(30):
+  for k in range(34):
     t0=k*b;c,ro=CH[(k//4)%4]
-    if k<28:
+    if k<32:
       put(kick(.25,48),t0,.95);put(hat(r,.12),t0+b/2,.22,.2);put(hat(r,.03),t0+b/4,.08);put(hat(r,.03),t0+3*b/4,.08)
       if k%2: put(clap(r),t0,.5)
       put(bas(ro-12),t0,.34);put(bas(ro),t0+b/2,.34);
@@ -54,5 +54,5 @@ def boejle(put,r): # disco med boejleklir
       if k%8==7:
         for i in range(4): put(st([c[i%3]+24 if i<3 else c[0]+36],b/4.2),t0+i*b/4,.07,.25)
       if k%4==2 or k<8 and k%2: put(klir(),t0+b/2,.10,-.5)
-  put(st([65,69,72,77],1.4),28*b,.05);put(kick(),28*b,1);put(klir(),28*b,.2)
-run(19,trin,'lyd_trin.wav',.5);run(16,boejle,'lyd_boejle.wav',.5)
+  put(st([65,69,72,77],1.4),32*b,.05);put(kick(),32*b,1);put(klir(),32*b,.2)
+run(21,trin,'lyd_trin.wav',.5);run(18,boejle,'lyd_boejle.wav',.5)
