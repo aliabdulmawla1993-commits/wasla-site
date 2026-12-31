@@ -1,0 +1,185 @@
+import * as T from 'three';
+import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=1';
+const $=s=>document.querySelector(s),kl=(v,a,b)=>Math.min(b,Math.max(a,v)),kr=n=>n.toLocaleString('da-DK')+' kr.';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='1';
+/* ---------- film: alle seks er lavet i vores egne 3D-verdener ---------- */
+const FILMS=[
+ {id:'kaiju',t:'Kaiju Nat',sal:'Sal 1 · Storsal',m:'Monsterfilm · 1 t 52 min · Tilladt over 11',d:'Hun er 60 meter høj, gul og vil bare bade.',v:['Klodsen','legetoej-3d'],c:['#0b1a2a','#ffcf33'],f:'kj'},
+ {id:'revet',t:'Det sidste rev',sal:'Sal 2 · Laser',m:'Naturfilm · 1 t 34 min · Tilladt for alle',d:'Et år under vandet ved en ø, ingen har på kortet.',v:['Ferievillaen','ferie-3d'],c:['#04303f','#59d6d0'],f:'rv'},
+ {id:'klodsen',t:'Når Klodsen lukker',sal:'Sal 3 · Familie',m:'Familiefilm · 1 t 28 min · Tilladt for alle',d:'Kl. 20 slukker lyset. Så går de i gang.',v:['Klodsen','legetoej-3d'],c:['#23283c','#f6b92c'],f:'kl'},
+ {id:'kunde',t:'Den sidste kunde',sal:'Sal 4 · Lille sal',m:'Gyserkomedie · 1 t 41 min · Tilladt over 11',d:'Butikken lukker kl. 23. Han gør ikke.',v:['Tøjbutikken','butik-3d'],c:['#1a1210','#ff7a3d'],f:'ku'},
+ {id:'etage',t:'16. etage',sal:'Sal 5 · Dolby',m:'Thriller · 1 t 58 min · Tilladt over 15',d:'Tårnet har 15 etager. Elevatoren stopper på 16.',v:['Tårnet Vesterlys','bolig-3d'],c:['#0a1420','#e9b872'],f:'et'},
+ {id:'bade',t:'To uger i august',sal:'Sal 8 · Intimsal',m:'Romantisk drama · 1 t 47 min · Tilladt over 7',d:'Én ø. To billetter hjem. Kun den ene bliver brugt.',v:['Ferievillaen','ferie-3d'],c:['#3a1a2a','#ff9a62'],f:'au'}
+];
+const TIMES=['14:30','17:15','19:45','22:10'];let film=0,time=2,day=0;
+$('#posters').innerHTML=FILMS.map((f,i)=>`<button class="poster" data-i="${i}" aria-pressed="${i==film}"><img src="${M}plakat/${f.id}.webp?v=${FV}" alt="Plakat: ${f.t}" width="500" height="750" loading="lazy"><b>${f.t}</b><span>${f.sal}</span></button>`).join('');
+const DAYS=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d;}),wd=['søn','man','tir','ons','tor','fre','lør'];
+const drawDates=()=>$('#dates').innerHTML=DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==day}">${i==0?'I dag':i==1?'I morgen':wd[d.getDay()]}<b>${d.getDate()}/${d.getMonth()+1}</b></button>`).join('');
+const drawTimes=()=>$('#times').innerHTML=TIMES.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==time}">${t}</button>`).join('');
+drawDates();drawTimes();
+
+/* ---------- sæder ---------- */
+const{ROWS,PER}=MAAL,N=ROWS*PER,seats=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<PER;c++){const x=sx(c),y=ry(r),z=rz(r)+.05,prem=r>=5&&r<=8&&c>=4&&c<=15,wc=r==0&&(c<2||c>=PER-2),dz=z+10.3,dist=Math.hypot(x,dz),ang=Math.abs(Math.atan2(x,dz))*57.3;
+ seats.push({id:`Række ${r+1}, plads ${c+1}`,short:`R${r+1}·${c+1}`,row:r,num:c+1,prem,wc,i:r*PER+c,x,y,z,taken:false,sel:false,score:Math.round(kl(100-Math.abs(dist-15.5)*2.6-ang*1.1,45,99))});}
+const pris=s=>s.prem?145:125;
+(()=>{let h='';for(let r=0;r<ROWS;r++){h+=`<div class="srow"><span class="rn">${r+1}</span>`;for(let c=0;c<PER;c++){if(c==PER/2)h+='<span class="ai"></span>';const s=seats[r*PER+c];h+=`<button class="sb" data-i="${s.i}" aria-label="${s.id}">${c+1}</button>`;}h+=`<span class="rn">${r+1}</span></div>`;}$('#smap').innerHTML=h;})();
+const sbs=[...document.querySelectorAll('#smap .sb')];{const w=$('#smw');requestAnimationFrame(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;});}
+
+/* ---------- 3D ---------- */
+const stage=$('#stage'),cv=$('#gl');
+function fail(){$('#load').classList.add('vk');stage.classList.add('fladt');stage.style.background='#050202 url(/media/fallback/bio.webp) center/cover';$('#toast').textContent='3D kan ikke vises her. Vælg plads på sædekortet nedenfor.';$('#toast').classList.add('on');}
+let R=null;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});}catch(e){fail();}
+let SAL=null,cam=null,klar=false;const FARVE={fri:new T.Color(0x86202c),prem:new T.Color(0xb27a30),opt:new T.Color(0x17161b),sel:new T.Color(0x2fe0a0),wc:new T.Color(0x3d7bff)};
+const MAERKE=[];let hover=-1,wcM=[];
+function mal3d(){if(!SAL)return;for(const s of seats){const p=SAL.NR.get(s.i);if(p){p.f.copy(s.sel?FARVE.sel:s.taken?FARVE.opt:s.prem?FARVE.prem:FARVE.fri);p.gl=s.sel?.55:s.i===hover&&!s.taken?.8:0;p.la=s===siddeI?laen:0;}}
+ wcM.forEach(([s,m])=>{m.material.color.set(s.sel?0x2fe0a0:s.taken?0x3a3a40:s.i===hover?0x8fb2ff:0x3d7bff);});
+ const v=seats.filter(s=>s.sel);MAERKE.forEach((m,k)=>{const s=v[k];m.visible=!!s&&s!==siddeI;if(s)m.position.set(s.x,s.y+1.62,s.z+.2);});SAL.snavs();}
+function publ(){if(SAL)SAL.publikum(seats.filter(s=>s.taken&&SAL.NR.has(s.i)).map(s=>SAL.NR.get(s.i)),st.mode=='pov'&&siddeI?siddeI.row:99);}
+let siddeI=null,laen=0,laenM=0;
+function paint(){mal3d();kort2();}
+function kort2(){seats.forEach(s=>{const b=sbs[s.i];b.className='sb'+(s.sel?' s':s.wc?' w':s.prem?' p':'');b.disabled=s.taken;b.setAttribute('aria-pressed',s.sel);});
+ const sel=seats.filter(s=>s.sel),si=$('#sinfo');si.innerHTML=sel.length?`<span>Valgt: <b>${sel.map(s=>s.short).join(', ')}</b> · udsigt ${Math.round(sel.reduce((a,s)=>a+s.score,0)/sel.length)}/100</span><button type="button" id="seeview">Se udsigten fra pladsen ↑</button><button type="button" class="tynd" id="del2">Del pladserne med vennerne</button>`:'<span class="mut">Ingen pladser valgt endnu.</span>';
+ const sv=$('#seeview');if(sv)sv.onclick=()=>{goSeat(sel[0]);if(innerWidth>600)stage.scrollIntoView({behavior:'smooth',block:'center'});};const d=$('#del2');if(d)d.onclick=del;}
+$('#smap').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||b.disabled)return;tapSeat(seats[+b.dataset.i],true);});
+const rand=seed=>()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6d2b79f5)>>>0)/4294967296;
+function layout(){const q=rand(film*31+time*7+day*101+3);/* folk sidder sammen to og to */let par=0;seats.forEach(s=>{if(s.num==1||s.num==PER/2+1)par=0;const v=q();if(par){s.taken=true;par--;}else{s.taken=v<.17+(s.prem?.05:0);if(s.taken)par=v<.07?2:v<.15?1:0;}s.sel=false;});paint();publ();cart();}
+
+/* kamera: hele salen eller ens egen plads */
+const C=new T.Vector3(),st={mode:'over',yaw:0,pitch:.41,dist:20.6,px:0,pz:0,eye:new T.Vector3(),ly:Math.PI,lp:.12,pf:1},look=new T.Vector3();
+let fl=null,vy=0,vp=0,dragging=false,idle=0,oF=54,sF=60;const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,gulv=z=>kl(Math.floor((z+3.675)/1.35),0,12)*.42;
+function pose(){
+ if(st.mode=='over'){const cp=Math.cos(st.pitch),f=(1-Math.cos(st.yaw))/2;C.set(st.px,3.5-f*1.4,-2.5+f*8+st.pz);const p=new T.Vector3(C.x+st.dist*Math.sin(st.yaw)*cp,C.y+st.dist*Math.sin(st.pitch),C.z+st.dist*Math.cos(st.yaw)*cp);p.x=kl(p.x,-12.6,12.6);p.z=kl(p.z,-9.2,16.7);p.y=kl(p.y,gulv(p.z)+1.5,11.9);return{p,l:C.clone(),f:oF};}
+ const cp=Math.cos(st.lp),e=st.eye.clone();e.z+=laen*.10;e.y-=laen*.13;return{p:e,l:e.clone().add(new T.Vector3(Math.sin(st.ly)*cp,Math.sin(st.lp),Math.cos(st.ly)*cp)),f:kl(sF*st.pf,20,96)};}
+function flyTo(d){if(still||!cam){fl=null;return;}fl={p:cam.position.clone(),l:look.clone(),f:cam.fov,t0:performance.now(),d};}
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800);}
+function seatCard(s){$('#seatinfo').textContent=`${s.id} · ${s.wc?'Kørestolsplads':s.prem?'Premium':'Standard'}`;$('#scnum').textContent=s.score+'/100';$('#scbar').style.width=s.score+'%';$('#skaev').textContent=kr(pris(s))+' · '+vinkel(s);
+ const alt=!s.prem&&s.sel&&seats.filter(x=>x.prem&&!x.taken&&!x.sel).sort((a,b)=>b.score-a.score)[0],u=$('#upsell');u.classList.toggle('on',!!alt);
+ if(alt){u.textContent=`Prøv premium ${alt.short} · udsigt ${alt.score}/100 (+20 kr.)`;u.onclick=()=>{s.sel=false;alt.sel=true;paint();cart();goSeat(alt);toast('Opgraderet til premium');};}}
+/* sagt med ord: hvor langt væk og hvor skævt sidder man? */
+const vinkel=s=>{const a=Math.atan2(Math.abs(s.x),s.z+10.3)*57.3,d=Math.hypot(s.x,s.z+10.3);return `${Math.round(d)} m til lærredet, ${a<6?'lige foran':a<16?'lidt fra '+(s.x<0?'venstre':'højre'):'skråt fra '+(s.x<0?'venstre':'højre')}`;};
+function sizeStage(){if(innerWidth>600){stage.style.height='';return;}stage.style.setProperty('height',Math.max(400,innerHeight-$('.cart').offsetHeight)+'px','important');}
+sizeStage();addEventListener('resize',sizeStage);
+function fitStage(){if(innerWidth>600)return;const go=b=>{const r=stage.getBoundingClientRect();if(Math.abs(r.top)>2)scrollTo({top:scrollY+r.top,behavior:b});};go(still?'auto':'smooth');setTimeout(()=>go('auto'),700);}
+function brudt(){const w=stage.clientWidth,h=stage.clientHeight,a=w/h;oF=kl(2*Math.atan(Math.tan(.432)/a)*57.3,50,80);const s=siddeI,d=s?Math.max(6,s.z+10.3):15;sF=kl(2*Math.atan(12.9/d/a)*57.3,50,a<1?90:64);}
+function goSeat(s,noScroll){tipVaek();if(!noScroll)fitStage();siddeI=s;laenM=0;seatCard(s);st.pf=1;st.eye.set(s.x,s.y+(s.wc?1.2:1.22),s.z-.02);const d=new T.Vector3(s.x*.12,6.1,-10.3).sub(st.eye);st.ly=Math.atan2(d.x,d.z);st.lp=Math.atan2(d.y,Math.hypot(d.x,d.z));st.mode='pov';vy=vp=0;brudt();flyTo(1900);stage.classList.add('pov');$('#laen').hidden=!!s.wc;$('#laen').setAttribute('aria-pressed','false');lysM();mal3d();publ();armPop();}
+function goOver(){if(st.mode=='over')return;st.pf=1;st.mode='over';siddeI=null;laen=laenM=0;vy=vp=0;brudt();flyTo(1600);stage.classList.remove('pov');lysM();mal3d();publ();armPop();}
+$('#back').onclick=goOver;
+/* lyset: mørkt fra sædet, dæmpet når man vælger, fuldt når man tænder */
+let taendt=false;function lysM(){if(!SAL)return;SAL.N2.husM=taendt?1.22:st.mode=='pov'?.0:1;SAL.N2.str=st.mode=='pov'?1:.42;$('#lys').setAttribute('aria-pressed',taendt);}
+$('#lys').onclick=()=>{taendt=!taendt;lysM();toast(taendt?'Lyset er tændt':'Lyset er dæmpet');};
+$('#laen').onclick=()=>{laenM=laenM?0:1;$('#laen').setAttribute('aria-pressed',!!laenM);idle=0;};
+
+/* ---------- filmen på lærredet ---------- */
+const VID=new Map();let lydTil=false,skift=0;
+function titelkort(i){const f=FILMS[i],c=document.createElement('canvas');c.width=1024;c.height=428;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1024,428);g.addColorStop(0,f.c[0]);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,1024,428);x.fillStyle=f.c[1];x.textAlign='center';x.textBaseline='middle';let z=96;do{x.font=`400 ${z}px Marcellus, serif`;z-=4;}while(x.measureText(f.t).width>860);x.fillText(f.t,512,200);x.font='500 24px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.7)';x.fillText(f.d,512,290);return c;}
+function video(i){if(VID.has(i))return VID.get(i);const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.crossOrigin='anonymous';v.src=`${M}film/${FILMS[i].id}.mp4?v=${FV}`;const o={v,kort:null,ok:false};v.addEventListener('loadeddata',()=>{o.ok=true;});v.addEventListener('error',()=>{o.fejl=true;});VID.set(i,o);return o;}
+async function vis(i,foerste){const n=++skift,o=video(i);if(!SAL)return;if(!foerste){SAL.N2.aabM=0;SAL.N2.filmM=0;await new Promise(k=>setTimeout(k,still?0:1500));if(n!==skift)return;}VID.forEach((q,j)=>{if(j!==i)q.v.pause();});
+ if(!o.kort)o.kort=titelkort(i);if(!o.ok&&!o.fejl)await Promise.race([new Promise(k=>o.v.addEventListener('loadeddata',k,{once:true})),new Promise(k=>o.v.addEventListener('error',k,{once:true})),new Promise(k=>setTimeout(k,5000))]);if(n!==skift)return;
+ let koer=false;if(o.ok&&!still){o.v.muted=!lydTil;try{o.v.currentTime=0;await o.v.play();koer=true;}catch(e){try{o.v.muted=true;await o.v.play();koer=true;}catch(e2){}}}
+ SAL.setFilm(o.ok?o.v:o.kort);if(o.ok&&!koer&&!still)addEventListener('pointerdown',()=>{if(n===skift)o.v.play().catch(()=>{});},{once:true});SAL.maalFilm(1);SAL.N2.aabM=1;SAL.N2.filmM=1;}
+$('#lyd').onclick=()=>{lydTil=!lydTil;const o=VID.get(film);if(o){o.v.muted=!lydTil;o.v.volume=.8;if(lydTil)o.v.play().catch(()=>{});}$('#lyd').setAttribute('aria-pressed',lydTil);toast(lydTil?'Lyd til':'Lyd fra');};
+document.addEventListener('visibilitychange',()=>{const o=VID.get(film);if(o&&o.ok&&!still){if(document.hidden)o.v.pause();else o.v.play().catch(()=>{});}});
+
+/* ---------- styring ---------- */
+const ray=new T.Raycaster(),v2=new T.Vector2(),pts=new Map();let moved=0,pinch=0,HIT=null,panBtn=false,mid=null;
+const pick=e=>{if(!HIT)return null;const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObject(HIT)[0];return h?seats[h.instanceId]:null;};
+function pan(dx,dy){if(st.mode!='over')return;const k=st.dist*.0014,s=Math.sin(st.yaw),c=Math.cos(st.yaw);st.px=kl(st.px-(c*dx+s*dy)*k,-8,8);st.pz=kl(st.pz+(s*dx-c*dy)*k,-5,9);idle=0;}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(x){}pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;dragging=true;idle=0;fl=null;panBtn=e.button==2||e.shiftKey;tipVaek();if(pts.size==2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];}});
+const mrk=$('#mrk');function pege(s,e){const h=s?s.i:-1;if(h!==hover){hover=h;mal3d();cv.style.cursor=s&&!s.taken?'pointer':'grab';}if(s&&e.pointerType=='mouse'&&st.mode=='over'){const r=stage.getBoundingClientRect();mrk.textContent=s.taken?`${s.id} · optaget`:`${s.id} · ${kr(pris(s))} · udsigt ${s.score}/100`;mrk.style.transform=`translate(${kl(e.clientX-r.left,130,r.width-130)}px,${Math.max(60,e.clientY-r.top)}px) translate(-50%,calc(-100% - 16px))`;mrk.classList.add('on');}else mrk.classList.remove('on');}
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){if(e.pointerType=='mouse'&&!fl)pege(pick(e),e);return;}
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);idle=0;mrk.classList.remove('on');
+ if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(pinch/d);pinch=d;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(mid)pan(m[0]-mid[0],m[1]-mid[1]);mid=m;return;}
+ if(moved<4)return;fl=null;if(panBtn&&st.mode=='over'){pan(dx,dy);return;}
+ if(st.mode=='over'){vy=-dx*.0052;vp=dy*.0042;st.yaw+=vy;st.pitch=kl(st.pitch+vp,-.05,1.25);}else{const k=(cam.fov/60);vy=dx*.0036*k;vp=dy*.0031*k;st.ly+=vy;st.lp=kl(st.lp+vp,-1.2,.9);}});
+function up(e){const was=pts.size;pts.delete(e.pointerId);if(!pts.size){dragging=false;mid=null;}if(was>1||moved>8)return;vy=vp=0;const s=pick(e);if(!s||s===siddeI)return;tapSeat(s);}
+function tapSeat(s,fraKort){if(s.taken){toast('Pladsen er optaget');return;}if(!s.sel&&seats.filter(x=>x.sel).length>=8){toast('Højst 8 billetter pr. køb');return;}s.sel=!s.sel;paint();cart();if(s.sel){goSeat(s,fraKort);if(s.wc)toast('Kørestolsplads. Din ledsager sidder ved siden af');}else{toast(`${s.short} fjernet`);if(st.mode=='pov')goOver();}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)dragging=false;});cv.addEventListener('pointerleave',()=>{mrk.classList.remove('on');if(hover>=0){hover=-1;mal3d();}});
+cv.addEventListener('wheel',e=>{if(e.ctrlKey||st.mode=='over'||st.mode=='pov'){e.preventDefault();zoom(1+kl(e.deltaY*(e.ctrlKey?.01:.0015),-.25,.25));}},{passive:false});
+function zoom(f){if(st.mode=='over')st.dist=kl(st.dist*f,5,24);else st.pf=kl(st.pf*f,.35,1.3);idle=0;}
+cv.addEventListener('dblclick',e=>{if(!pick(e))zoom(.7);});
+cv.addEventListener('keydown',e=>{const k=e.key;if(k=='+'||k=='=')zoom(.85);else if(k=='-')zoom(1.18);else if(k=='ArrowLeft'||k=='ArrowRight'){const d=k=='ArrowLeft'?.06:-.06;if(st.mode=='over')st.yaw+=d;else st.ly+=d;}else if(k=='ArrowUp'||k=='ArrowDown'){const d=k=='ArrowUp'?-.05:.05;if(st.mode=='over')st.pitch=kl(st.pitch+d,-.05,1.25);else st.lp=kl(st.lp-d,-1.2,.9);}else if(k=='Escape')goOver();else return;e.preventDefault();idle=0;});
+function resetView(){Object.assign(st,{yaw:0,pitch:.41,dist:20.6,px:0,pz:0,pf:1});if(st.mode=='pov')goOver();else flyTo(1300);}
+$('#zin').onclick=()=>zoom(.8);$('#zout').onclick=()=>zoom(1.25);$('#reset').onclick=resetView;
+$('#vend').onclick=()=>{if(st.mode=='pov')goOver();const f=Math.cos(st.yaw)>0;st.yaw=f?Math.PI*.985:0;st.pitch=f?.36:.41;st.dist=f?17:20.6;st.px=st.pz=0;flyTo(2400);$('#vend').querySelector('span').textContent=f?'Se fra bagerst':'Se fra lærredet';};
+let tipS=true;function tipVaek(){if(tipS){tipS=false;$('#tip').classList.add('vk');}}
+let qty=2;const setQ=n=>{qty=kl(n,1,8);$('#qn').textContent=qty;$('#best').textContent=qty==1?'Find bedste plads':`Find ${qty} pladser`;};$('#qm').onclick=()=>setQ(qty-1);$('#qp').onclick=()=>setQ(qty+1);
+$('#best').onclick=()=>{let best=null,bs=1e9;for(let r=0;r<ROWS;r++)for(const[lo,hi]of[[0,PER/2],[PER/2,PER]])for(let c=lo;c+qty<=hi;c++){const b=seats.slice(r*PER+c,r*PER+c+qty);if(b.some(x=>x.taken||x.wc))continue;const m=c+(qty-1)/2+.5,q=Math.abs(r-7)*1.3+Math.abs(m-PER/2)*.8+(b.every(x=>x.prem)?-.5:0);if(q<bs){bs=q;best=b;}}
+ if(!best){toast(`Ingen ${qty} pladser side om side. Vælg selv`);return;}seats.forEach(x=>x.sel=false);best.forEach(x=>x.sel=true);paint();cart();goSeat(best[Math.floor((qty-1)/2)]);toast(qty>1?`${qty} pladser side om side valgt`:'Bedste plads valgt');stage.scrollIntoView({behavior:still?'auto':'smooth',block:'end'});};
+/* del: et link, der åbner netop de pladser */
+async function del(){const v=seats.filter(s=>s.sel);if(!v.length)return;const u=location.href.split('#')[0]+`#film=${FILMS[film].id}&dag=${day}&tid=${time}&pladser=${v.map(s=>(s.row+1)+'.'+s.num).join(',')}`,t=`${FILMS[film].t} ${$('#hvor').dataset.n||''}: ${v.map(s=>s.id).join(' og ')}. Se udsigten:`;try{if(navigator.share&&coarse){await navigator.share({title:FILMS[film].t,text:t,url:u});return;}await navigator.clipboard.writeText(u);toast('Linket er kopieret');}catch(e){if(e&&e.name==='AbortError')return;prompt('Kopiér linket',u);}}
+$('#del').onclick=del;
+
+/* ---------- popcorn og sodavand i dit eget armlæn ---------- */
+let TP=null,popG=null;const snack=()=>sq.reduce((a,b)=>a+b,0);
+function armPop(){if(!SAL||!TP)return;if(!popG){popG=new T.Group();SAL.S.add(popG);const a=TP('popcorn');a.position.set(.335,.905,-.50);a.rotation.set(.10,.4,-.06);const b=TP('baeger');b.position.set(-.33,.885,-.47);b.rotation.set(.06,0,.05);const c=TP('nachos');c.position.set(-.10,.80,-.60);c.rotation.set(.22,.3,0);popG.add(a,b,c);popG.userData={a,b,c};}{const n=stage.clientWidth/stage.clientHeight<.9,d=popG.userData;d.a.position.set(n?.175:.36,n?.935:.945,-.50);d.b.position.set(n?-.185:-.36,n?.915:.925,-.47);d.c.position.set(n?-.02:-.10,n?.80:.80,-.60);}
+ const s=siddeI,d=popG.userData;popG.visible=!!s&&!s.wc&&snack()>0&&st.mode=='pov';if(s){popG.position.set(s.x,s.y,s.z);const p3=SAL.NR.get(s.i);if(p3)TP.lys(SAL.LP[p3.i][0],SAL.LP[p3.i][2]);const pc=sq[0]+sq[1]>0;d.a.visible=pc;d.b.visible=sq[0]+sq[2]>0;d.c.visible=sq[3]>0;}
+ $('#pop').hidden=st.mode!='pov'||!s||!!s.wc;$('#pop').setAttribute('aria-pressed',sq[0]>0);$('#pop').querySelector('span').innerHTML=sq[0]>0?'Popcorn<i>menu er</i> med':'Popcorn<i>menu,</i> 119 kr.';}
+$('#pop').onclick=()=>{sq[0]=sq[0]?0:1;armPop();cart();toast(sq[0]?'Popcorn og sodavand står i dit armlæn':'Popcornmenu fjernet');if(sq[0]&&st.mode=='pov'){if(stage.clientWidth<stage.clientHeight){st.lp=Math.min(st.lp,-.02);flyTo(700);}}};
+
+/* ---------- start 3D ---------- */
+if(R)(async()=>{
+ R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;cv.tabIndex=0;cv.setAttribute('aria-label','3D-sal. Træk for at dreje, scroll eller knib for at zoome, tryk på et sæde.');
+ cam=new T.PerspectiveCamera(54,1,.05,80);const bar=$('#bar');
+ try{SAL=await lavSal(R,{coarse,still,frem:k=>{bar.style.transform=`scaleX(${.1+k*.8})`;}});}catch(e){console.error(e);fail();return;}
+ HIT=new T.InstancedMesh(new T.BoxGeometry(1.02,1.12,.92),new T.MeshBasicMaterial({visible:false}),N);const m=new T.Matrix4();seats.forEach(s=>{m.makeTranslation(s.x,s.y+.60,s.z+.02);HIT.setMatrixAt(s.i,m);});HIT.computeBoundingSphere();HIT.updateMatrixWorld();
+ /* kørestolspladser: tegning på gulvet */
+ const wt=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(8,8,240,240,34):x.rect(8,8,240,240);x.fill();x.globalCompositeOperation='destination-out';x.lineWidth=17;x.lineCap=x.lineJoin='round';x.beginPath();x.arc(108,48,15,0,7);x.fill();x.beginPath();x.moveTo(110,80);x.lineTo(118,140);x.lineTo(166,140);x.lineTo(188,194);x.lineTo(206,188);x.moveTo(114,108);x.lineTo(156,108);x.stroke();x.beginPath();x.arc(118,162,46,-2.35,1.15,true);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+ seats.filter(s=>s.wc).forEach(s=>{const q=new T.Mesh(new T.PlaneGeometry(.86,.86).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:wt,transparent:true,color:0x3d7bff,opacity:.9,polygonOffset:true,polygonOffsetFactor:-2}));q.position.set(s.x,.006,s.z-.1);SAL.S.add(q);wcM.push([s,q]);});
+ const mt=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#2fe0a0';x.beginPath();x.arc(48,40,34,0,7);x.fill();x.beginPath();x.moveTo(34,66);x.lineTo(48,92);x.lineTo(62,66);x.fill();x.strokeStyle='#05281b';x.lineWidth=8;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(33,41);x.lineTo(44,52);x.lineTo(64,29);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+ for(let i=0;i<8;i++){const s=new T.Sprite(new T.SpriteMaterial({map:mt,toneMapped:false,depthTest:false,transparent:true}));s.scale.set(.62,.62,1);s.center.set(.5,.05);s.visible=false;s.renderOrder=12;SAL.S.add(s);MAERKE.push(s);}
+ import('/cases/bio-ting.js?v=1').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;brudt();if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
+ new ResizeObserver(size).observe(stage);size();
+ const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
+ SAL.lys();paint();publ();{const o=pose();cam.position.copy(o.p);if(!still){cam.position.set(0,9.2,16.4);}look.copy(o.l);cam.fov=o.f;}
+ function loop(now){requestAnimationFrame(loop);const busy=dragging||!!fl||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300||Math.abs(laen-laenM)>.002||Math.abs(SAL.N2.aab-SAL.N2.aabM)>.002;if(!tp(now,busy))return;const dt=Math.min(.05,(now-last)/1000);last=now;SAL.U.uT.value=still?2:now/1000%600;
+  if(!dragging&&!fl){if(Math.abs(vy)+Math.abs(vp)>1e-5){if(st.mode=='over'){st.yaw+=vy;st.pitch=kl(st.pitch+vp,-.05,1.25);}else{st.ly+=vy;st.lp=kl(st.lp+vp,-1.2,.9);}vy*=.9;vp*=.9;}idle+=dt;if(st.mode=='over'&&idle>5&&!still)st.yaw+=Math.sin(now*.00025)*.0007;}
+  if(Math.abs(laen-laenM)>.001){laen+=(laenM-laen)*(1-Math.exp(-dt*3.2));if(Math.abs(laen-laenM)<.003)laen=laenM;if(siddeI){const p=SAL.NR.get(siddeI.i);if(p){p.la=laen;SAL.snavs();}}}
+  const P=pose();if(fl){const k=kl((now-fl.t0)/fl.d,0,1),e=ease(k);cam.position.lerpVectors(fl.p,P.p,e);cam.position.y+=Math.sin(Math.PI*e)*Math.min(1.1,Math.max(0,11.7-Math.max(fl.p.y,P.p.y)));look.lerpVectors(fl.l,P.l,e);cam.fov=fl.f+(P.f-fl.f)*e;if(k>=1)fl=null;}else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
+  cam.updateProjectionMatrix();cam.lookAt(look);mt2-=dt;if(mt2<=0){mt2=.066;SAL.maalFilm(.45);}SAL.lys(dt);SAL.fordel(cam);R.render(SAL.S,cam);if(!klar){klar=true;window.BIO_OK=1;$('#load').classList.add('vk');bar.style.transform='scaleX(1)';}}
+ $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;setTimeout(()=>{flyTo(3400);lysM();vis(film,true);},900);}else{vis(film,true).then(()=>SAL.lys());}
+ fraLink();
+ window.BIO={R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
+})();
+/* billede fra ens egen plads til billetten */
+function foto(s){if(!SAL)return'';const g=[siddeI,st.mode,{...st},laen];const kp=cam.position.clone(),kq=cam.quaternion.clone(),kf=cam.fov,ka=cam.aspect,h=SAL.N2.hus,hM=SAL.N2.husM;SAL.N2.hus=0;const d=new T.Vector3(s.x*.1,6.2,-10.3);cam.position.set(s.x,s.y+1.24,s.z-.02);cam.lookAt(d);cam.fov=kl(2*Math.atan(13.6/(s.z+10.3)/cam.aspect)*57.3,40,88);cam.updateProjectionMatrix();SAL.lys();SAL.fordel(cam,true);MAERKE.forEach(m=>m._v=m.visible);MAERKE.forEach(m=>m.visible=false);R.render(SAL.S,cam);let u='';try{const c=document.createElement('canvas');c.width=720;c.height=405;const w=cv.width,hh=cv.height,b=Math.min(w,hh*16/9),q=b*9/16;c.getContext('2d').drawImage(cv,(w-b)/2,(hh-q)/2,b,q,0,0,720,405);u=c.toDataURL('image/jpeg',.84);}catch(e){}
+ MAERKE.forEach(m=>m.visible=m._v);SAL.N2.hus=h;SAL.lys();cam.position.copy(kp);cam.quaternion.copy(kq);cam.fov=kf;cam.updateProjectionMatrix();SAL.snavs();return u;}
+
+/* ---------- kurv og køb ---------- */
+const TYPES=[['Voksen',125],['Barn under 12',95],['Pensionist',105]],SNACKS=[['Popcornmenu','Stor popcorn og 2 sodavand',119],['Popcorn, mellem','',59],['Sodavand 0,5 l','',35],['Nachos med dip','',55],['Slik efter vægt','ca. 200 g',39]];
+let holdEnd=0,holdT=null,step=0,tq=[],sq=SNACKS.map(()=>0),paid=false,udsyn='';
+const naar=()=>`${day==0?'I dag':day==1?'I morgen':wd[DAYS[day].getDay()]+' '+DAYS[day].getDate()+'/'+(DAYS[day].getMonth()+1)} kl. ${TIMES[time]}`;
+function cart(){const sel=seats.filter(s=>s.sel),sn=sq.reduce((a,n,i)=>a+n*SNACKS[i][2],0),sum=sel.reduce((a,s)=>a+pris(s),0)+(sel.length?sn:0);$('#ctitle').textContent=sel.length?`${sel.length} ${sel.length>1?'billetter':'billet'}${sn?' og snacks':''} · ${kr(sum)}`:'Vælg dine sæder';
+ $('#cseats').textContent=sel.length?`${FILMS[film].t} · ${naar()} · ${sel.length==1?sel[0].id:new Set(sel.map(s=>s.row)).size==1?`Række ${sel[0].row+1}, plads ${sel.map(s=>s.num).join(', ')}`:'Pladser '+sel.map(s=>s.short).join(', ')}`:`${FILMS[film].t} · ${naar()} · Standard 125 kr. · Premium 145 kr.`;
+ $('#hvor').dataset.n=naar().toLowerCase();$('#pay').disabled=!sel.length;$('#clr').hidden=!sel.length;if(sel.length&&!holdEnd){holdEnd=Date.now()+600000;tick();holdT=setInterval(tick,1000);}if(!sel.length){holdEnd=0;clearInterval(holdT);$('#hold').textContent='';}sizeStage();}
+function tick(){const l=Math.max(0,holdEnd-Date.now());$('#hold').textContent=`Holdt ${String(Math.floor(l/60000)).padStart(2,'0')}:${String(Math.floor(l/1000)%60).padStart(2,'0')}`;if(!l){seats.forEach(x=>x.sel=false);paint();cart();toast('Tiden udløb. Pladserne er frigivet');}}
+$('#clr').onclick=()=>{seats.forEach(x=>x.sel=false);paint();cart();goOver();toast('Valget er ryddet');};
+function totals(){const sel=seats.filter(s=>s.sel),prem=sel.filter(s=>s.prem).length,t=tq.reduce((a,n,i)=>a+n*TYPES[i][1],0)+prem*20,sn=sq.reduce((a,n,i)=>a+n*SNACKS[i][2],0);return{n:sel.length,prem,t,sn,all:t+sn};}
+const stepper=(id,i,n)=>`<div class="step"><button data-k="${id}" data-i="${i}" data-d="-1" aria-label="Færre">−</button><b>${n}</b><button data-k="${id}" data-i="${i}" data-d="1" aria-label="Flere">+</button></div>`;
+function sheet(){const Q=totals();[...$('#steps').children].forEach((e,i)=>e.classList.toggle('on',i<=step));const body=$('#mbody'),nx=$('#mnext'),bk=$('#mback');nx.style.display='';bk.style.visibility=step&&!paid?'visible':'hidden';
+ if(paid){$('#mt').textContent='Tak for dit køb';$('#steps').style.display='none';const v=seats.filter(s=>s.sel);body.innerHTML=`<div class="tix">${udsyn?`<img src="${udsyn}" alt="Udsigten fra din plads" width="720" height="405">`:''}<div class="tt"><small>Demo, ikke en gyldig billet</small><b>${FILMS[film].t}</b><p>${naar()}<br>${FILMS[film].sal.split(' · ')[0]} · ${v.map(s=>s.id).join('<br>'+FILMS[film].sal.split(' · ')[0]+' · ')}</p></div><div class="rift"></div><div class="stub"><span>Wasla Biograf</span><i></i></div></div><button type="button" class="ghost bred" id="delt">Send udsigten til dem, der skal med</button><p class="demo">I den rigtige løsning kommer billetten på mail og ligger klar til at blive scannet ved indgangen.</p>`;$('#delt').onclick=del;nx.textContent='Luk';nx.disabled=false;$('#mtotal').textContent=kr(Q.all);return;}
+ $('#steps').style.display='';
+ if(step==0){$('#mt').textContent='Hvem skal med?';const s=tq.reduce((a,b)=>a+b,0);body.innerHTML=TYPES.map((t,i)=>`<div class="line"><div>${t[0]}<small>${kr(t[1])}</small></div>${stepper('t',i,tq[i])}</div>`).join('')+(Q.prem?`<p class="demo">${Q.prem} premiumplads${Q.prem>1?'er':''}: +20 kr. pr. stk.</p>`:'')+(s!=Q.n?`<p class="warn">Fordel ${Q.n} billet${Q.n>1?'ter':''}. Du har valgt ${s}.</p>`:'');nx.disabled=s!=Q.n;nx.textContent='Videre til snacks';}
+ if(step==1){$('#mt').textContent='Snacks til salen';body.innerHTML=SNACKS.map((t,i)=>`<div class="line"><div>${t[0]}<small>${t[1]?t[1]+' · ':''}${kr(t[2])}</small></div>${stepper('s',i,sq[i])}</div>`).join('')+'<p class="demo">Hentes ved kiosken uden kø. Vis billetten.</p>';nx.disabled=false;nx.textContent=sq.some(n=>n)?'Videre til betaling':'Spring over';}
+ if(step==2){$('#mt').textContent='Betaling';body.innerHTML=`<div class="line"><div>Billetter<small>${$('#cseats').textContent}</small></div><b>${kr(Q.t)}</b></div>`+(Q.sn?`<div class="line"><div>Snacks</div><b>${kr(Q.sn)}</b></div>`:'')+`<div class="payg">${['MobilePay','Apple Pay','Kort','Gavekort'].map(m=>`<button class="payb" data-pay="${m}">${m}</button>`).join('')}</div>`;nx.style.display='none';}
+ $('#mtotal').textContent='I alt '+kr(Q.all);}
+$('#mbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pay){const v=seats.filter(s=>s.sel);udsyn=foto(v[Math.floor((v.length-1)/2)]);paid=true;clearInterval(holdT);sheet();return;}if(!b.dataset.k)return;const arr=b.dataset.k=='t'?tq:sq,i=+b.dataset.i,n=Math.max(0,arr[i]+ +b.dataset.d);if(b.dataset.k=='t'&&b.dataset.d>0&&tq.reduce((a,c)=>a+c,0)>=totals().n)return;arr[i]=Math.min(9,n);sheet();if(b.dataset.k=='s'){armPop();cart();}});
+function finish(){seats.forEach(x=>{if(x.sel){x.sel=false;x.taken=true;}});paid=false;sq=SNACKS.map(()=>0);paint();cart();goOver();publ();armPop();toast('Billetter købt (demo)');}
+$('#mnext').onclick=()=>{if(paid){closeM();return;}step=Math.min(2,step+1);sheet();};$('#mback').onclick=()=>{step=Math.max(0,step-1);sheet();};
+$('#pay').onclick=()=>{const n=seats.filter(s=>s.sel).length;step=0;paid=false;tq=[n,0,0];sheet();$('#modal').classList.add('on');setTimeout(()=>$('#mnext').focus(),0);};
+const closeM=()=>{$('#modal').classList.remove('on');if(paid)finish();};$('#modal').onclick=e=>{if(e.target.id=='modal')closeM();};$('#mluk').onclick=closeM;addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#modal').classList.contains('on'))closeM();});
+
+/* ---------- skift dag, tid og film ---------- */
+$('#dates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;drawDates();layout();goOver();});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;time=+b.dataset.t;drawTimes();layout();goOver();});
+function filmTekst(){const f=FILMS[film];$('#ftitle').textContent=f.t;$('#ftitle').dataset.f=f.f;$('#fsal').textContent=f.sal;$('#fmeta').textContent=f.m;$('#fdesc').textContent=f.d;const a=$('#hvor');a.href=`/cases/${f.v[1]}.html`;a.textContent='Filmen er lavet i '+f.v[0];document.querySelectorAll('.poster').forEach((p,i)=>p.setAttribute('aria-pressed',i==film));}
+function vaelgFilm(i,scroll=true){film=i;filmTekst();layout();if(Math.cos(st.yaw)<0)$('#vend').click();goOver();vis(i);if(scroll)stage.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});}
+$('#posters').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)vaelgFilm(+b.dataset.i);});
+$('#fnaeste').onclick=()=>vaelgFilm((film+1)%FILMS.length,false);
+/* link fra en ven: samme film, tid og pladser */
+let linkS=null;function fraLink(){if(linkS&&linkS.length)setTimeout(()=>goSeat(linkS[0],true),still?0:3600);}
+{const h=new URLSearchParams(location.hash.slice(1));const f=FILMS.findIndex(x=>x.id===h.get('film'));if(f>=0)film=f;if(h.has('dag'))day=kl(+h.get('dag')||0,0,6);if(h.has('tid'))time=kl(+h.get('tid')||0,0,3);drawDates();drawTimes();filmTekst();layout();
+ if(h.get('pladser')){const v=h.get('pladser').split(',').slice(0,8).map(q=>{const[r,n]=q.split('.').map(Number);return seats[(r-1)*PER+n-1];}).filter(Boolean);v.forEach(s=>{s.taken=false;s.sel=true;});linkS=v;if(v.length)setQ(v.length);paint();cart();}}
+if(!R)kort2();

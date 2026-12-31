@@ -1,0 +1,22 @@
+<section class="hero" id="billetter">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="load"><b>Wasla Biograf</b><span>Gør salen klar</span><i><em id="bar"></em></i></div>
+    <div class="hud">
+      <div class="film"><p id="fsal">Sal 1 · Storsal</p><h1 id="ftitle" data-f="kj">Kaiju Nat</h1><span id="fdesc">Hun er 60 meter høj, gul og vil bare bade.</span><span id="fmeta">Monsterfilm · 1 t 52 min · Tilladt over 11</span><div class="flink"><button type="button" id="fnaeste">Næste film</button><a id="hvor" href="/cases/legetoej-3d.html">Filmen er lavet i Klodsen</a></div></div>
+      <div class="legend"><span><i style="background:#8e1d2a"></i>Ledig</span><span><i style="background:#c98a34"></i>Premium</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div>
+    </div>
+    <div class="mrk" id="mrk"></div>
+    <div class="tip" id="tip">Tryk på et sæde, og sæt dig ned. Træk for at se dig om.</div>
+    <div class="tools">
+      <button id="lyd" type="button" aria-pressed="false" aria-label="Filmens lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z" fill="currentColor" stroke="none"/><path class="til" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="fra" d="m15.4 9.6 5 5m0-5-5 5"/></svg></button>
+      <button id="lys" type="button" aria-pressed="false" aria-label="Lyset i salen"><svg viewBox="0 0 24 24"><path d="M9.2 17.4h5.6M10 20.4h4M12 3.2a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.9v.3h5.4v-.3c0-.8.3-1.4.9-1.9A6 6 0 0 0 12 3.2z"/></svg></button>
+      <button id="vend" type="button" aria-label="Se salen fra den anden side"><svg viewBox="0 0 24 24"><path d="M4 11.5C5 7.6 8.200 5.200 12 5.200c3.200 0 5.900 1.600 7.300 4.200M20 5.400v4.300h-4.300M20 12.500c-1 3.900-4.200 6.300-8 6.300-3.200 0-5.900-1.600-7.300-4.200M4 18.600v-4.300h4.300"/></svg><span>Se fra lærredet</span></button>
+      <button id="zin" type="button" aria-label="Zoom ind">+</button><button id="zout" type="button" aria-label="Zoom ud">−</button><button id="reset" type="button" aria-label="Nulstil visning"><svg viewBox="0 0 24 24"><path d="M5.500 12a6.500 6.500 0 1 1 2 4.700M5.200 19v-3.800H9"/></svg></button>
+    </div>
+    <div class="seat" id="seatcard"><button type="button" id="back">← Hele salen</button><div class="si"><b id="seatinfo"></b><span id="skaev"></span><div class="score"><span>Udsigt</span><i><b id="scbar"></b></i><strong id="scnum"></strong></div></div>
+      <div class="sk"><button type="button" id="laen" aria-pressed="false">Læn <i>sædet </i>tilbage</button><button type="button" id="pop" aria-pressed="false" hidden><span>Popcorn<i>menu,</i> 119 kr.</span></button><button type="button" id="del">Del<i> udsigten</i></button></div><button id="upsell" type="button" class="up"></button></div>
+    <div class="toast" id="toast" role="status"></div>
+    <a class="mark" href="/#kontakt"><b>W</b><span>Fiktiv demo fra<strong>Wasla</strong></span></a>
+  </div>
+</section>

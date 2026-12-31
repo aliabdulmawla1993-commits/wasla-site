@@ -1,0 +1,4 @@
+import { createRequire } from 'module'; import fs from 'fs'; const require=createRequire('/opt/npm-tools/node_modules/'); const {chromium}=require('playwright');
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--force-color-profile=srgb']}); const p=await(await b.newContext({viewport:{width:3200,height:760},deviceScaleFactor:1.6})).newPage();
+await p.route('**/_plakat.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('plakat.html','utf8')})); await p.route('**/plakat/*.png',r=>r.fulfill({contentType:'image/png',path:'plakat/'+r.request().url().split('/').pop()})); await p.goto('http://127.0.0.1:8126/_plakat.html',{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(500);
+for(const n of ['kaiju','revet','klodsen','kunde','etage','bade']) await (await p.$('#'+n)).screenshot({path:`plakat/f-${n}.png`}); await b.close();
