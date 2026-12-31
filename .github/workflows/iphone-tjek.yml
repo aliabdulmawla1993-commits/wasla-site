@@ -28,7 +28,7 @@ jobs:
       - name: Prøv
         run: |
           pip3 install -q --break-system-packages selenium; (brew install cameroncooke/axe/axe 2>&1 | tail -3) || true; axe --version || true
-          for m in "$PWD" /tmp/gammel; do find "$m" -maxdepth 1 -name '*.js' -exec sed -i '' -e 's#https://script\.google\.com#http://127.0.0.1:9#g' -e 's#https://docs\.google\.com#http://127.0.0.1:9#g' -e 's#https://www\.googletagmanager\.com#http://127.0.0.1:9#g' {} +; done
+          grep -rlE 'https://(script|docs)\.google\.com|https://www\.googletagmanager\.com' --include='*.js' --include='*.html' --exclude-dir=node_modules . /tmp/gammel | while read -r f; do sed -i '' -e 's#https://script\.google\.com#http://127.0.0.1:9#g' -e 's#https://docs\.google\.com#http://127.0.0.1:9#g' -e 's#https://www\.googletagmanager\.com#http://127.0.0.1:9#g' "$f"; done
           if grep -rlE 'https://(script|docs)\.google\.com' --include='*.js' --include='*.html' . /tmp/gammel | grep -v node_modules; then echo 'ADRESSER TILBAGE'; exit 1; fi
           printf '127.0.0.1 script.google.com\n127.0.0.1 docs.google.com\n127.0.0.1 www.googletagmanager.com\n' | sudo tee -a /etc/hosts >/dev/null; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true
           python3 tools/test/server.py 8126 & python3 /tmp/gammel/tools/test/server.py 8101 &
