@@ -1,5 +1,5 @@
 /** Prøver Mit Nour-appen på en rigtig Android-simulator: fortælling med låst telefon, uden net, bønnetider, påmindelser og forældrelås. */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import puppeteer from "puppeteer-core";
 
@@ -112,6 +112,24 @@ for (const l of ["en", "ar", "ur", "fa", "ku", "tr", "da"]) {
   for (const s of ["historier", "koran", "duaer", "hadith", "arabisk", "leg", "quiz", "bon", "islam", "foraeldre", "mening"]) { await p.evaluate((s) => { location.hash = s; }, s); await wait(350); const br = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (br > 1) check(false, `siden ${s} på ${l} er for bred`, String(br)); }
 }
 check(!fejl.length, "ingen kodefejl på nogen sider", fejl.slice(0, 5).join(" | "));
+// ── Kort film til Google: stemmen fortsætter med slukket skærm og styres fra låseskærmen ──
+try {
+  await p.evaluate(() => localStorage.setItem("nour_lang", "en")); await wait(6000); p.done(); p = await start();
+  await p.evaluate(() => { location.hash = "historier"; }); await wait(2500);
+  const knap = (navn) => { try { sh("uiautomator dump /sdcard/u.xml >/dev/null 2>&1"); const x = sh("cat /sdcard/u.xml"); const m = x.match(new RegExp(`content-desc="${navn}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`)); return m && [(+m[1] + +m[3]) >> 1, (+m[2] + +m[4]) >> 1]; } catch { return null; } };
+  const T0 = Date.now(), maerk = [], nu = (h) => maerk.push([+((Date.now() - T0) / 1000).toFixed(1), h]);
+  const optag = (n) => spawn("adb", ["shell", "screenrecord", "--size", "720x1600", "--bit-rate", "6000000", "--time-limit", "60", `/sdcard/${n}.mp4`]);
+  const slut = async (o) => { try { sh("pkill -INT screenrecord"); } catch { /* færdig */ } await wait(2500); o.kill(); };
+  let o = optag("del1"); nu("del1"); await wait(2500); await tryk(p, '#stories .sfilm[data-i="2"]'); nu("historien startes"); await wait(12_000); nu("skærmen slukkes"); await slut(o);
+  p.done(); sh("input keyevent 26"); await wait(8000); const s1 = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(s1), "film: der fortælles med slukket skærm");
+  sh("input keyevent 224"); await wait(700); o = optag("del2"); nu("del2"); await wait(4000);
+  let k = knap("Pause"); if (k) sh(`input tap ${k[0]} ${k[1]}`); else sh("cmd media_session dispatch pause"); nu("pause " + (k ? "med fingeren" : "med knap")); await wait(4000);
+  k = knap("Play"); if (k) sh(`input tap ${k[0]} ${k[1]}`); else sh("cmd media_session dispatch play"); nu("afspil " + (k ? "med fingeren" : "med knap")); await wait(4000);
+  sh("wm dismiss-keyguard; input keyevent 82"); nu("låst op"); await wait(5000); sh("input keyevent 4"); nu("historien lukkes"); await wait(3000); await slut(o);
+  for (const n of ["del1", "del2"]) adb("pull", `/sdcard/${n}.mp4`, `${ud}/google-${n}.mp4`);
+  fs.writeFileSync(`${ud}/google-tider.json`, JSON.stringify(maerk)); console.log("    film:", JSON.stringify(maerk)); p = await page();
+} catch (x) { console.log("    filmen til Google lykkedes ikke:", String(x).slice(0, 300)); p = await page(); }
+
 p.done(); log();
 check(!/FATAL EXCEPTION/.test(fs.readFileSync(`${ud}/logcat.txt`, "utf8")), "ingen nedbrud");
 console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);
