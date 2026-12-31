@@ -1,8 +1,8 @@
 /* Stadion: banen og kampen. Spillerne har knogler, der regnes ud her og sendes til skærmkortet som et lille billede,
    så alle 25 tegnes på én gang. Storskærmene viser et rigtigt kamera, der følger bolden. */
 import * as T from 'three';
-import {U,HOV,HALE,SM,ANSIGT} from '/cases/stadion-3d.js?v=1';
-import {pt,LT,HJ} from '/cases/stadion-data.js?v=1';
+import {U,HOV,HALE,SM,ANSIGT} from '/cases/stadion-3d.js?v=2';
+import {pt,LT,HJ} from '/cases/stadion-data.js?v=2';
 const PI=Math.PI,TAU=PI*2,kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),bl=(a,b,t)=>a+(b-a)*t,gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x);},lin=h=>new T.Color(h),rn=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const LX=52.5,LZ=34,BX=124,BZ=84;
 export function lavKamp(R,W,{coarse=false,still=false}={}){

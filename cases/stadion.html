@@ -95,7 +95,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Stadion: se banen fra din plads i 3D · Wasla case", "description": "Skriv jeres klub, og se tribunen vende kortene. Vælg en plads, og se banen derfra, før du køber billetten. En demo fra Wasla.", "url": "https://wasla.dk/cases/stadion.html", "inLanguage": "da", "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}, {"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/cases/"}, {"@type": "ListItem", "position": 3, "name": "Wasla Stadion", "item": "https://wasla.dk/cases/stadion.html"}]}]</script>
 <script>window.WASLA_DEMO=1</script>
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
-<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/stadion-3d.js?v=1"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=1"><link rel="modulepreload" href="/cases/stadion-data.js?v=1">
+<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/stadion-3d.js?v=2"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=2"><link rel="modulepreload" href="/cases/stadion-data.js?v=2">
 </head>
 <body>
 <h1 class="vh">Vælg plads på et stadion i 3D, og se banen derfra. Demo fra Wasla</h1>
@@ -142,7 +142,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 </aside>
 
 <nav id="kam" aria-label="Kamera">
-  <button type="button" data-k="over" aria-pressed="true">Overblik</button><button type="button" data-k="tv" aria-pressed="false">Tv-kamera</button><button type="button" data-k="spider" aria-pressed="false">Spidercam</button><button type="button" data-k="maal" aria-pressed="false">Bag målet</button><button type="button" data-k="plads" aria-pressed="false">Din plads</button>
+  <button type="button" data-k="over" aria-pressed="true">Overblik</button><button type="button" data-k="tv" aria-pressed="false">Tv-kamera</button><button type="button" data-k="spider" aria-pressed="false">Spidercam</button><button type="button" data-k="maal" aria-pressed="false">Bag målet</button><button type="button" data-k="fans" aria-pressed="false">Fansene</button><button type="button" data-k="plads" aria-pressed="false">Din plads</button>
 </nav>
 <div id="bar">
   <div id="tom"><p>Vælg en plads på kortet eller direkte på tribunen. <b id="fri"></b></p><div class="mk"><button type="button" id="aB">Find plads</button><button type="button" id="aK">Jeres klub</button></div></div>
@@ -166,9 +166,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <script src="/lib/tempo.js?v=ced14b"></script>
 <script type="module">
 import * as T from 'three';
-import {lavStadion,U} from '/cases/stadion-3d.js?v=1';
-import {lavKamp} from '/cases/stadion-kamp.js?v=1';
-import {seats,secs,rowsOf,RINGS,CATS,GEBYR,DEL,LT,GANG,pt,kr,secFree,groupFor,bestIn,afstand} from '/cases/stadion-data.js?v=1';
+import {lavStadion,U} from '/cases/stadion-3d.js?v=2';
+import {lavKamp} from '/cases/stadion-kamp.js?v=2';
+import {seats,secs,rowsOf,RINGS,CATS,GEBYR,DEL,LT,GANG,pt,kr,secFree,groupFor,bestIn,afstand} from '/cases/stadion-data.js?v=2';
 const $=s=>document.querySelector(s),kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),bl=(a,b,t)=>a+(b-a)*t,PI=Math.PI,TAU=PI*2,ens=v=>v.toLocaleString('da-DK');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,smal=()=>innerWidth<=860||innerHeight<=560;
 /* tiden på siden. Ved optagelse af film styres den billede for billede */
@@ -188,7 +188,7 @@ function klubUI(){const d=del3(KL.navn);udehold(d.kort);const r=document.documen
  document.querySelectorAll('#pal button').forEach((b,i)=>b.setAttribute('aria-pressed',PAL[i][1]===KL.a&&PAL[i][2]===KL.b));document.querySelectorAll('#moe button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===KL.m));$('#ca').value=KL.a;$('#cb').value=KL.b;}
 
 /* ---------- billetterne: kort, kategorier og valg ---------- */
-let filt=0,vis='kamp',sel=-1,grp=[],qty=2,W=null,G=null,klar=false;const EGEN=()=>new Set(grp),friAlt=seats.reduce((a,s)=>a+(s.sold?0:1),0);
+let filt=0,vis='kamp',sel=-1,grp=[],qty=2,W=null,G=null,klar=false;const EGEN=()=>new Set(grp),FS=(()=>{const l=secs[121].list;return seats[l[l.length>>1]].s;})(),friAlt=seats.reduce((a,s)=>a+(s.sold?0:1),0);
 $('#fri').textContent=`${ens(friAlt)} ledige.`;
 const flade=sc=>{const Tt=sc.ring,i=Tt.d0-.5,y=Tt.d0+Tt.dr*(Tt.rows-1)+.5,g=.9/LT,a=sc.s0+g,b=sc.s1-g,P=[],n=sc.pos==='corner'?9:1;for(let j=0;j<=n;j++)P.push(pt(i,a+(b-a)*j/n));for(let j=n;j>=0;j--)P.push(pt(y,a+(b-a)*j/n));return'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';};
 $('#map').innerHTML=`<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"><rect x="-57" y="-38.5" width="114" height="77" rx="2" fill="#256b2d" stroke="none"/><rect x="-52.5" y="-34" width="105" height="68"/><path d="M0-34V34M-52.5-20.2h16.5v40.4h-16.5M52.5-20.2h-16.5v40.4h16.5"/><circle r="9.2"/></g>`+Object.values(secs).map(sc=>`<path d="${flade(sc)}" data-s="${sc.id}" fill="${CATS[sc.cat].c}" tabindex="0" role="button" aria-label="Sektion ${sc.id}, ${kr(CATS[sc.cat].p)}, ${secFree(sc)} ledige"/>`).join('')+'<circle id="dot" r="3" fill="#ff5a3c" stroke="#fff" stroke-width="1.2" style="display:none;pointer-events:none"/>';
@@ -243,16 +243,17 @@ $('#delK').onclick=()=>del(klubLink(),KL.navn,`${KL.navn} på Wasla Stadion`);
 const delP=()=>{const s=seats[sel];del(`sektion=${s.sec}&raekke=${s.row}&saede=${s.num}&antal=${grp.length}${egen()?'&'+klubLink():''}`,`Sektion ${s.sec}, række ${s.row}`,'Se banen fra vores pladser');};
 
 /* ---------- kamera ---------- */
-const st={yaw:-.2,pitch:.52,dist:118,px:0,pz:0,pf:1,ly:0,lp:0,eye:new T.Vector3()};let kam='over',cam=null,fl=null,idle=0,vy=0,vp=0,traek=false;const KAMPK=['tv','spider','maal'],look=new T.Vector3(),bB=new T.Vector3(),sp=new T.Vector3(0,12,30),tvX=0,maalS=1;let tvx=0,ms=1;
+const st={yaw:-.2,pitch:.52,dist:118,px:0,pz:0,pf:1,ly:0,lp:0,eye:new T.Vector3(),fz:0,fd:1,ft:0,fn:99};let kam='over',cam=null,fl=null,idle=0,vy=0,vp=0,traek=false;const KAMPK=['tv','spider','maal','fans'],look=new T.Vector3(),bB=new T.Vector3(),sp=new T.Vector3(0,12,30),tvX=0,maalS=1;let tvx=0,ms=1,rejs=0;
 const asp=()=>innerWidth/innerHeight,vf=(h,a,b)=>kl(2*Math.atan(Math.tan(h*PI/360)/asp())*180/PI,a,b);
 /* hvor meget af skærmen panelet og bjælken dækker. Billedet rykkes derefter, så midten er fri */
 function rum(){if(window.ST&&ST.frit)return[0,0];const w=innerWidth,h=innerHeight,s=smal();if(s){const b=$('#bar').offsetHeight+(h>560?46:0),op=klubO()?Math.min(h*.58,480):0;return h>560?[klubO()?0:kam==='over'||kam==='plads'?22:0,klubO()?(op-96)/2:(b-58)/2]:[0,kam==='over'?14:0];}return w<1181?[316/2,kam==='over'?-14:0]:[350/2,(100-60)/2];}
 function maalO(){const p=asp()<.85;return{yaw:p?-.12:-.2,pitch:p?.60:.52,dist:(p?kl(116/asp(),170,268):kl(222/asp(),118,190))*(innerHeight<=560?1.18:innerWidth>860&&innerWidth<1181?1.12:1),px:0,pz:p?4:0};}
 function pose(k=kam){const r={p:new T.Vector3(),l:new T.Vector3(),f:44};const b=bB;
  if(k==='over'){const c=Math.cos(st.pitch);r.l.set(st.px,3,st.pz-3);r.p.set(st.px+st.dist*Math.sin(st.yaw)*c,3+st.dist*Math.sin(st.pitch),st.pz-3+st.dist*Math.cos(st.yaw)*c);r.f=asp()<.85?48:44;if(klubO()){const d=Math.max(120,60/(Math.tan(24*PI/180)*Math.min(asp(),1.1)));r.l.set(0,7,-47);r.p.set(0,7+d*.44,-47+d*.9);r.f=48;}}
- else if(k==='plads'){r.p.copy(st.eye);const c=Math.cos(st.lp);r.l.set(st.eye.x+Math.sin(st.ly)*c*20,st.eye.y+Math.sin(st.lp)*20,st.eye.z+Math.cos(st.ly)*c*20);r.f=kl(vf(asp()<.85?44:78,40,78)*st.pf,14,95);}
+ else if(k==='plads'){r.p.copy(st.eye);r.p.y+=.46*rejs;const c=Math.cos(st.lp);r.l.set(st.eye.x+Math.sin(st.ly)*c*20,st.eye.y+Math.sin(st.lp)*20,st.eye.z+Math.cos(st.ly)*c*20);r.f=kl(vf(asp()<.85?44:78,40,78)*st.pf,14,95);}
  else if(k==='tv'){r.p.set(tvx*.42,18.4,67.5);r.l.set(tvx,.5,b.z*.55-2);r.f=vf(asp()<.85?26:42,17,60)*st.pf;}
  else if(k==='spider'){r.p.copy(sp);r.l.set(b.x,.8,b.z);r.f=vf(asp()<.85?48:70,34,80)*st.pf;}
+ else if(k==='fans'){/* foran hjemmeholdets fans bag målet. Kameraet kører langsomt frem og tilbage på skinner */const p=asp()<.85,z=st.fz;r.p.set(-59.2+(p?0:.5),2.35,z);r.l.set(-66,p?1.95:1.85,z+st.fd*2.5);r.f=vf(p?34:62,36,66)*st.pf;}
  else{r.p.set(ms*61.2,4.6,kl(b.z*.2,-6,6)-3);r.l.set(b.x,1,b.z);r.f=vf(asp()<.85?34:58,24,70)*st.pf;}
  if(KAMPK.includes(k)&&G&&G.REP.akt&&G.K.repB){const q=G.K.repB,e=Math.sign(G.K.maalAf===0?1:-1);r.p.set(e*59.6,3.4,-5.2*Math.sign(q[2]||1));r.l.set(q[0],.7+q[1]*.5,q[2]);r.f=vf(asp()<.85?34:54,24,66);}
  return r;}
@@ -263,7 +264,9 @@ function tilKam(k){if(k==='plads'&&sel<0){const l=Object.values(secs).filter(s=>
 function knapper(){repSkilt();document.querySelectorAll('#kam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kam));bjaelke();const a=$('#kam [aria-pressed=true]');if(a&&smal()){const n=$('#kam');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'});}}
 $('#kam').onclick=e=>{const b=e.target.closest('button');if(b)tilKam(b.dataset.k);};
 function saetDig(){if(sel<0||!cam)return;const a=seats[grp[Math.floor((grp.length-1)/2)]];st.eye.set(a.x-a.nx*.06,a.yb+1.20,a.z-a.nz*.06);const m=new T.Vector3(a.x*.18,a.ring===2?-2:1.5,a.z*.10).sub(st.eye);st.ly=Math.atan2(m.x,m.z);st.lp=Math.atan2(m.y,Math.hypot(m.x,m.z))+(asp()<.85?.05:.07);st.pf=1;vy=vp=0;tipVaek();const ny=kam!=='plads';kam='plads';if(vis!=='kamp'){vis='kamp';$('#mKamp').setAttribute('aria-pressed',true);$('#mFri').setAttribute('aria-pressed',false);malSaeder();}knapper();malFolk();fly(ny?2300:1100,ny?16:3);}
-function naerFolk(){if(!W)return;if(kam==='plads'&&sel>=0)W.naer(st.eye,coarse?6.5:9,EGEN());else W.naer(null);}
+function naerFolk(){if(!W)return;if(kam==='plads'&&sel>=0)W.naer(st.eye,coarse?6.5:9,EGEN());else if(kam==='fans'){st.fn=st.fz;W.naer(new T.Vector3(-65.4,2.1,st.fz+st.fd*1.4),coarse?6.4:9,EGEN(),new T.Vector3(-59.2,2.35,st.fz));}else W.naer(null);}
+/* skinnerne foran fansene: frem og tilbage af sig selv, til man selv trækker */
+function fansKoer(dt){if(kam!=='fans')return;if(!still&&idle>2.5){st.ft+=dt;st.fz=kl(st.fz+Math.cos(st.ft*.16)*.62*dt,-13,13);st.fd=bl(st.fd,Math.cos(st.ft*.16)>=0?1:-1,1-Math.exp(-dt*.5));}if(Math.abs(st.fz-st.fn)>1.1)naerFolk();}
 function spiderHen(k){const D=bB.x>=(sp.x0||0)?1:-1;sp.x0=bl(sp.x0||0,bB.x,.02);const mx=kl(bB.x*.82,-44,44),mz=kl(bB.z*.6+17,-26,34);sp.x=bl(sp.x,mx,k);sp.y=bl(sp.y,10.5,k);sp.z=bl(sp.z,mz,k);}
 
 /* ---------- styring ---------- */
@@ -279,13 +282,13 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(x){}pts.set(e.pointerId,[e.clientX,e.clientY]);flyt=0;traek=true;idle=0;pan=e.button===2||e.shiftKey;tipVaek();if(smal())panel(false);if(pts.size===2){const[a,b]=[...pts.values()];knib=Math.hypot(a[0]-b[0],a[1]-b[1]);mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];}});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){if(e.pointerType==='mouse')hovE=e;return;}const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);flyt+=Math.abs(dx)+Math.abs(dy);idle=0;
  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];zoom(knib/d,{clientX:m[0],clientY:m[1]});knib=d;if(mid&&kam==='over')pant(m[0]-mid[0],m[1]-mid[1]);mid=m;return;}
- if(flyt<5)return;if(kam==='over'){fl=null;if(pan){pant(dx,dy);return;}vy=-dx*.0046;vp=dy*.0038;st.yaw+=vy;st.pitch+=vp;graense();}else if(kam==='plads'){fl=null;const k=cam.fov/60;vy=dx*.0036*k;vp=dy*.0031*k;st.ly+=vy;st.lp=kl(st.lp+vp,-1.1,.9);}});
+ if(flyt<5)return;if(kam==='over'){fl=null;if(pan){pant(dx,dy);return;}vy=-dx*.0046;vp=dy*.0038;st.yaw+=vy;st.pitch+=vp;graense();}else if(kam==='fans'){fl=null;st.fz=kl(st.fz-dx*.022,-14,14);st.fd=kl(st.fd-dx*.004,-1.4,1.4);}else if(kam==='plads'){fl=null;const k=cam.fov/60;vy=dx*.0036*k;vp=dy*.0031*k;st.ly+=vy;st.lp=kl(st.lp+vp,-1.1,.9);}});
 let hovE=null;const slip=e=>{const n=pts.size;pts.delete(e.pointerId);if(!pts.size){traek=false;mid=null;}if(e.type!=='pointerup'||n>1||flyt>(e.pointerType==='touch'?14:7))return;vy=vp=0;tryk(e);};cv.addEventListener('pointerup',slip);cv.addEventListener('pointercancel',slip);cv.addEventListener('pointerleave',()=>{hovE=null;hoverV(-1);});
 function tryk(e){if(!klar||fl||kam!=='over'&&kam!=='plads')return;const i=find(e);if(i<0)return;if(kam==='plads'&&Math.hypot(seats[i].x-st.eye.x,seats[i].z-st.eye.z)<3)return;if(vis!=='fri'&&kam==='over'&&seats[i].sold){visning('fri');toast('Pladsen er solgt. Nu vises de ledige');return;}if(seats[i].sold){toast('Pladsen er solgt. Vælg en anden');return;}vaelg(i);}
 function hoverV(i,e){if(i!==hov){const f=hov;hov=i;const E=EGEN();if(f>=0)W.farv(j=>FA(j,E),[f]);if(i>=0&&!E.has(i))W.farv(()=>['#ffffff',.5],[i]);cv.style.cursor=i>=0&&!seats[i].sold?'pointer':'grab';}if(i>=0&&e){const s=seats[i];tip.textContent=`Sektion ${s.sec}, række ${s.row}, sæde ${s.num}: ${s.sold?'solgt':kr(CATS[s.cat].p)}`;tip.style.transform=`translate(${kl(e.clientX+16,8,innerWidth-tip.offsetWidth-10)}px,${kl(e.clientY+18,8,innerHeight-60)}px)`;tip.classList.add('on');}else tipVaek();}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(kl(e.deltaY*(e.ctrlKey?.01:.0016),-.28,.28)),e);},{passive:false});
 cv.addEventListener('dblclick',e=>{if(kam==='over')zoom(.55,e);});
-cv.addEventListener('keydown',e=>{const k=e.key,p=kam==='plads';if(k==='+'||k==='=')zoom(.85);else if(k==='-')zoom(1.18);else if(k==='ArrowLeft'||k==='ArrowRight'){const d=k==='ArrowLeft'?.07:-.07;if(p)st.ly+=d;else st.yaw-=d;}else if(k==='ArrowUp'||k==='ArrowDown'){const d=k==='ArrowUp'?.05:-.05;if(p)st.lp=kl(st.lp+d,-1.1,.9);else{st.pitch+=d;graense();}}else return;e.preventDefault();idle=0;fl=null;});
+cv.addEventListener('keydown',e=>{const k=e.key,p=kam==='plads';if(k==='+'||k==='=')zoom(.85);else if(k==='-')zoom(1.18);else if(k==='ArrowLeft'||k==='ArrowRight'){const d=k==='ArrowLeft'?.07:-.07;if(p)st.ly+=d;else if(kam==='fans')st.fz=kl(st.fz+d*9,-14,14);else st.yaw-=d;}else if(k==='ArrowUp'||k==='ArrowDown'){const d=k==='ArrowUp'?.05:-.05;if(p)st.lp=kl(st.lp+d,-1.1,.9);else{st.pitch+=d;graense();}}else return;e.preventDefault();idle=0;fl=null;});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(luk())return;if(side.classList.contains('on')&&smal()){panel(false);return;}if(kam!=='over')tilKam('over');});
 
 /* ---------- lyden laves her på siden: publikum, trommer, fløjte og spark ---------- */
@@ -306,7 +309,7 @@ function haendelse(n,d){if(n==='maal'){const H=d.t===0;TXT('MÅL!',`Nr. ${d.s.nr
  else if(n==='reprise'){repSkilt();if(!d&&tifoM){tifoM=false;W.tifo(KL.raab,del3(KL.navn).stort,KL.a,KL.b,KL.m,still);}}}
 let vil=!still;const bev=()=>{vil=true;if(G)G.K.still=false;};
 $('#fMaal').onclick=()=>{if(!klar)return;bev();if(G.K.fase==='maal'){toast('Vent, de jubler stadig');return;}G.tving(0);if(vis!=='kamp')visning('kamp');if(kam==='over')tilKam('tv');else if(kam!=='plads')st.pf=1;const f=G.B.ej;if(!f||f.t!==0||f.x<22){const p=G.P.find(q=>q.nr===9&&q.t===0);p.x=Math.max(p.x,34);G.B.x=p.x+.5;G.B.z=p.z;G.B.vx=G.B.vz=G.B.vy=0;G.B.y=.115;G.B.ej=p;G.B.hold=.45;G.B.haand=null;G.B.skud=0;G.B.mod=null;}};
-$('#fBoelge').onclick=()=>{if(!klar||bol>0)return;bev();if(vis!=='kamp')visning('kamp');if(kam!=='plads'&&kam!=='over')tilKam('over');bol=2;W.uMod.value.z=kam==='plads'&&sel>=0?seats[sel].s-.28:.30;toast(kam==='plads'?'Bølgen kommer fra siden. Op at stå!':'Bølgen går to gange rundt');};
+$('#fBoelge').onclick=()=>{if(!klar||bol>0)return;bev();if(vis!=='kamp')visning('kamp');if(kam!=='plads'&&kam!=='over'&&kam!=='fans')tilKam('over');bol=2;W.uMod.value.z=kam==='plads'&&sel>=0?seats[sel].s-.28:kam==='fans'?FS-.22:.30;toast(kam==='plads'||kam==='fans'?'Bølgen kommer fra siden. Op at stå!':'Bølgen går to gange rundt');};
 $('#fDag').onclick=()=>{dagN=!dagN;$('#fDag').setAttribute('aria-pressed',dagN);if(W)W.dag(dagN?1:0,still);};
 
 /* ---------- køb og billet ---------- */
@@ -345,17 +348,20 @@ if(R)(async()=>{
  function loop(now){requestAnimationFrame(loop);if(filmT>=0||!tp(now,true))return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden)billed(now,dt);}
  function billed(now,dt){tt+=vil?dt:0;
   W.opdater(vil?tt%3600:2.2,dt);
-  const rep=KAMPK.includes(kam);G.opdater(tt,dt,{reprise:rep,fjern:coarse&&(kam==='over'||kam==='plads'&&st.eye.y>14),skaerm:!coarse||kam!=='over'});
+  const rep=KAMPK.includes(kam);G.opdater(tt,dt,{reprise:rep,fjern:coarse&&(kam==='over'||kam==='fans'||kam==='plads'&&st.eye.y>14),skaerm:!coarse||kam!=='over'});
   /* bolden og kameraerne følger blødt med */
-  const b=G.B,e=1-Math.exp(-dt*3.2);bB.x=bl(bB.x,b.x+kl(b.vx*.25,-5,5),e);bB.z=bl(bB.z,b.z+kl(b.vz*.25,-4,4),e);if(G.K.fase==='maal'&&!G.REP.akt&&G.K.skytte){bB.x=bl(bB.x,G.K.skytte.x,e*.6);bB.z=bl(bB.z,G.K.skytte.z,e*.6);}tvx=bl(tvx,kl(bB.x,-38,38),1-Math.exp(-dt*2.2));spiderHen(1-Math.exp(-dt*1.5));if(Math.abs(bB.x)>9)ms=Math.sign(bB.x);
+  const b=G.B,e=1-Math.exp(-dt*3.2);bB.x=bl(bB.x,b.x+kl(b.vx*.25,-5,5),e);bB.z=bl(bB.z,b.z+kl(b.vz*.25,-4,4),e);if(G.K.fase==='maal'&&!G.REP.akt&&G.K.skytte){bB.x=bl(bB.x,G.K.skytte.x,e*.6);bB.z=bl(bB.z,G.K.skytte.z,e*.6);}fansKoer(dt);
+  /* ved mål og bølge rejser man sig sammen med de andre */
+  {let q=G.K.fase==='maal'&&G.K.maalAf===0&&G.K.ft>2.2?1:0;if(bol>0&&sel>=0){let w=seats[sel].s-W.uMod.value.z;w-=Math.floor(w+.5);if(Math.abs(w)<.034)q=1;}rejs=still?0:bl(rejs,q,1-Math.exp(-dt*(q?5.5:2.6)));}
+  tvx=bl(tvx,kl(bB.x,-38,38),1-Math.exp(-dt*2.2));spiderHen(1-Math.exp(-dt*1.5));if(Math.abs(bB.x)>9)ms=Math.sign(bB.x);
   /* stemningen */
-  const naer=G.K.fase==='spil'&&b.x>28?.16:0;stemM=G.K.fase==='maal'&&G.K.maalAf===0?(G.K.ft>3?1:.45):.10+naer;stem=bl(stem,stemM,1-Math.exp(-dt*(stemM>stem?4:.9)));W.uMod.value.x=stem;W.uMod.value.y=G.K.fase==='maal'&&G.K.maalAf===1?1:.12;W.uKort.value=bl(W.uKort.value,vis==='kamp'&&(!intro||now-intro>1500)?1:0,1-Math.exp(-dt*1.9));
+  const naer=G.K.fase==='spil'&&b.x>28?.16:0;stemM=G.K.fase==='maal'&&G.K.maalAf===0?(G.K.ft>3?1:.45):.10+naer;if(kam==='fans')stemM=Math.max(stemM,.60+.12*Math.sin(tt*.35));stem=bl(stem,stemM,1-Math.exp(-dt*(stemM>stem?4:.9)));W.uMod.value.x=stem;W.uMod.value.y=G.K.fase==='maal'&&G.K.maalAf===1?1:.12;W.uKort.value=bl(W.uKort.value,vis==='kamp'&&(!intro||now-intro>1500)?1:0,1-Math.exp(-dt*1.9));
   if(bol>0){const m=W.uMod.value;m.w=1;m.z+=dt*.075;bol-=dt*.075;if(bol<=0){m.w=0;m.z=-9;bol=0;}stem=Math.max(stem,.24);}lydLoop(kl(stem*1.05+(bol>0?.2:0)));
   /* resultat og ur */
   if((hN=(hN+1)%12)===0){$('#bS').textContent=`${G.K.score[0]}–${G.K.score[1]}`;$('#bU').textContent=`${Math.min(90,1+Math.floor(G.K.ur))}'`;}
   if(!traek&&!fl&&!intro){if(Math.abs(vy)+Math.abs(vp)>1e-5){if(kam==='over'){st.yaw+=vy;st.pitch+=vp;graense();}else if(kam==='plads'){st.ly+=vy;st.lp=kl(st.lp+vp,-1.1,.9);}vy*=.9;vp*=.9;}idle+=dt;if(kam==='over'&&idle>6&&!still&&!side.classList.contains('on'))st.yaw+=Math.sin(now*.00016)*.0005;}
   const P=pose();if(intro){const k=kl((now-intro)/T0),q=k*k*(3-2*k),u=1-q;cam.position.set(0,0,0).addScaledVector(introP[0],u*u).addScaledVector(introP[1],2*u*q).addScaledVector(P.p,q*q);look.set(0,14*u+P.l.y*q,P.l.z*q);cam.fov=bl(asp()<.85?56:40,P.f,q);if(k>=1){intro=0;}if(k>.52&&!W.introT){W.introT=1;W.tifo(KL.raab,del3(KL.navn).stort,KL.a,KL.b,KL.m);}}
-  else if(fl){const k=kl((now-fl.t0)/fl.d),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(fl.p,P.p,q);cam.position.y+=Math.sin(PI*q)*fl.h;look.lerpVectors(fl.l,P.l,q);cam.fov=bl(fl.f,P.f,q);if(k>=1){fl=null;if(kam==='plads')naerFolk();}}
+  else if(fl){const k=kl((now-fl.t0)/fl.d),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(fl.p,P.p,q);cam.position.y+=Math.sin(PI*q)*fl.h;look.lerpVectors(fl.l,P.l,q);cam.fov=bl(fl.f,P.f,q);if(k>=1){fl=null;if(kam==='plads'||kam==='fans')naerFolk();}}
   else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
   const r=kam==='plads'&&!smal()&&!(window.ST&&ST.frit)?[175,0]:rum();uv[0]=bl(uv[0],intro?0:r[0],1-Math.exp(-dt*4));uv[1]=bl(uv[1],intro?0:r[1],1-Math.exp(-dt*4));if(kam==='plads'&&smal())uv[1]*=.6;cam.setViewOffset(innerWidth,innerHeight,uv[0],uv[1],innerWidth,innerHeight);cam.updateProjectionMatrix();cam.lookAt(look);cam.updateMatrixWorld();
   /* taget nærmest kameraet åbnes, så man kan se ned på alle tribuner */

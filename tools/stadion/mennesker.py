@@ -8,15 +8,41 @@ HV=sys.argv[1:] or ['fans','net','spiller']; os.makedirs('ud',exist_ok=True)
 # ---------- tilskuere ----------
 SID=dict(H=(0,.50,-.06),J=(.095,.50,-.04),K=(.135,.525,.37),L=(.135,.09,.34),C=(0,.90,-.10),N=(0,1.05,-.085),D=(0,1.20,-.055),S=(.180,.985,-.095))
 STAA=dict(H=(0,.93,0),J=(.095,.92,0),K=(.11,.50,.02),L=(.12,.08,-.01),C=(0,1.33,-.015),N=(0,1.475,-.005),D=(0,1.625,.02),S=(.180,1.41,-.01))
-POSER=[dict(SID,E=(.245,.745,-.03),W=(.14,.605,.19)),dict(SID,E=(.25,.77,.06),W=(.048,.90,.23)),dict(STAA,E=(.255,1.17,.07),W=(.048,1.28,.26)),
-       dict(STAA,E=(.295,1.625,.02),W=(.36,1.885,.06)),dict(STAA,E=(.325,1.60,.0),W=(.42,1.83,.06),tk=1),dict(STAA,E=(.285,1.635,.02),W=(.30,1.905,.07),E2=(.245,1.15,.0),W2=(.19,.96,.13))]
-TYPER=[dict(b=1.,haar='kort'),dict(b=.90,haar='langt',s=.955),dict(b=1.02,haar='kort',hue=1,tk=1),dict(b=1.06,haar='kort',kasket=1,haette=1)]
-def fan(p,P,T):
+POSER=[dict(SID,E=(.245,.745,-.03),W=(.14,.605,.19),ha='laar'),dict(SID,E=(.25,.77,.06),W=(.048,.90,.23),ha='klap'),dict(STAA,E=(.255,1.17,.07),W=(.048,1.28,.26),ha='klap'),
+       dict(STAA,E=(.295,1.625,.02),W=(.36,1.885,.06)),dict(STAA,E=(.335,1.64,.0),W=(.42,1.90,.05),tk=1),dict(STAA,E=(.285,1.635,.02),W=(.30,1.905,.07),E2=(.245,1.15,.0),W2=(.19,.96,.13))]
+TYPER=[dict(b=1.,haar='kort'),dict(b=.90,haar='langt',s=.955),dict(b=1.02,haar='kort',hue=1,tk=1,vante=1),dict(b=1.06,haar='kort',kasket=1,haette=1)]
+# ---------- hænder ----------
+def haandramme(P,s,b,t=None):
+    """håndled og tre retninger: ud ad hånden, mod tommelen, og den vej fingrene bøjer"""
+    k='2' if s<0 and 'E2' in P else ''; m=lambda n: np.array(P[n+k])*np.array([s*b,1,1]); E,W=m('E'),m('W'); slags=P.get('ha'+k,P.get('ha','naeve'))
+    if slags=='klap': a,c=enh((-.05*s,.78,.62)),A(-s,0,0)
+    elif slags=='laar': a,c=enh((-.22*s,-.22,.95)),A(0,-1,0)
+    else: a=enh(W-E); c=A(0,0,1)
+    a=np.array(a,float); c=np.array(c,float); c=enh(c-a*(a@c)); tm=np.cross(a,c)*1.; tm=tm if (tm@np.array([-s,0,0] if slags!='klap' else [0,0,-1]))>0 else -tm
+    return W,a,tm,c,slags
+def haand(p,P,s,b):
+    W,a,t,c,slags=haandramme(P,s,b); q=p-A(*W); u=np.stack([q@A(*t),q@A(*a),q@A(*c)],-1)          # x mod tommelen, y ud ad hånden, z den vej fingrene bøjer
+    d=smin(kap(u,(0,-.03,0),(0,.020,0),.0265,.0275),boks(u,(0,.062,0),(.036,.034,.012),.012),.018); d=smin(d,ell(u,(.024,.040,.010),(.017,.030,.017)),.012)
+    if slags=='naeve':
+        for j,x in enumerate((.029,.0098,-.0098,-.028)):
+            k=(.096,.100,.097,.090)[j]; f=np.minimum(kap(u,(x,k-.004,.003),(x*.97,k-.010,.040),.0112,.0108),np.minimum(kap(u,(x*.97,k-.010,.040),(x*.94,k-.040,.043),.0106,.0102),kap(u,(x*.94,k-.040,.043),(x*.94,k-.036,.022),.0100,.0092))); d=smin(d,f,.0035)
+        d=smin(d,smin(kap(u,(.034,.040,.014),(.036,.064,.040),.0125,.0118),kap(u,(.036,.064,.040),(.010,.074,.058),.0116,.0100),.006),.004)
+    else:
+        kr=.10 if slags=='klap' else .28
+        for j,(x,l) in enumerate(((.029,.070),(.0098,.079),(-.0098,.073),(-.028,.057))):
+            y0=.094-.006*abs(j-1.2); g=lambda r: (x*(1+.30*r*(1 if slags=='laar' else .5)),y0+l*r*(1-.12*kr*r),l*kr*r*r+.002); f=np.minimum(kap(u,g(0),g(.52),.0102,.0092),kap(u,g(.52),g(1),.0092,.0078)); d=smin(d,f,.0045)
+        d=smin(d,smin(kap(u,(.033,.030,.010),(.052,.062,.016),.0125,.0110),kap(u,(.052,.062,.016),(.054,.094,.018),.0108,.0090),.006),.006)
+    return d
+def vante(p,P,s,b):
+    W,a,t,c,slags=haandramme(P,s,b); q=p-A(*W); u=np.stack([q@A(*t),q@A(*a),q@A(*c)],-1); aa=slags!='naeve'
+    d=smin(kap(u,(0,-.02,0),(0,.025,0),.036,.034),ell(u,(0,.074,.012 if not aa else .004),(.047,.058 if not aa else .080,.036 if not aa else .024)),.02); d=smin(d,smin(kap(u,(.034,.038,.008),(.052,.066,.020),.0165,.0165),kap(u,(.052,.066,.020),(.046,.090,.030),.0165,.0145),.008),.008)
+    return np.minimum(d,smax(np.abs(u[...,1]+.004)-.022,kap(u,(0,-.06,0),(0,.05,0),.0425)-0,.008))
+def fan(p,P,T,net=0):
     """afstande for hud, hår, overdel, bukser, tørklæde/hue, sko"""
     b=T['b']; m=lambda n,s,k='': tuple(np.array(P.get(n+k,P[n]))*np.array([s*(b if n in'SEW' else 1),1,1])); H,C,N,D=(np.array(P[k]) for k in'HCND'); U=enh(C-H); z=9.
     hud=smin(ell(p,D,(.076,.104,.090)),kap(p,N-U*.04,D-A(0,.03,.012),.052),.03); hud=smin(hud,ell(p,D+A(0,-.012,.088),(.013,.020,.016)),.012); arm=9.; ben=ell(p,H,(.165,.115,.125)); sko=9.
     for s in(-1,1):
-        k='2' if s<0 and 'E2' in P else ''; S,E,W,J,K,L=m('S',s),m('E',s,k),m('W',s,k),m('J',s),m('K',s),m('L',s); arm=np.minimum(arm,smin(kap(p,S,E,.066,.054),kap(p,E,W,.053,.041),.02)); d=enh(np.array(W)-np.array(E)); hud=np.minimum(hud,smin(ell(p,np.array(W)+d*.045,(.040,.052,.036)),kap(p,W,np.array(W)+d*.03,.028),.02))
+        k='2' if s<0 and 'E2' in P else ''; S,E,W,J,K,L=m('S',s),m('E',s,k),m('W',s,k),m('J',s),m('K',s),m('L',s); arm=np.minimum(arm,smin(kap(p,S,E,.066,.054),kap(p,E,W,.053,.041),.02)); d=enh(np.array(W)-np.array(E)); hud=hud if net else np.minimum(hud,smin(ell(p,np.array(W)+d*.045,(.040,.052,.036)),kap(p,W,np.array(W)+d*.03,.028),.02)); arm=smax(arm,-(-(p-A(*W))@A(*d)+.012),.006) if net else arm
         ben=smin(ben,smin(kap(p,J,K,.086,.066),kap(p,K,L,.062,.052),.02),.03); sko=np.minimum(sko,smax(ell(p,np.array(L)+A(0,-.045,.055),(.048,.055,.135)),-(p[...,1]+.0),.01))
     t0,t1=H+U*.03,C+U*.02; q=p-A(*t0); h=np.clip((q@A(*(t1-t0)))/float((t1-t0)@(t1-t0)),0,1); cc=A(*t0)+h[...,None]*A(*(t1-t0)); r=p-cc; bx=(.150+.032*h)*b; bz=.112+.016*np.sin(np.pi*h); tors=(lg(r/np.stack([bx,np.full_like(bx,.11),np.broadcast_to(bz,bx.shape)],-1))-1)*.105
     skul=kap(p,m('S',-1),m('S',1),.070); top=smin(smin(tors,skul,.05),arm,.035); top=np.minimum(top,smax(kap(p,N-U*.05,N+U*.015,.078),-kap(p,N-U*.05,N+U*.05,.058),.01))
@@ -25,11 +51,13 @@ def fan(p,P,T):
     e=p-A(*D); ha=smax(ell(p,D+A(0,.018,-.012),(.087,.105,.100)),-(np.maximum((e[...,1]+.055)*-1,0)*0+e[...,2]*-1+.052-ss(.02,.08,e[...,1])*.05)*-1-0,.012) if 0 else smax(ell(p,D+A(0,.020,-.012),(.086,.103,.099)),np.minimum(e[...,2]-.030,.075-e[...,1])*1.,.012); ha=smax(ha,-e[...,1]-.062,.01)
     if T['haar']=='langt': ha=smin(ha,smax(ell(p,D+A(0,-.075,-.050),(.098,.165,.062)),e[...,2]-.022,.01),.03)
     kl=9.
+    if net and (T.get('hue') or T.get('kasket')): ha=smax(ha,e[...,1]-.040,.004)
     if T.get('hue'): kl=smax(ell(p,D+A(0,.034,-.006),(.092,.098,.103)),-(e[...,1]-.028),.006); kl=np.minimum(kl,ell(p,D+A(0,.150,-.008),(.038,.036,.038))); kl=smin(kl,smax(ell(p,D+A(0,.034,-.006),(.099,.098,.110)),np.abs(e[...,1]-.045)-.020,.006),.006)
-    if T.get('kasket'): kl=smax(ell(p,D+A(0,.034,-.008),(.090,.090,.102)),-(e[...,1]-.030),.006); kl=smin(kl,smax(ell(p,D+A(0,.036,.105),(.072,.012,.075)),-(e[...,2]-.05),.01),.012)
+    if T.get('kasket'): kl=smax(ell(p,D+A(0,.034,-.008),(.0935,.092,.106)) if net else ell(p,D+A(0,.034,-.008),(.090,.090,.102)),-(e[...,1]-.030),.006); kl=smin(kl,smax(ell(p,D+A(0,.036,.105),(.072,.012,.075)),-(e[...,2]-.05),.01),.012)
     if T.get('tk'):
         n=N+A(0,.005,.008); v=p-A(*n); r=np.sqrt((v[...,0])**2+(v[...,2]*1.05)**2); kl=np.minimum(kl,np.sqrt((r-.078)**2+(v[...,1]*.62)**2)-.030); kl=np.minimum(kl,boks(p,n+A(.045,-.17,.125),(.040,.15,.014),.012)); kl=np.minimum(kl,boks(p,n+A(-.035,-.12,.118),(.040,.11,.014),.012))
-    if P.get('tk'): w=np.array(P['W']); v=p-A(0,w[1]+.03,w[2]); v=v-np.stack([0*v[...,0],-.10*(1-(v[...,0]/(w[0]*b))**2),0*v[...,0]],-1); kl=np.minimum(kl,boks(v,(0,0,0),(w[0]*b+.10,.085,.010),.010))
+    if net and T.get('vante'): kl=np.minimum(kl,np.minimum(vante(p,P,-1,b),vante(p,P,1,b)))
+    if P.get('tk'): w=np.array(P['W']); v=p-A(0,w[1]+.03,w[2]); v=v-np.stack([0*v[...,0],-.06*(1-(v[...,0]/(w[0]*b))**2),0*v[...,0]],-1); kl=np.minimum(kl,boks(v,(0,0,0),(w[0]*b+.10,.085,.010),.010))
     return np.stack(np.broadcast_arrays(hud,ha,top,ben,kl,sko),0)
 def strib(p,P,T):
     """tørklædets striber 0/1"""
@@ -69,10 +97,18 @@ if 'net' in HV:
     for ti,T in enumerate(TYPER):
         for pi,P in enumerate(POSER):
             if pi==5: continue
-            k=T.get('s',1.); f=lambda q:fan(q,P,T).min(0)
-            def mat(p):
-                m=fan(p,P,T).argmin(0); return np.where(m==4,np.where(strib(p,P,T),5,4),np.where(m==5,6,m))
-            p,n,t,m=net(f,(-.66,-.02,-.36),(.66,2.10,.56),.013,mat); U.append(dict(navn=f'f{ti}{pi}',P=np.round(p*k,4).tolist(),N=np.round(n,3).tolist(),T=t.tolist(),K=m.astype(int).tolist())); print(U[-1]['navn'],len(t),flush=True)
+            # hvert materiale får sin egen flade, så kanten mellem hår, hue og hud bliver skarp; det, der ligger inde i noget andet, klippes væk
+            k=T.get('s',1.); b=T['b']; HH=[]; lo,hi,h=(-.66,-.02,-.36),(.66,2.10,.56),.0115; ax=[np.arange(u,v+h,h,dtype=F) for u,v in zip(lo,hi)]
+            G=np.concatenate([fan(np.stack(np.meshgrid(ax[0][i:i+16],ax[1],ax[2],indexing='ij'),-1),P,T,1) for i in range(0,len(ax[0]),16)],1)
+            for m in range(6):
+                if G[m].min()>0: continue
+                p,t,_,_=marching_cubes(G[m],0,spacing=(h,)*3); p=(p+np.array(lo)).astype(F); g=lambda q:fan(q,P,T,1)[m]; e=.006; n=np.stack([g(p+A(*np.eye(3)[i]*e))-g(p-A(*np.eye(3)[i]*e)) for i in range(3)],-1); n/=np.maximum(lg(n),1e-9)[...,None]; p=p-n*np.clip(g(p),-.006,.006)[...,None]
+                q=np.cross(p[t[:,1]]-p[t[:,0]],p[t[:,2]]-p[t[:,0]]); t=t[:,::-1] if (np.einsum('ij,ij->i',q,n[t[:,0]])>0).mean()<.5 else t; D=fan(p,P,T,1); D[m]=9; t=t[~(D.min(0)<-.010)[t].all(1)]
+                br=np.unique(t); om=np.full(len(p),-1); om[br]=np.arange(len(br)); HH.append(dict(P=np.round(p[br]*k,4).tolist(),N=np.round(n[br],3).tolist(),T=om[t].tolist(),K=[6 if m==5 else m]*len(br),del_=m))
+            if not T.get('vante'):
+                for s in(-1,1):
+                    W,a,*_=haandramme(P,s,b); c=W+a*.07; hp,hn,ht,_=net(lambda q:haand(q,P,s,b),tuple(c-.135),tuple(c+.135),.0052,lambda p:np.zeros(len(p))); HH.append(dict(P=np.round(hp*k,4).tolist(),N=np.round(hn,3).tolist(),T=ht.tolist(),K=[0]*len(hp),del_=9))
+            U.append(dict(navn=f'f{ti}{pi}',H=HH)); print(U[-1]['navn'],[len(h['T']) for h in HH],flush=True)
     # sædet tæt på: buet sæde og ryg af ét stykke plast på en stålbøjle
     def stol(p):
         x,y,z=p[...,0],p[...,1],p[...,2]; q=np.stack([x,y-.42-.45*x*x+.10*np.clip(z,-.2,.2)-.05*ss(.12,.22,z)*0,z-.01],-1); d=boks(q,(0,0,0),(.222,.013,.205),.013); a=np.radians(13); r=np.stack([x,(y-.41)*np.cos(a)-(z+.185)*np.sin(a)*-1*-1,(z+.185)*np.cos(a)+(y-.41)*np.sin(a)-.55*x*x],-1); ry=boks(r,(0,.205,0),(.222,.215,.012),.012); d=smin(d,ry,.05)

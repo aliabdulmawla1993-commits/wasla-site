@@ -33,7 +33,7 @@ ud=f'''<!DOCTYPE html>
 {ld}
 <script>window.WASLA_DEMO=1</script>
 <script type="importmap">{{"imports":{{"three":"/lib/three160.js?v=745530"}}}}</script>
-<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/stadion-3d.js?v=1"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=1"><link rel="modulepreload" href="/cases/stadion-data.js?v=1">
+<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/stadion-3d.js?v=2"><link rel="modulepreload" href="/cases/stadion-kamp.js?v=2"><link rel="modulepreload" href="/cases/stadion-data.js?v=2">
 </head>
 <body>
 {L('krop.html')}
