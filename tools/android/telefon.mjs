@@ -38,17 +38,18 @@ const FILM='#stories .sfilm[data-i="2"]';
 const taler=async(port,fra,ms=90000)=>{const t=Date.now();while(Date.now()-t<ms){if(log(port).slice(fra).some(e=>e.h==='tid'&&!e.pause&&e.k>=0&&e.tid>1))return true;await vent(700)}return false};
 /* hvor mange sekunder blev der fortalt? Kun tid, der går fremad i den samme fil */
 const fortalt=L=>{let s=0,f=null;for(const e of L){if(e.h!=='tid'||e.pause)continue;if(f&&e.k===f.k&&e.tid>f.tid&&e.ur-f.ur<9000)s+=e.tid-f.tid;f=e}return Math.round(s)};
-const vaek=async()=>{sh('input keyevent 224');await vent(2500)},laasOp=async()=>{sh('wm dismiss-keyguard; input keyevent 82');await vent(2500)},tilbage=async(ms=1500)=>{sh('input keyevent 4');await vent(ms)};
-const del=async(navn,f)=>{console.log('\n── '+navn);try{await f()}catch(e){P(false,navn+': prøven stoppede',String(e.message||e).slice(0,300));foto('stop-'+navn.replace(/[^a-z0-9]+/gi,'-').slice(0,30))}try{if(vaagen()!=='Awake'){await vaek();await laasOp()}}catch{}};
+const vaek=async()=>{sh('input keyevent 224');await vent(2500)},laasOp=async()=>{sh('wm dismiss-keyguard');await vent(2500)},tilbage=async(ms=1500)=>{sh('input keyevent 4');await vent(ms)};
+const del=async(navn,f)=>{console.log('\n── '+navn);try{await f()}catch(e){P(false,navn+': prøven stoppede',String(e.message||e).slice(0,300));foto('stop-'+navn.replace(/[^a-z0-9]+/gi,'-').slice(0,30))}sh('settings put system screen_off_timeout 1800000');try{if(vaagen()!=='Awake'){await vaek();await laasOp()}}catch{}};
 
 await vent(20000);sh('input keyevent 82; svc power stayon false; settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000; settings put global window_animation_scale 0.5');
 sh("echo 'chrome --disable-fre --no-first-run --no-default-browser-check --disable-notifications' > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true");
 for(const x of [8102,8106,8107])adb('reverse','tcp:'+x,'tcp:'+x);
+sh('cmd locale set-app-locales com.android.chrome --locales da-DK');
 [W,H]=sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 console.log('TELEFON Android',sh('getprop ro.build.version.release'),'|',sh('dumpsys package com.android.chrome | grep -m1 versionName'),'|',W+'x'+H);
 
 await del('Skærmen under en film',async()=>{
- sh('settings put system screen_off_timeout 15000');const p=await historier(8102),m=log(8102).length;foto('01-historier');const y=(await S(p)).y;await tryk(p,FILM);P(await taler(8102,m),'filmen er i gang, og stemmen kan høres');foto('02-film');
+ const p=await historier(8102),m=log(8102).length;foto('01-historier');const y=(await S(p)).y;await tryk(p,FILM);P(await taler(8102,m),'filmen er i gang, og stemmen kan høres');foto('02-film');sh('settings put system screen_off_timeout 15000');
  const V=[];for(let i=0;i<14;i++){await vent(5000);V.push(vaagen())}P(V.every(x=>x==='Awake'),'skærmen holdes tændt i 70 sekunder, selv om telefonen er sat til at slukke efter 15',[...new Set(V)].join(','));
  await tilbage();let s=await S(p);P(ro(s)&&s.hash==='#historier','telefonens tilbage-knap lukker filmen, og alt er stille',J(s));P(/chrome/.test(forrest()),'man er stadig på siden',forrest());foto('03-efter-tilbage');
  let t=0;for(;t<75&&vaagen()==='Awake';t+=3)await vent(3000);P(vaagen()!=='Awake','når filmen er lukket, slukker telefonen selv igen',`efter ca. ${t} s`);sh('settings put system screen_off_timeout 1800000');p.luk()});
@@ -61,7 +62,7 @@ await del('Slukket lige efter trykket, langsomt net, uden det stille spor',()=>s
 
 await del('Låseskærmen, og hele historien med slukket skærm',async()=>{const p=await historier(8102),m=log(8102).length;await tryk(p,FILM);P(await taler(8102,m),'stemmen kan høres');await vent(3000);const t0=Date.now();sh('input keyevent 223');await vent(9000);P(vaagen()!=='Awake','skærmen er slukket',vaagen());
  const d=sh("dumpsys media_session | grep -A28 -i 'com.android.chrome' | head -70");P(/state=(PLAYING\(3\)|PLAYING|3)\b/.test(d)&&/Nuh/.test(d),'låseskærmen kender historien',((d.match(/description=.*/)||[''])[0]).slice(0,120));
- await vaek();foto('06-laaseskaerm');sh('input keyevent 223');await vent(1500);
+ await vaek();sh('cmd statusbar expand-notifications');await vent(2500);foto('06-laaseskaerm');sh('cmd statusbar collapse');await vent(800);sh('input keyevent 223');await vent(1500);
  sh('cmd media_session dispatch pause');await vent(2500);P(!(await S(p)).lyd,'pause fra låseskærmen');sh('cmd media_session dispatch play');await vent(4000);P((await S(p)).lyd,'afspil igen fra låseskærmen');
  const k=await p.ev('NF.k');sh('cmd media_session dispatch next');await vent(5000);const k2=await p.ev('NF.k');P(k2>k,'næste billede fra låseskærmen',`${k} → ${k2}`);
  let sidst=Date.now(),n=log(8102).length;while(Date.now()-t0<330000&&Date.now()-sidst<26000){await vent(3000);const L=log(8102);if(L.slice(n).some(e=>e.h==='tid'&&!e.pause&&e.skjult))sidst=Date.now();n=L.length}
@@ -76,7 +77,9 @@ await del('Telefonens tilbage-knap',async()=>{const p=await historier(8102);let 
  await tryk(p,'#mereBtn');await vent(900);foto('10-mere');await tryk(p,'#mereSheet a[href="#leg"]');await vent(2500);s=await S(p);P(s.hash==='#leg','menuen Mere fører til Leg og lær',J(s));
  await tryk(p,'#legS .spk');await vent(1800);P((await S(p)).mod,'spillet er åbent');foto('11-spil');await tilbage();s=await S(p);P(ro(s)&&s.hash==='#leg','spillet: tilbage lukker det',J(s));P(/chrome/.test(forrest()),'man er stadig på siden',forrest());p.luk()});
 
-await del('Delt link, åbnet fra en anden app',async()=>{const p=await aabn(8102,'historie/nuh/');const aaben=await p.til(`document.querySelector('#mod')?.classList.contains('on')`,60000);await vent(1500);foto('12-delt-link');P(aaben&&/Nuh/.test(await p.ev(`document.querySelector('#mbody h3').textContent`)),'linket åbner historien om Nuh');sig('uden at røre siden, trin:',J(await S(p)));
+await del('Dansk telefon',async()=>{const p=await aabn(8102,'');await p.til('window.NOUR_LANG',60000);await vent(4000);foto('00-forside');P(await p.ev('NOUR_LANG')==='da','en dansk telefon får siden på dansk af sig selv',await p.ev('navigator.languages.join()'));p.luk()});
+
+await del('Delt link, åbnet fra en anden app',async()=>{const p=await aabn(8102,'historie/nuh/');const aaben=await p.til(`document.querySelector('#mod')?.classList.contains('on')`,60000);await vent(1500);foto('12-delt-link');await vent(5000);foto('12b-delt-link');P(aaben&&/Nuh/.test(await p.ev(`document.querySelector('#mbody h3').textContent`)),'linket åbner historien om Nuh');sig('uden at røre siden, trin:',J(await S(p)));
  await tilbage(2500);foto('13-delt-tilbage');let v='';try{v=J(await S(p))}catch{v='siden er lukket'}sig('tilbage uden at have rørt siden:',v,'| fremme:',forrest());P(!/"mod":true/.test(v)||!/chrome/.test(forrest()),'tilbage gør noget: historien lukkes, eller man kommer tilbage, hvor linket stod',v);p.luk();
  const q=await aabn(8102,'historie/nuh/');await q.til(`document.querySelector('#mod')?.classList.contains('on')`,60000);await vent(1200);await tryk(q,'#rd');await vent(6000);P((await S(q)).lyd,'læs højt fra et delt link');await tilbage(2500);let s=await S(q);P(ro(s)&&s.hash==='#historier'&&/chrome/.test(forrest()),'tilbage lukker historien og viser alle historier',J(s)+' '+forrest());q.luk()});
 
