@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#f3f1ec}#a{width:100vw;height:100vh}canvas{width:100%;height:100%;display:block}</style><div id=a></div>
+<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530","three/addons/utils/BufferGeometryUtils.js":"/lib/three160.js?v=745530"}}</script>
+<script type=module>import{BOLIGER}from'/boliger/data.js';import{start}from'/boliger/bolig-3d.js';const q=new URLSearchParams(location.search);const B=BOLIGER.find(b=>b.id===q.get('b'));window.A=start(document.getElementById('a'),B,{gem:1,dpr:1,uskilte:q.has('u'),udentag:!q.has('tag'),tagbliver:q.has('tag')});window.B=B;window.klar=1</script>
