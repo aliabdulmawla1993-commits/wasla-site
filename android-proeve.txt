@@ -1,0 +1,78 @@
+
+added 62 packages, removed 2 packages, and audited 160 packages in 7s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+5 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   node@24.24.0 (preinstall: node installArchSpecificPackage)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+OK   engelsk telefon giver engelsk app 
+OK   alt ligger i appen 
+    telefon: Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36 MitNourApp/1 | skærm 412x842
+    android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+    android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+    android.permission.ACCESS_COARSE_LOCATION
+    android.permission.FOREGROUND_SERVICE
+    android.permission.FOREGROUND_SERVICE: granted=true
+    android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+    android.permission.INTERNET
+    android.permission.INTERNET: granted=true
+    android.permission.POST_NOTIFICATIONS
+    android.permission.RECEIVE_BOOT_COMPLETED
+    android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+    android.permission.WAKE_LOCK
+    android.permission.WAKE_LOCK: granted=true
+    requested permissions:
+OK   appen beder kun om det nødvendige 
+OK   valgt sprog bliver husket, når appen lukkes 
+OK   stemmen fortæller {"tid":3.4,"pause":false,"spor":false,"del":0,"skjult":false,"src":"lhost/cases/nour-lyd/laer-nuh-h.mp3?v=17","fejl":null,"ventet":6.1}
+OK   skærmen holdes tændt under filmen 
+OK   fortællingen er meldt til telefonen  efter 0.2 s
+OK   låseskærmen ved, at der bliver fortalt 
+    metadata: size=4, description=Nuh (AS) og den store båd, Mit Nour, null
+OK   telefonen er låst 
+OK   hele historien er samlet til ét spor 
+OK   stemmen fortsætter med låst telefon i 55 sekunder {"tid":59.1,"pause":false,"spor":true,"del":5,"skjult":true,"src":"ost/3162863f-ce98-46a7-ba5c-94a036894329","fejl":null}
+OK   pause fra låseskærmen 
+OK   afspil igen fra låseskærmen 
+OK   næste del fra låseskærmen 6 → 7
+Failed to write while dumping service activity: Broken pipe
+OK   tilbageknappen lukker filmen, men ikke appen 
+OK   telefonen slippes, når historien er lukket 
+OK   oplæsning uden net: da {"tid":2.688,"src":"nour-lyd/historie-nuh-0.mp3?v=17"}
+OK   oplæsning uden net: en {"tid":3.238,"src":"localhost/288211cd-23ff-4c14-a9bd-335e36be9f09"}
+OK   oplæsning uden net: ar {"tid":3.18398,"src":"localhost/4676c24a-0ca7-413b-af28-1e641244ff9d"}
+OK   Koranens tekst, billeder og spil uden net 
+OK   suraen med oversættelse og noter uden net, uden recitation {"vers":4,"afspil":0,"udtale":0,"tekst":"Say, \"He is Allāh, [who is] One,[2011]","note":"[2011] Alone, without another, indivisib"}
+OK   telefonens stemme siger kun bogstaver og ord, aldrig duaer {"stemmer":[],"bogstav":"tavs","dua":"tavs","sagt":"start,end","skjult":true,"knapper":0}
+OK   telefonen taler og melder tilbage start,end
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+OK   knappen åbner telefonens stemmer topResumedActivity=ActivityRecord{d68a39e u0 com.google.android.tts/com.google.android.apps.speech.tts.googletts.local.voicepack.ui.VoiceDataInstallActivity} t11}
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+OK   bønnetider efter placeringen {"ci":"gps","gps":{"la":56.16,"lo":10.22,"t":1798757069628},"note":"Din placering · torsdag 31. december. Beregnet efter Muslim World League (Fajr 18°, Isha 17°).","tekst":"Tiderne passer nu til dér, hvor du er. Din placering bliver på din enhed og sendes ikke til os."}
+OK   påmindelser er lagt på telefonen 60
+OK   telefonen har dem i sin liste 190
+    beskeden var der 231 sekunder efter bønnetiden
+OK   beskeden kommer ved bønnetid android.title=String (Det er tid til Fajr) | android.text=String (05.29)
+Failed to write while dumping service activity: Broken pipe
+OK   linket åbner i browseren efter forældrelåsen 
+Failed to write while dumping service activity: Broken pipe
+OK   privatlivspolitikken åbner i appen 
+OK   tilbage til appen https://localhost/#privatliv
+OK   ingen kodefejl på nogen sider 
+OK   film: der fortælles med slukket skærm 
+/sdcard/del1.mp4: 1 file pulled, 0 skipped. 27.3 MB/s (821421 bytes in 0.029s)
+/sdcard/del2.mp4: 1 file pulled, 0 skipped. 19.5 MB/s (1566994 bytes in 0.077s)
+    film: [[0,"del1"],[2.9,"historien startes"],[7.7,"stemmen høres"],[14.7,"skærmen slukkes"],[27.5,"del2"],[35.8,"pause"],[45.1,"afspil"],[50.2,"låst op"],[55.7,"historien lukkes"]]
+OK   ingen nedbrud i appen 
+ALT OK
