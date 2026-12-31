@@ -3,10 +3,10 @@
 name: Mit Nour-app
 on:
   push:
-    branches: [claude/nour-butik]
+    branches: [claude/nour-butik-gamle]
     paths-ignore: ["butik/**", "README.md"]
   workflow_dispatch:
-concurrency: { group: nour-app, cancel-in-progress: true }
+concurrency: { group: nour-app-gamle, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   side:
@@ -20,6 +20,7 @@ jobs:
   android:
     needs: side
     runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { api: [30, 33] } }
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +37,7 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
           cd android && chmod +x gradlew
           for i in 1 2 3 4; do # Maven siger af og til "for mange på én gang": vent og prøv igen
-            ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease lintVitalRelease 2>&1 | tee ../ud/android-byg.txt | tail -60; r=${PIPESTATUS[0]}
+            ./gradlew --no-daemon assembleDebug 2>&1 | tee ../ud/android-byg.txt | tail -60; r=${PIPESTATUS[0]}
             if [ $r = 0 ] || ! grep -qE "status code (429|50.)|timed out|Connection reset" ../ud/android-byg.txt; then break; fi; sleep $((i*60))
           done
           cp app/build/outputs/apk/debug/app-debug.apk ../ud/MitNour-test.apk || true
@@ -49,7 +50,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
           export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
-          I="system-images;android-36;google_apis;x86_64"
+          I="system-images;android-${{ matrix.api }};google_apis;x86_64"
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
           yes | sdkmanager "$I" emulator platform-tools >/dev/null
           echo no | avdmanager create avd -n t -k "$I" -d pixel_6
@@ -59,69 +60,11 @@ jobs:
           (cd proev && npm i --no-save puppeteer-core@24 && timeout 2100 node android.mjs ../ud) 2>&1 | tee ud/android-proeve.txt; exit ${PIPESTATUS[0]}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: android, path: ud, retention-days: 7 }
+        with: { name: "android-${{ matrix.api }}", path: ud, retention-days: 3 }
       # Android-udgaven uden underskrift ligger på sin egen gren, så snart den er prøvet. iPhone tager længere tid
       - if: always()
         run: |
-          cp ud/android-proeve.txt ud/logcat.txt ud/google-* ud/a-*.png usig/ || true; cd usig; [ -f MitNour-usigneret.apk ] || exit 0
-          sha256sum MitNour-usigneret.a* > MitNour-usigneret.sha256; for f in MitNour-usigneret.a*; do split -b 90m -d $f $f.del; rm $f; done
-          git init -q -b nour-app-android; git config user.name app; git config user.email app@users.noreply.github.com
+          cp ud/android-proeve.txt ud/logcat.txt ud/google-* ud/a-*.png usig/ || true; cd usig; ls -la
+          git init -q -b nour-app-android-${{ matrix.api }}; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Android-udgaven af Mit Nour uden underskrift (${GITHUB_SHA::7})"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
-  iphone:
-    needs: side
-    runs-on: macos-26
-    timeout-minutes: 110
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: "${{ needs.side.outputs.gren }}", path: side }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm ci && PROEVE=1 node byg.mjs side
-      - name: Byg til simulator
-        run: |
-          mkdir -p ud; xcodebuild -version | tee ud/iphone-byg.txt
-          set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a ud/iphone-byg.txt | grep -E "error:|warning: .*App/App|BUILD" | tail -40
-      - name: Prøv på iPhone og iPad
-        timeout-minutes: 85
-        run: bash proev/iphone/iphone.sh dd/Build/Products/Debug-iphonesimulator/App.app "$PWD/ud" 2>&1 | tee ud/iphone-proeve.txt
-      - name: Bedømmelse
-        if: always()
-        run: "! grep -q 'PRØVE FEJL' ud/iphone-proeve.txt && grep -q 'PRØVE OK' ud/iphone-proeve.txt"
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: iphone, path: ud, retention-days: 7 }
-  iphone-udgave: # den udgave, der skal udgives, uden underskrift
-    needs: side
-    runs-on: macos-26
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: "${{ needs.side.outputs.gren }}", path: side }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm ci && node byg.mjs side && ! test -e www/app/spion.js
-      - name: Byg
-        run: |
-          mkdir -p ud; set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ddr CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ud/iphone-udgave.txt | grep -E "error:|BUILD" | tail -20
-          A=ddr/Build/Products/Release-iphoneos/App.app; test -f $A/PrivacyInfo.xcprivacy; du -sh $A | tee -a ud/iphone-udgave.txt; ls $A | head -60 | tee -a ud/iphone-udgave.txt
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: iphone-udgave, path: ud, retention-days: 7 }
-  resultat:
-    needs: [android, iphone, iphone-udgave]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: ud }
-      # Kun én commit uden historik, så testfilerne aldrig fylder i projektet. Appen er for stor til én fil på GitHub og bliver delt.
-      - run: |
-          cd ud; [ -f android/MitNour-test.apk ] && (cd android && split -b 90m -d MitNour-test.apk MitNour-test.apk.del && sha256sum MitNour-test.apk > MitNour-test.sha256 && rm MitNour-test.apk)
-          git init -q -b nour-app-proeve; git config user.name app; git config user.email app@users.noreply.github.com
-          git add -A; git commit -qm "Seneste prøve af Mit Nour-appen (${GITHUB_SHA::7})"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-proeve
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android-${{ matrix.api }}

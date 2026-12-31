@@ -9,7 +9,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 const check = (ok, what, more = "") => { console.log(`${ok ? "OK  " : "FEJL"} ${what} ${more}`); if (!ok) bad++; };
 const shot = (n) => { try { fs.writeFileSync(`${ud}/a-${n}.png`, adb("exec-out", "screencap", "-p")); } catch { /* telefonen har travlt */ } };
-const front = () => new RegExp(ID).test(sh("dumpsys activity activities | grep -m1 topResumedActivity || true"));
+const front = () => new RegExp(ID).test(sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' || true"));
 /** Forbinder til siden inde i appen. Kun muligt i testudgaven. */
 async function page() {
   for (let i = 0; i < 40; i++) {
@@ -105,7 +105,7 @@ await p.evaluate(() => { location.hash = "bon"; }); await wait(1200); await tryk
 const g = await p.evaluate(() => ({ ci, gps, note: document.querySelector("#ptNote").textContent, tekst: document.querySelector("#gpsM").textContent })); check(g.ci === "gps" && g.gps, "bønnetider efter placeringen", JSON.stringify(g));
 
 // ── Påmindelser ──
-sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(800);
+if (+sh("getprop ro.build.version.sdk") >= 33) sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(800); // ældre telefoner spørger ikke
 await p.evaluate(() => { for (const i of document.querySelectorAll(".budb input")) i.click(); }); await wait(4000); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(800); shot("12-paamindelser");
 const vent = await p.evaluate(async () => (await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length); check(vent === 60, "påmindelser er lagt på telefonen", String(vent));
 const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefonen har dem i sin liste", al);
