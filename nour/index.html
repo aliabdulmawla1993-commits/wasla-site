@@ -176,12 +176,20 @@ select{font:inherit;font-weight:700;background:var(--card);color:var(--tx);borde
 [dir=rtl] .x{float:left}
 .dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 3s;z-index:59}
 .qsearch{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:13px 16px;font:inherit}
-.surs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.surs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
 .sur{display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--tx)}
 .sur:hover{border-color:var(--gold)}.sur .sn{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(255,207,107,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Fredoka,FredokaF,sans-serif;font-weight:700}
 .sur .sm{flex:1;display:flex;flex-direction:column}.sur small{color:var(--mut);font-size:12.5px}.sur .ar{font-size:22px;line-height:1.2}
 .qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.qctl label{font-size:14px;color:var(--mut);font-weight:700}.qctl select{padding:7px 10px;margin-inline-start:4px}
 .qtg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:12px}.qtg input{accent-color:var(--gold)}
+/* suraens valg er foldet sammen, så det første vers kan ses med det samme */
+.sarn{font-size:30px;display:inline-block}
+.qin{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.qin summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-weight:700;font-size:14px;color:var(--mut)}
+.qin summary::after{content:'+';margin-inline-start:auto;font:700 20px Fredoka,FredokaF,sans-serif;color:var(--gold);transition:transform .2s}
+.qin[open] summary::after{transform:rotate(45deg)}
+.qin summary::-webkit-details-marker{display:none}
+.qin .qctl{margin:4px 0 14px}
 .bism{text-align:center;font-size:28px;margin:6px 0 14px;color:var(--gold)}
 .ayah{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
 .ayah.cur{background:rgba(255,207,107,.1);border-color:var(--gold)}
@@ -561,7 +569,7 @@ document.write('<link rel="stylesheet" href="/nour/liv.css?v=10"'+(document.docu
 <div class="rr"><div><b>Har du ris, ros eller en idé?</b><p>Det tager et halvt minut, og du skal ikke oprette en konto.</p></div><a class="btn b1" href="#mening">Skriv til os</a></div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div><b style="font-family:Fredoka,FredokaF,sans-serif;font-size:20px;color:var(--tx)">🌙 Nour</b><p style="margin:6px 0 0">Gode historier. Ærlig læring. For børn og familier i Danmark.</p></div><div>Bygget af <a href="https://wasla.dk">Wasla</a></div></div>
 <details class="disc" id="privatliv"><summary>Privatliv og kontakt</summary>Nour har ingen konto, ingen reklamer og ingen sporing. Sprog, fremgang og din placering til bønnetiderne gemmes kun på din egen enhed. Optager du lyd, bliver filen kun gemt på din enhed. Skriv til os via wasla.dk eller ring 60 48 44 70.</details>
-<details class="disc" id="vigtigt"><summary>Om indholdet og kilderne</summary>Alt har en kilde, og vi arbejder på at få det hele gennemgået af en imam eller islamlærer. Ser du en fejl, så skriv til os med knappen herover. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk, engelsk, arabisk, urdu, persisk og tyrkisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League) og kan afvige fra din lokale moskés kalender.</details>
+<details class="disc" id="vigtigt"><summary>Om indholdet og kilderne</summary>Alt har en kilde, og vi arbejder på at få det hele gennemgået af en imam eller islamlærer. Ser du en fejl, så tryk på "Skriv til os". Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk, engelsk, arabisk, urdu, persisk og tyrkisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League) og kan afvige fra din lokale moskés kalender.</details>
 </div></footer>
 
 <nav class="mnav"><a href="#top"><span>🏠</span>Hjem</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#bon"><span>🕌</span>Bøn</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#mere" id="mereBtn" aria-haspopup="true"><span>☰</span>Mere</a></nav>
@@ -1018,14 +1026,15 @@ function renderSurs(){if(!QIDX){$('#surs').innerHTML='<p class="note" style="min
  $$('.sur').forEach(b=>b.onclick=()=>openSurah(+b.dataset.n))}
 $('#qsearch').addEventListener('input',renderSurs);
 $$('#qkf button').forEach(b=>b.onclick=()=>{$$('#qkf button').forEach(x=>x.classList.toggle('on',x===b));qFilter=b.dataset.f;$('#qsearch').value='';renderSurs()});
-async function openSurah(n,startA){const S=QIDX[n-1];$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">Sura ${n} · ${S.v} vers</span><h3>${S.name} <span class="ar" style="font-size:30px">${S.ar||''}</span></h3>
- <div class="qctl"><button class="btn b1" id="qall">▶ Afspil hele suraen</button>
- <label>Gentag hvert vers <select id="qrep"><option value="1">1 gang</option><option value="3">3 gange</option><option value="5">5 gange</option><option value="10">10 gange</option></select></label>
+async function openSurah(n,startA){const S=QIDX[n-1];$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">Sura ${n} · ${S.v} vers</span><h3>${S.name} <span class="ar sarn">${S.ar||''}</span></h3>
+ <div class="qctl"><button class="btn b1" id="qall">▶ Afspil hele suraen</button></div>
+ <details class="qin"${QS.aab?' open':''}><summary>⚙️ <span>Oversættelse</span> · <span>Gentag hvert vers</span></summary>
+ <div class="qctl"><label>Gentag hvert vers <select id="qrep"><option value="1">1 gang</option><option value="3">3 gange</option><option value="5">5 gange</option><option value="10">10 gange</option></select></label>
  <label>Tempo <select id="qrate"><option value="1">Normal</option><option value="0.8">Langsom</option></select></label></div>
  <div class="qtg"><label><input type="checkbox" id="qtr" ${QS.tr?'checked':''}> Udtale</label><label><input type="checkbox" id="qda" ${QS.da?'checked':''}> Oversættelse</label><select id="qlang" aria-label="Oversættelse">${QL.map(x=>`<option value="${x[0]}"${x[0]===QS.ql?' selected':''}>${x[1]}</option>`).join('')}</select><label><input type="checkbox" id="qtf" ${QS.tf?'checked':''}> Forklaring (tafsir) ved alle vers</label><label><input type="checkbox" id="qhide" ${QS.hide?'checked':''}> Udenad-test (skjul arabisk)</label></div>
- <p class="note" id="qdn" style="margin:0 0 12px" hidden>Vi har ikke fundet en anerkendt tafsir på dansk endnu. Forklaringen er på det sprog, du vælger ovenfor.</p><div id="ayat"><p class="note">Henter suraen …</p></div><p class="note">Arabisk tekst: Tanzil (Quran Simple). Oversættelser: Saheeh International (engelsk), Fateh Muhammad Jalandhry (urdu), IslamHouse (persisk), Burhan Muhammad-Amin (kurdisk, sorani) og Diyanet İşleri (tyrkisk). Kort tafsir på arabisk: at-Tafsir al-Muyassar (King Fahd-komplekset). Tafsir: Al-Mukhtasar fra Tafsir Center for Quranic Studies, på urdu Tafsir as-Saadi. Recitation: Mishary Alafasy (everyayah.com). En oversættelse er en forklaring af betydningen. Den er ikke selve Koranen.</p>`;
+ <p class="note" id="qdn" style="margin:0 0 12px" hidden>Vi har ikke fundet en anerkendt tafsir på dansk endnu. Forklaringen er på det sprog, du vælger ovenfor.</p></details><div id="ayat"><p class="note">Henter suraen …</p></div><p class="note">Arabisk tekst: Tanzil (Quran Simple). Oversættelser: Saheeh International (engelsk), Fateh Muhammad Jalandhry (urdu), IslamHouse (persisk), Burhan Muhammad-Amin (kurdisk, sorani) og Diyanet İşleri (tyrkisk). Kort tafsir på arabisk: at-Tafsir al-Muyassar (King Fahd-komplekset). Tafsir: Al-Mukhtasar fra Tafsir Center for Quranic Studies, på urdu Tafsir as-Saadi. Recitation: Mishary Alafasy (everyayah.com). En oversættelse er en forklaring af betydningen. Den er ikke selve Koranen.</p>`;
  LS.set('nour_qlast',{s:n,a:startA||1});$('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;$('#mbody .x').onclick=closeMod;
- $('#qrep').value=QS.rep;$('#qrate').value=QS.rate;
+ $('.qin').ontoggle=e=>QS.aab=e.target.open;$('#qrep').value=QS.rep;$('#qrate').value=QS.rate;
  $('#qrep').onchange=e=>QS.rep=+e.target.value;$('#qrate').onchange=e=>{QS.rate=+e.target.value;AUD.playbackRate=QS.rate};
  const tg=()=>{QS.tr=$('#qtr').checked;QS.da=$('#qda').checked;QS.hide=$('#qhide').checked;$('#ayat').className=(QS.tr?'':'notr ')+(QS.da?'':'noda ')+(QS.hide?'hidear':'')};['qtr','qda','qhide'].forEach(i=>$('#'+i).onchange=tg);tg();
  let q;try{q=await quranSurah(n)}catch(e){$('#ayat').innerHTML='<p class="note">Kunne ikke hente suraen. Tjek internettet.</p>';return}
