@@ -7,7 +7,7 @@ import asyncio, base64, io, os, random, subprocess, sys
 from PIL import Image
 from playwright.async_api import async_playwright
 HER=os.path.dirname(os.path.abspath(__file__)); ROD=os.path.dirname(os.path.dirname(HER)); UD=f'{ROD}/butik/billeder'; PORT=8201; U=f'http://127.0.0.1:{PORT}/'
-MOCK=open(f'{HER}/mock.js').read(); F=f'{ROD}/www/nour/font/'; b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); RAA={}
+MOCK=open(f'{HER}/mock.js').read(); FORAN="window.__pf='ios';if(window.speechSynthesis)speechSynthesis.getVoices=()=>[{name:'Majed',voiceURI:'Majed',lang:'ar-001',localService:true}];"; F=f'{ROD}/www/nour/font/'; b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); RAA={}
 FONT=''.join(f"@font-face{{font-family:{n};font-weight:{w};src:url(data:font/woff2;base64,{b64(F+f)}) format('woff2')}}" for n,w,f in (('Fredoka','300 700','fredoka-latin-wght-normal.woff2'),('Nunito','200 1000','nunito-latin-wght-normal.woff2'),('Amiri','400','amiri-arabic-400-normal.woff2'),('Amiri','700','amiri-arabic-700-normal.woff2')))
 T={'da':{'film':('Sæt en historie på, og sluk skærmen','Stemmen fortæller videre i mørket'),'historier':('26 godnathistorier','Kilden står under hver historie'),'koran':('Hele Koranen','Vers for vers med engelsk oversættelse og noter'),'bon':('Bønnetider, dér hvor I er','Regnet ud på telefonen. Placeringen bliver på den'),'paamind':('Qibla og påmindelser om bøn','I vælger selv, hvilke bønner I vil mindes om'),'leg':('21 rolige spil','Uden tidspres, minuspoint og musik'),'arabisk':('Arabisk fra nul','Bogstaver, vokaler, ord og skrivning'),'duaer':('12 duaer til hverdagen','Arabisk, udtale og betydning')},
  'en':{'film':('Start a story, turn off the screen','The voice carries on in the dark'),'historier':('26 bedtime stories','The source is under every story'),'koran':('The whole Quran','Verse by verse, with translation and notes'),'bon':('Prayer times where you are','Worked out on your phone. Your location stays on it'),'paamind':('Qibla and prayer reminders','You choose which prayers to be reminded of'),'leg':('21 calm games','No time pressure, no minus points, no music'),'arabisk':('Arabic from zero','Letters, vowels, words and writing'),'duaer':('12 duas for every day','Arabic, pronunciation and meaning')},
@@ -44,7 +44,7 @@ async def tag(b,sprog,former):
     for form in former:
         for l in sprog:
             c=await b.new_context(locale=LOK[l],timezone_id='Europe/Copenhagen',**FORM[form])
-            await c.add_init_script("window.__pf='ios';"+MOCK); p=await c.new_page(); fejl=[]
+            await c.add_init_script(FORAN+MOCK); p=await c.new_page(); fejl=[]
             p.on('pageerror',lambda e:fejl.append(str(e)))
             async def skud(n): RAA[form,l,n]=await p.screenshot(); print(form,l,n,flush=True)
             async def til(h,v=900): await p.evaluate(f"location.hash='{h}'"); await p.wait_for_timeout(v)
@@ -86,7 +86,7 @@ async def saml(b,sprog,m):
 async def bred(b,sprog):
     """Det brede billede øverst i Google Play."""
     c=await b.new_context(locale='da-DK',timezone_id='Europe/Copenhagen',viewport={'width':1024,'height':500},device_scale_factor=2)
-    await c.add_init_script("window.__pf='ios';"+MOCK); p=await c.new_page(); await p.goto(U); await p.wait_for_timeout(4000)
+    await c.add_init_script(FORAN+MOCK); p=await c.new_page(); await p.goto(U); await p.wait_for_timeout(4000)
     await p.evaluate("location.hash='historier'"); await p.wait_for_timeout(1500); await p.evaluate("openFilm(2)"); await p.wait_for_function("document.querySelector('#film .fcap').innerText.length>5",timeout=60000)
     for i in range(6): await p.evaluate("document.querySelector('#film .fnx').click()"); await p.wait_for_timeout(900)
     await p.wait_for_timeout(3500); await p.evaluate("document.querySelector('#film .fpl').click()"); await p.wait_for_timeout(800)
