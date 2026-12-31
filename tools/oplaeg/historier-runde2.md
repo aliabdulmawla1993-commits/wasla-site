@@ -10,6 +10,6 @@ a) Spillet "Fra storm til stille hav" (Bukhari 6405, Muslim 2691), hvor synder s
 b) Quizsvaret om, hvor Profeten Muhammad ﷺ blev født: "Han ﷺ blev født i Makkah. Det mest udbredte er, at det var i Elefantens år."
 c) Er telefonens sprog ikke et af de syv, eller er det engelsk, åbner siden på dansk i Danmark og på engelsk i alle andre lande. Før åbnede den altid på dansk. Man kan stadig selv vælge sprog.
 
-Prøvet i Chrome: 2.860 punkter på de 182 sider uden fejl og 16 slags telefoner i ti lande.
+Prøvet i Chrome: 2.860 punkter på de 182 sider uden fejl og 16 slags telefoner fra otte lande.
 
 Nævn kun det, der stadig er forkert, og skriv den rettede ordlyd. Højst 120 ord på dansk. Slut med to linjer: UDGIV: JA eller NEJ. DE TRE SMÅ ÆNDRINGER: JA eller NEJ.
