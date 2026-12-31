@@ -18,3 +18,8 @@ Grenen er kun til prøver og må ikke flettes ind i `mitnour`.
 - `proev/senliste.mjs <port> <sprog>`: delt link på langsomt net, hvor listen over stemmer kommer for sent. `proev/langsomt.mjs <port> <sprog>`: hver side på langsomt net; der må ikke komme fejlbeskeder undervejs
 - `proev/fuldrunde.sh`: hele rækken før en udgivelse
 - `proev/laesehent.mjs <port> <fil>` og derefter `proev/laesesider.mjs <mappe> <fil> <dato>`: laver siderne `historie/<id>/[<sprog>/]` og `sitemap.xml` igen. Kør dem, hver gang en historie, et svar eller en kilde er ændret. `proev/laesetest.mjs <port> <fil>` efterprøver dem ord for ord
+- `proev/fuldrunde_c.sh`: hele rækken før udgivelsen af historiernes sider. `proev/kortrunde2.sh`: den korte række til en lille rettelse
+- `proev/stedsprog.mjs <port>`: hvilket sprog en ny besøgende får (telefonens sprog, land og Googles robot). Danmark, Færøerne, Grønland og Norden får dansk, andre får engelsk
+- `proev/arabisk.mjs <port>`: finder arabiske tekster, som browserens oversætter må røre ved. Der må ikke være nogen hele
+- `proev/stillespor.mjs <port>`: det stille spor stopper, når Læs højt ender med telefonens egen stemme
+- `proev/ramtest.mjs`, `ramforside.mjs`, `ramsprogtest.mjs`, `ramaxe.mjs` (`<port>`): ramadankalenderen, kortet på forsiden, de syv sprog og tilgængelighed. `ramsprog.py` lagde de faste tekster ind i sproglisterne, `ramark2.mjs` tegner billedarket
