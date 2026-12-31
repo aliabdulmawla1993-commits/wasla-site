@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {groent} from '/cases/ferie-groent.js?v=1';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(THREE);lysSkygge(THREE);
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
@@ -492,7 +493,7 @@ $('pkg').onclick=()=>pkGem(pkFil());$('pkd').onclick=async()=>{const f=pkFil();i
 const tv=V();function pins(){if(pT!==0&&Math.abs(p)>.3)return;cam.updateMatrixWorld();const w=innerWidth,h=innerHeight;VIL.forEach((v,i)=>{tv.set(v.x,v.y+8,v.z).project(cam);PIN[i].style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;PIN[i].style.display=tv.z<1?'':'none';});
  tv.set(BAR.x,BAR.y+9,BAR.z).project(cam);barPin.style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`;}
 let last=0,T0=0;
-const skarp=waslaSkarp(R,{max:PRMAX,min:.8,klar:()=>!!window.SOLVIG_OK,fejl:fejl3d,set:v=>{PR=v;resize();}});
+const skarp=waslaSkarp(R,{max:PRMAX,min:.7,klar:()=>!!window.SOLVIG_OK,fejl:fejl3d,set:v=>{PR=v;resize();}});
 function step(dt,skip){if(!still)T0+=dt;U.uT.value=T0;M.pool.normalMap.offset.set(0,0);if(intro<1)intro=Math.min(1,intro+dt/5);if(auto&&pT===0)az+=dt*.022;tourStep(dt);if(mT<1){mT=Math.min(1,mT+dt/1.6);lerpMode(sm(0,1,mT));}camera(dt);solFoelg();life(dt);fineVilla(dt);pins();if(!skip)R.render(scene,cam);}
 let halv=false,sidst=performance.now()+6000;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(k=>addEventListener(k,()=>{sidst=performance.now();},{passive:true}));
 function frame(n){requestAnimationFrame(frame);if(document.hidden){last=0;return;}

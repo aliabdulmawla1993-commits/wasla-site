@@ -2,6 +2,7 @@
    Alt kører i browseren: ingen tjeneste, ingen løbende udgift, og fotoet forlader aldrig enheden.
    Mål i cm. x mod højre, z ud mod kameraet, bagvæggen (N) er z=0. r er grader mod uret set oppefra. */
 import * as THREE from 'three';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(THREE);lysSkygge(THREE);
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {TING,byg,mat,alleMat,udeMat,UDE} from './indret-ting.js?v=1';
 import {T,NAVN,forstaa} from './indret-ord.js?v=2';

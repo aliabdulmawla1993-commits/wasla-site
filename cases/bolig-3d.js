@@ -4,6 +4,7 @@
 import {T,U,start,hent,VALG} from './bolig-3d-model.js?v=3';
 import {verden,taarn,lod,stemning,kant,etageY,YP,N,Y1,FH} from './bolig-3d-verden.js?v=2';
 import {X,BOLIGER,TYP} from './bolig-3d-ord.js?v=2';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysSkygge(T);
 const $=i=>document.getElementById(i),PI=Math.PI,G=PI/180,kl=(v,a,b)=>Math.min(b,Math.max(a,v)),mi=(a,b,t)=>a+(b-a)*t,bloed=u=>{u=kl(u,0,1);return u*u*u*(u*(u*6-15)+10);},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),vend=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sm=(a,b,v)=>{v=kl((v-a)/(b-a),0,1);return v*v*(3-2*v);};
 const ROLIG=matchMedia('(prefers-reduced-motion: reduce)').matches,FIN=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const spor=(n,p)=>{try{window.wTrack&&wTrack(n,p||{});}catch(e){}};
@@ -219,7 +220,7 @@ const kegFlyt=()=>{if(keg&&ark.n==='plan'&&S.m==='rum')keg.setAttribute('transfo
 const mat=(k,near,far)=>{kam.near=near;kam.far=far;kam.updateProjectionMatrix();};
 function tegnBillede(k,ind){kam.fov=k.fov;kam.position.set(k.x,k.y,k.z);kam.rotation.set(k.pit,k.yaw,0);kam.setViewOffset(VW,VH,-k.sx*VW,k.sy*VH,VW,VH);U.uH.value=VH*PR;R.clear();
  if(ind){mat(k,.4,6000);R.render(ude,kam);R.clearDepth();mat(k,.05,90);R.render(inde,kam);R.render(forrest,kam);}else{const hoej=paa?k.y-etageY(paa)-2.6:99;mat(k,dyk?kl(hoej*.3,.05,3):S.m==='taarn'&&!F?3:1.2,6000);R.render(ude,kam);R.render(inde,kam);R.render(forrest,kam);}}
-let last=0,klar=false,flip=false,ta=0,eksp=1,KOMP=null;const skarp=window.waslaSkarp?waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>klar&&!!MOD.p?.d,fejl:nogl,set:v=>{PR=v;R.setPixelRatio(v);}}):()=>{};
+let last=0,klar=false,flip=false,ta=0,eksp=1,KOMP=null;const skarp=window.waslaSkarp?waslaSkarp(R,{max:PRMAX,min:.7,klar:()=>klar&&!!MOD.p?.d,fejl:nogl,set:v=>{PR=v;R.setPixelRatio(v);}}):()=>{};
 /* boliger uden vinduer får lidt mere lys i kameraet, ligesom en fotograf ville gøre */
 const EKS={'tv.bad':[1.5,1.6,1.35],'mf.bad':[1.3,1.1,1.05],'mf.koekken':[1.2,1.15,1.1],'tv.kontor':[1.25,1.25,1.1],'th.barn':[1.15,1.1,1.05],'th.vaer':[1.1,1.1,1.1],'ph.kontor':[1.45,1.4,1.25],'ph.bad':[1.1,1.1,1.05]},eksT=s=>{const e=s&&EKS[s.b+'.'+s.n];if(!e)return 1;return S.t<1?mi(e[0],e[1],S.t):mi(e[1],e[2],S.t-1);};
 function billede(now){requestAnimationFrame(billede);if(window.BOLIG.pause)return;let dt=Math.min(.12,(now-last)/1000);const rolig=!F&&!gang&&!P.size&&!ned.size&&tidMaal===null&&Math.abs(vy)+Math.abs(vp)<.01&&now-sidstRoert>1400&&!varm;if(rolig){flip=!flip;if(flip)return;dt=Math.min(.12,(now-last)/1000);}last=now;if(!klar&&!varm&&!billede.en)return;billede.en=false;skarp(dt,!rolig);trin(dt,now);}

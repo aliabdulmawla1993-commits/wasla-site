@@ -3,6 +3,7 @@
 import * as T from '/lib/three160.js?v=745530';
 import {TING,byg,mat,alleMat,udeMat,UDE} from '/cases/indret-ting.js?v=1';
 import {vaegge,netto} from './plan.js?v=5';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(T);lysSkygge(T);
 const H=2.55,EH=2.85,LAV=1.15,rolig=matchMedia('(prefers-reduced-motion: reduce)').matches,V=(x,y,z)=>new T.Vector3(x,y,z);
 const klem=(v,a,b)=>Math.min(b,Math.max(a,v)),blod=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 

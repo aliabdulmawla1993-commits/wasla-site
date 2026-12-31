@@ -171,7 +171,7 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
 @media(max-width:640px){.card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;padding:14px}.card p{font-size:14px;margin-bottom:6px}.cfoto{width:98px;height:85px}.card h2{font-size:22px}body.carding .joy,body.carding .help,body.carding .badge{display:none}}
 @media(max-height:520px){.card{top:auto;bottom:10px;transform:none;max-height:calc(100% - 20px);overflow:auto}.sthj{display:none}.aften{top:calc(64px + env(safe-area-inset-top));left:calc(clamp(14px,3vw,30px) + 188px)}.sb.byg{bottom:10px;max-height:calc(100% - 84px);overflow:auto}}
 </style>
-<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=4"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=6"></script><script src="/lib/skarp.js?v=1"></script>
+<script>window.WASLA_DEMO=1</script><script src="/nogl.js?v=4"></script><script src="/lib/vej.js?v=2"></script><script src="/lib/varm.js?v=6"></script><script src="/lib/skarp.js?v=2"></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Klodsen – gå rundt i en stor 3D-legetøjsbutik</h1>
@@ -253,6 +253,7 @@ import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';import {klaver,SANGE} from '/cases/legetoej-klaver.js?v=3';
 import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
 import {figur} from '/cases/figur.js?v=1';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(THREE);lysSkygge(THREE);
 
 const $=id=>document.getElementById(id);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -607,7 +608,7 @@ let nyt=false;
 function resize(){nyt=true;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:64;cam.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();let fc=0;
-const skarp=waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>!!window.TOY_OK,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
+const skarp=waslaSkarp(R,{max:PRMAX,min:.7,klar:()=>!!window.TOY_OK,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
 function staffTick(dt){if(!staff)return;const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);FIG.trin(dt,d<7&&!intro?cam.position:null);
  let want=STAFF.ry;if(d<5&&!intro){const a=Math.atan2(dx,dz);let rel=Math.atan2(Math.sin(a-STAFF.ry),Math.cos(a-STAFF.ry));rel=Math.max(-1.1,Math.min(1.1,rel));want=STAFF.ry+rel;}
  let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);
