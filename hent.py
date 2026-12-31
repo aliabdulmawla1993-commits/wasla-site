@@ -41,6 +41,7 @@ def sura(opgave):
 
 
 alle = {t["key"]: t for t in hent("translations/list/?localization=en")["translations"]}
+alle.setdefault("arabic_moyassar", {"key": "arabic_moyassar", "title": "Arabic - Al-Tafsir al-Muyassar"})  # står ikke på listen over oversættelser
 gem("ud/udgaver.json", {s: {x: alle[k].get(x) for x in ("key", "title", "version", "description", "last_update")} for s, k in VALG.items()})
 with ThreadPoolExecutor(4) as p:
     svar = list(p.map(sura, [(s, k, n) for s, k in VALG.items() for n in range(1, 115)]))
