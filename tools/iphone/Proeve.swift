@@ -251,6 +251,45 @@ final class Proeve: XCTestCase {
             sov(3); stryg(); sov(4); billede("9-uroert"); sig("TILBAGE delt link, urørt: \(tilstand(port).prefix(140))")
         }
     }
+    // Hvornår mærker Safari strøget fra kanten? Det samme strøg på en almindelig side, filmen og vinduerne, og historiens vindue med én regel ændret ad gangen
+    func strygMaal(_ hvad: String, _ faerdig: @escaping () -> Bool) {
+        var nr = 0
+        for dy in [0.6, 0.35, 0.78] {
+            for m in [(0.0, 0.06, XCUIGestureVelocity.fast), (0.004, 0.03, XCUIGestureVelocity(900)), (0.0, 0.2, XCUIGestureVelocity(450))] {
+                nr += 1
+                let a = safari.coordinate(withNormalizedOffset: CGVector(dx: m.0, dy: dy)), b = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: dy))
+                a.press(forDuration: m.1, thenDragTo: b, withVelocity: m.2, thenHoldForDuration: 0)
+                if vent(4, "\(hvad) \(nr)", faerdig) { sig("STRØG \(hvad): OK i forsøg \(nr) (højde \(dy), start \(m.0), tryk \(m.1))"); return }
+            }
+        }
+        sig("STRØG \(hvad): FEJL efter \(nr) forsøg"); billede("fejl-" + hvad.filter { $0.isLetter || $0.isNumber })
+    }
+    func aabn(_ port: Int, _ sti: String, _ klar: String) -> Bool {
+        safari.terminate(); sov(2); let n = log(port).count
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&\(sti)")!)
+        guard vent(90, "siden er åben", { self.log(port).dropFirst(n).contains { $0.contains(klar) } }) else { sig("STRØG \(sti): siden kom ikke"); return false }
+        lukTips(safari); sov(3); return true
+    }
+    func trykPaa(_ regel: String) -> Bool {
+        let k = safari.webViews.descendants(matching: .any).matching(NSPredicate(format: regel)).firstMatch
+        guard k.waitForExistence(timeout: 20) else { sig("STRØG fandt ikke \(regel)"); return false }
+        k.tap(); return true
+    }
+    func test14Stryg() {
+        navn = "stryg"; let port = 8102
+        if aabn(port, "a=1#historier", "rullet frem"), trykPaa("label ENDSWITH 'Koran' AND NOT label CONTAINS 'profet'"), vent(15, "Koranen", { self.tilstand(port).contains("#koran") }) {
+            sov(2); strygMaal("almindelig side") { self.tilstand(port).contains("#historier") }
+        }
+        if aabn(port, "a=2#historier", "rullet frem"), startFilm(safari, port, 2) { sov(3); strygMaal("film") { self.iRo(port) } }
+        for v in 0...6 {
+            if aabn(port, "v=\(v)#historier", "rullet frem"), trykPaa("label CONTAINS 'og den store' AND label CONTAINS 'Læs historien'"), vent(15, "vinduet", { self.tilstand(port).contains("\"vindue\":true") }) {
+                sov(2); if v == 0 { billede("vindue") }; strygMaal("historiens vindue, v\(v)") { self.iRo(port) }
+            }
+        }
+        if aabn(port, "a=3#koran", "SIDE\"") || true, trykPaa("label CONTAINS 'Al-Fati'"), vent(15, "suraen", { self.tilstand(port).contains("\"vindue\":true") }) {
+            sov(3); strygMaal("suraens vindue") { self.iRo(port) }
+        }
+    }
     func test9SiderNy() { skiftSider("sider-ny", 8102) }
     func test9SiderLive() { skiftSider("sider-live", 8101) }
     func skiftSider(_ n: String, _ port: Int) {

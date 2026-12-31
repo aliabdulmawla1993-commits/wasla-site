@@ -63,3 +63,4 @@ for f in sorted(glob.glob('*.jpg')):
 # iOS 26: strøget på flere måder, og fem gange låst lige efter trykket
 # første besøg hver gang: lyden er 20 sekunder om at komme, og intet er gemt
 # iOS 26: strøget på flere måder, igen
+# strøget fra kanten: almindelig side, film og vinduer, én regel ad gangen

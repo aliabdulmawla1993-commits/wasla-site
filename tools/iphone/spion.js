@@ -22,5 +22,8 @@ const oe=()=>{const c=document.querySelector('#heroc'),x=c&&c.width!==300&&c.get
 addEventListener('hashchange',()=>setTimeout(()=>send('SIDE',{hash:location.hash,...oe()}),900));let set=0;setInterval(()=>{if(!set&&document.querySelector('.moon.live')){set=1;send('ØEN',oe())}},700);
 /* hvad er åbent lige nu? Skrives ned, hver gang det ændrer sig */
 let til0='';setInterval(()=>{const m=document.querySelector('#mod'),x={film:!!document.querySelector('#film'),vindue:!!(m&&m.classList.contains('on')),side:location.hash,tavs:typeof TAVS==='undefined'?false:!!TAVS.til,lyd:!AUD.paused},y=JSON.stringify(x);if(y!==til0){til0=y;send('TILSTAND',x)}},400);
+/* ?v= ændrer én regel ad gangen, så man kan finde den, der står i vejen for strøget fra kanten */
+const V={1:'.mod{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',2:'.mb{overflow:hidden!important}',3:'.mod{touch-action:pan-y!important}.mb{touch-action:pan-y!important}',4:'body{overflow:visible!important}',5:'.mod{padding-left:0!important;padding-right:0!important}',6:'.mod{position:absolute!important;height:100vh}'}[new URLSearchParams(location.search).get('v')];
+if(V){const c=document.createElement('style');c.textContent=V;document.head.append(c);send('ÆNDRET',{t:V})}
 /* og dødsskriget, hvis telefonen lukker siden */
 addEventListener('pagehide',()=>send('pagehide'))})();
