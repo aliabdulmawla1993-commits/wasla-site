@@ -28,12 +28,14 @@ jobs:
   apple:
     strategy:
       fail-fast: false
-      matrix: {enhed: [iPad]}
+      matrix: {enhed: [iPhone], proeve: [test1Lygte, test3Streg]}
     runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - timeout-minutes: 22
+        run: |
+          (while sleep 40; do xcrun simctl io $(cat /tmp/udid) screenshot --type=jpeg /tmp/skud/t-$(date +%H%M%S).jpg >/dev/null 2>&1; done) &
           python3 - <<'PY' > /tmp/udid
           import json,subprocess,re,sys
           D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
@@ -44,6 +46,6 @@ jobs:
           U=$(cat /tmp/udid); mkdir -p /tmp/skud; xcrun simctl boot $U; open -a Simulator || true; xcrun simctl bootstatus $U -b | tail -1
           cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -30
           for i in 1 2 3 4; do xcrun simctl openurl $U "https://mitnour.com/?sprog=da#leg" && break; sleep 30; done; sleep 25
-          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO 2>&1 | grep -E "PRØVE|SITUATION|DUAER|error:|Test Case.*(failed|passed)" | tail -80
+          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -only-testing:Proeve/Proeve/${{ matrix.proeve }} 2>&1 | grep --line-buffered -E "PRØVE|SITUATION|DUAER|error:|Test Case|t = " | grep --line-buffered -v 'Checking existence\|Get number'
       - if: always()
         run: pip3 install -q pillow --break-system-packages; python3 tools/skud.py
