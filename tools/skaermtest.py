@@ -139,3 +139,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # 31.12 kl. 13: den stille lyd, spil på bærbare, suraens vindue (413fa16)
 # 31.12 kl. 14: fem tekster oversat (4019a2a)
 # 31.12 kl. 14.30: delt link på langsomt net (9c20500)
+# claude/nour-hurtig 04bcedf5: tilbage på delte links og browserens oversætter
