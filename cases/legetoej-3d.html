@@ -153,7 +153,7 @@ button.pay{display:block;width:100%;border:0}button.pay:disabled{opacity:.4;curs
 .skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aften{position:fixed;z-index:5;left:clamp(14px,3vw,30px);top:calc(220px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;font-weight:700;font-size:14px}.aften i{width:15px;height:15px;border-radius:50%;box-shadow:inset -5px -3px 0 0 var(--acc);transform:rotate(-20deg)}.aften[aria-pressed=true] i{background:var(--acc);box-shadow:none}
 @media(max-width:640px){.aften{left:auto;right:14px;top:calc(118px + env(safe-area-inset-top))}}
-.help .tast{display:inline}.help .ror{display:none}@media(pointer:coarse){.help .tast{display:none}.help .ror{display:inline}}
+.help .tast{display:inline}.help .ror{display:none}@media(pointer:coarse){.help .tast{display:none}.help .ror{display:inline}}@media(max-width:760px) and (pointer:fine){.help{white-space:normal;width:max-content;max-width:calc(100vw - 28px);text-align:center;border-radius:20px;bottom:calc(80px + env(safe-area-inset-bottom))}}
 body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.viewing .badge,body.viewing .card,body.viewing .find,body.viewing .bub,body.viewing .near,body.viewing .map,body.viewing .maplbl{display:none!important}
 .studie{position:fixed;inset:0;z-index:12;pointer-events:none;display:none;color:var(--dark)}body.viewing .studie{display:block}.studie button{pointer-events:auto}
 .sh{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3vw,34px) 0}.sh b{display:block;font-size:clamp(26px,4vw,42px);line-height:1}.sh span{display:block;margin-top:6px;font-weight:800;font-size:17px}.sh button{min-height:44px;padding:0 20px;border-radius:999px;background:var(--dark);color:#fff;font-weight:700}
@@ -417,7 +417,7 @@ function collide(x,z){x=Math.max(LEFT+pad+.2,Math.min(RIGHT-pad-.2,x));z=Math.ma
 let VEJ=null;
 const SPEED=3.6,vel=new THREE.Vector2();
 function move(dt){let f=0,s=0;
- if(intro){if(down||target||joyV.lengthSq()>0)intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;pos.set(Math.sin(e*Math.PI)*.4,9.4-e*1.6);yaw=.5*(1-e);pitch=-.02-e*.06;if(u>=1)intro=null;cam.position.set(pos.x,EYE,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');return;}}
+ if(intro){if(down||target||joyV.lengthSq()>0)intro=null;else{intro.t+=dt;const u=Math.min(1,intro.t/intro.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;pos.set(Math.sin(e*Math.PI)*.4,9.4-e*(innerWidth<innerHeight?1:1.6));yaw=.5*(1-e);pitch=-.02-e*.06;if(u>=1)intro=null;cam.position.set(pos.x,EYE,pos.y);cam.rotation.set(pitch,yaw,0,'YXZ');return;}}
  const px=pos.x,pz=pos.y;
  if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD)s+=1;if(keys.KeyA)s-=1;if(keys.ArrowLeft)yaw+=dt*1.9;if(keys.ArrowRight)yaw-=dt*1.9;
  f+=-joyV.y;yaw-=joyV.x*dt*1.9;let dx=0,dz=0;

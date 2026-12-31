@@ -58,15 +58,16 @@ export async function lavSal(R,{coarse=false,still=false,frem=()=>{}}={}){
  /* ---- publikum i de optagne sæder: vores egne mennesker (tools/bio/publikum.mjs). De nærmeste tegnes fint, resten lettere.
     Hver figur har to stillinger, som den glider imellem: popcorn i munden, hovedet hen til sidemanden, en finger mod lærredet ---- */
  const fb=await gz(M+'folk.bin?v=2'),fh=new DataView(fb.buffer,fb.byteOffset).getUint32(0,true),FJ=JSON.parse(new TextDecoder().decode(fb.subarray(4,4+fh))),fo=fb.byteOffset+4+fh,FN=Object.keys(FJ).filter(k=>k[0]==='f').map(k=>k.slice(2));
- const fm=new T.ShaderMaterial({uniforms:{uSky:U.uSky,uSun:U.uSun,uLamp:U.uLamp,uT:U.uT},vertexShader:`attribute vec4 kl,cl,p2,iF,iC;attribute vec3 lf,lb,lt;varying vec3 vN,vC,vV,vF,vB,vO,vL;varying float vK,vS;uniform float uT;vec3 pk(float f){vec3 c=vec3(mod(f,256.),mod(floor(f/256.),256.),floor(f/65536.))/255.;return c*c;}
+ const uKig={value:0},fm=new T.ShaderMaterial({uniforms:{uSky:U.uSky,uSun:U.uSun,uLamp:U.uLamp,uT:U.uT,uKig},vertexShader:`attribute vec4 kl,cl,p2,iF,iC;attribute vec3 lf,lb,lt;varying vec3 vN,vC,vV,vF,vB,vO,vL;varying float vK,vS;uniform float uT,uKig;vec3 pk(float f){vec3 c=vec3(mod(f,256.),mod(floor(f/256.),256.),floor(f/65536.))/255.;return c*c;}
   void main(){vec3 p=position*1.6,n=kl.xyz;float ph=iF.x,w=p2.w,k=floor(kl.w*127.+.5);vL=p;
    float T1=6.+4.*fract(ph*.37),x=mod(uT+ph*3.1,T1),T2=15.+11.*fract(ph*.53),y=mod(uT+ph*7.3,T2);float b=iF.y>.5?smoothstep(0.,.55,x)*(1.-smoothstep(1.05,1.75,x)):smoothstep(0.,1.2,y)*(1.-smoothstep(4.6,5.9,y));p=mix(p,p2.xyz*1.6,b);
-   vec3 h=vec3(0.,iF.z,iF.w);float a=(.13*sin(uT*.23+ph)+.07*sin(uT*.61+ph*2.3))*w,c=(.035*sin(uT*.41+ph*1.7))*w;mat2 A=mat2(cos(a),sin(a),-sin(a),cos(a)),C=mat2(cos(c),sin(c),-sin(c),cos(c));p-=h;p.xz=A*p.xz;p.yz=C*p.yz;p+=h;n.xz=A*n.xz;n.yz=C*n.yz;p.z-=.006*sin(uT*1.4+ph)*smoothstep(.62,.95,p.y)*(1.-w);
+   vec3 h=vec3(0.,iF.z,iF.w);vec3 kd=cameraPosition-(instanceMatrix*vec4(h,1.)).xyz;float ka=atan(kd.x,-kd.z),kn=uKig*smoothstep(2.6,1.7,length(kd))*step(abs(ka),1.9);
+   float a=mix(.13*sin(uT*.23+ph)+.07*sin(uT*.61+ph*2.3),clamp(ka,-1.2,1.2),kn)*w,c=(.035*sin(uT*.41+ph*1.7))*w;mat2 A=mat2(cos(a),sin(a),-sin(a),cos(a)),C=mat2(cos(c),sin(c),-sin(c),cos(c));p-=h;p.xz=A*p.xz;p.yz=C*p.yz;p+=h;n.xz=A*n.xz;n.yz=C*n.yz;p.z-=.006*sin(uT*1.4+ph)*smoothstep(.62,.95,p.y)*(1.-w);
    vN=normalize(mat3(instanceMatrix)*n);vK=k;vec3 q=cl.rgb*cl.rgb*2.;vC=k>2.5&&k<3.5?q:q*pk(k<.5?iC.x:k<1.5?iC.y:k<2.5?iC.z:iC.w);vS=fract(ph*5.7);vec4 W=instanceMatrix*vec4(p,1.);vV=cameraPosition-W.xyz;vF=lf;vB=lb;vO=lt;gl_Position=projectionMatrix*viewMatrix*W;}`,
   fragmentShader:`varying vec3 vN,vC,vV,vF,vB,vO,vL;varying float vK,vS;uniform vec3 uSky,uSun,uLamp;
-  void main(){vec3 n=normalize(vN),v=normalize(vV);float f=max(-n.z,0.),b=max(n.z,0.),t=max(n.y,0.),s=1.-min(1.,f+b+t);vec3 q=(vF*(f*f+.35*s)+vB*(b*b+.35*s)+vO*(t*t*1.15+.3*s))*1.12;q+=vF*.10;vec3 l=q.r*uSky+q.g*uSun+q.b*uLamp;float r=pow(1.-abs(dot(n,v)),3.),hr=step(1.5,vK)*step(vK,2.5);vec3 a=vC;
+  void main(){vec3 n=normalize(vN),v=normalize(vV);float f=max(-n.z,0.),b=max(n.z,0.),t=max(n.y,0.),s=1.-min(1.,f+b+t);vec3 q=(vF*(f*f+.35*s)+vB*(b*b+.35*s)+vO*(t*t*1.15+.3*s))*1.12;q+=vF*.10;vec3 l=q.r*uSky+(q.g*uSun+q.b*uLamp)*3.;float r=pow(1.-abs(dot(n,v)),3.),hr=step(1.5,vK)*step(vK,2.5);vec3 a=vC;
    if(vK<.5){float w=fwidth(vL.y)*13.+.02,e=fract(vL.y*13.);if(vS<.22)a=mix(a,vec3(.62,.58,.50),smoothstep(.5-w,.5,e)*(1.-smoothstep(1.-w,1.,e)));a*=.95+.05*sin(vL.x*260.)*smoothstep(2.6,.8,length(vV));}
-   vec3 c=a*l+l*r*(hr>.5?.10:.05);vec3 h=normalize(v+vec3(0.,.25,-1.));if(hr>.5)c+=(vF.g*uSun+vF.b*uLamp)*pow(max(dot(n,h),0.),14.)*.10;gl_FragColor=vec4(c,1.);
+   vec3 c=a*l+l*r*(hr>.5?.10:.05);c+=(vF.g*uSun+vF.b*uLamp)*pow(1.-abs(dot(n,v)),2.6)*smoothstep(-.25,.55,-n.z+n.y*.55)*(hr>.5?.55:.34)*(a*.75+.10);vec3 h=normalize(v+vec3(0.,.25,-1.));if(hr>.5)c+=(vF.g*uSun+vF.b*uLamp)*pow(max(dot(n,h),0.),14.)*.10;gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`});
@@ -143,4 +144,4 @@ export async function lavSal(R,{coarse=false,still=false,frem=()=>{}}={}){
   const k=5.2*f;U.uSun.value.copy(VS[0]).multiplyScalar(k);U.uLamp.value.copy(VS[1]).multiplyScalar(k);X.uLrdK.value=1.5*f;skM2.color.setScalar(Math.min(1,f*1.02));skM3.color.copy(VS[0]).add(VS[1]).multiplyScalar(.022*f);strM.uniforms.uK.value=.055*f*(1-.72*h)*N2.str;straale.visible=f>.02;FU.uAab.value=e;FU.uFod.value=1-.8*e;forh.visible=true;
   const w=.34+.66*(1-h);trinM.color.copy(VARM).multiplyScalar(.85);gloM.color.copy(VARM).multiplyScalar(.10*w+.02);spM.color.setRGB(1.,.78,.52).multiplyScalar(.05+1.25*h);sgM.color.setRGB(1.,.60,.28).multiplyScalar(.20*h);const pl=.10+.75*h+.35*Math.min(1,lys2*3)*f;GL.userData.plade.color.setRGB(pl,pl*.93,pl*.82);GL.userData.raekke.color.setScalar(.85);}
  lys();
- return{S,rum,plads,NR,fordel,snavs(){beskidt=true;},publikum,folk,FN,get folkListe(){return FL;},setFilm,maalFilm,lys,N2,skaerm,forh,RUM,sm,X,U,LRD,L16,LN,sl,J,LP,VS,T,BAGT};}
+ return{S,rum,plads,NR,fordel,snavs(){beskidt=true;},publikum,folk,uKig,FN,get folkListe(){return FL;},setFilm,maalFilm,lys,N2,skaerm,forh,RUM,sm,X,U,LRD,L16,LN,sl,J,LP,VS,T,BAGT};}

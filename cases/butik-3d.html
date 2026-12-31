@@ -656,7 +656,8 @@ mapC.addEventListener('pointerdown',e=>{e.preventDefault();intro=null;const r=ma
 /* ---------- nærmeste vare ---------- */
 const nearB=$('near'),tv=new THREE.Vector3();let nearW=null;
 nearB.onclick=()=>{if(nearW)openCard(nearW);};
-function nearTick(){let best=null,bd=2.7;if(!viewing&&!down&&!document.body.classList.contains('carding')&&!intro){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+let foerst=true;/* det første blik er rent: ingen boble, før man går eller drejer sig */
+function nearTick(){let best=null,bd=2.7;if(foerst&&(document.body.classList.contains('moved')||Math.abs(yaw)>.14&&!intro))foerst=false;if(!foerst&&!viewing&&!down&&!document.body.classList.contains('carding')&&!intro){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
   for(const it of items.concat([...STEDER.values()])){const c=it.userData.c;if(!c||it.userData.skjult)continue;const dx=c.x-pos.x,dz=c.z-pos.y,d=Math.hypot(dx,dz);if(d>bd||d<.2)continue;if((dx*fx+dz*fz)/d<.8)continue;best=it;bd=d;}}
   if(best!==nearW){nearW=best;if(best){const p=best.userData.p;$('nearn').textContent=p.n;$('nearp').textContent=p.px||(p.p?fmt(p.p):'Jeres pris');}}
   if(!best){nearB.classList.remove('on');return;}
@@ -683,11 +684,12 @@ function frame(){
 }
 let fc=0,rc2=false;
 
-/* ---------- kunder: én kigger på tøj, én venter med telefonen, og folk går forbi ude på gaden ---------- */
+/* ---------- kunder: to kigger på tøj, én venter med telefonen, og folk går forbi ude på gaden ---------- */
 let KU=null;
 async function hentKunder(){if(navigator.connection&&navigator.connection.saveData)return;const m=await import('/cases/kunder.js?v=1');
   KU=await m.kunder({scene,R,cam,block,still,liste:[
    {n:'clara',st:'kigger',x:-2.25,z:-.34,ry:.12,ser:[-2.1,1.25,.6]},
+   {n:'vera',st:'kigger',x:1.36,z:-3.28,ry:-2.43,ser:[.9,1.5,-3.83]},
    {n:'david',st:'sid_tlf',x:-4.93,y:-.44,z:3.12,ry:2.2,ting:'telefon',skygge:false,fri:true},
    {n:'bo',gaar:[[8.5,5.7],[-8.5,5.7]],start:.25,fart:1.15,pause:10,moerk:.45,skygge:false},
    {n:'amal',gaar:[[-8.5,6.4],[8.5,6.4]],start:.62,fart:1.0,pause:14,moerk:.45,skygge:false}]});VEJ=null;nyt=true;drawMap();}

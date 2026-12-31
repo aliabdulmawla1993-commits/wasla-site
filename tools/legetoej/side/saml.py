@@ -17,6 +17,7 @@ naer=en(naer,"if(!c||c.y>3)continue;const dx","if(!c||c.y>3)continue;const dx")
 bev=en(bev,"if(e.code==='Escape'){if($('drawer')","if(e.code==='Escape'){if(viewing)stLuk();else if($('drawer')")
 bev=en(bev,"addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;keys[e.code]=true;","addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input')&&e.code!=='Escape')return;if(viewing&&e.code!=='Escape')return;keys[e.code]=true;")
 bev=en(bev,"$('find').classList.remove('on');}});","$('find').classList.remove('on');$('findb').setAttribute('aria-expanded','false');}});")
+bev=en(bev,'9.4-e*1.6','9.4-e*(innerWidth<innerHeight?1:1.6)')
 for k,v in(('@@BEVAEGELSE@@',bev),('@@RUTE@@',rute),('@@KORT@@',kort),('@@NAER@@',naer)): js=en(js,k,v.strip())
 i=gl.index('<script type="module">')+len('<script type="module">'); j=gl.index('</script>',i); ny=gl[:i]+'\n'+js+gl[j:]
 ny=en(ny,'<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530",','<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530",')
@@ -79,7 +80,7 @@ button.pay{display:block;width:100%;border:0}button.pay:disabled{opacity:.4;curs
 .skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aften{position:fixed;z-index:5;left:clamp(14px,3vw,30px);top:calc(220px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;font-weight:700;font-size:14px}.aften i{width:15px;height:15px;border-radius:50%;box-shadow:inset -5px -3px 0 0 var(--acc);transform:rotate(-20deg)}.aften[aria-pressed=true] i{background:var(--acc);box-shadow:none}
 @media(max-width:640px){.aften{left:auto;right:14px;top:calc(118px + env(safe-area-inset-top))}}
-.help .tast{display:inline}.help .ror{display:none}@media(pointer:coarse){.help .tast{display:none}.help .ror{display:inline}}
+.help .tast{display:inline}.help .ror{display:none}@media(pointer:coarse){.help .tast{display:none}.help .ror{display:inline}}@media(max-width:760px) and (pointer:fine){.help{white-space:normal;width:max-content;max-width:calc(100vw - 28px);text-align:center;border-radius:20px;bottom:calc(80px + env(safe-area-inset-bottom))}}
 body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.viewing .badge,body.viewing .card,body.viewing .find,body.viewing .bub,body.viewing .near,body.viewing .map,body.viewing .maplbl{display:none!important}
 .studie{position:fixed;inset:0;z-index:12;pointer-events:none;display:none;color:var(--dark)}body.viewing .studie{display:block}.studie button{pointer-events:auto}
 .sh{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3vw,34px) 0}.sh b{display:block;font-size:clamp(26px,4vw,42px);line-height:1}.sh span{display:block;margin-top:6px;font-weight:800;font-size:17px}.sh button{min-height:44px;padding:0 20px;border-radius:999px;background:var(--dark);color:#fff;font-weight:700}
