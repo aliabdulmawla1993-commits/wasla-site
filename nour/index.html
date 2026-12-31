@@ -480,6 +480,11 @@ document.write('<link rel="stylesheet" href="/nour/liv.css?v=10"'+(document.docu
 <div class="tale" data-tale></div><div class="grid" id="stories"></div>
 </div></section>
 
+<section class="s" id="ramadan" data-v="ramadan"><div class="wrap">
+<div class="sh"><div><span class="tag">Ramadan</span><h2>30 lanterner til ramadan</h2><p>Tænd en lanterne hver aften. I hver er der en historie, en dua, en god gerning og noget at tale om ved iftar.</p></div></div>
+<div id="ramk" aria-live="off"></div>
+</div></section>
+
 <section class="s" id="duaer" data-v="duaer" style="background:var(--bg2)"><div class="wrap">
 <div class="sh"><div><span class="tag">Duaer til hverdagen</span><h2>Lær en dua ad gangen</h2><p>Tryk på kortet for at vende det og se udtale og betydning. Tryk "Kan den" når barnet kan den udenad. Fremgangen gemmes på denne enhed.</p></div></div>
 <div class="dtools"><div class="prog"><i id="dprog"></i></div><b id="dcount">0 / 0</b><button class="btn b2" id="dreset" style="padding:8px 14px;font-size:14px">Nulstil</button></div>
@@ -576,7 +581,7 @@ document.write('<link rel="stylesheet" href="/nour/liv.css?v=10"'+(document.docu
 </div></footer>
 
 <nav class="mnav"><a href="#top"><span>🏠</span>Hjem</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#bon"><span>🕌</span>Bøn</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#mere" id="mereBtn" aria-haspopup="true"><span>☰</span>Mere</a></nav>
-<div id="mereSheet" hidden style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:41;background:rgba(13,20,51,.98);border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#leg">🧩 Leg og lær</a><a href="#quiz">🎯 Quiz</a><a href="#duaer">🤲 Duaer</a><a href="#hadith">📜 Hadith</a><a href="#qibla">🧭 Qibla</a><a href="#start">🌱 Start her</a><a href="#ordbog">🔤 Ordbog</a><a href="#islam">💡 Forstå islam</a><a href="#foraeldre">🏡 Forældre</a><a href="#app">📲 Nour som app</a><a href="#mening">⭐ Ris og ros</a><a href="#privatliv">🔒 Privatliv og kontakt</a></div>
+<div id="mereSheet" hidden style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:41;background:rgba(13,20,51,.98);border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#leg">🧩 Leg og lær</a><a href="#ramadan">🌙 Ramadan</a><a href="#quiz">🎯 Quiz</a><a href="#duaer">🤲 Duaer</a><a href="#hadith">📜 Hadith</a><a href="#qibla">🧭 Qibla</a><a href="#start">🌱 Start her</a><a href="#ordbog">🔤 Ordbog</a><a href="#islam">💡 Forstå islam</a><a href="#foraeldre">🏡 Forældre</a><a href="#app">📲 Nour som app</a><a href="#mening">⭐ Ris og ros</a><a href="#privatliv">🔒 Privatliv og kontakt</a></div>
 
 <div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mb" id="mbody"></div></div>
 <div class="dim" id="dim"></div>
@@ -1246,7 +1251,7 @@ var TI=null;function titel(){if(!TI)return;var f=A.filter(function(x){return x.d
 document.addEventListener('DOMContentLoaded',function(){TI=document.title;titel()});
 function gaa(first){var id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}id=id||'top';var el=document.getElementById(id);if(!el||!(el.closest('[data-v]')||el.closest('footer'))){id='top';el=document.getElementById(id)}
  var h=el.closest('[data-v]'),v=h?h.dataset.v:(nu||'hjem'),ny=v!==nu;
- if(ny){if(v==='mening'&&nu){var q=document.getElementById('mnh');q.value=nu;if(!q.value||nu==='hjem')q.value='alt'}if(typeof stopAll==='function'&&!first&&!document.getElementById('film'))stopAll();if(!first)document.documentElement.classList.add('skift');A.forEach(function(x){x.classList.toggle('vis',x.dataset.v===v)});nu=v;document.documentElement.dataset.side=v;titel();document.getElementById('vigtigt').open=v==='hjem';
+ if(ny){if(v==='mening'&&nu){var q=document.getElementById('mnh');q.value=nu;if(!q.value||nu==='hjem')q.value='alt'}if(typeof stopAll==='function'&&!first&&!document.getElementById('film'))stopAll();if(!first)document.documentElement.classList.add('skift');A.forEach(function(x){x.classList.toggle('vis',x.dataset.v===v)});nu=v;document.documentElement.dataset.side=v;titel();if(v==='ramadan')import('/nour/ramadan.js?v=1').then(function(m){m.vis()}).catch(function(e){console.error(e);document.getElementById('ramk').textContent='Kalenderen kunne ikke hentes. Tjek internettet, og prøv igen.'});document.getElementById('vigtigt').open=v==='hjem';
   N.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('[data-v]');if(d&&d.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});dispatchEvent(new Event('resize'))}
  if(el.tagName==='DETAILS')el.open=true;
  var f=A.filter(function(x){return x.dataset.v===v})[0];if(el===f||id==='top')scrollTo(0,0);else el.scrollIntoView({block:'start'})}
