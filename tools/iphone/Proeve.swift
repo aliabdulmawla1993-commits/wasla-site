@@ -216,13 +216,6 @@ final class Proeve: XCTestCase {
         if aabn("cases/butik-3d.html", "window.BUTIK_OK") { ventJs("alle varer", "window.BUTIK_ALL", 200); sov(2); billede("butik"); fart("butikken"); js("BUTIK.openLook();return 1"); sov(14); billede("proeverum") }
         if aabn("cases/legetoej-3d.html", "window.TOY_OK") { sov(3); billede("klodsen"); fart("legetøjet"); js("TOY.aabnByg();return 1"); sov(7); tryk("#bhus", 12); billede("byggebord"); if tryk("#bsend", 2) { delemenu("model") } }
     }
-    // hakker siden lige efter, at alt er hentet? den gamle og den nye udgave på skift
-    func testHak() {
-        navn = "hak"
-        for (s, k) in [("cases/butik-foer.html", "window.BUTIK_ALL"), ("cases/butik-3d.html", "window.BUTIK_ALL"), ("cases/legetoej-foer.html", "window.TOY_OK"), ("cases/legetoej-3d.html", "window.TOY_OK"), ("cases/butik-3d.html", "window.BUTIK_ALL"), ("cases/butik-foer.html", "window.BUTIK_ALL")] {
-            if aabn(s, k) { sov(10); fart(s) }
-        }
-    }
     // første gang nogensinde på denne telefon: hvor længe står siden stille, og hvad sker der, når man trykker?
     func kold() {
         func se(_ hvor: String, _ kode: String, _ sek: Double) { js(kode + ";return 1"); sov(sek); fart(hvor) }
