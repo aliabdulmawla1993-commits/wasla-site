@@ -1,0 +1,18 @@
+# Henter oversættelserne fra QuranEnc.com og lægger dem på grenen nour-oversaettelser-data. Udgiver intet.
+name: Oversættelser fra QuranEnc
+on:
+  push:
+    branches: [nour-oversaettelser-hent]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 hent.py
+      - run: |
+          cd ud && git init -q -b nour-oversaettelser-data . && git config user.name Wasla && git config user.email aliabdulmawla1993-commits@users.noreply.github.com
+          git add -A && git commit -q -m "Oversættelser fra QuranEnc.com, uændret" 
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-oversaettelser-data
