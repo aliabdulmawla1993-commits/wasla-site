@@ -10,8 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test12StraksNy', gange: 5}
-          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test12StraksNy', gange: 5}
+          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test13Tilbage', gange: 1}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 65
     env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}
@@ -45,7 +44,7 @@ jobs:
           node tools/iphone/server.mjs /tmp/uden 8106 /tmp/skud/log-8106.txt sen & node tools/iphone/server.mjs "$PWD" 8107 /tmp/skud/log-8107.txt senfrisk &
           sleep 2; cd tools/iphone
           vaek() { for i in 1 2 3 4; do xcrun simctl openurl "$U" http://localhost:8102/nour/icon-192.png && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; }
-          koer() { xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -test-iterations ${{ matrix.gange }} $(for p in $1; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -1500; }
+          koer() { xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO ${{ matrix.gange > 1 && format('-test-iterations {0}', matrix.gange) || '' }} $(for p in $1; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -1500; }
           if [ -n "${{ matrix.sprog }}" ]; then
             for L in ${{ matrix.sprog }}; do
               case $L in da) T=da-DK;; ar) T=ar;; tr) T=tr-TR;; *) T=en-US;; esac
