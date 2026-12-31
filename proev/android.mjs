@@ -2,9 +2,11 @@
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import puppeteer from "puppeteer-core";
+import { forbind } from "./gammel.mjs";
 
 const ud = process.argv[2], ID = "com.mitnour.app";
 const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 }), sh = (c) => adb("shell", c).toString().trim();
+const API = +sh("getprop ro.build.version.sdk");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 const check = (ok, what, more = "") => { console.log(`${ok ? "OK  " : "FEJL"} ${what} ${more}`); if (!ok) bad++; };
@@ -16,6 +18,7 @@ async function page() {
     const pid = sh(`pidof ${ID} || true`);
     if (pid) try {
       adb("forward", "tcp:9222", `localabstract:webview_devtools_remote_${pid}`);
+      if (API < 34) { const g = await forbind("http://127.0.0.1:9222"); if (g) return g; throw new Error("ikke klar"); }
       const b = await Promise.race([puppeteer.connect({ browserURL: "http://127.0.0.1:9222", defaultViewport: null, protocolTimeout: 90_000 }), wait(15_000).then(() => { throw new Error("svarer ikke"); })]), p = (await b.pages())[0];
       if (p) { p.done = () => b.disconnect(); return p; }
     } catch { /* ikke klar endnu */ }
@@ -105,7 +108,7 @@ await p.evaluate(() => { location.hash = "bon"; }); await wait(1200); await tryk
 const g = await p.evaluate(() => ({ ci, gps, note: document.querySelector("#ptNote").textContent, tekst: document.querySelector("#gpsM").textContent })); check(g.ci === "gps" && g.gps, "bønnetider efter placeringen", JSON.stringify(g));
 
 // ── Påmindelser ──
-if (+sh("getprop ro.build.version.sdk") >= 33) sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(800); // ældre telefoner spørger ikke
+if (API >= 33) sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(800); // ældre telefoner spørger ikke
 await p.evaluate(() => { for (const i of document.querySelectorAll(".budb input")) i.click(); }); await wait(4000); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(800); shot("12-paamindelser");
 const vent = await p.evaluate(async () => (await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length); check(vent === 60, "påmindelser er lagt på telefonen", String(vent));
 const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefonen har dem i sin liste", al);
