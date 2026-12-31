@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mit Nour</title>
+<!-- Vises kun, når telefonens indbyggede browser (Android System WebView) er for gammel til Mit Nour. Skrevet, så også en meget gammel telefon kan vise den -->
+<style>
+html,body{margin:0;background:#0d1433;color:#fff;font:18px/1.55 sans-serif}
+main{max-width:30em;margin:0 auto;padding:48px 24px}
+h1{font-size:26px;line-height:1.3;margin:16px 0 8px;color:#ffcf6b}
+ol{margin:20px 0;padding:0 1.4em}li{margin:0 0 12px}
+bdi{white-space:nowrap}
+</style>
+</head>
+<body><main><div style="font-size:44px" aria-hidden="true">🌙</div><h1 id="h"></h1><p id="p"></p><ol id="o"></ol></main>
+<script>
+var T = {
+  da: ['Telefonen skal opdateres først', 'Mit Nour bruger den browser, der er bygget ind i telefonen, og den er for gammel. Det er gratis at opdatere den. Bed en voksen om hjælp:', 'Åbn Google Play.', 'Søg efter <bdi>Android System WebView</bdi>, og tryk Opdater.', 'Gør det samme med Google Chrome.', 'Åbn Mit Nour igen.'],
+  en: ['Your phone needs an update first', 'Mit Nour uses the browser that is built into the phone, and it is too old. Updating it is free. Ask a grown-up for help:', 'Open Google Play.', 'Search for <bdi>Android System WebView</bdi> and tap Update.', 'Do the same with Google Chrome.', 'Open Mit Nour again.'],
+  ar: ['يحتاج الهاتف إلى تحديث أولًا', 'يستخدم Mit Nour المتصفح المدمج في الهاتف، وهو قديم جدًا. التحديث مجاني. اطلب المساعدة من شخص كبير:', 'افتح Google Play.', 'ابحث عن <bdi>Android System WebView</bdi> واضغط على تحديث.', 'افعل الشيء نفسه مع Google Chrome.', 'افتح Mit Nour من جديد.'],
+  ur: ['پہلے فون کو اپ ڈیٹ کرنا ہوگا', 'Mit Nour فون کے اندر موجود براؤزر استعمال کرتا ہے، اور وہ بہت پرانا ہے۔ اپ ڈیٹ مفت ہے۔ کسی بڑے سے مدد لیں:', 'Google Play کھولیں۔', '<bdi>Android System WebView</bdi> تلاش کریں اور اپ ڈیٹ دبائیں۔', 'Google Chrome کے ساتھ بھی یہی کریں۔', 'Mit Nour دوبارہ کھولیں۔'],
+  fa: ['ابتدا باید گوشی به‌روز شود', 'Mit Nour از مرورگر داخلی گوشی استفاده می‌کند و آن خیلی قدیمی است. به‌روزرسانی رایگان است. از یک بزرگ‌تر کمک بگیرید:', 'Google Play را باز کنید.', '<bdi>Android System WebView</bdi> را جست‌وجو کنید و به‌روزرسانی را بزنید.', 'همین کار را با Google Chrome انجام دهید.', 'Mit Nour را دوباره باز کنید.'],
+  ku: ['Divê pêşî telefon were nûkirin', 'Mit Nour geroka ku di telefonê de ye bi kar tîne, û ew pir kevn e. Nûkirin belaş e. Ji mezinekî alîkariyê bixwaze:', 'Google Play veke.', 'Li <bdi>Android System WebView</bdi> bigere û li Update bixe.', 'Heman tiştî bi Google Chrome re bike.', 'Mit Nour dîsa veke.'],
+  tr: ['Önce telefonun güncellenmesi gerekiyor', 'Mit Nour, telefonda yerleşik olan tarayıcıyı kullanır ve bu tarayıcı çok eski. Güncelleme ücretsizdir. Bir büyüğünden yardım iste:', 'Google Play\'i aç.', '<bdi>Android System WebView</bdi> uygulamasını ara ve Güncelle\'ye dokun.', 'Aynısını Google Chrome için de yap.', 'Mit Nour\'u yeniden aç.']
+};
+var n = (navigator.language || 'en').toLowerCase(), l = /^(ckb|ku|kmr)/.test(n) ? 'ku' : /^(nb|nn|no|sv|fo)/.test(n) ? 'da' : T[n.slice(0, 2)] ? n.slice(0, 2) : 'en', t = T[l];
+document.documentElement.lang = l; if (/^(ar|ur|fa)$/.test(l)) document.documentElement.dir = 'rtl';
+document.getElementById('h').textContent = t[0]; document.getElementById('p').textContent = t[1];
+document.getElementById('o').innerHTML = '<li>' + t.slice(2).join('</li><li>') + '</li>';
+</script></body></html>
