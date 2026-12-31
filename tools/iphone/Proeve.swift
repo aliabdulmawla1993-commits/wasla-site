@@ -86,9 +86,10 @@ final class Proeve: XCTestCase {
     func test1NySafari() { iSafari("ny", 8102) }
     // telefonen låses, så snart titlen læses, og nettet er langsomt: går historien i gang alligevel? 8106 = uden det stille spor, 8107 = med
     func straks(_ n: String, _ port: Int) {
-        navn = n
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da#historier")!)
-        guard vent(120, "siden er åben", { self.log(port).contains { $0.contains("rullet frem") } }) else { billede("0-siden-aaben"); return }
+        navn = n; safari.terminate(); sov(3)  // en film fra forrige gang må ikke holde Safari vågen
+        let foer = log(port).count
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da&ny=\(foer)#historier")!)
+        guard vent(120, "siden er åben", { self.log(port).dropFirst(foer).contains { $0.contains("rullet frem") } }) else { billede("0-siden-aaben"); return }
         lukTips(safari)
         guard startFilm(safari, port, 2) else { return }
         laas(safari, port, 70, foer: 0)

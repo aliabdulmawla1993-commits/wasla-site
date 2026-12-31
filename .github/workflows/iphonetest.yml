@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test13Tilbage', gange: 1}
           - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test12StraksNy', gange: 5}
+          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test12StraksNy', gange: 5}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 65
     env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}
@@ -42,7 +42,7 @@ jobs:
           mkdir -p /tmp/skud; U="$(cat /tmp/udid)"
           node tools/iphone/server.mjs "$PWD" 8102 /tmp/skud/log-8102.txt & node tools/iphone/server.mjs /tmp/gammel 8101 /tmp/skud/log-8101.txt &
           node tools/iphone/server.mjs "$PWD" 8103 /tmp/skud/log-8103.txt udensw & node tools/iphone/server.mjs "$PWD" 8104 /tmp/skud/log-8104.txt udenclaim & node tools/iphone/server.mjs "$PWD" 8105 /tmp/skud/log-8105.txt haenger &
-          node tools/iphone/server.mjs /tmp/uden 8106 /tmp/skud/log-8106.txt sen & node tools/iphone/server.mjs "$PWD" 8107 /tmp/skud/log-8107.txt sen &
+          node tools/iphone/server.mjs /tmp/uden 8106 /tmp/skud/log-8106.txt sen & node tools/iphone/server.mjs "$PWD" 8107 /tmp/skud/log-8107.txt senfrisk &
           sleep 2; cd tools/iphone
           vaek() { for i in 1 2 3 4; do xcrun simctl openurl "$U" http://localhost:8102/nour/icon-192.png && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; }
           koer() { xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO -test-iterations ${{ matrix.gange }} $(for p in $1; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -1500; }

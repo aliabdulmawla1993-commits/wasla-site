@@ -9,7 +9,9 @@ const svar=(q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
  if(variant==='haenger'&&/historie-nuh-1\.mp3$/.test(p))return;
  if(variant==='haenger'&&p==='/nour/pakke.php'&&!q.ventet){q.ventet=true;return setTimeout(()=>svar(q,r),8000)}
  /* langsomt net: historiens lyd er 20 sekunder om at komme, men titlen kommer med det samme */
- if(variant==='sen'&&(p==='/nour/pakke.php'||/\/historie-nuh-[^/]*\.mp3$/.test(p))&&!q.ventet){q.ventet=true;return setTimeout(()=>svar(q,r),20000)}
+ /* senfrisk: det samme, men som første besøg hver gang: ingen hjælper til "uden internet", og intet bliver gemt */
+ if(variant==='senfrisk'&&p.endsWith('sw.js')){r.writeHead(404);return r.end()}
+ if(/^sen/.test(variant)&&(p==='/nour/pakke.php'||/\/historie-nuh-[^/]*\.mp3$/.test(p))&&!q.ventet){q.ventet=true;return setTimeout(()=>svar(q,r),20000)}
  if(p==='/__spion.js'){r.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'});return r.end(spion)}
  /* det samme svar som nour/pakke.php giver på webhotellet */
  if(p==='/nour/pakke.php'){const Q=new URL(q.url,'http://x').searchParams,h=Q.get('h'),l=Q.get('l')||'da',alt=Q.get('d')==='alt',L=rod+'/cases/nour-lyd/',R=h==='hadith'?/^(hadith-\d+-(da|ar)|laer-hadith-\d+-[a-z](-\d)?)\.mp3$/:new RegExp('^(historie-'+h+'-\\d+(x\\d+)?'+(alt?'|laer-'+h+'-[a-z](-\\d)?':'')+')\\.mp3$'),F=new Map();
@@ -21,7 +23,7 @@ const svar=(q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
  if(NAVN&&p.endsWith('manifest.json')){r.writeHead(200,{'Content-Type':T['.json'],'Cache-Control':'no-cache'});return r.end(fs.readFileSync(f,'utf8').replace('"short_name": "Mit Nour"','"short_name": "'+NAVN+'"'))}
  if(variant==='udenclaim'&&p.endsWith('sw.js')){r.writeHead(200,{'Content-Type':T['.js'],'Cache-Control':'no-cache'});return r.end(fs.readFileSync(f,'utf8').replace('.then(()=>self.clients.claim())',''))}
  if(p.endsWith('.html')){let h=fs.readFileSync(f,'utf8').replace('</body>','<script src="/__spion.js"></script></body>');if(NAVN)h=h.replace('content="Mit Nour"','content="'+NAVN+'"');if(variant==='udensw')h=h.replace('if("serviceWorker"in navigator)addEventListener("load"','if(0)addEventListener("load"');r.writeHead(200,{'Content-Type':T['.html'],'Cache-Control':'no-cache'});return r.end(h)}
- const n=fs.statSync(f).size,h={'Content-Type':T[path.extname(f)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache'},m=/bytes=(\d*)-(\d*)/.exec(q.headers.range||'');
+ const n=fs.statSync(f).size,h={'Content-Type':T[path.extname(f)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':variant==='senfrisk'?'no-store':'no-cache'},m=/bytes=(\d*)-(\d*)/.exec(q.headers.range||'');
  if(m){const a=m[1]?+m[1]:n-+m[2],z=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;r.writeHead(206,{...h,'Content-Range':`bytes ${a}-${z}/${n}`,'Content-Length':z-a+1});return fs.createReadStream(f,{start:a,end:z}).pipe(r)}
  r.writeHead(200,{...h,'Content-Length':n});fs.createReadStream(f).pipe(r)};
 http.createServer(svar).listen(+port,()=>console.log('klar',port));
