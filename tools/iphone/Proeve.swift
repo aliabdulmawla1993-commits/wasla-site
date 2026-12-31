@@ -5,6 +5,9 @@ import UIKit
 final class Proeve: XCTestCase {
     let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     let hjem = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    let vindue = XCUIApplication(bundleIdentifier: "dk.wasla.vindue") // som når et link åbnes inde i Instagram eller Facebook
+    var iApp = false
+    var app: XCUIApplication { iApp ? vindue : safari }
     static var nr = Int(Date().timeIntervalSince1970)
     var navn = "", sti = "", nrB = 0
     var dx: CGFloat = 0, dy: CGFloat = 0
@@ -51,10 +54,11 @@ final class Proeve: XCTestCase {
         sig("\(hvad): NEJ på \(Int(sek)) s"); return false
     }
     func punkt(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
-        safari.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: x, dy: y))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: x, dy: y))
     }
     static var tips = 0
     func lukTips() {
+        if iApp { return }
         Proeve.tips += 1; if Proeve.tips > 3 { return } // Safaris egne tip kommer kun de første gange
         for n in ["Close", "Dismiss", "Not Now", "Continue", "OK", "Got It"] {
             let b = safari.buttons[n].firstMatch
@@ -64,7 +68,7 @@ final class Proeve: XCTestCase {
     // hvor på skærmen ligger siden? Et tryk på et usynligt lag fortæller det
     func maal() {
         js("window.__k=null;document.getElementById('__kal')?.remove();const d=document.createElement('div');d.id='__kal';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.004);touch-action:none';for(const n of ['touchstart','pointerdown'])d.addEventListener(n,e=>{const p=e.touches?e.touches[0]:e;if(e.cancelable)e.preventDefault();e.stopPropagation();window.__k=window.__k||[p.clientX,p.clientY];},{passive:false});document.documentElement.append(d);return 1")
-        let f = safari.windows.firstMatch.frame, x = f.width * 0.5, y = f.height * 0.42
+        let f = app.windows.firstMatch.frame, x = f.width * 0.5, y = f.height * 0.42
         punkt(x, y).tap(); sov(1)
         let s = js("const k=window.__k;document.getElementById('__kal')?.remove();return k"), a = tal(s)
         if a.count == 2 { dx = x - CGFloat(a[0]); dy = y - CGFloat(a[1]); sig("siden begynder \(Int(dx)), \(Int(dy)) inde på skærmen \(Int(f.width))x\(Int(f.height))") } else { sig("KUNNE IKKE MÅLE: \(s)") }
@@ -77,13 +81,13 @@ final class Proeve: XCTestCase {
         punkt(CGFloat(a[0]) + dx, CGFloat(a[1]) + dy).tap(); sov(efter); return true
     }
     func traek(_ x0: CGFloat, _ y0: CGFloat, _ x1: CGFloat, _ y1: CGFloat) {
-        let f = safari.windows.firstMatch.frame
+        let f = app.windows.firstMatch.frame
         punkt(f.width * x0, f.height * y0).press(forDuration: 0.05, thenDragTo: punkt(f.width * x1, f.height * y1)); sov(1)
     }
     func fart(_ hvor: String) { sov(4.5); sig("BILLEDER I SEKUNDET, \(hvor): \(js("return window.__fps+' · bredde '+document.documentElement.scrollWidth+' af '+innerWidth")))") }
     func aabn(_ side: String, _ klar: String, _ sek: Double = 200) -> Bool {
         sti = side.components(separatedBy: "?")[0].components(separatedBy: "#")[0]
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/\(side)")!)
+        if iApp { vindue.terminate(); vindue.launchArguments = ["http://localhost:8102/\(side)"]; vindue.launch() } else { XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/\(side)")!) }
         sov(5); lukTips()
         guard ventJs("åbner", klar, sek) else { billede("aabner-ikke"); return false }
         sov(2); lukTips(); maal(); return true
@@ -91,22 +95,22 @@ final class Proeve: XCTestCase {
     func delemenu(_ hvad: String) {
         var ja = false
         for _ in 0..<14 {
-            if safari.otherElements["ActivityListView"].firstMatch.exists || hjem.otherElements["ActivityListView"].firstMatch.exists { ja = true; break }
+            if app.otherElements["ActivityListView"].firstMatch.exists || hjem.otherElements["ActivityListView"].firstMatch.exists { ja = true; break }
             sov(1)
         }
         sig("DELEMENU, \(hvad): \(ja ? "JA" : "NEJ")"); billede("del-\(hvad)")
-        for n in ["Close", "header.closeButton"] { let b = safari.buttons[n].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
+        for n in ["Close", "header.closeButton"] { let b = app.buttons[n].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
         sov(2.5)
         // nogle menuer lukker kun, når man trykker ved siden af dem
         for _ in 0..<4 {
-            if !safari.otherElements["ActivityListView"].firstMatch.exists && !hjem.otherElements["ActivityListView"].firstMatch.exists { return }
-            let f = safari.windows.firstMatch.frame; punkt(f.width * 0.5, 70).tap(); sov(2)
+            if !app.otherElements["ActivityListView"].firstMatch.exists && !hjem.otherElements["ActivityListView"].firstMatch.exists { return }
+            let f = app.windows.firstMatch.frame; punkt(f.width * 0.5, 70).tap(); sov(2)
         }
         sig("DELEMENUEN, \(hvad): blev ikke lukket")
     }
     // kunden svarer på en besked og kommer tilbage: tegner siden stadig?
     func vaekOgTilbage(_ hvad: String, _ klar: String) {
-        XCUIDevice.shared.press(.home); sov(14); safari.activate(); sov(6)
+        XCUIDevice.shared.press(.home); sov(14); app.activate(); sov(6)
         sig("VÆK OG TILBAGE, \(hvad): klar=\(js("return !!(\(klar))"))"); fart("\(hvad) efter hjemmeskærmen"); billede("tilbage-\(hvad)")
     }
     // telefonen smider billedet væk for altid: hentes siden igen?
@@ -188,7 +192,28 @@ final class Proeve: XCTestCase {
     func testTaarn() {
         navn = "taarn"
         guard aabn("cases/bolig-3d.html", "window.BOLIG_OK") else { return }
-        sov(3); billede("start"); fart("tårnet"); traek(0.75, 0.4, 0.35, 0.4); js("BOLIG.tilRum(9,'tv','stue');return 1"); sov(9); billede("stuen"); fart("stuen"); paaTvaers("taarn")
+        sov(3); billede("start"); fart("tårnet"); traek(0.75, 0.4, 0.35, 0.4); js("BOLIG.tilRum(9,'tv','stue');return 1"); sov(9); billede("stuen"); fart("stuen"); paaTvaers("taarn"); vaekOgTilbage("taarn", "window.BOLIG_OK"); mistet("taarn", "window.BOLIG_OK")
+    }
+    // de samme sider inde i en app: her lander folk, når de trykker på linket i et opslag
+    func testInstagram() {
+        iApp = true; navn = "insta"
+        let film = "const o=[...BIO.VID.values()][0],v=o&&o.v;return v?'film: står stille='+v.paused+' tid='+v.currentTime.toFixed(1)+' lærred='+(BIO.paa&&BIO.paa.tagName):'ingen film'"
+        if aabn("cases/bolig-3d.html", "window.BOLIG_OK") {
+            sov(3); billede("taarn"); fart("tårnet"); sig("KAN: " + js("return 'del='+typeof navigator.share+' kopiér='+typeof (navigator.clipboard&&navigator.clipboard.writeText)+' optag='+typeof window.MediaRecorder+' '+navigator.userAgent.slice(-60)"))
+            js("BOLIG.tilRum(9,'tv','stue');return 1"); sov(9); billede("taarn-stue"); fart("stuen"); vaekOgTilbage("taarn", "window.BOLIG_OK")
+        }
+        if aabn("cases/bio.html", "window.BIO_OK") {
+            sov(4); sig(js(film)); billede("biograf"); fart("salen")
+            if tryk("#best", 6) { sig(js(film)); billede("biograf-plads"); sov(3); sig(js(film)) }
+            if tryk("#del", 2) { delemenu("udsigt") }
+        }
+        if aabn("cases/ferie-3d.html", "window.SOLVIG_OK") { sov(5); billede("villa"); fart("villaen"); js("SOLVIG.jump(5,5,0);return 1"); sov(6); billede("villa-terrasse"); fart("terrassen") }
+        if aabn("cases/stadion.html", "window.STADION_OK") {
+            sov(5); billede("stadion"); fart("stadion"); tryk("#aB", 3); if tryk("#best", 6) { billede("stadion-plads") }
+            tryk("#fMaal", 6); if ventJs("knappen til filmen", "!document.getElementById('delM').hidden", 90) { tryk("#delM", 6); if ventJs("filmen er færdig", "ST.kFil", 120) { sov(2); billede("stadion-film"); if tryk("#fDel", 2) { delemenu("film") } } }
+        }
+        if aabn("cases/butik-3d.html", "window.BUTIK_OK") { ventJs("alle varer", "window.BUTIK_ALL", 200); sov(2); billede("butik"); fart("butikken"); js("BUTIK.openLook();return 1"); sov(14); billede("proeverum") }
+        if aabn("cases/legetoej-3d.html", "window.TOY_OK") { sov(3); billede("klodsen"); fart("legetøjet"); js("TOY.aabnByg();return 1"); sov(7); tryk("#bhus", 12); billede("byggebord"); if tryk("#bsend", 2) { delemenu("model") } }
     }
     func testNavne() { navn = "navne"; if aabn("navne/", "document.querySelectorAll('.nv a').length>20", 60) { billede("navne") } }
 }
