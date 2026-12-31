@@ -74,7 +74,7 @@ var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:1,NOSCRIPT:1,SVG:1};
 var ATTR=['placeholder','aria-label','title','alt'];
 /* mens siden læses, kan den allersidste tekst være skåret midt over; den venter, til resten er kommet */
 var hale=null,sidst=function(n){for(;n&&n!==document;n=n.parentNode)if(n.nextSibling)return false;return true};
-function node(n){var v=n.nodeValue;if(!v||!/[A-Za-zÆØÅæøå]/.test(v))return;if(document.readyState==='loading'&&sidst(n)){hale=n;return}var pe=n.parentElement;if(pe&&pe.closest('[data-nt]'))return;var t=tr(v);if(t&&t!==K(v)){var a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];n.nodeValue=a+t+b}}
+function node(n){var v=n.nodeValue;if(!v||!/[A-Za-zÆØÅæøå]/.test(v))return;if(document.readyState==='loading'&&sidst(n)){hale=n;return}var pe=n.parentElement;if(pe&&(pe.tagName==='FONT'||pe.closest('[data-nt]')))return;/* FONT: ord, som browserens egen oversætter har sat ind. Rettede vi i dem, blev de to ved i det uendelige */var t=tr(v);if(t&&t!==K(v)){var a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];n.nodeValue=a+t+b}}
 function el(e){if(SKIP[e.tagName]||e.closest&&e.closest('[data-nt]'))return;ATTR.forEach(function(k){var v=e.getAttribute&&e.getAttribute(k);if(v){var t=tr(v);if(t&&t!==v)e.setAttribute(k,t)}})}
 function walk(root){if(root.nodeType===3){if(root.parentNode&&!SKIP[root.parentNode.tagName])node(root);return}
  if(root.nodeType!==1||SKIP[root.tagName])return;el(root);
@@ -99,7 +99,7 @@ var LANGS=window.NOUR_LANGS,O=window.NOUR_ORD(),L=O.L,K=O.K,REV=O.REV,tr=O.tr,wo
 var hd=document.querySelector('header .hd');
 if(hd){var box=document.createElement('div');box.className='lng';
  var cur=LANGS.filter(function(x){return x[0]===L})[0];
- box.innerHTML='<button class="lngb" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b></b></button><div class="lngm" role="menu" data-nt hidden></div>';
+ box.innerHTML='<button class="lngb" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b></b></button><div class="lngm" role="menu" data-nt translate="no" hidden></div>';
  box.querySelector('b').textContent=cur[1];box.querySelector('.lngb').setAttribute('aria-label',(L==='da'?'Sprog':(tr('Sprog')||'Sprog'))+': '+cur[1]);
  var menu=box.querySelector('.lngm');
  LANGS.forEach(function(x){var b=document.createElement('button');b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',x[0]===L);b.lang=x[0];b.dir=window.NOUR_RTL[x[0]]?'rtl':'ltr';b.textContent=x[1];b.onclick=function(){try{localStorage.setItem('nour_lang',x[0])}catch(e){}var u=location.href.replace(/([?&])sprog=[a-z]{2}&?/,'$1').replace(/[?&]$/,'');if(u!==location.href)location.replace(u);else location.reload()};menu.appendChild(b)});
