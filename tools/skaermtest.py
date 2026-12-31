@@ -1,4 +1,4 @@
-"""Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>"""
+"""Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>, kørt i mappen med siden"""
 import sys,json,urllib.request,urllib.parse
 import glob,os
 # historien om Nuh: alle klip efter hinanden (48 kbit), ni pauser og lidt stilhed til sidst

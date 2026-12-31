@@ -73,7 +73,26 @@ with sync_playwright() as p:
             try: g.reload(wait_until='domcontentloaded',timeout=30000);g.wait_for_timeout(2500);P('uden internet: siden åbner',g.evaluate("document.querySelectorAll('#stories .sfilm').length")==26)
             except Exception as e: P('uden internet: siden åbner',False,e)
             c.close()
-    for navn,f in (('udgaven',del0),('sider og sprog',del1),('delte links',del2),('film',del3),('sura, spil og bønnetider',del4),('uden internet',del5)):
+    # 6. historiernes sider, sidekortet og siden, hvor en imam kan læse med
+    def del6():
+        c=K();g=side(c);er.clear();g.goto(U+'/historie/nuh/');g.wait_for_timeout(1500)
+        if not g.evaluate("!!document.querySelector('.st')&&!document.getElementById('mod')"): print('historierne har ikke egne sider i den her udgave');c.close();return
+        q=json.loads(g.evaluate("(async()=>{const x=await fetch('/sitemap.xml'),t=await x.text(),L=[...t.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]),r=await fetch('/robots.txt').then(r=>r.text());return JSON.stringify({s:x.status,n:L.length,x:new Set(L).size,r,sti:L.slice(1).map(u=>new URL(u).pathname)})})()"))
+        P('sidekortet: 79 adresser, og robots.txt peger på det',q['s']==200 and q['n']==79 and q['x']==79 and 'sitemap.xml' in q['r'],{k:v for k,v in q.items() if k!='sti'})
+        for st in q['sti'][::13]: P('sidekortets side findes '+st,g.evaluate("u=>fetch(u).then(async r=>r.status===200&&/<h1>/.test(await r.text()))",st));g.wait_for_timeout(250)
+        P('historien: kilden er et link, og billedet til deling findes',g.evaluate("(async()=>!!document.querySelector('.kil a[href^=\"https://quran.com/\"]')&&(await fetch(document.querySelector('meta[property=\"og:image\"]').content.replace(/^https:\\/\\/[^/]+/,''))).status===200)()"))
+        P('historien: genfortalt med udgangspunkt i Koranen','med udgangspunkt i Koranen' in g.inner_text('.gen'),g.inner_text('.gen'))
+        for l in ('ur','ku'): g.goto(f'{U}/historie/nuh/{l}/');P(f'historien på {l} er ude af søgning',g.evaluate("document.querySelector('meta[name=robots]')?.content")=='noindex')
+        P('historiernes sider: ingen fejl',not er,er[:4]);c.close()
+        c=K();g=side(c);er.clear();g.goto(U+'/gennemlaes/')
+        for l in ('da','ar','ku'):
+            g.goto(f'{U}/gennemlaes/?sprog={l}');g.wait_for_selector('.li button',state='attached',timeout=30000);n=g.evaluate("[document.querySelectorAll('.li button').length,document.documentElement.scrollWidth-innerWidth,document.documentElement.dir]");P(f'gennemlæsning {l}',n[0]>100 and n[1]<=0 and n[2]==('rtl' if l=='ar' else 'ltr'),n)
+        g.goto(U+'/gennemlaes/?sprog=da');g.wait_for_selector('.li button',state='attached');g.click('#m>.b');g.wait_for_selector('.p[data-n="1"]');h=g.evaluate('location.hash');g.click('#bar .b:last-child');g.wait_for_function('h=>location.hash!==h',arg=h);h=g.evaluate('location.hash');g.click('.p[data-n="1"]');g.wait_for_selector('.ret textarea');g.keyboard.type('TEST af os selv');g.click('#bar .b:last-child');g.wait_for_function('h=>location.hash!==h',arg=h);g.click('.til');g.wait_for_selector('.af');P('gennemlæsning: læst og rettet huskes',g.evaluate("[document.querySelectorAll('.li .ok').length,document.querySelectorAll('.li .re').length]")==[1,1])
+        if M=='chromium':# kun én rigtig besked til serveren, mærket TEST
+            g.click('#bar .b');g.wait_for_selector('.in input');g.fill('.in input[type=text]','TEST');g.click('.in button[type=submit]');P('gennemlæsning: serveren tager imod',vent(g,"!document.querySelector('.in input')&&/Vi har fået det/.test(document.querySelector('.in').textContent)",20000),g.inner_text('.in'))
+        P('gennemlæsning: ingen fejl',not er,er[:4]);c.close()
+        c=K();g=side(c);g.goto(U+'/?sprog=da#mening');g.wait_for_timeout(1500);P('linket til gennemlæsningen står under Skriv til os',g.is_visible('#mening a[href="/gennemlaes/"]'));c.close();print(M,'historiernes sider og gennemlæsning ok',flush=True)
+    for navn,f in (('udgaven',del0),('sider og sprog',del1),('delte links',del2),('film',del3),('sura, spil og bønnetider',del4),('uden internet',del5),('historiernes sider og gennemlæsning',del6)):
         try: f()
         except Exception as e: P(f'delen {navn} nåede til ende',False,repr(e))
     b.close()
