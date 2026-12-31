@@ -1,0 +1,21 @@
+starter ikke endnu 0 Message: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and waiting for its RWIApplication to appear.; For documentation on this error, please visit: https://www.
+starter ikke endnu 1 Message: Service /usr/bin/safaridriver unexpectedly exited. Status code was: 1
+
+SAFARI 26.5 iPhone 17 axe True
+AXE tryk 200,400: Error: The input was refused. No input was sent.
+RAMTE None visualViewport [402, 714, 1, 402, 874]
+FORSKYDNING None
+foer gourmet STOP Message: 
+foer sneaker STOP Message: 
+foer parfume STOP Message: 
+foer husmodel zoom før/efter tryk i feltet: 1 1 []
+foer chat STOP Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementnotinteractableexception
+foer qr-felt pnavn zoom 1 værdi '' []
+intet billede foer-qr-felt Command '['xcrun', 'simctl', 'io', '2842ADE0-EA39-4B18-B79F-3874B9EB5ECE', 'screenshot', '/Users/run
+nu gourmet åbnet med tryk: 0 vinduer efter tryk på krydset: 1 selenium [] | åbning: []
+nu sneaker åbnet med tryk: 0 vinduer efter tryk på krydset: 1 selenium [] | åbning: []
+nu parfume åbnet med tryk: 0 vinduer efter tryk på krydset: 1 selenium [] | åbning: []
+nu husmodel zoom før/efter tryk i feltet: 1 1 []
+nu chat STOP Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementnotinteractableexception
+nu qr-felt pnavn zoom 1 værdi '' []
+intet billede nu-qr-felt Command '['xcrun', 'simctl', 'io', '2842ADE0-EA39-4B18-B79F-3874B9EB5ECE', 'screenshot', '/Users/run
