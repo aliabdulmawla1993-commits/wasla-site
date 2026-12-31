@@ -256,7 +256,7 @@ import {figur} from '/cases/figur.js?v=1';
 const $=id=>document.getElementById(id);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>n.toLocaleString('da-DK')+' kr.';
-const M='/media/legetoej/',V='3';
+const M='/media/legetoej/',V='4';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 
 /* ---------- renderer ---------- */
