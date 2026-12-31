@@ -36,8 +36,8 @@ for x in open('/tmp/skud/log.txt',encoding='utf8',errors='replace'):
 a=[i for i,x in enumerate(L) if x['h']=='### LÅST']; b=[i for i,x in enumerate(L) if x['h']=='### VÆKKES']
 if not(a and b): print('PRØVE FEJL telefonen blev ikke låst')
 else:
-    # telefonen samler nogle af sidens linjer sammen, mens den er låst. Derfor tæller det, hvor langt fortællingen er nået, når den vækkes
-    foer=[x for x in L[:a[-1]] if x['h']=='tid'][-1:]; inde=[x for x in L[a[-1]:] if x['h']=='tid' and not x['pause']]; efter=[x for x in inde if x['ur']>=L[b[-1]]['ur']][:1]; inde=efter or inde[-1:]
+    # telefonen samler nogle af sidens linjer sammen, mens den er låst, og den første linje bagefter kan være skrevet, efter at der er trykket pause. Derfor tæller det, hvor langt fortællingen er nået, når den vækkes
+    foer=[x for x in L[:a[-1]] if x['h']=='tid'][-1:]; inde=[x for x in L[a[-1]:] if x['h']=='tid']; efter=[x for x in inde if x['ur']>=L[b[-1]]['ur']][:1]; inde=efter or inde[-1:]
     gik=(inde[-1]['ur']-foer[0]['ur'])/1e3 if inde and foer else 0; laast=(L[b[-1]]['ur']-L[a[-1]]['ur'])/1e3; sek=inde[-1]['tid']-foer[0]['tid'] if gik else 0
     print('PRØVE','OK  ' if efter and laast>50 and sek>gik-5 else 'FEJL',f'stemmen fortsætter med låst telefon i {laast:.0f} s: fortalt {sek:.0f} s på {gik:.0f} s |','før',foer and (foer[0]['del'],foer[0]['tid']),'| sidst',inde and (inde[-1]['del'],inde[-1]['tid'],'skjult' if inde[-1]['skjult'] else 'synlig'))
 for x in L:
