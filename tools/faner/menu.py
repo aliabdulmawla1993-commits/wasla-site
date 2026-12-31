@@ -88,7 +88,7 @@ X = {
                fine=f'© {AAR} Wasla · wasla.dk · Photos in the examples are from Pexels.',
                g=[('guide', 'What does a website cost?'), ('sikker', 'Case: SikkerTrafikant'), ('saelg', 'Sell your home yourself')],
                rest=[('om', 'About Wasla'), ('cases', 'Cases'), ('eksempler', '33 examples'), ('priser', 'Prices and packages'), ('sprogpriser', 'Prices in five languages'), ('vilkaar', 'Terms of sale (Danish)'), ('privat', 'Privacy policy (Danish)')]),
-    'ar': dict(menu='القائمة', hjem='الصفحة الرئيسية لوصلة', under='اعرض صفحات ', book='احجز محادثة', skriv='أرسل رسالة', ord='وصلة كلمة عربية تعني التواصل.',
+    'ar': dict(menu='القائمة', hjem='Wasla، الصفحة الرئيسية', under='اعرض صفحات ', book='احجز محادثة', skriv='أرسل رسالة', ord='وصلة كلمة عربية تعني التواصل.',
                hjemmesider='المواقع', ydelser='الخدمات', wasla='وصلة', steder='', guider='بالدنماركية', wa='واتساب',
                fine=f'© {AAR} وصلة · wasla.dk · صور الأمثلة من Pexels.',
                g=[('guide', 'كم يكلف الموقع؟'), ('sikker', 'دراسة حالة: SikkerTrafikant'), ('saelg', 'بع منزلك بنفسك')],

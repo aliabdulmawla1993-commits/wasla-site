@@ -7,7 +7,7 @@
 .lhero .lead{margin-top:0;font-size:clamp(17.5px,1.5vw,20px);max-width:34em;color:#38426f}
 .lhero .lgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .lbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.krumme{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14.5px;color:#545e86;margin-bottom:26px}.krumme a{color:#1b36c8;text-decoration:none}.krumme a:hover{text-decoration:underline}
+.krumme{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14.5px;color:#545e86;margin-bottom:23px}.krumme a{color:#1b36c8;text-decoration:none;padding:3px 0}.krumme span{padding:3px 0}.krumme a:hover{text-decoration:underline}
 .sec{padding:96px 0}.sec.lys{background:#fff}.shead{margin-bottom:44px}
 .shead h2,.sec h2{font-size:clamp(32px,4.3vw,62px);line-height:1.03;text-wrap:balance}
 .shead p.mut{font-size:18px;max-width:42em}

@@ -374,7 +374,8 @@ section:not(.dark) h2 em{color:var(--ink)}
 @media(hover:hover){.fl a:hover{background:#1b36c8;border-color:#1b36c8;color:#eef2fa;transform:translateY(-4px)}.fl a:hover span{color:#ffb07c}}
 .fl a:focus-visible{outline:3px solid #1b36c8;outline-offset:3px}
 @media(max-width:1100px){.fl{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.fl{grid-template-columns:1fr 1fr;gap:10px}.fl a{min-height:112px;padding:16px}.fl b{font-size:18px;overflow-wrap:break-word}}
+@media(max-width:350px){.fl{--fl:minmax(0,1fr)}}
+@media(max-width:700px){.fl{grid-template-columns:var(--fl,repeat(2,minmax(0,1fr)));gap:10px}.fl a{min-height:112px;padding:16px}.fl b{font-size:18px;overflow-wrap:break-word}}
 #arbejde .ltpl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#arbejde .ltpl a{display:block;text-decoration:none;border-radius:20px;padding:10px 10px 18px;background:var(--cb);color:var(--ct);transition:transform .35s}
 #arbejde .li{display:block;aspect-ratio:4/4.4;border-radius:13px;overflow:hidden;margin-bottom:14px}#arbejde .li img{width:100%;height:100%;object-fit:cover}
 #arbejde .ltpl b{display:block;margin:0 6px;font-size:25px;font-weight:600;line-height:1.08}#arbejde .ltpl .x{display:block;margin:4px 6px 0;font-size:15px;opacity:.92}#arbejde .ltpl i{display:inline-block;margin:12px 6px 0;padding:5px 12px;border-radius:99px;font-style:normal;font-size:13px;font-weight:700;background:var(--ca);color:var(--cat)}

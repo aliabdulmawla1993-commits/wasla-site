@@ -1,7 +1,7 @@
 # alle sider i WebKit (Safaris motor) på telefonbredde: fejl i koden og tekst, der ikke bliver tegnet
 from wk import WK; import time,json,cv2,numpy as np,glob,os,sys
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'; L=[]
-for g in ['*.html','en/*.html','ar/*.html','ku/*.html','tr/*.html','cases/*.html','skabeloner/*.html','skabeloner/*/*.html','*/index.html','cases/*/index.html','*/cases/index.html','*/cases/*/index.html']: L+=glob.glob(R+g)
+for g in ['*.html','en/*.html','ar/*.html','ku/*.html','tr/*.html','cases/*.html','skabeloner/*.html','skabeloner/*/*.html','*/index.html','cases/*/index.html','en/*/index.html','ar/*/index.html','*/cases/*/index.html']: L+=glob.glob(R+g)
 L=sorted({f[len(R):] for f in L if not any(q in f for q in ('/_','/preview/','404.html','/some/'))}); print(len(L),'sider',flush=True); D3=('3d','stadion','bio','etage','resort')
 if len(sys.argv)>1: L=[f for f in L if any(a in f for a in sys.argv[1:])]
 b=None; ud=[]
