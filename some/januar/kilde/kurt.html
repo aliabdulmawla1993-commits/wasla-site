@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:BG;src:url(bg.woff2);font-weight:200 800}
+body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent}
+.t{position:absolute;left:0;right:0;top:292px;text-align:center;font:800 88px/93px BG;letter-spacing:-.022em;color:#fff6ea;text-shadow:0 4px 22px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.35)}
+.t span{visibility:hidden}.p{color:#ffb07c}
+</style><body><div class="t"><span>Du</span> <span>læser</span> <span>på</span> <span class="p">dansk,</span><br><span class="p">engelsk</span> <span class="p">eller</span> <span class="p">arabisk.</span></div>
+<script>const T=[327,330,333,336,340,344,347];
+function tegn(n){document.querySelectorAll('.t span').forEach((s,i)=>{s.style.visibility=n>=T[i]?'visible':'hidden';s.style.opacity=Math.max(0,Math.min(1,(n-T[i]+1)/3))})}
+document.fonts.load('800 88px BG').then(()=>document.fonts.ready).then(()=>window.klar=true)</script>
