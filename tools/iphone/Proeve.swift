@@ -197,6 +197,48 @@ final class Proeve: XCTestCase {
         b.tap(); sov(5)
         sig("DEL delemenuen: \(safari.otherElements["ActivityListView"].firstMatch.exists || XCUIApplication(bundleIdentifier: "com.apple.springboard").otherElements["ActivityListView"].firstMatch.exists)"); billede("2-delemenu")
     }
+    // Safaris tilbage-knap og strøget fra kanten: filmen, historien fra et delt link, og hvor man ender
+    func tilstand(_ port: Int) -> String {
+        let l = log(port).last { $0.contains("\"h\":\"TILSTAND\"") } ?? ""
+        return l.range(of: "\"film\"").map { String(l[$0.lowerBound...]) } ?? "ukendt"
+    }
+    func iRo(_ port: Int) -> Bool { let t = tilstand(port); return t.contains("\"film\":false,\"vindue\":false") && t.contains("\"tavs\":false") && t.contains("\"lyd\":false") }
+    func tilbageKnap() -> Bool {
+        for n in ["BackButton", "Back"] { let b = safari.buttons[n].firstMatch; if b.exists && b.isHittable && b.isEnabled { b.tap(); return true } }
+        return false
+    }
+    func stryg() {
+        let a = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.0, dy: 0.42)), b = safari.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.42))
+        a.press(forDuration: 0.06, thenDragTo: b, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+    func test13Tilbage() {
+        navn = "tilbage"; let port = 8102
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da#historier")!)
+        guard vent(120, "siden er åben", { self.log(port).contains { $0.contains("rullet frem") } }) else { billede("0-siden-aaben"); return }
+        lukTips(safari)
+        for (nr, hvordan) in ["knappen", "strøget"].enumerated() {
+            guard startFilm(safari, port, 2) else { sig("TILBAGE film, \(hvordan): FEJL, filmen kom ikke i gang"); continue }
+            sov(3); billede("\(nr)a-film")
+            if hvordan == "knappen" { if !tilbageKnap() { sig("TILBAGE fandt ikke Safaris tilbage-knap"); trae(safari, 9000); stryg() } } else { stryg() }
+            let ok = vent(12, "lukket") { self.iRo(port) }
+            sov(3); billede("\(nr)b-efter")
+            sig("TILBAGE film, \(hvordan): \(ok && iRo(port) && tilstand(port).contains("#historier") ? "OK" : "FEJL") | \(tilstand(port).prefix(140))")
+        }
+        for (nr, hvordan) in ["knappen", "strøget"].enumerated() {
+            let n = log(port).count
+            XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/historie/nuh/")!)
+            guard vent(90, "det delte link er åbent", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"TILSTAND\"") && $0.contains("\"vindue\":true") } }) else { sig("TILBAGE delt link: FEJL, historien åbnede ikke"); billede("\(nr)c-intet"); continue }
+            sov(3); billede("\(nr)c-delt")
+            let b = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Læs højt")).firstMatch
+            if b.waitForExistence(timeout: 15) { b.tap() } else { sig("fandt ikke Læs højt") }
+            vent(40, "der læses højt") { self.tilstand(port).contains("\"lyd\":true") }
+            sov(4)
+            if hvordan == "knappen" { if !tilbageKnap() { sig("TILBAGE fandt ikke Safaris tilbage-knap"); stryg() } } else { stryg() }
+            let ok = vent(12, "lukket") { self.iRo(port) }
+            sov(3); billede("\(nr)d-efter")
+            sig("TILBAGE delt link, \(hvordan): \(ok && iRo(port) && tilstand(port).contains("#historier") ? "OK" : "FEJL") | \(tilstand(port).prefix(140))")
+        }
+    }
     func test9SiderNy() { skiftSider("sider-ny", 8102) }
     func test9SiderLive() { skiftSider("sider-live", 8101) }
     func skiftSider(_ n: String, _ port: Int) {

@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test11StraksFoer test12StraksNy test1NySafari test10Del'}
-          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test11StraksFoer test12StraksNy test1NySafari test3Hjemmeskaerm'}
+          - {maskine: macos-15, ios: '18', xcode: /Applications/Xcode.app, proever: 'test13Tilbage test12StraksNy'}
+          - {maskine: macos-latest, ios: '26', xcode: /Applications/Xcode.app, proever: 'test13Tilbage test12StraksNy'}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 65
     env: {DEVELOPER_DIR: '${{ matrix.xcode }}'}

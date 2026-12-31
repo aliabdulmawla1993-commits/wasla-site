@@ -20,5 +20,7 @@ let rul='';setInterval(()=>{const b=document.querySelector('#stories .sfilm[data
 /* 3D-øen på forsiden: hvor stort er dens lærred, når man skifter side? */
 const oe=()=>{const c=document.querySelector('#heroc'),x=c&&c.width!==300&&c.getContext('webgl2');return{laerred:c?c.width+'x'+c.height+(x?' ('+x.drawingBufferWidth+'x'+x.drawingBufferHeight+(x.isContextLost()?' TABT':'')+')':''):''}};
 addEventListener('hashchange',()=>setTimeout(()=>send('SIDE',{hash:location.hash,...oe()}),900));let set=0;setInterval(()=>{if(!set&&document.querySelector('.moon.live')){set=1;send('ØEN',oe())}},700);
+/* hvad er åbent lige nu? Skrives ned, hver gang det ændrer sig */
+let til0='';setInterval(()=>{const m=document.querySelector('#mod'),x={film:!!document.querySelector('#film'),vindue:!!(m&&m.classList.contains('on')),side:location.hash,tavs:typeof TAVS==='undefined'?false:!!TAVS.til,lyd:!AUD.paused},y=JSON.stringify(x);if(y!==til0){til0=y;send('TILSTAND',x)}},400);
 /* og dødsskriget, hvis telefonen lukker siden */
 addEventListener('pagehide',()=>send('pagehide'))})();
