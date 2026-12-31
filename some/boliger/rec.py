@@ -39,7 +39,7 @@ with sync_playwright() as p:
             elif t>=4.5: en('v',lambda:J('window.finger=null'))
             if t>=4.28: en('ind',lambda:J("A.gaa('stue')"))
             if t>=5.45:
-                en('yy',lambda:done.add(('y',J('A.pos.y'),J('A.pos.p'))));y=[d for d in done if isinstance(d,tuple)][0];J(f"A.saet({{y:{y[1]+.16*math.sin((t-5.45)*1.0)},p:{y[2]}}})")
+                en('yy',lambda:done.add(('y',J('A.pos.y'),J('A.pos.p'))));y=[d for d in done if isinstance(d,tuple)][0];J(f"A.saet({{y:{y[1]+.16*math.sin((min(t,4*U+.1)-5.45)*1.0)+.46*bl((t-4*U-.1)/1.05)},p:{y[2]}}})")
             if t>=4*U: en('aften',lambda:J('A.saetLys(1)'))
         if s=='B':
             F=[('#fbf6ec','#ffffff'),('#8fa593','#ffffff'),('#c4836a','#e9d3b4'),('#3f5a78','#b98f66')];k=min(3,int(t/(U/2)))
