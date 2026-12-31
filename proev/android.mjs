@@ -52,7 +52,8 @@ await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot
 await tryk(p, '#stories .sfilm[data-i="2"]'); let a = await hoerbar(p); await wait(1500); shot("4-film");
 check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
 check(/mHoldingDisplaySuspendBlocker|SCREEN_BRIGHT|WindowManager/.test(sh("dumpsys power | grep -i -E 'KEEP_SCREEN_ON|SCREEN_BRIGHT_WAKE_LOCK' || true")) || /KEEP_SCREEN_ON/.test(sh(`dumpsys window windows | grep -A12 ${ID} | grep -m3 fl= || true`)), "skærmen holdes tændt under filmen");
-const tj = sh(`dumpsys activity services ${ID}`); check(/LydService/.test(tj) && /isForeground=true/.test(tj), "fortællingen er meldt til telefonen", (tj.match(/types=\S+/) || [""])[0]);
+let tj = "", sek = 0; for (const t0 = Date.now(); ; await wait(500)) { tj = sh(`dumpsys activity services ${ID}`); sek = ((Date.now() - t0) / 1000).toFixed(1); if (/isForeground=true/.test(tj) || sek > 12) break; } // en simulator med travlt kan være nogle sekunder om at starte tjenesten
+check(/LydService/.test(tj) && /isForeground=true/.test(tj), "fortællingen er meldt til telefonen", `${(tj.match(/types=\S+/) || [""])[0]} efter ${sek} s`);
 const ms = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(ms), "låseskærmen ved, at der bliver fortalt"); console.log("    " + (ms.match(/metadata:.*|description=.*/) || [""])[0]);
 p.done(); sh("input keyevent 26"); await wait(2500); check(/mWakefulness=(Asleep|Dozing)/.test(sh("dumpsys power | grep mWakefulness=")), "telefonen er låst");
 await wait(55_000);

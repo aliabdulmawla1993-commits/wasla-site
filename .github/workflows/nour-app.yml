@@ -63,7 +63,7 @@ jobs:
       # Android-udgaven uden underskrift ligger på sin egen gren, så snart den er prøvet. iPhone tager længere tid
       - if: always()
         run: |
-          cp ud/android-proeve.txt ud/a-*.png usig/ || true; cd usig; [ -f MitNour-usigneret.apk ] || exit 0
+          cp ud/android-proeve.txt ud/logcat.txt ud/google-* ud/a-*.png usig/ || true; cd usig; [ -f MitNour-usigneret.apk ] || exit 0
           sha256sum MitNour-usigneret.a* > MitNour-usigneret.sha256; for f in MitNour-usigneret.a*; do split -b 90m -d $f $f.del; rm $f; done
           git init -q -b nour-app-android; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Android-udgaven af Mit Nour uden underskrift (${GITHUB_SHA::7})"
