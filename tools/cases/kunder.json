@@ -1,0 +1,58 @@
+{
+ "frisoer-number-1": {
+  "link": "",
+  "farver": {"kl": "#f7f2ec", "km": "#ece2d3", "kd": "#1f2a24", "kg": "#c59d5f"},
+  "pc": ["/media/case/number1-pc-900.webp", "/media/case/number1-pc-1600.webp"],
+  "mobil": "/media/case/number1-mobil.webp",
+  "del": "/media/case/number1-del.jpg",
+  "dele": [["/media/case/number1-priser.webp", 900, 796], ["/media/case/number1-besoeg.webp", 900, 804], ["/media/case/number1-ledig.webp", 900, 450], ["/media/case/number1-husk.webp", 900, 588]],
+  "da": {
+   "titel": "Frisør Number 1 i Kokkedal: hjemmeside med priser og booking | Wasla",
+   "besk": "Se hjemmesiden, Wasla har bygget til Frisør Number 1 i Kokkedal: priser, næste ledige tid og en beregner til hele familien.",
+   "h1": "Frisør Number 1",
+   "lead": "En frisør og barber på Egevangen 8 i Kokkedal. Wasla har bygget hjemmesiden, hvor kunden kan se prisen, regne besøget ud og gå videre til salonens booking fra mobilen.",
+   "knap": "Få en side som den", "skriv": "Jeg vil gerne have en side som Frisør Number 1.", "se": "Se siden", "alle": "Alle cases",
+   "pcalt": "Salonens hjemmeside på en computer: Klip, der holder. Tid, der passer.", "mobilalt": "Den samme side på en mobil med knapper til at booke og ringe",
+   "h2": "Det kan kunden på siden",
+   "dele": [
+    ["Se prisen først", "Priserne står frit fremme med cirka-tid. Et tryk på et klip fører videre til salonens booking.", "Udsnit af prislisten: herreklip 275 kr. og ca. 20 min."],
+    ["Beregne prisen for besøget", "Skal far og søn (0-9 år) klippes? Siden lægger pris og tid sammen, her 475 kr. og cirka 40 minutter.", "Udsnit af beregneren: herreklip og drengeklip bliver 475 kr. og ca. 40 min."],
+    ["Finde næste ledige tid", "Den står øverst på forsiden. Når salonen har åbent, står der også “Åbent nu”.", "Udsnit af forsiden: næste ledige tid er i morgen kl. 14.50, og salonen har åbent nu"],
+    ["Huske næste klipning", "Kunden vælger 3 til 6 uger og lægger en påmindelse i sin egen kalender. Så er det let at huske at booke igen.", "Udsnit af siden: læg en påmindelse i kalenderen om 3, 4, 5 eller 6 uger"]
+   ],
+   "note": "Billederne er fra salonens hjemmeside i december 2026.", "udenlink": "Den er endnu ikke på sit eget domæne, så der er ikke noget link her."
+  },
+  "en": {
+   "titel": "Frisør Number 1 in Kokkedal: a website with prices and booking | Wasla",
+   "besk": "See the website Wasla built for Frisør Number 1, a hair salon in Kokkedal: prices, the next available appointment and a calculator for the whole family.",
+   "h1": "Frisør Number 1",
+   "lead": "A hairdresser and barber at Egevangen 8 in Kokkedal, north of Copenhagen. Wasla built a website where customers can check prices, calculate the cost of their visit and go to the salon’s booking system on their phone.",
+   "knap": "Get a site like this", "skriv": "I would like a site like Frisør Number 1.", "se": "See the site", "alle": "All cases",
+   "pcalt": "The salon’s website on a computer", "mobilalt": "The same website on a phone, with buttons to book and call",
+   "h2": "What customers can do",
+   "dele": [
+    ["See the price first", "Prices are out in the open with approximate times. One tap on a haircut leads to the salon’s booking.", "Part of the price list: men’s haircut DKK 275, about 20 minutes"],
+    ["Calculate the cost of the visit", "A haircut for a father and his son (aged 0⁠–⁠9)? The site adds up the price and time: DKK 475 and approximately 40 minutes.", "Part of the calculator: a men’s and a boy’s haircut come to DKK 475 and about 40 minutes"],
+    ["Find the next available appointment", "It appears at the top of the homepage. When the salon is open, “Åbent nu” (open now) appears there too.", "Part of the homepage: the next available appointment is tomorrow at 14.50, and the salon is open now"],
+    ["Remember the next haircut", "Customers pick 3 to 6 weeks and add a reminder to their own calendar, so it is easy to remember to book again.", "Part of the site: add a calendar reminder for 3, 4, 5 or 6 weeks from now"]
+   ],
+   "note": "The pictures are from the salon’s website in December 2026. The website is in Danish.", "udenlink": "It is not on its own domain yet, so there is no link here."
+  },
+  "ar": {
+   "titel": "Frisør Number 1 في كوكيدال: موقع بالأسعار والحجز | Wasla",
+   "besk": "شاهد الموقع الذي بنته Wasla لصالون Frisør Number 1 في كوكيدال: الأسعار وأقرب موعد متاح وحاسبة لكل العائلة.",
+   "h1": "Frisør Number 1",
+   "lead": "صالون حلاقة وتصفيف شعر في Egevangen 8 في كوكيدال. أنشأت Wasla له موقعاً إلكترونياً يمكن للزبون فيه الاطلاع على الأسعار وحساب تكلفة زيارته والانتقال إلى نظام حجز الصالون عبر الهاتف.",
+   "knap": "أريد موقعاً مثله", "skriv": "أريد موقعاً مثل موقع Frisør Number 1.", "se": "افتح الموقع", "alle": "كل الأعمال",
+   "pcalt": "موقع الصالون على شاشة الحاسوب", "mobilalt": "الموقع نفسه على الهاتف مع زرّين للحجز والاتصال",
+   "h2": "ماذا يستطيع الزبون أن يفعل؟",
+   "dele": [
+    ["يرى السعر أولاً", "الأسعار ظاهرة للجميع مع المدة التقريبية، وضغطة واحدة على القَصّة تنقله إلى نظام حجز الصالون.", "جزء من قائمة الأسعار: قصة رجالية 275 كرونة، نحو 20 دقيقة"],
+    ["يحسب تكلفة زيارته", "حلاقة للأب وابنه (حتى 9 سنوات)؟ يجمع الموقع السعر والوقت: هنا 475 كرونة ونحو 40 دقيقة.", "جزء من الحاسبة: قصة رجالية وقصة للأطفال بمجموع 475 كرونة ونحو 40 دقيقة"],
+    ["يجد أقرب موعد متاح", "يظهر الموعد أعلى الصفحة الرئيسية. وعندما يكون الصالون مفتوحاً، تظهر هناك أيضاً عبارة «Åbent nu» (مفتوح الآن).", "جزء من الصفحة الرئيسية: أقرب موعد متاح غداً الساعة 14.50 والصالون مفتوح الآن"],
+    ["يتذكّر الحلاقة القادمة", "يختار الزبون من 3 إلى 6 أسابيع ويضيف تذكيراً إلى تقويمه الخاص، فلا ينسى أن يحجز من جديد.", "جزء من الموقع: إضافة تذكير إلى التقويم بعد 3 أو 4 أو 5 أو 6 أسابيع"]
+   ],
+   "note": "الصور من موقع الصالون في ديسمبر 2026. الموقع باللغة الدنماركية.", "udenlink": "الموقع ليس على نطاقه الخاص بعد، ولذلك لا يوجد رابط هنا."
+  }
+ }
+}
