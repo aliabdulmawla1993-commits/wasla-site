@@ -124,8 +124,8 @@ try {
   let o = optag("del1"); nu("del1"); await wait(2500); await tryk(p, '#stories .sfilm[data-i="2"]'); nu("historien startes"); await hoerbar(p); nu("stemmen høres"); await wait(7000); nu("skærmen slukkes"); await slut(o);
   sh("locksettings set-disabled false"); p.done(); sh("input keyevent 26"); await wait(8000); const s1 = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(s1), "film: der fortælles med slukket skærm");
   sh("input keyevent 224"); await wait(700); o = optag("del2"); nu("del2"); await wait(4000);
-  shot("google-laas"); sh("cmd media_session dispatch pause"); nu("pause"); await wait(4000); shot("google-laas-pause");
-  sh("cmd media_session dispatch play"); nu("afspil"); await wait(4000);
+  shot("google-laas"); sh("cmd media_session dispatch pause"); nu("pause"); await wait(2000); sh("input keyevent 224"); await wait(2000); shot("google-laas-pause");
+  sh("input keyevent 224; cmd media_session dispatch play"); nu("afspil"); await wait(2000); sh("input keyevent 224"); await wait(2000); /* låseskærmen slukker ellers af sig selv */
   sh("wm dismiss-keyguard; input keyevent 82"); nu("låst op"); await wait(5000); sh("input keyevent 4"); nu("historien lukkes"); await wait(3000); await slut(o);
   for (const n of ["del1", "del2"]) adb("pull", `/sdcard/${n}.mp4`, `${ud}/google-${n}.mp4`);
   fs.writeFileSync(`${ud}/google-tider.json`, JSON.stringify(maerk)); console.log("    film:", JSON.stringify(maerk)); p = await page();
