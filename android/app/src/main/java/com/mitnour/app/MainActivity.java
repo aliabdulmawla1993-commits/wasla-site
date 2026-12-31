@@ -18,6 +18,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(NourPlugin.class);
         super.onCreate(savedInstanceState);
+        // Er telefonens indbyggede browser ældre end minWebViewVersion i capacitor.config.json, kan filmene ikke vises. Så siger appen, hvordan den bliver opdateret
+        if (getBridge() != null && !getBridge().isMinimumWebViewInstalled()) getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/app/gammel.html");
         // Tilbage lukker en åben film eller går én side tilbage. På den første side lægges appen væk uden at lukke, så en fortælling fortsætter.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

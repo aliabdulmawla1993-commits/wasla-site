@@ -39,6 +39,11 @@ await wait(20_000); // en helt ny telefon har travlt lige efter start
 adb("install", "-r", `${ud}/MitNour-test.apk`);
 sh("settings put secure location_mode 3; svc power stayon false; settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000; input keyevent 82");
 sh("logcat -c");
+if (API < 31) { // dér er den indbyggede browser fra 2020. Appen skal sige, hvordan den bliver opdateret, og ikke vise en side, der kun virker halvt
+  sh(`am force-stop ${ID}; am start -W -n ${ID}/.MainActivity`); const g = await page(); await wait(3000); shot("1-gammel");
+  check(await g.evaluate(() => location.pathname === "/app/gammel.html" && document.querySelectorAll("li").length === 4), "en meget gammel telefon får at vide, hvordan den bliver opdateret", await g.evaluate(() => navigator.userAgent.match(/Chrome\/\d+/)[0])); g.done(); log();
+  console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);
+}
 let p = await start(); shot("1-forside");
 check(await p.evaluate(() => NOUR_LANG) === "en", "engelsk telefon giver engelsk app");
 check(await p.evaluate(() => !("serviceWorker" in navigator) && !INDBYGGET), "alt ligger i appen");

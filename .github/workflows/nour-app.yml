@@ -45,18 +45,7 @@ jobs:
           ls -la app/build/outputs/apk/debug app/build/outputs/bundle/release | tee -a ../ud/android-byg.txt
           exit $r
       - name: Prøv på simulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
-          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
-          I="system-images;android-36;google_apis;x86_64"
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
-          yes | sdkmanager "$I" emulator platform-tools >/dev/null
-          echo no | avdmanager create avd -n t -k "$I" -d pixel_6
-          echo "disk.dataPartition.size=4G" >> $ANDROID_AVD_HOME/t.avd/config.ini
-          emulator -avd t -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -memory 4096 -cores 4 >ud/emulator.txt 2>&1 &
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          (cd proev && npm i --no-save puppeteer-core@24 && timeout 2100 node android.mjs ../ud) 2>&1 | tee ud/android-proeve.txt; exit ${PIPESTATUS[0]}
+        run: bash proev/simulator.sh 36
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: android, path: ud, retention-days: 7 }
@@ -68,6 +57,23 @@ jobs:
           git init -q -b nour-app-android; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Android-udgaven af Mit Nour uden underskrift (${GITHUB_SHA::7})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
+  aeldre: # Android 11 med den indbyggede browser fra 2020 (appen siger, hvordan den bliver opdateret) og Android 13 med den fra 2023 (alt skal virke)
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { api: [30, 33] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: hent }
+      - run: mkdir ud && mv hent/MitNour-test.apk ud/ && bash proev/simulator.sh ${{ matrix.api }}
+      - if: always()
+        run: rm -f ud/MitNour-test.apk ud/google-*
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "android-${{ matrix.api }}", path: ud, retention-days: 7 }
   iphone:
     needs: side
     runs-on: macos-26
@@ -113,7 +119,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: iphone-udgave, path: ud, retention-days: 7 }
   resultat:
-    needs: [android, iphone, iphone-udgave]
+    needs: [android, aeldre, iphone, iphone-udgave]
     if: always()
     runs-on: ubuntu-latest
     steps:
