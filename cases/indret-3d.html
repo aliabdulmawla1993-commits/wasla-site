@@ -74,10 +74,14 @@ dialog{border:0;border-radius:16px;padding:22px;color:var(--ink);background:var(
 .tx2{display:none}.wasla{color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}.wasla b{color:var(--ink)}
 .regner #scene{pointer-events:none}
 [dir=rtl] :is(h1,h2,h3,.kn,#fan button){letter-spacing:0}[dir=rtl] #ven h1{line-height:1.25;font-size:28px}[dir=rtl] #sd h2{line-height:1.3;font-size:29px;letter-spacing:0}
-@media(max-width:1180px){.app{grid-template-columns:270px 1fr 296px}.wasla,.top .tx{display:none}.over .seg button{padding:0 9px;font-size:14px}}
+.kg span{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;letter-spacing:-.01em}
+@media(max-width:1180px){.app{grid-template-columns:270px 1fr 296px}.wasla,.top .tx{display:none}.over .seg button{padding:0 9px;font-size:14px}.kg button{padding-inline:2px}}
+@media(min-width:900px) and (max-width:1180px){.kg span{font-size:12.5px;letter-spacing:-.02em}}
+@media(min-width:900px) and (max-width:1100px){.over .seg button{padding:0 4px;font-size:12.5px}}
+@media(min-width:900px) and (max-width:1000px){.app{grid-template-columns:236px 1fr 236px}.kg{grid-template-columns:repeat(2,1fr)}.over{flex-wrap:wrap}.over .seg button{flex:none}}
 @media(max-width:899px){
  .app{grid-template:"top" calc(54px + env(safe-area-inset-top)) "sce" minmax(0,1fr) "ins" auto "pan" auto "say" auto "fan" auto/100%}
- .top{padding:env(safe-area-inset-top) 10px 0;gap:6px}.logo{font-size:23px;gap:0}.logo::before{display:none}.top select{margin:0;flex:1;height:40px;font-size:15px;padding:0 6px}.sp{display:none}.top .kn{min-height:40px;padding:0 11px}.top #lang,.tx1{display:none}.tx2{display:inline}[data-f]:not([data-f=""]) #hint,.har #hint{display:none}
+ .top{padding:env(safe-area-inset-top) 10px 0;gap:6px}.logo{font-size:23px;gap:0}.logo::before{display:none}.top select{margin:0;flex:1;min-width:0;height:40px;font-size:16px;padding:0 6px}.sp{display:none}.top .kn{min-height:40px;padding:0 11px}.top #lang,.tx1{display:none}.tx2{display:inline}[data-f]:not([data-f=""]) #hint,.har #hint{display:none}
  #ven,.hp{grid-area:pan;display:none;border:0;border-top:1px solid var(--line);height:43dvh;padding:14px 14px 18px}[data-f=plan] #ven{display:flex;flex-direction:column}.om0{order:9;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}#ven>*{flex:none}.har #ven,.har .hp{display:none!important}#ven .hd:first-child{margin-top:0}#ven .hd:nth-child(2){margin-top:0}#plan{max-height:30dvh}
  #ins{border:0;border-top:1px solid var(--line);padding:9px 12px 11px}.ih{flex-wrap:nowrap}.ih h2{flex:1 1 0;font-size:21px}.ih #inx{order:9}#inf{margin-top:7px;gap:6px}#inf label{font-size:12px}#inf input{height:38px;font-size:19px}#ins .ik{width:40px;height:40px}#inc{display:flex;overflow-x:auto;margin:9px -12px 0;padding:3px 12px;gap:7px;scrollbar-width:none}#inc>*{flex:none;width:34px;height:34px}
  #say{padding:8px 10px 6px}#sig{height:44px;font-size:16px;padding:0 12px}#sigf .kn{min-height:44px;padding:0 13px}#eks{margin-top:6px}.har #eks,[data-f]:not([data-f=""]) #eks{display:none}

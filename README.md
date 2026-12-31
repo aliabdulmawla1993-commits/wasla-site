@@ -127,7 +127,9 @@ python3 tools/post.py
 
 ## Til redaktøren
 
-Svar i FAQ'erne med tal eller løfter er markeret med `<!-- REDAKTØR: bekræft -->` i HTML'en. Søg efter `REDAKTØR` og bekræft eller ret dem i `tools/ro/local.py` (og direkte i `some.html`).
+**Tekster:** Skriv kun det, vi kan dokumentere. Ejerskab: "Det er jeres, når det er betalt. I beholder det, I har betalt for." "Cirka 14 dage" har altid forbeholdet "når vi har jeres tekster, billeder og godkendelser". Lov ikke et bestemt antal kunder eller en bestemt placering på Google. Vi svarer på dansk, arabisk og engelsk; prissiden kan også læses på kurdisk og tyrkisk. SikkerTrafikant omtales som Alis egen køreskole. Bogføring: "Ali gennemgår selv hver post". Foto: "vi tager billeder". Google Analytics starter først efter ja.
+
+FAQ-svarene ligger i `tools/ro/local.py` (og direkte i `some.html`). De er gennemgået 28. dec. 2026.
 
 ## Status (17. dec. 2026)
 - GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
@@ -190,6 +192,9 @@ Alle kort står i `tools/cases/kort.json`: billede, link, mærkat, titel og teks
 - `forside` er kortene på forsiden. Hold det på fem: det første er stort, og de fire andre fylder rækkerne ud. De andre cases ligger på `/cases/`.
 - Ret ikke i kortene mellem de to mærker på forsiderne eller i `cases/index.html`: de bliver skrevet over. Top, kontakt og sidefod på `/cases/` hentes fra forsiden.
 - En ny case skal stå i `kort` og i netop én gruppe.
+- `udsnit` på et kort styrer, hvad der ses, når `/cases/` beskærer billedet (`object-position`).
+- Rigtige forretninger får deres egen side på tre sprog, `/cases/<navn>/`. Tekster, billeder og kundens farver står i `tools/cases/kunder.json`, og udseendet i `cases/kunde.css` (hæv `KCSS` i `byg.py`, når den ændres). Vis kun en forretning, når ejeren har sagt ja.
+- `link` i `kunder.json` er kundens egen adresse. Er den tom, er der ingen knap til kundens side, sætningen i `udenlink` står nederst, og siden er `noindex`, så Wasla ikke ligger foran kunden selv i Google. Sæt adressen ind, når kundens eget domæne virker, kør `byg.py`, og føj de tre sider til `sitemap.xml`.
 - "Alle cases" på en demo peger på `/cases/`. Menupunktet Cases peger på forsidens `#cases`.
 
 ## Øriget og Første uge i Danmark (cases/oeriget/ og cases/foerste-uge/)
@@ -241,6 +246,14 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 - `lib/qr.js` laver selve koden uden tjenester udefra: `QR.svg(tekst)`, `QR.bedst(tekst)` og `QR.dele(tekst)`. Koden kan kun scannes, når øjnene kigger lige ud, så `QR.liv(el)` lader dem altid falde til ro. Ret ikke i mønsteret uden at scanne resultatet bagefter.
 - Pris (28.12.2026): kun QR-menuen 1.995 kr. én gang og derefter 95 kr./md. ekskl. moms, 1 måneds opsigelse. Med: hele menukortet ind (op til 100 retter), dansk, engelsk og arabisk, allergener efter kundens oplysninger, navn og farver, QR-skilte til alle borde og op til 5 rettelser om måneden. Uden for prisen: fotos, andre sprog og en side, hvor ejeren selv retter. QR-menuen er med i en ny hjemmeside. Prisen står på `/qr-menu/`, de tre forsider (ydelser og engangspris), `/hjemmeside-til-restaurant/`, prislisten i `alt.html` (`EXTRAS` på fem sprog), vilkårene og i chatten (`wchat.js`). Ret alle steder på én gang.
 - Til en rigtig kunde: kopiér `menu/` over på kundens side, skriv retterne i `retter.js`, og fjern bjælken og linjerne med "Eksempel". Lad kunden læse allergenerne igennem, før koden kommer på bordet.
+
+## Prøv siden som kunde (tools/test, 29.12.2026)
+Køb, booking, beregnere, chat, formularer, cookievalg og alle sider i ni bredder kan prøves på en gang uden at sende noget: se tools/test/README.md. Kør dem efter større rettelser.
+
+- Chatten (`wchat.js`): svarene vælges af mønstrene øverst i filen. Retter du i dem, så kør `node tools/test/chat.mjs`, og tilføj dit eget spørgsmål.
+- `site.js` sætter linket "Cookies" og årstallet nederst på alle sider. Skriv dem ikke ind i hånden.
+- Lange ord i store overskrifter: sæt `&shy;` der, hvor ordet må deles (Åbnings&shy;tider).
+- Skabelonernes store billede øverst: `sizes="100vw"`, når det fylder hele bredden, så det er skarpt på en pc.
 
 ## Afprøv i Safari og Firefox (tools/safari, 28.12.2026)
 Safaris motor kan køre uden en iPhone: se tools/safari/README.md. Kør `tools/safari/alle.py` før større udgivelser. Alle 174 sider er gennemgået 28.12.2026 uden åbne fejl.

@@ -38,7 +38,7 @@ CARDFONT_URL = _re.search(r'href="(https://fonts.googleapis.com/css2[^"]+)"', _c
 fonts = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
 
 CASES = [
- ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 107 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
+ ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Alis egen køreskole i Lyngby. 5,0 på Google med 107 anmeldelser.', 'Egen køreskole', img(9518018, 800)),
  ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
  ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img('fodbold-hold', 800)),
  ('cases/bolig-3d.html', 'Et helt tårn i 3D', 'Løft en etage ud, gå rundt i lejligheden, og se solen gå ned.', '3D-demo', '/media/case/vesterlys-etage-600.webp'),
@@ -58,11 +58,11 @@ out = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla – hjemmeside, Google og SoMe til små virksomheder</title>
-<meta name="description" content="Hjemmeside, Google-profil, sociale medier og bogføring til små virksomheder. Faste priser, I ejer det hele, og Ali svarer selv på 5 sprog.">
+<meta name="description" content="Hjemmeside, Google-profil, sociale medier og bogføring til små virksomheder. Faste priser, siden bliver jeres, og Ali svarer selv på dansk, engelsk og arabisk.">
 <link rel="canonical" href="https://wasla.dk/">
 <link rel="alternate" hreflang="da" href="https://wasla.dk/"><link rel="alternate" hreflang="en" href="https://wasla.dk/en/"><link rel="alternate" hreflang="ar" href="https://wasla.dk/ar/"><link rel="alternate" hreflang="x-default" href="https://wasla.dk/">
 <meta property="og:title" content="Wasla – vi forbinder jeres virksomhed med kunderne">
-<meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk, kurdisk eller tyrkisk.">
+<meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk eller arabisk.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1311">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ out = f'''<!doctype html>
 <h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
-<div class="proof"><b>5,0 ★</b><span>107 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
+<div class="proof"><b>5,0 ★</b><span>107 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk og arabisk</span></div>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
 
@@ -123,14 +123,14 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec dark" id="cases">
-<div class="wrap shead fade"><p class="kick">Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde og Alis egen køreskole. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
+<div class="wrap shead fade"><p class="kick">Cases</p><h2>Vores egen køreskole,<br><em>egne projekter og demoer.</em></h2><p class="mut">SikkerTrafikant er Alis egen køreskole. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
 <div class="wrap cgrid">{caserows}</div>
 </section>
 
 <section class="sec" id="ydelser">
 <div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Engangskøb har ingen binding. Drift, sociale medier, AI-telefon og AI-assistent kan opsiges med 1 måned. Andre månedlige ydelser og månedspakkerne har 12 måneders binding.</p></div>
 <div class="wrap grid8">
-<div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, og I ejer den selv.</p><a href="skabeloner.html">Se eksempler →</a></div>
+<div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, når vi har jeres tekster, billeder og godkendelser.</p><a href="skabeloner.html">Se eksempler →</a></div>
 <div class="sv fade"><span class="sn">Har I allerede en side?</span><b class="sp">drift fra 245 kr./md.</b><p>Langsom side, spam i formularen, ingen backup eller nyt domæne? Vi flytter, retter og passer jeres side. Også WordPress, Shopify og WooCommerce.</p><a href="#kontakt">Få den tjekket →</a></div>
 <div class="sv fade"><span class="sn">Google-profil</span><b class="sp">1.795 kr./md.</b><p>Profil, fotos og åbningstider. Vi svarer på anmeldelser og sender en rapport hver måned.</p></div>
 <div class="sv fade"><span class="sn">Sociale medier</span><b class="sp">fra 795 kr./md.</b><p>Faste opslag på Facebook, Instagram og TikTok. I godkender, før noget går ud.</p><a href="some.html">Læs mere →</a></div>
@@ -143,12 +143,12 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec" id="proces">
-<div class="wrap shead fade"><p class="kick">Sådan foregår det</p><h2>Fra første snak<br><em>til første kunde.</em></h2></div>
+<div class="wrap shead fade"><p class="kick">Sådan foregår det</p><h2>Fra første snak<br><em>til færdig side.</em></h2></div>
 <div class="wrap steps">
 <svg class="wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 350 50, 500 20 S 760 -10, 990 20" pathLength="1"/></svg>
 <div class="st fade"><b>1</b><h3>Vi tager en snak</h3><p>Ring, skriv på WhatsApp, eller kom forbi i Lyngby. Vi kigger på jeres nuværende side og Google-profil sammen.</p></div>
 <div class="st fade"><b>2</b><h3>Vi bygger</h3><p>Du får et udkast på få dage. Vi retter, til du siger, at det er dig.</p></div>
-<div class="st fade"><b>3</b><h3>Kunderne kommer</h3><p>Siden går live, Google er sat op, og opslagene kører. Vi holder øje for dig.</p></div>
+<div class="st fade"><b>3</b><h3>Siden går på nettet</h3><p>Når opsætningen er færdig, er siden på nettet, Google-profilen sat op og de første opslag planlagt.</p></div>
 </div>
 </section>
 
@@ -156,18 +156,18 @@ out = f'''<!doctype html>
 <div class="wrap shead fade"><p class="kick">Priser</p><h2>Prisen står her.<br><em>Og den holder.</em></h2><p class="mut">Betal månedligt uden opstart, eller køb det hele én gang. Priserne er ekskl. moms. <a href="handelsbetingelser.html">Handelsbetingelser</a>.</p></div>
 <div class="wrap"><div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="md">Månedligt · 0 kr. i opstart</button><button role="tab" aria-selected="false" data-t="en">Engangspris</button></div></div>
 <div class="wrap plans pset on" data-t="md">
-<div class="plan fade"><h3>Synlig</h3><span class="mut">Bliv fundet på Google</span><div class="pr">1.795 kr.</div><span class="mut sm">pr. måned</span><ul><li>Google-profil sat op og passet</li><li>Svar på alle anmeldelser</li><li>NFC-skilt til anmeldelser</li></ul><a class="btn ghost" href="#kontakt">Vælg Synlig</a></div>
-<div class="plan hi fade"><span class="badge">Mest valgt</span><h3>Alt-i-én</h3><span class="mut">Ny side og kunder fra dag ét</span><div class="pr">3.495 kr.</div><span class="mut sm">pr. måned</span><ul><li>Ny hjemmeside med booking</li><li>Fotodag hos jer</li><li>1 opslag om ugen</li><li>Alt fra Synlig</li></ul><a class="btn" href="#kontakt">Vælg Alt-i-én</a></div>
+<div class="plan fade"><h3>Synlig</h3><span class="mut">Bliv fundet på Google</span><div class="pr">1.795 kr.</div><span class="mut sm">pr. måned</span><ul><li>Google-profil sat op og passet</li><li>Svar på dine anmeldelser</li><li>NFC-skilt til anmeldelser</li></ul><a class="btn ghost" href="#kontakt">Vælg Synlig</a></div>
+<div class="plan hi fade"><span class="badge">Anbefalet</span><h3>Alt-i-én</h3><span class="mut">Ny side og Google-profil i én pakke</span><div class="pr">3.495 kr.</div><span class="mut sm">pr. måned</span><ul><li>Ny hjemmeside med booking</li><li>Fotodag hos jer</li><li>1 opslag om ugen</li><li>Alt fra Synlig</li></ul><a class="btn" href="#kontakt">Vælg Alt-i-én</a></div>
 <div class="plan fade"><h3>Vækst</h3><span class="mut">Mere synlighed</span><div class="pr">6.995 kr.</div><span class="mut sm">pr. måned</span><ul><li>2 opslag om ugen</li><li>1 video om måneden</li><li>Lokale sider til Google</li></ul><a class="btn ghost" href="#kontakt">Vælg Vækst</a></div>
 <div class="plan fade"><h3>Komplet</h3><span class="mut">Vi klarer det hele</span><div class="pr">11.995 kr.</div><span class="mut sm">pr. måned</span><ul><li>Alt fra Vækst</li><li>Bogføring inkluderet</li><li>Én fast kontakt: Ali</li></ul><a class="btn ghost" href="#kontakt">Vælg Komplet</a></div>
 </div>
 <div class="wrap plans pset" data-t="en">
 <div class="plan fade"><h3>Start Basis</h3><span class="mut">Kom lovligt i gang</span><div class="pr">2.395 kr.</div><span class="mut sm">engangsbeløb</span><ul><li>CVR-registrering sammen med jer</li><li>Moms og MitID Erhverv</li><li>Registreret bogføringssystem sat op</li></ul><a class="btn ghost" href="#kontakt">Vælg</a></div>
-<div class="plan hi fade"><span class="badge">Mest valgt</span><h3>Start Komplet</h3><span class="mut">Alt fra dag ét</span><div class="pr">7.995 kr.</div><span class="mut sm">engangsbeløb</span><ul><li>Alt fra Start Basis</li><li>Logo, domæne og firmamail</li><li>Google-profil og hjemmeside</li><li>Bank forbundet til bogføringen</li></ul><a class="btn" href="#kontakt">Vælg</a></div>
+<div class="plan hi fade"><span class="badge">Anbefalet</span><h3>Start Komplet</h3><span class="mut">Alt fra dag ét</span><div class="pr">7.995 kr.</div><span class="mut sm">engangsbeløb</span><ul><li>Alt fra Start Basis</li><li>Logo, domæne og firmamail</li><li>Google-profil og hjemmeside</li><li>Bank forbundet til bogføringen</li></ul><a class="btn" href="#kontakt">Vælg</a></div>
 <div class="plan fade"><h3>Kun hjemmeside</h3><span class="mut">Engangskøb uden binding</span><div class="pr">fra 9.495 kr.</div><span class="mut sm">engang · drift fra 245 kr./md.</span><ul><li>Op til 5 sider og 2 sprog</li><li>Booking, bestilling eller webshop</li><li>Mobilvenlig, og I ejer den</li></ul><a class="btn ghost" href="#kontakt">Vælg</a></div>
 <div class="plan fade"><h3>Sociale medier</h3><span class="mut">1 måneds opsigelse</span><div class="pr">fra 795 kr./md.</div><span class="mut sm">pr. måned</span><ul><li>3 opslag og 3 stories om ugen</li><li>I godkender alt</li><li>Annoncer som tilvalg</li></ul><a class="btn ghost" href="some.html">Læs mere</a></div>
 </div>
-<div class="wrap own fade"><div><b>I ejer det hele.</b><span>Hjemmeside, domæne, profiler, billeder og video står i jeres navn fra dag ét. Stopper I, tager I det hele med. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Løbende ydelser som drift, sociale medier og AI-telefon kan opsiges med 1 måned.</span></div></div>
+<div class="wrap own fade"><div><b>Det er jeres, når det er betalt.</b><span>Hjemmeside, domæne, profiler, billeder og video. Månedspakkerne har 12 måneders binding. Efter bindingen kan I opsige med én måneds varsel. I beholder det, I har betalt for. Løbende ydelser som drift, sociale medier og AI-telefon kan opsiges med 1 måned.</span></div></div>
 </section>
 
 <section class="sec" id="tjek">
@@ -184,16 +184,16 @@ out = f'''<!doctype html>
 <div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
-<div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant, 5,0 i snit</span></div>
-<div><b class="cnt">14</b><span>dage til en færdig hjemmeside</span></div>
-<div><b class="cnt">5</b><span>sprog: dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
+<div><b class="cnt">107</b><span>Google-anmeldelser hos SikkerTrafikant. Google viser 5,0</span></div>
+<div><b class="cnt">14</b><span>dage (cirka) til en færdig side, når vi har tekster, billeder og godkendelser</span></div>
+<div><b class="cnt">3</b><span>sprog: dansk, engelsk og arabisk</span></div>
 </div>
 </div>
 </section>
 
 <section class="sec dark" id="kontakt">
 <div class="wrap action">
-<div class="fade"><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Jeg svarer inden for én hverdag.</p>
+<div class="fade"><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Jeg svarer typisk inden for én hverdag.</p>
 <div class="tlook" aria-label="Hvad leder du efter?"><p>Hvad leder du efter?</p><button type="button" data-look="Hjemmeside">Hjemmeside</button><button type="button" data-look="3D-oplevelse">3D-oplevelse</button><button type="button" data-look="Google-profil">Google-profil</button><button type="button" data-look="Sociale medier">Sociale medier</button><button type="button" data-look="Bogføring">Bogføring</button><button type="button" class="task" data-wchat="">Spørg mig om alt …</button></div>
 <div class="clinks"><a href="tel:+4560484470">Ring 60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a><a href="#kontakt" data-wchat="book">Book et møde</a></div></div>
 <div class="card fade"><form id="cf"><label for="n">Navn</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"><label for="b">Hvad vil du have hjælp til?</label><textarea id="b" rows="4"></textarea><button class="btn" type="submit">Send</button></form>

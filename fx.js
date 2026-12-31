@@ -16,6 +16,24 @@ if(h&&!still){
   $$('.kw>span',h).forEach(function(s,i){s.style.transitionDelay=(i*22)+'ms'});
   requestAnimationFrame(function(){setTimeout(function(){h.classList.add('k-in')},20)});
 }
+/* Kæmpe navn: tilpas bredden */
+var mega=d.querySelector('.mega');
+function fit(){if(!mega)return;var box=mega.clientWidth;mega.style.fontSize='100px';var r=box/mega.scrollWidth;mega.style.fontSize=Math.max(40,Math.min(320,100*r*.98))+'px'}
+fit();w.addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+
+/* Navnet i toppen: krymper på små telefoner i stedet for at blive klippet over */
+var br=d.querySelector('.top .brand');
+function fitB(){if(!br)return;br.style.fontSize='';if(br.scrollWidth>br.clientWidth+1)br.style.fontSize=Math.max(13,parseFloat(getComputedStyle(br).fontSize)*br.clientWidth/br.scrollWidth*.98)+'px'}
+fitB();w.addEventListener('resize',fitB);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitB);
+
+/* Nøgletal i den lille boks: skriften tilpasses, så det længste ord står helt. Kun på de smalleste skærme må ordet deles, og så med bindestreg */
+var nt=d.querySelector('.bt-s .cnt');
+function fitN(){if(!nt)return;var z=nt.style;z.fontSize=z.hyphens=z.webkitHyphens='';var b=nt.clientWidth,p=parseFloat(getComputedStyle(nt).fontSize);if(!b)return;
+  z.overflowWrap='normal';z.width='min-content';var l=Math.max(nt.offsetWidth,nt.scrollWidth);z.overflowWrap=z.width='';
+  if(l>=b){var n=p*b/l*.97;z.fontSize=Math.max(16,n)+"px";if(n<16)z.hyphens=z.webkitHyphens='auto'}}
+fitN();w.addEventListener('resize',fitN);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitN);
+
+/* Herfra er det kun bevægelse */
 if(still)return;
 function splitEl(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=d.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(d.createTextNode(t));return}var o=d.createElement('span');o.className='kw';var i=d.createElement('span');i.textContent=t;o.appendChild(i);f.appendChild(o)});n.parentNode.replaceChild(f,n)}else if(n.nodeType===1)splitEl(n)})}
 requestAnimationFrame(function(){setTimeout(function(){B.classList.add('loaded')},20)});
@@ -35,11 +53,6 @@ function count(box){var c=box.querySelector('.cnt');if(!c||c.dataset.done)return
   var m=c.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],rest=m[2],t0=null;
   function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/800);c.textContent=Math.round(n*(1-Math.pow(1-p,3)))+rest;if(p<1)requestAnimationFrame(step)}
   requestAnimationFrame(step)}
-
-/* Kæmpe navn: tilpas bredden */
-var mega=d.querySelector('.mega');
-function fit(){if(!mega)return;var box=mega.clientWidth;mega.style.fontSize='100px';var r=box/mega.scrollWidth;mega.style.fontSize=Math.max(40,Math.min(320,100*r*.98))+'px'}
-fit();w.addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
 
 /* Scroll: bar, header, parallakse */
 var ly=0,DH=0,stk=d.querySelector('.hero .sticker'),prog=d.querySelector('.prog'),top=d.querySelector('.top'),hi=d.querySelector('.hero .photo img'),tick=false;
