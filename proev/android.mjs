@@ -27,6 +27,8 @@ const start = async () => { sh(`am force-stop ${ID}; am start -W -n ${ID}/.MainA
 const log = () => { try { fs.writeFileSync(`${ud}/logcat.txt`, sh("logcat -d -t 9000").split("\n").filter((l) => /mitnour|Capacitor|AndroidRuntime|chromium|lowmemory|DEBUG  |LocalNotif/i.test(l)).join("\n")); } catch { /* telefonen er væk */ } };
 for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.log("FEJL prøven stoppede:", x); shot("99-stop"); log(); process.exit(1); });
 const lyd = (p) => p.evaluate(() => ({ tid: +AUD.currentTime.toFixed(1), pause: AUD.paused, spor: AUD.src.startsWith("blob"), del: [...document.querySelectorAll('#film .fbars b')].filter((x) => x.style.width === '100%').length, skjult: document.hidden, src: AUD.src.slice(-40), fejl: AUD.error && AUD.error.code }));
+/** Venter, til stemmen kan høres, og skriver, hvor lang tid der gik. En simulator kan være meget langsom. */
+const hoerbar = async (p, sek = 30) => { const t0 = Date.now(); let a; do { await wait(400); a = await lyd(p); } while ((a.pause || a.tid < 1) && Date.now() - t0 < sek * 1000); a.ventet = +((Date.now() - t0) / 1000).toFixed(1); return a; };
 const tryk = async (p, s) => { const h = await p.waitForSelector(s, { visible: true, timeout: 20_000 }); await h.evaluate((e) => e.scrollIntoView({ block: "center" })); await wait(400); await h.tap(); };
 const gang = async (p) => { await p.waitForSelector("#voksi", { visible: true }); const v = await p.evaluate(() => { const [a, b] = document.querySelector(".vokss").textContent.replace("=", "").split("×").map(Number); return a * b; }); await p.type("#voksi", String(v)); shot("7-foraeldrelaas"); await p.evaluate(() => document.querySelector("#voksen form").requestSubmit()); };
 
@@ -47,8 +49,8 @@ check(await p.evaluate(() => NOUR_LANG) === "da", "valgt sprog bliver husket, n�
 
 // ── Fortælling: skærmen låses undervejs ──
 await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot("3-historier");
-await tryk(p, '#stories .sfilm[data-i="2"]'); await wait(9000); shot("4-film");
-let a = await lyd(p); check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
+await tryk(p, '#stories .sfilm[data-i="2"]'); let a = await hoerbar(p); await wait(1500); shot("4-film");
+check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
 check(/mHoldingDisplaySuspendBlocker|SCREEN_BRIGHT|WindowManager/.test(sh("dumpsys power | grep -i -E 'KEEP_SCREEN_ON|SCREEN_BRIGHT_WAKE_LOCK' || true")) || /KEEP_SCREEN_ON/.test(sh(`dumpsys window windows | grep -A12 ${ID} | grep -m3 fl= || true`)), "skærmen holdes tændt under filmen");
 const tj = sh(`dumpsys activity services ${ID}`); check(/LydService/.test(tj) && /isForeground=true/.test(tj), "fortællingen er meldt til telefonen", (tj.match(/types=\S+/) || [""])[0]);
 const ms = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(ms), "låseskærmen ved, at der bliver fortalt"); console.log("    " + (ms.match(/metadata:.*|description=.*/) || [""])[0]);
@@ -119,7 +121,7 @@ try {
   const T0 = Date.now(), maerk = [], nu = (h) => maerk.push([+((Date.now() - T0) / 1000).toFixed(1), h]);
   const optag = (n) => spawn("adb", ["shell", "screenrecord", "--size", "720x1600", "--bit-rate", "6000000", "--time-limit", "60", `/sdcard/${n}.mp4`]);
   const slut = async (o) => { try { sh("pkill -INT screenrecord"); } catch { /* færdig */ } await wait(2500); o.kill(); };
-  let o = optag("del1"); nu("del1"); await wait(2500); await tryk(p, '#stories .sfilm[data-i="2"]'); nu("historien startes"); await wait(12_000); nu("skærmen slukkes"); await slut(o);
+  let o = optag("del1"); nu("del1"); await wait(2500); await tryk(p, '#stories .sfilm[data-i="2"]'); nu("historien startes"); await hoerbar(p); nu("stemmen høres"); await wait(7000); nu("skærmen slukkes"); await slut(o);
   sh("locksettings set-disabled false"); p.done(); sh("input keyevent 26"); await wait(8000); const s1 = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(s1), "film: der fortælles med slukket skærm");
   sh("input keyevent 224"); await wait(700); o = optag("del2"); nu("del2"); await wait(4000);
   shot("google-laas"); sh("cmd media_session dispatch pause"); nu("pause"); await wait(4000); shot("google-laas-pause");
