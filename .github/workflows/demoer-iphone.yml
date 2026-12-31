@@ -9,12 +9,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-15, ios: '18', proever: 'testBiograf testButik'}
+          - {maskine: macos-15, ios: '18', proever: 'testHak testBiograf'}
+          - {maskine: macos-latest, ios: '26', proever: 'testHak testBiograf'}
+          - {maskine: macos-15, ios: '18', proever: 'testInstagram'}
+          - {maskine: macos-latest, ios: '26', proever: 'testInstagram'}
           - {maskine: macos-15, ios: '18', proever: 'testStadion testKlodsen'}
-          - {maskine: macos-latest, ios: '26', proever: 'testStadion testBiograf'}
-          - {maskine: macos-latest, ios: '26', proever: 'testButik testKlodsen'}
-          - {maskine: macos-15, ios: '18', proever: 'testInstagram testTaarn'}
-          - {maskine: macos-latest, ios: '26', proever: 'testInstagram testTaarn'}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 70
     env: {DEVELOPER_DIR: /Applications/Xcode.app}

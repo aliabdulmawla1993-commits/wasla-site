@@ -84,7 +84,7 @@ final class Proeve: XCTestCase {
         let f = app.windows.firstMatch.frame
         punkt(f.width * x0, f.height * y0).press(forDuration: 0.05, thenDragTo: punkt(f.width * x1, f.height * y1)); sov(1)
     }
-    func fart(_ hvor: String) { sov(4.5); sig("BILLEDER I SEKUNDET, \(hvor): \(js("return window.__fps+' · bredde '+document.documentElement.scrollWidth+' af '+innerWidth")))") }
+    func fart(_ hvor: String) { sov(4.5); sig("BILLEDER I SEKUNDET, \(hvor): \(js("return window.__fps+' · bredde '+document.documentElement.scrollWidth+' af '+innerWidth")))"); sig("STOP over 0,18 s, \(hvor): " + js("const h=window.__hak.splice(0);return h.length+' i alt: '+h.sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[1]+' ms ved '+x[0]+' s').join(', ')")) }
     func aabn(_ side: String, _ klar: String, _ sek: Double = 200) -> Bool {
         sti = side.components(separatedBy: "?")[0].components(separatedBy: "#")[0]
         if iApp { vindue.terminate(); vindue.launchArguments = ["http://localhost:8102/\(side)"]; vindue.launch() } else { XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/\(side)")!) }
@@ -214,6 +214,13 @@ final class Proeve: XCTestCase {
         }
         if aabn("cases/butik-3d.html", "window.BUTIK_OK") { ventJs("alle varer", "window.BUTIK_ALL", 200); sov(2); billede("butik"); fart("butikken"); js("BUTIK.openLook();return 1"); sov(14); billede("proeverum") }
         if aabn("cases/legetoej-3d.html", "window.TOY_OK") { sov(3); billede("klodsen"); fart("legetøjet"); js("TOY.aabnByg();return 1"); sov(7); tryk("#bhus", 12); billede("byggebord"); if tryk("#bsend", 2) { delemenu("model") } }
+    }
+    // hakker siden lige efter, at alt er hentet? den gamle og den nye udgave på skift
+    func testHak() {
+        navn = "hak"
+        for (s, k) in [("cases/butik-foer.html", "window.BUTIK_ALL"), ("cases/butik-3d.html", "window.BUTIK_ALL"), ("cases/legetoej-foer.html", "window.TOY_OK"), ("cases/legetoej-3d.html", "window.TOY_OK"), ("cases/butik-3d.html", "window.BUTIK_ALL"), ("cases/butik-foer.html", "window.BUTIK_ALL")] {
+            if aabn(s, k) { sov(10); fart(s) }
+        }
     }
     func testNavne() { navn = "navne"; if aabn("navne/", "document.querySelectorAll('.nv a').length>20", 60) { billede("navne") } }
 }
