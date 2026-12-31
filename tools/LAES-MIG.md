@@ -12,3 +12,6 @@ Grenen er kun til prøver og må ikke flettes ind i `mitnour`.
 - `proev/passer2.mjs <port> <sprog> <b>x<h>,… [spil] [foto]` og `proev/passer3.mjs <port> <sprog> <b>x<h>`: kan hele spillet ses på skærmen, og kan man se "Næste"
 - `proev/surafold.mjs <port>`: suraens vindue, det første vers og valgene bag tandhjulet
 - `proev/vinduer.mjs` og `proev/sidefoto.mjs <port> <sprog> <b>x<h>`: billeder af vinduer og hele sider
+- `proev/kortrunde.sh`: den korte række efter små ændringer i tekster
+- `proev/tilbage.mjs <port> <sprog>`: telefonens tilbage-knap i film, historie, sura, spil og delt link
+- `proev/tekster.mjs <port> [ar]`: rundtur på hele siden; finder tekst, der stadig er dansk. `proev/kodetekst.mjs` finder tekster i koden uden oversættelse (kræver acorn og acorn-walk)
