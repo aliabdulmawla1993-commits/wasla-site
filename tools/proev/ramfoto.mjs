@@ -1,7 +1,0 @@
-// billeder af Ramadankalenderen: node ramfoto.mjs <port> <sprog> <b>x<h>
-import {start,vent} from './cdp.mjs';import fs from 'fs';const [,,port='8140',l='da',m='390x844']=process.argv,[b,h]=m.split('x').map(Number);const B=await start({port:9860+Math.floor(Math.random()*9)});
-const g=await B.side(`http://localhost:${port}/nour/?sprog=${l}#ramadan`);await g.mobil(b,h);await vent(2500);const foto=async n=>{const r=await g.send('Page.captureScreenshot',{format:'jpeg',quality:80});fs.writeFileSync(`/tmp/ram-${l}-${b}-${n}.jpg`,Buffer.from(r.data,'base64'))};
-await foto('1-ny');await g.ev(`document.querySelector('.ramn').scrollIntoView({block:'start'})`);await vent(400);await foto('2-lanterner');
-const d=new Date();d.setDate(d.getDate()-6);const s=d.toISOString().slice(0,10);await g.ev(`localStorage.setItem('nour_ram',JSON.stringify({s:'${s}',t:[1,2,3,5],g:[2]}));location.reload()`);await vent(3000);await foto('3-i-gang');await g.ev(`document.querySelector('.ramn').scrollIntoView({block:'start'})`);await vent(400);await foto('4-i-gang');
-for(const n of [1,4,20]){await g.ev(`(()=>{const L=JSON.parse(localStorage.getItem('nour_ram'));L.s=new Date(Date.now()-${n-1}*864e5).toISOString().slice(0,10);localStorage.setItem('nour_ram',JSON.stringify(L));location.reload()})()`);await vent(2600);await g.klik('#rami');await vent(2600);await foto('5-aften'+n);await g.ev(`document.querySelector('#mbody').scrollTop=620`);await vent(500);await foto('6-aften'+n)}
-console.log('fejl',g.er);await B.luk();process.exit(0);

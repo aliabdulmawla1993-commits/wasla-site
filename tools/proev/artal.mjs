@@ -1,7 +1,0 @@
-import {start,vent} from './cdp.mjs';
-const l=process.argv[2]||'ar';const B=await start({port:9841});const g=await B.side('about:blank');await g.mobil(390,780);await g.ev(`location.href='http://localhost:8106/nour/?sprog=${l}#historier'`);await vent(3000);
-console.log('historier:',await g.ev(`[...new Set([...document.querySelectorAll('.len')].map(e=>e.textContent))].join(' | ')`));
-await g.ev(`location.hash='koran'`);await vent(700);console.log('suraer:',await g.ev(`[...document.querySelectorAll('#koran small,#koran .su span,#koran button')].map(e=>e.innerText.replace(/\\s+/g,' ')).filter(x=>/آ|vers|ayet|آیت|آیه/.test(x)).slice(0,8).join(' | ')`));
-await g.ev(`(document.querySelector('#surer button,#suras button,#koran .sura,#koran .card button')||[...document.querySelectorAll('#koran button')].find(b=>/Faatiha/.test(b.textContent))).click()`);await vent(1500);console.log('åben sura:',(await g.ev(`document.querySelector('#mod .mb').innerText.replace(/\\s+/g,' ').slice(0,400)`)));await g.ev('closeMod()');
-await g.ev(`location.hash='duaer'`);await vent(400);console.log('duaer:',await g.ev(`document.querySelector('#dcount').textContent`));await g.ev(`location.hash='bon'`);await vent(500);console.log('qibla:',await g.ev(`[...document.querySelectorAll('#bon b,#bon small,#bon p')].map(e=>e.textContent.trim()).filter(x=>/\\d/.test(x)).slice(0,10).join(' | ')`));
-await B.luk();process.exit(0);

@@ -1,9 +1,0 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><style>html{overflow:hidden}@font-face{font-family:Fredoka;font-weight:300 700;src:url(/nour/font/fredoka-latin-wght-normal.woff2)}@font-face{font-family:Amiri;src:url(/nour/font/amiri-arabic-400-normal.woff2)}
-body{margin:0;background:#fff;padding:16px;width:1640px;font:600 21px/1.2 Fredoka,Amiri,sans-serif;color:#111}h1{font-size:30px;margin:4px 0 14px}.g{display:grid;gap:16px 14px}.h{grid-template-columns:repeat(4,1fr)}.s{grid-template-columns:repeat(4,1fr)}img{width:100%;display:block;border-radius:10px}figure{margin:0}figcaption{padding:7px 4px 0}</style><h1 id="h"></h1><div id="g" class="g"></div>
-<script type="module">
-const hvad=new URLSearchParams(location.search).get('a'),t=await(await fetch('/titler.json')).json();const g=document.getElementById('g');
-document.getElementById('h').textContent=hvad==='historier'?'Billedet, der vises, når man deler en historie ('+t[hvad].length+')':hvad==='forsider'?'Forsidebilleder uden figurer ('+t[hvad].length+')':'Billeder på de '+t[hvad].length+' spil';
-g.className='g '+(hvad==='spil'?'s':'h');if(hvad==='forsider')g.style.gridTemplateColumns='repeat(3,1fr)';
-for(const x of t[hvad]){const f=document.createElement('figure');f.innerHTML=`<img src="${x.b}"><figcaption></figcaption>`;f.lastChild.textContent=x.t;g.append(f)}
-await Promise.all([...document.images].map(i=>i.decode()));await document.fonts.ready;window.KLAR=document.body.scrollHeight;
-</script>

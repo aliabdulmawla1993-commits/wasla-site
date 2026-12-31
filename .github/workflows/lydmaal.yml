@@ -1,0 +1,13 @@
+name: Lydmåling
+on: {push: {branches: [claude/nour-lydmaal]}}
+jobs:
+  maal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y ffmpeg >/dev/null && pip -q install faster-whisper numpy
+      - run: |
+          curl -sSI -H 'Range: bytes=0-99' https://everyayah.com/data/Alafasy_128kbps/003173.mp3
+          curl -sS -o v.mp3 https://everyayah.com/data/Alafasy_128kbps/003173.mp3; ffprobe -v error -show_entries format=duration,bit_rate v.mp3
+          python maal.py

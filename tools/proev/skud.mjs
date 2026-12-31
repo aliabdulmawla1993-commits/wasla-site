@@ -1,5 +1,0 @@
-// hele sider som billeder. node skud.mjs <port> <sprog> <bredde> <side,side>
-import {start,vent} from './cdp.mjs';import fs from 'fs';const [,,port='8106',l='da',w='390',hs='top,historier,duaer,hadith,koran,bon,arabisk,leg,islam,foraeldre,mening,app']=process.argv;fs.mkdirSync('/tmp/skud',{recursive:true});const B=await start({port:9880+Math.floor(Math.random()*9)});
-const g=await B.side(`http://localhost:${port}/nour/?sprog=${l}`);await g.mobil(+w,844);await vent(2500);
-for(const h of hs.split(',')){await g.ev(`location.hash='${h}'`);await vent(900);const H=await g.ev(`document.documentElement.scrollHeight`);/* rul ned, så dovne billeder hentes */for(let y=0;y<H;y+=700){await g.ev(`scrollTo(0,${y})`);await vent(60)}await g.ev('scrollTo(0,0)');await vent(500);const r=await g.send('Page.captureScreenshot',{format:'jpeg',quality:70,captureBeyondViewport:true,clip:{x:0,y:0,width:+w,height:Math.min(H,9000),scale:1}});fs.writeFileSync(`/tmp/skud/${l}-${w}-${h}.jpg`,Buffer.from(r.data,'base64'));console.log(h,H)}
-if(g.er.length)console.log('KODEFEJL',g.er.join(' / ').slice(0,300));await B.luk();process.exit(0);
