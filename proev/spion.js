@@ -25,7 +25,7 @@
   async function selvtest() {
     const ud = {};
     const proev = async (navn, f) => { try { ud[navn] = await f(); } catch (e) { ud[navn] = "FEJL " + (e.message || e); } };
-    await proev("mp3", async () => { const r = await fetch("/cases/nour-lyd/bogstav-0.mp3"), b = await r.arrayBuffer(); return r.status + " " + b.byteLength; });
+    await proev("mp3", async () => { const r = await fetch("/cases/nour-lyd/historie-nuh-0.mp3"), b = await r.arrayBuffer(); return r.status + " " + b.byteLength; });
     await proev("json", async () => (await fetch("/cases/nour-quran/2.json")).status);
     await proev("pakke", async () => (await fetch("/nour/pakke.php?h=nuh&l=da&d=film&v=16")).status);
     for (const l of ["da", "en", "ar"]) await proev("lyd-" + l, async () => {

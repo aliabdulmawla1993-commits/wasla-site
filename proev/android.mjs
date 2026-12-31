@@ -56,7 +56,7 @@ const tj = sh(`dumpsys activity services ${ID}`); check(/LydService/.test(tj) &&
 const ms = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(ms), "låseskærmen ved, at der bliver fortalt"); console.log("    " + (ms.match(/metadata:.*|description=.*/) || [""])[0]);
 p.done(); sh("input keyevent 26"); await wait(2500); check(/mWakefulness=(Asleep|Dozing)/.test(sh("dumpsys power | grep mWakefulness=")), "telefonen er låst");
 await wait(55_000);
-p = await page(); const b = await lyd(p); check(!b.pause && (b.del > a.del || b.tid > a.tid + 30) && b.skjult, "stemmen fortsætter med låst telefon i 55 sekunder", JSON.stringify(b));
+p = await page(); const b = await lyd(p); check(b.spor, "hele historien er samlet til ét spor"); check(!b.pause && (b.del > a.del || b.tid > a.tid + 30) && b.skjult, "stemmen fortsætter med låst telefon i 55 sekunder", JSON.stringify(b));
 sh("cmd media_session dispatch pause"); await wait(2500); check((await lyd(p)).pause, "pause fra låseskærmen");
 sh("cmd media_session dispatch play"); await wait(3500); check(!(await lyd(p)).pause, "afspil igen fra låseskærmen");
 const foer = (await lyd(p)).del; sh("cmd media_session dispatch next"); await wait(3500); const e = await lyd(p); check(e.del > foer, "næste del fra låseskærmen", `${foer} → ${e.del}`);

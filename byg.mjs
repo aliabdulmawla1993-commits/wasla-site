@@ -34,6 +34,9 @@ if (uindtalt.length) {
   const ar = new Set(uindtalt); fs.writeFileSync(path.join(lyd, "index.json"), JSON.stringify(json("index.json").filter((id) => !ar.has(id))));
   console.log(`${ar.size} arabiske klip er ikke indtalt endnu`);
 }
+// Siden samler en histories klip til ét spor, så stemmen fortsætter med låst telefon. Det kræver rene MP3-rammer: 24 kHz, mono, 48 kbit, uden ID3 og Info
+const forkert = ["", "en", "ar"].flatMap((l) => json(path.join(l, "index.json")).map((id) => path.join(l, id + ".mp3"))).filter((f) => { const b = fs.readFileSync(path.join(lyd, f)); if (!b.length || b.length % 144) return true; for (let i = 0; i < b.length; i += 144) if (b.readUInt32BE(i) !== 0xfff364c4) return true; return false; });
+if (forkert.length) stop(`${forkert.length} lydfiler har et format, der ikke kan samles til ét spor: ${forkert.slice(0, 5).join(", ")}`);
 const erUindtalt = (slags) => uindtalt.some((id) => id.startsWith(slags + "-")), indtalte = (slags) => JSON.stringify(json("index.json").flatMap((id) => { const m = id.match(new RegExp(`^${slags}-(\\d+)-ar$`)); return m ? [+m[1]] : []; }));
 for (const l of ["", "en", "ar"]) { const med = new Set(json(path.join(l, "index.json"))); for (const f of fs.readdirSync(path.join(lyd, l))) if (f.endsWith(".mp3") && !med.has(f.slice(0, -4))) fs.rmSync(path.join(lyd, l, f)); }
 
