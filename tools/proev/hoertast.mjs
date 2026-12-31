@@ -1,0 +1,7 @@
+// Hør og find kun med tastatur, med udskrift af hvert trin
+import {start,vent} from './cdp.mjs';const [,,port='8106']=process.argv;const B=await start({port:9850});const g=await B.side(`http://localhost:${port}/nour/?sprog=da#leg`);await g.mobil(390,780);await vent(2500);
+const tast=async(k,c,v)=>{await g.send('Input.dispatchKeyEvent',{type:'keyDown',key:k,code:c,windowsVirtualKeyCode:v,text:k==='Enter'?'\r':undefined});await g.send('Input.dispatchKeyEvent',{type:'keyUp',key:k,code:c,windowsVirtualKeyCode:v})};
+const st=()=>g.ev(`(()=>{const a=document.activeElement;return JSON.stringify({f:a.tagName+'.'+a.className+' '+(a.getAttribute('aria-label')||''),k:[...document.querySelectorAll('.nat button')].map(b=>(b.getAttribute('aria-label')||'')+(b.disabled?'-':'')+(b.className?'['+b.className+']':'')),dag:!!document.querySelector('.nat.dag'),slut:!!document.querySelector('#mod .slut')})})()`);
+await g.ev(`document.querySelector('.spk[data-s="hoer"]').focus()`);await tast('Enter','Enter',13);await vent(1200);console.log('start',await st());
+for(let i=0;i<14;i++){await tast('Tab','Tab',9);await vent(60);const s=JSON.parse(await st());if(/^BUTTON/.test(s.f)&&s.k.some(k=>k.startsWith(s.f.split(' ').slice(1).join(' ')))&&s.f.split(' ').slice(1).join(' ')){await tast('Enter','Enter',13);await vent(300);console.log(i,'enter på',s.f,'→',await st())}else console.log(i,s.f);if((await g.ev(`!!document.querySelector('.nat.dag')`)))break}
+await B.luk();process.exit(0);

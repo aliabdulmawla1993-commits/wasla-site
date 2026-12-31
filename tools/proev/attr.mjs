@@ -1,0 +1,11 @@
+// står der dansk i navnene til skærmlæsere (aria-label, title, placeholder, alt) på de andre sprog?
+import {start,vent} from './cdp.mjs';
+const port=process.argv[2]||8106;const B=await start({port:9851});const g=await B.side('about:blank');await g.mobil(390,780);
+const saml=async()=>{const S=new Set();const tag=async()=>JSON.parse(await g.ev(`JSON.stringify([...document.querySelectorAll('[aria-label],[title],[placeholder],img[alt]')].filter(e=>!e.closest('[data-nt]')).flatMap(e=>['aria-label','title','placeholder','alt'].map(a=>e.getAttribute(a)).filter(Boolean)))`)).forEach(x=>S.add(x.replace(/\s+/g,' ').trim()));
+ await tag();await g.ev(`openStory(2)`);await vent(500);await tag();await g.ev('closeMod()');await g.ev(`openFilm(2)`);await vent(3500);await tag();await g.ev(`document.querySelector('#film .fx').click()`);await vent(400);
+ for(const id of ['familie','vend','hoer','tael','raekke']){await g.ev(`location.hash='leg'`);await vent(200);await g.ev(`document.querySelector('.spk[data-s="${id}"]').click()`);await vent(700);await tag();await g.ev(`(document.querySelector('#mod .stb,#mod #sgo')||{click(){}}).click()`);await vent(500);await tag();await g.ev('closeMod()');await vent(250)}
+ await g.ev(`document.querySelector('#legD .spk[data-r="0"]').click()`);await g.til(`!!document.querySelector('#dh .dhm .go')`,40000);await vent(400);await tag();await g.ev(`document.querySelector('#dh .dhx:not(.dhl)').click()`);await vent(400);
+ await g.ev(`location.hash='koran'`);await vent(300);await g.ev(`[...document.querySelectorAll('#koran button')].find(b=>/Faatiha/.test(b.textContent)).click()`);await vent(1500);await tag();await g.ev('closeMod()');return S};
+await g.ev(`location.href='http://localhost:${port}/nour/?sprog=da#historier'`);await vent(3000);const DA=await saml();console.log('danske navne',DA.size);
+for(const l of ['en','ar','ur','fa','ku','tr']){await g.ev(`location.href='http://localhost:${port}/nour/?sprog=${l}&q=${l}#historier'`);await vent(3200);const S=await saml();const f=[...S].filter(x=>DA.has(x)&&/[a-zæøå]{3}/i.test(x)&&!/^(Mit Nour|Nour)$/.test(x));console.log(l,S.size,'stadig dansk:',f.length,JSON.stringify(f).slice(0,700))}
+await B.luk();process.exit(0);

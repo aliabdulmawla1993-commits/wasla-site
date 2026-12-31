@@ -1,0 +1,1 @@
+import {start,vent} from './cdp.mjs';import fs from 'fs';const B=await start({port:9760});const g=await B.side('http://localhost:8111/par.html');await vent(1500);const r=await g.send('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:760,height:480,scale:1}});fs.writeFileSync('/tmp/par.png',Buffer.from(r.data,'base64'));await B.luk();process.exit(0)

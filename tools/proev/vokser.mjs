@@ -1,0 +1,8 @@
+// bliver 3D-lærredet større, hver gang man skifter side? node vokser.mjs <mappe>
+import {start,vent} from './cdp.mjs';import {spawn} from 'child_process';
+const m=process.argv[2],P=8450+Math.floor(Math.random()*40);const srv=spawn('node',['server.mjs',m,''+P],{stdio:'ignore'});await vent(800);
+const B=await start({port:9680+Math.floor(Math.random()*9)});const g=await B.side('about:blank',process.argv[3]==='gl'?"const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){if(a&&a.failIfMajorPerformanceCaveat)a={...a,failIfMajorPerformanceCaveat:false};return o.call(this,t,a)};for(const G of [WebGLRenderingContext,WebGL2RenderingContext]){const p=G.prototype.getParameter;G.prototype.getParameter=function(k){return k===37446||k===7937?'Test GPU':p.call(this,k)}}":'');await g.mobil(390,780);await g.ev(`location.href='http://localhost:${P}/?sprog=da'`);
+await g.til(`!!document.querySelector('.moon.live')`,40000).catch(()=>console.log('øen kom ikke'));await vent(1500);
+const M=()=>g.ev(`(()=>{const c=document.querySelector('#heroc');const x=c.getContext('webgl2');return c.width+'x'+c.height+' vist '+c.clientWidth+'x'+c.clientHeight+(x?' buffer '+x.drawingBufferWidth+'x'+x.drawingBufferHeight+' = '+Math.round(x.drawingBufferWidth*x.drawingBufferHeight*4*(1+2*(x.getParameter(x.SAMPLES)||1))/1048576)+' MB, tabt '+x.isContextLost():'')})()`);console.log('start',await M());
+for(const v of ['historier','koran','bon','duaer','hadith','leg','arabisk','islam','top']){await g.ev(`location.hash='${v}'`);await vent(900);console.log(v,await M())}
+console.log('kodefejl',g.er.slice(0,3));srv.kill();await B.luk();process.exit(0);

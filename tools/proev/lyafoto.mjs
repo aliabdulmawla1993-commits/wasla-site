@@ -1,0 +1,3 @@
+import {start,vent} from './cdp.mjs';import fs from 'fs';
+const [,,port='8106']=process.argv;const B=await start({port:9857});for(const l of ['da','ar']){const g=await B.side(`http://localhost:${port}/nour/?sprog=${l}#leg`);await g.mobil(390,780);await vent(2500);await g.klik('.spk[data-s="mangler"]');await vent(1200);await g.foto(`/tmp/lya-${l}-1.jpg`);await g.klik('.lya');await vent(400);await g.foto(`/tmp/lya-${l}-2.jpg`);console.log(l,await g.ev(`JSON.stringify([document.querySelector('.lya').getAttribute('aria-label'),document.querySelector('.lya').getAttribute('aria-pressed'),document.querySelector('.lya').title,localStorage.nour_lyde])`));await g.klik('.lya');await vent(200);console.log(await g.ev('localStorage.nour_lyde'),g.er)}
+await B.luk();process.exit(0);
