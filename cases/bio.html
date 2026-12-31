@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biograf: vælg plads i en 3D-sal · Wasla case</title>
 <meta name="description" content="Sæt dig på din egen plads i en 3D-biograf, og se filmen derfra, før du køber billetten. Seks film fra Waslas egne 3D-verdener. En demo fra Wasla.">
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>button,[role=button],label,summary,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button,[role=button],label,summary{touch-action:manipulation}input,textarea{-webkit-user-select:text;user-select:text}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{color-scheme:dark;--bg:#0d0807;--ink:#f6ece6;--mut:#b9a59b;--red:#9e1b24;--amber:#ffb347;--card:#1a110f;--line:#2e211d}
 *{box-sizing:border-box;min-width:0}
@@ -280,11 +281,11 @@ footer b{color:var(--amber);letter-spacing:.12em}
 </div></div>
 
 <script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
-<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/bio-sal.js?v=2">
-<script src="/lib/tempo.js?v=v2"></script>
+<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=3"><link rel="modulepreload" href="/cases/bio-sal.js?v=3">
+<script src="/lib/tempo.js?v=v4"></script>
 <script type="module">
 import * as T from 'three';
-import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=2';
+import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=3';
 const $=s=>document.querySelector(s),kl=(v,a,b)=>Math.min(b,Math.max(a,v)),kr=n=>n.toLocaleString('da-DK')+' kr.';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='2';
 /* ---------- film: alle seks er lavet i vores egne 3D-verdener ---------- */
@@ -414,7 +415,8 @@ let qty=2;const setQ=n=>{qty=kl(n,1,8);$('#qn').textContent=qty;$('#best').textC
 $('#best').onclick=()=>{let best=null,bs=1e9;for(let r=0;r<ROWS;r++)for(const[lo,hi]of[[0,PER/2],[PER/2,PER]])for(let c=lo;c+qty<=hi;c++){const b=seats.slice(r*PER+c,r*PER+c+qty);if(b.some(x=>x.taken||x.wc))continue;const m=c+(qty-1)/2+.5,q=Math.abs(r-7)*1.3+Math.abs(m-PER/2)*.8+(b.every(x=>x.prem)?-.5:0);if(q<bs){bs=q;best=b;}}
  if(!best){toast(`Ingen ${qty} pladser side om side. Vælg selv`);return;}seats.forEach(x=>x.sel=false);best.forEach(x=>x.sel=true);paint();cart();goSeat(best[Math.floor((qty-1)/2)]);toast(qty>1?`${qty} pladser side om side valgt`:'Bedste plads valgt');stage.scrollIntoView({behavior:still?'auto':'smooth',block:'end'});};
 /* del: et link, der åbner netop de pladser */
-async function del(){const v=seats.filter(s=>s.sel);if(!v.length)return;const u=location.href.split('#')[0]+`#film=${FILMS[film].id}&dag=${day}&tid=${time}&pladser=${v.map(s=>(s.row+1)+'.'+s.num).join(',')}`,t=`${FILMS[film].t} ${$('#hvor').dataset.n||''}: ${v.map(s=>s.id).join(' og ')}. Se udsigten:`;try{if(navigator.share&&coarse){await navigator.share({title:FILMS[film].t,text:t,url:u});return;}await navigator.clipboard.writeText(u);toast('Linket er kopieret');}catch(e){if(e&&e.name==='AbortError')return;prompt('Kopiér linket',u);}}
+const linkH=v=>`film=${FILMS[film].id}&dag=${day}&tid=${time}`+(v.length?`&pladser=${v.map(s=>(s.row+1)+'.'+s.num).join(',')}`:'');
+async function del(){const v=seats.filter(s=>s.sel);if(!v.length)return;const u=location.href.split('#')[0]+'#'+linkH(v),t=`${FILMS[film].t} ${$('#hvor').dataset.n||''}: ${v.map(s=>s.id).join(' og ')}. Se udsigten:`;try{if(navigator.share&&coarse){await navigator.share({title:FILMS[film].t,text:t,url:u});return;}await navigator.clipboard.writeText(u);toast('Linket er kopieret');}catch(e){if(e&&e.name==='AbortError')return;prompt('Kopiér linket',u);}}
 $('#del').onclick=del;
 
 /* ---------- popcorn og sodavand i dit eget armlæn ---------- */
@@ -435,10 +437,10 @@ if(R)(async()=>{
  seats.filter(s=>s.wc).forEach(s=>{const q=new T.Mesh(new T.PlaneGeometry(.86,.86).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:wt,transparent:true,color:0x3d7bff,opacity:.9,polygonOffset:true,polygonOffsetFactor:-2}));q.position.set(s.x,.006,s.z-.1);SAL.S.add(q);wcM.push([s,q]);});
  const mt=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#2fe0a0';x.beginPath();x.arc(48,40,34,0,7);x.fill();x.beginPath();x.moveTo(34,66);x.lineTo(48,92);x.lineTo(62,66);x.fill();x.strokeStyle='#05281b';x.lineWidth=8;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(33,41);x.lineTo(44,52);x.lineTo(64,29);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
  for(let i=0;i<8;i++){const s=new T.Sprite(new T.SpriteMaterial({map:mt,toneMapped:false,depthTest:false,transparent:true}));s.scale.set(.62,.62,1);s.center.set(.5,.05);s.visible=false;s.renderOrder=12;SAL.S.add(s);MAERKE.push(s);}
- import('/cases/bio-ting.js?v=1').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
+ import('/cases/bio-ting.js?v=2').then(q=>q.hentTing(SAL)).then(t=>{TP=t;armPop();}).catch(()=>{});
  function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;brudt();if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(stage);size();
- const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage,vagt:1});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
+ const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage,vagt:()=>linkH(seats.filter(s=>s.sel))});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
  SAL.lys();paint();publ();/* åbningen: først ser man folk i salen forfra, så svinger kameraet rundt, mens lyset går ned og forhænget op */
  if(!still)Object.assign(st,AAB[0]);{const o=pose();cam.position.copy(o.p);look.copy(o.l);cam.fov=o.f;}
  function loop(now){requestAnimationFrame(loop);const busy=dragging||!!fl||aab&&now>aab||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300||Math.abs(laen-laenM)>.002||Math.abs(SAL.N2.aab-SAL.N2.aabM)>.002;if(!tp(now,busy))return;const dt=Math.min(.05,(now-last)/1000);last=now;SAL.U.uT.value=still?2:now/1000%600;
@@ -447,7 +449,7 @@ if(R)(async()=>{
   if(Math.abs(laen-laenM)>.001){laen+=(laenM-laen)*(1-Math.exp(-dt*3.2));if(Math.abs(laen-laenM)<.003)laen=laenM;if(siddeI){const p=SAL.NR.get(siddeI.i);if(p){p.la=laen;SAL.snavs();}}}
   const P=pose();if(fl){const k=kl((now-fl.t0)/fl.d,0,1),e=ease(k);cam.position.lerpVectors(fl.p,P.p,e);cam.position.y+=Math.sin(Math.PI*e)*Math.min(1.1,Math.max(0,11.7-Math.max(fl.p.y,P.p.y)));look.lerpVectors(fl.l,P.l,e);cam.fov=fl.f+(P.f-fl.f)*e;if(k>=1)fl=null;}else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
   cam.updateProjectionMatrix();cam.lookAt(look);mt2-=dt;if(mt2<=0){mt2=.066;SAL.maalFilm(.45);}SAL.lys(dt);{const v=Math.abs(Math.atan2(Math.sin(st.ly-Math.PI),Math.cos(st.ly-Math.PI))),m=st.mode=='pov'&&!still&&(v>.7||now>hej&&now<hej+2600)?1:0;SAL.uKig.value+=(m-SAL.uKig.value)*(1-Math.exp(-dt*(m?2.6:2)));}SAL.fordel(cam);salTrin();R.render(SAL.S,cam);if(!klar){klar=true;window.BIO_OK=1;$('#load').classList.add('vk');bar.style.transform='scaleX(1)';}}
- $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;aab=performance.now()+1500;setTimeout(()=>{lysM();vis(film,true);},2800);}else{vis(film,true).then(()=>SAL.lys());}
+ await waslaKlar(R,SAL.S,cam);last=performance.now();$('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;aab=performance.now()+1500;setTimeout(()=>{lysM();vis(film,true);},2800);}else{vis(film,true).then(()=>SAL.lys());}
  fraLink();
  window.BIO={get SL(){return SL;},get paa(){return paaL;},R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
 })();

@@ -1,5 +1,5 @@
 /* Vesterlys: himlen, havet, havnen og selve tårnet. Alt er opdigtet og tegnet i kode. */
-import {T,U,tex,bagt,glas,lyskort,boelger} from './bolig-3d-model.js?v=2';
+import {T,U,tex,bagt,glas,lyskort,boelger} from './bolig-3d-model.js?v=3';
 const V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
 export const SOL=V(-Math.sin(28*PI/180)*Math.cos(9*PI/180),Math.sin(9*PI/180),Math.cos(28*PI/180)*Math.cos(9*PI/180));
 export const N=14,FH=3.15,Y1=6.8,KAJ=2.2,etageY=k=>Y1+(k-1)*FH,YP=etageY(15);

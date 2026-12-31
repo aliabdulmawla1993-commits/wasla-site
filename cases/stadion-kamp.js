@@ -184,5 +184,7 @@ export function lavKamp(R,W,{coarse=false,still=false}={}){
   if(K.fase==='maal'&&K.ft<6.5&&K.ft>1.5){if(!REP.akt){REP.akt=true;REP.f=REP.maal-47;send('reprise',1);}REP.f=Math.min(REP.maal+13,REP.f+st*12.5);}else if(REP.akt){REP.akt=false;send('reprise',0);}
   W.uFest.value=bl(W.uFest.value,K.fase==='maal'&&K.maalAf===0?1:0,kl(dt*3));SPM[0].visible=!o.fjern;SPM[1].visible=!!o.fjern;REP.uvis=!!o.reprise&&REP.akt;if(o.skygge!==false)tegnSkygge();overlaeg();if(o.skaerm!==false&&(++rtN%(coarse?4:2)===0))storskaerm(dt*(coarse?4:2));if(REP.uvis){const r=visFrame(REP.f);K.repB=r.b;tegnSkygge(r.b);}}
  opstil(0);
- return{K,B,P,ALLE,REP,KLIP,klipVis,klub,spiller(n,v){P[9].navn=n;P[9].vis=v===9?0:v;if(K.klub)klub(K.klub);},opdater,opstil,skridt,maal,tegnSkygge,storskaerm,kam2,RT,bold,SPM,tving(t){K.tving=t;},bT,krop};
+ return{K,B,P,ALLE,REP,KLIP,klipVis,klub,spiller(n,v){P[9].navn=n;P[9].vis=v===9?0:v;if(K.klub)klub(K.klub);},opdater,opstil,skridt,maal,tegnSkygge,storskaerm,kam2,RT,bold,SPM,tving(t){K.tving=t;},bT,krop,
+  /* det, storskærmens kamera ser, bygges i baggrunden, før skærmen tændes */
+  klarSkaerm:()=>window.waslaKlar?window.waslaKlar(R,S,kam2,RT):Promise.resolve()};
 }

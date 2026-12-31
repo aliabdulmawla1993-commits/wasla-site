@@ -1,7 +1,7 @@
 /* Klodsen: legetøjet som 3D-modeller. Modellerne er bygget i tools/legetoej og pakket sammen, så de fylder lidt.
    pak(): henter en pakke. studie(): den lyse baggrund, hvor man kan dreje en vare eller bygge sin egen model. */
 import * as T from 'three';
-import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 const MT={farve:{roughness:.5},blank:{roughness:.1},blank2:{roughness:.24},eg:{roughness:.55,tx:'eg'},boucle:{roughness:1,tx:'boucle',nt:1.2},linned:{roughness:.95,tx:'linned',nt:.6},metal:{roughness:.3,metalness:1},metal2:{roughness:.32,metalness:.55}};
 const MAT=new Map();
 export function mat(n){if(!MAT.has(n)){const{tx,nt,...d}=MT[n]||MT.farve,m=new T.MeshStandardMaterial({...d,vertexColors:true});if(tx){m.map=BAGT.tex(tx);if(nt){m.normalMap=BAGT.tex(tx+'-n',false);m.normalScale.set(nt,nt);}}MAT.set(n,m);}return MAT.get(n);}

@@ -1,7 +1,7 @@
 /* Stadion i 3D: skålen, taget, sæderne, publikum, korttrikket (tifo), lyset, himlen og byen omkring.
    Lyset er regnet ud på forhånd i tre lag (himmel, sol, projektører), se tools/stadion. */
 import * as T from 'three';
-import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import * as BAGT from '/cases/bolig-3d-model.js?v=3';
 import {A,B,LT,perim,pt,RINGS,DEL,GANG,seats,secs,rowsOf} from '/cases/stadion-data.js?v=2';
 const M='/media/stadion/',V='2',PI=Math.PI,TAU=PI*2;
 const lin=h=>new T.Color(h),kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),bl=(a,b,t)=>a+(b-a)*t;
