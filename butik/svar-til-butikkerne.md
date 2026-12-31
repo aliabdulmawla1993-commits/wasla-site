@@ -27,9 +27,9 @@ Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svaren
 | Indhold | Kilde | Vilkår (læst 31.12.2026) |
 |---|---|---|
 | Koranens arabiske tekst | Tanzil | Må kopieres og vises, når teksten ikke ændres, og kilden står der |
-| Oversættelser (Saheeh International, Jalandhry, IslamHouse, Burhan Muhammad-Amin, Diyanet) | Tanzil | Kun til brug uden fortjeneste. Appen er gratis, uden reklamer og køb |
+| Oversættelser med noter (Saheeh International, Junagarhi, Rowwad, Bamoki) og den korte arabiske forklaring (al-Muyassar) | QuranEnc.com | Må hentes og udgives igen: teksten er uændret, udgiver, kilde og versionsnummer står der, noterne er med, nye versioner bliver hentet, og der er ingen reklamer. Der er intet krav om, at det er uden fortjeneste |
 | Al-Mukhtasar og as-Saadi (forklaringer) | QuranEnc.com | Må genudgives uændret, når udgiver, kilde og versionsnummer står der |
-| Recitation, Mishary Alafasy | Islamic Network (alquran.cloud) | Må afspilles i apps til personlig brug og undervisning. Recitatoren har ophavsret og kan bede om at få den fjernet |
+| Recitation, udtale med latinske bogstaver og engelsk forklaring til versene | | Er IKKE med i første udgave, for tilladelsen kan ikke dokumenteres. King Fahd-komplekset lod før alle bruge sine optagelser i apps, men 31.12.2026 er den side væk, og på den nye står der "snart" ved recitationerne |
 | Stemmen, der læser historierne | Lavet efter udgiverens egen optagelse | Motorens licens (Open RAIL-M) tillader det, når det fremgår, at stemmen er kunstig |
 | Billeder, film og spil | Tegnet i vores egen kode | Vores egne |
 | Ikoner i nour/ikon | Fluent Emoji (Microsoft), ændret | MIT, teksten er i appen |
@@ -43,9 +43,9 @@ Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svaren
 >
 > The app starts in the phone's language (Danish, English, Arabic, Urdu, Persian, Kurdish or Turkish, otherwise English). You can change it with the globe at the top.
 >
-> All stories, games and the text of the Quran are inside the app and work in airplane mode. Only the Quran recitation (streamed from Islamic Network, alquran.cloud) and the feedback form use the internet.
+> All content is inside the app and works in airplane mode. Only the feedback form uses the internet.
 >
-> Voice: the stories are read aloud in Danish, English and Arabic by an artificial voice modelled on the publisher's own voice, with his consent. The app says so. In Urdu, Persian, Kurdish and Turkish the stories are text, and the voice can be set to one of the three languages. The Quran is recited by a real reciter.
+> Voice: the stories are read aloud in Danish, English and Arabic by an artificial voice modelled on the publisher's own voice, with his consent. The app says so. In Urdu, Persian, Kurdish and Turkish the stories are text, and the voice can be set to one of the three languages. The Quran is text only and is never read by the artificial voice.
 >
 > Background audio: open Stories, play a story and lock the phone. The voice continues, and the lock screen has a picture and controls.
 >

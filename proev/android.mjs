@@ -64,7 +64,7 @@ sh("input keyevent 224"); await wait(2500); shot("5-laaseskaerm"); sh("wm dismis
 sh("input keyevent 4"); await wait(2500); check(await p.evaluate(() => !document.getElementById("film")) && front(), "tilbageknappen lukker filmen, men ikke appen");
 await wait(1500); check(!/LydService/.test(sh(`dumpsys activity services ${ID}`)), "telefonen slippes, når historien er lukket");
 
-// ── Uden internet: alt undtagen recitationen ──
+// ── Uden internet: alt ──
 sh("cmd connectivity airplane-mode enable || (svc wifi disable; svc data disable)"); await wait(3000); p.done(); p = await start();
 for (const l of ["da", "en", "ar"]) {
   const r = await p.evaluate(async (l) => { await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2"], ["a", "b", "c"], l); await new Promise((r) => setTimeout(r, 4000)); const x = { tid: AUD.currentTime, src: AUD.src.split("/").slice(-2).join("/") }; stopAll(); return x; }, l);
@@ -72,10 +72,10 @@ for (const l of ["da", "en", "ar"]) {
 }
 check(await p.evaluate(async () => { for (const u of ["/cases/nour-quran/2.json", "/cases/nour-quran/t/tr/2.json", "/cases/nour-quran/tafsir/ar/2.json", "/nour/ill/yusuf-0.webp", "/nour/spil.js"]) if (!(await fetch(u)).ok) return false; return true; }), "Koranens tekst, billeder og spil uden net");
 await p.evaluate(() => { NOUR_TALE.vaelg("da"); location.hash = "leg"; }); await wait(3500); shot("8-leg-uden-net");
-await p.evaluate(() => { location.hash = "koran"; }); await wait(2000); await p.evaluate(() => openSurah(112)); await wait(3000); await tryk(p, "#qall"); await wait(6000); shot("9-koran-uden-net");
-check(await p.evaluate(() => AUD.paused || !!AUD.error), "recitationen stopper roligt uden net");
+await p.evaluate(() => { location.hash = "koran"; }); await wait(2000); await p.evaluate(() => openSurah(112)); await wait(3000); shot("9-koran-uden-net");
+const k = await p.evaluate(async () => { const n = document.querySelector("#ayat .qn"); if (n) n.open = true; await new Promise((r) => setTimeout(r, 1500)); return { vers: document.querySelectorAll("#ayat .ayah").length, afspil: document.querySelectorAll("#ayat .ap,#rcv").length, udtale: [...document.querySelectorAll("#ayat .qt")].filter((x) => x.textContent).length, tekst: document.querySelector("#ayat .qd").textContent.slice(0, 40), note: n ? n.querySelector(".qft")?.textContent.slice(0, 40) : "ingen" }; });
+check(k.vers === 4 && !k.afspil && !k.udtale && k.tekst && k.note, "suraen med oversættelse og noter uden net, uden recitation", JSON.stringify(k)); shot("9b-koran");
 sh("cmd connectivity airplane-mode disable || (svc wifi enable; svc data enable)"); await wait(9000);
-await p.evaluate(() => { stopAll(); document.querySelector("#qall").click(); }); await wait(9000); const q0 = await lyd(p); await wait(3000); const q = await lyd(p); /* to målinger: versene er korte */ check(!q.pause && !q.fejl && (q.src !== q0.src || q.tid > q0.tid + 1), "recitationen spiller, når nettet er tilbage", JSON.stringify(q)); shot("9b-koran");
 await p.evaluate(() => { stopAll(); closeMod(); });
 
 // ── Bønnetider: kun omtrentlig placering ──

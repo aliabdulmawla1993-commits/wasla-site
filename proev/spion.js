@@ -35,7 +35,7 @@
     await proev("sted", async () => { const p = await kald("Nour", "sted"); return p.la.toFixed(2) + "," + p.lo.toFixed(2) + " ±" + Math.round(p.n); });
     await proev("lov", async () => (await navigator.permissions.query({ name: "geolocation" })).state);
     await proev("sider", async () => { let br = []; for (const s of ["historier", "koran", "duaer", "hadith", "arabisk", "leg", "quiz", "bon", "islam", "foraeldre", "mening", "top"]) { location.hash = s; await sov(400); if (document.documentElement.scrollWidth - innerWidth > 1) br.push(s); } return br.length ? "FOR BREDE " + br : "ok"; });
-    await proev("recitation", async () => { AUD.src = recUrl(112, 1); await AUD.play(); await sov(3500); const t = AUD.currentTime; AUD.pause(); return (t > .5 ? "ok " : "STILLE ") + t.toFixed(1); });
+    await proev("koranen", async () => { location.hash = "koran"; await sov(1500); await openSurah(112); await sov(1500); const a = document.querySelectorAll("#ayat .ayah").length, k = document.querySelectorAll("#ayat .ap").length, u = [...document.querySelectorAll("#ayat .qt")].filter((x) => x.textContent).length, q = document.querySelector("#ayat .qd").textContent; closeMod(); return (a === 4 && !k && !u && q ? "ok " : "FEJL ") + [a, k, u, q.slice(0, 30)].join("|"); });
     send("SELVTEST", ud);
   }
   document.readyState === "complete" ? setTimeout(start, 900) : addEventListener("load", () => setTimeout(start, 900));

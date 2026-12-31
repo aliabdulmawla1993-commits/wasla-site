@@ -7,8 +7,8 @@ GODNATHISTORIER
 • Kilden står under hver historie
 
 KORANEN
-• Alle 114 suraer med arabisk tekst, udtale og oversættelse til engelsk, urdu, persisk, kurdisk og tyrkisk (ikke dansk endnu)
-• Hør recitationen vers for vers, gentag den, og markér det, I kan udenad (kræver internet)
+• Alle 114 suraer med arabisk tekst og oversættelse til engelsk, urdu, persisk, kurdisk og tyrkisk (ikke dansk endnu)
+• Skjul teksten, og øv jer i at kunne versene udenad
 
 BØNNETIDER OG QIBLA
 • Regnet ud på telefonen efter jeres omtrentlige placering eller en dansk by
@@ -22,9 +22,9 @@ LEG OG LÆR
 
 TRYGT FOR FAMILIEN
 • Ingen reklamer, ingen konto og ingen sporing
-• Historier, spil og Koranens tekst virker uden internet
+• Alt indhold ligger i appen og virker uden internet
 • Links ud af appen ligger bag en forældrelås
 
-Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en kunstig stemme. På de andre sprog er de tekst. Koranen bliver reciteret af Mishary Alafasy.
+Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en AI-genereret version af Alis stemme (Ali står bag Mit Nour). På de andre sprog er de tekst. Koranen er tekst og bliver aldrig læst op af en kunstig stemme.
 
-Kilden står under hver historie, men en imam eller islamlærer har ikke gennemgået appen endnu. Ser I en fejl, så skriv til os i appen.
+Historiernes kilder er angivet. Appen er endnu ikke gennemgået af en imam eller islamlærer. Ser I en fejl, så skriv til os i appen.

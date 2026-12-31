@@ -197,9 +197,6 @@ D.addEventListener('DOMContentLoaded', function () { setTimeout(function () {
   /* mangler et arabisk klip, og kan telefonen ikke selv sige det, så sig det i stedet for en knap, der er tavs */
   var sig = window.say;
   if (sig) window.say = function (tekst, sprog, id) { if (!('speechSynthesis' in window) && !(typeof HUM !== 'undefined' && HUM[id])) besked2(O().tavs); return sig.apply(this, arguments) };
-  /* recitationen hentes fra nettet. Er det væk, så sig det */
-  var A = lyd();
-  if (A) A.addEventListener('error', function () { if (/^https:\/\/cdn\.islamic\.network/.test(A.src)) besked2(O().net) });
 }, 0) });
 function besked2(t) { var b = lav('div', 'budt', t); b.setAttribute('role', 'status'); b.setAttribute('data-nt', ''); D.body.append(b); setTimeout(function () { b.remove() }, 3500) }
 })();

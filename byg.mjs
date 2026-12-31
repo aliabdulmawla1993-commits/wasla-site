@@ -35,14 +35,41 @@ if (hvem) { // arabiske bogstaver, ord, duaer, hadith og dhikr skal være indtal
 }
 for (const l of ["", "en", "ar"]) { const med = new Set(json(path.join(l, "index.json"))); for (const f of fs.readdirSync(path.join(lyd, l))) if (f.endsWith(".mp3") && !med.has(f.slice(0, -4))) fs.rmSync(path.join(lyd, l, f)); }
 
-// Recitationen hentes hos Islamic Network, for dér står der i vilkårene, at den må afspilles i apps til personlig brug og undervisning (alquran.cloud/terms-and-conditions).
-// De tæller versene fra 1 til 6236 gennem hele Koranen; vi tæller dem i vores egne filer, så numrene altid passer
-const vers = Array.from({ length: 114 }, (_, i) => JSON.parse(fs.readFileSync(path.join(www, `cases/nour-quran/${i + 1}.json`), "utf8"))).map((s) => (Array.isArray(s) ? s : s.v ?? s.verses ?? s.a).length);
-if (vers.reduce((a, b) => a + b, 0) !== 6236) stop("Koranens vers er ikke 6236");
-byt("const recUrl=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;", `const FOER=${JSON.stringify(vers.reduce((r, n) => [...r, r.at(-1) + n], [0]).slice(0, 114))},recUrl=(s,a)=>\`https://cdn.islamic.network/quran/audio/128/ar.alafasy/\${FOER[s-1]+ +a}.mp3\`;`, "recitationens adresse");
-const kilde = (s) => s.replaceAll("(everyayah.com)", "(Islamic Network, alquran.cloud)");
-h = kilde(h);
-for (const f of fs.readdirSync(path.join(www, "nour/sprog"))) { const q = path.join(www, "nour/sprog", f); fs.writeFileSync(q, kilde(fs.readFileSync(q, "utf8"))); }
+// Første udgave har kun det fra Koranen, vi kan vise en tilladelse til: den arabiske tekst (Tanzil, CC BY 3.0) og oversættelser, noter og forklaringer fra QuranEnc.com, uændret.
+// Ingen recitation, ingen udtale med latinske bogstaver (Tanzil, kun uden fortjeneste) og ingen engelsk forklaring (kilden kan ikke dokumenteres). Siden beholder dem.
+const quran = path.join(www, "cases/nour-quran");
+fs.rmSync(path.join(quran, "tafsir/en"), { recursive: true, force: true });
+let vers = 0;
+for (let n = 1; n <= 114; n++) { const f = path.join(quran, `${n}.json`), v = JSON.parse(fs.readFileSync(f, "utf8")); vers += v.length; fs.writeFileSync(f, JSON.stringify(v.map((x) => ({ ...x, t: "" })))); }
+if (vers !== 6236) stop("Koranens vers er ikke 6236");
+if (!h.includes("QuranEnc.com, uændret")) stop("siden har ikke oversættelserne fra QuranEnc.com (grenen claude/nour-oversaettelser)");
+byt("const recUrl=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;", "const recUrl=()=>'';", "recitationens adresse");
+byt('<button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button>', '<span class="note">Koranen ${s.ref}</span>', "verset under historien");
+byt("  $('#rcv').onclick=e=>{", "  if($('#rcv'))$('#rcv').onclick=e=>{", "knappen ved verset");
+byt("const te=$('#svs .qf');", "const te=$('#svs .qf');te.hidden=!['ar','ur','fa','ku','tr'].includes(window.NOUR_LANG);", "forklaringen ved verset");
+byt('<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>', '${/Koranen/.test(d.s)?"":`<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>`}', "duaer fra Koranen");
+byt('<div class="qctl"><button class="btn b1" id="qall">▶ Afspil hele suraen</button></div>', '<button id="qall" hidden></button>', "afspil suraen");
+byt("<span>Oversættelse</span> · <span>Gentag hvert vers</span></summary>", "<span>Oversættelse</span></summary>", "suraens valg");
+byt('<div class="qctl"><label>Gentag hvert vers <select id="qrep">', '<div hidden><label>Gentag hvert vers <select id="qrep">', "gentagelser");
+byt("<label><input type=\"checkbox\" id=\"qtr\" ${QS.tr?'checked':''}> Udtale</label>", '<input type="checkbox" id="qtr" hidden>', "udtalen");
+byt('<button class="ly ap" data-a="${k+1}">▶</button>', "", "afspil ved verset");
+byt(`const TAFD='<details class="qf">`, `const TAFD='<details class="qf taf">`, "forklaringerne");
+byt("$('#qdn').hidden=window.NOUR_LANG!=='da';const l=QS.ql;", "const l=QS.ql,uden=l==='en';$('#qdn').hidden=uden||window.NOUR_LANG!=='da';$('#qtf').parentElement.hidden=uden;$$('#ayat .taf').forEach(e=>e.hidden=uden);", "forklaringens sprog");
+const ifil = (f, fra, til, navn) => { const p = path.join(www, f), t = fs.readFileSync(p, "utf8"); if (t.split(fra).length !== 2) stop(`${navn}: ${f} er ændret, så ret byg.mjs`); fs.writeFileSync(p, t.replace(fra, () => til)); };
+ifil("nour/film.js", "const r=add('🎧 Hør verset','b2',", "const r=(()=>({}))('🎧 Hør verset','b2',", "verset efter filmen");
+ifil("nour/spil.js", '<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>', '${/^Koranen/.test(DUAS[k].s)?"":`<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>`}', "duaspillets knap");
+ifil("nour/spil.js", " stopAll();CUR={stop(){AUD.pause();AUD.onended=null}};AUD.src=recUrl(+m[1],+m[2]);AUD.onended=null;AUD.play().catch(()=>{})}", " stopAll()}", "duaspillets lyd");
+// Teksterne passer til: samme ændring på alle syv sprog. Første stykke er sidens tekst på dansk, som også er nøglen i sproglisterne
+const SPROG = ["da", "en", "ar", "ur", "fa", "ku", "tr"], fil = (l) => path.join(www, `nour/sprog/${l}.js`);
+const lister = Object.fromEntries(SPROG.map((l) => { const t = fs.readFileSync(fil(l), "utf8"), a = t.indexOf('["'), b = t.lastIndexOf("]") + 1; return [l, { foer: t.slice(0, a), v: JSON.parse(t.slice(a, b)), efter: t.slice(b) }]; }));
+for (const { navn, ...par } of JSON.parse(fs.readFileSync(path.join(her, "butik/tekster-i-appen.json"), "utf8"))) {
+  const nr = lister.da.v.flatMap((t, i) => (t.includes(par.da[0]) && h.includes(t) ? [i] : []));
+  if (nr.length !== 1) stop(`teksten "${navn}": fandt ${nr.length} steder i sproglisten`);
+  byt(lister.da.v[nr[0]], lister.da.v[nr[0]].replace(par.da[0], () => par.da[1]), `teksten "${navn}"`);
+  for (const l of SPROG) { const v = lister[l].v, i = nr[0]; if (v[i].split(par[l][0]).length !== 2) stop(`teksten "${navn}" er ændret på ${l}: ret butik/tekster-i-appen.json`); v[i] = v[i].replace(par[l][0], () => par[l][1]); }
+}
+for (const l of SPROG) fs.writeFileSync(fil(l), lister[l].foer + JSON.stringify(lister[l].v) + lister[l].efter);
+if (/everyayah|Alafasy/i.test(h.replace(/<!--[\s\S]*?-->/g, "").replace(/toast2\(b,'Recitation[^)]*\)/, "").replace(/artist:'Mishary Alafasy'/, ""))) stop("siden nævner stadig recitationen");
 h = h.replace(/<meta property="og:[^>]*>\s*/g, "").replace(/<link rel="(canonical|apple-touch-icon)"[^>]*>\s*/g, "");
 fs.writeFileSync(path.join(www, "index.html"), h);
 
@@ -56,8 +83,9 @@ if (process.env.UDGIV && !(o.udgiver && o.mail)) stop("udgiver og mail mangler i
 // Licenserne kræver, at teksterne følger med. De hentes fra de filer, der hører til skrifttyperne, ikonerne og programmerne
 const laes = (...f) => fs.readFileSync(path.join(...f), "utf8").trim(), html = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const mit = laes(her, "node_modules/@capacitor/core/LICENSE"), tre = laes(www, "nour/three.min.js").match(/Copyright [^\n]*Three\.js Authors/)[0], ofl = laes(www, "nour/font/LICENSE.txt");
-const licenser = [["Tanzil Quran Text", laes(her, "butik/licenser/tanzil.txt")], ["Amiri, Fredoka, Nunito", ofl], ["Fluent Emoji", laes(www, "nour/ikon/LICENSE.txt")], ["three.js", mit.replace(/Copyright \(c\)[^\n]*/, tre)], ["Capacitor", mit], ["AndroidX (Android)", laes(her, "butik/licenser/apache-2.0.txt")]];
-const l = path.join(www, "app/licenser.html"); fs.writeFileSync(l, laes(l).replace("{{licenser}}", () => licenser.map(([n, x]) => `<details><summary>${n}</summary><pre>${html(x)}</pre></details>`).join("\n")));
+const licenser = [["Tanzil Quran Text", laes(her, "butik/licenser/tanzil.txt")], ["QuranEnc.com", laes(her, "butik/licenser/quranenc.txt")], ["Amiri, Fredoka, Nunito", ofl], ["Fluent Emoji", laes(www, "nour/ikon/LICENSE.txt")], ["three.js", mit.replace(/Copyright \(c\)[^\n]*/, tre)], ["Capacitor", mit], ["AndroidX (Android)", laes(her, "butik/licenser/apache-2.0.txt")]];
+const indtalt = hvem?.indtalt?.length ? { da: " De arabiske bogstaver, ord, duaer og hadith er indtalt af Ali selv.", en: " The Arabic letters, words, duas and hadith are recorded by Ali himself.", ar: " أما الحروف والكلمات والأدعية والأحاديث بالعربية فسجّلها علي بصوته هو." } : {};
+const l = path.join(www, "app/licenser.html"); fs.writeFileSync(l, laes(l).replace(/\{\{indtalt\.(da|en|ar)\}\}/g, (_, x) => indtalt[x] ?? "").replace("{{licenser}}", () => licenser.map(([n, x]) => `<details><summary>${n}</summary><pre>${html(x)}</pre></details>`).join("\n")));
 // Samme tekst som side på mitnour.com/privatliv/ (begge butikker kræver en adresse):  PRIVATLIV=<mappe med siden> node byg.mjs <mappe med siden>
 if (process.env.PRIVATLIV) { fs.mkdirSync(path.join(process.env.PRIVATLIV, "privatliv"), { recursive: true }); fs.writeFileSync(path.join(process.env.PRIVATLIV, "privatliv/index.html"), fs.readFileSync(p, "utf8").replace(/<!--app-->.*?<!--\/app-->/g, "")); }
 const git = (...a) => { try { return execFileSync("git", ["-C", side, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } }; // tom, hvis det ikke er et git-udtjek
@@ -70,7 +98,7 @@ const mangler = new Set(), findes = (u) => { if (!fs.existsSync(path.join(www, u
 for (const f of [path.join(www, "index.html"), ...fs.readdirSync(path.join(www, "nour")).filter((x) => x.endsWith(".js")).map((x) => path.join(www, "nour", x))])
   for (const m of fs.readFileSync(f, "utf8").matchAll(/["'(`](\/(?:nour|cases|app)\/[\w./-]+\.(?:json|js|css|webp|png|svg|woff2|mp3))/g)) findes(m[1]);
 for (const l of ["", "en/", "ar/"]) for (const id of JSON.parse(fs.readFileSync(path.join(www, "cases/nour-lyd", l, "index.json"), "utf8"))) findes(`/cases/nour-lyd/${l}${id}.mp3`);
-for (let s = 1; s <= 114; s++) for (const m of ["", "t/ar/", "t/fa/", "t/ku/", "t/tr/", "t/ur/", "tafsir/ar/", "tafsir/en/"]) if (fs.existsSync(path.join(side, "cases/nour-quran", m))) findes(`/cases/nour-quran/${m}${s}.json`);
+for (let s = 1; s <= 114; s++) for (const m of ["", "t/ar/", "t/fa/", "t/ku/", "t/tr/", "t/ur/", "n/en/", "n/ur/", "n/tr/", "tafsir/ar/", "tafsir/fa/", "tafsir/ku/", "tafsir/tr/", "tafsir/ur/"]) if (fs.existsSync(path.join(side, "cases/nour-quran", m, m.startsWith("n/") ? `${s}.json` : "."))) findes(`/cases/nour-quran/${m}${s}.json`); // ikke alle suraer har noter
 for (const u of ["/nour/manifest.json", "/nour/icon-512.png"]) mangler.delete(u);
 if (mangler.size) stop(`${mangler.size} filer mangler i appen: ${[...mangler].slice(0, 12).join(", ")}`);
 

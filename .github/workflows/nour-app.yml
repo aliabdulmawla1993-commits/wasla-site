@@ -36,10 +36,11 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
           cd android && chmod +x gradlew
           for i in 1 2 3 4; do # Maven siger af og til "for mange på én gang": vent og prøv igen
-            ./gradlew --no-daemon assembleDebug bundleRelease lintVitalRelease 2>&1 | tee ../ud/android-byg.txt | tail -60; r=${PIPESTATUS[0]}
+            ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease lintVitalRelease 2>&1 | tee ../ud/android-byg.txt | tail -60; r=${PIPESTATUS[0]}
             if [ $r = 0 ] || ! grep -qE "status code (429|50.)|timed out|Connection reset" ../ud/android-byg.txt; then break; fi; sleep $((i*60))
           done
           cp app/build/outputs/apk/debug/app-debug.apk ../ud/MitNour-test.apk || true
+          mkdir -p ../usig && cp app/build/outputs/apk/release/app-release-unsigned.apk ../usig/MitNour-usigneret.apk || true
           ls -la app/build/outputs/apk/debug app/build/outputs/bundle/release | tee -a ../ud/android-byg.txt
           exit $r
       - name: Prøv på simulator
@@ -58,6 +59,14 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: android, path: ud, retention-days: 7 }
+      # Android-udgaven uden underskrift ligger på sin egen gren, så snart den er prøvet. iPhone tager længere tid
+      - if: always()
+        run: |
+          cp ud/android-proeve.txt ud/a-*.png usig/ || true; cd usig; [ -f MitNour-usigneret.apk ] || exit 0
+          sha256sum MitNour-usigneret.apk > MitNour-usigneret.sha256; split -b 90m -d MitNour-usigneret.apk MitNour-usigneret.apk.del; rm MitNour-usigneret.apk
+          git init -q -b nour-app-android; git config user.name app; git config user.email app@users.noreply.github.com
+          git add -A; git commit -qm "Android-udgaven af Mit Nour uden underskrift (${GITHUB_SHA::7})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
   iphone:
     needs: side
     runs-on: macos-26

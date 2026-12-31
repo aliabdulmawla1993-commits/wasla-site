@@ -11,7 +11,7 @@ Grenen `claude/nour-butik`. **Der er ingen kopi af siden her:** appen bygges af 
 | Navn, udgiver, mail og nummer på udgaven | `butik/oplysninger.json` |
 | Ikoner (tegnes af samme måne som på siden) | `butik/ikon/tegn.py` |
 
-**Hvad appen kan ud over siden:** alt indhold ligger i den (ingen server og intet net, undtagen recitationen af Koranen), stemmen fortsætter med låst telefon og knapper på låseskærmen, påmindelser om bøn, omtrentlig placering, forældrelås ved links ud, deling og ris og ros.
+**Hvad appen kan ud over siden:** alt indhold ligger i den (ingen server og intet net), stemmen fortsætter med låst telefon og knapper på låseskærmen, påmindelser om bøn, omtrentlig placering, forældrelås ved links ud, deling og ris og ros.
 
 **Regler:** ingen ansigter, ingen musik, ingen klokke som tegn (Muslim 2114), AS og ﷺ efter navnene, Koranen reciteres aldrig af en computerstemme. Ingen sporing, ingen reklamer, ingen konto.
 
