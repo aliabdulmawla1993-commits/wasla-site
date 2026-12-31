@@ -896,7 +896,7 @@ let sFilter='alle';
 /* ---------- Nour Biograf: film.js hentes først, når den skal bruges ---------- */
 const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 /* forsiden viser aldrig mennesker, når titlen nævner en profet, så ingen figur kan forveksles med ham (f: filmens scene uden mennesker) */
-const COVER={adam:2,nuh:3,hud:'f',salih:'f','ibrahim-stjerner':1,'ibrahim-ild':'f',lut:2,ismail:1,'ishaq-yaqub':1,ayyub:3,shuayb:1,'musa-kurv':2,'musa-farao':'f','musa-hav':'f',dawud:2,sulayman:1,ilyas:1,yunus:2,zakariya:3,isa:1,muhammad:4,hulen:2,luqman:3};
+const COVER={adam:2,nuh:3,hud:'f',salih:'f','ibrahim-stjerner':1,'ibrahim-ild':'f',lut:2,ismail:1,'ishaq-yaqub':1,ayyub:3,shuayb:1,'musa-kurv':2,'musa-farao':'f','musa-hav':'f',dawud:2,sulayman:1,ilyas:'f',yunus:2,zakariya:3,isa:1,muhammad:4,hulen:2,luqman:3};
 const forside=s=>`/nour/ill/${s.id}-${COVER[s.id]??0}.webp?v=7`;
 const STILLE='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 let FM=null;const filmMod=()=>FM||(FM=import('/nour/film.js?v=23').catch(e=>{FM=null;throw e}));
