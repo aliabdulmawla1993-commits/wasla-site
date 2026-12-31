@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=2';
-import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';import {klaver,SANGE} from '/cases/legetoej-klaver.js?v=1';
+import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';import {klaver,SANGE} from '/cases/legetoej-klaver.js?v=3';
 import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
 import {figur} from '/cases/figur.js?v=1';
 
@@ -88,7 +88,7 @@ const P={
  mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro i malet træ med papegøje, flamingo og stork. Fuglene basker stille med vingerne, mens de svæver rundt over sengen.'},
  balls:{n:'Hoppebold',k:'Udeleg og sport',p:29,a:'3+',d:'Blød hoppebold. Findes i seks farver i boldbassinet. Tryk på boldene, så hopper de.'},
  bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'},
- klaver:{n:'Regnbueklaver til gulvet',k:'Kreativ',p:599,a:'3+',sang:1,d:'Gå hen over tangenterne, så lyser de og spiller. Vælg Lær en sang, så lyser den næste tone.'}};
+ klaver:{n:'Regnbueklaver til gulvet',k:'Kreativ',p:599,a:'3+',sang:1,d:'Gå hen over tangenterne, så lyser de og spiller. Vælg Lær en sang, så viser en pil den næste tone.'}};
 const stock=p=>{const n=3+[...p.n].reduce((a,c)=>a+c.charCodeAt(0),0)%16;return n<6?'Kun '+n+' tilbage i butikken':'På lager i butikken · '+n+' stk.';};
 
 /* små lyde, når man trykker */
@@ -101,7 +101,7 @@ function bygKlaver(){KLAV=klaver({THREE,scene,x:1.35,z:4.35,tone:klang,still});c
  /* skiltet står bag tangenterne, så det ikke dækker dem */
  const s=tag('Regnbueklaver','599 kr.',.78,.262,3.722),f=new THREE.Mesh(new THREE.BoxGeometry(.66,.27,.02),mat(0x2a3047,.6)),b=new THREE.Mesh(new THREE.BoxGeometry(.30,.13,.05),mat(0x2a3047,.6));s.scale.setScalar(1.32);f.position.set(.78,.262,3.708);b.position.set(.78,.066,3.700);scene.add(f,b);felt(P.klaver,.78,.06,3.70,.70,.36,.10,()=>{if(!KLAV.sang)KLAV.loeb();});}
 const foranKlaver=()=>goTo(1.35,innerWidth<innerHeight?8.05:6.9,new THREE.Vector3(1.35,.05,4.35));
-function laerSang(){const s=SANGE[sangNr++%SANGE.length];closeCard();foranKlaver();$('sang').hidden=false;$('sangn').textContent=s.n;$('sangu').style.width='0';toast('Tryk på den tangent, der lyser');
+function laerSang(){const s=SANGE[sangNr++%SANGE.length];closeCard();foranKlaver();$('sang').hidden=false;$('sangn').textContent=s.n;$('sangu').style.width='0';toast('Tryk på tangenten under pilen');
  KLAV.laer(s,(k,n)=>{$('sangu').style.width=k/n*100+'%';},()=>{setTimeout(()=>{$('sang').hidden=true;},900);toast('Flot spillet!');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>klang(f,.10),260+i*110));KU&&KU.alle.forEach(a=>{if(a.d<9)a.o.vink();});if(FIG)nod();});}
 $('csang').onclick=laerSang;$('sangx').onclick=()=>{KLAV&&KLAV.stop();$('sang').hidden=true;};
 const toej={tog(){lyd(620,.42,.10,'triangle',600);lyd(780,.42,.10,'triangle',760);train.fart=3.4;},rap(){lyd(420,.13,.16,'sawtooth',240);lyd(430,.15,.16,'sawtooth',230,.18);AEND.hop=1;},bolde(x,z){hop(x,z);for(let i=0;i<7;i++)lyd(260+Math.random()*340,.09,.10,'sine',150,i*.045);},race(){RACE.fart=3.1;lyd(110,.9,.10,'sawtooth',330);},robot(){lyd(660,.07,.10,'square',660);lyd(880,.07,.10,'square',880,.09);lyd(1180,.12,.10,'square',1180,.18);}};
