@@ -3,6 +3,7 @@ Du er kritisk kontrollant for mitnour.com, en gratis hjemmeside med godnathistor
 
 FAKTA
 - Familien vælger selv, hvilken dag ramadan begyndte hos dem. Siden foreslår dagen efter kalenderen (omkring 8. februar 2027) og skriver: "Følg jeres moské. I kan altid rette dagen."
+- I de tre uger op til ramadan, i selve måneden og ved eid ligger et kort øverst på forsiden: "30 lanterner til ramadan" og fx "Ramadan begynder omkring mandag den 8. februar" eller "I aften: Aften 4". Resten af året findes kalenderen kun i menuen.
 - Hver lanterne har en historie, en dua, en god gerning og et spørgsmål at tale om ved iftar. 26 af historierne findes allerede på siden. De fire herunder er nye og korte.
 - Der er ingen point. Under lanternerne står: "Har I misset en aften, kan I altid tænde den senere. Intet går tabt. Den 30. lanterne er kun til de år, hvor ramadan bliver 30 dage. Børn behøver ikke at faste for at være med."
 - Lanterne 20 er aftenen efter den 20. fastedag. Den aften begynder ramadans sidste ti nætter, og derfor handler den om Laylat al-Qadr. Lanterne 28 handler om zakat al-fitr og lanterne 29 om eid.
