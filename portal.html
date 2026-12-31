@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wasla portal – log ind</title>
+<title>Wasla kundeportal – prøv den</title>
 <meta name="robots" content="noindex">
 <link href="/fonts/css/8387d35d.css" rel="stylesheet"><link href="/fonts/css/e770028b.css" rel="stylesheet">
 <style>
@@ -97,12 +97,12 @@ th{color:var(--soft);font-weight:500}
 <body>
 <div id="root"></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Når portalen åbner: sæt nøglerne ind herunder, og hent biblioteket supabase-js (version 2) her -->
 <script>
 (()=>{
 /* ===== Indsæt Supabase-nøgler her (Project URL + anon public key). Tom = demo-tilstand ===== */
-const SB_URL='https://wrpwidnnilsfgczkmado.supabase.co';
-const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndycHdpZG5uaWxzZmdjemttYWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODUxMzYsImV4cCI6MjExMjY2MTEzNn0.ND0wHQPpEVkr19yG6fQj4qwjLkRmpg-JXVYdo9gh7WM';
+const SB_URL='';
+const SB_KEY='';
 /* ======================================================================================== */
 const LIVE=!!(SB_URL&&SB_KEY&&window.supabase);
 const sb=LIVE?supabase.createClient(SB_URL,SB_KEY):null;
