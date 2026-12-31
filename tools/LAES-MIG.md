@@ -8,3 +8,7 @@ Grenen er kun til prøver og må ikke flettes ind i `mitnour`.
 - `proev/fem.mjs <mappe>`: tegner forsiderne uden figurer (`nour/ill/<id>-f.webp`) og deres delebilleder. Samme krav som `delesider.mjs`
 - `proev/delfejl.mjs <port>`: delemenu, der fejler, telefoner, der ikke vil kopiere, og hvem der bliver på mellemsiden
 - `ark/`: billedark til gennemgang: `historier.jpg` (delebilleder), `forsider.jpg` og `spil.jpg`. Lav dem igen med `proev/billedark.mjs <mappe>`, hver gang et billede er ændret (`billeder/ark.html` på port 8111)
+- `proev/straks.mjs <port> <sprog>`: skærmen slukkes lige efter trykket, og lyden er længe om at komme
+- `proev/passer2.mjs <port> <sprog> <b>x<h>,… [spil] [foto]` og `proev/passer3.mjs <port> <sprog> <b>x<h>`: kan hele spillet ses på skærmen, og kan man se "Næste"
+- `proev/surafold.mjs <port>`: suraens vindue, det første vers og valgene bag tandhjulet
+- `proev/vinduer.mjs` og `proev/sidefoto.mjs <port> <sprog> <b>x<h>`: billeder af vinduer og hele sider
