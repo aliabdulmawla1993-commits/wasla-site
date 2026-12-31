@@ -89,7 +89,11 @@ const tale = await p.evaluate(async () => {
 });
 check(tale.bogstav === (tale.stemmer.length ? "sagt" : "tavs") && tale.dua === "tavs" && tale.skjult === !tale.stemmer.length && !tale.knapper, "telefonens stemme siger kun bogstaver og ord, aldrig duaer", JSON.stringify(tale));
 check(/start,end/.test(tale.sagt), "telefonen taler og melder tilbage", tale.sagt);
-await p.evaluate(() => { location.hash = "arabisk"; }); await wait(1500); shot("9c-arabisk");
+await p.evaluate(() => { location.hash = "arabisk"; }); await wait(1500); await p.evaluate(() => { document.querySelectorAll(".lt")[1].click(); }); await wait(700); shot("9c-arabisk");
+if (!tale.stemmer.length) { // knappen åbner det sted, hvor stemmen kan hentes. Lykkes det at hente den her, bliver den også prøvet
+  await tryk(p, ".budt .btn"); await wait(6000); shot("9d-hent-stemme"); check(!front(), "knappen åbner telefonens stemmer", sh("dumpsys activity activities | grep -m1 topResumedActivity || true"));
+  sh("input keyevent 4"); await wait(1500); if (!front()) sh(`am start -n ${ID}/.MainActivity`); await wait(2500);
+}
 
 // ── Bønnetider: kun omtrentlig placering ──
 adb("emu", "geo", "fix", "10.2039", "56.1629"); await p.evaluate(() => { location.hash = "bon"; }); await wait(1500);

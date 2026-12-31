@@ -151,24 +151,51 @@ public class NourPlugin extends Plugin {
     // ── Telefonens egen stemme til arabiske bogstaver, ord og tal. Kun stemmer, der ligger på telefonen ──
     private TextToSpeech tale;
     private boolean taleKlar;
+    private int forsoeg;
+    private List<String> motorer; // de stemmeprogrammer på telefonen, der ikke er spurgt endnu
     private final List<PluginCall> taleVenter = new ArrayList<>();
 
+    /** Finder de arabiske stemmer. Mange telefoner har både Googles og fabrikantens stemmeprogram, så begge bliver spurgt. */
     @PluginMethod
     public void stemmer(PluginCall call) {
         getActivity().runOnUiThread(() -> {
-            if (taleKlar) {
-                svarStemmer(call);
+            taleVenter.add(call);
+            if (taleVenter.size() > 1) return; // der bliver allerede ledt
+            if (!arabiske().isEmpty()) {
+                taleFaerdig();
                 return;
             }
-            taleVenter.add(call);
-            if (tale != null) return;
-            tale = new TextToSpeech(getContext(), (status) -> new Handler(Looper.getMainLooper()).post(() -> taleSvar(status == TextToSpeech.SUCCESS)));
+            if (tale != null) tale.shutdown();
+            motorer = null;
+            spoerg(null);
         });
+    }
+
+    private void spoerg(String motor) {
+        int nr = ++forsoeg;
+        taleKlar = false;
+        Handler ur = new Handler(Looper.getMainLooper());
+        TextToSpeech.OnInitListener svar = (status) -> ur.post(() -> {
+            if (nr == forsoeg) taleSvar(status == TextToSpeech.SUCCESS);
+        });
+        tale = motor == null ? new TextToSpeech(getContext(), svar) : new TextToSpeech(getContext(), svar, motor);
+        ur.postDelayed(() -> {
+            if (nr == forsoeg && !taleKlar && !taleVenter.isEmpty()) taleSvar(false); // et program, der aldrig svarer
+        }, 8_000);
     }
 
     private void taleSvar(boolean ok) {
         if (tale == null) return; // appen er lukket imens
         taleKlar = ok;
+        if (motorer == null) {
+            motorer = new ArrayList<>();
+            for (TextToSpeech.EngineInfo m : tale.getEngines()) if (!m.name.equals(tale.getDefaultEngine())) motorer.add(m.name);
+        }
+        if (arabiske().isEmpty() && !motorer.isEmpty()) {
+            tale.shutdown();
+            spoerg(motorer.remove(0));
+            return;
+        }
         if (ok) tale.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override
             public void onStart(String nr) {
@@ -190,8 +217,7 @@ public class NourPlugin extends Plugin {
             tale.shutdown();
             tale = null;
         }
-        for (PluginCall c : taleVenter) svarStemmer(c);
-        taleVenter.clear();
+        taleFaerdig();
     }
 
     private void sagt(String nr, String hvad) {
@@ -199,19 +225,39 @@ public class NourPlugin extends Plugin {
     }
 
     /** De arabiske stemmer, den bedste først. Stemmer, der skal bruge nettet eller ikke er hentet, er ikke med. */
-    private void svarStemmer(PluginCall call) {
-        JSArray svar = new JSArray();
+    private List<Voice> arabiske() {
+        List<Voice> gode = new ArrayList<>();
         try {
-            List<Voice> gode = new ArrayList<>();
             if (taleKlar)
                 for (Voice v : tale.getVoices())
                     if (v.getLocale().getLanguage().matches("ar|ara") && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) gode.add(v);
-            gode.sort((a, b) -> b.getQuality() - a.getQuality());
-            for (Voice v : gode) svar.put(new JSObject().put("navn", v.getName()).put("sprog", v.getLocale().toLanguageTag()));
         } catch (RuntimeException e) {
-            // nogle telefoners stemmeprogram kan ikke fortælle, hvad det har: så er der ingen stemme
+            // nogle stemmeprogrammer kan ikke fortælle, hvad de har
         }
-        call.resolve(new JSObject().put("stemmer", svar));
+        gode.sort((a, b) -> b.getQuality() - a.getQuality());
+        return gode;
+    }
+
+    private void taleFaerdig() {
+        JSArray svar = new JSArray();
+        for (Voice v : arabiske()) svar.put(new JSObject().put("navn", v.getName()).put("sprog", v.getLocale().toLanguageTag()));
+        for (PluginCall c : taleVenter) c.resolve(new JSObject().put("stemmer", svar).put("program", tale == null ? "" : tale.getDefaultEngine()));
+        taleVenter.clear();
+    }
+
+    /** Åbner det sted, hvor man kan hente en arabisk stemme: Googles liste over stemmer eller telefonens indstillinger. */
+    @PluginMethod
+    public void hentStemme(PluginCall call) {
+        String hent = TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA;
+        for (Intent i : new Intent[] { new Intent(hent).setPackage("com.google.android.tts"), new Intent("com.android.settings.TTS_SETTINGS"), new Intent(hent), new Intent(Settings.ACTION_SETTINGS) })
+            try {
+                getActivity().startActivity(i);
+                call.resolve();
+                return;
+            } catch (ActivityNotFoundException | SecurityException e) {
+                // den næste
+            }
+        call.reject("Telefonen har intet sted at hente stemmer");
     }
 
     @PluginMethod
