@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Klodsen – gå rundt i en stor 3D-legetøjsbutik · Wasla</title>
-<meta name="description" content="Gå rundt i en stor legetøjsbutik på nettet: gange med varer, nyheder på podier, boldbassin, tog under loftet og en medarbejder ved kassen. En demo fra Wasla.">
+<meta name="description" content="Gå rundt i en stor legetøjsbutik på nettet: gange med varer, nyheder på podier, boldbassin og tog under loftet. En demo fra Wasla.">
 <meta name="theme-color" content="#161c40">
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <link rel="canonical" href="https://wasla.dk/cases/legetoej-3d.html">
@@ -403,10 +403,6 @@ const train=(()=>{const y=3.45,x0=LEFT+1.6,x1=RIGHT-1.6,z0=BACK+1.6,z1=FRONT-1.8
 let staff=null,staffW=null,smix=null,acts={},bubOn=false,bubI=0,bubAt=0,greeted=false;const STAFF={x:10.6,z:5.8,ry:Math.PI};
 const LINES=['Hej og velkommen i Klodsen! 👋','Leder du efter noget? Tryk på “Find vare” øverst.','Har du set boldbassinet? Der er bolde i seks farver.','Toget oppe under loftet kan også købes.','Gaveindpakning er gratis ved kassen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();bub.onclick=()=>staffTalk(true);
-async function loadStaff(){const [g,aj]=await Promise.all([new Promise((res,rej)=>gl.load('../media/butik/medarbejder.glb',res,undefined,rej)),fetch('../media/butik/medarbejder-anim.json').then(r=>r.json())]);
- const sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=true;}});await waslaVarm(R,sg,cam,THREE,scene);staff=sg;staffW=fit(staff,1.8,new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);
- smix=new THREE.AnimationMixer(staff);aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>acts[cl.name]=smix.clipAction(cl));if(acts.idle)acts.idle.play();if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);}
- smix.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});}
 function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
 function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(force||bubI===0)nod();}
 
@@ -469,7 +465,7 @@ function renderBag(){$('bagn').textContent=bag.length;const L=$('lines');L.inner
 function openD(o,info){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('open',o);if(o){$('bagpart').style.display=info?'none':'contents';$('infopart').style.display=info?'flex':'none';$('dt').textContent=info?'Om butikken':'Kurv';$('close').focus();}}
 $('bagbtn').onclick=()=>openD(true,false);$('infob').onclick=()=>openD(true,true);$('close').onclick=$('scrim').onclick=()=>openD(false);
 $('pay').onclick=e=>{e.preventDefault();toast(bag.length?'Her kobles jeres betaling på':'Kurven er tom');};renderBag();
-$('credits').innerHTML=[['Toy Car','Guido Odendahl','CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Cesium Milk Truck','Cesium (mærket er ændret)','CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMilkTruck'],['Rubber Duck','Sony','SCEA Shared Source','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Duck'],['Fox','PixelMannen og tomkranis','CC0 / CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Horse, Parrot, Flamingo, Stork','mirada / three.js','MIT'],['Medarbejder','Ready Player Me via three.js','eksempelmodel']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
+$('credits').innerHTML=[['Toy Car','Guido Odendahl','CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Cesium Milk Truck','Cesium (mærket er ændret)','CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMilkTruck'],['Rubber Duck','Sony','SCEA Shared Source','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Duck'],['Fox','PixelMannen og tomkranis','CC0 / CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Horse, Parrot, Flamingo, Stork','mirada / three.js','MIT']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
 
 /* ---------- find vare ---------- */
 function buildFind(){const by={};items.forEach(it=>{const p=it.userData.p;(by[p.k]=by[p.k]||[]).push(it);});
@@ -518,7 +514,7 @@ function frame(){if(document.hidden){document.addEventListener('visibilitychange
  nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
 window.TOY={goTo,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,_R:()=>R,_S:()=>scene};
 flushBoxes();
-features().then(async()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;loadStaff().catch(e=>console.warn('medarbejder',e));})
+features().then(async()=>{train.cars.forEach((c,i)=>{const[x,z,r]=train.at(-i*.62);c.position.set(x,train.y+.02,z);c.rotation.y=r;});buildFind();move(0);drawMap();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;$('load').classList.add('done');frame();window.TOY_OK=true;})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
 <script src="/site.js?v=10" defer></script>
