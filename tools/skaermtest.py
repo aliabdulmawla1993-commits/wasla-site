@@ -1,5 +1,8 @@
 """Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>"""
 import sys,json,urllib.request,urllib.parse
+import glob,os
+# historien om Nuh: alle klip efter hinanden (48 kbit), ni pauser og lidt stilhed til sidst
+NUH_S=round(sum(os.path.getsize(f) for f in glob.glob('cases/nour-lyd/historie-nuh-*.mp3'))/6000+9*.4+.6,2)
 from playwright.sync_api import sync_playwright
 PORT=sys.argv[1];ok=0;ned=[]
 K=lambda x:urllib.request.urlopen(f'http://localhost:{PORT}/__{x}').read()
@@ -23,7 +26,7 @@ with sync_playwright() as p:
             g.click('#stories .sfilm[data-i="2"]');g.wait_for_function('window.NF&&NF.k>=0',timeout=45000);g.wait_for_timeout(2500)
             st=lambda:g.evaluate("({k:NF.k,p:AUD.paused,t:AUD.currentTime,d:AUD.duration,spor:AUD.src.startsWith('blob'),fejl:AUD.error&&AUD.error.message,cap:document.querySelector('.fcap').textContent.slice(0,30),wl:WL,sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller)})")
             a=st();P(navn+': filmen kører på ét spor',a['spor'] and not a['p'] and a['t']>.2,a)
-            P(navn+': sporets længde',a['d'] and abs(a['d']-105.2)<4,a['d'])
+            P(navn+': sporets længde',a['d'] and abs(a['d']-NUH_S)<1.5,(a['d'],NUH_S))
             g.click('.fnx');g.wait_for_timeout(900);a=st();P(navn+': næste',a['k']==1 and not a['p'] and a['cap'].startswith('Han talte'),a['cap'])
             g.click('.fpv');g.wait_for_timeout(900);a=st();P(navn+': forrige',a['k']==0 and not a['p'],a['cap'])
             g.evaluate('SKJUL(true)');n=g.evaluate('TALT.length');t=a['t'];g.wait_for_timeout(16000);a=st();P(navn+': skærm slukket, stemmen fortsætter',not a['p'] and a['t']>t+13 and g.evaluate('TALT.length')==n,(t,a['t']))
