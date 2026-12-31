@@ -7,6 +7,7 @@ final class Proeve: XCTestCase {
     let hjem = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     let vindue = XCUIApplication(bundleIdentifier: "dk.wasla.vindue") // som når et link åbnes inde i Instagram eller Facebook
     var iApp = false
+    var vaert = "http://localhost:8102/" // 8103 er udgaven fra før
     var app: XCUIApplication { iApp ? vindue : safari }
     static var nr = Int(Date().timeIntervalSince1970)
     var navn = "", sti = "", nrB = 0
@@ -87,7 +88,7 @@ final class Proeve: XCTestCase {
     func fart(_ hvor: String) { sov(4.5); sig("BILLEDER I SEKUNDET, \(hvor): \(js("return window.__fps+' · bredde '+document.documentElement.scrollWidth+' af '+innerWidth")))"); sig("STOP over 0,18 s, \(hvor): " + js("const h=window.__hak.splice(0);return h.length+' i alt: '+h.sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[1]+' ms ved '+x[0]+' s').join(', ')")) }
     func aabn(_ side: String, _ klar: String, _ sek: Double = 200) -> Bool {
         sti = side.components(separatedBy: "?")[0].components(separatedBy: "#")[0]
-        if iApp { vindue.terminate(); vindue.launchArguments = ["http://localhost:8102/\(side)"]; vindue.launch() } else { XCUIDevice.shared.system.open(URL(string: "http://localhost:8102/\(side)")!) }
+        if iApp { vindue.terminate(); vindue.launchArguments = ["\(vaert)\(side)"]; vindue.launch() } else { XCUIDevice.shared.system.open(URL(string: "\(vaert)\(side)")!) }
         sov(5); lukTips()
         guard ventJs("åbner", klar, sek) else { billede("aabner-ikke"); return false }
         sov(2); lukTips(); maal(); return true
@@ -222,5 +223,17 @@ final class Proeve: XCTestCase {
             if aabn(s, k) { sov(10); fart(s) }
         }
     }
+    // første gang nogensinde på denne telefon: hvor længe står siden stille, og hvad sker der, når man trykker?
+    func kold() {
+        func se(_ hvor: String, _ kode: String, _ sek: Double) { js(kode + ";return 1"); sov(sek); fart(hvor) }
+        if aabn("cases/bolig-3d.html", "window.BOLIG_OK") { sov(4); fart("tårnet"); billede("taarn"); se("ind i stuen", "BOLIG.tilRum(9,'tv','stue')", 9); billede("stuen"); se("soveværelset", "BOLIG.tilRum(9,'tv','sove')", 4); se("aften", "BOLIG.saetTid(2)", 3) }
+        if aabn("cases/ferie-3d.html", "window.SOLVIG_OK") { sov(14); fart("øen"); se("ind i villaen", "SOLVIG.jump(5,2,0)", 8); billede("villa"); se("terrassen", "SOLVIG.jump(5,5,0)", 4); se("øen om aftenen", "SOLVIG.jump(-1,5,2)", 5) }
+        if aabn("cases/butik-3d.html", "window.BUTIK_ALL", 260) { sov(8); fart("butikken"); billede("butik"); se("varekort", "BUTIK.skip();BUTIK.openCard(BUTIK.items.find(w=>w.userData.p.farver))", 4); se("ny farve", "document.querySelectorAll('#csw button')[1].click()", 3); se("se i 3D", "document.getElementById('cview').click()", 3); billede("se-i-3d"); se("prøverummet", "BUTIK.closeView();BUTIK.openLook()", 7); billede("look") }
+        if aabn("cases/legetoej-3d.html", "window.TOY_OK") { sov(8); fart("legetøjet"); billede("klodsen"); se("byggebordet", "TOY.skip();TOY.aabnByg()", 6); se("vare i 3D", "TOY.stLuk();TOY.aabnVis(TOY.items.find(o=>o.userData.p&&o.userData.p.model).userData.p)", 5); se("aften i butikken", "TOY.stLuk();document.getElementById('aften').click()", 4) }
+        if aabn("cases/stadion.html", "window.STADION_OK") { sov(6); fart("stadion"); billede("stadion"); se("pladsen", "document.getElementById('aB').click();setTimeout(()=>document.getElementById('best').click(),700)", 5); se("mål", "document.getElementById('fMaal').click()", 9) }
+        if aabn("cases/bio.html", "window.BIO_OK") { sov(5); fart("biografen"); billede("biograf"); se("sædet", "document.getElementById('best').click()", 5) }
+    }
+    func testKoldFoer() { navn = "foer"; vaert = "http://localhost:8103/"; kold() }
+    func testKoldNy() { navn = "ny"; kold() }
     func testNavne() { navn = "navne"; if aabn("navne/", "document.querySelectorAll('.nv a').length>20", 60) { billede("navne") } }
 }

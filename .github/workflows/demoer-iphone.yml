@@ -9,16 +9,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-15, ios: '18', proever: 'testHak testBiograf'}
-          - {maskine: macos-latest, ios: '26', proever: 'testHak testBiograf'}
+          - {maskine: macos-15, ios: '18', proever: 'testKoldFoer'}
+          - {maskine: macos-15, ios: '18', proever: 'testKoldNy'}
+          - {maskine: macos-latest, ios: '26', proever: 'testKoldFoer'}
+          - {maskine: macos-latest, ios: '26', proever: 'testKoldNy'}
           - {maskine: macos-15, ios: '18', proever: 'testInstagram'}
-          - {maskine: macos-latest, ios: '26', proever: 'testInstagram'}
-          - {maskine: macos-15, ios: '18', proever: 'testStadion testKlodsen'}
+          - {maskine: macos-latest, ios: '26', proever: 'testButik testKlodsen testStadion testBiograf testVilla testTaarn'}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 70
     env: {DEVELOPER_DIR: /Applications/Xcode.app}
     steps:
       - uses: actions/checkout@v4
+      - name: Udgaven fra før
+        run: git fetch -q --depth 1 origin 94952fa708afc570a4e22d0db98f740a65b8d5a1 && git log -1 --oneline FETCH_HEAD
       - name: Start telefonen
         run: |
           mkdir -p /tmp/skud; xcodebuild -version; xcrun simctl list runtimes | grep iOS
@@ -36,7 +39,7 @@ jobs:
         run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
       - name: Prøv
         run: |
-          U="$(cat /tmp/udid)"; node tools/iphone/server.mjs "$PWD" 8102 & sleep 2; cd tools/iphone
+          U="$(cat /tmp/udid)"; git worktree add -q --detach /tmp/gammel FETCH_HEAD; node tools/iphone/server.mjs "$PWD" 8102 & sleep 1; node tools/iphone/server.mjs /tmp/gammel 8103 & sleep 2; cd tools/iphone
           for i in 1 2 3 4; do xcrun simctl openurl "$U" http://localhost:8102/navne/ && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; sleep 25
           xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO $(for p in ${{ matrix.proever }}; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -600
       - name: Resultat
