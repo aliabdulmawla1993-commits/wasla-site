@@ -143,7 +143,7 @@ def gitter(pol,s):
             v,t=trek(c)
             if len(t): V.append(v);T.append(t+o);o+=len(v)
     V=np.concatenate(V);T=np.concatenate(T); k=np.round(V*5000).astype(np.int64); _,f,inv=np.unique(k,axis=0,return_index=True,return_inverse=True); return V[f],inv.reshape(-1)[T]
-def plade(pol,y0,y1,mat='farve',tint=(1,1,1),r=.006,sub=.35,bund=True,korn='x',**k):
+def plade(pol,y0,y1,mat='farve',tint=(1,1,1),r=.006,sub=.35,bund=True,korn='x',begge=False,**k):
     """udskåret plade (bordplade, tæppe, hylde) med let brudt kant"""
     if not hasattr(pol,'exterior'): pol=Polygon(pol)
     inn=pol.buffer(-r) if r>0 else pol; V,T=gitter(inn,sub); n=len(V)
@@ -158,11 +158,11 @@ def plade(pol,y0,y1,mat='farve',tint=(1,1,1),r=.006,sub=.35,bund=True,korn='x',*
             m=max(1,math.ceil(l/sub)); q+=[a+(b-a)*i/m for i in range(1,m+1)]
         c=np.array(q); d=np.diff(c,axis=0); d/=np.maximum(np.linalg.norm(d,axis=1,keepdims=True),1e-9); nf=np.stack([d[:,1],-d[:,0]],1)*(-1 if hul else 1)
         na=np.concatenate([nf[-1:],nf]);nb=np.concatenate([nf,nf[:1]]); nv=na+nb; nv/=np.maximum(np.linalg.norm(nv,axis=1,keepdims=True),1e-9); knaek=(na*nb).sum(1)<.8
-        lv=[(y0+r,0),(y1-r,0),(y1,r)] if r>0 else [(y0,0),(y1,0)]
+        lv=([(y0,r)] if begge and r>0 else [])+([(y0+r,0),(y1-r,0),(y1,r)] if r>0 else [(y0,0),(y1,0)])      # begge: også brudt kant forneden (figurer, der står op)
         for i in range(len(c)-1):
             n0=nf[i] if knaek[i] else nv[i]; n1=nf[i] if knaek[i+1] else nv[i+1]; pp=[];nn=[]
             for j,(yy,ind) in enumerate(lv):
-                up=.75 if ind>0 else 0
+                up=(-.75 if begge and j==0 else .75) if ind>0 else 0
                 for pt,no,nm in ((c[i],n0,nv[i]),(c[i+1],n1,nv[i+1])): pp.append([pt[0]-nm[0]*ind,yy,pt[1]-nm[1]*ind]); w=np.array([no[0],up,no[1]]); nn.append(w/np.linalg.norm(w))
             t=[]
             for j in range(len(lv)-1): a=2*j; t+=[[a,a+2,a+1],[a+1,a+2,a+3]]

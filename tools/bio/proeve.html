@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#000}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>
+<script type=module>
+import * as T from 'three';import {lavSal,MAAL} from '/cases/bio-sal.js';
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(innerWidth,innerHeight,false);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputColorSpace=T.SRGBColorSpace;
+const cam=new T.PerspectiveCamera(52,innerWidth/innerHeight,.05,80);const s=await lavSal(R);window.S=s;window.cam=cam;window.T=T;window.R=R;
+const im=new Image();im.src=new URLSearchParams(location.search).get('b')||'/media/fallback/ferie-3d.webp';await im.decode();const k=document.createElement('canvas');k.width=1024;k.height=428;const h=im.width/2.4;k.getContext('2d').drawImage(im,0,(im.height-h)*.55,im.width,h,0,0,1024,428);s.setFilm(k);s.maalFilm(1);
+let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;window.opt=s.plads.filter(p=>{const t=rn()<.34;if(t)p.f=new T.Color(0x1d1b20);else if(p.r>=5&&p.r<=8&&p.c>=4&&p.c<=15)p.f=new T.Color(0xb0722a);return t;});
+window.lys=(h,f,a)=>{Object.assign(s.N2,{husM:h,filmM:f,aabM:a});s.lys();};lys(.45,1,1);s.publikum(opt);
+window.vis=(x,y,z,a,b,c,f)=>{cam.position.set(x,y,z);cam.lookAt(a,b,c);if(f){cam.fov=f;cam.updateProjectionMatrix();}s.fordel(cam,true);R.render(s.S,cam);return [R.info.render.triangles,R.info.render.calls];};
+vis(0,10.6,15.6,0,3.2,-3);window.KLAR=1;
+</script>

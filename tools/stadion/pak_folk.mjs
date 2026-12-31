@@ -1,0 +1,16 @@
+// Stadion: tilskuere og spiller forenkles og pakkes.   node pak_folk.mjs   (læser ud/fan_raa.json og ud/spiller_raa.json)
+import { MeshoptSimplifier as S } from 'meshoptimizer'; import fs from 'fs'; import zlib from 'zlib'; await S.ready;
+const FT=+(process.env.FT||1900), HT=+(process.env.HT||260), hd={}, ud=[]; let o=0; const put=b=>{const r=o;ud.push(b);o+=b.length;const p=(4-o%4)%4;if(p){ud.push(Buffer.alloc(p));o+=p;}return r;};
+const forenkl=(m,M,ex)=>{const P=new Float32Array(m.P.flat()),n=P.length/3,N=m.N.flat(),k=4+(ex?2:0),A=new Float32Array(n*k);for(let i=0;i<n;i++){for(let c=0;c<3;c++)A[i*k+c]=N[i*3+c];A[i*k+3]=m.K[i]*5;if(ex){A[i*k+4]=m.O[i];A[i*k+5]=m.W[i]+m.J[i][0]*3;}}
+  const w=ex?[.004,.004,.004,.5,.012,.02]:[.010,.010,.010,.5];const[q,f]=S.simplifyWithAttributes(new Uint32Array(m.T.flat()),P,3,A,k,w,null,Math.round(M)*3,.06,['ErrorAbsolute','Prune']);return{q,f,P,N,n};};
+/* hver figur gemmes fint (f: lige foran dig) og lettere (m: et par meter væk og folkene ved banen) */
+/* hud, hår, overdel, bukser, strik og sko forenkles hver for sig og samles i én figur; hænderne (9) er formet fint for sig */
+const VGT={0:.20,1:.15,2:.36,3:.15,4:.20,5:.06};
+if(fs.existsSync('ud/fan_raa.json'))for(const m0 of JSON.parse(fs.readFileSync('ud/fan_raa.json')))for(const[m,M]of m0.navn==='stol'?[[m0,420]]:[[m0,FT],[{...m0,navn:'m'+m0.navn.slice(1)},640]]){
+  const p=[],nn=[],ix=[],dele=m.H||[m],w=d=>(m.navn[1]==='2'&&d.del_===4?2.1:1)*VGT[d.del_],sum=dele.reduce((a,d)=>a+(d.del_===9?0:w(d)||0),0);
+  for(const d of dele){const mm=d.del_===undefined?M:d.del_===9?(m.navn[0]==='m'?84:HT):Math.max(24,M*w(d)/sum),{q,P,N}=forenkl(d,mm),re=new Map();q.forEach(v=>{if(!re.has(v)){re.set(v,p.length/4);for(let c=0;c<3;c++)p.push(Math.round(P[v*3+c]/2.3*32767));p.push(0);for(let c=0;c<3;c++)nn.push(Math.round(N[v*3+c]*127));nn.push(d.K[v]);}ix.push(re.get(v));});}
+  hd[m.navn]={n:p.length/4,t:ix.length,p:put(Buffer.from(new Int16Array(p).buffer)),k:put(Buffer.from(new Int8Array(nn).buffer)),i:put(Buffer.from(new Uint16Array(ix).buffer))};console.log(m.navn,ix.length/3,p.length/4);}
+{const J=JSON.parse(fs.readFileSync('ud/spiller_raa.json')),B={hud:.36,troje:.24,shorts:.13,stroemper:.10,stoevler:.09,haar:.08};hd.knogler=J.knogler;
+ for(const[navn,M]of[['sp0',3000],['sp1',900]]){const p=[],nn=[],bo=[],ix=[];for(const m of J.dele){const{q,P,N}=forenkl(m,M*B[m.navn],1),re=new Map();q.forEach(v=>{if(!re.has(v)){re.set(v,p.length/4);for(let c=0;c<3;c++)p.push(Math.round(P[v*3+c]/2.3*32767));p.push(Math.round(m.O[v]*32767));for(let c=0;c<3;c++)nn.push(Math.round(N[v*3+c]*127));nn.push(m.K[v]);bo.push(m.J[v][0],m.J[v][1],Math.round(m.W[v]*255),0);}ix.push(re.get(v));});}
+  hd[navn]={n:p.length/4,t:ix.length,p:put(Buffer.from(new Int16Array(p).buffer)),k:put(Buffer.from(new Int8Array(nn).buffer)),b:put(Buffer.from(new Uint8Array(bo).buffer)),i:put(Buffer.from(new Uint16Array(ix).buffer))};console.log(navn,ix.length/3,'trekanter',p.length/4,'punkter');}}
+let j=Buffer.from(JSON.stringify(hd));j=Buffer.concat([j,Buffer.alloc((4-(j.length+4)%4)%4,32)]);const h=Buffer.alloc(4);h.writeUInt32LE(j.length);const z=zlib.gzipSync(Buffer.concat([h,j,...ud]),{level:9});fs.writeFileSync('ud/folk.bin',z);console.log('ud/folk.bin',z.length>>10,'kB');

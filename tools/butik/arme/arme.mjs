@@ -1,0 +1,21 @@
+/* Retter ærmerne ned, så jakkerne hænger som på en bøjle. node arme.mjs ind-mappe ud-mappe fil[:vinkel] ... */
+import {dequantize,quantize,meshopt} from '@gltf-transform/functions'; import {MeshoptEncoder} from 'meshoptimizer'; import {io,dele,find,mul,dir} from './lib.mjs'; import fs from 'fs';
+const [,, IND, UD, ...F]=process.argv; fs.mkdirSync(UD,{recursive:true});
+const inv=m=>{const[a,b,c,d,e,f,g,h,i,j,k,l,x,y,z]=[m[0],m[1],m[2],0,m[4],m[5],m[6],0,m[8],m[9],m[10],0,m[12],m[13],m[14]];const D=a*(f*k-g*j)-e*(b*k-c*j)+i*(b*g-c*f),q=1/D;const A=[(f*k-g*j)*q,(c*j-b*k)*q,(b*g-c*f)*q,0,(g*i-e*k)*q,(a*k-c*i)*q,(c*e-a*g)*q,0,(e*j-f*i)*q,(b*i-a*j)*q,(a*f-b*e)*q,0];return[...A,-(A[0]*x+A[4]*y+A[8]*z),-(A[1]*x+A[5]*y+A[9]*z),-(A[2]*x+A[6]*y+A[10]*z),1];};
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),S5=t=>{t=cl(t,0,1);return t*t*t*(t*(t*6-15)+10);};
+/* armhulen: den øverste række, hvor der er luft mellem krop og ærme */
+function hul(q,s){const{nx,ny,g,c,lo,cx}=q,ci=Math.round((cx-lo[0])/c),G=[];let top=null;for(let y=0;y<ny;y++){let x=ci;while(x>0&&x<nx-1&&!g[y*nx+x]&&Math.abs(x-ci)<.12*ny)x+=s;while(x>0&&x<nx-1&&g[y*nx+x])x+=s;const a=x;while(x>0&&x<nx-1&&!g[y*nx+x])x+=s;if(x<=0||x>=nx-1||Math.abs(x-a)<2){G.push(null);continue;}G.push(Math.abs(a-ci)>.10*ny?[a,x]:null);}
+ {let best=0,run=0;for(let y=0;y<ny;y++){if(G[y]){run++;if(run>best){best=run;top=y;}}else run=0;}if(best<.12*ny)top=null;}
+ if(top===null)return null;for(let y=top;y>=0;y--)if(!G[y])G[y]=G[y+1]||G[top];const X=G[top];let yt=ny-1;const xm=Math.round((X[0]+X[1])/2);while(yt>0&&!g[yt*nx+xm])yt--;
+ /* ærmets ende */let xe=s>0?nx-1:0;const col=x=>{let a=-1,b=-1;for(let y=0;y<ny;y++)if(g[y*nx+x]){if(a<0)a=y;b=y;}return[a,b];};while(col(xe)[0]<0)xe-=s;let my=0,n=0;const w=Math.round(.06*ny);for(let k=0;k<w;k++){const[a,b]=col(xe-s*k);if(a<0)continue;my+=(a+b)/2;n++;}
+ return{G,xa:Math.abs(xm-ci)*c,ya:lo[1]+top*c,yt:lo[1]+yt*c,xe:Math.abs(xe-s*w/2-ci)*c,ye:lo[1]+my/n*c,ci};}
+for(const f0 of F){const[f,maal='80',frem='.03']=f0.split(':'),d=await io.read(`${IND}/${f}.glb`);await d.transform(dequantize());const L=dele(d),q=find(L),info=[];
+ for(const s of[1,-1]){const h=hul(q,s);if(!h){info.push('ingen');continue;}const H=q.S,al=Math.atan2((h.ya+h.yt)/2-h.ye,h.xe-h.xa),ym=h.yt-.34*(h.yt-h.ya),th=Math.max(0,+maal*Math.PI/180-al),ah=h.yt-h.ya,Lb=ah*1.0,n=240,Lmax=Math.hypot(h.xe-h.xa,ym-h.ye)*1.3,CX=new Float64Array(n+1),CY=new Float64Array(n+1),ph=t=>th*S5(t/Lb);
+  for(let i=1;i<=n;i++){const t=(i-.5)/n*Lmax,b=al+ph(t);CX[i]=CX[i-1]+Math.cos(b)*Lmax/n;CY[i]=CY[i-1]-Math.sin(b)*Lmax/n;}
+  const C=t=>{const u=cl(t/Lmax,0,1)*n,i=Math.min(n-1,Math.floor(u)),k=u-i;return[CX[i]+(CX[i+1]-CX[i])*k,CY[i]+(CY[i+1]-CY[i])*k];},ca=Math.cos(al),sa=Math.sin(al);info.push(`${(al*57.3).toFixed(0)}°+${(th*57.3).toFixed(0)}`);
+  for(const o of L){o.R??=new Float32Array(o.P.length/3);for(let i=0;i<o.P.length;i+=3){const x=s*(o.P[i]-q.cx),y=o.P[i+1];if(x<h.xa*.75)continue;let sl;if(y<h.ya){const r=h.G[cl(Math.round((y-q.lo[1])/q.c),0,q.ny-1)];if(!r)continue;const gm=Math.abs((r[0]+r[1])/2-h.ci)*q.c;if(x<gm)continue;sl=(x-h.xa)/ca+(h.ya-y)*.0;sl=Math.max(sl,.0001);}else sl=(x-h.xa+.12*(y-h.ya))/ca;if(sl<=0)continue;
+    const dx=x-h.xa,dy=y-ym,st=dx*ca-dy*sa,v=dx*sa+dy*ca,p=ph(sl),b=al+p,[cxx,cyy]=C(sl),k=1-.10*S5(sl/Lb),X=cxx+(st-sl)*Math.cos(b)+v*k*Math.sin(b),Y=cyy-(st-sl)*Math.sin(b)+v*k*Math.cos(b);
+    o.P[i]=q.cx+s*(h.xa+X);o.P[i+1]=ym+Y;o.P[i+2]+=+frem*H*S5(sl/(Lb*2.2));o.R[i/3]=-s*p;}}}
+ for(const o of L){const Mi=inv(o.M),a=o.p.getAttribute('POSITION'),e=[];const N=o.P.length/3,arr=new Float32Array(N*3);for(let i=0;i<N;i++){const r=mul(Mi,[o.P[i*3],o.P[i*3+1],o.P[i*3+2]]);arr.set(r,i*3);}a.setArray(arr);
+  for(const sem of['NORMAL','TANGENT']){const t=o.p.getAttribute(sem);if(!t)continue;const w=t.getElementSize(),b=new Float32Array(N*w);for(let i=0;i<N;i++){t.getElement(i,e);let v=dir(o.M,e);const r=o.R[i];if(r){const c=Math.cos(r),z=Math.sin(r);v=[v[0]*c-v[1]*z,v[0]*z+v[1]*c,v[2]];}v=dir(Mi,v);b.set(v,i*w);if(w===4)b[i*w+3]=e[3];}t.setArray(b);}}
+ await d.transform(quantize({quantizePosition:14,quantizeNormal:10,quantizeTexcoord:12}),meshopt({encoder:MeshoptEncoder,level:'high'}));await io.write(`${UD}/${f}.glb`,d);console.log(f,info.join(' / '),fs.statSync(`${IND}/${f}.glb`).size,'->',fs.statSync(`${UD}/${f}.glb`).size);}

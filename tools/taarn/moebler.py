@@ -129,7 +129,7 @@ def billede(w,hh,nr,x=0,y=1.5,z=0,ramme=SO):
     flade([(x-w/2,y-hh/2,z+.0295),(x+w/2,y-hh/2,z+.0295),(x+w/2,y+hh/2,z+.0295),(x-w/2,y+hh/2,z+.0295)],'kunst',(1,1,1),3,3,uv=(u+e,.5-v+e,u+.25-e,1-v-e))
 def spejl(w,hh,x=0,y=1.5,z=0,rund=False,lyskant=0):
     if rund: 
-        with ved(x,y,z+.02,0,math.pi/2): drej([(0,0),(w/2,0)],36,'spejl',(1,1,1),ned=0); roer([(math.cos(a)*w/2,0,math.sin(a)*w/2) for a in np.linspace(0,2*math.pi,41)],.008,6,'metal',MSG)
+        with ved(x,y,z+.02,0,math.pi/2): drej([(w/2,0),(0,0)],36,'spejl',(1,1,1),ned=0); roer([(math.cos(a)*w/2,0,math.sin(a)*w/2) for a in np.linspace(0,2*math.pi,41)],.008,6,'metal',MSG)
     else: rkasse(w+.02,hh+.02,.02,x,y-hh/2-.01,z+.01,'metal',BRZ,r=.003,seg=1,sub=.6); flade([(x-w/2,y-hh/2,z+.022),(x+w/2,y-hh/2,z+.022),(x+w/2,y+hh/2,z+.022),(x-w/2,y+hh/2,z+.022)],'spejl',(1,1,1),2,2)
     if lyskant: rkasse(w*.9,.014,.02,x,y+hh/2+.03 if not rund else y+w/2+.04,z+.05,'lys',lys(lyskant),r=.004,seg=1,sub=.4)
 def krumblad(l,b,bue=.3,n=5):

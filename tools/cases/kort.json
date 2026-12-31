@@ -28,15 +28,15 @@
   },
   "bio": {
    "billede": "/media/case/bio.webp",
-   "da": {"link": "/cases/bio.html", "tag": "3D-demo", "titel": "Biograf i 3D", "tekst": "Vælg sæde og se lærredet fra netop den plads, før du køber."},
-   "en": {"link": "/cases/bio.html", "tag": "3D demo", "titel": "Cinema in 3D", "tekst": "Pick a seat and see the screen from that exact seat before you buy."},
-   "ar": {"link": "/cases/bio.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "سينما ثلاثية الأبعاد", "tekst": "اختر مقعدك وشاهد الشاشة من مكانه قبل الشراء."}
+   "da": {"link": "/cases/bio.html", "tag": "3D-demo", "titel": "Biograf i 3D", "tekst": "Sæt dig på din plads, og se filmen derfra, før du køber. Seks film fra vores egne 3D-verdener."},
+   "en": {"link": "/cases/bio.html", "tag": "3D demo", "titel": "Cinema in 3D", "tekst": "Sit down in your seat and watch the film from there before you buy. Six films from our own 3D worlds."},
+   "ar": {"link": "/cases/bio.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "سينما ثلاثية الأبعاد", "tekst": "اجلس في مقعدك وشاهد الفيلم منه قبل الشراء. ستة أفلام من عوالمنا ثلاثية الأبعاد."}
   },
   "stadion": {
    "billede": "/media/case/stadion.webp",
-   "da": {"link": "/cases/stadion.html", "tag": "3D-demo", "titel": "Stadion", "tekst": "Drej arenaen og se banen fra jeres plads."},
-   "en": {"link": "/cases/stadion.html", "tag": "3D demo", "titel": "Stadium", "tekst": "Rotate the arena and see the pitch from your seat."},
-   "ar": {"link": "/cases/stadion.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "ملعب", "tekst": "أدر الملعب وشاهد أرض الملعب من مقعدك."}
+   "da": {"link": "/cases/stadion.html", "tag": "3D-demo", "titel": "Stadion i 3D", "tekst": "Skriv jeres klub, og tribunen vender kortene. Sæt dig på pladsen, og se kampen derfra."},
+   "en": {"link": "/cases/stadion.html", "tag": "3D demo", "titel": "Stadium in 3D", "tekst": "Type your club’s name and the stand turns its cards. Take your seat and watch the match from there."},
+   "ar": {"link": "/cases/stadion.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "ملعب ثلاثي الأبعاد", "tekst": "اكتب اسم ناديكم فتقلب المدرجات بطاقاتها. اجلس في مقعدك وشاهد المباراة منه."}
   },
   "bolig-3d": {
    "billede": "/media/case/vesterlys-etage-600.webp",

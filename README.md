@@ -220,6 +220,21 @@ Siden og filerne er bygget fra bookingsystemets egen private kode (`node demo/ca
 - `gangtjek.py` stopper ikke bygningen, men viser, om man kan gå til alle rum. Ret døre eller møbler, hvis et rum står som SPÆRRET.
 - De små billeder i `media/taarn/r/` (vises, når musen holdes over et rum) er taget fra visningen selv.
 
+## Ferievillaen: villaerne tæt på (cases/ferie-3d.html, 29.12.2026)
+
+- `cases/ferie-3d.js` tegner øen, havet og tolv enkle villaer. Vælger man en villa, henter `cases/ferie-villa.js` den fine udgave af netop den slags (`s` strand, `l` lagune, `h` hav med pool) og sætter den ind samme sted. Kan den ikke hentes, bliver den enkle stående, og siden virker som før.
+- Lyset er regnet ud på forhånd i fire lag (himmel, dagsol, lamper, aftensol). Tallene for dag, solnedgang og nat står i `MODE` i `ferie-3d.js`: `vs`, `va`, `vb` og `vl` er lagenes farver, `lu` er, hvor meget lyset løftes, når man står indenfor.
+- Solen drejer med den villa, man vælger, så aftensolen altid går ned foran terrassen.
+- Villaerne er tegnet i kode i `tools/ferie/plan_v.py` med møblerne fra `tools/taarn`. Byg igen med `tools/ferie/byg.sh`, og hæv `V` i `ferie-villa.js`.
+- Strandvillaerne står på plant sand (`H` i `ferie-3d.js`). Flyttes en villa, så se efter, at bakken ikke går op gennem gulvet.
+
+## Tøjbutikken: rummet (cases/butik-3d.html, 29.12.2026)
+
+- Vægge, gulv, tæpper, rør og lamper ligger i `media/butik/rum.*` med lyset regnet ud på forhånd. Varer og møbler er færdige modeller og får lys på siden, men deres skygger ligger i rummet. Til de er hængt op, vises lyset fra det tomme rum (`rum0-l?.webp`), og derefter falder skyggerne på plads (`skyggeTrin`).
+- Farverne bag varerne, tæpperne og væggen med sko står øverst i `tools/butik/plan_b.py`. Flyttes en vare, så kør `dump.mjs` først, og byg igen med `tools/butik/byg.sh`.
+- Lysskiltet tegnes af `SIGN.tegn(navn)`, både til "Kælderen" og til det navn, man selv skriver under Jeres varer.
+- Kan rummet ikke hentes, bygger `enkeltRum()` et enkelt rum, så butikken stadig virker.
+
 ## QR-menuen (menu/, qr-menu/ og lib/qr.js, 28.12.2026)
 
 Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. Figuren hedder Kurt: de tre store firkanter i koden er hans øjne.
@@ -247,7 +262,7 @@ Safaris motor kan køre uden en iPhone: se tools/safari/README.md. Kør `tools/s
 
 Mæglersiden viser fem demoer i den rækkefølge, de bruges i et salg, og de linker til hinanden:
 1. Før det er bygget: Hus 07 (`byg.html`)
-2. Når der skal vælges: tårnet Vesterlys (`bolig-3d.html`). Etagevælgeren Strandparken (`etage.html`) er den enkle udgave og nævnes kun dér.
+2. Når der skal vælges: tårnet Vesterlys (`bolig-3d.html`). Den gamle etagevælger (`etage.html`) sender videre dertil.
 3. Når boligen er til salg: boligfilmen Villa Solhav (`bolig.html`)
 4. Før køberen flytter ind: Målfast (`indret-3d.html`)
 5. Til hele forretningen: Atrium Bolig (`skabeloner/husmodel.html`)

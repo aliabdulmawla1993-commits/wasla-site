@@ -1,0 +1,15 @@
+// Trailere til biografen: node optag.mjs <film> stills 10,50,90   |   node optag.mjs <film> klip      (1024x428, 24 billeder i sekundet)
+import { createRequire } from 'module'; import fs from 'fs'; import { spawn } from 'child_process';
+const require = createRequire('/opt/npm-tools/node_modules/'); const { chromium } = require('playwright');
+const [,,navn,slags,A]=process.argv,FPS=24,W=1024,H=428,SK=+(process.env.SK||1); const F=await import('./film-'+navn+'.mjs');
+export const en=(t,a,x)=>{ if(t.split(a).length!==2) throw new Error('ikke præcis én ('+(t.split(a).length-1)+'): '+a.slice(0,70)); return t.replace(a,()=>x); };
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--ignore-gpu-blocklist','--hide-scrollbars','--force-color-profile=srgb']});
+const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:SK}); await c.addInitScript(()=>{try{localStorage.setItem('wasla-consent','no')}catch(e){}});
+const p=await c.newPage(); p.on('pageerror',e=>console.log('PAGEERROR',e.message.slice(0,400))); p.on('console',m=>{const t=m.text();if(m.type()==='error'&&!/GPU stall|gsi|accounts|404/.test(t))console.log('konsol',t.slice(0,300));});
+await F.aabn(p,{en,fs,SK}); await p.addStyleTag({content:F.CSS||''}); await p.evaluate('('+F.SIDE+')()'); await p.evaluate(()=>document.fonts.ready); await p.evaluate(()=>film.start&&film.start()); await p.waitForTimeout(400);
+const skridt=async(i,t)=>{ await p.evaluate(([i,t])=>film.billede(i,t),[i,t]); if(t) await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))); };
+if(slags==='stills'){ const L=A.split(',').map(Number),m=Math.max(...L); fs.mkdirSync('st/'+navn,{recursive:true}); const t0=Date.now(); for(let i=0;i<=m;i++){ const s=L.includes(i); await skridt(i,s); if(s) await p.screenshot({path:`st/${navn}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:92}); } console.log(navn,'stills',L.length,((Date.now()-t0)/1000).toFixed(0),'s'); }
+else { const ud=`klip/${navn}.mp4`,tmp=`klip/${navn}.del.mp4`; fs.mkdirSync('klip',{recursive:true}); const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-vf','scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-r',String(FPS),tmp],{stdio:['pipe','inherit','inherit']});
+  const t0=Date.now(); for(let i=0;i<F.N;i++){ await skridt(i,true); const s=await p.screenshot({type:'jpeg',quality:93}); if(!ff.stdin.write(s)) await new Promise(r=>ff.stdin.once('drain',r)); if(i%24===23) console.log(i+1,'/',F.N,((Date.now()-t0)/(i+1)/1000).toFixed(2),'s pr. billede'); }
+  ff.stdin.end(); const k=await new Promise(r=>ff.on('close',r)); if(k===0){ fs.renameSync(tmp,ud); console.log('færdig',ud); } else { console.log('ffmpeg fejlede',k); process.exitCode=1; } }
+await b.close();
