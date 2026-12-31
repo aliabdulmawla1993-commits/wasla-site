@@ -6,7 +6,7 @@
     da: { book: 'Book en snak', ring: 'Ring', menu: 'Menu', close: 'Luk menu', call: 'Ring til Wasla',
       cTxt: 'Må vi bruge cookies til statistik (Google Analytics)? Du kan altid ændre dit valg under Cookies nederst på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', ck: 'Cookies', priv: '/privatliv.html' },
     en: { book: 'Book a chat', ring: 'Call', menu: 'Menu', close: 'Close menu', call: 'Call Wasla',
-      cTxt: 'May we use cookies for statistics (Google Analytics)? You can change your choice any time under Cookies at the bottom of the page.', yes: 'Yes', no: 'No thanks', more: 'Read more', ck: 'Cookies', priv: '/privatliv.html' },
+      cTxt: 'May we use cookies for statistics (Google Analytics)? You can change your choice any time under Cookies at the bottom of the page.', yes: 'Yes', no: 'No thanks', more: 'Privacy policy', ck: 'Cookies', priv: '/privatliv.html' },
     ar: { book: 'احجز محادثة', ring: 'اتصل', menu: 'القائمة', close: 'إغلاق القائمة', call: 'اتصل بوصلة',
       cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط للإحصاءات (Google Analytics)؟ يمكنك تغيير اختيارك في أي وقت من رابط «الكوكيز» أسفل الصفحة.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', ck: 'الكوكيز', priv: '/privatliv.html' }
   }[lang] || null;

@@ -20,9 +20,9 @@ PAK = json.load(open(os.path.join(HER, 'pakker.json'), encoding='utf8'))
 TXT = {l: importlib.import_module(l) for l in SPROG if os.path.exists(os.path.join(HER, l + '.py'))}
 LOC = {'da': 'da_DK', 'en': 'en_GB', 'ar': 'ar_AR'}
 ORD = {
-    'da': dict(faq=('Spørgsmål', 'Det bliver vi', 'tit spurgt om.'), ogsaa='Læs også', laes='Læs mere', pil='→', proev='Prøv eksemplet', alle='Se alle', ring='Ring 60 48 44 70'),
-    'en': dict(faq=('Questions', 'What people', 'usually ask.'), ogsaa='Read more', laes='Read more', pil='→', proev='Try the example', alle='See all', ring='Call +45 60 48 44 70'),
-    'ar': dict(faq=('أسئلة', 'أكثر ما', 'نُسأل عنه.'), ogsaa='اقرأ أيضًا', laes='اقرأ المزيد', pil='←', proev='جرّب المثال', alle='شاهد الكل', ring='اتصل <bdi dir="ltr">+45 60 48 44 70</bdi>'),
+    'da': dict(faq=('Spørgsmål', 'Det bliver vi', 'tit spurgt om.'), ogsaa='Læs også', laes='Læs mere', pil='→', proev='Prøv eksemplet', alle='Se alle', pakker='Pakkerne', ring='Ring 60 48 44 70'),
+    'en': dict(faq=('Questions', 'What people', 'usually ask.'), ogsaa='Read more', laes='Read more', pil='→', proev='Try the example', alle='See all', pakker='The packages', ring='Call +45 60 48 44 70'),
+    'ar': dict(faq=('أسئلة', 'أكثر ما', 'نُسأل عنه.'), ogsaa='اقرأ أيضًا', laes='اقرأ المزيد', pil='←', proev='جرّب المثال', alle='شاهد الكل', pakker='الباقات', ring='اتصل <bdi dir="ltr">+45 60 48 44 70</bdi>'),
 }
 QRFINE = {'da': f'© {M.AAR} Wasla · wasla.dk · Stederne i eksemplerne er opdigtede. Fotos fra Pexels.', 'en': f'© {M.AAR} Wasla · wasla.dk · The places in the examples are made up. Photos from Pexels.', 'ar': f'© {M.AAR} وصلة · wasla.dk · الأماكن في الأمثلة غير حقيقية. الصور من Pexels.'}
 stop = lambda t: sys.exit('STOP: ' + t)
@@ -75,7 +75,7 @@ class Side:
         d = PAK[s.l]
         kl = lambda i: ' class="hi"' if i == 2 else ''
         return (s.hoved(kick, h, sub) + '<div class="wrap"><div class="tbx" tabindex="0" role="region" aria-label="' + a(kick) + '"><table class="tb pakker"><thead><tr>' + ''.join(f'<th scope="col"{kl(i)}>{e(x)}</th>' if x else '<td></td>' for i, x in enumerate(d['h'])) + '</tr></thead><tbody>'
-                + ''.join('<tr>' + ''.join(f'<td{kl(i)}>{e(c)}</td>' for i, c in enumerate(x)) + '</tr>' for x in d['r']) + '</tbody></table></div></div>')
+                + ''.join(f'<tr><th scope="row">{e(x[0])}</th>' + ''.join(f'<td{kl(i)}>{e(c)}</td>' for i, c in enumerate(x) if i) + '</tr>' for x in d['r']) + '</tbody></table></div></div>')
 
     def prisbokse(s, kick, h, liste, note=None):
         n = {2: ' n2', 3: ' n3'}.get(len(liste), ''); ud = ''
@@ -108,7 +108,7 @@ class Side:
         ud = ''
         for maal, eksempel, t, x, lk in liste:
             b = EKS['kort'][eksempel]['billede']; w = next(w for w in (1200, 1400, 700, 600) if os.path.exists(os.path.join(ROD, f'{b}-{w}.webp'.lstrip('/'))))
-            ud += f'<a href="{a(u(maal, s.l) if s.l == "da" else f"/skabeloner/{eksempel}.html")}"><img srcset="{b}-600.webp 600w, {b}-{w}.webp {w}w" sizes="(max-width:700px) 90vw, 600px" src="{b}-600.webp" alt="" loading="lazy" width="900" height="600"><h3>{e(t)}</h3><p>{e(x)}</p><span class="gaa">{e(lk)} {s.o["pil"]}</span></a>'
+            ud += f'<a href="{a(u(maal, s.l) if s.l == "da" else f"/skabeloner/{eksempel}.html")}"><img srcset="{b}-600.webp 600w, {b}-{w}.webp {w}w" sizes="(max-width:700px) 60vw, 600px" src="{b}-600.webp" alt="" {'loading="lazy"' if ud else 'fetchpriority="high"'} width="900" height="600"><h2>{e(t)}</h2><p>{e(x)}</p><span class="gaa">{e(lk)} {s.o["pil"]}</span></a>'
         return f'<div class="wrap bk">{ud}</div>'
 
     def alle(s, kick, h, sub):
@@ -172,7 +172,7 @@ class Side:
             ud.append(re.sub(r'<h2 class="huge">(.*?)</h2>', r'<h1 class="huge">\1</h1>', kon, flags=re.S))
         elif t.get('del_top'):
             x = s.pakkedel(t['del_top']); x = re.sub(r'<h2>(.*?)</h2>', r'<h1>\1</h1>', x, count=1, flags=re.S)
-            ud.append(x.replace(f'<section class="sec dark" id="{t["del_top"]}">', '<section class="lhero dark">'))
+            ud.append(x.replace(f'<section class="sec dark" id="{t["del_top"]}">', '<section class="lhero dark">').replace('<div class="wrap plans', f'<h2 class="vh">{e(s.o["pakker"])}</h2>\n<div class="wrap plans', 1))
         else:
             kn = ''.join(f'<a class="btn{" ghost" if j else ""}" href="{a(s.adr(h))}">{e(x)}</a>' for j, (h, x) in enumerate(t['knapper']))
             br = '<nav class="krumme">' + ''.join(f'<a href="{a(h)}">{e(x)}</a><span aria-hidden="true">/</span>' for h, x in led) + f'<span>{e(t["navn"])}</span></nav>'
