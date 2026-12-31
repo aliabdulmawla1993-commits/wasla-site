@@ -696,9 +696,10 @@ function visTale(){$$('[data-tale] select').forEach(x=>x.value=TALE);$$('.ly.tl'
 function vaelgTale(l){return hentTale(l).then(([h,t])=>{const rd=$('#mod.on #rd'),igen=rd&&CUR;stopAll();try{localStorage.setItem('nour_tale',l)}catch(e){}brugTale(l,h,t);const f=$('#film');f&&f.dispatchEvent(new Event('nour-tale'));if(igen)rd.click()}).catch(()=>visTale())}
 function taleValg(rod){rod.querySelectorAll('[data-tale]').forEach(e=>{e.innerHTML='<label><span>🔊 Oplæsning på</span> <select data-nt>'+TALER.map(t=>`<option value="${t[0]}" lang="${t[0]}">${t[1]}</option>`).join('')+'</select></label>';const x=e.querySelector('select');x.value=TALE;x.onchange=()=>vaelgTale(x.value)})}
 window.NOUR_TALE={sprog:TALER,get nu(){return TALE},vaelg:vaelgTale,har:ids=>TALE==='da'||ids.every(x=>HUMT[x])};
-hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=16');brugTale(TALE,HUMT,TIDT)}).catch(()=>{});
+/* Til listerne over stemmer er hentet, ved siden ikke, om en historie har en stemme. Et delt link åbner historien, før de er her */
+let lydKlar=false;
+const LYDKLAR=Promise.all([hent('/cases/nour-lyd/index.json').then(l=>{l.forEach(id=>HUMF[id]='/cases/nour-lyd/'+id+'.mp3?v=16');brugTale(TALE,HUMT,TIDT)}).catch(()=>{}),TALE==='da'?0:hentTale(TALE).then(([h,t])=>brugTale(TALE,h,t)).catch(()=>{})]).then(()=>{lydKlar=true});
 hent('/cases/nour-lyd/tid.json').then(t=>{TIDF=t;samlLyd()}).catch(()=>{});
-if(TALE!=='da')hentTale(TALE).then(([h,t])=>brugTale(TALE,h,t)).catch(()=>{});
 async function human(id){return HUM[id]||null}
 let CUR=null;
 function stopNu(){if(CUR){CUR.stop();CUR=null}}
@@ -774,6 +775,8 @@ function afspilSpor(tok,S,i,cb){const start=j=>j?S.fra[j]-.05:0,t=start(i);let n
 /* ids: én id pr. tekstdel. Findes alle som lydfiler → naturlig indtalt stemme. Ellers telefonens stemme. Kaldes direkte i klik (iPhone). */
 function play(ids,parts,lang,cb={}){stopNu();if(!Array.isArray(ids))ids=parts.map((_,k)=>parts.length>1?ids+'-'+k:ids);
  const tok=nyTok();
+ /* trykkes der, før listen over stemmer er her, gøres lyden klar i selve trykket (iPhone kræver det), og stemmen begynder, når listen kommer */
+ if(!lydKlar&&!$('#film')){TAVS.paa();AUD.src=STILLE;AUD.play().catch(()=>{});LYDKLAR.then(()=>{if(tok.stopped)return;const n=play(ids,parts,lang,cb);if(tok.laes)n.laes=1});return tok}
  if(ids.every(x=>HUM[x])){let k=0,S=null;const slut=()=>{if(CUR===tok)CUR=null;if(ids.length>2)TAVS.af();cb.end&&cb.end()};
    if(ids.length>2){TAVS.paa();lydspor(ids,.45).then(x=>{S=x}).catch(()=>{})}else if(!$('#film'))TAVS.af();
    const spor=()=>afspilSpor(tok,S,k,{del(j){k=j;cb.part&&cb.part(j,'lyd')},slut,vent:slut,fejl(){S=null;nx()}});
@@ -918,7 +921,8 @@ function filmUI(t,sub,img){$('#film')?.remove();const d=document.createElement('
  d.querySelector('.fti h2').textContent=t;d.querySelector('.fti p').textContent=sub;d.querySelector('.ftt').textContent=t;document.body.append(d);document.body.style.overflow='hidden';d.querySelector('.fx').onclick=()=>{d.remove();stopAll();AUD.pause();AUD.onended=null;VAAGEN.slut();document.body.style.overflow=''};d.querySelector('.fx').focus({preventScroll:true});return d}
 /* lyden startes direkte i klikket (iPhone kræver det), og filmen overtager bagefter */
 function startFilm(o,sub,titleId){$('#mod').classList.remove('on');stopAll();const ui=filmUI(o.title,sub,o.kort||o.parts[0].img);let ctx=null;try{ctx=window.NCTX||(window.NCTX=new (window.AudioContext||window.webkitAudioContext)());ctx.resume&&ctx.resume()}catch(e){}
- let t1=false,f=null;const t0=performance.now(),ready=()=>{if(!t1||!f||!ui.isConnected)return;const g=()=>{if(!ui.isConnected)return;ui.querySelector('.fti').classList.add('ud');f.start()};document.hidden?g():setTimeout(g,Math.max(0,1500-(performance.now()-t0)))};
+ let t1=false,f=null;let l1=lydKlar;if(!l1)Promise.race([LYDKLAR,new Promise(r=>setTimeout(r,6500))]).then(()=>{l1=true;ready()});
+ const t0=performance.now(),ready=()=>{if(!t1||!f||!l1||!ui.isConnected)return;const g=()=>{if(!ui.isConnected)return;ui.querySelector('.fti').classList.add('ud');f.start()};document.hidden?g():setTimeout(g,Math.max(0,1500-(performance.now()-t0)))};
  const fin=()=>{if(!t1){t1=true;AUD.onended=null;ready()}};TAVS.paa();AUD.onended=fin;AUD.playbackRate=1;AUD.src=HUM['laer-'+o.id+'-h']||(titleId&&HUM[titleId])||STILLE;AUD.play().catch(fin);setTimeout(fin,6500);
  filmMod().then(m=>{if(!ui.isConnected)return;const X=m.L[o.id];if(X)ui.querySelector('.fti p').textContent=X.h;f=m.film({...o,scenes:m.S[o.id]},ui,ctx);f.preview();window.NF=f;ready()}).catch(e=>{console.error(e);ui.querySelector('.fti p').textContent='Filmen kunne ikke hentes. Tjek internettet, og prøv igen.'})}
 function openFilm(i){const s=STORIES[i],n=STORIES[i+1];startFilm({id:s.id,title:s.t,kort:forside(s),src:s.src,ref:s.ref,parts:fuld(s).map(o=>({t:o.t,x:o.x,s:o.k,id:o.id,img:`/nour/ill/${s.id}-${o.k}.webp?v=7`})),next:n&&{t:n.t,f:()=>openFilm(i+1)}},'Find den gemte stjerne i hver scene ⭐',`historie-${s.id}-0`)}
@@ -937,8 +941,7 @@ function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$(
  snak($('#snak'),s.id).catch(()=>{});taleValg($('#mbody'));$('#sef').onclick=()=>openFilm(i);/* historie/<id>/ viser billede og titel, hvor linket bliver delt, og åbner så historien her */$('#dls').onclick=()=>del($('#dls'),s.t,'historie/'+s.id+'/'+(NOUR_LANG==='da'?'':NOUR_LANG+'/'));$('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
  quranSurah(sn).then(q=>{const v=q[an-1];const TL={ar:['ar','التفسير الميسر'],ur:['ur','فتح محمد جالندھری'],fa:['fa','IslamHouse'],ku:['ku','Burhan Muhammad-Amin'],tr:['tr','Diyanet İşleri']}[window.NOUR_LANG];if(TL)quranT(TL[0],sn).then(t=>{const e=$('#svs .svd');if(e&&t[an-1]){e.textContent=t[an-1]+' ';const i=document.createElement('i');i.textContent='('+TL[1]+')';e.append(i)}}).catch(()=>{});$('#svs').innerHTML=`<div class="ar">${v.a}</div><div class="svd" dir="auto" style="text-align:center;color:var(--mut);margin:6px 0;font-size:14px">${v.d} <i>(Saheeh International)</i></div><div style="text-align:center"><button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button></div>${TAFD.replace('</summary>',window.NOUR_LANG==='da'?' på engelsk</summary>':'</summary>')}`;const te=$('#svs .qf');te.ontoggle=()=>te.open&&visTafsir(te,{en:'en',ar:'ar',ur:'ur',fa:'fa',ku:'ku',tr:'tr'}[window.NOUR_LANG]||'en',sn,an);
   $('#rcv').onclick=e=>{const b=e.currentTarget;stopAll();const tok={stop(){AUD.pause();AUD.onended=null}};CUR=tok;AUD.src=recUrl(sn,an);AUD.onended=()=>{b.textContent='🎧 Hør verset (recitation) · '+s.ref};b.textContent='⏸ Afspiller …';AUD.play().catch(()=>{})}}).catch(()=>{$('#svs').innerHTML=`<div class="note">Koranen ${s.ref}</div>`});
- const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
- if(HUM['historie-'+s.id+'-0']){$('#vinfo').textContent='🎧 Naturlig computerstemme';$('#vinfo').style.color='var(--mint)'}
+ const vi=$('#vinfo'),stemme=()=>{if(!vi.isConnected)return;if(HUM['historie-'+s.id+'-0']){vi.textContent='🎧 Naturlig computerstemme';vi.style.color='var(--mint)'}else if(lydKlar&&Object.keys(HUM).length){const vl=voiceLabel('da');vi.textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.')}};stemme();if(!lydKlar)LYDKLAR.then(stemme);
  const paras=[...$$('#mbody .st p')];
  $('#rd').onclick=e=>{const b=e.currentTarget;if(CUR&&CUR.laes&&CUR.paus){AUD.play().catch(()=>{});return}if(CUR){stopAll();b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='');return}
   b.textContent='⏸ Stop';const nul=`historie-${s.id}-0`,D=[{t:s.t+'.',id:nul,j:-1},...fuld(s).map((o,j)=>({...o,j}))].filter(o=>!(o.x&&HUM[nul]&&!HUM[o.id]));laaseskaerm({title:s.t,artwork:billede(forside(s))});const L=play(D.map(o=>o.id),D.map(o=>o.t),'da-DK',{part:(k,m)=>{const n=D[k].j;paras.forEach((p,j)=>p.style.color=(j!==n)?'var(--mut)':'');const cur=paras[n];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{VAAGEN.slut(60);b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}});if(L)L.laes=1};
@@ -1163,7 +1166,7 @@ $$('.age').forEach(b=>b.onclick=()=>{$$('.age').forEach(x=>x.classList.remove('o
  const tabs=$$('#qtabs button');tabs[a-1].click();location.hash=ORDER[a][0]});
 const sa=LS.get('nour_age',null);if(sa){$(`.age[data-age="${sa}"]`).classList.add('on');$$('#qtabs button')[sa-1].click()}
 if(REC)$('#recbar').hidden=false;
-document.addEventListener('voices',()=>{const vi=$('#vinfo');if(vi&&$('#mod').classList.contains('on')&&!/Naturlig/.test(vi.textContent)){const vl=voiceLabel('da');if(vl){vi.textContent='Stemme: '+vl;vi.style.color=''}}});
+document.addEventListener('voices',()=>{const vi=$('#vinfo');if(vi&&lydKlar&&$('#mod').classList.contains('on')&&!/Naturlig/.test(vi.textContent)){const vl=voiceLabel('da');if(vl){vi.textContent='Stemme: '+vl;vi.style.color=''}}});
 </script>
 <script>
 /* forsiden: aftenens film og levende 3D-ø */
