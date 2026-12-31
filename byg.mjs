@@ -44,8 +44,13 @@ const o = JSON.parse(fs.readFileSync(path.join(her, "butik/oplysninger.json"), "
 const af = { da: "Mit Nour udgives af", en: "Mit Nour is published by", ar: "ينشر نور:" }, skriv = { da: "Skriv til", en: "Write to", ar: "راسلونا على" };
 fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/\{\{(kontakt|udgiver)\.(da|en|ar)\}\}/g, (_, hvad, l) => hvad === "kontakt" ? (o.mail ? `${skriv[l]} <a href="mailto:${o.mail}">${o.mail}</a>.` : o.kontakt_nu[l]) : o.udgiver ? `${af[l]} ${o.udgiver}.` : ""));
 if (process.env.UDGIV && !(o.udgiver && o.mail)) stop("udgiver og mail mangler i butik/oplysninger.json");
+// Licenserne kræver, at teksterne følger med. De hentes fra de filer, der hører til skrifttyperne, ikonerne og programmerne
+const laes = (...f) => fs.readFileSync(path.join(...f), "utf8").trim(), html = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const mit = laes(her, "node_modules/@capacitor/core/LICENSE"), tre = laes(www, "nour/three.min.js").match(/Copyright [^\n]*Three\.js Authors/)[0], ofl = laes(www, "nour/font/LICENSE.txt");
+const licenser = [["Tanzil Quran Text", laes(her, "butik/licenser/tanzil.txt")], ["Amiri, Fredoka, Nunito", ofl], ["Fluent Emoji", laes(www, "nour/ikon/LICENSE.txt")], ["three.js", mit.replace(/Copyright \(c\)[^\n]*/, tre)], ["Capacitor", mit], ["AndroidX (Android)", laes(her, "butik/licenser/apache-2.0.txt")]];
+const l = path.join(www, "app/licenser.html"); fs.writeFileSync(l, laes(l).replace("{{licenser}}", () => licenser.map(([n, x]) => `<details><summary>${n}</summary><pre>${html(x)}</pre></details>`).join("\n")));
 // Samme tekst som side på mitnour.com/privatliv/ (begge butikker kræver en adresse):  PRIVATLIV=<mappe med siden> node byg.mjs <mappe med siden>
-if (process.env.PRIVATLIV) { fs.mkdirSync(path.join(process.env.PRIVATLIV, "privatliv"), { recursive: true }); fs.copyFileSync(p, path.join(process.env.PRIVATLIV, "privatliv/index.html")); }
+if (process.env.PRIVATLIV) { fs.mkdirSync(path.join(process.env.PRIVATLIV, "privatliv"), { recursive: true }); fs.writeFileSync(path.join(process.env.PRIVATLIV, "privatliv/index.html"), fs.readFileSync(p, "utf8").replace(/<!--app-->.*?<!--\/app-->/g, "")); }
 const git = (...a) => { try { return execFileSync("git", ["-C", side, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } }; // tom, hvis det ikke er et git-udtjek
 const sha = git("rev-parse", "--short", "HEAD");
 if (process.env.UDGIV && git("rev-parse", "HEAD") !== git("rev-parse", "origin/mitnour")) stop("kun den udgave, der er live på mitnour.com, må sendes til butikkerne: hent grenen mitnour igen");

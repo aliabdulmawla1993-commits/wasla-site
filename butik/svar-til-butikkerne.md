@@ -8,7 +8,9 @@ Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svaren
 - Privatlivspolitik: https://mitnour.com/privatliv/ (samme tekst ligger i appen under "Privatliv og kontakt")
 - Udgiver: Sikkertrafikant ApS (navn i butikken: Ali Abdul-Mawla). Kontakt: sikkertrafikant@gmail.com og https://mitnour.com/#mening
 - Forhandler efter EU's regler (DSA): appen er gratis og uden indtægt, men udgiveren er et firma. Det er udgiveren, der svarer på det.
-- Kunstigt lavet indhold: historierne bliver læst op på dansk, engelsk og arabisk af en kunstig stemme, der er lavet efter udgiverens egen stemme med hans samtykke. Det står i appen og i butiksteksten. Koranen, duaer og hadith på arabisk bliver aldrig læst op af den.
+- Kunstigt lavet indhold: historierne bliver læst op på dansk, engelsk og arabisk af en AI-genereret version af Alis stemme, lavet efter hans egen optagelse og med hans ja. Det står ved hver historie, på filmens første billede og i butiksteksten. Koranen, duaer og hadith på arabisk bliver aldrig læst op af den.
+- Arabiske bogstaver, ord, duaer, hadith og dhikr (242 korte klip) er indtalt af Ali selv. FØR INDSENDELSE: `byg.mjs` må kun få klip med, der er hans egne. Mangler et klip, er det kun tekst i appen.
+- Licenser og kilder: egen side i appen (`app/licenser.html`, link nederst på siden om privatliv). Teksterne hentes ved hver bygning.
 
 ## Google Play
 - **Målgruppe:** 5 år og derunder, 6-8, 9-12, 13-15, 16-17 og 18+. Appen er til hele familien, ikke kun til børn. Derfor må den bede om omtrentlig placering. Den beder aldrig om præcis placering.
@@ -29,6 +31,10 @@ Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svaren
 | Al-Mukhtasar og as-Saadi (forklaringer) | QuranEnc.com | Må genudgives uændret, når udgiver, kilde og versionsnummer står der |
 | Recitation, Mishary Alafasy | Islamic Network (alquran.cloud) | Må afspilles i apps til personlig brug og undervisning. Recitatoren har ophavsret og kan bede om at få den fjernet |
 | Stemmen, der læser historierne | Lavet efter udgiverens egen optagelse | Motorens licens (Open RAIL-M) tillader det, når det fremgår, at stemmen er kunstig |
+| Billeder, film og spil | Tegnet i vores egen kode | Vores egne |
+| Ikoner i nour/ikon | Fluent Emoji (Microsoft), ændret | MIT, teksten er i appen |
+| Skrifttyper Amiri, Fredoka og Nunito | Google Fonts | SIL OFL 1.1, teksten er i appen |
+| three.js og Capacitor, AndroidX | | MIT og Apache 2.0, teksterne er i appen |
 
 - **Kryptering:** nej (kun almindelig https). Står allerede i appen.
 - **Noter til anmelderen:**
