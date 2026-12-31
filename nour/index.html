@@ -8,7 +8,7 @@
 /* 1) Den side, adressen peger på, vises fra første øjeblik, så intet hopper. Kender vi ikke navnet, finder koden nederst siden */
 (function(d,w){var h=location.hash.slice(1);d.dataset.side={alder:'foraeldre',qibla:'bon',leg:'quiz',dhikr:'quiz',have:'quiz',ordbog:'islam'}[h]||(/^historie-/.test(h)?'historier':/^(|top|alt|start|idag|vigtigt|privatliv)$/.test(h)?'hjem':/^(foraeldre|bon|historier|duaer|koran|hadith|arabisk|quiz|islam|mening|app)$/.test(h)?h:'');
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
-var V=w.NOUR_V='33',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
+var V=w.NOUR_V='34',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
 if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr'})[n.slice(0,2)]||'da'}
 if(!G.some(function(x){return x[0]===L}))L='da';
@@ -1138,7 +1138,7 @@ const QZ=[
  {q:'Hvor mange suraer har Koranen?',o:['114','99','60'],a:0,e:'Koranen har 114 suraer. Den sidste hedder an-Nas.'},
  {q:'Hvad hedder festen lige efter Ramadan?',o:['Eid al-Adha','Hajj','Eid al-Fitr'],a:2,e:'Eid al-Fitr fejres, når fastemåneden er slut.'},
  {q:'Hvad betyder ordet "islam"?',o:['At rejse langt','At overgive sig til Allah','At læse højt'],a:1,e:'Islam betyder at overgive sig til Allah.'},
- {q:'I hvilken by blev Profeten Muhammad ﷺ født?',o:['Makkah','Madinah','Jerusalem'],a:0,e:'Han ﷺ blev født i Makkah i Elefantens år.'},
+ {q:'I hvilken by blev Profeten Muhammad ﷺ født?',o:['Makkah','Madinah','Jerusalem'],a:0,e:'Han ﷺ blev født i Makkah. Det mest udbredte er, at det var i Elefantens år.'},
  {q:'Hvilken engel kom med Koranen til Profeten Muhammad ﷺ?',o:['Mikail (AS)','Israfil (AS)','Jibril (AS)'],a:2,e:'Englen Jibril (AS) kom med Allahs ord (2:97).'},
  {q:'Hvad hedder måltidet, før fasten begynder om morgenen?',o:['Iftar','Suhur','Zakat'],a:1,e:'Profeten ﷺ sagde, at der er velsignelse i suhur (Bukhari 1923).'},
  {q:'Hvilken bøn beder man, før solen står op?',o:['Fajr','Asr','Maghrib'],a:0,e:'Fajr bedes fra daggry, til solen står op.'}],
@@ -1270,6 +1270,6 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=14"></script>
+<script type="module" src="/nour/spil.js?v=15"></script>
 </body>
 </html>
