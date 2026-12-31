@@ -1,0 +1,65 @@
+<h1 class="vh">Vælg plads på et stadion i 3D, og se banen derfra. Demo fra Wasla</h1>
+<div id="stage"><canvas id="gl"></canvas></div>
+<div id="load"><b>WASLA STADION</b><span id="lt">Tænder projektørerne</span><i><u id="lb"></u></i></div>
+
+<header id="top">
+  <div id="bug" aria-live="off"><img id="bugv" alt="" width="34" height="38"><span class="t" id="bA">NOR</span><span class="s" id="bS">0–0</span><span class="t" id="bB">VES</span><span class="u" id="bU">1'</span></div>
+  <a id="faa" href="/#kontakt">Få sådan en til jeres klub</a>
+  <a id="hjem" href="https://wasla.dk/" aria-label="Wasla, til forsiden"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.6"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.6"/></svg><b>WASLA</b></a>
+</header>
+<div id="nt" role="status"><b id="nt1"></b><span id="nt2"></span></div>
+<div id="rep" hidden>Reprise</div>
+
+<div id="fx" role="group" aria-label="Stemning">
+  <button type="button" id="fKort" class="tlf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="6"/><rect x="8" y="9.5" width="8" height="5"/></svg><span>Kort</span></button>
+  <button type="button" id="fKlub" class="tlf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-.6 1.6-2 2.5-4 2.5S8.6 5.6 8 4z"/></svg><span>Klub</span></button>
+  <button type="button" id="fMaal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V7h18v12M3 11h18M3 15h18M8 7v12M16 7v12M12 7v12"/></svg><span>Mål</span></button>
+  <button type="button" id="fBoelge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c3 0 3-6 6.5-6S12 15 15.5 15 19 9 22 9M2 20c3 0 3-6 6.5-6"/></svg><span>Bølgen</span></button>
+  <button type="button" id="fDag" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><span>Dagslys</span></button>
+  <button type="button" id="fLyd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9c1.7 1.7 1.7 4.3 0 6M18 6.5c3.2 3.2 3.2 7.8 0 11"/></svg><span>Lyd</span></button>
+</div>
+
+<aside id="side" aria-label="Billetter og klub">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tB" aria-selected="true" aria-controls="pB">Billetter</button><button type="button" role="tab" id="tK" aria-selected="false" aria-controls="pK">Jeres klub</button><button type="button" id="sluk" aria-label="Luk">×</button></div>
+  <section id="pB" role="tabpanel" aria-labelledby="tB">
+    <div class="kamp"><img id="kampv" alt="" width="40" height="45"><div><h2 id="kampn">Nordhavn FC – Vestby United</h2><p>Lørdag 20. marts kl. 18.00, Wasla Stadion</p></div></div>
+    <svg id="map" viewBox="-107 -87 214 174" role="group" aria-label="Kort over sektionerne"></svg>
+    <p id="mapcap" aria-live="polite"></p>
+    <div class="find"><div class="qty" role="group" aria-label="Antal billetter"><button id="qm" type="button" aria-label="Færre billetter">−</button><b id="qn">2</b><button id="qp" type="button" aria-label="Flere billetter">+</button></div><button id="best" type="button">Find 2 pladser</button></div>
+    <div id="cats"></div>
+    <div class="seg" role="group" aria-label="Visning"><button id="mKamp" type="button" aria-pressed="true">Kampdag</button><button id="mFri" type="button" aria-pressed="false">Ledige pladser</button></div>
+    <p class="note">Demo. Hold, spillere, pladser og priser er opfundet.</p>
+  </section>
+  <section id="pK" role="tabpanel" aria-labelledby="tK" hidden>
+    <p class="intro">Skriv jeres klub, og tribunen vender kortene. Trøjer, bander, storskærm og facade følger med.</p>
+    <label>Klubbens navn<input id="kn" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Nordhavn FC"></label>
+    <label>Øverste linje<input id="kr" maxlength="10" autocomplete="off" spellcheck="false" placeholder="VI ER"></label>
+    <fieldset><legend>Farver</legend><div id="pal"></div><div class="egne"><label>Farve 1<input type="color" id="ca"></label><label>Farve 2<input type="color" id="cb"></label></div></fieldset>
+    <fieldset><legend>Mønster</legend><div class="seg tre" id="moe"><button type="button" data-m="0" aria-pressed="true">Ensfarvet</button><button type="button" data-m="1" aria-pressed="false">Striber</button><button type="button" data-m="2" aria-pressed="false">Skråt</button></div></fieldset>
+    <button type="button" id="delK" class="hoved">Del jeres stadion</button>
+    <p class="note">Linket åbner stadion med jeres navn og farver.</p>
+  </section>
+</aside>
+
+<nav id="kam" aria-label="Kamera">
+  <button type="button" data-k="over" aria-pressed="true">Overblik</button><button type="button" data-k="tv" aria-pressed="false">Tv-kamera</button><button type="button" data-k="spider" aria-pressed="false">Spidercam</button><button type="button" data-k="maal" aria-pressed="false">Bag målet</button><button type="button" data-k="plads" aria-pressed="false">Din plads</button>
+</nav>
+<div id="bar">
+  <div id="tom"><p>Vælg en plads på kortet eller direkte på tribunen. <b id="fri"></b></p><div class="mk"><button type="button" id="aB">Find plads</button><button type="button" id="aK">Jeres klub</button></div></div>
+  <div id="info" hidden>
+    <dl><div><dt>Sektion</dt><dd id="iS"></dd></div><div><dt>Række</dt><dd id="iR"></dd></div><div><dt>Sæde</dt><dd id="iN"></dd></div></dl>
+    <div class="pr"><b id="iP"></b><span id="iC"></span></div>
+    <div class="acts"><button id="skift" type="button">Skift plads</button><button id="saet" type="button">Sæt dig</button><button id="buy" type="button">Køb</button></div>
+  </div>
+</div>
+<div id="tip"></div><div id="toast" role="status"></div>
+
+<div id="pick" class="lag" hidden role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box">
+  <div class="ph"><div><h2 id="pT"></h2><p id="pS"></p></div><button class="x" id="pX" type="button" aria-label="Luk">×</button></div>
+  <div id="pgw"><div id="pgi"></div></div>
+  <div class="pf"><span id="pI"></span><button id="pView" class="hoved" type="button">Sæt dig her</button></div>
+</div></div>
+<div id="sheet" class="lag" hidden role="dialog" aria-modal="true" aria-labelledby="oH"><div class="box smal">
+  <div class="ph"><h2 id="oH">Din ordre</h2><button class="x" id="oX" type="button" aria-label="Luk">×</button></div><div id="oB"></div>
+</div></div>
+<noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Slå JavaScript til for at se stadion i 3D.</p></noscript>
