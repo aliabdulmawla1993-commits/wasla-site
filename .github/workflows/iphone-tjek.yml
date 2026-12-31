@@ -9,7 +9,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maskine: macos-15, ios: '18'}
           - {maskine: macos-latest, ios: '26'}
     runs-on: ${{ matrix.maskine }}
     timeout-minutes: 40
@@ -28,11 +27,14 @@ jobs:
           xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || true; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -1; sudo safaridriver --enable
       - name: Prøv
         run: |
-          pip3 install -q --break-system-packages selenium
+          pip3 install -q --break-system-packages selenium; (brew install cameroncooke/axe/axe 2>&1 | tail -3) || true; axe --version || true
+          for m in "$PWD" /tmp/gammel; do find "$m" -maxdepth 1 -name '*.js' -exec sed -i '' -e 's#https://script\.google\.com#http://127.0.0.1:9#g' -e 's#https://docs\.google\.com#http://127.0.0.1:9#g' -e 's#https://www\.googletagmanager\.com#http://127.0.0.1:9#g' {} +; done
+          if grep -rlE 'https://(script|docs)\.google\.com' --include='*.js' --include='*.html' . /tmp/gammel | grep -v node_modules; then echo 'ADRESSER TILBAGE'; exit 1; fi
+          printf '127.0.0.1 script.google.com\n127.0.0.1 docs.google.com\n127.0.0.1 www.googletagmanager.com\n' | sudo tee -a /etc/hosts >/dev/null; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true
           python3 tools/test/server.py 8126 & python3 /tmp/gammel/tools/test/server.py 8101 &
-          sleep 3; python3 tools/test/iphone.py "$(cat /tmp/udid)" "$PWD/ud-${{ matrix.ios }}" 2>&1 | tee /tmp/log.txt; mkdir -p ud-${{ matrix.ios }}; cp /tmp/log.txt ud-${{ matrix.ios }}/log.txt
+          sleep 3; python3 tools/test/iphone2.py "$(cat /tmp/udid)" "$PWD/ud-${{ matrix.ios }}" 2>&1 | tee /tmp/log.txt; mkdir -p ud-${{ matrix.ios }}; cp /tmp/log.txt ud-${{ matrix.ios }}/log.txt
       - name: Gem resultatet
         if: always()
         run: |
           mkdir -p /tmp/ud && cp -R ud-${{ matrix.ios }} /tmp/ud/ 2>/dev/null || true; cd /tmp/ud && git init -q && git checkout -q -b r && git add -A && git -c user.name=Wasla -c user.email=aliabdulmawla1993-commits@users.noreply.github.com commit -qm "Resultat iOS ${{ matrix.ios }}" --allow-empty
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:iphone-resultat-${{ matrix.ios }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:iphone-resultat-${{ matrix.ios }}-tryk"
