@@ -23,6 +23,8 @@ bdi.kr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ex{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 10px;background:#131b4a;color:#eef2fa;font:500 13px/1.35 var(--bf);padding:9px 14px;text-decoration:none;text-align:center}
 .ex b{color:#ffb07c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .indlejret .ex,.indlejret .fod a{display:none}
+/* telefonen på ejerens side: ingen grå rullebjælke på Windows; man ruller med hjul, finger og taster */
+html:has(>.indlejret){scrollbar-width:none}
 
 .hoved{position:relative;padding:0 20px 26px;text-align:center}
 .baand{position:absolute;inset:0 0 auto;height:var(--bh);background-image:var(--baand);background-position:50% 0}
