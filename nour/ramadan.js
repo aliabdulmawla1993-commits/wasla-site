@@ -6,7 +6,7 @@ const D=864e5,S1=s=>document.querySelector(s);
 
 /* fire nye korte historier. Kilderne er slået op 31.12.2026. En, der har forstand på islam, skal læse dem, før de udgives */
 export const NYE={
-ramadan:{ic:'🌙',t:'Ramadan begynder',src:'Koranen 2:183–187. Bukhari 1904 og 1909, Abu Dawud 2356',ref:'2:185',bil:'maane',
+ramadan:{ic:'🌙',t:'Ramadan begynder',src:'Koranen 2:183–187. Bukhari 1904 og 1909, Abu Dawud 2356 og 4403',ref:'2:185',bil:'maane',
  p:['Kig op på himlen i aften. Kan I finde månen? Når den nye måne er set, begynder ramadan, og muslimer i hele verden er med.','Ramadan er en helt særlig måned. Det var i ramadan, Allah sendte Koranen ned for at vise mennesker den rigtige vej.','De voksne faster om dagen. De spiser og drikker ikke, fra det første morgenlys til solen går ned. Er man syg eller på rejse, må man vente og faste andre dage i stedet. Børn behøver ikke at faste, før de er store.','At faste er også at passe på sine ord. Vil nogen skændes, kan man sige: "Jeg faster." Det lærte Profeten Muhammad ﷺ os.','Når solen går ned, må man spise igen. Profeten Muhammad ﷺ begyndte med et par dadler, og havde han ingen, drak han lidt vand. Hvad vil I gerne have på bordet i aften? Godnat. 🌙'],
  q:[['Hvorfor er ramadan en særlig måned?','Det var i ramadan, Allah sendte Koranen ned.'],['Hvad kan man sige, hvis nogen vil skændes, mens man faster?','"Jeg faster." Så er det nemmere at lade være med at blive vred.']]},
 qadr:{ic:'✨',t:'Natten, der er bedre end tusind måneder',src:'Koranen 97:1–5. Bukhari 2017 og 2024, Tirmidhi 3513',ref:'97:3',bil:'stjerner',
