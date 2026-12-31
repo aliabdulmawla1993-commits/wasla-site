@@ -361,7 +361,7 @@ $('#kn').value=KL.navn==='Nordhavn FC'?'':KL.navn;$('#kr').value=KL.raab==='VI E
 
 /* ---------- start 3D ---------- */
 let R=null,maerke=new T.Group();function fejl(){$('#load').classList.add('vk');$('#stage').classList.add('fladt');for(const s of['#kam','#fx','#saet','#pView','#aK','#tK'])$(s).style.display='none';if(smal())panel(true,false);toast('3D kan ikke vises her. Du kan stadig vælge plads på kortet');}
-try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});}catch(e){fejl();}
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;}catch(e){fejl();}
 if(R)(async()=>{
  R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;cv.tabIndex=0;cv.setAttribute('aria-label','Stadion i 3D. Træk for at dreje, knib eller scroll for at zoome, tryk på en plads.');
  await Promise.all(['700','800'].map(w=>document.fonts.load(w+' 40px "Barlow Condensed"').catch(()=>0)));

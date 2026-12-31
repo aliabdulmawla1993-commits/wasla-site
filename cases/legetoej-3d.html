@@ -262,7 +262,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 /* ---------- renderer ---------- */
 function fail(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/legetoej-3d.webp',title:'Klodsen – legetøjsbutik i 3D',text:'Kunden går rundt mellem reolerne, finder varer på kortet og lægger dem i kurven. Billedet viser, hvordan det ser ud på en telefon med 3D.',links:[]});}
 let R;
-try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
+try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;}catch(e){fail();throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
@@ -317,6 +317,8 @@ const hemi=new THREE.HemisphereLight(0xfffaf0,0xd9c4a4,.95),ret=new THREE.Direct
 let aften=0,aftenM=0;const bl3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),bl1=(a,b,t)=>a+(b-a)*t;
 function lysNu(t){U.uSky.value.setRGB(...bl3(DAG.sky,AFT.sky,t));U.uSun.value.setRGB(...bl3(DAG.sol,AFT.sol,t));U.uLamp.value.setRGB(...bl3(DAG.lamp,AFT.lamp,t));hemi.intensity=bl1(DAG.hemi,AFT.hemi,t);ret.intensity=bl1(DAG.ret,AFT.ret,t);if(natg){natg.opacity=t;natg.userData.o.visible=t>.002;}if(skyer)skyer.color.setScalar(bl1(DAG.sky2,AFT.sky2,t));scene.background.setRGB(...bl3([.70,.84,.90],[.012,.02,.05],t));}
 /* spejlinger i gulv og blanke ting: rummet fotograferes i seks retninger */
+/* shaderne til spejlbilledet gøres klar i baggrunden, så siden ikke hakker, når det tages */
+async function sondeVarm(ms=8000){if(!SONDE)return;const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{R.compile(scene,cam);}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
 function sonde(){if(!RUM.length)return;const k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=new THREE.PMREMGenerator(R);k.position.set(0,1.6,3);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);pm.dispose();rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;scene.environment=e.texture;}
 
 /* ---------- interaktive varer ---------- */
@@ -615,7 +617,7 @@ function frame(){if(document.hidden){document.addEventListener('visibilitychange
 window.TOY={kodB,kunder:()=>KU,klaver:()=>KLAV,laerSang,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
 document.fonts&&document.fonts.load('400 34px Bagel').then(()=>SKAERM.tegn()).catch(()=>{});
 lysNu(0);
-Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(bygGaest){intro=null;aabnByg().then(()=>{$('stt').textContent=bygNavn?bygNavn+(/[sxz]$/i.test(bygNavn)?"'":'s')+' model':'En model til dig';$('stp').textContent='Byg videre på den';});}else if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e)).then(()=>hentKunder()).catch(e=>console.warn('kunder',e&&e.message));})
+Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{}).then(()=>sondeVarm());if(bygGaest){intro=null;aabnByg().then(()=>{$('stt').textContent=bygNavn?bygNavn+(/[sxz]$/i.test(bygNavn)?"'":'s')+' model':'En model til dig';$('stp').textContent='Byg videre på den';});}else if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e)).then(()=>hentKunder()).catch(e=>console.warn('kunder',e&&e.message));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
 <script src="/site.js?v=10" defer></script>

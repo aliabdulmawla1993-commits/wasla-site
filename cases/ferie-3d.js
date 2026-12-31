@@ -71,7 +71,7 @@ VIL.forEach((v,i)=>{v.no=i+1;v.q=new THREE.Quaternion().setFromAxisAngle(V(0,1,0
 /* ---------- renderer ---------- */
 let R;
 function fejl3d(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/ferie-3d.webp',title:'Solvig – ferievilla i 3D',text:'Gæsten flyver ned over øen, går ind i villaen og ser udsigten, før der bookes.',links:[]});}
-try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}
+try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;}
 catch(e){fejl3d();throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;

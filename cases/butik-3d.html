@@ -291,7 +291,7 @@ $('credits').innerHTML=CRED.map(c=>`<div>„${c[0]}“ af ${c[1]}${/^(25711a|732
 
 /* ---------- renderer ---------- */
 let R;
-try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
+try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;}catch(e){fail();throw e;}
 const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -426,7 +426,9 @@ async function reveal(...ws){for(const w of ws)w.visible=false;
     let n=0;for(const t of ts){R.initTexture(t);if(++n%2===0)await raf();}
     w.visible=true;await raf();}
   shadowSoon();}
-let soT=0;const sondeSnart=(ms=600)=>{clearTimeout(soT);soT=setTimeout(()=>{if(!viewing)sonde();},ms);};
+let soT=0;/* shaderne til spejlbilledet gøres klar i baggrunden, så siden ikke hakker, når det tages */
+async function sondeVarm(ms=8000){if(!SONDE)return;const rt=R.getRenderTarget();R.setRenderTarget(SONDE,0);try{R.compile(scene,cam);}catch(e){}R.setRenderTarget(rt);const t=performance.now();while(performance.now()-t<ms&&R.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,40));}
+const sondeSnart=(ms=600)=>{clearTimeout(soT);soT=setTimeout(async()=>{if(viewing)return;await sondeVarm();if(!viewing)sonde();},ms);};
 async function build(){await Promise.all([envReady,rum().catch(e=>{console.warn('rummet',e);if(!RUM.length)enkeltRum();})]);}
 async function stock(){
   try{await Promise.race([Promise.all([document.fonts.load('800 58px Archivo'),document.fonts.load('900 170px Archivo')]),new Promise(r=>setTimeout(r,1500))]);$('bname').dispatchEvent(new Event('input'));}catch(e){}
