@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Prøve af figur</title><style>body{margin:0;background:#888}canvas{display:block}</style><canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"/lib/three160.js"}}</script>
+<script type="module">
+/* ?f=/media/butik/jonas.glb&klip=idle&t=0&syn=front,ansigt,side,bag,haand,34 */
+import * as T from 'three'; import {GLTFLoader,RGBELoader,MeshoptDecoder} from 'three';
+const Q=new URLSearchParams(location.search),R=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+const S=new T.Scene();S.background=new T.Color(+Q.get('bg')||0x9aa7a0);const l=new T.DirectionalLight(0xfff0dc,1.6);l.position.set(1.4,3,2.2);S.add(l);
+const h=await new Promise((k,f)=>new RGBELoader().load('/media/butik/studio.hdr',k,undefined,f));h.mapping=T.EquirectangularReflectionMapping;S.environment=new T.PMREMGenerator(R).fromEquirectangular(h).texture;
+const g=await new Promise((k,f)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(Q.get('f')||'/media/butik/jonas.glb',k,undefined,f));S.add(g.scene);g.scene.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material.map)m.material.map.anisotropy=8;}});
+const mx=new T.AnimationMixer(g.scene),kl=T.AnimationClip.findByName(g.animations,Q.get('klip')||'idle');if(kl){mx.clipAction(kl).play();mx.setTime(+Q.get('t')||0);}g.scene.updateMatrixWorld(true);
+const SYN={front:[0,1.05,3.6,0,.95,0,30],ansigt:[.16,1.66,.78,0,1.65,.03,26],ansigt0:[0,1.66,.80,0,1.65,.03,26],side:[3.4,1.1,.2,0,.95,0,30],bag:[-1.2,1.3,-3.2,0,.95,0,30],haand:[.55,1.12,.75,.22,1.03,.12,24],bryst:[-.18,1.36,.95,0,1.30,.05,34],'34':[1.7,1.35,2.6,0,1.0,0,32],bagh:[-.35,1.72,-.78,0,1.62,0,26],top:[.3,2.5,1.0,0,1.65,0,24],flip:[.30,1.66,.50,.035,1.515,.03,22],flipb:[-.42,1.72,-.36,-.02,1.50,-.02,22],revers:[.16,1.42,.52,.06,1.36,.08,26],lomme:[.10,1.12,.55,.05,1.06,.1,28],d34:[.55,.42,.75,0,.17,0,28],dside:[1.0,.24,.05,0,.18,0,26],dfront:[.05,.30,.95,0,.17,0,26],dbag:[-.55,.40,-.80,0,.17,0,28],f_34:[.55,.40,.75,0,0,0,36],f_top:[.05,.95,.10,0,0,0,40],f_side:[1.0,.05,.05,0,0,0,36],ffront:[0,.95,3.3,0,.82,0,30],fansigt:[.18,1.42,1.05,0,1.40,.03,26],f34:[1.5,1.3,2.3,0,.86,0,32],fbryst:[-.15,1.05,1.0,0,.98,.05,32],fbag:[-1.1,1.4,-2.3,0,.90,0,30],fhaand:[.60,.95,.75,.22,.80,.12,26],fside:[3.2,1.1,.2,0,.85,0,30],fsko:[.6,.45,1.0,0,.14,.05,28],sko:[.5,.4,.9,0,.1,.03,24]};
+const L=(Q.get('syn')||'front,ansigt,34,bryst,side,haand').split(','),n=L.length,ko=Math.ceil(n/ (n>3?2:1)),ra=n>3?2:1,W=innerWidth/ko,H=innerHeight/ra;R.setScissorTest(true);
+L.forEach((s,i)=>{const v=SYN[s],c=new T.PerspectiveCamera(v[6],W/H,.02,30);c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);const x=(i%ko)*W,y=innerHeight-H*(1+Math.floor(i/ko));R.setViewport(x,y,W-2,H-2);R.setScissor(x,y,W-2,H-2);R.render(S,c);});
+window.KLAR=R.info.render;
+</script>

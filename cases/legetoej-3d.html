@@ -190,7 +190,7 @@ body.viewing .aften,body.viewing .top,body.viewing .joy,body.viewing .help,body.
 <div class="tip glass" id="tip"></div>
 <canvas class="map glass" id="map" width="528" height="378" role="button" aria-label="Kort over butikken. Tryk et sted for at gå derhen."></canvas><div class="maplbl" id="maplbl">Tryk på kortet for at gå derhen</div>
 <button type="button" class="aften glass" id="aften" aria-pressed="false"><i></i><span>Aften</span></button>
-<button type="button" class="bub glass" id="bub" aria-live="polite"><b>Emil</b><span id="bubt"></span></button>
+<button type="button" class="bub glass" id="bub" aria-live="polite"><b>Frida</b><span id="bubt"></span></button>
 <button type="button" class="near glass" id="near"><i></i><b id="nearn"></b><span id="nearp"></span></button>
 <div class="joy glass" id="joy" aria-hidden="true"><i id="knob"></i></div>
 
@@ -248,6 +248,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=2';
 import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';
 import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
+import {figur} from '/cases/figur.js?v=1';
 
 const $=id=>document.getElementById(id);
 const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -326,9 +327,9 @@ function tag(text,price,x,y,z,ry=0){const t=cvs(352,132,(c,w,h)=>{c.fillStyle='#
 const P={
  car:{n:'Retro-bil i metal',k:'Biler og baner',p:249,a:'3+',d:'Tung legetøjsbil i trykstøbt metal med gummidæk og dæmpede farver. Pæn nok til at stå fremme på hylden.'},
  robot:{n:'Dansende robot',k:'Dukker og figurer',p:399,a:'6+',d:'Robot med lys og lyd, der danser, vinker og gør tommel op. Med genopladeligt batteri.'},
- fox:{n:'Ræv, samlefigur',k:'Dukker og figurer',p:129,a:'4+',d:'Ræv i håndmalet plast fra serien “Skovens dyr”. Saml dem alle.'},
- horse:{n:'Hest, samlefigur',k:'Dukker og figurer',p:149,a:'4+',d:'Galoperende hest i håndmalet plast. Passer til stalden fra samme serie.'},
- mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro med papegøje, flamingo og stork, der svæver stille rundt over sengen.'},
+ fox:{n:'Ræven Rolf',k:'Bamser',p:129,a:'0+',d:'Blød ræv med stor hale, der sidder selv. Kan vaskes ved 30 grader.'},
+ horse:{n:'Trækhest i træ',k:'Baby og småbørn',p:149,a:'1+',d:'Malet træhest på fire hjul. Den nikker, når barnet trækker den i snoren.'},
+ mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro i malet træ med papegøje, flamingo og stork. Fuglene basker stille med vingerne, mens de svæver rundt over sengen.'},
  balls:{n:'Hoppebold',k:'Udeleg og sport',p:29,a:'3+',d:'Blød hoppebold. Findes i seks farver i boldbassinet. Tryk på boldene, så hopper de.'},
  bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'}};
 const stock=p=>{const n=3+[...p.n].reduce((a,c)=>a+c.charCodeAt(0),0)%16;return n<6?'Kun '+n+' tilbage i butikken':'På lager i butikken · '+n+' stk.';};
@@ -340,12 +341,12 @@ const toej={tog(){lyd(620,.42,.10,'triangle',600);lyd(780,.42,.10,'triangle',760
 /* nyheder på podierne og det, der bevæger sig */
 let TOG=null;const AEND={l:[],hop:0};
 async function features(){
- const L=f=>load(f);const[car,robot,fox,horse,parrot,flam,stork,tp]=await Promise.all([...['toycar','robotexpressive','fox','horse','parrot','flamingo','stork'].map(L),pak(M+'tog.bin?v='+V)]);TOG=tp;
+ const L=f=>load(f);const[car,robot,fox,horse,parrot,flam,stork,tp]=await Promise.all([...['toycar','robotexpressive','raev','hest','papegoeje','flamingo','stork'].map(L),pak(M+'tog.bin?v='+V)]);TOG=tp;
  {const w=fit(car.scene,.32,new THREE.Vector3(-12.2,.565,5.3),.6);spin.push(w);reg(w,P.car);tag('Retro-bil','249 kr.',-12.2,.30,5.88);}
  robot.scene.traverse(m=>{if(!m.isMesh)return;const q=m.material,n=q.name;q.color.set(n==='Main'?0xe0503a:n==='Grey'?0xf3ead9:0x23283c);q.roughness=n==='Main'?.32:.42;q.metalness=0;q.envMapIntensity=.9;});
  {const w=fit(robot.scene,1.05,new THREE.Vector3(-7.4,.41,6.3),.5);reg(w,P.robot);w.userData.leg=()=>{toej.robot();};const mx=new THREE.AnimationMixer(robot.scene);const A=n=>robot.animations.find(a=>a.name===n);const seq=['Dance','Wave','ThumbsUp','Idle'].map(A).filter(Boolean);let i=0;const play=()=>{const a=mx.clipAction(seq[i%seq.length]);a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.3).play();i++;};mx.addEventListener('finished',e=>{e.action.fadeOut(.3);play();});play();mixers.push(mx);tag('Dansende robot','399 kr.',-7.4,.21,6.98);}
- {const w=fit(fox.scene,.32,new THREE.Vector3(-12.2,.51,7.9),2.2);reg(w,P.fox);const mx=new THREE.AnimationMixer(fox.scene);mx.clipAction(fox.animations.find(a=>a.name==='Survey')||fox.animations[0]).play();mixers.push(mx);tag('Ræv','129 kr.',-12.2,.27,8.43);}
- {const w=fit(horse.scene,.38,new THREE.Vector3(-10.35,.51,5.35),1.2);reg(w,P.horse);const mx=new THREE.AnimationMixer(horse.scene);const a=mx.clipAction(horse.animations[0]);a.timeScale=.6;a.play();mixers.push(mx);tag('Hest','149 kr.',-10.35,.27,5.90);}
+ {const w=fit(fox.scene,.44,new THREE.Vector3(-12.2,.51,7.9),.55);reg(w,P.fox);const mx=new THREE.AnimationMixer(fox.scene);mx.clipAction(fox.animations[0]).play();mixers.push(mx);tag('Ræv','129 kr.',-12.2,.27,8.43);}
+ {const w=fit(horse.scene,.52,new THREE.Vector3(-10.35,.51,5.35),1.0);reg(w,P.horse);const mx=new THREE.AnimationMixer(horse.scene);const a=mx.clipAction(horse.animations[0]);a.play();mixers.push(mx);tag('Trækhest','149 kr.',-10.35,.27,5.90);}
  felt(VARE[1][2],-9.95,.45,7.75,.9,.45,.6);tag('Mælkebilen','249 kr.',-9.95,.24,8.40);
  felt(VARE[0][2],-9.5,.36,3.35,1.0,.75,.9);tag('Byg selv','449 kr.',-9.5,.20,4.00);
  felt(VARE[4][0],-12.55,.40,3.25,.6,.75,.6);tag('Bruno','199 kr.',-12.55,.22,3.80);
@@ -388,15 +389,14 @@ function boldTrin(dt){if(BOLD.vaagen<=0)return;BOLD.vaagen-=dt;const{L,im,o}=BOL
 let FELT=null,FN=[];async function fremme(){const L=await fetch(M+'varer.json?v='+V).then(r=>r.json()),o=new THREE.Object3D();FELT=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),usyn,L.length);L.forEach((q,i)=>{const[n,x,y,z,b,h,d]=q;o.position.set(x,y+h/2,z);o.scale.set(Math.max(b,.24),h,Math.max(b,.24));o.updateMatrix();FELT.setMatrixAt(i,o.matrix);FN.push(n);});FELT.computeBoundingSphere();scene.add(FELT);}
 
 /* ---------- medarbejder ---------- */
-let staff=null,staffW=null,smix=null,acts={},bubOn=false,bubI=0,bubAt=0,greeted=false;const STAFF={x:10.6,z:5.72,ry:0};
-const LINES=['Hej og velkommen i Klodsen! 👋','Tryk på en æske, så kan du se den tæt på.','Har du prøvet byggebordet? Du bygger, og vi tæller klodserne.','Toget oppe under loftet kan også købes.','Skriv en ønskeseddel og send den til bedsteforældrene.','Gaveindpakning er gratis ved kassen.'];
+let staff=null,staffW=null,FIG=null,bubOn=false,bubI=0,bubAt=0,greeted=false;const STAFF={x:10.6,z:5.72,ry:0};
+const LINES=['Hej og velkommen i Klodsen! 👋','Tryk på en æske, så kan du se den tæt på.','Jeg er lavet af træ. Har du set nøglen på min ryg?','Har du prøvet byggebordet? Du bygger, og vi tæller klodserne.','Toget oppe under loftet kan også købes.','Skriv en ønskeseddel og send den til bedsteforældrene.','Gaveindpakning er gratis ved kassen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();bub.onclick=()=>staffTalk(true);
-async function loadStaff(){const [g,aj]=await Promise.all([new Promise((res,rej)=>gl.load('/media/butik/medarbejder.glb',res,undefined,rej)),fetch('/media/butik/medarbejder-anim.json').then(r=>r.json())]);
- const sg=g.scene;sg.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});await waslaVarm(R,sg,cam,THREE,scene);staff=sg;staffW=fit(staff,1.8,new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);
- smix=new THREE.AnimationMixer(staff);aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>acts[cl.name]=smix.clipAction(cl));if(acts.idle)acts.idle.play();if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);}
- smix.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});}
-function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
-function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(force||bubI===0)nod();}
+/* Frida er vores egen: en trædukke med optrækkernøgle på ryggen (tools/figur) */
+async function loadStaff(){const g=await new Promise((res,rej)=>gl.load(M+'frida.glb?v='+V,res,undefined,rej)),sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material.map)m.material.map.anisotropy=8;}});await waslaVarm(R,sg,cam,THREE,scene);
+ sg.scale.setScalar(1.17);staff=sg;staffW=new THREE.Group();staffW.add(sg);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);FIG=figur(g,{still});}
+const nod=()=>FIG&&FIG.goer('agree');
+function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(bubI===0)FIG.goer('vink');else if(force)nod();}
 
 /* ---------- bevægelse ---------- */
 const pos=new THREE.Vector2(0,8.6);let yaw=0,pitch=-.06;const keys={};let target=null,turnTo=null,rute=[],slutSe=null,pitchTo=null;const joyV=new THREE.Vector2();
@@ -476,7 +476,7 @@ $('bagbtn').onclick=()=>openD(true,'k');$('infob').onclick=()=>openD(true,'i');$
 $('pay').onclick=e=>{e.preventDefault();toast(bag.length?'Her kobles jeres betaling på':'Kurven er tom');};renderBag();
 /* har man fået et link til en ønskeseddel? */
 let gaest=null;{const h=new URLSearchParams(location.hash.slice(1)),l=(h.get('oensker')||'').split(',').filter(k=>/^[0-7]\.[0-5]$/.test(k));if(l.length){oensk=[...new Set(l)];gaest=(h.get('navn')||'').slice(0,40);$('onavn').value=gaest;}else try{const g=JSON.parse(localStorage.getItem('klodsen-oensker')||'null');if(g&&Array.isArray(g.l)){oensk=g.l.filter(k=>/^[0-7]\.[0-5]$/.test(k));$('onavn').value=g.n||'';}}catch(e){}}renderOen();
-$('credits').innerHTML=[['Toy Car','Guido Odendahl','CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Fox','PixelMannen og tomkranis','CC0 / CC BY 4.0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Horse, Parrot, Flamingo, Stork','mirada / three.js','MIT'],['Medarbejder','Ready Player Me via three.js','eksempelmodel'],['Reoler, æsker og resten af legetøjet','Wasla','bygget til denne demo']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
+$('credits').innerHTML=[['Toy Car','Guido Odendahl','CC0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Frida, dyrene, butikken og resten af legetøjet','Wasla','bygget til denne demo'],['Træ og nogle af overfladerne','Poly Haven','CC0']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
 
 /* ---------- find vare ---------- */
 function gaaTilVare(p,c){const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
@@ -561,7 +561,7 @@ function resize(){nyt=true;const w=innerWidth,h=innerHeight;R.setSize(w,h,false)
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();let fc=0;
 const skarp=waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>!!window.TOY_OK,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
-function staffTick(dt){if(!staff)return;smix.update(still?0:dt);const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);
+function staffTick(dt){if(!staff)return;const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);FIG.trin(dt,d<7&&!intro?cam.position:null);
  let want=STAFF.ry;if(d<5&&!intro){const a=Math.atan2(dx,dz);let rel=Math.atan2(Math.sin(a-STAFF.ry),Math.cos(a-STAFF.ry));rel=Math.max(-1.1,Math.min(1.1,rel));want=STAFF.ry+rel;}
  let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);
  if(d<3.4&&!intro){if(!bubOn||clock.elapsedTime-bubAt>9)staffTalk(false);}else if(bubOn&&d>4.2){bubOn=false;bub.classList.remove('on');}

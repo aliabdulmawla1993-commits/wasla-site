@@ -1,0 +1,295 @@
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import * as BAGT from '/cases/bolig-3d-model.js?v=2';
+import {VARE,AFD,FREMME,alle} from '/cases/legetoej-varer.js?v=1';
+import {pak,studie,materialer} from '/cases/legetoej-ting.js?v=1';
+import {figur} from '/cases/figur.js?v=1';
+
+const $=id=>document.getElementById(id);
+const coarse=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('da-DK')+' kr.';
+const M='/media/legetoej/',V='3';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+
+/* ---------- renderer ---------- */
+function fail(){window.waslaNoGL&&waslaNoGL({img:'/media/fallback/legetoej-3d.webp',title:'Klodsen – legetøjsbutik i 3D',text:'Kunden går rundt mellem reolerne, finder varer på kortet og lægger dem i kurven. Billedet viser, hvordan det ser ud på en telefon med 3D.',links:[]});}
+let R;
+try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fail();throw e;}
+const PRMAX=Math.min(devicePixelRatio||1,coarse?1.5:1.6);let PR=PRMAX;R.setPixelRatio(PR);
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9e8ee);
+/* et enkelt spejlbillede, til rummet selv er fotograferet (se sonde) */
+{const e=new THREE.Scene();e.background=new THREE.Color(.62,.60,.56);const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(e,.02).texture;pm.dispose();}
+const cam=new THREE.PerspectiveCamera(64,1,.05,80);const EYE=1.6;
+const mgr=new THREE.LoadingManager();mgr.onProgress=(u,a,b)=>$('bar').style.setProperty('--p',Math.round(a/b*100)+'%');
+const gl=new GLTFLoader(mgr).setMeshoptDecoder(MeshoptDecoder);
+const load=f=>new Promise((res,rej)=>gl.load(M+f+'.glb',res,undefined,rej));
+
+/* ---------- mål ---------- */
+const LEFT=-14,RIGHT=14,BACK=-10,FRONT=10,H=4.4,W=RIGHT-LEFT,D=FRONT-BACK;
+const OB=[];const block=(cx,cz,sx,sz)=>OB.push([cx-sx/2,cx+sx/2,cz-sz/2,cz+sz/2]);
+const mat=(c,r=.7,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+function cvs(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+/* reoler, borde og podier, man går uden om */
+for(const[x,z0,z1]of[[-9.5,-7,2],[-4.8,-7,2],[-.1,-7,2],[4.6,-7,1]])block(x,(z0+z1)/2,1.32,z1-z0+.2);
+block(-7.3,-9.7,12.6,.62);block(6.5,-9.7,14.2,.62);block(-13.7,-2.5,.62,11);
+[[-.1,2.85,1.15,1.7],[4.6,1.65,2.6,.95],[4.6,4.35,1.6,1.6],[-2.6,6.2,3.3,3.3],[6.95,-3.3,2.3,2.4],[12.05,-.4,2.2,4.7],[13.7,-5.2,.7,3.4],[12.35,4.0,1.2,2.5],[13.1,7.6,.85,.85],[10.6,6.6,2.9,1.0],[12.46,6.5,.4,1],[10.6,5.72,.5,.5],[-9.5,3.35,1.3,1.3],[-9.95,7.75,1.3,1.3],[-7.4,6.3,1.4,1.4],[-12.2,5.3,1.15,1.15],[-12.2,7.9,1.05,1.05],[-10.35,5.35,1.1,1.1],[-12.55,3.25,1.1,1.1]].forEach(b=>block(...b));
+for(const x of[-12.6,-11.5,-9,-7.6,-4.4,-3.3,3.4,4.8,7.3,11.9,13])block(x,9.55,1,.7);
+
+/* ---------- rummet: vægge, reoler, æsker og lys er regnet ud på forhånd (se tools/legetoej), så telefonen ikke skal ---------- */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshBasicMaterial({visible:false}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const RUM=[],AESK=[],DAEK=[];let rumRT=null,SONDE=null,gade=null,natg=null,skyer=null;
+const billede=(n,f=false)=>{const t=new THREE.TextureLoader(mgr).load(n);t.flipY=f;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());return t;};
+const U=BAGT.U;
+async function rum(){BAGT.start(R);BAGT.VALG.lamper=false;BAGT.VALG.relief=.55;U.uTaend.value=1;U.uMid.value=.42;U.uRef.value=1;U.uVis.value=0;U.uB0.value.set(LEFT,0,BACK);U.uB1.value.set(RIGHT,H,FRONT);U.uPP.value.set(0,1.6,3);
+ const{g}=await BAGT.hent('../legetoej/rum'),A=billede(M+'t/aesker.webp?v='+V),S=billede(M+'t/skilte.webp?v='+V);
+ skyer=new THREE.MeshBasicMaterial({color:0xffffff});skyer.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vNy;').replace('#include <project_vertex>','#include <project_vertex>\nvNy=normal.y;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vNy;').replace('#include <color_fragment>','diffuseColor.rgb*=mix(vec3(1.55,1.42,1.18),vec3(.86,.87,.90),smoothstep(-.75,.85,vNy));');};
+ g.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+  if(o.name==='aeske'){m.map=A;m.roughness=.40;m.envMapIntensity=.55;AESK.push(o);}else if(o.name==='skilt'){m.map=S;m.roughness=.62;m.envMapIntensity=.4;}
+  else if(o.name==='blank2'){m.roughness=.22;m.envMapIntensity=.9;}else if(o.name==='metal2'){m.roughness=.3;m.metalness=.5;m.envMapIntensity=1;}else if(o.name==='linned2'){m.roughness=.34;m.envMapIntensity=.6;}
+  else if(o.name==='terrazzo'){m.roughness=.30;m.color.setRGB(.90,.885,.86);}else if(o.name==='skylampe'){o.material=skyer;o.matrixAutoUpdate=false;return;}
+  if(m.isMeshStandardMaterial)RUM.push(m);o.matrixAutoUpdate=false;});
+ scene.add(g);
+ /* gaden udenfor */
+ const gd=billede(M+'t/dag.webp?v='+V,true);gd.wrapS=THREE.MirroredRepeatWrapping;gd.repeat.set(2.2,1);gade=new THREE.MeshBasicMaterial({map:gd,toneMapped:false});const gp=new THREE.Mesh(new THREE.PlaneGeometry(79.2,12),gade);gp.position.set(0,2.35,FRONT+9);gp.rotation.y=Math.PI;scene.add(gp);
+ const gn=billede('/media/butik/t/gade.webp',true);gn.wrapS=THREE.MirroredRepeatWrapping;gn.repeat.set(3.2,4.504);gn.offset.y=-3.378;natg=new THREE.MeshBasicMaterial({map:gn,toneMapped:false,transparent:true,opacity:0});const gq=new THREE.Mesh(new THREE.PlaneGeometry(74,30),natg);gq.position.set(0,-7.6,FRONT+8.9);gq.rotation.y=Math.PI;gq.renderOrder=1;scene.add(gq);natg.userData.o=gq;gq.visible=false;
+ const gm=BAGT.glas(.03,.7);RUM.push(gm);const ru=new THREE.Mesh(new THREE.PlaneGeometry(W-.2,3),gm);ru.position.set(0,1.85,FRONT-.02);ru.rotation.y=Math.PI;ru.renderOrder=5;scene.add(ru);
+ /* usynlige plader, så man ikke trykker på en æske gennem en reol */
+ const dm=new THREE.MeshBasicMaterial({visible:false}),dk=(w,h,d,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),dm);q.position.set(x,y,z);q.updateMatrixWorld();DAEK.push(q);scene.add(q);};
+ for(const[x,z0,z1]of[[-9.5,-7,2],[-4.8,-7,2],[-.1,-7,2],[4.6,-7,1]]){dk(.04,2.3,z1-z0,x,1.15,(z0+z1)/2);dk(1.24,2.45,.06,x,1.22,z1+.02);dk(1.24,2.45,.06,x,1.22,z0-.02);}
+ celler();await Promise.race([Promise.all([A,S].map(t=>new Promise(k=>{const go=()=>t.image&&t.image.width?k():setTimeout(go,30);go();}))),new Promise(k=>setTimeout(k,5000))]);}
+/* hvor står hver vare? Læses ud af æskernes tryk */
+const STED=new Map();
+function celler(){const P=new THREE.Vector3();for(const o of AESK){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,u=o.geometry.attributes.uv;for(let i=0;i<p.count;i++){const a=Math.min(7,Math.floor(u.getX(i)*8)),b=Math.min(5,Math.floor(u.getY(i)*6)),f=u.getY(i)*6-b;if(f>.80||Math.abs(n.getY(i))>.5)continue;P.fromBufferAttribute(p,i);const v=Math.abs(P.y-1.15)*1.4+Math.abs(P.z-1)*.12+(P.z>9?4:0),k=a+'.'+b,s=STED.get(k);if(!s||v<s.v)STED.set(k,{v,c:P.clone(),n:[n.getX(i),n.getZ(i)]});}}}
+/* lysets farver: dag og aften */
+const DAG={sky:[1.55,1.66,1.80],sol:[2.15,1.84,1.40],lamp:[2.35,2.14,1.76],him:1.0,hemi:.95,ret:1.5,sky2:1},AFT={sky:[.05,.07,.16],sol:[0,0,0],lamp:[2.25,1.78,1.18],him:.10,hemi:.62,ret:.12,sky2:1.12};
+const hemi=new THREE.HemisphereLight(0xfffaf0,0xd9c4a4,.95),ret=new THREE.DirectionalLight(0xfff0dc,1.5);ret.position.set(-4,7,9);scene.add(hemi,ret);
+let aften=0,aftenM=0;const bl3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),bl1=(a,b,t)=>a+(b-a)*t;
+function lysNu(t){U.uSky.value.setRGB(...bl3(DAG.sky,AFT.sky,t));U.uSun.value.setRGB(...bl3(DAG.sol,AFT.sol,t));U.uLamp.value.setRGB(...bl3(DAG.lamp,AFT.lamp,t));hemi.intensity=bl1(DAG.hemi,AFT.hemi,t);ret.intensity=bl1(DAG.ret,AFT.ret,t);if(natg){natg.opacity=t;natg.userData.o.visible=t>.002;}if(skyer)skyer.color.setScalar(bl1(DAG.sky2,AFT.sky2,t));scene.background.setRGB(...bl3([.70,.84,.90],[.012,.02,.05],t));}
+/* spejlinger i gulv og blanke ting: rummet fotograferes i seks retninger */
+function sonde(){if(!RUM.length)return;const k=new THREE.CubeCamera(.05,60,SONDE||(SONDE=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}))),pm=new THREE.PMREMGenerator(R);k.position.set(0,1.6,3);const v=[ring,staffW].filter(Boolean).map(o=>[o,o.visible]);v.forEach(q=>{q[0].visible=false;});U.uBox.value=0;scene.add(k);k.update(R,scene);scene.remove(k);U.uBox.value=1;v.forEach(q=>{q[0].visible=q[1];});const e=pm.fromCubemap(SONDE.texture);pm.dispose();rumRT&&rumRT.dispose();rumRT=e;for(const m of RUM)m.envMap=e.texture;scene.environment=e.texture;}
+
+/* ---------- interaktive varer ---------- */
+const items=[],pick=[],ROOT=new WeakMap(),mixers=[],spin=[];
+function reg(obj,p,c){obj.userData.p=p;obj.traverse(m=>{if(m.isMesh||m.isInstancedMesh){pick.push(m);ROOT.set(m,obj);}});items.push(obj);obj.updateMatrixWorld(true);if(!c)c=new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());obj.userData.c=c;return obj;}
+function fit(o,h,pos,ry=0){const wrap=new THREE.Group();wrap.add(o);o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());o.scale.multiplyScalar(h/s.y);o.updateMatrixWorld(true);b.setFromObject(o);const c=b.getCenter(new THREE.Vector3());o.position.sub(new THREE.Vector3(c.x,b.min.y,c.z));wrap.position.copy(pos);wrap.rotation.y=ry;scene.add(wrap);return wrap;}
+/* usynligt trykfelt om noget, der hører til rummet */
+const usyn=new THREE.MeshBasicMaterial({visible:false});
+function felt(p,x,y,z,w,h,d,leg){const g=new THREE.Group(),q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),usyn);q.position.set(x,y+h/2,z);g.add(q);scene.add(g);reg(g,p,new THREE.Vector3(x,y+h/2,z));if(leg)g.userData.leg=leg;return g;}
+function tag(text,price,x,y,z,ry=0){const t=cvs(352,132,(c,w,h)=>{c.fillStyle='#fffaf0';rr(c,0,0,w,h,22);c.fill();c.fillStyle='#23283c';c.textAlign='center';let f=40;do{c.font='800 '+f+'px Archivo, Arial';f-=2;}while(c.measureText(text).width>w-30&&f>20);c.fillText(text,w/2,54);c.fillStyle='#d13a24';c.font='900 42px Archivo, Arial';c.fillText(price,w/2,106);});const s=new THREE.Mesh(new THREE.PlaneGeometry(.46,.1725),new THREE.MeshBasicMaterial({map:t,color:0xe9e4da,transparent:true}));s.position.set(x,y,z);s.rotation.y=ry;scene.add(s);return s;}
+const P={
+ car:{n:'Retro-bil i metal',k:'Biler og baner',p:249,a:'3+',d:'Tung legetøjsbil i trykstøbt metal med gummidæk og dæmpede farver. Pæn nok til at stå fremme på hylden.'},
+ robot:{n:'Dansende robot',k:'Dukker og figurer',p:399,a:'6+',d:'Robot med lys og lyd, der danser, vinker og gør tommel op. Med genopladeligt batteri.'},
+ fox:{n:'Ræven Rolf',k:'Bamser',p:129,a:'0+',d:'Blød ræv med stor hale, der sidder selv. Kan vaskes ved 30 grader.'},
+ horse:{n:'Trækhest i træ',k:'Baby og småbørn',p:149,a:'1+',d:'Malet træhest på fire hjul. Den nikker, når barnet trækker den i snoren.'},
+ mobile:{n:'Fugle-uro til børneværelset',k:'Baby og småbørn',p:299,a:'0+',d:'Uro i malet træ med papegøje, flamingo og stork. Fuglene basker stille med vingerne, mens de svæver rundt over sengen.'},
+ balls:{n:'Hoppebold',k:'Udeleg og sport',p:29,a:'3+',d:'Blød hoppebold. Findes i seks farver i boldbassinet. Tryk på boldene, så hopper de.'},
+ bane:{n:'Racerbane med to biler',k:'Biler og baner',p:799,a:'5+',d:'Fem meter bane med to spor og to biler. Tryk på banen, så giver de gas.'}};
+const stock=p=>{const n=3+[...p.n].reduce((a,c)=>a+c.charCodeAt(0),0)%16;return n<6?'Kun '+n+' tilbage i butikken':'På lager i butikken · '+n+' stk.';};
+
+/* små lyde, når man trykker */
+let AC=null;const lyd=(f,d=.12,v=.14,art='sine',f2=f,efter=0)=>{try{AC=AC||new(window.AudioContext||webkitAudioContext)();const t=AC.currentTime+efter,o=AC.createOscillator(),g=AC.createGain();o.type=art;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}};
+const toej={tog(){lyd(620,.42,.10,'triangle',600);lyd(780,.42,.10,'triangle',760);train.fart=3.4;},rap(){lyd(420,.13,.16,'sawtooth',240);lyd(430,.15,.16,'sawtooth',230,.18);AEND.hop=1;},bolde(x,z){hop(x,z);for(let i=0;i<7;i++)lyd(260+Math.random()*340,.09,.10,'sine',150,i*.045);},race(){RACE.fart=3.1;lyd(110,.9,.10,'sawtooth',330);},robot(){lyd(660,.07,.10,'square',660);lyd(880,.07,.10,'square',880,.09);lyd(1180,.12,.10,'square',1180,.18);}};
+
+/* nyheder på podierne og det, der bevæger sig */
+let TOG=null;const AEND={l:[],hop:0};
+async function features(){
+ const L=f=>load(f);const[car,robot,fox,horse,parrot,flam,stork,tp]=await Promise.all([...['toycar','robotexpressive','raev','hest','papegoeje','flamingo','stork'].map(L),pak(M+'tog.bin?v='+V)]);TOG=tp;
+ {const w=fit(car.scene,.32,new THREE.Vector3(-12.2,.565,5.3),.6);spin.push(w);reg(w,P.car);tag('Retro-bil','249 kr.',-12.2,.30,5.88);}
+ robot.scene.traverse(m=>{if(!m.isMesh)return;const q=m.material,n=q.name;q.color.set(n==='Main'?0xe0503a:n==='Grey'?0xf3ead9:0x23283c);q.roughness=n==='Main'?.32:.42;q.metalness=0;q.envMapIntensity=.9;});
+ {const w=fit(robot.scene,1.05,new THREE.Vector3(-7.4,.41,6.3),.5);reg(w,P.robot);w.userData.leg=()=>{toej.robot();};const mx=new THREE.AnimationMixer(robot.scene);const A=n=>robot.animations.find(a=>a.name===n);const seq=['Dance','Wave','ThumbsUp','Idle'].map(A).filter(Boolean);let i=0;const play=()=>{const a=mx.clipAction(seq[i%seq.length]);a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.3).play();i++;};mx.addEventListener('finished',e=>{e.action.fadeOut(.3);play();});play();mixers.push(mx);tag('Dansende robot','399 kr.',-7.4,.21,6.98);}
+ {const w=fit(fox.scene,.44,new THREE.Vector3(-12.2,.51,7.9),.55);reg(w,P.fox);const mx=new THREE.AnimationMixer(fox.scene);mx.clipAction(fox.animations[0]).play();mixers.push(mx);tag('Ræv','129 kr.',-12.2,.27,8.43);}
+ {const w=fit(horse.scene,.52,new THREE.Vector3(-10.35,.51,5.35),1.0);reg(w,P.horse);const mx=new THREE.AnimationMixer(horse.scene);const a=mx.clipAction(horse.animations[0]);a.play();mixers.push(mx);tag('Trækhest','149 kr.',-10.35,.27,5.90);}
+ felt(VARE[1][2],-9.95,.45,7.75,.9,.45,.6);tag('Mælkebilen','249 kr.',-9.95,.24,8.40);
+ felt(VARE[0][2],-9.5,.36,3.35,1.0,.75,.9);tag('Byg selv','449 kr.',-9.5,.20,4.00);
+ felt(VARE[4][0],-12.55,.40,3.25,.6,.75,.6);tag('Bruno','199 kr.',-12.55,.22,3.80);
+ felt(VARE[4][0],-.1,0,2.95,1.1,1.45,1.3);felt(VARE[2][0],4.6,.74,1.66,1.6,.5,.4);felt(VARE[3][2],13.7,.62,-5.2,.6,1.0,3.2);felt(VARE[6][4],12.35,0,3.98,1.0,.8,2.2);
+ felt(P.bane,12.05,.5,-.4,2.1,.45,4.6,()=>toej.race());felt({byg:1,n:'Byggebordet',k:'Byggeklodser',p:0},6.95,.4,-3.3,1.4,.5,1.4);
+ /* badeænder */
+ {const x=4.6,z=4.35,vm=BAGT.vand();RUM.push(vm);const v=new THREE.Mesh(new THREE.CircleGeometry(.715,48).rotateX(-Math.PI/2),vm);v.position.set(x,.455,z);v.renderOrder=3;scene.add(v);for(let i=0;i<9;i++){const w=new THREE.Group(),d=tp.lav('and');d.scale.setScalar(1.45);w.add(d);const a=i/9*Math.PI*2,r=i?.46:0;w.position.set(x+Math.cos(a)*r,.44,z+Math.sin(a)*r);w.rotation.y=-a+.6;scene.add(w);AEND.l.push([w,i]);}
+  felt(VARE[5][2],x,.05,z,1.5,.62,1.5,()=>toej.rap());tag('Badeand','39 kr.',x,.30,z+.735);}
+ /* fugle-uro over babyhjørnet */
+ {const x=1.8,z=-1.5,y=3.1,hang=new THREE.Group();hang.position.set(x,y,z);scene.add(hang);const sn=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,H-y,6),mat(0xffffff,.5));sn.position.y=(H-y)/2;hang.add(sn);const ring2=new THREE.Mesh(new THREE.TorusGeometry(.9,.015,6,48),mat(0xfff4e0,.5));ring2.rotation.x=Math.PI/2;hang.add(ring2);
+  [[parrot,0],[flam,2.1],[stork,4.2]].forEach(([g,a])=>{const w=new THREE.Group();const o=g.scene;o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3());o.scale.multiplyScalar(.45/Math.max(s.x,s.z));w.add(o);w.position.set(Math.cos(a)*.9,-.35,Math.sin(a)*.9);w.rotation.y=-a;hang.add(w);const mx=new THREE.AnimationMixer(o);const ac=mx.clipAction(g.animations[0]);ac.timeScale=.5;ac.play();mixers.push(mx);});
+  spin.push({uro:hang});reg(hang,P.mobile,new THREE.Vector3(x,2.6,z));}
+ /* toget under loftet */
+ ['lok','vogn','vogn2','vogn3'].forEach((n,i)=>{const c=new THREE.Group(),m=tp.lav(n);m.scale.setScalar(2.55);c.add(m);train.g.add(c);train.cars.push(c);});scene.add(train.g);reg(train.g,VARE[1][1],new THREE.Vector3(0,3.55,-8.4));train.g.userData.leg=()=>toej.tog();
+ /* racerbilerne */
+ ['bil','bil2'].forEach((n,i)=>{const c=new THREE.Group(),m=tp.lav(n);m.scale.setScalar(.62);c.add(m);scene.add(c);RACE.b.push({c,s:i*1.4,o:i?.062:-.062,v:i?.94:1});});
+}
+/* skærmen ved kassen viser kurven */
+const SKAERM=(()=>{const c=document.createElement('canvas');c.width=420;c.height=280;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.39,.255),new THREE.MeshBasicMaterial({map:t,color:0xd8d8d8}));m.position.set(10.05,1.336,6.5665);m.rotation.x=-.18;scene.add(m);
+ return{tegn(){const x=c.getContext('2d'),n=bag.length,s=bag.reduce((a,b)=>a+b.p,0);x.fillStyle='#23283c';x.fillRect(0,0,420,280);['#e0442c','#f6b92c','#3a8bd6','#43a868'].forEach((f,i)=>{x.fillStyle=f;rr(x,30+(i%2)*17,28+(i>>1)*17,14,14,3);x.fill();});x.fillStyle='#fffaf2';x.font='400 34px Bagel, Archivo, sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillText('Klodsen',76,44);x.font='700 24px Archivo, sans-serif';x.fillStyle='rgba(255,250,242,.75)';x.fillText(n?n+(n===1?' vare i kurven':' varer i kurven'):'Tryk på en æske',30,132);x.fillStyle='#f6b92c';x.font='900 58px Archivo, sans-serif';x.fillText(n?fmt(s):'Hej!',30,200);t.needsUpdate=true;}};})();
+/* togets rute: et rektangel med runde hjørner, samme mål som skinnerne */
+const train=(()=>{const y=3.462,x0=LEFT+1.6,x1=RIGHT-1.6,z0=BACK+1.6,z1=FRONT-1.8,r=.8,a=x1-x0-2*r,b=z1-z0-2*r,q=Math.PI/2*r,per=2*(a+b)+4*q,S=[[x0+r,z0,a,0],[x1,z0+r,b,1],[x1-r,z1,a,2],[x0,z1-r,b,3]];
+ const at=s=>{s=((s%per)+per)%per;for(const[sx,sz,l,k]of S){const f=k*Math.PI/2,dx=Math.cos(f),dz=Math.sin(f);if(s<l)return[sx+dx*s,sz+dz*s,-f];s-=l;if(s<q){const t=s/r,cx=sx+dx*l-dz*r,cz=sz+dz*l+dx*r,w=f-Math.PI/2+t;return[cx+Math.cos(w)*r,cz+Math.sin(w)*r,-(f+t)];}s-=q;}return[x0+r,z0,0];};
+ return{cars:[],at,y,t:14,fart:1,g:new THREE.Group()};})();
+const GAB=[0,.60,1.03,1.46];
+const togNu=()=>train.cars.forEach((c,i)=>{const[x,z,r]=train.at(train.t-GAB[i]);c.position.set(x,train.y,z);c.rotation.y=r;});
+/* racerbanen: samme kurve som i tools/legetoej/plan_l.py */
+const RACE=(()=>{const Q=[[-.62,-1.75],[0,-1.95],[.62,-1.72],[.70,-1.05],[.42,-.45],[.52,.25],[.72,.95],[.55,1.70],[0,1.92],[-.55,1.70],[-.70,1.05],[-.42,.45],[-.62,-.15],[-.74,-.95]],n=Q.length,L=[];for(let i=0;i<n;i++){const a=Q[(i+n-1)%n],b=Q[i],c=Q[(i+1)%n],d=Q[(i+2)%n];for(let k=0;k<8;k++){const t=k/8,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);L.push([f(0)+12.05,f(1)-.4]);}}
+ const S=[0];for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]));}const per=S[L.length];
+ const at=(s,o)=>{s=((s%per)+per)%per;let i=0;while(S[i+1]<s)i++;const a=L[i],b=L[(i+1)%L.length],t=(s-S[i])/(S[i+1]-S[i]),dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return[a[0]+dx*t-dz/l*o,a[1]+dz*t+dx/l*o,Math.atan2(-dz,dx)];};return{b:[],at,fart:1};})();
+function raceTrin(dt){RACE.fart+=(1-RACE.fart)*Math.min(1,dt*.5);for(const q of RACE.b){q.s+=dt*1.05*q.v*RACE.fart;const[x,z,r]=RACE.at(q.s,q.o);q.c.position.set(x,.7015,z);let d=r-q.c.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));q.c.rotation.y+=d*Math.min(1,dt*14);q.c.rotation.x=0;}}
+/* boldbassinet: boldene ligger stille, til man trykker */
+const BOLD=(()=>{const x=-2.6,z=6.2,r=1.37,b=.086,L=[],F=[0xe0442c,0xf6b92c,0x3a8bd6,0x43a868,0xf28fb0,0x8f7bd6];let sd=77;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ for(let l=0;l<3;l++)for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){const px=(i+(j&1)*.5+l*.33)*b*1.98+(rn()-.5)*.03,pz=(j+l*.33)*b*1.72+(rn()-.5)*.03,d=Math.hypot(px,pz);if(d>r-b*.5||l===0&&rn()<.55)continue;const kup=.05*(1-d*d/(r*r));L.push({x:x+px,z:z+pz,y:.115+l*.105+kup+(rn()-.5)*.035,h:0,v:0,ox:0,oz:0,vx:0,vz:0,l,f:F[Math.floor(rn()*6)]});}
+ const im=new THREE.InstancedMesh(new THREE.SphereGeometry(b,coarse?12:16,coarse?8:11),new THREE.MeshStandardMaterial({roughness:.36,envMapIntensity:.8}),L.length),o=new THREE.Object3D(),c=new THREE.Color();L.forEach((q,i)=>{o.position.set(q.x,q.y,q.z);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.set(q.f).multiplyScalar([.34,.66,1][q.l]));});im.frustumCulled=false;scene.add(im);return{x,z,L,im,o,vaagen:0};})();
+function hop(x,z){for(const q of BOLD.L){const dx=q.x-x,dz=q.z-z,d=Math.hypot(dx,dz);if(d>.95||q.l<1)continue;const k=(1-d/.95)*(q.l===2?1:.55)*(.8+Math.random()*.4);q.v+=2.9*k;q.vx+=dx/(d+.1)*.55*k;q.vz+=dz/(d+.1)*.55*k;}BOLD.vaagen=3;}
+function boldTrin(dt){if(BOLD.vaagen<=0)return;BOLD.vaagen-=dt;const{L,im,o}=BOLD;L.forEach((q,i)=>{if(!q.h&&!q.v&&!q.ox&&!q.oz)return;q.v-=9.2*dt;q.h+=q.v*dt;if(q.h<=0){q.h=0;q.v=q.v<-.9?-q.v*.42:0;}q.ox+=q.vx*dt;q.oz+=q.vz*dt;const ret=q.h>0?.4:5;q.vx-=(q.vx*1.4+q.ox*ret)*dt;q.vz-=(q.vz*1.4+q.oz*ret)*dt;if(!q.h&&!q.v){q.ox*=1-Math.min(1,dt*4);q.oz*=1-Math.min(1,dt*4);if(Math.abs(q.ox)+Math.abs(q.oz)<.002)q.ox=q.oz=q.vx=q.vz=0;}o.position.set(q.x+q.ox,q.y+q.h,q.z+q.oz);o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;}
+{const g=new THREE.Group(),q=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.5,24),usyn);q.position.set(BOLD.x,.28,BOLD.z);g.add(q);scene.add(g);reg(g,P.balls,new THREE.Vector3(BOLD.x,.5,BOLD.z));g.userData.leg=h=>toej.bolde(h?h.x:BOLD.x,h?h.z:BOLD.z);tag('Hoppebolde','29 kr. stk.',BOLD.x,.30,BOLD.z+1.655);}
+/* legetøj, der står fremme på hylderne: ét trykfelt til hver */
+let FELT=null,FN=[];async function fremme(){const L=await fetch(M+'varer.json?v='+V).then(r=>r.json()),o=new THREE.Object3D();FELT=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),usyn,L.length);L.forEach((q,i)=>{const[n,x,y,z,b,h,d]=q;o.position.set(x,y+h/2,z);o.scale.set(Math.max(b,.24),h,Math.max(b,.24));o.updateMatrix();FELT.setMatrixAt(i,o.matrix);FN.push(n);});FELT.computeBoundingSphere();scene.add(FELT);}
+
+/* ---------- medarbejder ---------- */
+let staff=null,staffW=null,FIG=null,bubOn=false,bubI=0,bubAt=0,greeted=false;const STAFF={x:10.6,z:5.72,ry:0};
+const LINES=['Hej og velkommen i Klodsen! 👋','Tryk på en æske, så kan du se den tæt på.','Jeg er lavet af træ. Har du set nøglen på min ryg?','Har du prøvet byggebordet? Du bygger, og vi tæller klodserne.','Toget oppe under loftet kan også købes.','Skriv en ønskeseddel og send den til bedsteforældrene.','Gaveindpakning er gratis ved kassen.'];
+const bub=$('bub'),bubv=new THREE.Vector3();bub.onclick=()=>staffTalk(true);
+/* Frida er vores egen: en trædukke med optrækkernøgle på ryggen (tools/figur) */
+async function loadStaff(){const g=await new Promise((res,rej)=>gl.load(M+'frida.glb?v='+V,res,undefined,rej)),sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material.map)m.material.map.anisotropy=8;}});await waslaVarm(R,sg,cam,THREE,scene);
+ sg.scale.setScalar(1.17);staff=sg;staffW=new THREE.Group();staffW.add(sg);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);FIG=figur(g,{still});}
+const nod=()=>FIG&&FIG.goer('agree');
+function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(bubI===0)FIG.goer('vink');else if(force)nod();}
+
+@@BEVAEGELSE@@
+
+/* ---------- pege, trække, trykke ---------- */
+const cv=$('gl'),rc=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+function hit(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(ndc,cam);
+ if(staff){const sh=rc.intersectObject(staff,true);if(sh.length&&sh[0].distance<12)return{staff:true};}
+ const hs=rc.intersectObjects([...pick,floor,...AESK,...DAEK,...(FELT?[FELT]:[])],false);if(!hs.length)return null;const h=hs[0];if(h.object===floor)return{floor:h.point};if(DAEK.includes(h.object))return null;
+ if(AESK.includes(h.object)){const q=VARE[Math.min(7,Math.floor(h.uv.x*8))][Math.min(5,Math.floor(h.uv.y*6))];return{item:{userData:{p:q,c:h.point.clone()}},d:h.distance};}
+ if(h.object===FELT){const q=FREMME[FN[h.instanceId]];return{item:{userData:{p:VARE[q[0]][q[1]],c:h.point.clone()}},d:h.distance};}
+ return{item:ROOT.get(h.object),p:h.point,d:h.distance};}
+cv.addEventListener('pointerdown',e=>{if(viewing){stNed(e);return;}intro=null;down={x:e.clientX,y:e.clientY,yaw,pitch,m:0,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(x){}$('find').classList.remove('on');$('findb').setAttribute('aria-expanded','false');});
+let hovT=0;
+cv.addEventListener('pointermove',e=>{if(viewing){stFlyt(e);return;}if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6){pitchTo=null;cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
+ if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
+cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
+cv.addEventListener('pointercancel',()=>{down=null;st.ned=null;cv.classList.remove('drag');});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
+@@RUTE@@
+
+/* ---------- varekort, kurv og ønskeseddel ---------- */
+let cur=null;const bag=[];let oensk=[];
+const foto=(el,p)=>{if(p.foto){el.style.backgroundImage=`url(${p.foto})`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.hidden=false;}else if(p.celle){el.hidden=false;const[i,j]=p.celle,w=el.clientWidth||el._w||100,h=el.clientHeight||el._h||86,sk=w/352;el.style.backgroundImage=`url(${M}t/aesker.webp?v=${V})`;el.style.backgroundSize=`${2816*sk}px ${2112*h/304}px`;el.style.backgroundPosition=`${-i*w}px ${-j*352*h/304}px`;}else el.hidden=true;};
+function openCard(w){cur=w;const p=w.userData.p;$('tip').style.display='none';$('ckind').textContent=p.k;$('cname').innerHTML='';$('cname').append(p.n);const a=document.createElement('span');a.className='age';a.textContent=p.a;$('cname').append(a);
+ $('cdesc').textContent=p.d;$('cstock').textContent=stock(p);$('cprice').textContent=fmt(p.p);$('c3d').hidden=!p.model;$('coen').hidden=!p.celle;hjerte();$('card').classList.add('on');document.body.classList.add('carding');foto($('cfoto'),p);}
+function closeCard(){$('card').classList.remove('on');document.body.classList.remove('carding');cur=null;}
+$('cardx').onclick=closeCard;
+$('cadd').onclick=()=>{if(!cur)return;bag.push(cur.userData.p);renderBag();lyd(720,.09,.10,'sine',1040);toast('Lagt i kurven: '+cur.userData.p.n);};
+$('cgo').onclick=()=>{if(!cur)return;const u=cur.userData;closeCard();gaaTilVare(u.p,u.c);};
+$('c3d').onclick=()=>{if(cur)aabnVis(cur.userData.p);};
+const noeg=p=>p.celle.join('.');
+const hjerte=()=>{if(!cur||!cur.userData.p.celle)return;const paa=oensk.includes(noeg(cur.userData.p));$('coen').setAttribute('aria-pressed',paa);$('coen').textContent=paa?'♥ På ønskesedlen':'♡ Ønsk';};
+$('coen').onclick=()=>{const k=noeg(cur.userData.p),i=oensk.indexOf(k);if(i<0){oensk.push(k);lyd(880,.10,.09,'sine',1320);toast('Sat på ønskesedlen');}else oensk.splice(i,1);gem();hjerte();renderOen();};
+const gem=()=>{try{localStorage.setItem('klodsen-oensker',JSON.stringify({l:oensk,n:$('onavn').value}));}catch(e){}};
+function linje(b,n,antal){const d=document.createElement('div');d.className='line';d.innerHTML='<i class="mini"></i><div><b></b><span></span></div>';const m=d.querySelector('.mini');m._w=62;m._h=54;d.querySelector('b').textContent=b.n;d.querySelector('div span').textContent=b.k+' · '+fmt(b.p);if(b.celle||b.foto)foto(m,b);else m.remove();
+ if(antal){const s=document.createElement('span');s.className='ant';s.innerHTML='<button type="button">−</button><i></i><button type="button">+</button>';s.querySelector('i').textContent=n;const[x,p]=s.querySelectorAll('button');x.setAttribute('aria-label','Fjern én '+b.n);p.setAttribute('aria-label','Tilføj én '+b.n);x.onclick=()=>{bag.splice(bag.findIndex(q=>q===b||q.n===b.n),1);renderBag();};p.onclick=()=>{bag.push(b);renderBag();};d.append(s);}return d;}
+function renderBag(){$('bagn').textContent=bag.length;$('fk').querySelector('b').textContent=bag.length||'';const L=$('lines');L.innerHTML='';if(!bag.length)L.innerHTML='<p class="empty">Kurven er tom. Gå rundt og tryk på en vare.</p>';
+ const ens={};bag.forEach(b=>{(ens[b.n]=ens[b.n]||{b,n:0}).n++;});Object.values(ens).forEach(({b,n})=>L.appendChild(linje(b,n,true)));SKAERM.tegn();$('total').textContent=fmt(bag.reduce((a,b)=>a+b.p,0));}
+function renderOen(){$('fo').querySelector('b').textContent=oensk.length||'';const L=$('olines');L.innerHTML='';if(!oensk.length)L.innerHTML='<p class="empty">Ønskesedlen er tom. Tryk på en vare, og vælg “Ønsk”.</p>';
+ oensk.forEach(k=>{const[i,j]=k.split('.').map(Number),p=VARE[i]&&VARE[i][j];if(!p)return;const d=linje(p,1,false),s=document.createElement('span');s.className='oen';s.innerHTML='<button type="button" class="l">Vis</button><button type="button" class="k">I kurv</button><button type="button" class="f" aria-label="Fjern">×</button>';const[v,kb,f]=s.children;v.setAttribute('aria-label','Gå hen til '+p.n);v.onclick=()=>{openD(false);gaaTilVare(p,(STED.get(k)||{}).c);};kb.onclick=()=>{bag.push(p);renderBag();toast('Lagt i kurven: '+p.n);};f.onclick=()=>{oensk.splice(oensk.indexOf(k),1);gem();renderOen();};d.append(s);L.append(d);});$('odel').disabled=!oensk.length;$('osum').textContent=fmt(oensk.reduce((a,k)=>{const[i,j]=k.split('.');return a+(VARE[i]&&VARE[i][j]?VARE[i][j].p:0);},0));}
+$('onavn').oninput=gem;
+$('odel').onclick=async()=>{const n=$('onavn').value.trim(),u=location.origin+location.pathname+'#oensker='+oensk.join(',')+(n?'&navn='+encodeURIComponent(n):''),t=(n?n+(/[sxz]$/i.test(n)?"'":'s'):'Min')+' ønskeseddel fra Klodsen';try{if(navigator.share&&coarse){await navigator.share({title:t,text:t,url:u});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(u);toast('Linket er kopieret. Send det til familien.');}catch(e){prompt('Kopiér linket:',u);}};
+let fane='k';function visFane(f){fane=f;$('bagpart').style.display=f==='k'?'contents':'none';$('oenpart').style.display=f==='o'?'contents':'none';$('infopart').style.display=f==='i'?'flex':'none';$('faner').style.display=f==='i'?'none':'flex';$('fk').setAttribute('aria-selected',f==='k');$('fo').setAttribute('aria-selected',f==='o');$('dt').textContent=f==='i'?'Om butikken':f==='o'?'Ønskeseddel':'Kurv';}
+$('fk').onclick=()=>visFane('k');$('fo').onclick=()=>visFane('o');
+function openD(o,f='k'){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('open',o);if(o){visFane(f);$('close').focus();}}
+$('bagbtn').onclick=()=>openD(true,'k');$('infob').onclick=()=>openD(true,'i');$('close').onclick=$('scrim').onclick=()=>openD(false);
+$('pay').onclick=e=>{e.preventDefault();toast(bag.length?'Her kobles jeres betaling på':'Kurven er tom');};renderBag();
+/* har man fået et link til en ønskeseddel? */
+let gaest=null;{const h=new URLSearchParams(location.hash.slice(1)),l=(h.get('oensker')||'').split(',').filter(k=>/^[0-7]\.[0-5]$/.test(k));if(l.length){oensk=[...new Set(l)];gaest=(h.get('navn')||'').slice(0,40);$('onavn').value=gaest;}else try{const g=JSON.parse(localStorage.getItem('klodsen-oensker')||'null');if(g&&Array.isArray(g.l)){oensk=g.l.filter(k=>/^[0-7]\.[0-5]$/.test(k));$('onavn').value=g.n||'';}}catch(e){}}renderOen();
+$('credits').innerHTML=[['Toy Car','Guido Odendahl','CC0','https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar'],['Robot Expressive','Tomás Laulhé','CC0','https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'],['Frida, dyrene, butikken og resten af legetøjet','Wasla','bygget til denne demo'],['Træ og nogle af overfladerne','Poly Haven','CC0']].map(c=>`<div>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`:`<b>${c[0]}</b>`} · ${c[1]} · ${c[2]}</div>`).join('');
+
+/* ---------- find vare ---------- */
+function gaaTilVare(p,c){const s=p.celle?STED.get(noeg(p)):null;let q=c||(s&&s.c);if(!q){const it=items.find(i=>i.userData.p===p);q=it&&it.userData.c;}if(!q)return;intro=null;
+ const tries=[[0,1.45],[.9,1.15],[-.9,1.15],[1.45,0],[-1.45,0],[0,-1.45],[1.9,0],[-1.9,0],[0,1.9]].map(([a,b],i)=>[q.x+a,q.z+b,i*.12]);if(!c&&s&&(s.n[0]||s.n[1]))tries.unshift([q.x+s.n[0]*1.35,q.z+s.n[1]*1.35,-1]);let best=tries[0],bd=1e9;for(const t of tries){const[x,z]=collide(t[0],t[1]);const e=t[2]+Math.hypot(x-t[0],z-t[1])*1.5+Math.hypot(x-pos.x,z-pos.y)*.04;if(e<bd){bd=e;best=[x,z];}}
+ goTo(best[0],best[1],q);if(!still)toast('Går hen til: '+p.n);}
+const SPEC=()=>items.map(i=>i.userData.p).filter((p,i,a)=>!p.celle&&!p.byg&&a.indexOf(p)===i);
+function buildFind(){const F=$('find');F.innerHTML='<label class="soeg"><span class="skjult">Søg efter en vare</span><input id="fsoeg" type="search" placeholder="Søg: dino, bil, bamse …" autocomplete="off"></label><div id="fliste"></div>';
+ const vis=()=>{const s=$('fsoeg').value.trim().toLowerCase(),L=$('fliste');L.innerHTML='';const al=[...SPEC(),...alle].filter(p=>!s||(p.n+' '+p.k+' '+p.d).toLowerCase().includes(s));for(const k of AFD){const l=al.filter(p=>p.k===k);if(!l.length)continue;const h=document.createElement('h4');h.textContent=k;L.append(h);for(const p of l){const b=document.createElement('button');b.type='button';b.innerHTML='<i class="mini"></i><span></span><small></small>';const m=b.querySelector('i');m._w=40;m._h=35;if(p.celle)foto(m,p);else m.classList.add('tom');b.querySelector('span').textContent=p.n;b.querySelector('small').textContent=fmt(p.p);b.onclick=()=>{F.classList.remove('on');$('findb').setAttribute('aria-expanded','false');closeCard();gaaTilVare(p);};L.append(b);}}if(!al.length)L.innerHTML='<p class="ingen">Ingen varer passer. Prøv et andet ord.</p>';};
+ $('fsoeg').oninput=vis;F.vis=vis;}
+$('findb').onclick=e=>{e.stopPropagation();const f=$('find');f.classList.toggle('on');const on=f.classList.contains('on');$('findb').setAttribute('aria-expanded',on);if(on){f.vis&&f.vis();if(!coarse)$('fsoeg').focus();}};
+
+@@KORT@@
+
+@@NAER@@
+
+/* ---------- studiet: drej en vare, eller byg din egen model ---------- */
+let viewing=null,ALLT=null,ST_=null;const st={yaw:.5,pit:.28,d:1,min:.2,max:3,c:new THREE.Vector3(),g:null,ned:null,drej:true};const vCam=new THREE.PerspectiveCamera(30,1,.01,30);
+const studiet=()=>ST_||(ST_=studie(R));
+async function pakken(){return ALLT||(ALLT=await pak(M+'ting.bin?v='+V));}
+function stStart(slags){viewing=slags;document.body.classList.add('viewing');document.body.dataset.st=slags;R.shadowMap.needsUpdate=true;resize();}
+function stLuk(){if(!viewing)return;viewing=null;document.body.classList.remove('viewing');delete document.body.dataset.st;if(st.g){ST_.S.remove(st.g);st.g=null;}nyt=true;resize();}
+$('stx').onclick=stLuk;
+async function aabnVis(p){toast('Henter modellen …');let T;try{T=await pakken();}catch(e){toast('Modellen kunne ikke hentes. Prøv igen.');return;}const Q=studiet(),g=T.lav(p.model),[lo,hi]=T.maal(p.model);if(st.g)Q.S.remove(st.g);const ned=lo[1];g.position.y=-ned;st.g=g;Q.S.add(g);st.c.set((lo[0]+hi[0])/2,(hi[1]-ned)/2,(lo[2]+hi[2])/2);const r=Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/2;st.r=r;st.d=r*4.5;st.min=r*2.4;st.max=r*8;st.yaw=.6;st.pit=.30;st.drej=!still;Q.lys(st.c,r);Q.S.background.set(0xf4ecdf);$('stt').textContent=p.n;$('stp').textContent=fmt(p.p);$('stk').onclick=()=>{bag.push(p);renderBag();lyd(720,.09,.10,'sine',1040);toast('Lagt i kurven: '+p.n);};$('toast').classList.remove('on');stStart('vis');}
+/* byggebordet */
+const BY={u:.04,h:.048,n:16,l:[],hoej:null,type:3,farve:0,drej:0,g:null,F:[0xe0442c,0xf6b92c,0x3a8bd6,0x43a868,0xfbf8f2,0xf28fb0],K:[['klods1',1,1,1],['klods2',2,1,2],['klods22',2,2,3],['klods24',4,2,5]],mat:[]};
+async function aabnByg(){let T;toast('Finder klodserne frem …');try{T=await pakken();}catch(e){toast('Klodserne kunne ikke hentes. Prøv igen.');return;}const Q=studiet();
+ if(!BY.g){BY.g=new THREE.Group();BY.F.forEach(f=>BY.mat.push(new THREE.MeshStandardMaterial({color:f,roughness:.24})));const s=BY.n*BY.u,pl=new THREE.Mesh(new THREE.BoxGeometry(s,.016,s),new THREE.MeshStandardMaterial({color:0x8ccf9a,roughness:.3}));pl.position.y=-.008;pl.receiveShadow=true;BY.g.add(pl);BY.pl=pl;
+  const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.012,.012,.0084,12),pl.material,BY.n*BY.n),o=new THREE.Object3D();for(let i=0;i<BY.n*BY.n;i++){o.position.set((i%BY.n-(BY.n-1)/2)*BY.u,.0042,(Math.floor(i/BY.n)-(BY.n-1)/2)*BY.u);o.updateMatrix();im.setMatrixAt(i,o.matrix);}im.receiveShadow=true;BY.g.add(im);
+  const bo=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.05,72),new THREE.MeshStandardMaterial({map:BAGT.tex('eg'),roughness:.55,color:0xfff0da}));bo.position.y=-.042;bo.receiveShadow=true;BY.g.add(bo);BY.k=new THREE.Group();BY.g.add(BY.k);BY.hoej=new Int8Array(BY.n*BY.n);BY.sp=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}));BY.sp.visible=false;BY.g.add(BY.sp);BY.T=T;
+  $('bk').replaceChildren(...BY.K.map((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',k[1]+' gange '+k[2]+' knopper');b.innerHTML=`<i style="grid-template-columns:repeat(${k[1]},7px)">${'<b></b>'.repeat(k[1]*k[2])}</i>`;b.onclick=()=>{BY.type=i;bygUI();};return b;}));$('bf').replaceChildren(...BY.F.map((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',['Rød','Gul','Blå','Grøn','Hvid','Lyserød'][i]);b.style.setProperty('--f','#'+f.toString(16).padStart(6,'0'));b.onclick=()=>{BY.farve=i;bygUI();};return b;}));}
+ if(st.g)Q.S.remove(st.g);st.g=BY.g;Q.S.add(BY.g);st.c.set(0,.09,0);st.r=.46;st.d=innerWidth<innerHeight?2.35:1.75;st.min=.8;st.max=3.6;st.yaw=.55;st.pit=.62;st.drej=false;Q.lys(st.c,.52);Q.S.background.set(0xdcecf0);$('stt').textContent='Byggebordet';$('stp').textContent='';bygUI();$('toast').classList.remove('on');stStart('byg');}
+function bygUI(){[...$('bk').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===BY.type));[...$('bf').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===BY.farve));const n=BY.l.length,p=BY.l.reduce((a,k)=>a+BY.K[k.t][3],0);$('bn').textContent=n?`${n} ${n===1?'klods':'klodser'} · ${fmt(p)}`:'Tryk på pladen, og sæt den første klods';$('bkob').disabled=!n;$('bfor').disabled=!n;$('bryd').disabled=!n;}
+const HI=(x,z)=>BY.hoej[z*BY.n+x];
+function plads(px,pz){const k=BY.K[BY.type],nx=BY.drej?k[2]:k[1],nz=BY.drej?k[1]:k[2],x=Math.max(0,Math.min(BY.n-nx,Math.round(px/BY.u+BY.n/2-nx/2))),z=Math.max(0,Math.min(BY.n-nz,Math.round(pz/BY.u+BY.n/2-nz/2)));let y=0;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)y=Math.max(y,HI(x+i,z+j));return{x,z,y,nx,nz,t:BY.type,f:BY.farve,d:BY.drej};}
+function saet(q,stille){if(q.y>=22)return;const k=BY.K[q.t],g=BY.T.form(k[0])[0][0],m=new THREE.Mesh(g,BY.mat[q.f]);m.castShadow=m.receiveShadow=true;m.position.set((q.x+q.nx/2-BY.n/2)*BY.u,q.y*BY.h,(q.z+q.nz/2-BY.n/2)*BY.u);m.rotation.y=q.d?Math.PI/2:0;m.userData.y=m.position.y;m.userData.t=still?1:0;BY.k.add(m);q.m=m;for(let i=0;i<q.nx;i++)for(let j=0;j<q.nz;j++)BY.hoej[(q.z+j)*BY.n+q.x+i]=q.y+1;BY.l.push(q);if(!stille){const n=[523,587,659,784,880,1046][(BY.l.length-1)%6];lyd(n,.10,.11,'triangle',n*1.01,.10);lyd(190,.05,.12,'sine',90,.10);}bygUI();}
+function bygHoejder(){BY.hoej.fill(0);for(const q of BY.l)for(let i=0;i<q.nx;i++)for(let j=0;j<q.nz;j++){const k=(q.z+j)*BY.n+q.x+i;BY.hoej[k]=Math.max(BY.hoej[k],q.y+1);}}
+$('bdrej').onclick=()=>{BY.drej^=1;$('bdrej').setAttribute('aria-pressed',!!BY.drej);};
+$('bfor').onclick=()=>{BY.auto=null;const q=BY.l.pop();if(q){BY.k.remove(q.m);bygHoejder();lyd(300,.08,.09,'sine',200);bygUI();}};
+$('bryd').onclick=()=>{BY.auto=null;for(const q of BY.l)BY.k.remove(q.m);BY.l.length=0;bygHoejder();bygUI();};
+/* et hus, der bygger sig selv */
+function husplan(){const L=[],x0=4,z0=5,w=8,d=6,ad=(t,x,z,y,f,r)=>{const k=BY.K[t];L.push({t,x,z,y,f,d:r,nx:r?k[2]:k[1],nz:r?k[1]:k[2]});};
+ /* vægge i forbandt. To vinduer på bagsiden og ét ved siden af den gule dør */
+ const raek=(y,z,dele)=>{let x=x0;for(const[n,f]of dele){if(n===1)ad(0,x,z,y,f,0);else if(n===2)ad(1,x,z,y,f,0);x+=n;}};
+ for(let y=0;y<4;y++){const o=y%2,v=y===1||y===2;
+  raek(y,z0,v?[[1,4],[2,2],[2,4],[2,2],[1,4]]:[[2,4],[2,4],[2,4],[2,4]]);
+  raek(y,z0+d-1,y<3?(v?[[1,4],[2,2],[1,4],[2,1],[2,4]]:[[2,4],[2,4],[2,1],[2,4]]):[[1,4],[2,4],[2,4],[2,4],[1,4]]);
+  for(const x of[x0,x0+w-1])for(const z of[1,3])ad(1,x,z0+z,y,o&&z===1?4:4,1);}
+ for(let z=0;z<d;z+=2)for(let x=0;x<w;x+=4)ad(3,x0+x,z0+z,4,0,0);for(let z=1;z<d-1;z+=2)for(let x=0;x<w;x+=4)ad(3,x0+x,z0+z,5,0,0);for(let x=0;x<w;x+=4)ad(3,x0+x,z0+2,6,0,0);ad(0,x0+6,z0+2,7,1,0);ad(0,x0+6,z0+2,8,1,0);
+ for(const[x,z]of[[1,12],[13,12],[13,2],[1,3]]){ad(0,x,z,0,1,0);ad(2,Math.max(0,x-(x>8?1:0)),z,1,3,0);ad(0,x,z,2,3,0);}return L.sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x);}
+$('bhus').onclick=()=>{$('bryd').onclick();const set=new Set(),L=husplan().filter(q=>{for(let i=0;i<q.nx;i++)for(let j=0;j<q.nz;j++)if(set.has(q.y+'.'+(q.x+i)+'.'+(q.z+j)))return false;for(let i=0;i<q.nx;i++)for(let j=0;j<q.nz;j++)set.add(q.y+'.'+(q.x+i)+'.'+(q.z+j));return true;});BY.auto={L,i:0,t:0};};
+$('bkob').onclick=()=>{BY.sp.visible=false;stRender();const c=document.createElement('canvas');c.width=186;c.height=162;const s=Math.min(cv.width/186,cv.height*.62/162),w=186*s,h=162*s;c.getContext('2d').drawImage(cv,(cv.width-w)/2,Math.max(0,cv.height*.44-h/2),w,h,0,0,186,162);const n=BY.l.length,p={n:`Din egen model, ${n} klodser`,k:'Byggebordet',p:BY.l.reduce((a,k)=>a+BY.K[k.t][3],0),a:'4+',d:'',foto:c.toDataURL('image/jpeg',.85)};bag.push(p);renderBag();lyd(720,.09,.10,'sine',1040);toast('Lagt i kurven: din egen model');};
+/* pege og dreje i studiet */
+const stRay=e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(ndc,vCam);const h=rc.intersectObjects([BY.pl,...BY.k.children],false)[0];if(!h)return null;const n=h.face.normal.clone().transformDirection(h.object.matrixWorld),p=h.point.clone().addScaledVector(n,n.y>.5?0:.012);return p;};
+const fing=new Map();
+function stNed(e){fing.set(e.pointerId,[e.clientX,e.clientY]);st.ned={x:e.clientX,y:e.clientY,yaw:st.yaw,pit:st.pit,m:0,id:e.pointerId,d:st.d,k:fing.size>1?knib():0};try{cv.setPointerCapture(e.pointerId);}catch(x){}st.drej=false;}
+const knib=()=>{const[a,b]=[...fing.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1;};
+function stFlyt(e){if(fing.has(e.pointerId))fing.set(e.pointerId,[e.clientX,e.clientY]);const n=st.ned;if(n){if(fing.size>1){n.m=99;st.d=Math.max(st.min,Math.min(st.max,n.d*n.k/knib()));return;}const dx=e.clientX-n.x,dy=e.clientY-n.y;n.m=Math.max(n.m,Math.hypot(dx,dy));if(n.m>7){st.yaw=n.yaw-dx*.0085;st.pit=Math.max(-.05,Math.min(1.45,n.pit+dy*.0065));}return;}
+ if(viewing==='byg'&&!coarse){const p=stRay(e);if(p){const q=plads(p.x,p.z);BY.sp.visible=true;BY.sp.scale.set(q.nx*BY.u,BY.h,q.nz*BY.u);BY.sp.position.set((q.x+q.nx/2-BY.n/2)*BY.u,(q.y+.5)*BY.h,(q.z+q.nz/2-BY.n/2)*BY.u);BY.sp.material.color.setHex(BY.F[q.f]);}else BY.sp.visible=false;}}
+function stOp(e){fing.delete(e.pointerId);const n=st.ned;st.ned=null;if(!n||n.m>7||viewing!=='byg')return;BY.auto=null;const p=stRay(e);if(p){saet(plads(p.x,p.z));BY.sp.visible=false;}}
+function stRender(){const w=innerWidth,h=innerHeight,mob=w<h;vCam.aspect=w/h;vCam.fov=mob?40:30;vCam.setViewOffset(w,h,0,h*(viewing==='byg'?(mob?.13:.09):(mob?.05:.03)),w,h);const c=Math.cos(st.pit),d=st.d*(viewing==='vis'&&mob?1.12:1);vCam.position.set(st.c.x+Math.sin(st.yaw)*c*d,st.c.y+Math.sin(st.pit)*d,st.c.z+Math.cos(st.yaw)*c*d);vCam.lookAt(st.c);vCam.updateProjectionMatrix();R.shadowMap.needsUpdate=true;R.render(ST_.S,vCam);}
+function stTrin(dt){if(st.drej)st.yaw+=dt*.55;if(viewing==='byg'){const a=BY.auto;if(a){a.t+=dt;const tr=.085;while(a.t>tr&&a.i<a.L.length){a.t-=tr;saet(a.L[a.i++]);}if(a.i>=a.L.length)BY.auto=null;st.yaw+=dt*.30;}for(const m of BY.k.children){const u=m.userData;if(u.t<1){u.t=Math.min(1,u.t+dt*4.2);const e=u.t<.62?u.t/.62:1;m.position.y=u.y+.22*(1-e*e)+(u.t>.62?Math.sin((u.t-.62)/.38*Math.PI)*.010:0);}else m.position.y=u.y;}
+  let top=0;for(const q of BY.l)top=Math.max(top,q.y+1);st.c.y+=(.06+top*BY.h*.42-st.c.y)*Math.min(1,dt*3);}stRender();}
+
+/* ---------- loop ---------- */
+let nyt=false;
+function resize(){nyt=true;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:64;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();let fc=0;
+const skarp=waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>!!window.TOY_OK,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
+function staffTick(dt){if(!staff)return;const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);FIG.trin(dt,d<7&&!intro?cam.position:null);
+ let want=STAFF.ry;if(d<5&&!intro){const a=Math.atan2(dx,dz);let rel=Math.atan2(Math.sin(a-STAFF.ry),Math.cos(a-STAFF.ry));rel=Math.max(-1.1,Math.min(1.1,rel));want=STAFF.ry+rel;}
+ let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);
+ if(d<3.4&&!intro){if(!bubOn||clock.elapsedTime-bubAt>9)staffTalk(false);}else if(bubOn&&d>4.2){bubOn=false;bub.classList.remove('on');}
+ if(bubOn){bubv.set(STAFF.x,2.0,STAFF.z).project(cam);const vis=bubv.z<1&&Math.abs(bubv.x)<1.1&&Math.abs(bubv.y)<1.1&&!$('card').classList.contains('on');bub.style.display=vis?'':'none';if(vis){const hb=bub.offsetWidth||220;bub.style.left=Math.max(12+hb*.1,Math.min(innerWidth-12-hb*.9,(bubv.x+1)/2*innerWidth))+'px';bub.style.top=Math.max(150,(1-bubv.y)/2*innerHeight)+'px';}}}
+$('aften').onclick=()=>{aftenM=aftenM?0:1;$('aften').setAttribute('aria-pressed',!!aftenM);$('aften').querySelector('span').textContent=aftenM?'Dag':'Aften';if(still)aften=aftenM-.001;lyd(aftenM?520:640,.10,.07,'sine',aftenM?360:900);sidst=performance.now();};
+let halv=false,sidst=0;['pointerdown','pointermove','wheel','keydown'].forEach(k=>addEventListener(k,()=>{sidst=performance.now()},{passive:true}));
+function trin(dt,t){if(aften!==aftenM){aften+=Math.sign(aftenM-aften)*dt/1.1;if(Math.abs(aften-aftenM)<dt/1.0||(aftenM?aften>1:aften<0))aften=aftenM;lysNu(aften*aften*(3-2*aften));if(aften===aftenM)sonde();}
+ move(dt);
+ if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.uro)s.uro.rotation.y+=dt*.25;}
+  train.fart+=(1-train.fart)*Math.min(1,dt*.45);train.t+=dt*.9*train.fart;togNu();raceTrin(dt);AEND.hop*=1-Math.min(1,dt*1.3);for(const[w,i]of AEND.l){w.position.y=.440+Math.sin(t*1.6+i)*.010+Math.abs(Math.sin(t*9+i*2))*.05*AEND.hop;w.rotation.z=Math.sin(t*1.3+i)*.06;w.rotation.y+=dt*(.05+.9*AEND.hop)*(i%2?1:-1);}BAGT.U.uT.value=t;boldTrin(dt);}
+ nearTick();staffTick(dt);}
+function frame(){if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
+ if(viewing){stTrin(Math.min(clock.getDelta(),.1));return;}
+ const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
+window.TOY={THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
+document.fonts&&document.fonts.load('400 34px Bagel').then(()=>SKAERM.tegn()).catch(()=>{});
+lysNu(0);
+Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e));})
+.catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});

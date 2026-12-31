@@ -247,6 +247,7 @@ import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=2';
 import {ting} from '/cases/butik-ting.js?v=1';
+import {figur} from '/cases/figur.js?v=1';
 
 const $=id=>document.getElementById(id);
 const M='../media/butik/';
@@ -683,30 +684,27 @@ function frame(){
 let fc=0,rc2=false;
 
 /* ---------- medarbejder ---------- */
-let staff=null,staffW=null,mixer=null,acts={},bubOn=false,bubI=0,bubAt=0,greeted=false;
+let staff=null,staffW=null,FIG=null,bubOn=false,bubI=0,bubAt=0,greeted=false;
 const STAFF={x:4.98,z:2.42,ry:-Math.PI/2};
-const LINES=['Hej og velkommen i Kælderen! 👋','Tryk på en jakke, så kan du se den helt tæt på.','Brug kortet, hvis du vil hen til en bestemt afdeling.','Sig til, hvis du vil have hjælp til størrelsen.'];
+const LINES=['Hej og velkommen i Kælderen! 👋','Tryk på en jakke, så kan du se den helt tæt på.','Jeg er en skrædderdukke, så jeg bliver aldrig træt af at stå op.','Brug kortet, hvis du vil hen til en bestemt afdeling.','Sig til, hvis du vil have hjælp til størrelsen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();
 bub.onclick=()=>staffTalk(true);
 async function loadStaff(){
-  const [g,aj]=await Promise.all([load('medarbejder'),fetch(M+'medarbejder-anim.json').then(r=>r.json())]);
-  staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{x.envMapIntensity=.9;if(x.map)x.map.anisotropy=4;});}});
-  staffW=fit(staff,{h:1.8},'bottom',new THREE.Vector3(STAFF.x,0,STAFF.z),STAFF.ry);block(STAFF.x,STAFF.z,.5,.5);
+  /* Jonas er vores egen: en skrædderdukke af lærred med hænder af træ (tools/figur) */
+  const g=await load('jonas');
+  staff=g.scene;staff.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;m.material.envMapIntensity=.9;if(m.material.map)m.material.map.anisotropy=8;}});
+  staffW=new THREE.Group();staffW.add(staff);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);block(STAFF.x,STAFF.z,.5,.5);
   // blød skygge under fødderne
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64);
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(STAFF.x,.012,STAFF.z);scene.add(sh);
-  R.compileAsync(staffW,cam,scene).catch(()=>{});mixer=new THREE.AnimationMixer(staff);
-  aj.map(j=>THREE.AnimationClip.parse(j)).forEach(cl=>{acts[cl.name]=mixer.clipAction(cl);});
-  if(acts.idle){acts.idle.play();acts.idle.time=Math.random()*2;}
-  if(acts.agree){acts.agree.setLoop(THREE.LoopOnce,1);acts.agree.clampWhenFinished=false;}
-  mixer.addEventListener('finished',e=>{if(e.action===acts.agree&&acts.idle)acts.idle.reset().fadeIn(.35).play();});
+  R.compileAsync(staffW,cam,scene).catch(()=>{});FIG=figur(g,{still});
   drawMap();
 }
-function nod(){if(!acts.agree||!acts.idle||still)return;acts.agree.reset().fadeIn(.25).play();acts.idle.fadeOut(.25);}
-function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(force||bubI===0)nod();}
+const nod=()=>FIG&&FIG.goer('agree');
+function staffTalk(force){if(!staff)return;bubI=greeted?(bubI+1)%LINES.length:0;greeted=true;$('bubt').textContent=LINES[bubI];bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');if(bubI===0)FIG.goer('vink');else if(force)nod();}
 const staffSig=t=>{if(!staff)return;$('bubt').textContent=t;bubAt=clock.elapsedTime;bubOn=true;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');nod();};
-function staffTick(dt){if(!staff)return;mixer.update(still?0:dt);
-  const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);
+function staffTick(dt){if(!staff)return;
+  const dx=pos.x-STAFF.x,dz=pos.y-STAFF.z,d=Math.hypot(dx,dz);FIG.trin(dt,d<5.5&&!intro?cam.position:null);
   // drej roligt mod kunden, når man er tæt på
   let want=STAFF.ry;if(d<4.5&&!intro){const a=Math.atan2(dx,dz);let rel=Math.atan2(Math.sin(a-STAFF.ry),Math.cos(a-STAFF.ry));rel=Math.max(-1.1,Math.min(1.1,rel));want=STAFF.ry+rel;}
   let df=want-staffW.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));staffW.rotation.y+=df*Math.min(1,dt*2.2);

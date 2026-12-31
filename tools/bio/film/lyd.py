@@ -106,7 +106,7 @@ def bade():
     for j,m in enumerate((41,53,57,60,64,69,72)): S.ind('g',9.22+j*.05,guitar(m,.75,3.),.5,-.3+.1*j); S.ind('s',9.2,stryg(m+(12 if m<50 else 0),1.8,.5,.6),.34)
     S.ind('m',9.55,klaver(76,.7,2.6),.5); S.ind('m',10.2,klaver(79,.62,2.4),.46); slut(S,'bade',2.4,.34,toer=('hav','ild'))
 def klodsen():
-    S=Spor(262/24)
+    S=Spor(304/24)
     for i,m in enumerate([76,79,84,83,79,76,81]): S.ind('sp',.08+i*.16,spil(m,.7),.6,.2*(-1)**i)
     S.ind('k',1.22,klak(1.,150),.9); S.ind('k',1.77,klak(1.,120),1.1); S.ind('k',1.77,brag(80,40,1.1,.5),.4); S.ind('b',1.8,brum(.9,50,.5)*np.exp(-tid(.9)*3),.5)
     B=60/138; t0=2.62; b=lambda n:t0+n*B
@@ -121,9 +121,14 @@ def klodsen():
         x=tid(.36 if t<3 else .6); S.ind('tog',t,sum(np.sin(2*np.pi*hz(m)*x)+.3*np.sin(6*np.pi*hz(m)*x) for m in(74,77,81))*np.minimum(1,x/.02)*np.minimum(1,(x[-1]-x)/.06)*.10,1.,-.3)
     for k in range(16): S.ind('bo',4.6+rng.random()*1.9,pib(.09,300,520,.5,.05)*.8,.5,rng.uniform(-.2,.9))
     x=tid(1.75); f=95+70*np.clip(x/1.4,0,1)+16*np.sin(x*9); s=2*((np.cumsum(f)/SR)%1)-1; S.ind('bil',6.42,flt(s+.6*(2*((np.cumsum(f*1.506)/SR)%1)-1),'lowpass',1300)*np.sin(np.pi*x/1.75)**.6,.24)
-    S.ind('st',8.0,stig(.75,500,6000),.10); 
-    for j,m in enumerate((48,60,64,67,72,76,79,84)): S.ind('sp',8.86+j*.028,spil(m+12,.7),.40,-.5+.14*j); S.ind('tu',8.86,tuba(36,1.0,.9),.5) if j==0 else None; S.ind('kl',8.86,klarinet(m,1.0,.5),.18)
-    S.ind('k',8.86,brag(90,42,1.3,.6),.45); S.ind('sp',9.75,spil(91,.6),.4,.3); S.ind('sp',9.95,spil(96,.6),.4,.4); slut(S,'klodsen',1.5,.24)
+    # Frida: optrækkernøglen knager, musikken holder vejret, og så drejer hun hovedet
+    for k in range(9): S.ind('noe',8.20+k*.092,tik(.95,900+(k%3)*120),.62,.15); S.ind('noe',8.20+k*.092,klak(.30,240),.30,.15)
+    S.ind('noe',9.00,klak(.8,170),.55,.1); x=tid(.30); S.ind('noe',9.00,np.sign(np.sin(2*np.pi*np.cumsum(120+90*x/.3)/SR))*np.exp(-x*7)*.10,.5)
+    S.ind('sp',9.34,spil(88,.8),.55,-.1); S.ind('sp',9.44,spil(93,.8),.50,.1)
+    for t,m in((8.35,67),(8.78,66)): S.ind('pz',t,pizz(m,.8),.42,-.2)
+    U=1.75; S.ind('st',8.0+U,stig(.75,500,6000),.10)
+    for j,m in enumerate((48,60,64,67,72,76,79,84)): S.ind('sp',8.86+U+j*.028,spil(m+12,.7),.40,-.5+.14*j); S.ind('tu',8.86+U,tuba(36,1.0,.9),.5) if j==0 else None; S.ind('kl',8.86+U,klarinet(m,1.0,.5),.18)
+    S.ind('k',8.86+U,brag(90,42,1.3,.6),.45); S.ind('sp',9.75+U,spil(91,.6),.4,.3); S.ind('sp',9.95+U,spil(96,.6),.4,.4); slut(S,'klodsen',1.5,.24)
 def kunde():
     S=Spor(270/24); B=60/112; mz=lambda t0,t1:[(t0+k*B/2) for k in range(int((t1-t0)/(B/2)))]
     def muzak(t0,t1,g=1.):
@@ -145,6 +150,8 @@ def kunde():
     S.ind('v',6.0,stig(1.5,400,8000),.16)
     for m in(38,50,51,56,57,62,63,68,69,74,75,81,82,87): S.ind('sk',7.5,stryg(m,.62,.004,.10,1.6),.62)
     S.ind('sk',7.5,brag(120,38,1.4,1.4),1.1); S.ind('sk',7.5,bliktromme(1.),.6)
+    # han vinker: dørklokken ringer pænt
+    for j,m in enumerate((88,84)): S.ind('di',7.98+j*.24,klokke(m,.9,1.6),.62,.1)
     for k in range(16): S.ind('p',9.02+k*.0385,tik(.7,1500+(k%3)*350),.5); S.ind('p',9.02+k*.0385,klak(.30,420),.30)
     for m in(88,93): S.ind('di',9.72,klokke(m,.7,2.),.5)
     S.ind('p',9.70,klak(.7,240),.5); muzak(9.95,11.2,.55); slut(S,'kunde',1.7,.30,-17.5)
