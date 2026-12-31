@@ -1,0 +1,54 @@
+/* Menuen med faner og sidefoden på alle Waslas egne sider. Punkterne står i tools/faner/menu.py */
+:root{--fane:0px}
+.top .menu.faner{display:flex;align-items:center;gap:clamp(12px,1.75vw,26px);margin-inline-start:auto;font-size:15px}
+.menu.faner[hidden]{display:none}
+.menu.faner .mi{position:relative;display:flex;align-items:center}
+.top .menu.faner>a,.top .menu.faner .mi>a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;opacity:1;font-weight:500;white-space:nowrap;text-decoration:none}
+.top .menu.faner>a::after,.top .menu.faner .mi>a::after{content:"";position:absolute;inset-inline:0;bottom:5px;height:3px;border-radius:3px;background:#ffb07c;transform:scaleX(0);transition:transform .25s}
+.top .menu.faner>a:hover::after,.top .menu.faner .mi:hover>a::after,.menu.faner>a[aria-current]::after,.menu.faner .mi>a[aria-current]::after,.menu.faner .mi>a.her::after{transform:scaleX(1)!important}
+.menu.faner>a[aria-current],.menu.faner .mi>a[aria-current],.menu.faner .mi>a.her{font-weight:700!important}
+.menu.faner button{display:grid;place-items:center;width:28px;height:44px;margin-inline-end:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.menu.faner button svg{transition:transform .25s}.menu.faner .mi:hover button svg,.menu.faner .mi.open button svg{transform:rotate(180deg)}
+.menu.faner a:focus-visible,.menu.faner button:focus-visible{outline:2px solid #ffb07c;outline-offset:3px;border-radius:8px}
+/* det, der folder sig ud */
+.menu.faner .mp{position:absolute;top:100%;inset-inline-start:-22px;z-index:5;display:flex;gap:10px;padding:14px;border-radius:20px;background:#fff;color:#131b4a;box-shadow:0 24px 70px -10px rgba(10,16,70,.42),0 0 0 1px rgba(19,27,74,.07);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .22s,visibility .18s}
+.menu.faner .mi:hover .mp,.menu.faner .mi.open .mp{opacity:1;visibility:visible;transform:none}
+.menu.faner .mi.luk .mp{opacity:0!important;visibility:hidden!important}
+.menu.faner .mp>div{min-width:216px}.menu.faner .mp.bred>div{min-width:200px}
+.menu.faner .mp p{margin:4px 12px 6px;font-size:13px;font-weight:600;color:#545e86}
+.top .menu.faner .mp a{display:block;padding:9px 12px;border-radius:12px;color:#131b4a;opacity:1;text-decoration:none;line-height:1.3;white-space:nowrap}
+.top .menu.faner .mp a:hover{background:#eef2fa;color:#1b36c8}.top .menu.faner .mp a[aria-current]{background:#eef2fa;color:#1b36c8}
+.menu.faner .mp b{display:block;font-weight:700;font-size:15.5px}.menu.faner .mp span{display:block;margin-top:1px;font-size:13.5px;color:#545e86}
+
+/* tablet og mobil: fanerne ligger som en række under navnet og ruller sidelæns */
+@media(max-width:1020px){
+ :root{--fane:54px}
+ header.top .wrap{flex-wrap:wrap;height:auto!important;min-height:72px;padding-top:12px;padding-bottom:0;row-gap:5px!important}header.top.sc .wrap,header.top.navopen .wrap{padding-bottom:12px}
+ .top .menu.faner{order:9;flex:0 0 calc(100% + 56px);width:calc(100% + 56px);margin:0 -28px;padding:0 28px 10px;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .top .menu.faner[hidden]{display:none}
+ .menu.faner::-webkit-scrollbar{display:none}
+ .menu.faner .mi{flex:none}.menu.faner button,.menu.faner .mp{display:none!important}
+ .top .menu.faner>a,.top .menu.faner .mi>a{flex:none;padding:0 16px;border-radius:999px;isolation:isolate}
+ .top .menu.faner>a::after,.top .menu.faner .mi>a::after{inset:0;height:auto;border-radius:999px;background:currentColor;opacity:.12;transform:none!important;z-index:-1}
+ .top .menu.faner>a[aria-current],.top .menu.faner .mi>a[aria-current],.top .menu.faner .mi>a.her{color:#131b4a}
+ .top .menu.faner>a[aria-current]::after,.top .menu.faner .mi>a[aria-current]::after,.top .menu.faner .mi>a.her::after{background:#ffb07c;opacity:1}
+ header.top.sc .menu.faner,header.top.navopen .menu.faner{display:none}
+ /* siderne begynder lidt længere nede, så fanerne ikke ligger oven på teksten */
+ .lhero,.chero,.khero,.mhero{padding-top:150px}
+}
+
+/* sidefoden */
+footer.ff{background:#1b36c8;color:#eef2fa;--mut:#c7d0ff;padding:64px 0 34px;border:0}
+.ff .wrap{display:block}
+.ff .mega{color:#eef2fa;font-weight:800;letter-spacing:-.06em;margin:0 0 34px}
+.ff .fk{display:grid;grid-template-columns:1.25fr repeat(5,1fr);gap:34px 26px}.ff .fk.n5{grid-template-columns:1.25fr repeat(4,1fr)}
+.ff .fk b{display:block;margin-bottom:8px;font-weight:700;font-size:16px}
+.ff .fk span.mut{display:block;margin-bottom:10px;color:#c7d0ff;font-size:15px;line-height:1.5}
+.ff .fk a{display:block;padding:4px 0;color:#dbe1ff;text-decoration:none;font-size:15px;line-height:1.35}
+.ff .fk a:hover,.ff .langs a:hover{color:#ffb07c}
+.ff .fine{margin:34px 0 0;padding:0;border:0;font-size:13.5px;color:#c7d0ff}.ff .fine+.fine{margin-top:6px}
+.ff .fine a{color:#dbe1ff}.ff .langs{border-top:1px solid #4a63e2;padding-top:22px;font-size:15px}
+@media(max-width:1000px){.ff .fk,.ff .fk.n5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.ff .fk a{display:flex!important;align-items:center;min-height:36px!important;margin:0!important;padding:0!important}.ff .langs a{min-height:44px!important}}
+@media(max-width:700px){footer.ff{padding-top:48px}.ff .fk,.ff .fk.n5{grid-template-columns:1fr 1fr;gap:26px 18px}.ff .fk .fw{grid-column:1/-1}
+ .ff .fk.n6>div:nth-child(4){grid-row:span 2}}

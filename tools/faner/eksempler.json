@@ -1,0 +1,704 @@
+{
+ "grupper": [
+  {
+   "da": "Mad og drikke",
+   "en": "Food and drink",
+   "ar": "طعام وشراب",
+   "kort": [
+    "restaurant",
+    "pizza",
+    "burger",
+    "taco",
+    "konditori",
+    "kaffe",
+    "julelatte",
+    "jul",
+    "gourmet",
+    "sodavand"
+   ]
+  },
+  {
+   "da": "Booking og service",
+   "en": "Booking and services",
+   "ar": "حجز وخدمات",
+   "kort": [
+    "frisor",
+    "skonhed",
+    "sauna",
+    "vaskeri",
+    "skraedder",
+    "smykker",
+    "ur",
+    "cykel",
+    "dyk",
+    "koreskole",
+    "kursus"
+   ]
+  },
+  {
+   "da": "Butikker",
+   "en": "Shops",
+   "ar": "متاجر",
+   "kort": [
+    "hifi",
+    "mobler",
+    "mode",
+    "sneaker",
+    "parfume"
+   ]
+  },
+  {
+   "da": "Bolig, biler og andet",
+   "en": "Homes, cars and more",
+   "ar": "عقارات وسيارات وغيرها",
+   "kort": [
+    "husmodel",
+    "nybyggeri",
+    "bil",
+    "fodbold",
+    "studie",
+    "studie-2",
+    "bureau"
+   ]
+  }
+ ],
+ "kort": {
+  "pizza": {
+   "billede": "/media/px/6223172",
+   "farver": "--cb:#f4e9d8;--ct:#1c1a17;--ca:#d2321f;--cat:#fff",
+   "skrift": "Anton",
+   "navn": "Forno 450",
+   "da": [
+    "Pizzeria",
+    "Bestilling",
+    "Bestil pizza"
+   ],
+   "en": [
+    "Pizzeria",
+    "Ordering"
+   ],
+   "ar": [
+    "مطعم بيتزا",
+    "طلب"
+   ]
+  },
+  "sauna": {
+   "billede": "/media/px/13286770",
+   "farver": "--cb:#161412;--ct:#efe7dc;--ca:#ff7a3d;--cat:#161412",
+   "skrift": "Syne",
+   "navn": "Hede",
+   "da": [
+    "Sauna ved havnen",
+    "Booking",
+    "Book saunatid"
+   ],
+   "en": [
+    "Harbour sauna",
+    "Booking"
+   ],
+   "ar": [
+    "ساونا على الميناء",
+    "حجز"
+   ]
+  },
+  "julelatte": {
+   "billede": "/media/px/16466496",
+   "farver": "--cb:#b3261e;--ct:#fff6ea;--ca:#fff6ea;--cat:#b3261e",
+   "skrift": "Bricolage Grotesque",
+   "navn": "Kaffebaren",
+   "da": [
+    "Kaffebar",
+    "Bestilling",
+    "Bestil til afhentning"
+   ],
+   "en": [
+    "Coffee bar",
+    "Ordering"
+   ],
+   "ar": [
+    "مقهى",
+    "طلب"
+   ]
+  },
+  "restaurant": {
+   "billede": "/media/px/32401042",
+   "farver": "--cb:#f3ebe0;--ct:#2b1a12;--ca:#9c3d1c;--cat:#fff",
+   "skrift": "Playfair Display",
+   "navn": "Sahten",
+   "da": [
+    "Libanesisk restaurant",
+    "Booking",
+    "Book bord"
+   ],
+   "en": [
+    "Lebanese restaurant",
+    "Booking"
+   ],
+   "ar": [
+    "مطعم لبناني",
+    "حجز"
+   ]
+  },
+  "frisor": {
+   "billede": "/media/px/9992820",
+   "farver": "--cb:#ece9e2;--ct:#121212;--ca:#121212;--cat:#ece9e2",
+   "skrift": "Space Grotesk",
+   "navn": "Salon Klip",
+   "da": [
+    "Frisør og barber",
+    "Booking",
+    "Book tid"
+   ],
+   "en": [
+    "Hairdresser and barber",
+    "Booking"
+   ],
+   "ar": [
+    "حلاق وباربر",
+    "حجز"
+   ]
+  },
+  "konditori": {
+   "billede": "/media/px/2245293",
+   "farver": "--cb:#fbeef0;--ct:#4a2a2a;--ca:#b84a64;--cat:#fff",
+   "skrift": "Fraunces",
+   "navn": "Bager Holm",
+   "da": [
+    "Bageri og konditori",
+    "Bestilling",
+    "Bestil til afhentning"
+   ],
+   "en": [
+    "Bakery and patisserie",
+    "Ordering"
+   ],
+   "ar": [
+    "مخبز وحلويات",
+    "طلب"
+   ]
+  },
+  "bil": {
+   "billede": "/media/px/40895083",
+   "farver": "--cb:#0b0b0c;--ct:#f2f2f2;--ca:#e10600;--cat:#fff",
+   "skrift": "Barlow Condensed",
+   "navn": "Nordhavn Biler",
+   "da": [
+    "Bilforhandler",
+    "Kontakt",
+    "Book prøvetur"
+   ],
+   "en": [
+    "Car dealer",
+    "Contact"
+   ],
+   "ar": [
+    "معرض سيارات",
+    "تواصل"
+   ]
+  },
+  "skonhed": {
+   "billede": "/media/px/4207234",
+   "farver": "--cb:#f4ebe6;--ct:#3d2e2a;--ca:#955f50;--cat:#ffffff",
+   "skrift": "Cormorant Garamond",
+   "navn": "Glød",
+   "da": [
+    "Skønhedsklinik",
+    "Booking",
+    "Book behandling"
+   ],
+   "en": [
+    "Beauty clinic",
+    "Booking"
+   ],
+   "ar": [
+    "عيادة تجميل",
+    "حجز"
+   ]
+  },
+  "taco": {
+   "billede": "/media/px/8448169",
+   "farver": "--cb:#1f5c4a;--ct:#fbe9d2;--ca:#ff7aa8;--cat:#1b1b1b",
+   "skrift": "Bowlby One",
+   "navn": "Luna Taquería",
+   "da": [
+    "Tacobar",
+    "Bestilling",
+    "Bestil tacos"
+   ],
+   "en": [
+    "Taco bar",
+    "Ordering"
+   ],
+   "ar": [
+    "مطعم تاكو",
+    "طلب"
+   ]
+  },
+  "sneaker": {
+   "billede": "/media/px/sko-trappe",
+   "farver": "--cb:#1d3cff;--ct:#ffffff;--ca:#d7ff3a;--cat:#111",
+   "skrift": "Anton",
+   "navn": "Løb",
+   "da": [
+    "Sneakers og løbesko",
+    "Webshop",
+    "Shop sko"
+   ],
+   "en": [
+    "Sneakers and running shoes",
+    "Web shop"
+   ],
+   "ar": [
+    "أحذية رياضية وجري",
+    "متجر إلكتروني"
+   ]
+  },
+  "dyk": {
+   "billede": "/media/px/11481753",
+   "farver": "--cb:#062a3a;--ct:#e6f6f7;--ca:#39d0c7;--cat:#062a3a",
+   "skrift": "Unbounded",
+   "navn": "Dybde",
+   "da": [
+    "Dykkerskole",
+    "Booking",
+    "Book kursus"
+   ],
+   "en": [
+    "Diving school",
+    "Booking"
+   ],
+   "ar": [
+    "مدرسة غوص",
+    "حجز"
+   ]
+  },
+  "mode": {
+   "billede": "/media/px/5490970",
+   "farver": "--cb:#f6f4f0;--ct:#111111;--ca:#111111;--cat:#f6f4f0",
+   "skrift": "Bodoni Moda",
+   "navn": "Søm",
+   "da": [
+    "Tøjbutik",
+    "Webshop",
+    "Shop tøjet"
+   ],
+   "en": [
+    "Clothing store",
+    "Web shop"
+   ],
+   "ar": [
+    "متجر ملابس",
+    "متجر إلكتروني"
+   ]
+  },
+  "koreskole": {
+   "billede": "/media/px/9518018",
+   "farver": "--cb:#ffd400;--ct:#111111;--ca:#111111;--cat:#ffd400",
+   "skrift": "Archivo Black",
+   "navn": "Grønt Lys Køreskole",
+   "da": [
+    "Køreskole",
+    "Booking",
+    "Book køretime"
+   ],
+   "en": [
+    "Driving school",
+    "Booking"
+   ],
+   "ar": [
+    "مدرسة قيادة",
+    "حجز"
+   ]
+  },
+  "smykker": {
+   "billede": "/media/px/6262837",
+   "farver": "--cb:#faf7f2;--ct:#1a1a1a;--ca:#1a1a1a;--cat:#faf7f2",
+   "skrift": "Italiana",
+   "navn": "Aurum",
+   "da": [
+    "Guldsmed",
+    "Booking",
+    "Book en snak"
+   ],
+   "en": [
+    "Goldsmith",
+    "Booking"
+   ],
+   "ar": [
+    "صائغ",
+    "حجز"
+   ]
+  },
+  "studie": {
+   "billede": "/media/px/studie1",
+   "farver": "--cb:#3d5251;--ct:#e9e4d4;--ca:#e9e4d4;--cat:#3d5251",
+   "skrift": "",
+   "navn": "Studio Nord",
+   "da": [
+    "Mix og master på siden",
+    "Kontakt",
+    "Tænd pulten"
+   ],
+   "en": [
+    "Mix and master on the page",
+    "Contact"
+   ],
+   "ar": [
+    "ميكس وماسترينغ",
+    "تواصل"
+   ],
+   "branche": {
+    "da": "Lydstudie",
+    "en": "Sound studio",
+    "ar": "استوديو صوت"
+   }
+  },
+  "studie-2": {
+   "billede": "/media/px/studie2",
+   "farver": "--cb:#d9e2e5;--ct:#14224d;--ca:#14224d;--cat:#d9e2e5",
+   "skrift": "",
+   "navn": "Halvtone",
+   "da": [
+    "Følg lyden til master",
+    "Kontakt",
+    "Start lyden"
+   ],
+   "en": [
+    "Follow the sound to the master",
+    "Contact"
+   ],
+   "ar": [
+    "ميكس وماسترينغ",
+    "تواصل"
+   ],
+   "branche": {
+    "da": "Lydstudie, nr. 2",
+    "en": "Sound studio, no. 2",
+    "ar": "استوديو صوت، مثال ثانٍ"
+   }
+  },
+  "burger": {
+   "billede": "/media/px/27098510",
+   "farver": "--cb:#ffd23f;--ct:#111111;--ca:#111111;--cat:#ffd23f",
+   "skrift": "Bebas Neue",
+   "navn": "Grill 42",
+   "da": [
+    "Burgerbar",
+    "Bestilling",
+    "Bestil burger"
+   ],
+   "en": [
+    "Burger bar",
+    "Ordering"
+   ],
+   "ar": [
+    "مطعم برغر",
+    "طلب"
+   ]
+  },
+  "husmodel": {
+   "billede": "/media/px/280222",
+   "farver": "--cb:#f3f1ec;--ct:#1f2a2e;--ca:#2f4a52;--cat:#fff",
+   "skrift": "DM Serif Display",
+   "navn": "Atrium Bolig",
+   "da": [
+    "Ejendomsmægler",
+    "Booking",
+    "Book fremvisning"
+   ],
+   "en": [
+    "Estate agent",
+    "Booking"
+   ],
+   "ar": [
+    "وكيل عقارات",
+    "حجز"
+   ]
+  },
+  "vaskeri": {
+   "billede": "/media/px/2347642",
+   "farver": "--cb:#dff1ff;--ct:#0d2a4a;--ca:#1a63ea;--cat:#ffffff",
+   "skrift": "Nunito",
+   "navn": "Skum",
+   "da": [
+    "Vaskeri og rens",
+    "Booking",
+    "Book afhentning"
+   ],
+   "en": [
+    "Laundry and dry cleaning",
+    "Booking"
+   ],
+   "ar": [
+    "مغسلة وتنظيف جاف",
+    "حجز"
+   ]
+  },
+  "hifi": {
+   "billede": "/media/px/8533553",
+   "farver": "--cb:#1a1713;--ct:#efe3cc;--ca:#f2a93b;--cat:#1a1713",
+   "skrift": "Space Grotesk",
+   "navn": "Falk Hi-Fi",
+   "da": [
+    "Hi-fi og plader",
+    "Webshop",
+    "Se pladerne"
+   ],
+   "en": [
+    "Hi-fi and records",
+    "Web shop"
+   ],
+   "ar": [
+    "أجهزة صوت وأسطوانات",
+    "متجر إلكتروني"
+   ]
+  },
+  "gourmet": {
+   "billede": "/media/px/38179370k",
+   "farver": "--cb:#14120f;--ct:#ece4d6;--ca:#c9a45c;--cat:#14120f",
+   "skrift": "Cormorant Garamond",
+   "navn": "Markhuset",
+   "da": [
+    "Gårdbutik og delikatesser",
+    "Webshop",
+    "Se varerne"
+   ],
+   "en": [
+    "Farm shop and deli",
+    "Web shop"
+   ],
+   "ar": [
+    "متجر مزرعة وأطعمة فاخرة",
+    "متجر إلكتروني"
+   ]
+  },
+  "bureau": {
+   "billede": "/media/px/4857757",
+   "farver": "--cb:#ffffff;--ct:#111111;--ca:#ff4d2e;--cat:#111111",
+   "skrift": "Space Grotesk",
+   "navn": "Kant Studio",
+   "da": [
+    "Designstudie",
+    "Kontakt",
+    "Fortæl om jeres projekt"
+   ],
+   "en": [
+    "Design studio",
+    "Contact"
+   ],
+   "ar": [
+    "استوديو تصميم",
+    "تواصل"
+   ]
+  },
+  "cykel": {
+   "billede": "/media/px/11526454",
+   "farver": "--cb:#fff3e3;--ct:#14213d;--ca:#ff6b1a;--cat:#111111",
+   "skrift": "Archivo Black",
+   "navn": "Tråd Cykler",
+   "da": [
+    "Cykelværksted",
+    "Booking",
+    "Book værksted"
+   ],
+   "en": [
+    "Bike workshop",
+    "Booking"
+   ],
+   "ar": [
+    "ورشة دراجات",
+    "حجز"
+   ]
+  },
+  "fodbold": {
+   "billede": "/media/px/fodbold-hold",
+   "farver": "--cb:#0d5a32;--ct:#ffffff;--ca:#f2c230;--cat:#111",
+   "skrift": "Bebas Neue",
+   "navn": "Eksempelby BK",
+   "da": [
+    "Fodboldklub",
+    "Kontakt",
+    "Bliv medlem"
+   ],
+   "en": [
+    "Football club",
+    "Contact"
+   ],
+   "ar": [
+    "نادي كرة قدم",
+    "تواصل"
+   ]
+  },
+  "jul": {
+   "billede": "/media/px/14829096",
+   "farver": "--cb:#0f3b2c;--ct:#f6eedd;--ca:#d7a742;--cat:#10261d",
+   "skrift": "Fraunces",
+   "navn": "Vinterhaven",
+   "da": [
+    "Julecafé",
+    "Booking",
+    "Book bord"
+   ],
+   "en": [
+    "Christmas café",
+    "Booking"
+   ],
+   "ar": [
+    "مقهى عيد الميلاد",
+    "حجز"
+   ]
+  },
+  "kaffe": {
+   "billede": "/media/px/4264047",
+   "farver": "--cb:#efe6da;--ct:#2a1d16;--ca:#6b3f26;--cat:#fff",
+   "skrift": "DM Serif Display",
+   "navn": "Brænderiet",
+   "da": [
+    "Kafferisteri",
+    "Webshop",
+    "Køb kaffe"
+   ],
+   "en": [
+    "Coffee roastery",
+    "Web shop"
+   ],
+   "ar": [
+    "محمصة قهوة",
+    "متجر إلكتروني"
+   ]
+  },
+  "kursus": {
+   "billede": "/media/px/7541982",
+   "farver": "--cb:#f5f2ea;--ct:#111111;--ca:#2140ff;--cat:#fff",
+   "skrift": "Space Grotesk",
+   "navn": "Transportskolen",
+   "da": [
+    "Kursuscenter for chauffører",
+    "Booking",
+    "Tilmeld kursus"
+   ],
+   "en": [
+    "Training centre for drivers",
+    "Booking"
+   ],
+   "ar": [
+    "مركز تدريب للسائقين",
+    "حجز"
+   ]
+  },
+  "mobler": {
+   "billede": "/media/px/4857757",
+   "farver": "--cb:#ece5d8;--ct:#2d2a24;--ca:#66744a;--cat:#ffffff",
+   "skrift": "Fraunces",
+   "navn": "Rum",
+   "da": [
+    "Møbler og indretning",
+    "Webshop",
+    "Se møblerne"
+   ],
+   "en": [
+    "Furniture and interiors",
+    "Web shop"
+   ],
+   "ar": [
+    "أثاث وديكور",
+    "متجر إلكتروني"
+   ]
+  },
+  "nybyggeri": {
+   "billede": "/media/px/7937283",
+   "farver": "--cb:#eef0ea;--ct:#1d2b22;--ca:#3b6b4a;--cat:#fff",
+   "skrift": "Fraunces",
+   "navn": "Søbredden",
+   "da": [
+    "Nyt boligområde",
+    "Booking",
+    "Book rådgivning"
+   ],
+   "en": [
+    "New housing area",
+    "Booking"
+   ],
+   "ar": [
+    "مشروع سكني جديد",
+    "حجز"
+   ]
+  },
+  "parfume": {
+   "billede": "/media/px/1653085",
+   "farver": "--cb:#f6e6e4;--ct:#3a2328;--ca:#8e3b4e;--cat:#fff",
+   "skrift": "Cormorant Garamond",
+   "navn": "Note",
+   "da": [
+    "Parfumeri",
+    "Webshop",
+    "Find din duft"
+   ],
+   "en": [
+    "Perfumery",
+    "Web shop"
+   ],
+   "ar": [
+    "متجر عطور",
+    "متجر إلكتروني"
+   ]
+  },
+  "skraedder": {
+   "billede": "/media/px/6764997",
+   "farver": "--cb:#f1eee8;--ct:#1d2433;--ca:#1d2433;--cat:#f1eee8",
+   "skrift": "Libre Baskerville",
+   "navn": "Nål og Tråd",
+   "da": [
+    "Skrædder",
+    "Booking",
+    "Book prøvning"
+   ],
+   "en": [
+    "Tailor",
+    "Booking"
+   ],
+   "ar": [
+    "خيّاط",
+    "حجز"
+   ]
+  },
+  "sodavand": {
+   "billede": "/media/px/8792418",
+   "farver": "--cb:#d7f25c;--ct:#1b1440;--ca:#6c3bff;--cat:#fff",
+   "skrift": "Bricolage Grotesque",
+   "navn": "Smedjebrus",
+   "da": [
+    "Lokalt bryggeri",
+    "Webshop",
+    "Køb en kasse"
+   ],
+   "en": [
+    "Local brewery",
+    "Web shop"
+   ],
+   "ar": [
+    "مصنع مشروبات محلي",
+    "متجر إلكتروني"
+   ]
+  },
+  "ur": {
+   "billede": "/media/px/8327880",
+   "farver": "--cb:#0e1a2b;--ct:#e9e2d0;--ca:#c8a35a;--cat:#0e1a2b",
+   "skrift": "Marcellus",
+   "navn": "Hora",
+   "da": [
+    "Urmager",
+    "Booking",
+    "Book service"
+   ],
+   "en": [
+    "Watchmaker",
+    "Booking"
+   ],
+   "ar": [
+    "ساعاتي",
+    "حجز"
+   ]
+  }
+ }
+}

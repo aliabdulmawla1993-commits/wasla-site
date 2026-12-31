@@ -1,0 +1,371 @@
+{
+ "da": {
+  "h": [
+   "",
+   "Synlig",
+   "Alt-i-én",
+   "Vækst",
+   "Komplet"
+  ],
+  "r": [
+   [
+    "Google-profil holdt ved lige",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Vi svarer på anmeldelser",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Anmeldelsesskilt og kort (NFC og QR)",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Månedlig rapport",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Én fast kontaktperson",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Hjemmeside med booking",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Fotodag ved start",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Opslag på sociale medier",
+    "–",
+    "3 om ugen",
+    "5 om ugen",
+    "1 om dagen"
+   ],
+   [
+    "Videoer",
+    "–",
+    "–",
+    "1 om måneden",
+    "1 om ugen"
+   ],
+   [
+    "Lokale sider til jeres byer",
+    "–",
+    "–",
+    "4",
+    "4"
+   ],
+   [
+    "Hjemmeside på flere sprog",
+    "–",
+    "–",
+    "2 sprog",
+    "2 sprog"
+   ],
+   [
+    "AI-assistent til chat, beskeder og telefon",
+    "Tilvalg",
+    "Tilvalg",
+    "Chat + 200 min. telefon",
+    "Chat + 500 min. telefon"
+   ],
+   [
+    "Bogføring",
+    "Tilvalg",
+    "Tilvalg",
+    "Tilvalg",
+    "Inkluderet"
+   ],
+   [
+    "Support",
+    "Mail",
+    "Mail",
+    "1 time/md.",
+    "3 timer/md."
+   ],
+   [
+    "Strategimøde",
+    "–",
+    "–",
+    "–",
+    "Hvert kvartal"
+   ],
+   [
+    "Pris pr. måned",
+    "1.795 kr.",
+    "3.495 kr.",
+    "6.995 kr.",
+    "11.995 kr."
+   ]
+  ]
+ },
+ "ar": {
+  "h": [
+   "",
+   "مرئي",
+   "الكل في واحد",
+   "نمو",
+   "متكامل"
+  ],
+  "r": [
+   [
+    "ملف غوغل مع المتابعة",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "نرد على التقييمات",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "لافتة وبطاقات تقييم NFC و QR",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "تقرير شهري",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "شخص اتصال ثابت",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "موقع مع حجز",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "يوم تصوير في البداية",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "منشورات على التواصل",
+    "–",
+    "3 أسبوعياً",
+    "5 أسبوعياً",
+    "1 يومياً"
+   ],
+   [
+    "فيديوهات",
+    "–",
+    "–",
+    "1 شهرياً",
+    "1 أسبوعياً"
+   ],
+   [
+    "صفحات محلية لمدنكم",
+    "–",
+    "–",
+    "4",
+    "4"
+   ],
+   [
+    "موقع بعدة لغات",
+    "–",
+    "–",
+    "لغتان",
+    "لغتان"
+   ],
+   [
+    "مساعد ذكي للدردشة والرسائل والهاتف",
+    "إضافة",
+    "إضافة",
+    "دردشة + 200 دقيقة",
+    "دردشة + 500 دقيقة"
+   ],
+   [
+    "المحاسبة",
+    "إضافة",
+    "إضافة",
+    "إضافة",
+    "مشمولة"
+   ],
+   [
+    "الدعم",
+    "بريد",
+    "بريد",
+    "ساعة شهرياً",
+    "3 ساعات شهرياً"
+   ],
+   [
+    "اجتماع استراتيجي",
+    "–",
+    "–",
+    "–",
+    "كل ربع سنة"
+   ],
+   [
+    "السعر الشهري",
+    "1.795 كرونة",
+    "3.495 كرونة",
+    "6.995 كرونة",
+    "11.995 كرونة"
+   ]
+  ]
+ },
+ "en": {
+  "h": [
+   "",
+   "Visible",
+   "All-in-one",
+   "Growth",
+   "Complete"
+  ],
+  "r": [
+   [
+    "Google profile maintained",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "We reply to reviews",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Review stand and cards (NFC and QR)",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Monthly report",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "One dedicated contact",
+    "✓",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Website with booking",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Photo day to start",
+    "–",
+    "✓",
+    "✓",
+    "✓"
+   ],
+   [
+    "Social media posts",
+    "–",
+    "3 per week",
+    "5 per week",
+    "1 per day"
+   ],
+   [
+    "Videos",
+    "–",
+    "–",
+    "1 per month",
+    "1 per week"
+   ],
+   [
+    "Local pages for your towns",
+    "–",
+    "–",
+    "4",
+    "4"
+   ],
+   [
+    "Website in several languages",
+    "–",
+    "–",
+    "2 languages",
+    "2 languages"
+   ],
+   [
+    "AI assistant for chat, messages and phone",
+    "Add-on",
+    "Add-on",
+    "Chat + 200 phone min",
+    "Chat + 500 phone min"
+   ],
+   [
+    "Bookkeeping",
+    "Add-on",
+    "Add-on",
+    "Add-on",
+    "Included"
+   ],
+   [
+    "Support",
+    "Email",
+    "Email",
+    "1 hour/month",
+    "3 hours/month"
+   ],
+   [
+    "Strategy meeting",
+    "–",
+    "–",
+    "–",
+    "Every quarter"
+   ],
+   [
+    "Price per month",
+    "DKK 1,795",
+    "DKK 3,495",
+    "DKK 6,995",
+    "DKK 11,995"
+   ]
+  ]
+ }
+}

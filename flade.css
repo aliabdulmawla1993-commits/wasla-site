@@ -5,7 +5,8 @@
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ac)}
 .top .menu{margin-inline-start:auto}.top .menu a{color:var(--ac);opacity:.85}.top .menu a:hover{opacity:1;color:var(--ac)}
 .pill{background:var(--mint);color:#131b4a;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;white-space:nowrap}
-@media(max-width:860px){.top .menu{display:none}.top .pill{margin-inline-start:auto}}
+/* toppen ligger fast, så fanerne kan folde sig sammen på mobil, uden at siden hopper */
+.top{position:fixed;inset:0 0 auto 0;background:rgba(238,242,250,.97)}body{padding-top:calc(73px + var(--fane,0px))}
 h1{font-weight:800;letter-spacing:-.045em;line-height:1;font-size:clamp(40px,6vw,80px)}
 h1 em,h2 em{font-style:normal;color:var(--ac)}
 h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(32px,4.2vw,58px)}

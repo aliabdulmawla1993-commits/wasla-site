@@ -3,11 +3,11 @@
   var C = window.WASLA_CONFIG || {};
   var lang = (document.documentElement.lang || 'da').slice(0, 2);
   var X = {
-    da: { m: ['Eksempler', 'Cases', 'Ydelser', 'Priser', 'Om Ali'], book: 'Book en snak', ring: 'Ring', menu: 'Menu', close: 'Luk menu', call: 'Ring til Wasla',
+    da: { book: 'Book en snak', ring: 'Ring', menu: 'Menu', close: 'Luk menu', call: 'Ring til Wasla',
       cTxt: 'Må vi bruge cookies til statistik (Google Analytics)? Du kan altid ændre dit valg under Cookies nederst på siden.', yes: 'Ja tak', no: 'Nej tak', more: 'Læs mere', ck: 'Cookies', priv: '/privatliv.html' },
-    en: { m: ['Examples', 'Cases', 'Services', 'Prices', 'About Ali'], book: 'Book a chat', ring: 'Call', menu: 'Menu', close: 'Close menu', call: 'Call Wasla',
+    en: { book: 'Book a chat', ring: 'Call', menu: 'Menu', close: 'Close menu', call: 'Call Wasla',
       cTxt: 'May we use cookies for statistics (Google Analytics)? You can change your choice any time under Cookies at the bottom of the page.', yes: 'Yes', no: 'No thanks', more: 'Read more', ck: 'Cookies', priv: '/privatliv.html' },
-    ar: { m: ['أمثلة', 'أعمالنا', 'الخدمات', 'الأسعار', 'عن علي'], book: 'احجز محادثة', ring: 'اتصل', menu: 'القائمة', close: 'إغلاق القائمة', call: 'اتصل بوصلة',
+    ar: { book: 'احجز محادثة', ring: 'اتصل', menu: 'القائمة', close: 'إغلاق القائمة', call: 'اتصل بوصلة',
       cTxt: 'هل تسمح لنا باستخدام ملفات تعريف الارتباط للإحصاءات (Google Analytics)؟ يمكنك تغيير اختيارك في أي وقت من رابط «الكوكيز» أسفل الصفحة.', yes: 'نعم', no: 'لا شكرًا', more: 'اقرأ المزيد', ck: 'الكوكيز', priv: '/privatliv.html' }
   }[lang] || null;
   if (!X) return;
@@ -96,20 +96,22 @@
     '.mnav .sheet{background:#1b36c8;color:#eef2fa;padding:92px 24px 28px;display:flex;flex-direction:column;transform:translateY(-16px);transition:transform .35s cubic-bezier(.2,.75,.15,1);border-radius:0 0 26px 26px;max-height:100dvh;overflow:auto}' +
     '.mnav.open .sheet{transform:none}.mnav .sheet a{font:700 28px/1.15 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(238,242,250,.12)}' +
     '.mnav .sheet a.cta{margin-top:22px;border:0;background:#ffb07c;color:#1b36c8;border-radius:99px;text-align:center;font-size:18px;padding:16px}' +
+    '.mnav .mg{border-bottom:1px solid rgba(238,242,250,.12)}.mnav .mgt{display:flex;align-items:center}.mnav .sheet .mgt a{flex:1;border:0}.mnav .mgt button{flex:none;display:grid;place-items:center;width:52px;height:52px;margin-inline-end:-10px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.mnav .mgt svg{width:20px;height:20px;transition:transform .25s}.mnav .mgt button[aria-expanded="true"] svg{transform:rotate(180deg)}' +
+    '.mnav .mgu{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:0 0 16px}.mnav .mgu[hidden]{display:none}.mnav .sheet .mgu a{display:block;border:0;padding:8px 0;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:0}.mnav .mgu span{display:block;margin-top:2px;font-weight:400;font-size:14px;color:#c7d0ff}.mnav .sheet button:focus-visible{outline:2px solid #ffb07c}' +
     '.mnav .sheet a:focus-visible,.burger:focus-visible,.htel:focus-visible{outline:2px solid #ffb07c;outline-offset:3px}' +
     'header.top.navopen{z-index:2147482600!important;transform:none!important;background:transparent!important;box-shadow:none!important}' +
     'header.top.navopen,header.top.navopen a,header.top.navopen .logo,header.top.navopen .brand{color:#eef2fa!important}' +
     'html.navlock,html.navlock body{overflow:hidden!important}html.navlock .bbar,html.navlock #wc-b,html.navlock .wcons{display:none!important}' +
     '.bbar{display:none}' +
-    '@media(max-width:860px){.burger,.htel{display:flex}.burger{margin-inline-start:4px}.htel{margin-inline-start:auto}header.top .wrap{gap:10px!important}header.top .wrap>.pill{display:none}header.top .wrap>.tel{display:none}' +
+    '@media(max-width:1020px){.burger,.htel{display:flex}.burger{margin-inline-start:4px}.htel{margin-inline-start:auto}header.top .wrap{column-gap:10px!important}header.top .wrap>.pill{display:none}header.top .wrap>.tel{display:none}' +
     'html.has-bbar .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147482000;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,42,160,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(238,242,250,.12)}' +
     '.bbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;font:700 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;color:#eef2fa;border:1.5px solid rgba(238,242,250,.4)}' +
     '.bbar a.b{background:#ffb07c;color:#1b36c8;border-color:#ffb07c}.bbar svg{width:18px;height:18px}' +
     'html.has-bbar footer.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}html.has-bbar #wc-b{display:none!important}}';
   document.head.appendChild(css);
   var PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
-  var home = document.getElementById('arbejde') ? '' : (lang === 'da' ? '/' : '/' + lang + '/');
-  var kontakt = document.getElementById('kontakt') ? '#kontakt' : home + '#kontakt';
+  var home = lang === 'da' ? '/' : '/' + lang + '/';
+  var kontakt = document.getElementById('kontakt') ? '#kontakt' : home + (lang === 'da' ? 'kontakt/' : 'contact/');
 
   if (hasMenu && !document.getElementById('mnav')) {
     var t = document.createElement('a'); t.className = 'htel'; t.href = TEL; t.setAttribute('aria-label', X.call); t.dataset.place = 'header'; t.innerHTML = PH; wrap.appendChild(t);
@@ -118,20 +120,50 @@
     wrap.appendChild(b);
     var ov = document.createElement('div'); ov.className = 'mnav'; ov.id = 'mnav';
     var sheet = document.createElement('nav'); sheet.className = 'sheet'; sheet.setAttribute('aria-label', X.menu);
-    ['#arbejde', '#cases', '#ydelser', '#priser', '#om'].forEach(function (h, i) { var a = document.createElement('a'); a.href = home + h; a.textContent = X.m[i]; sheet.appendChild(a); });
-    var c = document.createElement('a'); c.href = kontakt; c.className = 'cta'; c.textContent = X.book; sheet.appendChild(c);
+    /* punkterne er de samme som i fanerne øverst; en fane med undersider kan foldes ud */
+    var fyld = function () {
+      var m = wrap.querySelector('.menu:not([hidden])'); sheet.textContent = '';
+      [].slice.call(m.children).forEach(function (n, i) {
+        if (n.tagName === 'A') { var x = n.cloneNode(true); x.removeAttribute('class'); sheet.appendChild(x); return; }
+        var g = document.createElement('div'), t = document.createElement('div'), l = n.querySelector('a').cloneNode(true), k = n.querySelector('button').cloneNode(true), u = document.createElement('div');
+        g.className = 'mg'; t.className = 'mgt'; u.className = 'mgu'; u.id = 'mgu' + i; l.removeAttribute('class');
+        [].slice.call(n.querySelectorAll('.mp a')).forEach(function (a) { var c = a.cloneNode(true); u.appendChild(c); });
+        var aaben = !!n.querySelector('.mp a[aria-current]'); u.hidden = !aaben; k.setAttribute('aria-controls', u.id); k.setAttribute('aria-expanded', String(aaben));
+        k.addEventListener('click', function () { u.hidden = !u.hidden; k.setAttribute('aria-expanded', String(!u.hidden)); });
+        t.appendChild(l); t.appendChild(k); g.appendChild(t); g.appendChild(u); sheet.appendChild(g);
+      });
+      var c = document.createElement('a'); c.href = kontakt; c.className = 'cta'; c.textContent = X.book; sheet.appendChild(c);
+    };
     ov.appendChild(sheet); document.body.appendChild(ov);
     var header = wrap.closest('header');
     var set = function (open) {
       ov.classList.toggle('open', open); header.classList.toggle('navopen', open);
       document.documentElement.classList.toggle('navlock', open);
+      if (open) fyld();
       b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? X.close : X.menu);
       if (open) { var f = sheet.querySelector('a'); if (f) f.focus({ preventScroll: true }); }
     };
     b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
     ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) { set(false); b.focus(); } });
-    window.addEventListener('resize', function () { if (innerWidth > 860 && ov.classList.contains('open')) set(false); });
+    window.addEventListener('resize', function () { if (innerWidth > 1020 && ov.classList.contains('open')) set(false); });
+  }
+
+  /* ---------- Fanerne på computer: pilen folder ud, og Escape eller et klik udenfor lukker ---------- */
+  var MI = [].slice.call(document.querySelectorAll('.menu.faner .mi'));
+  function luk(undtagen) { MI.forEach(function (m) { if (m !== undtagen) { m.classList.remove('open'); m.querySelector('button').setAttribute('aria-expanded', 'false'); } }); }
+  MI.forEach(function (m) {
+    var k = m.querySelector('button');
+    k.addEventListener('click', function () { var on = !m.classList.contains('open'); luk(); m.classList.toggle('luk', !on); m.classList.toggle('open', on); k.setAttribute('aria-expanded', String(on)); });
+    m.addEventListener('mouseleave', function () { m.classList.remove('luk'); });
+    m.addEventListener('focusout', function (e) { if (!m.contains(e.relatedTarget)) luk(); });
+  });
+  if (MI.length) {
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; MI.forEach(function (m) { if (m.matches(':hover')) m.classList.add('luk'); if (m.classList.contains('open')) { m.querySelector('button').focus(); } }); luk(); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.mi')) luk(); });
+    /* på mobil rulles den valgte fane ind, så man kan se, hvor man er */
+    var nu = document.querySelector('.menu.faner:not([hidden])>[aria-current],.menu.faner:not([hidden]) .mi>a[aria-current],.menu.faner:not([hidden]) .mi>a.her'), fm = nu && nu.closest('.menu');
+    if (fm && fm.scrollWidth > fm.clientWidth) { var r = nu.getBoundingClientRect(), f = fm.getBoundingClientRect(); fm.scrollLeft += r.left + r.width / 2 - f.left - f.width / 2; }
   }
 
   /* ---------- Topbjælken får baggrund, når man ruller. Også uden fx.js og med "reducer bevægelse" ---------- */
@@ -147,7 +179,7 @@
 
   /* ---------- Fast bundbjælke på forsiden og branchesiderne (mobil) ---------- */
   var p = location.pathname;
-  if (/^\/(index\.html)?$|^\/(en|ar)\/(index\.html)?$|^\/(hjemmeside-til|webdesigner|case)-[^/]+\/|^\/hvad-koster-en-hjemmeside\/|^\/saelg-selv\/|^\/(some|skabeloner|sammen)(\.html)?$/.test(p)) {
+  if (/^\/(index\.html)?$|^\/(en|ar)\/(index\.html)?$|^\/(hjemmeside-til|webdesigner|case)-[^/]+\/|^\/hvad-koster-en-hjemmeside\/|^\/saelg-selv\/|^\/(some|skabeloner|sammen)(\.html)?$/.test(p) || document.documentElement.hasAttribute('data-bjaelke')) {
     document.documentElement.classList.add('has-bbar');
     var bar = document.createElement('div'); bar.className = 'bbar';
     bar.innerHTML = '<a href="' + TEL + '" data-place="bundbjaelke">' + PH + X.ring + '</a><a class="b" href="' + kontakt + '" data-wchat="book" data-place="bundbjaelke">' + X.book + '</a>';

@@ -6,7 +6,7 @@
 
   /* ---------- sprog ---------- */
   if (L !== 'da') { alle('[data-t]').forEach(function (e) { if (T[e.dataset.t] != null) e.innerHTML = T[e.dataset.t]; }); document.title = T.titel; $('b').value = T.emne + '\n'; $('print').textContent = T.print;
-    alle('header.top a[href^="/"], footer a[href="/"]').forEach(function (a) { a.setAttribute('href', '/' + L + a.getAttribute('href')); }); }
+    alle('header.top .menu[data-l], footer[data-l]').forEach(function (n) { n.hidden = n.dataset.l !== L; }); document.querySelector('header.top .logo').href = '/' + L + '/'; }
   alle('[data-sp]').forEach(function (a) { if (a.dataset.sp === L) a.setAttribute('aria-current', 'true'); });
   rod.classList.remove('skift');
   /* vælger man en pris, skriver leads.js den ind i beskeden. Vores egen linje fjernes først, så emnet ikke står dobbelt */

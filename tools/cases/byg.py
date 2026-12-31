@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bygger kortene til cases ét sted fra: tools/cases/kort.json
 
-- /cases/, /en/cases/ og /ar/cases/: alle cases i grupper. Top, kontakt og sidefod hentes fra forsiden på samme sprog.
+- /cases/, /en/cases/ og /ar/cases/: alle cases i grupper. Kontakten hentes fra forsiden på samme sprog, menu og sidefod fra tools/faner/menu.py.
 - Forsiderne: kortene fra "forside" i kort.json. Kun teksten mellem de to cases-mærker bliver skiftet.
 - /cases/<kunde>/ på de tre sprog: siderne om rigtige forretninger, fra tools/cases/kunder.json.
 
@@ -10,6 +10,8 @@ Kør: python3 tools/cases/byg.py            (bagefter: git diff)
 """
 import html, json, os, re, sys
 ROD = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(ROD, 'tools/faner'))
+import menu as M  # menuen og sidefoden er de samme på alle sider
 D = json.load(open(os.path.join(ROD, 'tools/cases/kort.json'), encoding='utf8'))
 KUNDER = json.load(open(os.path.join(ROD, 'tools/cases/kunder.json'), encoding='utf8'))
 START, SLUT = '<!-- cases: bygges af tools/cases/byg.py -->', '<!-- /cases -->'
@@ -61,26 +63,22 @@ def forside(l, s):
 
 
 def ramme(l, s, sti=''):
-    """Top, kontakt, sidefod, skrifttyper og scripts fra forsiden på samme sprog. sti er mappen under /cases/."""
+    """Kontakt, skrifttyper og scripts fra forsiden på samme sprog, og menu og sidefod fra tools/faner/menu.py. sti er mappen under /cases/."""
     rod = T[l]['rod']
     def stk(m, navn):
         x = re.search(m, s, re.S)
         if not x: sys.exit(f'STOP: fandt ikke {navn} på forsiden ({l})')
         return x.group(0)
-    top = stk(r'<header class="top">.*?</header>', 'toppen'); kon = stk(r'<section class="sec dark" id="kontakt">.*?</section>', 'kontakt'); fod = stk(r'<footer class="foot dark">.*?</footer>', 'sidefoden')
+    kon = stk(r'<section class="sec dark" id="kontakt">.*?</section>', 'kontakt')
     kon = re.sub(r'<div class="tlook".*?</div>\n?', '', kon, flags=re.S)
-    def om(x):
-        x = re.sub(r'class="([^"]*?) fade"', r'class="\1"', x).replace(' class="fade"', '').replace('class="fade"', '')
-        x = x.replace('href="#cases"', ('' if sti else 'aria-current="page" ') + f'href="{rod}cases/"').replace('href="#"', f'href="{rod}"')
-        x = re.sub(r'href="#(?!kontakt")([^"]+)"', rf'href="{rod}#\1"', x)
-        return re.sub(r'href="(?!/|#|https?:|tel:|mailto:)([^"]+)"', r'href="/\1"', x)
-    top, kon, fod = om(top), om(kon), om(fod)
-    for x in T: fod = fod.replace(f'<a href="{T[x]["rod"]}" hreflang="{x}"', f'<a href="{T[x]["rod"]}cases/{sti}" hreflang="{x}"')
+    kon = re.sub(r'class="([^"]*?) fade"', r'class="\1"', kon).replace(' class="fade"', '').replace('class="fade"', '')
+    kon = re.sub(r'href="(?!/|#|https?:|tel:|mailto:)([^"]+)"', r'href="/\1"', kon)
+    top, fod = M.top(l, 'cases', '#kontakt'), M.fod(l, 'cases', sti=sti)
     skrift = '\n'.join(re.findall(r'<link href="/fonts/css/[^>]+>(?:<noscript>.*?</noscript>)?', s[:s.index('</head>')]))
     js = '\n'.join(f'<script src="/{x}" defer></script>' for x in re.findall(r'<script src="/?((?:wchat|leads|site)\.js\?v=\d+)" defer></script>', s))
     alt = ''.join(f'<link rel="alternate" hreflang="{x}" href="https://wasla.dk{T[x]["rod"]}cases/{sti}">' for x in T) + f'<link rel="alternate" hreflang="x-default" href="https://wasla.dk/cases/{sti}">'
     v = lambda m: re.search(m, s).group(1)
-    return dict(top=top, kon=kon, fod=fod, skrift=skrift, js=js, alt=alt, w=v(r'w[.]css[?]v=(\d+)'), config=v(r'/config[.]js[?]v=(\d+)'))
+    return dict(top=top, kon=kon, fod=fod, skrift=skrift, js=js, alt=alt, w=v(r'w[.]css[?]v=(\d+)'), faner=v(r'faner[.]css[?]v=(\d+)'), config=v(r'/config[.]js[?]v=(\d+)'))
 
 
 def side(l, s):
@@ -107,6 +105,7 @@ def side(l, s):
 {skrift}
 <link rel="stylesheet" href="/w.css?v={r['w']}">
 <link rel="stylesheet" href="/cases/cases.css?v={CSS}">
+<link rel="stylesheet" href="/faner.css?v={r['faner']}">
 {ekstra}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/config.js?v={r['config']}"></script>
@@ -149,6 +148,7 @@ def kundeside(l, s, n):
 {r['skrift']}
 <link rel="stylesheet" href="/w.css?v={r['w']}">
 <link rel="stylesheet" href="/cases/kunde.css?v={KCSS}">
+<link rel="stylesheet" href="/faner.css?v={r['faner']}">
 <style>.kunde{{{';'.join(f'--{x}:{y}' for x, y in d['farver'].items())}}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">

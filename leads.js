@@ -53,7 +53,7 @@
     e.preventDefault(); valgt(VALG[0] + q('h3') + ' (' + [q('.pr'), q('.pr + .mut')].filter(Boolean).join(' ') + ')');
     history.replaceState(null, '', '#kontakt'); f.scrollIntoView({ block: 'center' });
   });
-  if (location.hash === '#kontakt') { try { var fra = new URL(document.referrer);
+  if (location.hash === '#kontakt' || /^\/(kontakt|(en|ar)\/contact)\/$/.test(location.pathname)) { try { var fra = new URL(document.referrer);
     if (fra.origin === location.origin && /^\/(skabeloner|cases)\/[^/]+\.html$/.test(fra.pathname)) { valgt(VALG[1] + fra.host + fra.pathname); window.addEventListener('load', function () { f.scrollIntoView({ block: 'center' }); }); }
   } catch (x) {} }
   f.addEventListener('submit', function (e) {
