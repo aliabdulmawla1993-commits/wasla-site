@@ -16,7 +16,7 @@
 @media(max-width:900px){.plans{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}.steps div{border-top:1px solid var(--tx);padding-top:14px}.steps div::before{counter-increment:s;content:counter(s);display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.calc input[type=range]{padding:0;border:0;accent-color:var(--ac)}.calc .out div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.calc .out b{font-weight:500}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.calc input[type=range]{padding:0;border:0;accent-color:var(--ac);height:36px}.calc .out div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.calc .out b{font-weight:500}
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:500}details p{color:var(--mut);margin:10px 0 0}
 </style>
@@ -36,7 +36,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <p class="lead">Facebook, Instagram og TikTok. Vi laver opslag, stories og reels, svarer på kommentarer og beskeder og sender jer en kort rapport hver måned.</p>
 <div class="act"><a class="btn" href="#start">Kom i gang fra 795 kr./md.</a><a class="link" href="#pakker">Se pakkerne</a></div></div>
 <div class="photo"><img srcset="/media/px/16466496-600.webp 600w, /media/px/16466496-700.webp 700w, /media/px/16466496-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw" src="/media/px/16466496-1200.webp" alt="Barista i en lokal kaffebar" width="1200" height="1500" fetchpriority="high"></div>
-</div><div class="wrap"><div class="facts"><div><b>Første opslag på 7 dage</b><span>Efter et kort opstartsmøde</span></div><div><b>1 måneds opsigelse</b><span>Ingen binding</span></div><div><b>Fem sprog</b><span>Dansk, arabisk, engelsk, kurdisk og tyrkisk</span></div></div></div></section>
+</div><div class="wrap"><div class="facts"><div><b>Første opslag typisk inden for 7 dage</b><span>Efter et kort opstartsmøde</span></div><div><b>1 måneds opsigelse</b><span>Ingen binding</span></div><div><b>Fem sprog</b><span>Dansk, arabisk, engelsk, kurdisk og tyrkisk</span></div></div></div></section>
 
 <section class="sec"><div class="wrap">
 <div class="head fade"><h2>Det tager vi os af</h2><p>I behøver ikke skrive en eneste tekst. Vil I godkende opslagene først, kan I gøre det med ét tryk.</p></div>
@@ -66,8 +66,8 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 </div></section>
 
 <section class="sec" id="saadan"><div class="wrap">
-<div class="head fade"><h2>Fra ja til første opslag på 7 dage</h2></div>
-<div class="steps fade"><div><b>Skriv jer op</b><p class="mut sm">Formularen tager ét minut.</p></div><div><b>Kort opstartsmøde</b><p class="mut sm">20 minutter om kunder, tilbud og stil.</p></div><div><b>Vi får adgang</b><p class="mut sm">Som administrator. I beholder ejerskabet.</p></div><div><b>Vi går i gang</b><p class="mut sm">Første opslag inden for 7 dage.</p></div></div>
+<div class="head fade"><h2>Fra ja til første opslag, typisk inden for 7 dage</h2></div>
+<div class="steps fade"><div><b>Skriv jer op</b><p class="mut sm">Formularen tager ét minut.</p></div><div><b>Kort opstartsmøde</b><p class="mut sm">20 minutter om kunder, tilbud og stil.</p></div><div><b>Vi får adgang</b><p class="mut sm">Som administrator. I beholder ejerskabet.</p></div><div><b>Vi går i gang</b><p class="mut sm">Første opslag typisk inden for 7 dage.</p></div></div>
 </div></section>
 
 <section class="sec" id="spoergsmaal"><div class="wrap" style="max-width:820px">
@@ -103,9 +103,9 @@ $('fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,
   if(r.confirmed&&window.wTrack)wTrack('generate_lead',{method:'some'})},function(){ok.innerHTML='Beskeden kunne ikke sendes lige nu. Du kan i stedet '+wa+' eller ringe på <a href="tel:+4560484470">60 48 44 70</a>.';b.disabled=false}).then(function(){ok.classList.add('on')})});
 })();
 </script>
-<script src="wchat.js?v=8" defer></script>
-<script src="/leads.js?v=4" defer></script>
-<script src="/site.js?v=9" defer></script>
+<script src="wchat.js?v=9" defer></script>
+<script src="/leads.js?v=5" defer></script>
+<script src="/site.js?v=10" defer></script>
 <script src="/mikro.js?v=1" data-m="tilt ghost:trace" defer></script>
 </body>
 </html>

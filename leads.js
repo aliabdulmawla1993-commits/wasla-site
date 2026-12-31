@@ -4,12 +4,12 @@
   function endpoint() { return (window.WASLA_CONFIG && WASLA_CONFIG.LEAD_ENDPOINT) || ''; }
   var lang = (document.documentElement.lang || 'da').slice(0, 2);
   var TX = {
-    da: { ok: function (n) { return 'Tak' + (n ? ', ' + n : '') + '! Beskeden er modtaget, og Ali ringer dig op inden for én hverdag. Vil du have svar hurtigere, så '; }, wa: 'send beskeden på WhatsApp',
-      unconf: 'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så ', err: 'Beskeden kunne ikke sendes lige nu. Du kan ', or: ' eller ringe på ', sending: 'Sender …', hi: 'Hej Ali, jeg hedder ' },
-    en: { ok: function (n) { return 'Thank you' + (n ? ', ' + n : '') + '! Your message has been received, and Ali will call you within one working day. For a faster reply, '; }, wa: 'send the message on WhatsApp',
-      unconf: 'Your message was sent from your browser, but we cannot confirm that it arrived. To be sure, ', err: 'The message could not be sent right now. You can ', or: ' or call ', sending: 'Sending …', hi: 'Hi Ali, my name is ' },
-    ar: { ok: function (n) { return 'شكرًا' + (n ? ' يا ' + n : '') + '! وصلتنا رسالتك، وسيتصل بك علي خلال يوم عمل واحد. لرد أسرع، '; }, wa: 'أرسل الرسالة على واتساب',
-      unconf: 'أُرسلت الرسالة من متصفحك، لكن لا يمكننا التأكد من وصولها. للتأكد، ', err: 'تعذر إرسال الرسالة الآن. يمكنك ', or: ' أو الاتصال على ', sending: 'جارٍ الإرسال …', hi: 'مرحبًا علي، اسمي ' }
+    da: { ok: function (n) { return 'Tak' + (n ? ', ' + n : '') + '! Beskeden er modtaget, og Ali ringer dig op inden for én hverdag. Vil du have svar hurtigere, så '; }, wa: 'send beskeden på WhatsApp', wai: 'sende beskeden på WhatsApp',
+      unconf: 'Beskeden er sendt fra din browser, men vi kan ikke bekræfte, at den er kommet frem. Vil du være sikker, så ', err: 'Beskeden kunne ikke sendes lige nu. Du kan ', or: ' eller ringe på ', or2: ' eller ring på ', sending: 'Sender …', hi: 'Hej Ali, jeg hedder ' },
+    en: { ok: function (n) { return 'Thank you' + (n ? ', ' + n : '') + '! Your message has been received, and Ali will call you within one working day. For a faster reply, '; }, wa: 'send the message on WhatsApp', wai: 'send the message on WhatsApp',
+      unconf: 'Your message was sent from your browser, but we cannot confirm that it arrived. To be sure, ', err: 'The message could not be sent right now. You can ', or: ' or call ', or2: ' or call ', sending: 'Sending …', hi: 'Hi Ali, my name is ' },
+    ar: { ok: function (n) { return 'شكرًا' + (n ? ' يا ' + n : '') + '! وصلتنا رسالتك، وسيتصل بك علي خلال يوم عمل واحد. لرد أسرع، '; }, wa: 'أرسل الرسالة على واتساب', wai: 'إرسال الرسالة على واتساب',
+      unconf: 'أُرسلت الرسالة من متصفحك، لكن لا يمكننا التأكد من وصولها. للتأكد، ', err: 'تعذر إرسال الرسالة الآن. يمكنك ', or: ' أو الاتصال على ', or2: ' أو اتصل على ', sending: 'جارٍ الإرسال …', hi: 'مرحبًا علي، اسمي ' }
   }[lang] || null;
 
   /* Sender ét lead. Løser med {confirmed:true} kun når modtageren har svaret OK. Afviser ved fejl. */
@@ -59,14 +59,14 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var navn = v('n'), tlf = v('t'), besked = v('b');
-    var wa = '<a href="https://wa.me/4560484470?text=' + encodeURIComponent(T.hi + navn + ' (' + tlf + '). ' + besked) + '" target="_blank" rel="noopener">' + T.wa + '</a>';
-    var tel = '<a href="tel:+4560484470">60 48 44 70</a>';
+    var wa = '<a href="https://wa.me/4560484470?text=' + encodeURIComponent(T.hi + navn + ' (' + tlf + '). ' + besked) + '" target="_blank" rel="noopener">', wai = wa + T.wai + '</a>'; wa += T.wa + '</a>';
+    var tel = '<a href="tel:+4560484470"><bdi dir="ltr">60 48 44 70</bdi></a>';
     var btn = f.querySelector('button[type="submit"]'), bt = btn && btn.textContent, sent = false;
     if (btn) { btn.disabled = true; btn.textContent = T.sending; }
     send({ type: 'kontakt', navn: navn, telefon: tlf, besked: besked }).then(function (r) {
       if (r.confirmed) { sent = true; show(T.ok(esc(navn.split(' ')[0] || '')) + wa + '.'); f.reset(); if (window.wTrack) wTrack('generate_lead', { method: 'kontaktformular' }); }
-      else show(T.unconf + wa + T.or + tel + '.');
-    }, function () { show(T.err + wa + T.or + tel + '.', true); })
+      else show(T.unconf + wa + T.or2 + tel + '.');
+    }, function () { show(T.err + wai + T.or + tel + '.', true); })
     .then(function () { if (btn) { btn.disabled = false; btn.textContent = bt; if (sent && window.mkSent) setTimeout(function () { mkSent(btn); }, 60); } });
   });
 })();
