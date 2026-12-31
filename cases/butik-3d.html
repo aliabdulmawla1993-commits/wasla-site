@@ -399,6 +399,10 @@ const NYE='25711a832a 73237e73f8 2c940d298d f880b45cde 6f1504578f dfdeb2523f 217
 const load=f=>new Promise((res,rej)=>gl.load(M+f+'.glb'+(NYE.includes(f)?'?v=2':''),res,undefined,rej));
 function prep(o){o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.map)x.map.anisotropy=8;x.envMapIntensity=.9;});}});}
 const SV=[];/* tøj, der kan svinge */
+/* på telefon: møbler og små ting får mindre billeder, og relief og skygger det halve. Så fylder butikken kun det halve i telefonens hukommelse */
+function skrump(o,kort,norm,ao){if(!coarse)return;let stor=null,ns=0;const V=new Map();o.traverse(m=>{if(m.isMesh)for(const x of[].concat(m.material)){const n=(V.get(x)||0)+(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count);V.set(x,n);if(n>ns){ns=n;stor=x;}}});/* kun tøjets største stykke beholder det store billede; lynlåse og knapper klarer sig med et lille */
+ o.traverse(m=>{if(!m.isMesh)return;for(const x of[].concat(m.material)){if(x.alphaTest>0||x.transparent)continue;for(const k of['map','normalMap','aoMap','roughnessMap','metalnessMap']){const t=x[k],im=t&&t.source&&t.source.data;if(!im||!im.width||im.nodeName==='CANVAS')continue;const mx=k==='map'?(x===stor?kort:Math.min(kort,512)):k==='normalMap'?norm:ao,st=Math.max(im.width,im.height);if(st<=mx)continue;
+  const c=document.createElement('canvas');c.width=Math.max(4,Math.round(im.width*mx/st));c.height=Math.max(4,Math.round(im.height*mx/st));const q=c.getContext('2d');if(!q)return;q.imageSmoothingQuality='high';q.drawImage(im,0,0,c.width,c.height);t.source.data=c;t.source.needsUpdate=true;t.needsUpdate=true;if(im.close)im.close();}}});}
 function fit(o,{h,maxW,len},anchor,pos,ry=0){
   const wrap=new THREE.Group();wrap.add(o);o.position.set(0,0,0);o.updateMatrixWorld(true);
   const b=new THREE.Box3().setFromObject(o,true),s=b.getSize(new THREE.Vector3());
@@ -429,7 +433,7 @@ async function stock(){
   const topT=defer(),topC=defer(),shY=defer();
   const kraft=new THREE.MeshStandardMaterial({color:0xb8956a,roughness:.85}),lidM=new THREE.MeshStandardMaterial({color:0x2a2622,roughness:.7});
   const sbox=(x,y,z,ry)=>{const g=new THREE.Group();const a=new THREE.Mesh(new THREE.BoxGeometry(.2,.11,.32),kraft);a.position.y=.055;const l=new THREE.Mesh(new THREE.BoxGeometry(.205,.03,.325),lidM);l.position.y=.115;g.add(a,l);g.traverse(m=>{m.castShadow=m.receiveShadow=true;});g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);};
-  const LI=f=>L(f).then(g=>{inventar(g.scene);return g;}),one=(f,...a)=>async()=>{const g=await LI(f);await reveal(fit(g.scene,...a));};
+  const LI=f=>L(f).then(g=>{inventar(g.scene);return g;}),one=(f,...a)=>async()=>{const g=await LI(f);skrump(g.scene,512,256,256);await reveal(fit(g.scene,...a));};
   const fur={
     shelf:async()=>{const g=await LI('steel_frame_shelves_01');const sh=[-1.7,.3].map((z,i)=>fit(i?g.scene.clone():g.scene,{h:1.75},'bottom',new THREE.Vector3(RIGHT-.32,0,z),-Math.PI/2));
       const ysA=sh.map((s,i)=>surfaces(s,RIGHT-.32,i?.3:-1.7));await reveal(...sh);
@@ -441,7 +445,7 @@ async function stock(){
     ott:one('Ottoman_01',{h:.45},'bottom',new THREE.Vector3(-3.7,0,2.2),.3),chair:one('mid_century_lounge_chair',{h:1.05},'bottom',new THREE.Vector3(-4.9,0,3.1),2.4),
     arm:one('modern_arm_chair_01',{h:.86},'bottom',new THREE.Vector3(3.72,0,-3.45),.25),pl1:one('potted_plant_01',{h:1.45},'bottom',new THREE.Vector3(2.72,0,3.55),1),stand:one('71b4be3734',{h:1.85},'bottom',new THREE.Vector3(-3.3,0,3.45),0)};
   let hung=0;const put=p=>async()=>{
-    const g=await L(p.f);const o=g.scene;let w;
+    const g=await L(p.f);const o=g.scene;let w;if(p.at==='wall'||p.at==='rack'||p.k==='Taske')skrump(o,1024,512,256);else skrump(o,512,256,256);
     if(p.at==='wall'){const H0=p.h||.92;
       if(p.w==='back'){w=fit(o,{h:H0,maxW:1.02},'top',new THREE.Vector3(p.x,2.07,BACK+.165),0);wallBar(p.x,BACK,0);TG.boejle(p.x,2.12,BACK+.155,0);}
       else{w=fit(o,{h:H0,maxW:1.02},'top',new THREE.Vector3(LEFT+.165,2.07,p.z),Math.PI/2);wallBar(LEFT,p.z,Math.PI/2);TG.boejle(LEFT+.155,2.12,p.z,Math.PI/2);}
