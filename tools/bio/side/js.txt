@@ -58,9 +58,11 @@ function seatCard(s){$('#seatinfo').textContent=`${s.id} · ${s.wc?'Kørestolspl
  if(alt){u.textContent=`Prøv premium ${alt.short} · udsigt ${alt.score}/100 (+20 kr.)`;u.onclick=()=>{s.sel=false;alt.sel=true;paint();cart();goSeat(alt);toast('Opgraderet til premium');};}}
 /* sagt med ord: hvor langt væk og hvor skævt sidder man? */
 const vinkel=s=>{const a=Math.atan2(Math.abs(s.x),s.z+10.3)*57.3,d=Math.hypot(s.x,s.z+10.3);return `${Math.round(d)} m til lærredet, ${a<6?'lige foran':a<16?'lidt fra '+(s.x<0?'venstre':'højre'):'skråt fra '+(s.x<0?'venstre':'højre')}`;};
-function sizeStage(){if(innerWidth>600){stage.style.height='';return;}stage.style.setProperty('height',Math.max(400,innerHeight-$('.cart').offsetHeight)+'px','important');}
+const lille=()=>innerWidth<=600||innerHeight<=520;function sizeStage(){if(!lille()){stage.style.height='';return;}stage.style.setProperty('height',Math.max(innerWidth>600?230:400,innerHeight-$('.cart').offsetHeight)+'px','important');}
 sizeStage();addEventListener('resize',sizeStage);
-function fitStage(){if(innerWidth>600)return;const go=b=>{const r=stage.getBoundingClientRect();if(Math.abs(r.top)>2)scrollTo({top:scrollY+r.top,behavior:b});};go(still?'auto':'smooth');setTimeout(()=>go('auto'),700);}
+/* på telefon: rul salen på plads. Egen rulning, så to rulninger aldrig lægges oven i hinanden på en langsom telefon */
+let rulN=0;function fitStage(){if(!lille())return;const n=++rulN,y0=scrollY,t0=performance.now(),maal=()=>scrollY+stage.getBoundingClientRect().top;if(still){scrollTo(0,maal());return;}const f=t=>{if(n!==rulN)return;const k=kl((t-t0)/420,0,1);scrollTo(0,y0+(maal()-y0)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+addEventListener('touchstart',()=>{rulN++;},{passive:true});
 function brudt(){const w=stage.clientWidth,h=stage.clientHeight,a=w/h;oF=kl(2*Math.atan(Math.tan(.432)/a)*57.3,50,80);const s=siddeI,d=s?Math.max(6,s.z+10.3):15;sF=kl(2*Math.atan(12.9/d/a)*57.3,50,a<1?90:64);}
 function goSeat(s,noScroll){tipVaek();if(!noScroll)fitStage();siddeI=s;laenM=0;seatCard(s);st.pf=1;st.eye.set(s.x,s.y+(s.wc?1.2:1.22),s.z-.02);const d=new T.Vector3(s.x*.12,6.1,-10.3).sub(st.eye);st.ly=Math.atan2(d.x,d.z);st.lp=Math.atan2(d.y,Math.hypot(d.x,d.z));st.mode='pov';vy=vp=0;brudt();flyTo(1900);stage.classList.add('pov');$('#laen').hidden=!!s.wc;$('#laen').setAttribute('aria-pressed','false');lysM();mal3d();publ();armPop();}
 function goOver(){if(st.mode=='over')return;st.pf=1;st.mode='over';siddeI=null;laen=laenM=0;vy=vp=0;brudt();flyTo(1600);stage.classList.remove('pov');lysM();mal3d();publ();armPop();}
@@ -73,13 +75,19 @@ $('#laen').onclick=()=>{laenM=laenM?0:1;$('#laen').setAttribute('aria-pressed',!
 /* ---------- filmen på lærredet ---------- */
 const VID=new Map();let lydTil=false,skift=0;
 function titelkort(i){const f=FILMS[i],c=document.createElement('canvas');c.width=1024;c.height=428;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1024,428);g.addColorStop(0,f.c[0]);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,1024,428);x.fillStyle=f.c[1];x.textAlign='center';x.textBaseline='middle';let z=96;do{x.font=`400 ${z}px Marcellus, serif`;z-=4;}while(x.measureText(f.t).width>860);x.fillText(f.t,512,200);x.font='500 24px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.7)';x.fillText(f.d,512,290);return c;}
-function video(i){if(VID.has(i))return VID.get(i);const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.crossOrigin='anonymous';v.src=`${M}film/${FILMS[i].id}.mp4?v=${FV}`;const o={v,kort:null,ok:false};v.addEventListener('loadeddata',()=>{o.ok=true;});v.addEventListener('error',()=>{o.fejl=true;});VID.set(i,o);return o;}
-async function vis(i,foerste){const n=++skift,o=video(i);if(!SAL)return;if(!foerste){SAL.N2.aabM=0;SAL.N2.filmM=0;await new Promise(k=>setTimeout(k,still?0:1500));if(n!==skift)return;}VID.forEach((q,j)=>{if(j!==i)q.v.pause();});
- if(!o.kort)o.kort=titelkort(i);if(!o.ok&&!o.fejl)await Promise.race([new Promise(k=>o.v.addEventListener('loadeddata',k,{once:true})),new Promise(k=>o.v.addEventListener('error',k,{once:true})),new Promise(k=>setTimeout(k,5000))]);if(n!==skift)return;
- let koer=false;if(o.ok&&!still){o.v.muted=!lydTil;try{o.v.currentTime=0;await o.v.play();koer=true;}catch(e){try{o.v.muted=true;await o.v.play();koer=true;}catch(e2){}}}
- SAL.setFilm(o.ok?o.v:o.kort);if(o.ok&&!koer&&!still)addEventListener('pointerdown',()=>{if(n===skift)o.v.play().catch(()=>{});},{once:true});SAL.maalFilm(1);SAL.N2.aabM=1;SAL.N2.filmM=1;}
-$('#lyd').onclick=()=>{lydTil=!lydTil;const o=VID.get(film);if(o){o.v.muted=!lydTil;o.v.volume=.8;if(lydTil)o.v.play().catch(()=>{});}$('#lyd').setAttribute('aria-pressed',lydTil);toast(lydTil?'Lyd til':'Lyd fra');};
-document.addEventListener('visibilitychange',()=>{const o=VID.get(film);if(o&&o.ok&&!still){if(document.hidden)o.v.pause();else o.v.play().catch(()=>{});}});
+/* Lærredet viser et stillbillede fra filmen, til den er hentet. Billedet bliver stående, hvis telefonen ikke må afspille af sig selv (strømsparetilstand), eller hvis gæsten har slået bevægelse fra */
+let paaL=null;const saetL=k=>{paaL=k;SAL.setFilm(k);},vent=ms=>new Promise(k=>setTimeout(k,ms));
+function video(i){if(VID.has(i))return VID.get(i);const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload=still?'none':'auto';v.crossOrigin='anonymous';v.src=`${M}film/${FILMS[i].id}.mp4?v=${FV}`;const o={v,i,ok:false,bil:null};v.addEventListener('loadeddata',()=>{o.ok=true;});v.addEventListener('error',()=>{o.fejl=true;});v.addEventListener('playing',()=>{o.ok=true;tilFilm(o);});VID.set(i,o);return o;}
+const billede=o=>o.bil||(o.bil=new Promise(k=>{const m=new Image();m.onload=()=>k(m);m.onerror=()=>k(titelkort(o.i));m.src=`${M}film/${FILMS[o.i].id}.webp?v=${FV}`;}));
+/* filmen er begyndt: skift blødt fra billede til film */
+function tilFilm(o){if(!SAL||film!==o.i||!o.vist||paaL===o.v)return;const n=skift;SAL.N2.filmM=0;setTimeout(()=>{if(n!==skift||o.v.paused)return;saetL(o.v);SAL.N2.filmM=1;},still?0:420);}
+const afspil=o=>o.v.play().catch(()=>{o.v.muted=true;return o.v.play();});
+async function vis(i,foerste){const n=++skift,o=video(i);if(!SAL)return;o.vist=false;if(!foerste){SAL.N2.aabM=0;SAL.N2.filmM=0;await vent(still?0:1500);if(n!==skift)return;}VID.forEach((q,j)=>{if(j!==i)q.v.pause();});
+ let koer=false;if(!still&&!o.fejl){o.v.muted=!lydTil;if(o.ok)o.v.currentTime=0;/* play() henter selv filmen. iPhone henter den ikke uden */koer=await Promise.race([afspil(o).then(()=>true,()=>false),vent(1600).then(()=>null)]);if(n!==skift)return;}
+ if(koer)saetL(o.v);else{const b=await billede(o);if(n!==skift)return;saetL(b);if(koer===false&&!still)addEventListener('pointerdown',()=>{if(n===skift)afspil(o).catch(()=>{});},{once:true});}
+ o.vist=true;SAL.maalFilm(1);SAL.N2.aabM=1;SAL.N2.filmM=1;if(!koer&&!still&&!o.v.paused&&o.v.readyState>2)tilFilm(o);}
+$('#lyd').onclick=()=>{lydTil=!lydTil;const o=VID.get(film);if(o){o.v.muted=!lydTil;o.v.volume=.8;if(lydTil)o.v.play().catch(()=>{});else if(still)o.v.pause();}$('#lyd').setAttribute('aria-pressed',lydTil);toast(lydTil?'Lyd til':'Lyd fra');};
+document.addEventListener('visibilitychange',()=>{const o=VID.get(film);if(o&&o.ok&&(!still||lydTil)){if(document.hidden)o.v.pause();else o.v.play().catch(()=>{});}});
 
 /* ---------- styring ---------- */
 const ray=new T.Raycaster(),v2=new T.Vector2(),pts=new Map();let moved=0,pinch=0,HIT=null,panBtn=false,mid=null;
@@ -141,7 +149,7 @@ if(R)(async()=>{
   cam.updateProjectionMatrix();cam.lookAt(look);mt2-=dt;if(mt2<=0){mt2=.066;SAL.maalFilm(.45);}SAL.lys(dt);SAL.fordel(cam);R.render(SAL.S,cam);if(!klar){klar=true;window.BIO_OK=1;$('#load').classList.add('vk');bar.style.transform='scaleX(1)';}}
  $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;setTimeout(()=>{flyTo(3400);lysM();vis(film,true);},900);}else{vis(film,true).then(()=>SAL.lys());}
  fraLink();
- window.BIO={R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
+ window.BIO={get paa(){return paaL;},R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
 })();
 /* billede fra ens egen plads til billetten */
 function foto(s){if(!SAL)return'';const g=[siddeI,st.mode,{...st},laen];const kp=cam.position.clone(),kq=cam.quaternion.clone(),kf=cam.fov,ka=cam.aspect,h=SAL.N2.hus,hM=SAL.N2.husM;SAL.N2.hus=0;const d=new T.Vector3(s.x*.1,6.2,-10.3);cam.position.set(s.x,s.y+1.24,s.z-.02);cam.lookAt(d);cam.fov=kl(2*Math.atan(13.6/(s.z+10.3)/cam.aspect)*57.3,40,88);cam.updateProjectionMatrix();SAL.lys();SAL.fordel(cam,true);MAERKE.forEach(m=>m._v=m.visible);MAERKE.forEach(m=>m.visible=false);R.render(SAL.S,cam);let u='';try{const c=document.createElement('canvas');c.width=720;c.height=405;const w=cv.width,hh=cv.height,b=Math.min(w,hh*16/9),q=b*9/16;c.getContext('2d').drawImage(cv,(w-b)/2,(hh-q)/2,b,q,0,0,720,405);u=c.toDataURL('image/jpeg',.84);}catch(e){}

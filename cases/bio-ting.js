@@ -7,7 +7,7 @@ export async function hentTing(SAL){
  /* lyset er det, der når pladsen: filmen forfra og salens lamper ovenfra */
  const uL={value:[new T.Vector3(.1,.1,.1),new T.Vector3(.1,.1,.1)]},mat=new Map();
  const lav=n=>{if(!mat.has(n)){const m=new T.ShaderMaterial({uniforms:{uSky:SAL.U.uSky,uSun:SAL.U.uSun,uLamp:SAL.U.uLamp,uF:{value:uL.value[0]},uO:{value:uL.value[1]},uG:{value:n==='laag'?.5:n==='popcorn'?.0:.12}},vertexColors:true,side:T.DoubleSide,vertexShader:'varying vec3 vN,vC,vV;varying float vY;void main(){vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vC=color;vV=cameraPosition-w.xyz;vY=position.y;gl_Position=projectionMatrix*viewMatrix*w;}',
-   fragmentShader:`varying vec3 vN,vC,vV;varying float vY;uniform vec3 uSky,uSun,uLamp,uF,uO;uniform float uG;void main(){vec3 n=normalize(vN),v=normalize(vV);if(dot(n,v)<0.)n=-n;float f=max(-n.z,0.),t=max(n.y,0.);vec3 q=uF*(.46+.80*f)+uO*(.30+.95*t);vec3 l=q.r*uSky+q.g*uSun+q.b*uLamp;vec3 h=normalize(v+vec3(0.,.3,-1.));vec3 c=vC*l*(.62+.38*smoothstep(0.,.09,vY));c+=(q.g*uSun+q.b*uLamp+q.r*uSky*.4)*(uG*pow(max(dot(n,h),0.),38.)+.04*pow(1.-abs(dot(n,v)),4.));gl_FragColor=vec4(c,1.);
+   fragmentShader:`varying vec3 vN,vC,vV;varying float vY;uniform vec3 uSky,uSun,uLamp,uF,uO;uniform float uG;void main(){vec3 n=normalize(vN),v=normalize(vV);if(dot(n,v)<0.)n=-n;float f=max(-n.z,0.),t=max(n.y,0.);vec3 q=uF*(.46+.80*f)+uO*(.30+.95*t);vec3 l=(q.r*uSky+q.g*uSun+q.b*uLamp)*1.9;vec3 h=normalize(v+vec3(0.,.3,-1.));vec3 c=vC*l*(.62+.38*smoothstep(0.,.09,vY));c+=(q.g*uSun+q.b*uLamp+q.r*uSky*.4)*(uG*pow(max(dot(n,h),0.),38.)+.04*pow(1.-abs(dot(n,v)),4.));gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
    }`});mat.set(n,m);}return mat.get(n);};

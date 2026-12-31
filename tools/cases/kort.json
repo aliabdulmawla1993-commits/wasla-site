@@ -18,10 +18,10 @@
    "ar": {"link": "https://sikkertrafikant.dk", "tag": "مدرستنا", "titel": "SikkerTrafikant", "tekst": "مدرسة القيادة الخاصة بعلي في لينغبي. 5.0 على جوجل مع 107 تقييمات."}
   },
   "bio": {
-   "billede": "/media/px/7991126-800.webp",
-   "da": {"link": "/cases/bio.html", "tag": "3D-demo", "titel": "Biograf i 3D", "tekst": "Vælg sæde og se lærredet fra netop den plads, før du køber."},
-   "en": {"link": "/cases/bio.html", "tag": "3D demo", "titel": "Cinema in 3D", "tekst": "Pick a seat and see the screen from that exact seat before you buy."},
-   "ar": {"link": "/cases/bio.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "سينما ثلاثية الأبعاد", "tekst": "اختر مقعدك وشاهد الشاشة من مكانه قبل الشراء."}
+   "billede": "/media/case/bio.webp",
+   "da": {"link": "/cases/bio.html", "tag": "3D-demo", "titel": "Biograf i 3D", "tekst": "Sæt dig på din plads, og se filmen derfra, før du køber. Seks film fra vores egne 3D-verdener."},
+   "en": {"link": "/cases/bio.html", "tag": "3D demo", "titel": "Cinema in 3D", "tekst": "Sit down in your seat and watch the film from there before you buy. Six films from our own 3D worlds."},
+   "ar": {"link": "/cases/bio.html", "tag": "نموذج ثلاثي الأبعاد", "titel": "سينما ثلاثية الأبعاد", "tekst": "اجلس في مقعدك وشاهد الفيلم منه قبل الشراء. ستة أفلام من عوالمنا ثلاثية الأبعاد."}
   },
   "stadion": {
    "billede": "/media/case/stadion.webp",
