@@ -4,6 +4,8 @@
 .i-appen input,.i-appen textarea,.i-appen .st,.i-appen .ayah{-webkit-user-select:text;user-select:text}
 /* siden om hjemmeskærmen giver ingen mening, når man står i appen */
 .i-appen #app,.i-appen a[href="#app"]{display:none!important}
+/* de to spil, der kun kan spilles med arabisk lyd, når telefonen ikke har en arabisk stemme */
+.uden-arabisk #leg .spk[data-s="hoer"],.uden-arabisk #leg .spk[data-s="bobler"]{display:none}
 .budk{margin-top:16px}.budk h3{margin:0 0 6px}.budk p{margin:0 0 12px}.budk .note:empty{display:none}.budk .note{margin:12px 0 0}.budk .btn{margin-top:12px}.budk .btn[hidden]{display:none}
 .budv{display:flex;flex-wrap:wrap;gap:8px}.budb{position:relative;cursor:pointer}.budb input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
 .budb span{display:flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700}

@@ -12,10 +12,14 @@ import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.view.WindowManager;
 import androidx.core.content.ContextCompat;
 import androidx.core.util.Consumer;
 import androidx.core.location.LocationManagerCompat;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -142,6 +146,107 @@ public class NourPlugin extends Plugin {
 
     private static void svar(PluginCall call, Location l) {
         call.resolve(new JSObject().put("la", l.getLatitude()).put("lo", l.getLongitude()).put("n", l.getAccuracy()));
+    }
+
+    // ── Telefonens egen stemme til arabiske bogstaver, ord og tal. Kun stemmer, der ligger på telefonen ──
+    private TextToSpeech tale;
+    private boolean taleKlar;
+    private final List<PluginCall> taleVenter = new ArrayList<>();
+
+    @PluginMethod
+    public void stemmer(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (taleKlar) {
+                svarStemmer(call);
+                return;
+            }
+            taleVenter.add(call);
+            if (tale != null) return;
+            tale = new TextToSpeech(getContext(), (status) -> new Handler(Looper.getMainLooper()).post(() -> taleSvar(status == TextToSpeech.SUCCESS)));
+        });
+    }
+
+    private void taleSvar(boolean ok) {
+        if (tale == null) return; // appen er lukket imens
+        taleKlar = ok;
+        if (ok) tale.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override
+            public void onStart(String nr) {
+                sagt(nr, "start");
+            }
+
+            @Override
+            public void onDone(String nr) {
+                sagt(nr, "end");
+            }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public void onError(String nr) {
+                sagt(nr, "error");
+            }
+        });
+        else {
+            tale.shutdown();
+            tale = null;
+        }
+        for (PluginCall c : taleVenter) svarStemmer(c);
+        taleVenter.clear();
+    }
+
+    private void sagt(String nr, String hvad) {
+        notifyListeners("sagt", new JSObject().put("nr", Integer.parseInt(nr)).put("hvad", hvad));
+    }
+
+    /** De arabiske stemmer, den bedste først. Stemmer, der skal bruge nettet eller ikke er hentet, er ikke med. */
+    private void svarStemmer(PluginCall call) {
+        JSArray svar = new JSArray();
+        try {
+            List<Voice> gode = new ArrayList<>();
+            if (taleKlar)
+                for (Voice v : tale.getVoices())
+                    if (v.getLocale().getLanguage().matches("ar|ara") && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) gode.add(v);
+            gode.sort((a, b) -> b.getQuality() - a.getQuality());
+            for (Voice v : gode) svar.put(new JSObject().put("navn", v.getName()).put("sprog", v.getLocale().toLanguageTag()));
+        } catch (RuntimeException e) {
+            // nogle telefoners stemmeprogram kan ikke fortælle, hvad det har: så er der ingen stemme
+        }
+        call.resolve(new JSObject().put("stemmer", svar));
+    }
+
+    @PluginMethod
+    public void sig(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!taleKlar) {
+                call.reject("Telefonen har ingen stemme");
+                return;
+            }
+            try {
+                String navn = call.getString("stemme", "");
+                for (Voice v : tale.getVoices()) if (v.getName().equals(navn)) tale.setVoice(v);
+                tale.setSpeechRate(call.getFloat("fart", 1f));
+                if (tale.speak(call.getString("tekst", ""), TextToSpeech.QUEUE_FLUSH, null, String.valueOf(call.getInt("nr", 0))) == TextToSpeech.SUCCESS) call.resolve();
+                else call.reject("Stemmen begyndte ikke");
+            } catch (RuntimeException e) {
+                call.reject("Stemmen begyndte ikke");
+            }
+        });
+    }
+
+    @PluginMethod
+    public void sigStop(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (taleKlar) tale.stop();
+            call.resolve();
+        });
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (tale != null) tale.shutdown();
+        tale = null;
+        taleKlar = false;
+        super.handleOnDestroy();
     }
 
     // ── Ud af appen: kun efter forældrelåsen ──

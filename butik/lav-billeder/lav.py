@@ -9,9 +9,9 @@ from playwright.async_api import async_playwright
 HER=os.path.dirname(os.path.abspath(__file__)); ROD=os.path.dirname(os.path.dirname(HER)); UD=f'{ROD}/butik/billeder'; PORT=8201; U=f'http://127.0.0.1:{PORT}/'
 MOCK=open(f'{HER}/mock.js').read(); F=f'{ROD}/www/nour/font/'; b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); RAA={}
 FONT=''.join(f"@font-face{{font-family:{n};font-weight:{w};src:url(data:font/woff2;base64,{b64(F+f)}) format('woff2')}}" for n,w,f in (('Fredoka','300 700','fredoka-latin-wght-normal.woff2'),('Nunito','200 1000','nunito-latin-wght-normal.woff2'),('Amiri','400','amiri-arabic-400-normal.woff2'),('Amiri','700','amiri-arabic-700-normal.woff2')))
-T={'da':{'film':('Sæt en historie på, og sluk skærmen','Stemmen fortæller videre i mørket'),'historier':('26 godnathistorier','Kilden står under hver historie'),'koran':('Hele Koranen','Vers for vers med udtale og engelsk oversættelse'),'bon':('Bønnetider, dér hvor I er','Regnet ud på telefonen. Placeringen bliver på den'),'paamind':('Qibla og påmindelser om bøn','I vælger selv, hvilke bønner I vil mindes om'),'leg':('21 rolige spil','Uden tidspres, minuspoint og musik'),'arabisk':('Arabisk fra nul','Bogstaver, ord og tal med lyd'),'duaer':('12 duaer til hverdagen','Arabisk, udtale og betydning')},
- 'en':{'film':('Start a story, turn off the screen','The voice carries on in the dark'),'historier':('26 bedtime stories','The source is under every story'),'koran':('The whole Quran','Verse by verse, with transliteration and translation'),'bon':('Prayer times where you are','Worked out on your phone. Your location stays on it'),'paamind':('Qibla and prayer reminders','You choose which prayers to be reminded of'),'leg':('21 calm games','No time pressure, no minus points, no music'),'arabisk':('Arabic from zero','Letters, words and numbers with sound'),'duaer':('12 duas for every day','Arabic, pronunciation and meaning')},
- 'ar':{'film':('شغّلوا قصة وأطفئوا الشاشة','والصوت يكمل الحكاية في الظلام'),'historier':('26 قصة قبل النوم','والمصدر مكتوب تحت كل قصة'),'koran':('القرآن الكريم كاملًا','آية آية، مع التفسير والاستماع'),'bon':('أوقات الصلاة حيث أنتم','تُحسب على الهاتف، ويبقى موقعكم عليه'),'paamind':('القبلة والتذكير بالصلاة','أنتم تختارون الصلوات التي تُذكَّرون بها'),'leg':('21 لعبة هادئة','بلا ضغط وقت ولا نقاط سالبة ولا موسيقى'),'arabisk':('العربية من الصفر','حروف وكلمات وأرقام بالصوت'),'duaer':('12 دعاءً لكل يوم','بالعربية مع النطق والمعنى')}}
+T={'da':{'film':('Sæt en historie på, og sluk skærmen','Stemmen fortæller videre i mørket'),'historier':('26 godnathistorier','Kilden står under hver historie'),'koran':('Hele Koranen','Vers for vers med engelsk oversættelse og noter'),'bon':('Bønnetider, dér hvor I er','Regnet ud på telefonen. Placeringen bliver på den'),'paamind':('Qibla og påmindelser om bøn','I vælger selv, hvilke bønner I vil mindes om'),'leg':('21 rolige spil','Uden tidspres, minuspoint og musik'),'arabisk':('Arabisk fra nul','Bogstaver, vokaler, ord og skrivning'),'duaer':('12 duaer til hverdagen','Arabisk, udtale og betydning')},
+ 'en':{'film':('Start a story, turn off the screen','The voice carries on in the dark'),'historier':('26 bedtime stories','The source is under every story'),'koran':('The whole Quran','Verse by verse, with translation and notes'),'bon':('Prayer times where you are','Worked out on your phone. Your location stays on it'),'paamind':('Qibla and prayer reminders','You choose which prayers to be reminded of'),'leg':('21 calm games','No time pressure, no minus points, no music'),'arabisk':('Arabic from zero','Letters, vowels, words and writing'),'duaer':('12 duas for every day','Arabic, pronunciation and meaning')},
+ 'ar':{'film':('شغّلوا قصة وأطفئوا الشاشة','والصوت يكمل الحكاية في الظلام'),'historier':('26 قصة قبل النوم','والمصدر مكتوب تحت كل قصة'),'koran':('القرآن الكريم كاملًا','آية آية، مع التفسير'),'bon':('أوقات الصلاة حيث أنتم','تُحسب على الهاتف، ويبقى موقعكم عليه'),'paamind':('القبلة والتذكير بالصلاة','أنتم تختارون الصلوات التي تُذكَّرون بها'),'leg':('21 لعبة هادئة','بلا ضغط وقت ولا نقاط سالبة ولا موسيقى'),'arabisk':('العربية من الصفر','حروف وحركات وكلمات وكتابة'),'duaer':('12 دعاءً لكل يوم','بالعربية مع النطق والمعنى')}}
 # navn: (bredde, højde, skala, rå billeder, skærmens bredde i billedet, top til teksten, overskrift, undertekst, afstand, ramme, hjørne, status)
 M={'apple-iphone':(440,956,3,'tlf',330,50,35,17.5,20,9,46,28),'apple-ipad':(1032,1376,2,'ipad',820,64,58,28,30,16,34,0),
    'google-telefon':(360,640,3,'gtlf',290,26,27,14,14,8,38,20),'google-tablet':(720,1280,2,'gtab',640,46,44,22,24,13,28,0)}
@@ -21,7 +21,7 @@ BRED={'da':('Mit Nour','Godnathistorier,<br>Koranen<br>og bønnetider'),'en':('M
 MAPPE={'da':('da','da-DK'),'en':('en-GB','en-GB'),'ar':('ar-SA','ar')} # butikkernes navne på sprogene
 LOK={'da':'da-DK','en':'en-GB','ar':'ar-SA'}; f=lambda w,h,d:dict(viewport={'width':w,'height':h},device_scale_factor=d,is_mobile=True,has_touch=True)
 FORM={'tlf':f(412,900,3),'gtlf':f(412,700,3),'gtab':f(1032,1700,2),'ipad':f(1032,1290,2)}
-KUN=['historier','film','koran','bon','paamind','leg','arabisk','duaer']
+KUN=os.environ.get('KUN','historier,film,koran,bon,paamind,leg,arabisk,duaer').split(',') # fx KUN=koran, når kun ét billede er ændret
 def gem(png,but,l,navn,maal):
     d=f'{UD}/{but}/{MAPPE[l][but=="google"]}'; os.makedirs(os.path.dirname(f'{d}/{navn}'),exist_ok=True)
     im=Image.open(io.BytesIO(png)).convert('RGB'); assert im.size==maal,(navn,im.size); im.save(f'{d}/{navn}.jpg',quality=92,subsampling=0,optimize=True); print(but,l,navn,flush=True)
@@ -77,7 +77,9 @@ async def saml(b,sprog,m):
         n=0
         for i,k in enumerate(RAEK):
             if k=='bon' and raa in('ipad','gtab'): continue # på tablet er tider, Qibla og påmindelser på samme side
-            n+=1; await p.set_content(html(l,k,m,i)); await p.evaluate('document.fonts.ready'); await p.wait_for_timeout(120)
+            n+=1
+            if k not in KUN: continue
+            await p.set_content(html(l,k,m,i)); await p.evaluate('document.fonts.ready'); await p.wait_for_timeout(120)
             assert await p.evaluate("document.querySelector('.r').getBoundingClientRect().top>document.querySelector('.t').getBoundingClientRect().bottom-1"),(l,k)
             gem(await p.screenshot(),but,l,f'{form}/{n}-{k}',(B*d,H*d))
     await c.close()

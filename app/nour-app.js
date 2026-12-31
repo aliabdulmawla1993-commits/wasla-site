@@ -75,6 +75,41 @@ if (!IOS) {
   D.addEventListener('DOMContentLoaded', function () { var A = lyd(); if (A) ['playing', 'pause', 'ended', 'seeked', 'durationchange', 'ratechange'].forEach(function (h) { A.addEventListener(h, meld) }) });
 }
 
+/* ---------- Android: telefonens egen stemme siger de arabiske bogstaver, ord og tal, til de er indtalt. iPhone giver selv siden den stemme, Android gør ikke.
+   Kun stemmer, der ligger på telefonen, så intet bliver sendt ---------- */
+if (!('speechSynthesis' in window)) {
+  var STEMMER = [], KOE = [], taler = null, talNr = 0;
+  var naesteTale = function () {
+    var u = taler = KOE.shift() || null; T.speaking = !!u; T.pending = KOE.length > 0; if (!u) return;
+    u.nr = ++talNr;
+    kald('sig', { nr: u.nr, tekst: u.text, stemme: u.voice ? u.voice.voiceURI : '', fart: u.rate }).catch(function () { sagt({ nr: u.nr, hvad: 'error' }) });
+  };
+  var sagt = function (e) {
+    var u = taler; if (!u || u.nr !== e.nr) return;
+    if (e.hvad !== 'start') naesteTale();
+    if (u['on' + e.hvad]) u['on' + e.hvad](new Event(e.hvad));
+  };
+  var T = {
+    speaking: false, pending: false, paused: false, onvoiceschanged: null,
+    getVoices: function () { return STEMMER.slice() },
+    speak: function (u) { KOE.push(u); if (taler) T.pending = true; else naesteTale() },
+    cancel: function () { var i = !!taler; KOE = []; taler = null; T.speaking = T.pending = false; if (i) kald('sigStop').catch(function () {}) },
+    pause: function () {}, resume: function () {}
+  };
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; this.rate = 1; this.voice = null; this.lang = '' };
+  saet(window, 'speechSynthesis', T);
+  C.addListener('Nour', 'sagt', sagt);
+  var hentStemmer = function () {
+    kald('stemmer').then(function (r) {
+      STEMMER = (r.stemmer || []).map(function (v) { return { name: v.navn, voiceURI: v.navn, lang: v.sprog, localService: true, default: false } });
+      if (T.onvoiceschanged) T.onvoiceschanged(new Event('voiceschanged'));
+    }).catch(function () {});
+  };
+  D.addEventListener('DOMContentLoaded', hentStemmer);
+  /* man kan have hentet en stemme i telefonens indstillinger imens */
+  D.addEventListener('visibilitychange', function () { if (!D.hidden && !STEMMER.length) hentStemmer() });
+}
+
 /* ---------- omtrentlig placering, kun når man selv trykker. Den bliver på telefonen ---------- */
 saet(N, 'geolocation', {
   getCurrentPosition: function (ok, nej) {
@@ -87,13 +122,13 @@ saet(N, 'permissions', { query: function (d) { return d && d.name === 'geolocati
 
 /* ---------- ordene, der kun findes i appen ---------- */
 var ORD = {
-da: { bud: 'Påmindelser om bøn', budT: 'Få en besked på telefonen, når det er tid til bøn. Vælg de bønner, I vil mindes om.', ja: 'Påmindelserne er slået til. Åbn Mit Nour mindst én gang om ugen, så bliver de ved.', nej: 'Telefonen giver ikke lov til beskeder. Slå dem til i telefonens indstillinger.', ind: 'Åbn indstillinger', tid: 'Det er tid til {b}', voks: 'For voksne', voksT: 'Regn stykket for at gå videre:', videre: 'Videre', luk: 'Luk', galt: 'Ikke rigtigt. Prøv igen.', priv: 'Læs hele privatlivspolitikken', net: 'Recitationen kræver internet.', tavs: 'Lyden er ikke klar endnu.' },
-en: { bud: 'Prayer reminders', budT: 'Get a message on your phone when it is time to pray. Choose the prayers you want to be reminded of.', ja: 'Reminders are on. Open Mit Nour at least once a week to keep them going.', nej: 'Your phone does not allow notifications. Turn them on in the phone’s settings.', ind: 'Open settings', tid: 'It is time for {b}', voks: 'For grown-ups', voksT: 'Solve this to continue:', videre: 'Continue', luk: 'Close', galt: 'Not quite. Try again.', priv: 'Read the full privacy policy', net: 'Recitation needs an internet connection.', tavs: 'The sound is not ready yet.' },
-ar: { bud: 'التذكير بالصلاة', budT: 'تصلكم رسالة على الهاتف عند دخول وقت الصلاة. اختاروا الصلوات التي تريدون التذكير بها.', ja: 'التذكير مفعّل. افتحوا نور مرة في الأسبوع على الأقل ليستمر.', nej: 'الهاتف لا يسمح بالإشعارات. فعّلوها من إعدادات الهاتف.', ind: 'فتح الإعدادات', tid: 'حان وقت صلاة {b}', voks: 'للكبار', voksT: 'حلّ المسألة للمتابعة:', videre: 'متابعة', luk: 'إغلاق', galt: 'ليس صحيحًا. حاول مرة أخرى.', priv: 'سياسة الخصوصية كاملة', net: 'تحتاج التلاوة إلى الإنترنت.', tavs: 'الصوت غير جاهز بعد.' },
-ur: { bud: 'نماز کی یاد دہانی', budT: 'نماز کا وقت ہونے پر فون پر پیغام پائیں۔ وہ نمازیں چنیں جن کی یاد دہانی چاہیے۔', ja: 'یاد دہانی چالو ہے۔ اسے جاری رکھنے کے لیے ہفتے میں کم از کم ایک بار نور کھولیں۔', nej: 'فون اطلاعات کی اجازت نہیں دیتا۔ انہیں فون کی ترتیبات میں چالو کریں۔', ind: 'ترتیبات کھولیں', tid: '{b} کی نماز کا وقت ہو گیا', voks: 'بڑوں کے لیے', voksT: 'آگے بڑھنے کے لیے یہ سوال حل کریں:', videre: 'آگے بڑھیں', luk: 'بند کریں', galt: 'درست نہیں۔ دوبارہ کوشش کریں۔', priv: 'رازداری کی مکمل پالیسی', net: 'تلاوت کے لیے انٹرنیٹ چاہیے۔', tavs: 'آواز ابھی تیار نہیں ہے۔' },
-fa: { bud: 'یادآوری نماز', budT: 'وقتی زمان نماز می‌رسد، روی گوشی پیام بگیرید. نمازهایی را که می‌خواهید یادآوری شود انتخاب کنید.', ja: 'یادآوری روشن است. برای ادامه، دست‌کم هفته‌ای یک بار نور را باز کنید.', nej: 'گوشی اجازهٔ اعلان نمی‌دهد. آن را در تنظیمات گوشی روشن کنید.', ind: 'باز کردن تنظیمات', tid: 'وقت نماز {b} است', voks: 'برای بزرگ‌ترها', voksT: 'برای ادامه این را حل کنید:', videre: 'ادامه', luk: 'بستن', galt: 'درست نیست. دوباره امتحان کنید.', priv: 'سیاست کامل حریم خصوصی', net: 'تلاوت به اینترنت نیاز دارد.', tavs: 'صدا هنوز آماده نیست.' },
-ku: { bud: 'Bîranîna nimêjê', budT: 'Dema wextê nimêjê tê, li ser telefonê peyamekê bistînin. Nimêjên ku hûn dixwazin bên bîranîn hilbijêrin.', ja: 'Bîranîn vekirî ne. Ji bo ku bidomin, herî kêm hefteyê carekê Nour vekin.', nej: 'Telefon destûrê nade agahdariyan. Wan di mîhengên telefonê de vekin.', ind: 'Mîhengan veke', tid: 'Wextê nimêja {b} ye', voks: 'Ji bo mezinan', voksT: 'Ji bo berdewamiyê vê çareser bike:', videre: 'Berdewam', luk: 'Bigire', galt: 'Ne rast e. Dîsa biceribîne.', priv: 'Siyaseta nepeniyê bi temamî', net: 'Ji bo xwendina Quranê înternet lazim e.', tavs: 'Deng hîn ne amade ye.' },
-tr: { bud: 'Namaz hatırlatıcıları', budT: 'Namaz vakti gelince telefonunuza bildirim gelsin. Hatırlatılmasını istediğiniz namazları seçin.', ja: 'Hatırlatıcılar açık. Devam etmesi için haftada en az bir kez Mit Nour’u açın.', nej: 'Telefon bildirimlere izin vermiyor. Telefon ayarlarından açın.', ind: 'Ayarları aç', tid: '{b} vakti geldi', voks: 'Büyükler için', voksT: 'Devam etmek için işlemi yapın:', videre: 'Devam', luk: 'Kapat', galt: 'Doğru değil. Tekrar deneyin.', priv: 'Gizlilik politikasının tamamı', net: 'Kur’an tilaveti için internet gerekir.', tavs: 'Ses henüz hazır değil.' }
+da: { bud: 'Påmindelser om bøn', budT: 'Få en besked på telefonen, når det er tid til bøn. Vælg de bønner, I vil mindes om.', ja: 'Påmindelserne er slået til. Åbn Mit Nour mindst én gang om ugen, så bliver de ved.', nej: 'Telefonen giver ikke lov til beskeder. Slå dem til i telefonens indstillinger.', ind: 'Åbn indstillinger', tid: 'Det er tid til {b}', voks: 'For voksne', voksT: 'Regn stykket for at gå videre:', videre: 'Videre', luk: 'Luk', galt: 'Ikke rigtigt. Prøv igen.', priv: 'Læs hele privatlivspolitikken', net: 'Recitationen kræver internet.', tavs: 'Telefonen mangler en arabisk stemme. Hent den i telefonens indstillinger under Tekst til tale, og åbn så appen igen.' },
+en: { bud: 'Prayer reminders', budT: 'Get a message on your phone when it is time to pray. Choose the prayers you want to be reminded of.', ja: 'Reminders are on. Open Mit Nour at least once a week to keep them going.', nej: 'Your phone does not allow notifications. Turn them on in the phone’s settings.', ind: 'Open settings', tid: 'It is time for {b}', voks: 'For grown-ups', voksT: 'Solve this to continue:', videre: 'Continue', luk: 'Close', galt: 'Not quite. Try again.', priv: 'Read the full privacy policy', net: 'Recitation needs an internet connection.', tavs: 'Your phone has no Arabic voice. Download one in the phone’s settings under Text-to-speech, then open the app again.' },
+ar: { bud: 'التذكير بالصلاة', budT: 'تصلكم رسالة على الهاتف عند دخول وقت الصلاة. اختاروا الصلوات التي تريدون التذكير بها.', ja: 'التذكير مفعّل. افتحوا نور مرة في الأسبوع على الأقل ليستمر.', nej: 'الهاتف لا يسمح بالإشعارات. فعّلوها من إعدادات الهاتف.', ind: 'فتح الإعدادات', tid: 'حان وقت صلاة {b}', voks: 'للكبار', voksT: 'حلّ المسألة للمتابعة:', videre: 'متابعة', luk: 'إغلاق', galt: 'ليس صحيحًا. حاول مرة أخرى.', priv: 'سياسة الخصوصية كاملة', net: 'تحتاج التلاوة إلى الإنترنت.', tavs: 'لا يوجد صوت عربي في الهاتف. نزّلوه من إعدادات الهاتف ضمن تحويل النص إلى كلام، ثم افتحوا التطبيق من جديد.' },
+ur: { bud: 'نماز کی یاد دہانی', budT: 'نماز کا وقت ہونے پر فون پر پیغام پائیں۔ وہ نمازیں چنیں جن کی یاد دہانی چاہیے۔', ja: 'یاد دہانی چالو ہے۔ اسے جاری رکھنے کے لیے ہفتے میں کم از کم ایک بار نور کھولیں۔', nej: 'فون اطلاعات کی اجازت نہیں دیتا۔ انہیں فون کی ترتیبات میں چالو کریں۔', ind: 'ترتیبات کھولیں', tid: '{b} کی نماز کا وقت ہو گیا', voks: 'بڑوں کے لیے', voksT: 'آگے بڑھنے کے لیے یہ سوال حل کریں:', videre: 'آگے بڑھیں', luk: 'بند کریں', galt: 'درست نہیں۔ دوبارہ کوشش کریں۔', priv: 'رازداری کی مکمل پالیسی', net: 'تلاوت کے لیے انٹرنیٹ چاہیے۔', tavs: 'فون میں عربی آواز نہیں ہے۔ اسے فون کی ترتیبات میں ٹیکسٹ ٹو اسپیچ سے ڈاؤن لوڈ کریں، پھر ایپ دوبارہ کھولیں۔' },
+fa: { bud: 'یادآوری نماز', budT: 'وقتی زمان نماز می‌رسد، روی گوشی پیام بگیرید. نمازهایی را که می‌خواهید یادآوری شود انتخاب کنید.', ja: 'یادآوری روشن است. برای ادامه، دست‌کم هفته‌ای یک بار نور را باز کنید.', nej: 'گوشی اجازهٔ اعلان نمی‌دهد. آن را در تنظیمات گوشی روشن کنید.', ind: 'باز کردن تنظیمات', tid: 'وقت نماز {b} است', voks: 'برای بزرگ‌ترها', voksT: 'برای ادامه این را حل کنید:', videre: 'ادامه', luk: 'بستن', galt: 'درست نیست. دوباره امتحان کنید.', priv: 'سیاست کامل حریم خصوصی', net: 'تلاوت به اینترنت نیاز دارد.', tavs: 'گوشی صدای عربی ندارد. آن را در تنظیمات گوشی، بخش تبدیل متن به گفتار، دانلود کنید و برنامه را دوباره باز کنید.' },
+ku: { bud: 'Bîranîna nimêjê', budT: 'Dema wextê nimêjê tê, li ser telefonê peyamekê bistînin. Nimêjên ku hûn dixwazin bên bîranîn hilbijêrin.', ja: 'Bîranîn vekirî ne. Ji bo ku bidomin, herî kêm hefteyê carekê Nour vekin.', nej: 'Telefon destûrê nade agahdariyan. Wan di mîhengên telefonê de vekin.', ind: 'Mîhengan veke', tid: 'Wextê nimêja {b} ye', voks: 'Ji bo mezinan', voksT: 'Ji bo berdewamiyê vê çareser bike:', videre: 'Berdewam', luk: 'Bigire', galt: 'Ne rast e. Dîsa biceribîne.', priv: 'Siyaseta nepeniyê bi temamî', net: 'Ji bo xwendina Quranê înternet lazim e.', tavs: 'Di telefonê de dengê erebî tune ye. Wî di mîhengên telefonê de, di beşa Text-to-speech de dakişînin û sepanê dîsa vekin.' },
+tr: { bud: 'Namaz hatırlatıcıları', budT: 'Namaz vakti gelince telefonunuza bildirim gelsin. Hatırlatılmasını istediğiniz namazları seçin.', ja: 'Hatırlatıcılar açık. Devam etmesi için haftada en az bir kez Mit Nour’u açın.', nej: 'Telefon bildirimlere izin vermiyor. Telefon ayarlarından açın.', ind: 'Ayarları aç', tid: '{b} vakti geldi', voks: 'Büyükler için', voksT: 'Devam etmek için işlemi yapın:', videre: 'Devam', luk: 'Kapat', galt: 'Doğru değil. Tekrar deneyin.', priv: 'Gizlilik politikasının tamamı', net: 'Kur’an tilaveti için internet gerekir.', tavs: 'Telefonda Arapça ses yok. Telefon ayarlarındaki Metin okuma bölümünden indirin ve uygulamayı yeniden açın.' }
 };
 var O = function () { return ORD[window.NOUR_LANG] || ORD.en };
 var lav = function (tag, kl, tekst) { var e = D.createElement(tag); if (kl) e.className = kl; if (tekst != null) e.textContent = tekst; return e };
@@ -194,9 +229,22 @@ D.addEventListener('DOMContentLoaded', function () { setTimeout(function () {
   /* privatlivspolitikken ligger i appen */
   var p = D.getElementById('privatliv');
   if (p) { var a = lav('a', '', O().priv); a.href = '/app/privatliv.html?l=' + (window.NOUR_LANG || 'en'); a.setAttribute('data-nt', ''); p.append(D.createElement('br'), a) }
-  /* mangler et arabisk klip, og kan telefonen ikke selv sige det, så sig det i stedet for en knap, der er tavs */
-  var sig = window.say;
-  if (sig) window.say = function (tekst, sprog, id) { if (!('speechSynthesis' in window) && !(typeof HUM !== 'undefined' && HUM[id])) besked2(O().tavs); return sig.apply(this, arguments) };
+  /* telefonens stemme siger kun bogstaver, stavelser, tal og enkelte ord. Duaer, hadith, dhikr og svar med Allahs navn er kun tekst, til de er indtalt */
+  var ORDID = /^(bogstav|stavelse|ord|tal)-|^laer-.+-(o|q-\d+)$/, maa = true, stemme = window.bestVoice, spil = window.play, sig = window.say;
+  var har = function (id) { return typeof HUM !== 'undefined' && !!HUM[id] };
+  if (stemme && spil && sig) {
+    window.bestVoice = function (l) { return l === 'ar' && !maa ? null : stemme(l) };
+    window.play = function (ids, dele, sprog) {
+      var foer = maa; maa = !/^ar/.test(sprog || '') || [].concat(ids).every(function (x) { return ORDID.test(x) });
+      try { return spil.apply(this, arguments) } finally { maa = foer }
+    };
+    /* har telefonen ingen arabisk stemme, så sig det i stedet for en knap, der er tavs */
+    window.say = function (tekst, sprog, id) { if (/^ar/.test(sprog || '') && !har(id) && !stemme('ar')) besked2(O().tavs); return sig.apply(this, arguments) };
+    /* og skjul de to spil, man kun kan spille med lyden */
+    var medLyd = function () { D.documentElement.classList.toggle('uden-arabisk', !har('ord-0-0') && !stemme('ar')) };
+    D.addEventListener('voices', medLyd);
+    LYDKLAR.then(medLyd);
+  }
 }, 0) });
-function besked2(t) { var b = lav('div', 'budt', t); b.setAttribute('role', 'status'); b.setAttribute('data-nt', ''); D.body.append(b); setTimeout(function () { b.remove() }, 3500) }
+function besked2(t) { var b = lav('div', 'budt', t); b.setAttribute('role', 'status'); b.setAttribute('data-nt', ''); D.body.append(b); setTimeout(function () { b.remove() }, Math.max(3500, t.length * 65)) }
 })();

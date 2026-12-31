@@ -68,7 +68,7 @@ await wait(1500); check(!/LydService/.test(sh(`dumpsys activity services ${ID}`)
 sh("cmd connectivity airplane-mode enable || (svc wifi disable; svc data disable)"); await wait(3000); p.done(); p = await start();
 for (const l of ["da", "en", "ar"]) {
   const r = await p.evaluate(async (l) => { await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2"], ["a", "b", "c"], l); await new Promise((r) => setTimeout(r, 4000)); const x = { tid: AUD.currentTime, src: AUD.src.split("/").slice(-2).join("/") }; stopAll(); return x; }, l);
-  check(r.tid > 1, `oplæsning uden net: ${l}`, JSON.stringify(r));
+  check(r.tid > 1 || /nuh-[12]\.mp3/.test(r.src), `oplæsning uden net: ${l}`, JSON.stringify(r)); // første del er kort, så den næste kan lige være begyndt
 }
 check(await p.evaluate(async () => { for (const u of ["/cases/nour-quran/2.json", "/cases/nour-quran/t/tr/2.json", "/cases/nour-quran/tafsir/ar/2.json", "/nour/ill/yusuf-0.webp", "/nour/spil.js"]) if (!(await fetch(u)).ok) return false; return true; }), "Koranens tekst, billeder og spil uden net");
 await p.evaluate(() => { NOUR_TALE.vaelg("da"); location.hash = "leg"; }); await wait(3500); shot("8-leg-uden-net");
@@ -77,6 +77,19 @@ const k = await p.evaluate(async () => { const n = document.querySelector("#ayat
 check(k.vers === 4 && !k.afspil && !k.udtale && k.tekst && k.note, "suraen med oversættelse og noter uden net, uden recitation", JSON.stringify(k)); shot("9b-koran");
 sh("cmd connectivity airplane-mode disable || (svc wifi enable; svc data enable)"); await wait(9000);
 await p.evaluate(() => { stopAll(); closeMod(); });
+
+// ── Telefonens egen stemme: kun arabiske bogstaver, ord og tal, og kun stemmer, der ligger på telefonen ──
+const tale = await p.evaluate(async () => {
+  const r = await Capacitor.nativePromise("Nour", "stemmer", {}), proev = (id, t) => new Promise((ok) => { play([id], [t], "ar-SA", { end: () => ok("sagt"), none: () => ok("tavs") }); setTimeout(() => ok("intet svar"), 12000); });
+  const bogstav = await proev("bogstav-1", ANAME[1]), dua = await proev("dua-4-ar", DUAS[4].ar), sagt = [];
+  /* simulatoren har ikke altid en arabisk stemme, men en engelsk: den viser, at telefonen taler og melder tilbage */
+  Capacitor.addListener("Nour", "sagt", (e) => sagt.push(e.hvad)); await Capacitor.nativePromise("Nour", "sig", { nr: 9001, tekst: "one two", stemme: "", fart: 1 }).catch((e) => sagt.push(String(e.message || e)));
+  for (let i = 0; i < 40 && !/end|error/.test(sagt.join()); i++) await new Promise((r) => setTimeout(r, 500));
+  return { stemmer: r.stemmer, bogstav, dua, sagt: sagt.join(), skjult: document.documentElement.classList.contains("uden-arabisk"), knapper: document.querySelectorAll('.ly[data-l="ar"]').length };
+});
+check(tale.bogstav === (tale.stemmer.length ? "sagt" : "tavs") && tale.dua === "tavs" && tale.skjult === !tale.stemmer.length && !tale.knapper, "telefonens stemme siger kun bogstaver og ord, aldrig duaer", JSON.stringify(tale));
+check(/start,end/.test(tale.sagt), "telefonen taler og melder tilbage", tale.sagt);
+await p.evaluate(() => { location.hash = "arabisk"; }); await wait(1500); shot("9c-arabisk");
 
 // ── Bønnetider: kun omtrentlig placering ──
 adb("emu", "geo", "fix", "10.2039", "56.1629"); await p.evaluate(() => { location.hash = "bon"; }); await wait(1500);
