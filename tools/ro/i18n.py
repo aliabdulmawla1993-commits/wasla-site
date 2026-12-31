@@ -201,6 +201,7 @@ T = {
 'jeres side?': ('your website?', 'موقعك؟'),
 'Skriv jeres adresse. Vi måler hastighed, Google-venlighed og tilgængelighed med Googles eget værktøj, lige her på siden.': ('Enter your address. We measure speed, Google-friendliness and accessibility with Google’s own tool, right here on the page.', 'اكتب عنوان موقعك. نقيس السرعة وملاءمته لجوجل وسهولة الوصول بأداة جوجل نفسها، هنا على الصفحة.'),
 'Tjek min side': ('Check my site', 'افحص موقعي'),
+'Er den også låst? Tag det gratis sikkerhedstjek': ('Is it locked too? Take the free security check', 'هل هو مقفل أيضًا؟ أجروا فحص الأمان المجاني'),
 'AI-telefon': ('AI phone', 'هاتف ذكي'),
 'Mister I opkald?': ('Missing calls?', 'هل تفوتك المكالمات؟'),
 'Når I står med en kunde, tager vores AI-telefon den. Den kender jeres priser og åbningstider, booker tider og siger altid, at den er en AI. I får en besked med det samme.': ('When you are with a customer, our AI phone answers. It knows your prices and opening hours, books appointments and always says it is an AI. You get a message right away.', 'عندما تكون مع عميل، يرد هاتفنا الذكي. يعرف أسعارك وساعات عملك، ويحجز المواعيد، ويقول دائمًا إنه ذكاء اصطناعي. وتصلك رسالة فورًا.'),

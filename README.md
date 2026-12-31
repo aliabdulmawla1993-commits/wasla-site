@@ -232,6 +232,15 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 - Pris (28.12.2026): kun QR-menuen 1.995 kr. én gang og derefter 95 kr./md. ekskl. moms, 1 måneds opsigelse. Med: hele menukortet ind (op til 100 retter), dansk, engelsk og arabisk, allergener efter kundens oplysninger, navn og farver, QR-skilte til alle borde og op til 5 rettelser om måneden. Uden for prisen: fotos, andre sprog og en side, hvor ejeren selv retter. QR-menuen er med i en ny hjemmeside. Prisen står på `/qr-menu/`, de tre forsider (ydelser og engangspris), `/hjemmeside-til-restaurant/`, prislisten i `alt.html` (`EXTRAS` på fem sprog), vilkårene og i chatten (`wchat.js`). Ret alle steder på én gang.
 - Til en rigtig kunde: kopiér `menu/` over på kundens side, skriv retterne i `retter.js`, og fjern bjælken og linjerne med "Eksempel". Lad kunden læse allergenerne igennem, før koden kommer på bordet.
 
+## Sikkerhedstjekket (sikkerhedstjek/, 31.12.2026)
+Ni døre: tre ses udefra, og seks svarer virksomheden selv på. Figuren hedder Bodil.
+- **Udefra:** `dns.google` (SPF, DMARC, MX og DNSSEC) og PageSpeed med `PSI_KEY` på `http://`-adressen: ender besøget på https, er der både lås og viderestilling. Kun offentlige oplysninger. Der scannes ikke, og der prøves aldrig at logge ind. Byg det ikke ind.
+- **Svarene** bliver i browseren. De kommer først ud, når man selv trykker Send i formularen. Send dem ikke til statistikken.
+- **Dommen** står i `side.js`: mail er åben uden DMARC og SPF, på klem med kun det ene eller `p=none`, og låst ved `quarantine` og `reject`. "Ved ikke" er på klem.
+- **Tekster:** dansk i `index.html` og `tekst.js` (`da`), engelsk og arabisk i `tekst.js`. Rækkefølgen DKIM, SPF, DMARC er fra Styrelsen for Samfundssikkerheds vejledning. Lov aldrig, at nogen ikke kan blive hacket.
+- `?side=cafesol.dk` fylder feltet ud, men starter ikke selv.
+- Prøv det med `node tools/test/sikkerhed.mjs 390` og `1366`.
+
 ## Prøv siden som kunde (tools/test, 29.12.2026)
 Køb, booking, beregnere, chat, formularer, cookievalg og alle sider i ni bredder kan prøves på en gang uden at sende noget: se tools/test/README.md. Kør dem efter større rettelser.
 

@@ -12,6 +12,7 @@ Først: `python3 tools/test/server.py &` viser siden på http://127.0.0.1:8126 (
 | `node moede.mjs` | booker et møde i chatten og viser de dage og tider, man kan vælge |
 | `node formular.mjs` og `node formularer.mjs` | kontaktformularen på tre sprog med ja, fejl og uden net, og alle andre formularer |
 | `node beregner.mjs` | prisberegneren på alt.html |
+| `node sikkerhed.mjs 390` | sikkerhedstjekket: 16 domæner med hver sin fejl, det folk skriver i feltet, tre sprog, kopi, formular og uden net |
 | `node cookie.mjs` | intet hentes udefra før et ja, og valget kan ændres |
 | `node billeder.mjs 1280 1` | finder billeder, der er for små til deres plads |
 
