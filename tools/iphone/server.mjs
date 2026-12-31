@@ -8,6 +8,8 @@ const svar=(q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
  if(p==='/__log'){let b='';q.on('data',d=>b+=d);q.on('end',()=>{try{fs.appendFileSync(logfil,JSON.stringify({ur:Date.now(),...JSON.parse(b)})+'\n')}catch(e){}r.writeHead(204);r.end()});return}
  if(variant==='haenger'&&/historie-nuh-1\.mp3$/.test(p))return;
  if(variant==='haenger'&&p==='/nour/pakke.php'&&!q.ventet){q.ventet=true;return setTimeout(()=>svar(q,r),8000)}
+ /* langsomt net: historiens lyd er 20 sekunder om at komme, men titlen kommer med det samme */
+ if(variant==='sen'&&(p==='/nour/pakke.php'||/\/historie-nuh-[^/]*\.mp3$/.test(p))&&!q.ventet){q.ventet=true;return setTimeout(()=>svar(q,r),20000)}
  if(p==='/__spion.js'){r.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'});return r.end(spion)}
  /* det samme svar som nour/pakke.php giver på webhotellet */
  if(p==='/nour/pakke.php'){const Q=new URL(q.url,'http://x').searchParams,h=Q.get('h'),l=Q.get('l')||'da',alt=Q.get('d')==='alt',L=rod+'/cases/nour-lyd/',R=h==='hadith'?/^(hadith-\d+-(da|ar)|laer-hadith-\d+-[a-z](-\d)?)\.mp3$/:new RegExp('^(historie-'+h+'-\\d+(x\\d+)?'+(alt?'|laer-'+h+'-[a-z](-\\d)?':'')+')\\.mp3$'),F=new Map();

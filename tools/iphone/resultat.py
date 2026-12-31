@@ -1,7 +1,7 @@
 # læser telefonens egen log: hvor langt nåede historien, mens skærmen var låst?
 import json,sys,os,base64,subprocess,glob
 os.chdir('/tmp/skud')
-for port in ('8102','8101','8103','8104','8105'):
+for port in ('8102','8101','8103','8104','8105','8106','8107'):
     # to skriver i loggen på én gang, så en linje kan blive ødelagt: spring den over
     L=[]
     try:T=open(f'log-{port}.txt',encoding='utf8',errors='replace').read().split('\n')
@@ -57,3 +57,4 @@ for f in sorted(glob.glob('*.jpg')):
 # claude/nour-hurtig fb320357: hurtig åbning, delte links, læseretning
 # claude/nour-hurtig dcc92346: spil på små skærme, delemenu
 # claude/nour-hurtig 96b8813c: deling, der får nej, forsider i 3:2 og lygten i Hør og find
+# det stille spor: låst lige efter trykket på langsomt net

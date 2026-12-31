@@ -67,8 +67,8 @@ final class Proeve: XCTestCase {
         return false
     }
     // tryk på sideknappen, vent, væk telefonen, og gå tilbage
-    func laas(_ a: XCUIApplication, _ port: Int, _ sek: Double) {
-        sov(4); billede("1-film")
+    func laas(_ a: XCUIApplication, _ port: Int, _ sek: Double, foer: Double = 4) {
+        if foer > 0 { sov(foer); billede("1-film") }
         maerke(port, "LÅST"); sig("låser"); XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sov(sek)
         maerke(port, "VÆKKES"); XCUIDevice.shared.press(.home); sov(2.5); billede("2-laaseskaerm"); sov(6); billede("2b-laaseskaerm")
@@ -84,6 +84,17 @@ final class Proeve: XCTestCase {
         laas(safari, port, 50)
     }
     func test1NySafari() { iSafari("ny", 8102) }
+    // telefonen låses, så snart titlen læses, og nettet er langsomt: går historien i gang alligevel? 8106 = uden det stille spor, 8107 = med
+    func straks(_ n: String, _ port: Int) {
+        navn = n
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/nour/?sprog=da#historier")!)
+        guard vent(120, "siden er åben", { self.log(port).contains { $0.contains("rullet frem") } }) else { billede("0-siden-aaben"); return }
+        lukTips(safari)
+        guard startFilm(safari, port, 2) else { return }
+        laas(safari, port, 70, foer: 0)
+    }
+    func test11StraksFoer() { straks("straks-foer", 8106) }
+    func test12StraksNy() { straks("straks-ny", 8107) }
     // den første lydfil kommer aldrig: så skal det samlede spor tage over, uden at man trykker igen
     func test8Haenger() {
         navn = "haenger"; let port = 8105
