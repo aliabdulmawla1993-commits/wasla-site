@@ -8,7 +8,7 @@
 /* 1) Den side, adressen peger på, vises fra første øjeblik, så intet hopper. Kender vi ikke navnet, finder koden nederst siden */
 (function(d,w){var h=location.hash.slice(1);d.dataset.side={alder:'foraeldre',qibla:'bon',leg:'quiz',dhikr:'quiz',have:'quiz',ordbog:'islam'}[h]||(/^(historie|film)-/.test(h)?'historier':/^(|top|alt|start|idag|vigtigt|privatliv)$/.test(h)?'hjem':/^(foraeldre|bon|historier|duaer|koran|hadith|arabisk|quiz|islam|mening|app)$/.test(h)?h:'');
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
-var V=w.NOUR_V='35',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
+var V=w.NOUR_V='38',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
 if(!L){var n=(navigator.language||'').toLowerCase();L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr',da:'da'})[n.slice(0,2)];
 /* er telefonen på et sprog, vi ikke har, eller på engelsk, vises siden på dansk i Danmark og på engelsk alle andre steder. Valget huskes, så sproget ikke skifter på ferien, og den, der har brugt siden før, beholder dansk */
@@ -993,7 +993,7 @@ function renderDuas(){$('#duas').innerHTML=DUAS.map((d,i)=>`<div class="dua${lea
   if(b.classList.contains('rc'))return record(id,b);
   if(l==='ar'&&/Koranen/.test(d.s)){const m=d.s.match(/(\d+):(\d+)/);stopAll();const t0=b.textContent;const tok={stop(){AUD.pause();AUD.onended=null;b.textContent=t0}};CUR=tok;AUD.src=recUrl(+m[1],+m[2]);AUD.playbackRate=1;AUD.onended=()=>{b.textContent=t0;CUR=null};b.textContent='⏸';AUD.play().catch(()=>tok.stop());toast2(b,'Recitation af hele verset '+m[0]+' (Alafasy)',3500);return}
   const t=b.textContent;b.textContent='⏸';play([id],[l==='ar'?d.ar.replace(/—/g,'،'):d.da],l==='ar'?'ar-SA':'da-DK',{end:()=>b.textContent=t,none:()=>{b.textContent=t;toast2(b,HOWTO(l==='ar'?'arabisk':'dansk'),8000)}})});
- $$('.kan').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i;learned=learned.includes(i)?learned.filter(x=>x!==i):[...learned,i];LS.set('nour_duas',learned);renderDuas();const c=$(`.dua[data-i="${i}"]`);vend(c,true);if(!e.detail)c.querySelector('.kan').focus({preventScroll:true})})}
+ $$('#duas .kan').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i;learned=learned.includes(i)?learned.filter(x=>x!==i):[...learned,i];LS.set('nour_duas',learned);renderDuas();const c=$(`.dua[data-i="${i}"]`);vend(c,true);if(!e.detail)c.querySelector('.kan').focus({preventScroll:true})})}
 renderDuas();$('#dreset').onclick=()=>{learned=[];LS.set('nour_duas',learned);renderDuas()};
 
 /* ---------- hadith ---------- */
