@@ -1223,7 +1223,7 @@ function hentet(){const o=location.origin;return[...new Set(performance.getEntri
  if(!('serviceWorker'in navigator&&'caches'in window))$('#apNet').remove();
  /* alt, en historie bruger: kode, billeder, oplæsning på det valgte sprog, quiz, ord og Koranverset. P: hvilke filer der kommer i hvilken pakke */
  const filer=()=>{const U=new Set(hentet()),P={},put=(u,h)=>{if(!u)return;u=new URL(u,location.origin).href;U.add(u);if(h)(P[h]=P[h]||[]).push(u)};
-  STORIES.forEach(s=>{put(HUM['historie-'+s.id+'-0'],s.id);put(forside(s),s.id);put('/cases/nour-quran/'+s.ref.split(':')[0]+'.json');fuld(s).forEach(p=>{put(HUM[p.id],s.id);put(`/nour/ill/${s.id}-${p.k}.webp?v=7`,s.id)});'hfodq'.split('').flatMap(x=>[x,...'012'.split('').map(i=>x+'-'+i)]).forEach(x=>put(HUM['laer-'+s.id+'-'+x],s.id))});
+  put('/nour/ramadan.js?v=1');STORIES.forEach(s=>{put(HUM['historie-'+s.id+'-0'],s.id);put(forside(s),s.id);put('/cases/nour-quran/'+s.ref.split(':')[0]+'.json');fuld(s).forEach(p=>{put(HUM[p.id],s.id);put(`/nour/ill/${s.id}-${p.k}.webp?v=7`,s.id)});'hfodq'.split('').flatMap(x=>[x,...'012'.split('').map(i=>x+'-'+i)]).forEach(x=>put(HUM['laer-'+s.id+'-'+x],s.id))});
   HAD.forEach((h,i)=>put(`/nour/ill/hadith-${i}-0.webp?v=7`,'hadith'));Object.keys(HUM).forEach(k=>{if(/^(laer-)?hadith-/.test(k))put(HUM[k],'hadith');else if(/^laer-/.test(k))put(HUM[k])});return{U:[...U],P}};
  b.onclick=async()=>{b.disabled=true;sig('Gemmer …');vis(0);let nej=1,stop='';const nok=e=>{stop=(/^(429|net)/.exec(e.message)||[''])[0]};VAAGEN.hold(300);
   try{const SW=navigator.serviceWorker;await SW.ready;if(!SW.controller)await new Promise((r,n)=>{SW.addEventListener('controllerchange',r,{once:true});setTimeout(n,6000)});
@@ -1279,5 +1279,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
 <script type="module" src="/nour/spil.js?v=15"></script>
+<script type="module">
+/* i de tre uger op til ramadan, i selve måneden og ved eid ligger ramadankalenderen øverst på forsiden */
+try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}),x=Object.fromEntries(f.formatToParts(new Date()).map(p=>[p.type,+p.value]));if(/^islamic/.test(f.resolvedOptions().calendar)&&(x.month===9||x.month===8&&x.day>8||x.month===10&&x.day<4))import('/nour/ramadan.js?v=1').then(m=>m.kort()).catch(()=>{})}catch(e){}
+</script>
 </body>
 </html>

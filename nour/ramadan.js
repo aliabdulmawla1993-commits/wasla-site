@@ -1,7 +1,7 @@
 /* Ramadankalenderen: 30 lanterner på en snor, én til hver aften. Familien vælger selv, hvilken dag ramadan begyndte hos dem, og alt bliver på telefonen.
    Lanterne n hører til aftenen på den n'te fastedag. Aftenen efter dag 20 er den 21. nat: dér begynder ramadans sidste ti nætter, og derfor ligger Laylat al-Qadr i lanterne 20.
-   Versionstallene på spil.js og laer.js skal være de samme som i index.html, ellers hentes de to gange */
-import {GODT} from './spil.js?v=14';
+   De gode gerninger ligger i spil.js. Den hentes med den adresse, siden selv har brugt, så den aldrig hentes to gange */
+let GODT=[];const godt=()=>GODT.length?Promise.resolve():import((S1('script[src*="/nour/spil.js"]')||{src:'/nour/spil.js'}).src).then(m=>{GODT=m.GODT});
 const D=864e5,S1=s=>document.querySelector(s);
 
 /* fire nye korte historier. Kilderne er slået op 31.12.2026. En, der har forstand på islam, skal læse dem, før de udgives */
@@ -33,7 +33,7 @@ const nul=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),tal=d=>`${d.g
 let IDAG=nul(new Date());
 /* den næste ramadan efter kalenderen (Umm al-Qura). Er vi midt i ramadan, er det den, der er i gang */
 function gaet(){try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}),m=d=>Object.fromEntries(f.formatToParts(d).map(p=>[p.type,+p.value]));let d=IDAG,x=m(d);if(x.month===9)return plus(d,1-x.day);for(let i=0;i<380;i++){d=plus(IDAG,i);x=m(d);if(x.month===9&&x.day===1)return d}}catch(e){}return fra('2027-02-08')}
-const dato=(d,o)=>{try{return d.toLocaleDateString(NOUR_LANG==='ku'?'ku-Latn-TR':(NOUR_LANGS.find(x=>x[0]===NOUR_LANG)||[])[2]||'da-DK',{calendar:'gregory',...o})}catch(e){return d.toLocaleDateString('da-DK',o)}},lang={weekday:'long',day:'numeric',month:'long'};
+const dato=(d,o)=>{try{return d.toLocaleDateString(NOUR_LANG==='ku'?'ku-Latn-TR':(NOUR_LANGS.find(x=>x[0]===NOUR_LANG)||[])[2]||'da-DK',{calendar:'gregory',...o}).replace(/^(\S+dag) (?=\d)/,'$1 den ')}catch(e){return d.toLocaleDateString('da-DK',o)}},lang={weekday:'long',day:'numeric',month:'long'};
 let G=null;
 function hentG(){G=LS.get('nour_ram',null);if(G&&(!/^\d{4}-\d\d-\d\d$/.test(G.s)||(IDAG-fra(G.s))/D>75))G=null;if(G){G.t=G.t||[];G.g=G.g||[]}}
 const gemG=()=>LS.set('nour_ram',G),nr=()=>G?Math.round((IDAG-fra(G.s))/D)+1:0;/* 1 = den første fastedag */
@@ -41,7 +41,7 @@ const gemG=()=>LS.set('nour_ram',G),nr=()=>G?Math.round((IDAG-fra(G.s))/D)+1:0;/
 /* ── tegninger. Ingen mennesker og ingen dyr ── */
 const FARVE=['#ffcf6b','#7fe3c4','#ff9db0','#8fb6ff','#d6a8ff'];
 const SYM=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rlan" viewBox="0 0 60 96"><path class="rm" d="M30 0v9M22 17q8-12 16 0z"/><circle class="rs" cx="30" cy="10" r="3.4"/><path class="rm" d="M14 31q3-14 16-15 13 1 16 15z"/><path class="rg" d="M15 33h30l5 13-5 29H15l-5-29z"/><path class="rl" d="M30 41c6 8 7 12 7 16a7 7 0 0 1-14 0c0-4 1-8 7-16z"/><path class="rs" d="M15 33h30l5 13-5 29H15l-5-29zM10 46h40M24 33l-3 13 3 29M36 33l3 13-3 29"/><path class="rm" d="M13 75h34l3 7H10zM18 82h24l-4 6H22z"/></symbol></svg>`;
-const himmel=(x,m='')=>`<svg class="rbil" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1033"/><stop offset=".65" stop-color="#2a2f6e"/><stop offset="1" stop-color="#5b4478"/></linearGradient><radialGradient id="rg0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs><rect width="720" height="400" fill="url(#rh)"/>${Array.from({length:46},(_,i)=>`<circle cx="${(i*157+40)%720}" cy="${(i*i*37+i*23)%250+8}" r="${1+i%3*.6}" fill="#fff" opacity="${.35+i%4*.15}"/>`).join('')}${m}${x}</svg>`;
+const himmel=(x,m='',h=400)=>`<svg class="rbil" viewBox="0 0 720 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1033"/><stop offset=".65" stop-color="#2a2f6e"/><stop offset="1" stop-color="#5b4478"/></linearGradient><radialGradient id="rg0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs><rect width="720" height="${h}" fill="url(#rh)"/>${Array.from({length:46},(_,i)=>`<circle cx="${(i*157+40)%720}" cy="${(i*i*37+i*23)%250+8}" r="${1+i%3*.6}" fill="#fff" opacity="${.35+i%4*.15}"/>`).join('')}${m}${x}</svg>`;
 const by='<path d="M0 400v-62h60v-26h44v26h52v-44q36-40 72 0v44h70v-92l12-22 12 22v92h40v-34q62-86 124 0v34h40v-92l12-22 12 22v92h60v-30h50v30h60v62z" fill="#0d1233"/>';
 const maane=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#rg0)"/><path d="M${x} ${y-r}a${r} ${r} 0 1 0 ${r*.86} ${r*1.5} ${r*.82} ${r*.82} 0 1 1-${r*.86}-${r*1.5}z" fill="#ffe9b0"/>`;
 const lan=(x,y,h,f)=>`<path d="M${x} 0V${y}" stroke="#c99a3c" stroke-width="2"/><circle cx="${x}" cy="${y+h*.55}" r="${h*.75}" fill="url(#rg0)" opacity=".7"/><use href="#rlan" x="${x-h*.31}" y="${y}" width="${h*.62}" height="${h}" style="--f:${f}" class="tn"/>`;
@@ -60,12 +60,18 @@ const CSS=`.ramn{position:relative;overflow:hidden;border-radius:28px;padding:18
 @media(prefers-reduced-motion:no-preference){.rlb.nu{animation:rvug 4.5s ease-in-out infinite}@keyframes rvug{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}}
 .ramv{margin:0 0 18px;display:grid;gap:12px}.ramv h3,.ramv p{margin:0}.ramv .rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ramv input{min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:#0f1740;color:#fff;font:600 17px/1.2 inherit;font-family:inherit;color-scheme:dark}
 .rbil{display:block;width:100%;height:auto;aspect-ratio:9/5;border-radius:18px;margin:14px 0}.raf img{display:block;width:100%;height:auto;border-radius:18px;margin:14px 0}.raf h4{font:600 21px Fredoka,FredokaF,sans-serif;margin:26px 0 8px}.raf .ar{font-size:30px;line-height:1.9;text-align:center}.raf .rtr{text-align:center;font-style:italic;color:var(--mut);margin:4px 0}.raf .rda{text-align:center;margin:4px 0}.raf .rmid{text-align:center}.raf .rnv{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:26px}
+.ramfl{position:relative;display:block;aspect-ratio:3.1/1;margin-bottom:16px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}.ramfl:hover,.ramfl:focus-visible{transform:translateY(-4px);border-color:var(--gold)}.ramfl .rbil{width:100%;height:100%;margin:0;border-radius:0;aspect-ratio:auto}.ramfl::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(8,12,34,.88))}.ramfl>span{position:absolute;inset-inline:18px;bottom:15px;z-index:1}.ramfl b{display:block;font:600 24px/1.15 Fredoka,FredokaF,sans-serif}.ramfl small{display:block;font-size:14.5px;line-height:1.35;color:#e4e8fb;margin-top:3px}
+@media(max-width:700px){.ramfl{aspect-ratio:1.9/1;margin-bottom:10px;border-radius:18px}.ramfl>span{inset-inline:14px;bottom:12px}.ramfl b{font-size:20px}}
 @media(min-width:760px){.ramn{padding:26px 26px 96px}.snor{grid-template-columns:1fr 1fr;gap:16px 0}.rlb svg{width:62px;height:92px}.ramn::after{height:84px;background-size:760px 100%}}`;
 
 /* ── siden ── */
 let el=null;
-export function vis(){el=S1('#ramk');if(!el)return;if(!S1('#ramcss')){const s=document.createElement('style');s.id='ramcss';s.textContent=CSS;document.head.append(s);document.body.insertAdjacentHTML('beforeend',SYM)}
- IDAG=nul(new Date());hentG();tegn()}
+const klar=()=>{if(!S1('#ramcss')){const s=document.createElement('style');s.id='ramcss';s.textContent=CSS;document.head.append(s);document.body.insertAdjacentHTML('beforeend',SYM)}IDAG=nul(new Date());hentG()};
+export async function vis(){el=S1('#ramk');if(!el)return;await godt();klar();tegn();S1('#ramf')?.remove();kort()}
+/* kortet øverst på forsiden. Siden henter det kun i ugerne op til ramadan, i selve måneden og ved eid */
+export function kort(){const f=S1('#alt .fl');if(!f||S1('#ramf'))return;klar();const n=nr(),d=G?fra(G.s):gaet(),om=Math.round((d-IDAG)/D);if(!G&&om>40)return;
+ const t=G&&n>30?'Eid mubarak':G&&n>=1?`<span>I aften:</span> <span>Aften ${n}</span>`:om>0?`<span>${G?'Ramadan begynder':'Ramadan begynder omkring'}</span> <span data-nt>${dato(d,lang)}</span>`:'Tænd en lanterne hver aften';
+ const snor=[[60,34],[170,52],[285,60],[400,52],[505,34]];f.insertAdjacentHTML('beforebegin',`<a class="ramfl" id="ramf" href="#ramadan">${himmel('',`<g transform="translate(0 -112)" opacity=".85">${by}</g><path d="M-10 8Q285 86 580 8" fill="none" stroke="#c99a3c" stroke-width="2"/>${snor.map(([x,y],i)=>`<g><circle cx="${x}" cy="${y+48}" r="62" fill="url(#rg0)" opacity=".6"/><use href="#rlan" x="${x-27}" y="${y-8}" width="54" height="86" style="--f:${FARVE[i]}" class="tn"/></g>`).join('')}${maane(640,66,30)}`,240).replace('xMidYMid','xMaxYMid')}<span><b>30 lanterner til ramadan</b><small>${t}</small></span></a>`)}
 const maa=n=>G?n<=nr():n===1;/* den første må altid prøves, så man kan se, hvad der er i en lanterne */
 function tegn(){const n=nr(),d=gaet(),i=G&&n>=1&&n<=30;
  let h='';
