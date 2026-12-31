@@ -1,0 +1,17 @@
+# Sammenligner teksterne på Mit Nour med QuranEnc.com og lægger svaret på grenen nour-kildetjek-svar. Udgiver intet.
+name: Kildetjek mod QuranEnc
+on: { push: { branches: [claude/nour-kildetjek] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  tjek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: claude/nour-naeste, path: side, sparse-checkout: cases/nour-quran }
+      - run: python3 -u tjek.py
+      - run: |
+          mkdir ud && cp svar.json ud/ && cd ud && git init -q -b nour-kildetjek-svar . && git config user.name Wasla && git config user.email aliabdulmawla1993-commits@users.noreply.github.com
+          git add -A && git commit -q -m "Svar på kildetjek"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-kildetjek-svar
