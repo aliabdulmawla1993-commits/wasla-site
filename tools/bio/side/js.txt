@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=1';
+import {lavSal,MAAL,sx,ry,rz} from '/cases/bio-sal.js?v=2';
 const $=s=>document.querySelector(s),kl=(v,a,b)=>Math.min(b,Math.max(a,v)),kr=n=>n.toLocaleString('da-DK')+' kr.';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches,M='/media/bio/',FV='1';
 /* ---------- film: alle seks er lavet i vores egne 3D-verdener ---------- */

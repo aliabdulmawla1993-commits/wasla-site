@@ -50,27 +50,42 @@ export async function lavSal(R,{coarse=false,still=false,frem=()=>{}}={}){
  const GR=coarse?[3.2,11]:[6.5,17];let sidst=new T.Vector3(1e9,0,0),beskidt=true;
  function fordel(cam,tving){const p=cam.position;if(!tving&&!beskidt&&sidst.distanceToSquared(p)<.16)return;beskidt=false;sidst.copy(p);const c=[0,0,0];
   for(const s of plads){if(s.skjul)continue;const d=Math.hypot(s.x-p.x,s.y+.6-p.y,s.z-p.z),k=d<GR[0]?0:d<GR[1]?1:2,m=SM[k],i=c[k]++,a=m.instanceMatrix.array,b=i*16;a.fill(0,b,b+16);a[b]=a[b+5]=a[b+10]=a[b+15]=1;a[b+12]=s.x;a[b+13]=s.y;a[b+14]=s.z;s.f.toArray(m.instanceColor.array,i*3);const e=m.geometry.attributes.iid.array;e[i*3]=s.i;e[i*3+1]=s.la;e[i*3+2]=s.gl;}
-  SM.forEach((m,k)=>{m.count=c[k];m.visible=c[k]>0;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.iid.needsUpdate=true;});}
+  SM.forEach((m,k)=>{m.count=c[k];m.visible=c[k]>0;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.iid.needsUpdate=true;});folkFordel(p);}
 
  /* ---- hvor meget lys når hver plads? (forfra, bagfra og oppefra) Bruges til publikum ---- */
  const LP=(()=>{const im=sl.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data,w=im.width,G=[[],[],[]];for(let i=0;i<n;i++){if(P[i*3+1]<.95)continue;const a=nn[i*4+1]/127,b=nn[i*4+2]/127;if(b<-.75)G[0].push(i);else if(b>.75)G[1].push(i);else if(a>.75)G[2].push(i);}
   c.width=c.width;return plads.map(p=>G.map(g=>{const s=[0,0,0];for(const i of g)for(let k=0;k<3;k++){const v=d[(p.i*w+i)*4+k]/255;s[k]+=v*v*J.sk[k];}return s.map(v=>v/Math.max(1,g.length));}));})();
- /* ---- publikum i de optagne sæder ---- */
- const fb=await gz(M+'folk.bin?v='+V),fh=new DataView(fb.buffer,fb.byteOffset).getUint32(0,true),FJ=JSON.parse(new TextDecoder().decode(fb.subarray(4,4+fh))),fo=fb.byteOffset+4+fh,FN=Object.keys(FJ);
- const fm=new T.ShaderMaterial({uniforms:{uSky:U.uSky,uSun:U.uSun,uLamp:U.uLamp,uT:U.uT},vertexShader:`attribute vec4 kl;attribute vec3 lf,lb,lt,cT,cS,cH;varying vec3 vN,vC,vV,vF,vB,vO;varying float vK;uniform float uT;
-  void main(){vN=normalize(mat3(instanceMatrix)*kl.xyz);float k=kl.w*127.;vK=k;vC=k<.5?cT:k<1.5?cS:cH;vec4 w=instanceMatrix*vec4(position,1.);vV=cameraPosition-w.xyz;vF=lf;vB=lb;vO=lt;gl_Position=projectionMatrix*viewMatrix*w;}`,
-  fragmentShader:`varying vec3 vN,vC,vV,vF,vB,vO;varying float vK;uniform vec3 uSky,uSun,uLamp;
-  void main(){vec3 n=normalize(vN),v=normalize(vV);float f=max(-n.z,0.),b=max(n.z,0.),t=max(n.y,0.),s=1.-min(1.,f+b+t);vec3 q=(vF*(f*f+.35*s)+vB*(b*b+.35*s)+vO*(t*t*1.15+.3*s))*1.12;q+=vF*.10;vec3 l=q.r*uSky+q.g*uSun+q.b*uLamp;float r=pow(1.-abs(dot(n,v)),3.);vec3 c=vC*l+l*r*(vK>1.5?.10:.05);
-   vec3 h=normalize(v+vec3(0.,.25,-1.));if(vK>1.5)c+=(vF.g*uSun+vF.b*uLamp)*pow(max(dot(n,h),0.),14.)*.10;gl_FragColor=vec4(c,1.);
+ /* ---- publikum i de optagne sæder: vores egne mennesker (tools/bio/publikum.mjs). De nærmeste tegnes fint, resten lettere.
+    Hver figur har to stillinger, som den glider imellem: popcorn i munden, hovedet hen til sidemanden, en finger mod lærredet ---- */
+ const fb=await gz(M+'folk.bin?v=2'),fh=new DataView(fb.buffer,fb.byteOffset).getUint32(0,true),FJ=JSON.parse(new TextDecoder().decode(fb.subarray(4,4+fh))),fo=fb.byteOffset+4+fh,FN=Object.keys(FJ).filter(k=>k[0]==='f').map(k=>k.slice(2));
+ const fm=new T.ShaderMaterial({uniforms:{uSky:U.uSky,uSun:U.uSun,uLamp:U.uLamp,uT:U.uT},vertexShader:`attribute vec4 kl,cl,p2,iF,iC;attribute vec3 lf,lb,lt;varying vec3 vN,vC,vV,vF,vB,vO,vL;varying float vK,vS;uniform float uT;vec3 pk(float f){vec3 c=vec3(mod(f,256.),mod(floor(f/256.),256.),floor(f/65536.))/255.;return c*c;}
+  void main(){vec3 p=position*1.6,n=kl.xyz;float ph=iF.x,w=p2.w,k=floor(kl.w*127.+.5);vL=p;
+   float T1=6.+4.*fract(ph*.37),x=mod(uT+ph*3.1,T1),T2=15.+11.*fract(ph*.53),y=mod(uT+ph*7.3,T2);float b=iF.y>.5?smoothstep(0.,.55,x)*(1.-smoothstep(1.05,1.75,x)):smoothstep(0.,1.2,y)*(1.-smoothstep(4.6,5.9,y));p=mix(p,p2.xyz*1.6,b);
+   vec3 h=vec3(0.,iF.z,iF.w);float a=(.13*sin(uT*.23+ph)+.07*sin(uT*.61+ph*2.3))*w,c=(.035*sin(uT*.41+ph*1.7))*w;mat2 A=mat2(cos(a),sin(a),-sin(a),cos(a)),C=mat2(cos(c),sin(c),-sin(c),cos(c));p-=h;p.xz=A*p.xz;p.yz=C*p.yz;p+=h;n.xz=A*n.xz;n.yz=C*n.yz;p.z-=.006*sin(uT*1.4+ph)*smoothstep(.62,.95,p.y)*(1.-w);
+   vN=normalize(mat3(instanceMatrix)*n);vK=k;vec3 q=cl.rgb*cl.rgb*2.;vC=k>2.5&&k<3.5?q:q*pk(k<.5?iC.x:k<1.5?iC.y:k<2.5?iC.z:iC.w);vS=fract(ph*5.7);vec4 W=instanceMatrix*vec4(p,1.);vV=cameraPosition-W.xyz;vF=lf;vB=lb;vO=lt;gl_Position=projectionMatrix*viewMatrix*W;}`,
+  fragmentShader:`varying vec3 vN,vC,vV,vF,vB,vO,vL;varying float vK,vS;uniform vec3 uSky,uSun,uLamp;
+  void main(){vec3 n=normalize(vN),v=normalize(vV);float f=max(-n.z,0.),b=max(n.z,0.),t=max(n.y,0.),s=1.-min(1.,f+b+t);vec3 q=(vF*(f*f+.35*s)+vB*(b*b+.35*s)+vO*(t*t*1.15+.3*s))*1.12;q+=vF*.10;vec3 l=q.r*uSky+q.g*uSun+q.b*uLamp;float r=pow(1.-abs(dot(n,v)),3.),hr=step(1.5,vK)*step(vK,2.5);vec3 a=vC;
+   if(vK<.5){float w=fwidth(vL.y)*13.+.02,e=fract(vL.y*13.);if(vS<.22)a=mix(a,vec3(.62,.58,.50),smoothstep(.5-w,.5,e)*(1.-smoothstep(1.-w,1.,e)));a*=.95+.05*sin(vL.x*260.)*smoothstep(2.6,.8,length(vV));}
+   vec3 c=a*l+l*r*(hr>.5?.10:.05);vec3 h=normalize(v+vec3(0.,.25,-1.));if(hr>.5)c+=(vF.g*uSun+vF.b*uLamp)*pow(max(dot(n,h),0.),14.)*.10;gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`});
- const TOEJ=[0x2b3a4a,0x6d2f35,0x3d4b3a,0xb9a98f,0x1f2226,0x7a5a3a,0x40506e,0x8a8f94,0x5a3550,0xa8643c,0x2f5a5a,0xcfc6b6].map(lin),HUD=[0xe0ac8a,0xc98d68,0x9a6242,0x6b4028,0xf0c6a6,0xb27a55].map(lin),HAAR=[0x120d0a,0x2a1a10,0x4a2c17,0x7a5228,0xb98c4e,0x6b6560,0x1a1512].map(lin),TOER=[0x23263a,0x5a2434,0x2f4a44,0xc9b89a].map(lin);
- const folk=FN.map(k=>{const h=FJ[k],g=new T.BufferGeometry(),K=new Int8Array(fb.buffer.slice(fo+h.k,fo+h.k+h.n*4));g.setAttribute('position',new T.BufferAttribute(new Float32Array(fb.buffer.slice(fo+h.p,fo+h.p+h.n*12)),3));g.setAttribute('kl',new T.BufferAttribute(K,4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(fb.buffer.slice(fo+h.i,fo+h.i+h.t*2)),1));for(const a of['lf','lb','lt','cT','cS','cH'])g.setAttribute(a,new T.InstancedBufferAttribute(new Float32Array(60*3),3));const m=new T.InstancedMesh(g,fm,60);m.count=0;m.frustumCulled=false;S.add(m);return m;});
- let folkVis=true,folkRk=99;const tmp=new T.Matrix4(),kv=new T.Quaternion(),ak=new T.Vector3(0,1,0),sk1=new T.Vector3();
- /* optagne: liste af pladser. Kun rækkerne foran en selv tegnes, når man sidder ned */
- function publikum(l,foer=99){folkRk=foer;const c=folk.map(()=>0);for(const p of l){if(p.r>=foer)continue;const h=(p.i*2654435761>>>0)%9973,a=h%folk.length,m=folk[a],i=c[a]++;if(i>=60)continue;const st=.95+((h>>3)%11)*.011;kv.setFromAxisAngle(ak,((h>>5)%9-4)*.045);tmp.compose(new T.Vector3(p.x+((h>>2)%7-3)*.008,p.y,p.z+.01),kv,sk1.set(st,st,st));m.setMatrixAt(i,tmp);const g=m.geometry.attributes,L=LP[p.i];g.lf.setXYZ(i,...L[0]);g.lb.setXYZ(i,...L[1]);g.lt.setXYZ(i,...L[2]);TOEJ[(h>>1)%TOEJ.length].toArray(g.cT.array,i*3);HUD[(h>>4)%HUD.length].toArray(g.cS.array,i*3);(FN[a]==='toerklaede'?TOER[(h>>2)%TOER.length]:FN[a]==='hue'?TOEJ[(h>>3)%TOEJ.length]:HAAR[(h>>2)%HAAR.length]).toArray(g.cH.array,i*3);}
-  folk.forEach((m,i)=>{m.count=Math.min(60,c[i]);m.visible=c[i]>0&&folkVis;m.instanceMatrix.needsUpdate=true;for(const a of['lf','lb','lt','cT','cS','cH'])m.geometry.attributes[a].needsUpdate=true;});}
+ const TOEJ=[0x3a4f68,0x8a343b,0x56694f,0xc9b795,0x454b55,0x9a6a3a,0x40587e,0x8a8f94,0x6a4062,0xb8693c,0x2f6462,0xe3dac6,0xb23a30,0xd9a63a].map(lin),BUKS=[0x31466a,0x2b2f38,0x3b4259,0x4a443d,0x53688a,0x33373f].map(lin),
+  HUD=[0xe9bd9c,0xf0c6a6,0xdca380,0xc98d68,0x9a6242,0x6b4028].map(lin),HAAR=[0x5d3b21,0xb98748,0x2a1a10,0x7a4a26,0x8f4a26,0xc79a5b].map(lin),MOERK=[0x17100c,0x23160f,0x2e1c12].map(lin),GRAA=[0xa8a39b,0xc9c4bb,0x7d7871].map(lin),TOER=[0xcbb799,0x5a2434,0x2f4a5a,0x7a6a8a,0x33302f].map(lin);
+ const CAP=[coarse?6:9,46],folk=[];for(const[lv,g0]of['f','g'].entries())for(const n of FN){const h=FJ[g0+'_'+n],g=new T.BufferGeometry(),at=(o,l,K,it)=>new T.BufferAttribute(new K(fb.buffer.slice(fo+o,fo+o+l*it*K.BYTES_PER_ELEMENT)),it,true);
+  const P=new Int16Array(fb.buffer.slice(fo+h.p,fo+h.p+h.n*8)),Q=new Int16Array(fb.buffer.slice(fo+h.q,fo+h.q+h.n*8)),P3=new Int16Array(h.n*4);for(let i=0;i<h.n;i++){P3[i*4]=P[i*4];P3[i*4+1]=P[i*4+1];P3[i*4+2]=P[i*4+2];Q[i*4+3]=P[i*4+3];}
+  g.setAttribute('position',new T.BufferAttribute(P3,4,true));g.setAttribute('p2',new T.BufferAttribute(Q,4,true));g.setAttribute('kl',at(h.k,h.n,Int8Array,4));g.setAttribute('cl',at(h.c,h.n,Uint8Array,4));g.setIndex(new T.BufferAttribute(new Uint16Array(fb.buffer.slice(fo+h.i,fo+h.i+h.t*2)),1));
+  for(const a of['iC','iF'])g.setAttribute(a,new T.InstancedBufferAttribute(new Float32Array(CAP[lv]*4),4).setUsage(T.DynamicDrawUsage));for(const a of['lf','lb','lt'])g.setAttribute(a,new T.InstancedBufferAttribute(new Float32Array(CAP[lv]*3),3).setUsage(T.DynamicDrawUsage));
+  const m=new T.InstancedMesh(g,fm,CAP[lv]);m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.count=0;m.visible=false;m.frustumCulled=false;S.add(m);folk.push(m);}
+ /* en farve pakket i ét tal */
+ const pk=c=>{const q=v=>Math.round(Math.sqrt(kl(v))*255);return q(c.r)+q(c.g)*256+q(c.b)*65536;};
+ let FL=[];const tmp=new T.Matrix4(),kv=new T.Quaternion(),ak=new T.Vector3(0,1,0),sk1=new T.Vector3();
+ /* optagne: liste af pladser. Hvem der sidder hvor, følger af pladsens nummer, så det er de samme, næste gang man kigger */
+ function publikum(l){FL=l.map(p=>{const h=(p.i*2654435761>>>0)%99991,a=h%FN.length,n=FN[a],st=.965+((h>>3)%9)*.009,s=(h>>4)%HUD.length,mk=s>2||(h>>6)%5<2;return{p,a,m:new T.Matrix4().compose(new T.Vector3(p.x+((h>>2)%7-3)*.008,p.y,p.z),new T.Quaternion().setFromAxisAngle(ak,((h>>5)%9-4)*.035),new T.Vector3(st,st,st)),
+   ph:(h%977)*.37,cT:TOEJ[(h>>7)%TOEJ.length],cP:BUKS[(h>>8)%BUKS.length],cS:HUD[s],cH:n==='amal'?TOER[(h>>9)%TOER.length]:n==='bo'?GRAA[(h>>9)%GRAA.length]:mk?MOERK[(h>>9)%MOERK.length]:HAAR[(h>>9)%HAAR.length]};});beskidt=true;}
+ function folkFordel(p){const nf=coarse?14:26,c=folk.map(()=>0);for(const o of FL)o.d=(o.p.x-p.x)**2+(o.p.y+.9-p.y)**2+(o.p.z-p.z)**2;const L=[...FL].sort((a,b)=>a.d-b.d);let f=0;
+  for(const o of L){if(o.d<.2)continue;let k=o.a;if(f<nf&&o.d<81&&c[k]<CAP[0])f++;else k+=FN.length;const m=folk[k],i=c[k];if(i>=m.instanceMatrix.count)continue;c[k]++;const g=m.geometry.attributes,q=LP[o.p.i],h=FJ['f_'+FN[o.a]];m.setMatrixAt(i,o.m);g.lf.setXYZ(i,...q[0]);g.lb.setXYZ(i,...q[1]);g.lt.setXYZ(i,...q[2]);g.iF.setXYZW(i,o.ph,h.pop,h.hy,h.hz);g.iC.setXYZW(i,pk(o.cT),pk(o.cS),pk(o.cH),pk(o.cP));}
+  folk.forEach((m,i)=>{m.count=c[i];m.visible=c[i]>0;m.instanceMatrix.needsUpdate=true;for(const a of['lf','lb','lt','iF','iC'])m.geometry.attributes[a].needsUpdate=true;});}
 
  /* ---- alt det, der lyser af sig selv ---- */
  const VARM=new T.Color(1.,.66,.36),GL=new T.Group();S.add(GL);
@@ -128,4 +143,4 @@ export async function lavSal(R,{coarse=false,still=false,frem=()=>{}}={}){
   const k=5.2*f;U.uSun.value.copy(VS[0]).multiplyScalar(k);U.uLamp.value.copy(VS[1]).multiplyScalar(k);X.uLrdK.value=1.5*f;skM2.color.setScalar(Math.min(1,f*1.02));skM3.color.copy(VS[0]).add(VS[1]).multiplyScalar(.022*f);strM.uniforms.uK.value=.055*f*(1-.72*h)*N2.str;straale.visible=f>.02;FU.uAab.value=e;FU.uFod.value=1-.8*e;forh.visible=true;
   const w=.34+.66*(1-h);trinM.color.copy(VARM).multiplyScalar(.85);gloM.color.copy(VARM).multiplyScalar(.10*w+.02);spM.color.setRGB(1.,.78,.52).multiplyScalar(.05+1.25*h);sgM.color.setRGB(1.,.60,.28).multiplyScalar(.20*h);const pl=.10+.75*h+.35*Math.min(1,lys2*3)*f;GL.userData.plade.color.setRGB(pl,pl*.93,pl*.82);GL.userData.raekke.color.setScalar(.85);}
  lys();
- return{S,rum,plads,NR,fordel,snavs(){beskidt=true;},publikum,folk,setFilm,maalFilm,lys,N2,skaerm,forh,RUM,sm,X,U,LRD,L16,LN,sl,J,LP,VS,T,BAGT};}
+ return{S,rum,plads,NR,fordel,snavs(){beskidt=true;},publikum,folk,FN,get folkListe(){return FL;},setFilm,maalFilm,lys,N2,skaerm,forh,RUM,sm,X,U,LRD,L16,LN,sl,J,LP,VS,T,BAGT};}

@@ -4,7 +4,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const G=Math.PI/180,kl=(x,a,b)=>Math.min(b,Math.max(a,x)),mi=(a,b,t)=>a+(b-a)*t,sin=Math.sin,cos=Math.cos,V=(x,y,z)=>new T.Vector3(x,y,z),lager={};
-export const V_='1';
+export const V_='2';
 const ld=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 /* hent en figur (kun én gang pr. navn) */
 export const hent=n=>lager[n]||(lager[n]=new Promise((k,f)=>ld.load(`/media/gaester/${n}.glb?v=${V_}`,k,undefined,f)));
@@ -15,10 +15,17 @@ export const STILLING={
  staa:st({h:[0,6,2.5],r:[0,-3,-2],b:[0,-3,-2],o:[0,4,1],lV:[-2,1,4],fV:0,lH:[7,5,14],fH:14,tH:-6,aV:[-2,8,-14],aH:[8,9,-20],eV:14,eH:26,y:-.004}),
  haender:st({h:[0,-6,-2.5],r:[0,3,2],b:[2,3,2],lH:[-2,1,4],fH:0,lV:[7,5,14],fV:14,tV:-6,aV:[-26,40,-62],aH:[-26,40,-62],eV:96,eH:96,kV:[0,0,0],y:-.004}),
  snak:st({h:[0,8,2],r:[2,-4,-2],b:[3,-5,-1],o:[2,8,-3],lV:[-2,2,6],lH:[6,4,12],fH:12,tH:-6,aV:[-3,8,-12],aH:[30,12,-16],eV:18,eH:82,kH:[-18,0,10]}),
+ /* kigger på tøj på et stativ: den ene hånd holder bøjlen, den anden mærker på stoffet */
+ kigger:st({h:[2,6,2],r:[3,-3,-1],b:[5,-4,-2],n:[6,0,0],o:[10,8,2],lV:[-3,3,6],lH:[7,4,12],fH:12,tH:-5,aV:[46,10,-22],aH:[60,12,-10],eV:46,eH:44,kH:[0,0,0]}),
+ /* står med telefonen */
+ telefon:st({h:[0,-5,-2.5],r:[2,3,1],b:[5,2,1],n:[8,0,0],o:[14,4,0],lH:[-2,2,5],fH:0,lV:[7,4,12],fV:12,tV:-5,aV:[-3,8,-14],aH:[24,6,-34],eV:18,eH:100,kH:[-10,0,0]}),
+ /* leger ved et bord eller på gulvet, stående og bøjet lidt frem */
+ leger:st({h:[8,0,0],r:[10,0,0],b:[12,0,0],n:[4,0,0],o:[10,0,0],lV:[2,4,6],lH:[14,4,8],fV:4,fH:22,tH:-8,aV:[50,12,-22],aH:[56,10,-18],eV:44,eH:36}),
  vink:st({h:[0,0,1.5],b:[-2,0,-4],o:[-3,0,4],lH:[4,4,10],fH:8,tH:-4,aV:[-2,9,0],aH:[8,128,30],eV:14,eH:34}),
  /* bag disken: hænderne arbejder nede på bordpladen */
  bar_bag:st({h:[3,4,1],r:[4,-2,-1],b:[7,-2,0],n:[4,0,0],o:[4,0,0],lV:[0,3,6],lH:[4,4,8],fV:2,fH:8,tH:-4,aV:[34,10,-24],aH:[40,14,-30],eV:62,eH:52,kV:[-10,0,0],kH:[-14,0,0]}),
  /* ved bålet: underarmene hviler på lårene */
+ sid_tlf:st({h:[-16,0,0],r:[8,0,0],b:[10,0,0],n:[14,0,0],o:[16,0,0],lV:[74,8,2],lH:[74,8,2],fV:80,fH:72,tH:6,aV:[34,8,-46],aH:[36,7,-46],eV:80,eH:84,kH:[-14,0,0],kV:[-14,0,0]}),
  sid_frem:st({h:[6,0,0],r:[14,0,0],b:[14,0,0],n:[-10,0,0],o:[-8,0,0],lV:[88,10,2],lH:[88,10,2],fV:84,fH:92,tV:6,aV:[62,10,-22],aH:[58,8,-26],eV:58,eH:64}),
  sid:st({h:[-6,0,0],r:[6,0,0],b:[8,0,0],n:[-4,0,0],lV:[84,7,2],lH:[84,7,2],fV:88,fH:88,aV:[30,8,-8],aH:[30,8,-8],eV:42,eH:42}),
  /* på barstol: fødderne på bøjlen, den ene underarm på disken */
@@ -28,6 +35,8 @@ export const STILLING={
  sol:st({h:[-50,0,0],r:[4,0,0],b:[5,0,0],n:[8,0,0],o:[6,0,0],lV:[40,5,8],lH:[71,3,0],fV:3,fH:62,tV:24,tH:16,aV:[14,12,-58],aH:[-10,16,-6],eV:84,eH:14}),
  sol2:st({h:[-50,0,0],r:[6,0,0],b:[9,0,0],n:[14,0,0],o:[12,0,0],lV:[42,3,3],lH:[42,3,3],fV:5,fH:5,tV:26,tH:26,aV:[-34,126,-60],aH:[-34,126,-60],eV:128,eH:128}),
  fladt:st({h:[-88,0,0],n:[4,0,0],lV:[4,5,8],lH:[4,5,8],tV:26,tH:26,aV:[-4,14,0],aH:[-4,14,0],eV:8,eH:8}),
+ /* siddende på gulvet med strakte ben */
+ gulv:st({h:[-10,0,0],r:[6,0,0],b:[8,0,0],n:[0,0,0],lV:[80,14,8],lH:[80,14,8],fV:6,fH:16,tV:18,tH:18,aV:[40,20,-20],aH:[44,18,-20],eV:40,eH:46}),
  kant:st({h:[-8,0,0],r:[5,0,0],b:[7,0,0],n:[-2,0,0],lV:[82,5,2],lH:[80,6,2],fV:74,fH:82,tV:22,tH:18,aV:[-22,17,0],aH:[-22,17,0],eV:4,eH:4}),
  knael:st({h:[10,0,0],r:[14,0,0],b:[16,0,0],n:[6,0,0],o:[10,0,0],lV:[42,12,2],lH:[42,12,2],fV:142,fH:142,tV:46,tH:46,aV:[52,10,-10],aH:[60,8,-12],eV:26,eH:20}),
  bakke:st({h:[0,-4,0],b:[-2,-3,0],o:[0,2,0],lV:[-1,2,6],lH:[4,3,8],fH:6,tH:-3,aV:[14,10,8],aH:[-26,10,-52],eV:96,eH:66,kV:[34,0,0]}),

@@ -6,7 +6,7 @@ salens lamper, lærredets venstre halvdel og lærredets højre halvdel. Mens fil
 1. `python3 tekstur_s.py` laver tæppet og læderets korn.
 2. `python3 saedeforb.py && node saede.mjs ud/saede_raa.json ud/saede_lod.json` laver stolen i tre detaljegrader.
 3. `AW=2048 AH=1024 python3 saml_s.py rum 220 300 && node ../taarn/pak.mjs ud/rum ud/rum.bin 0.0012` regner lyset ud (ca. 12 min).
-4. `python3 publikum.py && node folk.mjs ud/folk_raa.json ud/folk.bin 620` laver publikum, `python3 ting_s.py ud/ting.bin` laver popcorn, sodavand og nachos.
+4. `node publikum.mjs ../figur/ud ud/folk.bin` laver publikum af vores egne mennesker (byg dem først med `tools/figur/gaester.sh 1.0 clara,david,jens,vera,amal,bo,leo,ida`): otte personer, to stillinger hver, fint og let. `python3 ting_s.py ud/ting.bin` laver popcorn, sodavand og nachos.
 5. Kopier `rum.bin`, `rum-l?.webp`, `rum-t.webp`, `saede.bin`, `saede-lys.webp`, `folk.bin` og `ting.bin` til `media/bio`, og hæv `V` i `cases/bio-sal.js`.
 
 `side/` er sidens dele: `saml.py` sætter `scene.html`, `css.txt` og `js.txt` sammen til `cases/bio.html`.

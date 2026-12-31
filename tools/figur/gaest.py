@@ -10,6 +10,14 @@ SPEC=dict(
  oskar=dict(k=0,hud='#eac3a4',haar='#c79a5b',fris='kort',toej=['badeshorts','briller'],shorts='#f2653f'),
  sofie=dict(k=1,hud='#e3b28f',haar='#b98748',fris='langt',toej=['kjole','sandaler'],kjole='#f1e9da',kant='#e2603f'),
  emil =dict(k=0,hud='#dfae8c',haar='#5d3b21',fris='kort',toej=['skjorte','bukser','sandaler'],skjorte='#dbe6ea',bukser='#bfa77f'),
+ clara=dict(k=1,hud='#e6b698',haar='#7d3520',fris='langt',toej=['strik','bukser','sko'],strik='#e8dabd',bukser='#33507a'),
+ david=dict(k=0,hud='#a8724c',haar='#1d1512',fris='kort',toej=['strik','bukser','sko','skaeg'],strik='#46624c',bukser='#2c313b'),
+ leo  =dict(k=1,hud='#efc6a8',haar='#8f5f30',fris='kort',barn=1,toej=['strik','bukser','sko'],strik='#d2402f',bukser='#38608c'),
+ ida  =dict(k=1,hud='#8a5636',haar='#1a110d',fris='fletning',barn=1,toej=['strik','bukser','sko'],strik='#f2bd3a',bukser='#6b4a96'),
+ vera =dict(k=1,hud='#efc6a8',haar='#b98748',fris='knold',toej=['strik','bukser','sko','laese'],strik='#7f8f86',bukser='#3a4252'),
+ amal =dict(k=1,hud='#d8a27a',haar='#1a1210',fris='knold',toej=['strik','bukser','sko','toerklaede'],strik='#6f5470',bukser='#2c313b',klaede='#cbb799'),
+ bo   =dict(k=0,hud='#eac3a4',haar='#a8a39b',fris='kort',toej=['strik','bukser','sko','laese'],strik='#6b6f76',bukser='#3b3f47'),
+ jens =dict(k=0,hud='#dfae8c',haar='#5d3b21',fris='kort',toej=['strik','bukser','sko'],strik='#8c4a35',bukser='#33507a'),
  tjener=dict(k=0,hud='#6d4229',haar='#17100d',fris='kort',toej=['skjorte','bukser','forklaede','sko'],skjorte='#f7f5ef',bukser='#26333b',forklaede='#1c6b77'),
  noor =dict(k=1,hud='#d8a27a',haar='#2a1812',fris='fletning',barn=1,toej=['tshirt','badeshorts'],skjorte='#f6c445',shorts='#e2603f'))
 Q=SPEC[NAVN]; K_=Q['k']; TJ=Q['toej']; BARN=Q.get('barn',0); G=Figur(NAVN); mel=lambda a,b,t:np.array(a)*(1-t)+np.array(b)*t; har=lambda n:n in TJ
@@ -91,11 +99,21 @@ def haar(p):
     if Q['fris']=='langt': d=smin(d,smax(ell(p,HO+A(0,-.120,-.066),(.092,.165,.050)),e[...,2]+.004,.012),.030)
     if Q['fris']=='kort': d=d+.0018*np.sin(p[...,0]*150+p[...,2]*60)*np.sin(p[...,2]*130-p[...,1]*40)*ss(.03,.08,e[...,1])
     return d+tot(p)
-G.felt('haar',haar,(-.125,1.33 if Q['fris']=='langt' else 1.52,-.16),(.125,1.80,.13),.0044*HUR,Q['haar'],'haar',None,vgt,.0006)
-if Q['fris']=='knold': c=HO+A(0,.095,-.072); G.felt('knold',lambda p:ell(p,c,(.044,.040,.044))+.0022*np.sin(np.arctan2(p[...,0]-c[0],p[...,1]-c[1])*4+p[...,2]*160),c-.06,c+.06,.0042*HUR,Q['haar'],'haar',None,'hoved',.0010); G.ring('elastik',HO+A(0,.074,-.056),.026,.006,drej((1,0,0),40),'#f3e6cf','glat','hoved',16,6)
+if not har('toerklaede'): G.felt('haar',haar,(-.125,1.33 if Q['fris']=='langt' else 1.52,-.16),(.125,1.80,.13),.0044*HUR,Q['haar'],'haar',None,vgt,.0006)
+if Q['fris']=='knold' and not har('toerklaede'): c=HO+A(0,.095,-.072); G.felt('knold',lambda p:ell(p,c,(.044,.040,.044))+.0022*np.sin(np.arctan2(p[...,0]-c[0],p[...,1]-c[1])*4+p[...,2]*160),c-.06,c+.06,.0042*HUR,Q['haar'],'haar',None,'hoved',.0010); G.ring('elastik',HO+A(0,.074,-.056),.026,.006,drej((1,0,0),40),'#f3e6cf','glat','hoved',16,6)
 if Q['fris']=='fletning':
     for s in(-1,1): G.felt('fletning',lambda p,s=s:np.minimum.reduce([ell(p,HO+A(s*(.082+.006*i),-.055-.030*i,-.030+.004*i),(.0185-.001*i,.021,.0185-.001*i)) for i in range(6)]),HO+A(s*.095-.055,-.245,-.08),HO+A(s*.095+.055,-.02,.04),.0040*HUR,Q['haar'],'haar',None,'hoved',.0010); G.ring('elastik',HO+A(s*.116,-.212,-.010),.010,.006,drej((1,0,0),90),'#e2603f','glat','hoved',12,6)
 if har('skaeg'): G.felt('skaeg',lambda p:smax(smax(smax(hovedet(p)-.0024+tot(p,60,.0005),p[...,1]-(HO[1]-.0375+1.15*np.maximum(np.abs(p[...,0])-.040,0)+.10*np.maximum(.020-np.abs(p[...,0]),0)),.004),HO[2]-.004-p[...,2],.006),-ell(p,HO+A(0,-.0600,.084),(.0265,.0115,.03)),.003),HO+A(-.09,-.12,-.03),HO+A(.09,.03,.12),.0032*HUR,Q['haar'],'haar',None,'hoved',.0006)
+if har('toerklaede'):
+    def klaede(p):
+        e=p-HO; d=smin(ell(p,HO+A(0,.014,-.018),(.0935,.1130,.1120)),ell(p,HO+A(0,-.118,-.012),(.094,.080,.092)),.060); d=smin(d,ell(p,A(0,1.402,.014),(.146,.074,.120)),.075)
+        th=np.arctan2(p[...,0],p[...,2]+.02); d=d+.0030*np.sin(p[...,1]*62+th*2.2+1.2*np.sin(th*1.5))*ss(1.62,1.50,p[...,1])+.0012*np.sin(p[...,1]*48-th*3)*ss(1.60,1.70,p[...,1])
+        return smax(d,-ell(p,HO+A(0,-.010,.092),(.0665,.0860,.0700)),.007)
+    G.felt('klaede',klaede,(-.18,1.31,-.16),(.18,1.79,.16),.0050*HUR,Q['klaede'],'toej',None,lambda p:vgt(p,1,0),.0009)
+if har('laese'):
+    for s in(-1,1):
+        p,n=G.bagfra(s*.0320,HO[1]+.0045,lag=hudf); MM=akse((0,0,0),n); G.ring('stel',p+n*.0050,.0225,.0017,MM@drej((1,0,0),90),'#22201e','blank','hoved',20,6,(1.10,.90)); G.roer('stang',[p+n*.004+np.array((s*.024,.004,-.004)),HO+A(s*.079,.008,.040),HO+A(s*.084,.004,-.004)],.0018,'#22201e','blank','hoved',6,8)
+    G.roer('bro',[pk(-.010,HO[1]+.009,.005),pk(0,HO[1]+.012,.004),pk(.010,HO[1]+.009,.005)],.0018,'#22201e','blank','hoved',6,6)
 # ---------- tøj ----------
 fold=lambda p,f,a:a*(np.sin(p[...,1]*f+np.sin(p[...,0]*23+p[...,2]*17)*1.4)*.6+np.sin(p[...,1]*f*.53+p[...,0]*31-p[...,2]*27)*.4)
 def hals_ud(p,r=.066): return ell(p,NK+A(0,.022,.016),(r,.062,r*1.18))
@@ -105,7 +123,7 @@ if har('shorts') or har('badeshorts'):
     G.felt('shorts',shorts,(-.27,ne-.02,-.19),(.27,1.05,.19),.0066*HUR,Q['shorts'],'toej',None,lambda p:vgt(p,1.,0),.0011)
     if har('badeshorts') and not BARN: [G.roer('snor',[pkt for pkt in (np.array((s*.004,1.012,.150)),np.array((s*.020,.985,.153)),np.array((s*.026,.950,.150)))],.0028,'#ffffff','glat','hofter',6,7) for s in(-1,1)]
 if har('bukser'):
-    def bukser(p): q=sp(p); d=smax(torso(p)-.009,.845-p[...,1],.02); l=smin(kap(q,HF,KN+A(0,0,-.004),.090,.073),kap(q,KN+A(0,0,-.004),AN+A(0,-.03,.010),.073,.060),.02); l=smax(smax(l,-(q[...,0]-.006)-9*(p[...,1]>.865),.006),.040-p[...,1],.003); return smax(smin(d,l,.03),p[...,1]-1.050,.003)+fold(p,30,.0026)
+    def bukser(p): q=sp(p); d=smax(torso(p)-.009,.845-p[...,1],.02); l=smin(kap(q,HF,KN+A(0,0,-.004),.090,.073),kap(q,KN+A(0,0,-.004),AN+A(0,-.03,.010),.073,.060),.02); l=smin(l,ell(q,mel(HF,KN,.45)+A(0,0,.010),(.085,.200,.088)),.03); l=smax(smax(l,-(q[...,0]-.006)-9*(p[...,1]>.865),.006),.040-p[...,1],.003); return smax(smin(d,l,.03),p[...,1]-1.050,.003)+fold(p,30,.0026)
     G.felt('bukser',bukser,(-.23,.03,-.17),(.23,1.07,.17),.0070*HUR,Q['bukser'],'toej',None,lambda p:vgt(p,1.,0),.0011)
 if har('skjorte') or har('tshirt'):
     aaben=har('skjorte') and NAVN!='tjener'
@@ -119,6 +137,11 @@ if har('skjorte') or har('tshirt'):
         def krave(p): q=sp(p); y=p[...,1]; r=np.sqrt(p[...,0]**2+((p[...,2]+.004)*.88)**2)-(.0650*tyk+.0062)-.30*np.clip(1.500-y,0,.06); d=smax(np.abs(r)-.0050,np.abs(y-1.478-.030*np.clip(-p[...,2]/.07,-1,1))-.020,.004); return smax(d,-smax(q[...,0]-.012-(.30 if aaben else .05),-p[...,2]+(.030 if aaben else 0),.004),.004) if aaben else smax(d,-smax(q[...,0]-.006,-p[...,2],.004),.004)
         G.felt('krave',krave,(-.12,1.42,-.13),(.12,1.54,.15),.0034*HUR,lin(Q['skjorte'])*.97,'toej',None,lambda p:dict(bryst=np.full(len(p),.75),hals=np.full(len(p),.25)),.0007)
         if NAVN=='tjener': [G.kugle('knap',(lambda q:q[0]+q[1]*.001)(G.bagfra(0,y)),.0048,'#d9d2c2','blank','bryst' if y>1.2 else 'ryg',10,(1,1,.5)) for y in(1.42,1.345,1.27,1.195,1.12)]
+if har('strik'):
+    def strik(p):
+        q=sp(p); y=p[...,1]; b=smin(torso(p)-.0125,ell(p,(0,1.01,-.002),(.178 if not K_ else .164,.17,.136)),.06); d=smin(b,kap(q,(0,1.428,-.016),SK+A(-.006,.002,0),.068*tyk+.008,.065*tyk+.008),.035); ar=smin(kap(q,SK,AL,.060*tyk+.008,.050*tyk+.008),kap(q,AL,HA,.050*tyk+.008,.036*tyk+.0095),.02); ar=smin(ar,arme(p)-.0072,.006); ar=smax(ar,hs(p)+.010,.003); d=smin(d,ar,.030)+fold(p,38,.0030)
+        d=np.minimum(d,np.where(y<1.06,bukser(p)-.0080,9)); d=d-.0030*np.exp(-((y-.925)/.018)**4)*(q[...,0]<.25); return smax(smax(d,.898-y,.003),-hals_ud(p,.0585),.004)
+    G.felt('strik',strik,(-.52,.88,-.21),(.52,1.53,.22),.0066*HUR,Q['strik'],'toej',None,vgt,.0011); G.felt('halsrib',lambda p:smax(np.abs(ell(p,NK+A(0,.010,.010),(.066,.052,.080)))-.0052,np.abs(p[...,1]-1.483+.16*p[...,2])-.013,.003),(-.09,1.43,-.11),(.09,1.53,.12),.0036*HUR,lin(Q['strik'])*.90,'toej',None,lambda p:dict(bryst=np.full(len(p),.7),hals=np.full(len(p),.3)),.0007)
 if har('forklaede'):
     def forkl(p): d=(np.sqrt((p[...,0]/.206)**2+((p[...,2]+.004)/.160)**2)-1)*.150+.0016*np.sin(p[...,0]*70+p[...,1]*9)*ss(1.0,.7,p[...,1]); d=smax(d,np.abs(p[...,0])-.150,.004); return smax(smax(smax(d,.035-p[...,2],.004),p[...,1]-1.030,.004),.540-p[...,1],.004)
     G.felt('forklaede',forkl,(-.17,.52,-.02),(.17,1.045,.18),.0056*HUR,Q['forklaede'],'toej',None,lambda p:vgt(p,.55,0),.0009); G.felt('baelte',lambda p:smax(np.abs(np.sqrt((p[...,0]/.190)**2+((p[...,2]+.004)/.150)**2)-1)*.15-.0045,np.abs(p[...,1]-1.020)-.013,.003),(-.21,.99,-.17),(.21,1.05,.17),.0054*HUR,lin(Q['forklaede'])*.8,'toej',None,'hofter',.0009)
@@ -151,8 +174,9 @@ if har('kjole'): skjul(kjole,.0055,.60)
 if har('skoert'): skjul(skoert,.006,.70)
 if har('badedragt'): skjul(drag,.0030)
 if har('shorts') or har('badeshorts'): skjul(shorts,.006,ne+.05)
-if har('bukser'): skjul(bukser,.004,.10)
+if har('bukser'): skjul(bukser,.0015,.10)
 if har('skjorte') or har('tshirt'): skjul(skjorte,.003,.90,9,'krop',SK[0]+(.070 if har('skjorte') else .052)); skjul(skjorte,.004,.905,9,'shorts' if har('shorts') or har('badeshorts') else 'bukser')
+if har('strik'): skjul(lambda p:np.where(hs(p)<-.034,strik(p),9),.003,.90); skjul(strik,.004,.905,9,'bukser')
 G.skygge(.8)
 if BARN:                                                             # et barn på ca. 1,15 m: større hoved, kortere arme og ben
     def om(P):

@@ -463,7 +463,7 @@ async function stock(){
   const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand,loadStaff];
   $('strm').classList.add('on');
   await Promise.all(Array.from({length:4},async()=>{for(let j;(j=Q.shift());)try{await j();}catch(e){console.warn('vare',e);}}));
-  $('strm').classList.remove('on');window.BUTIK_ALL=true;alt=true;sondeSnart(1900);
+  $('strm').classList.remove('on');window.BUTIK_ALL=true;setTimeout(()=>hentKunder().catch(e=>console.warn('kunder',e&&e.message)),700);alt=true;sondeSnart(1900);
 }
 
 /* ---------- bevægelse ---------- */
@@ -523,7 +523,7 @@ function tipOff(){$('tip').style.display='none';}
 cv.addEventListener('pointerup',e=>{
   if(viewing)return vUp(e);
   if(!down)return;cv.classList.remove('drag');
-  if(down.m<=6){const h=hit(e);
+  if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);
     if(h&&h.staff)staffTalk(true);else if(h&&h.item)openCard(h.item);
     else if(h&&h.floor){closeCard();slut=null;pitchT=null;gaaTil(h.floor.x,h.floor.z);}}
   down=null;});
@@ -679,10 +679,18 @@ function frame(){
   if(viewing){const vk=[vYaw,vPitch,vDist,vH,innerWidth,innerHeight,PR].join();if(vk===vKeyL&&vHold--<=0&&!nyt)return;nyt=false;if(vk!==vKeyL){vKeyL=vk;vHold=40;}/* varen drejer, og lyset står stille, så ryggen er lige så godt belyst som forsiden */vObj.rotation.y=-vYaw;vCam.position.set(0,vH+Math.sin(vPitch)*vDist,Math.cos(vPitch)*vDist);vCam.lookAt(0,vH,0);R.shadowMap.needsUpdate=true;R.render(vScene,vCam);return;}
   if(turnTo!=null){let d=turnTo-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.01||down)turnTo=null;else yaw+=d*Math.min(1,dt*4);}
   if(pitchT!=null){const d=pitchT-pitch;if(Math.abs(d)<.004||down)pitchT=null;else pitch+=d*Math.min(1,dt*4);}
-  move(dt);TG.takt(dt,[ring,dust.pts]);skyggeTrin(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
+  move(dt);TG.takt(dt,[ring,dust.pts]);skyggeTrin(dt);dustTick(clock.elapsedTime);nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);
 }
 let fc=0,rc2=false;
 
+/* ---------- kunder: én kigger på tøj, én venter med telefonen, og folk går forbi ude på gaden ---------- */
+let KU=null;
+async function hentKunder(){if(navigator.connection&&navigator.connection.saveData)return;const m=await import('/cases/kunder.js?v=1');
+  KU=await m.kunder({scene,R,cam,block,still,liste:[
+   {n:'clara',st:'kigger',x:-2.25,z:-.34,ry:.12,ser:[-2.1,1.25,.6]},
+   {n:'david',st:'sid_tlf',x:-4.93,y:-.44,z:3.12,ry:2.2,ting:'telefon',skygge:false,fri:true},
+   {n:'bo',gaar:[[8.5,5.7],[-8.5,5.7]],start:.25,fart:1.15,pause:10,moerk:.45,skygge:false},
+   {n:'amal',gaar:[[-8.5,6.4],[8.5,6.4]],start:.62,fart:1.0,pause:14,moerk:.45,skygge:false}]});VEJ=null;nyt=true;drawMap();}
 /* ---------- medarbejder ---------- */
 let staff=null,staffW=null,FIG=null,bubOn=false,bubI=0,bubAt=0,greeted=false;
 const STAFF={x:4.98,z:2.42,ry:-Math.PI/2};
@@ -715,7 +723,7 @@ function staffTick(dt){if(!staff)return;
 }
 /* ---------- tilpas skarpheden til enheden (lamperne røres aldrig) ---------- */
 const skarp=waslaSkarp(R,{max:PRMAX,min:.9,klar:()=>!!window.BUTIK_ALL,fejl:fail,set:v=>{PR=v;R.setPixelRatio(v);resize();}});
-window.BUTIK={TG,LK,openLook,openKasse,iKurv,P,bag,klaedPaa,gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++){move(1/60);}},_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
+window.BUTIK={kunder:()=>KU,TG,LK,openLook,openKasse,iKurv,P,bag,klaedPaa,gaaTil,OB,get target(){return target},trin:n=>{for(let i=0;i<n;i++){move(1/60);}},_R:()=>R,_S:()=>scene,get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;},items,openCard,openView,closeView};
 
 /* ---------- Jeres varer: brand-demo (alt lokalt i browseren) ---------- */
 {const STAT={v:0,d:0,k:0};const ow=window.wTrack;

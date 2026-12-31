@@ -13,7 +13,7 @@ a=g.index('<style>\n.hero{position:relative'); b=g.index('</style>',a)+8; g=g[:a
 a=g.index('<style>\n@media(max-width:600px){\n .top{position:relative}'); b=g.index('</style>',a)+8; g=g[:a]+'<style>\n'+open(D+'css2.txt',encoding='utf-8').read().strip()+'\n</style>\n'+g[b:].lstrip('\n')
 # kode
 a=g.index('<script src="/lib/three128.js"></script>'); b=g.index('<script src="/site.js',a)
-g=g[:a]+'<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>\n<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/bio-sal.js?v=1">\n<script src="/lib/tempo.js?v=ced14b"></script>\n<script type="module">\n'+open(D+'js.txt',encoding='utf-8').read().strip()+'\n</script>\n'+g[b:]
+g=g[:a]+'<script type="importmap">{"imports":{"three":"/lib/three160.js?v=745530"}}</script>\n<link rel="modulepreload" href="/lib/three160.js?v=745530"><link rel="modulepreload" href="/cases/bolig-3d-model.js?v=2"><link rel="modulepreload" href="/cases/bio-sal.js?v=2">\n<script src="/lib/tempo.js?v=ced14b"></script>\n<script type="module">\n'+open(D+'js.txt',encoding='utf-8').read().strip()+'\n</script>\n'+g[b:]
 # overskrifter og tekster
 sk('<div class="logo"><b>W</b><div>Wasla Biograf<small>Demo · København</small></div></div>','<div class="logo"><b>W</b><div>Wasla Biograf<small>Fiktiv demo</small></div></div>')
 sk('<h2>Sædekort</h2><p>Tryk på en plads her eller i 3D. Lærredet er øverst.</p>','<h2>Sædekort</h2><p>Tryk på en plads her eller i salen. Lærredet er øverst.</p>')

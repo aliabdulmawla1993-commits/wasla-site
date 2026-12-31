@@ -393,6 +393,13 @@ let staff=null,staffW=null,FIG=null,bubOn=false,bubI=0,bubAt=0,greeted=false;con
 const LINES=['Hej og velkommen i Klodsen! 👋','Tryk på en æske, så kan du se den tæt på.','Jeg er lavet af træ. Har du set nøglen på min ryg?','Har du prøvet byggebordet? Du bygger, og vi tæller klodserne.','Toget oppe under loftet kan også købes.','Skriv en ønskeseddel og send den til bedsteforældrene.','Gaveindpakning er gratis ved kassen.'];
 const bub=$('bub'),bubv=new THREE.Vector3();bub.onclick=()=>staffTalk(true);
 /* Frida er vores egen: en trædukke med optrækkernøgle på ryggen (tools/figur) */
+/* kunder: ænderne, boldbassinet og racerbanen er i brug (cases/kunder.js) */
+let KU=null;async function hentKunder(){if(navigator.connection&&navigator.connection.saveData)return;const m=await import('/cases/kunder.js?v=1');
+ KU=await m.kunder({scene,R,cam,block,still,env:1,liste:[
+  {n:'leo',st:'leger',x:4.62,z:5.46,ry:Math.PI,ser:[4.6,.6,4.4]},
+  {n:'ida',st:'gulv',x:-3.2,y:-.10,z:5.75,ry:.7,ser:[-.4,1.5,6.6],skygge:false,fri:true},
+  {n:'clara',st:'staa',x:-.52,z:5.05,ry:-1.05,ser:[-2.7,.9,6.2],ting:'pose',posef:0x3a8bd6},
+  {n:'david',st:'leger',x:10.56,z:-.2,ry:Math.PI/2,ser:[11.9,.9,-.4]}]});nyt=true;drawMap();}
 async function loadStaff(){const g=await new Promise((res,rej)=>gl.load(M+'frida.glb?v='+V,res,undefined,rej)),sg=g.scene;sg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material.map)m.material.map.anisotropy=8;}});await waslaVarm(R,sg,cam,THREE,scene);
  sg.scale.setScalar(1.17);staff=sg;staffW=new THREE.Group();staffW.add(sg);staffW.position.set(STAFF.x,0,STAFF.z);staffW.rotation.y=STAFF.ry;scene.add(staffW);FIG=figur(g,{still});}
 const nod=()=>FIG&&FIG.goer('agree');
@@ -435,7 +442,7 @@ cv.addEventListener('pointerdown',e=>{if(viewing){stNed(e);return;}intro=null;do
 let hovT=0;
 cv.addEventListener('pointermove',e=>{if(viewing){stFlyt(e);return;}if(down&&e.pointerId===down.id){const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));if(down.m>6){pitchTo=null;cv.classList.add('drag');const k=coarse?.006:.0042;yaw=down.yaw-dx*k;pitch=Math.max(-1,Math.min(.6,down.pitch-dy*k));}return;}
  if(coarse||performance.now()-hovT<60)return;hovT=performance.now();const h=hit(e);if(h&&(h.item||h.staff)){cv.classList.add('hov');if(h.item){const t=$('tip'),p=h.item.userData.p;t.textContent=p.byg?'Byggebordet: byg selv':p.n+' · '+fmt(p.p);t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';}}else{cv.classList.remove('hov');$('tip').style.display='none';}});
-cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
+cv.addEventListener('pointerup',e=>{if(viewing){stOp(e);return;}if(!down)return;cv.classList.remove('drag');if(down.m<=6){if(KU&&KU.tryk(e.clientX,e.clientY)){down=null;return;}const h=hit(e);if(h&&h.staff)staffTalk(true);else if(h&&h.item){const u=h.item.userData;if(u.leg&&h.d<11)u.leg(h.p);if(u.p.byg){closeCard();aabnByg();}else openCard(h.item);}else if(h&&h.floor){closeCard();goTo(h.floor.x,h.floor.z);}}down=null;});
 cv.addEventListener('pointercancel',()=>{down=null;st.ned=null;cv.classList.remove('drag');});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(viewing)st.d=Math.max(st.min,Math.min(st.max,st.d*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
 function naeste(){const s=rute.shift();if(!s){target=null;ring.visible=false;if(slutSe){const f=slutSe;turnTo=Math.atan2(-(f.x-pos.x),-(f.z-pos.y));const d=Math.max(.6,Math.hypot(f.x-pos.x,f.z-pos.y));pitchTo=Math.max(-.62,Math.min(.5,Math.atan2(f.y-EYE,d)));slutSe=null;}return;}
@@ -572,14 +579,14 @@ function trin(dt,t){if(aften!==aftenM){aften+=Math.sign(aftenM-aften)*dt/1.1;if(
  move(dt);
  if(!still){for(const m of mixers)m.update(dt);for(const s of spin){if(s.isObject3D)s.rotation.y+=dt*.35;else if(s.uro)s.uro.rotation.y+=dt*.25;}
   train.fart+=(1-train.fart)*Math.min(1,dt*.45);train.t+=dt*.9*train.fart;togNu();raceTrin(dt);AEND.hop*=1-Math.min(1,dt*1.3);for(const[w,i]of AEND.l){w.position.y=.440+Math.sin(t*1.6+i)*.010+Math.abs(Math.sin(t*9+i*2))*.05*AEND.hop;w.rotation.z=Math.sin(t*1.3+i)*.06;w.rotation.y+=dt*(.05+.9*AEND.hop)*(i%2?1:-1);}BAGT.U.uT.value=t;boldTrin(dt);}
- nearTick();staffTick(dt);}
+ nearTick();staffTick(dt);KU&&KU.trin(clock.elapsedTime,dt);}
 function frame(){if(document.hidden){document.addEventListener('visibilitychange',()=>frame(),{once:true});return;}requestAnimationFrame(frame);
  if(viewing){stTrin(Math.min(clock.getDelta(),.1));return;}
  const rolig=performance.now()-sidst>1500&&!intro&&!target&&aften===aftenM&&BOLD.vaagen<=0;if(rolig&&!nyt&&(halv=!halv))return;const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;trin(dt,t);skarp(dt,!rolig);if((fc++&1)===0)drawMap();nyt=false;R.render(scene,cam);}
-window.TOY={THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
+window.TOY={kunder:()=>KU,THREE,R,scene,cam,U,goTo,trin2:trin,get target(){return target},get rute(){return rute},trin:n=>{for(let i=0;i<n;i++)move(1/60);},get pos(){return pos},get yaw(){return yaw},skip:()=>{intro=null},stop:()=>{target=turnTo=pitchTo=slutSe=null;rute=[];ring.visible=false;vel.set(0,0);},set:(x,z,y,p)=>{pos.set(x,z);yaw=y;pitch=p??pitch;TOY.stop();},items,openCard,closeCard,openD,aabnVis,aabnByg,stLuk,st,BY,toej,VARE,STED,bag,get oensk(){return oensk},RACE,BOLD,train,lysNu,sonde,DAG,AFT,OB,hit,gaaTilVare,_R:()=>R,_S:()=>scene};
 document.fonts&&document.fonts.load('400 34px Bagel').then(()=>SKAERM.tegn()).catch(()=>{});
 lysNu(0);
-Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e));})
+Promise.all([rum(),features()]).then(async()=>{togNu();raceTrin(.016);buildFind();move(0);drawMap();sonde();await waslaVarm(R,scene,cam,THREE);R.render(scene,cam);$('load').classList.add('done');frame();window.TOY_OK=true;fremme().catch(()=>{});if(gaest!=null){toast(gaest?gaest+(/[sxz]$/i.test(gaest)?"'":'s')+' ønskeseddel':'En ønskeseddel til dig');setTimeout(()=>openD(true,'o'),900);}loadStaff().then(()=>{sonde();}).catch(e=>console.warn('medarbejder',e)).then(()=>hentKunder()).catch(e=>console.warn('kunder',e&&e.message));})
 .catch(e=>{console.error(e);$('lp').textContent='Butikken kunne ikke indlæses. Prøv igen om lidt.';window.TOY_ERR=String(e);});
 </script>
 <script src="/site.js?v=9" defer></script>
