@@ -78,6 +78,10 @@ for (const { navn, mangler: slags, fil: hvor, ...par } of JSON.parse(fs.readFile
 }
 for (const l of SPROG) fs.writeFileSync(fil(l), lister[l].foer + JSON.stringify(lister[l].v) + lister[l].efter);
 if (/everyayah|Alafasy/i.test(h.replace(/<!--[\s\S]*?-->/g, "").replace(/toast2\(b,'Recitation[^)]*\)/, "").replace(/artist:'Mishary Alafasy'/, ""))) stop("siden nævner stadig recitationen");
+// Siden, hvor en imam eller lærer læser teksterne igennem, ligger kun på mitnour.com. Andre links til hele sider på mitnour.com skal åbne inde i appen (historiernes kort gør det selv)
+h = h.replace(/<p class="gla"><a href="\/gennemlaes\/">[^<]*<\/a><\/p>/g, "");
+const ude = [...h.matchAll(/href="(\/(?!nour\/|app\/|cases\/)[^"]*)"/g)].map((m) => m[1]).filter((u) => !u.startsWith("/historie/${s.id}/"));
+if (ude.length) stop(`siden linker til noget, der ikke er i appen: ${[...new Set(ude)].join(", ")}`);
 h = h.replace(/<meta property="og:[^>]*>\s*/g, "").replace(/<link rel="(canonical|apple-touch-icon)"[^>]*>\s*/g, "");
 fs.writeFileSync(path.join(www, "index.html"), h);
 
