@@ -1,3 +1,4 @@
 31.12: første gang, udgaven 9c205009
 31.12: anden gang, dansk telefon, og skærmen slukker først selv, når filmen er i gang
 31.12: tredje gang, udgaven 04bcedf5: hvem holder skærmen, og browserens oversætter
+31.12: fjerde gang: skærmen måles uden forbindelse til siden
