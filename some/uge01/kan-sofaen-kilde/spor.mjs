@@ -14,7 +14,7 @@ const css=document.createElement('style');css.textContent=\`
 #lag>*{position:absolute}
 .ord{left:34px;right:34px;top:98px;font-size:92px;line-height:.88;letter-spacing:-.018em;color:#fff;transform-origin:0 100%}
 .ord span{display:inline-block;transform-origin:0 100%}
-.gul{background:#ffd400;color:#10302a;border-radius:10px;padding:12px 20px 14px;font-size:62px;line-height:.95;letter-spacing:-.012em;left:34px;top:128px;transform-origin:0 50%;white-space:nowrap;box-shadow:0 8px 0 rgba(0,30,20,.28)}
+.gul{background:#ffd400;color:#10302a;border-radius:10px;padding:12px 20px 14px;font-size:62px;line-height:.95;letter-spacing:-.012em;left:34px;top:128px;transform-origin:0 50%;white-space:pre;box-shadow:0 8px 0 rgba(0,30,20,.28)}
 #baand{left:0;top:0;width:540px;height:960px;overflow:visible}
 #felt{left:26px;right:26px;top:726px;height:74px;background:#fff;border:4px solid #10302a;border-radius:18px;display:flex;align-items:center;padding:0 14px 0 20px;font:700 31px 'Barlow Condensed';box-shadow:0 14px 40px rgba(0,25,15,.4)}
 #felt b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden}#felt i{font-style:normal;background:#10302a;color:#fff;border-radius:11px;padding:9px 15px 11px;font-size:26px}
@@ -39,7 +39,7 @@ const el=(t,k,h='')=>{const e=document.createElement(t);if(k[0]==='.')e.classNam
 const foto2=el('div','#foto2','<img id="b0"><img id="b1">');
 const o1=el('div','.ord','<span>Kan</span> <span>sofaen</span><br><span>være</span> <span>der?</span>');
 const baand=document.createElementNS('http://www.w3.org/2000/svg','svg');baand.id='baand';baand.setAttribute('viewBox','0 0 540 960');lag.append(baand);
-const g=['Tag et foto','Byg stuen i 3D','Mål på det hele','Prøv farver og gulv','Se det, før du køber'].map(t=>el('div','.gul',t));
+const g=['Tag et foto','Byg stuen i 3D','Indtast mål\\nog tjek pladsen','Prøv farver og gulv','Se en 3D-udgave,\\nfør du køber'].map(t=>el('div','.gul',t));
 const felt=el('div','#felt','<b></b><i>Gør det</i>'),st=el('div','#stempel');
 const slut=el('div','#slut','<svg viewBox="0 0 250 110"><path id="bue" d="M28 82C58 8 176 8 214 76" fill="none" stroke="#eef2fa" stroke-width="17" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/><circle id="p1" cx="28" cy="84" r="20" fill="#eef2fa"/><circle id="p2" cx="218" cy="84" r="20" fill="#ffb07c"/></svg><h2>Prøv med<br><em>din egen stue.</em></h2><p>wasla.dk/stue</p><small>Fotoet bliver på din telefon.</small>');
 // måling i fotoets egne punkter (540 bred, foto 0..540 x 300..660)
