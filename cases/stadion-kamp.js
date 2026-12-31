@@ -152,7 +152,12 @@ export function lavKamp(R,W,{coarse=false,still=false}={}){
 
  /* ---- reprisen: de sidste sekunder gemmes hele tiden og vises langsomt efter et mål ---- */
  const RN=150,RD=Array.from({length:RN},()=>({d:new Float32Array(Bd.length),b:[0,0,0],q:new T.Quaternion(),t:-1})),LIVE=new Float32Array(Bd.length),REP={i:0,n:0,akt:false,f:0,uvis:false,maal:0};let rT=0;
- function gem(dt){rT+=dt;if(rT<1/25)return;rT%=1/25;const r=RD[REP.n%RN];r.d.set(Bd);r.b=[B.x,B.y,B.z];r.q.copy(bold.quaternion);REP.n++;}
+ function gem(dt){rT+=dt;if(rT<1/25)return;rT%=1/25;const r=RD[REP.n%RN];r.d.set(Bd);r.b=[B.x,B.y,B.z];r.q.copy(bold.quaternion);REP.n++;if(K.fase==='maal'&&K.maalAf===0&&REP.n===REP.maal+20)gemKlip();}
+ /* hjemmeholdets mål gemmes, så gæsten kan få det med hjem som en lille film */
+ const KLIP={n:0,fr:[],maal:0,sidst:0,info:null},QA=new T.Quaternion();
+ function gemKlip(){const a=Math.max(0,REP.maal-44);KLIP.fr=[];for(let i=a;i<REP.maal+19;i++){const r=RD[i%RN];KLIP.fr.push({d:r.d.slice(),b:[...r.b],q:r.q.clone()});}KLIP.maal=REP.maal-a;KLIP.info={navn:K.skytte.navn,nr:K.skytte.vis||K.skytte.nr,min:Math.min(90,1+Math.floor(K.ur)),score:[...K.score]};KLIP.n++;send('klip',KLIP);}
+ /* vis billede f af det gemte mål (også midt imellem to billeder) og giv boldens sted tilbage */
+ function klipVis(f,dt){const F=KLIP.fr,i=kl(Math.floor(f),0,F.length-2),k=kl(f-i,0,1),a=F[i],b=F[i+1];for(let j=0;j<Bd.length;j++)Bd[j]=a.d[j]+(b.d[j]-a.d[j])*k;bT.needsUpdate=true;const p=a.b.map((v,j)=>v+(b.b[j]-v)*k);bold.position.set(...p);bold.quaternion.copy(QA.slerpQuaternions(a.q,b.q,k));SPM[0].visible=true;SPM[1].visible=false;if(f>=KLIP.maal&&KLIP.sidst<KLIP.maal)uSkud.value.set(...F[Math.min(F.length-1,KLIP.maal)].b,.55);KLIP.sidst=f;uSkud.value.w*=Math.exp(-dt*1.6);tegnSkygge(p);return p;}
  function visFrame(i){const r=RD[((i|0)+RN*9)%RN];Bd.set(r.d);bold.position.set(...r.b);bold.quaternion.copy(r.q);bT.needsUpdate=true;return r;}
  /* ---- storskærmene: et rigtigt kamera, der følger bolden ---- */
  const RT=new T.WebGLRenderTarget(coarse?480:800,coarse?192:320,{type:coarse?T.UnsignedByteType:T.HalfFloatType,samples:coarse?0:2}),kam2=new T.PerspectiveCamera(17,2.5,1,400);kam2.layers.set(1);const ovC=document.createElement('canvas');ovC.width=1000;ovC.height=400;const ovT=new T.CanvasTexture(ovC);ovT.colorSpace=T.SRGBColorSpace;const uStor={uRT:{value:RT.texture},uOv:{value:ovT},uStorK:{value:1}};
@@ -179,5 +184,5 @@ export function lavKamp(R,W,{coarse=false,still=false}={}){
   if(K.fase==='maal'&&K.ft<6.5&&K.ft>1.5){if(!REP.akt){REP.akt=true;REP.f=REP.maal-47;send('reprise',1);}REP.f=Math.min(REP.maal+13,REP.f+st*12.5);}else if(REP.akt){REP.akt=false;send('reprise',0);}
   W.uFest.value=bl(W.uFest.value,K.fase==='maal'&&K.maalAf===0?1:0,kl(dt*3));SPM[0].visible=!o.fjern;SPM[1].visible=!!o.fjern;REP.uvis=!!o.reprise&&REP.akt;if(o.skygge!==false)tegnSkygge();overlaeg();if(o.skaerm!==false&&(++rtN%(coarse?4:2)===0))storskaerm(dt*(coarse?4:2));if(REP.uvis){const r=visFrame(REP.f);K.repB=r.b;tegnSkygge(r.b);}}
  opstil(0);
- return{K,B,P,ALLE,REP,klub,spiller(n,v){P[9].navn=n;P[9].vis=v===9?0:v;if(K.klub)klub(K.klub);},opdater,opstil,skridt,maal,tegnSkygge,storskaerm,kam2,RT,bold,SPM,tving(t){K.tving=t;},bT,krop};
+ return{K,B,P,ALLE,REP,KLIP,klipVis,klub,spiller(n,v){P[9].navn=n;P[9].vis=v===9?0:v;if(K.klub)klub(K.klub);},opdater,opstil,skridt,maal,tegnSkygge,storskaerm,kam2,RT,bold,SPM,tving(t){K.tving=t;},bT,krop};
 }

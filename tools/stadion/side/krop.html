@@ -9,6 +9,8 @@
 </header>
 <div id="nt" role="status"><b id="nt1"></b><span id="nt2"></span></div>
 <div id="rep" hidden>Reprise</div>
+<button id="delM" type="button" hidden>Lav en film af målet</button>
+<div id="opt" role="status" hidden><b>Laver din film</b><i></i></div>
 
 <div id="fx" role="group" aria-label="Stemning">
   <button type="button" id="fKort" class="tlf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="6"/><rect x="8" y="9.5" width="8" height="5"/></svg><span>Kort</span></button>
@@ -35,6 +37,7 @@
     <label>Klubbens navn<input id="kn" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Nordhavn FC"></label>
     <label>Øverste linje<input id="kr" maxlength="10" autocomplete="off" spellcheck="false" placeholder="VI ER"></label>
     <div class="spil"><label>Målscorer<input id="ks" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Skriv dit navn"></label><label>Nummer<input id="kt" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="9"></label></div>
+    <p class="note">Tryk på Mål bagefter. Så kan du lave en film af målet og dele den.</p>
     <fieldset><legend>Farver</legend><div id="pal"></div><div class="egne"><label>Farve 1<input type="color" id="ca"></label><label>Farve 2<input type="color" id="cb"></label></div></fieldset>
     <fieldset><legend>Mønster</legend><div class="seg tre" id="moe"><button type="button" data-m="0" aria-pressed="true">Ensfarvet</button><button type="button" data-m="1" aria-pressed="false">Striber</button><button type="button" data-m="2" aria-pressed="false">Skråt</button></div></fieldset>
     <button type="button" id="delK" class="hoved">Del jeres stadion</button>
@@ -62,5 +65,9 @@
 </div></div>
 <div id="sheet" class="lag" hidden role="dialog" aria-modal="true" aria-labelledby="oH"><div class="box smal">
   <div class="ph"><h2 id="oH">Din ordre</h2><button class="x" id="oX" type="button" aria-label="Luk">×</button></div><div id="oB"></div>
+</div></div>
+<div id="filmD" class="lag" hidden role="dialog" aria-modal="true" aria-labelledby="fH"><div class="box smal">
+  <div class="ph"><div><h2 id="fH">Din film er klar</h2><p>Den er lavet her i din browser og er ikke sendt nogen steder hen.</p></div><button class="x" id="fX" type="button" aria-label="Luk">×</button></div>
+  <div id="fB"><video id="fV" playsinline loop controls></video><div class="pay"><button type="button" id="fDel">Del filmen</button><button type="button" id="fGem">Gem</button><button type="button" id="fOm">Lav den igen</button></div></div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Slå JavaScript til for at se stadion i 3D.</p></noscript>

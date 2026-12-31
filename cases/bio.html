@@ -332,6 +332,7 @@ function layout(){const q=rand(film*31+time*7+day*101+3);/* folk sidder sammen t
 
 /* kamera: hele salen eller ens egen plads */
 const C=new T.Vector3(),st={mode:'over',yaw:0,pitch:.41,dist:20.6,px:0,pz:0,eye:new T.Vector3(),ly:Math.PI,lp:.12,pf:1},look=new T.Vector3();
+let aab=0;const AAB=[{yaw:Math.PI*.985,pitch:.25,dist:11.5},{yaw:0,pitch:.41,dist:20.6}];for(const h of['pointerdown','keydown','wheel'])addEventListener(h,()=>{aab=0;},{capture:true,passive:true});
 let fl=null,vy=0,vp=0,dragging=false,idle=0,oF=54,sF=60;const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,gulv=z=>kl(Math.floor((z+3.675)/1.35),0,12)*.42;
 function pose(){
  if(st.mode=='over'){const cp=Math.cos(st.pitch),f=(1-Math.cos(st.yaw))/2;C.set(st.px,3.5-f*1.4,-2.5+f*8+st.pz);const p=new T.Vector3(C.x+st.dist*Math.sin(st.yaw)*cp,C.y+st.dist*Math.sin(st.pitch),C.z+st.dist*Math.cos(st.yaw)*cp);p.x=kl(p.x,-12.6,12.6);p.z=kl(p.z,-9.2,16.7);p.y=kl(p.y,gulv(p.z)+1.5,11.9);return{p,l:C.clone(),f:oF};}
@@ -426,13 +427,15 @@ if(R)(async()=>{
  function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;brudt();if(!fl)cam.fov=pose().f;cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(stage);size();
  const tp=waslaTempo(R,{max:Math.min(devicePixelRatio,innerWidth<760?1.5:1.6),min:.8,set:size,el:stage});let last=performance.now(),mt2=0,inp=0;cv.addEventListener('pointermove',()=>{inp=performance.now();},{passive:true});
- SAL.lys();paint();publ();{const o=pose();cam.position.copy(o.p);if(!still){cam.position.set(0,9.2,16.4);}look.copy(o.l);cam.fov=o.f;}
- function loop(now){requestAnimationFrame(loop);const busy=dragging||!!fl||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300||Math.abs(laen-laenM)>.002||Math.abs(SAL.N2.aab-SAL.N2.aabM)>.002;if(!tp(now,busy))return;const dt=Math.min(.05,(now-last)/1000);last=now;SAL.U.uT.value=still?2:now/1000%600;
+ SAL.lys();paint();publ();/* åbningen: først ser man folk i salen forfra, så svinger kameraet rundt, mens lyset går ned og forhænget op */
+ if(!still)Object.assign(st,AAB[0]);{const o=pose();cam.position.copy(o.p);look.copy(o.l);cam.fov=o.f;}
+ function loop(now){requestAnimationFrame(loop);const busy=dragging||!!fl||aab&&now>aab||Math.abs(vy)+Math.abs(vp)>1e-5||now-inp<300||Math.abs(laen-laenM)>.002||Math.abs(SAL.N2.aab-SAL.N2.aabM)>.002;if(!tp(now,busy))return;const dt=Math.min(.05,(now-last)/1000);last=now;SAL.U.uT.value=still?2:now/1000%600;
+  if(aab){if(st.mode!='over')aab=0;else{const e=ease(kl((now-aab)/4800,0,1));for(const k in AAB[0])st[k]=AAB[0][k]+(AAB[1][k]-AAB[0][k])*e;idle=0;if(e>=1)aab=0;}}
   if(!dragging&&!fl){if(Math.abs(vy)+Math.abs(vp)>1e-5){if(st.mode=='over'){st.yaw+=vy;st.pitch=kl(st.pitch+vp,-.05,1.25);}else{st.ly+=vy;st.lp=kl(st.lp+vp,-1.2,.9);}vy*=.9;vp*=.9;}idle+=dt;if(st.mode=='over'&&idle>5&&!still)st.yaw+=Math.sin(now*.00025)*.0007;}
   if(Math.abs(laen-laenM)>.001){laen+=(laenM-laen)*(1-Math.exp(-dt*3.2));if(Math.abs(laen-laenM)<.003)laen=laenM;if(siddeI){const p=SAL.NR.get(siddeI.i);if(p){p.la=laen;SAL.snavs();}}}
   const P=pose();if(fl){const k=kl((now-fl.t0)/fl.d,0,1),e=ease(k);cam.position.lerpVectors(fl.p,P.p,e);cam.position.y+=Math.sin(Math.PI*e)*Math.min(1.1,Math.max(0,11.7-Math.max(fl.p.y,P.p.y)));look.lerpVectors(fl.l,P.l,e);cam.fov=fl.f+(P.f-fl.f)*e;if(k>=1)fl=null;}else{cam.position.copy(P.p);look.copy(P.l);cam.fov=P.f;}
   cam.updateProjectionMatrix();cam.lookAt(look);mt2-=dt;if(mt2<=0){mt2=.066;SAL.maalFilm(.45);}SAL.lys(dt);{const v=Math.abs(Math.atan2(Math.sin(st.ly-Math.PI),Math.cos(st.ly-Math.PI))),m=st.mode=='pov'&&!still&&(v>.7||now>hej&&now<hej+2600)?1:0;SAL.uKig.value+=(m-SAL.uKig.value)*(1-Math.exp(-dt*(m?2.6:2)));}SAL.fordel(cam);R.render(SAL.S,cam);if(!klar){klar=true;window.BIO_OK=1;$('#load').classList.add('vk');bar.style.transform='scaleX(1)';}}
- $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;setTimeout(()=>{flyTo(3400);lysM();vis(film,true);},900);}else{vis(film,true).then(()=>SAL.lys());}
+ $('#gl').classList.add('on');requestAnimationFrame(loop);lysM();if(!still){SAL.N2.hus=1;SAL.N2.husM=1;aab=performance.now()+1500;setTimeout(()=>{lysM();vis(film,true);},2800);}else{vis(film,true).then(()=>SAL.lys());}
  fraLink();
  window.BIO={get paa(){return paaL;},R,get SAL(){return SAL;},cam,st,seats,goSeat,goOver,vis,FILMS,VID,tapSeat,pose,foto,get laen(){return laen;},set laenM(v){laenM=v;},saet(o){Object.assign(st,o);fl=null;},sq:()=>sq};
 })();
