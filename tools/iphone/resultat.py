@@ -59,3 +59,4 @@ for f in sorted(glob.glob('*.jpg')):
 # claude/nour-hurtig 96b8813c: deling, der får nej, forsider i 3:2 og lygten i Hør og find
 # det stille spor: låst lige efter trykket på langsomt net
 # Safaris tilbage-knap og strøget fra kanten, udgaven 9c205009
+# strøget på delte links, også når Safari genbruger fanen, udgaven 04bcedf5

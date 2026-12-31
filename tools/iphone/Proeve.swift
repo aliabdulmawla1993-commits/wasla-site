@@ -224,19 +224,26 @@ final class Proeve: XCTestCase {
             sov(3); billede("\(nr)b-efter")
             sig("TILBAGE film, \(hvordan): \(ok && iRo(port) && tilstand(port).contains("#historier") ? "OK" : "FEJL") | \(tilstand(port).prefix(140))")
         }
-        for (nr, hvordan) in ["knappen", "strøget"].enumerated() {
+        // delte links: hud åbnes første gang, og nuh to gange, for anden gang genbruger Safari fanen
+        for (nr, x) in [("hud", "strøget"), ("nuh", "knappen"), ("nuh", "strøget"), ("nuh", "strøget igen")].enumerated() {
             let n = log(port).count
-            XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/historie/nuh/")!)
-            guard vent(90, "det delte link er åbent", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"TILSTAND\"") && $0.contains("\"vindue\":true") } }) else { sig("TILBAGE delt link: FEJL, historien åbnede ikke"); billede("\(nr)c-intet"); continue }
+            XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/historie/\(x.0)/")!)
+            guard vent(90, "det delte link er åbent", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"TILSTAND\"") && $0.contains("\"vindue\":true") } }) else { sig("TILBAGE delt link \(x.0): FEJL, historien åbnede ikke"); billede("\(nr)c-intet"); continue }
             sov(3); billede("\(nr)c-delt")
             let b = safari.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Læs højt")).firstMatch
             if b.waitForExistence(timeout: 15) { b.tap() } else { sig("fandt ikke Læs højt") }
             vent(40, "der læses højt") { self.tilstand(port).contains("\"lyd\":true") }
             sov(4)
-            if hvordan == "knappen" { if !tilbageKnap() { sig("TILBAGE fandt ikke Safaris tilbage-knap"); stryg() } } else { stryg() }
+            if x.1 == "knappen" { if !tilbageKnap() { sig("TILBAGE fandt ikke Safaris tilbage-knap"); stryg() } } else { stryg() }
             let ok = vent(12, "lukket") { self.iRo(port) }
             sov(3); billede("\(nr)d-efter")
-            sig("TILBAGE delt link, \(hvordan): \(ok && iRo(port) && tilstand(port).contains("#historier") ? "OK" : "FEJL") | \(tilstand(port).prefix(140))")
+            sig("TILBAGE delt link \(x.0), \(x.1): \(ok && iRo(port) && tilstand(port).contains("#historier") ? "OK" : "FEJL") | \(tilstand(port).prefix(140))")
+        }
+        // uden at have rørt siden: der er intet trin, så strøget gør ingenting forkert
+        let n = log(port).count
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(port)/historie/salih/")!)
+        if vent(90, "det delte link er åbent", { self.log(port).dropFirst(n).contains { $0.contains("\"h\":\"TILSTAND\"") && $0.contains("\"vindue\":true") } }) {
+            sov(3); stryg(); sov(4); billede("9-uroert"); sig("TILBAGE delt link, urørt: \(tilstand(port).prefix(140))")
         }
     }
     func test9SiderNy() { skiftSider("sider-ny", 8102) }
