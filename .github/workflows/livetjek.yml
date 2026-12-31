@@ -1,0 +1,21 @@
+name: Livetjek
+on:
+  push:
+    branches: ['claude/nour-skaerm']
+    paths: ['tools/live.txt']
+permissions: {contents: read}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {motor: [webkit, chromium, firefox]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && playwright install --with-deps ${{ matrix.motor }}
+      - run: xvfb-run -a python -u tools/livetjek.py ${{ matrix.motor }}
