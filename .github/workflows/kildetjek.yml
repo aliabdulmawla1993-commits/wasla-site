@@ -4,7 +4,7 @@ on: { push: { branches: [claude/nour-kildetjek] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   tjek:
-    strategy: { fail-fast: false, matrix: { m: ["t/ar", "t/ur", "t/fa", "t/ku", "t/tr", "d", "tafsir/ar", "tafsir/tr", "tafsir/fa", "tafsir/ku", "tafsir/ur,tafsir/en"] } }
+    strategy: { fail-fast: false, matrix: { m: ["t/ar", "t/ku", "tafsir/ar", "tafsir/tr", "tafsir/fa", "tafsir/ku", "tafsir/ur", "tafsir/en"] } }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

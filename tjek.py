@@ -24,7 +24,8 @@ FINDES={t['key'] for t in L}
 M=sys.argv[1].split(',') if len(sys.argv)>1 else list(P)
 for m,k in P.items():
     if m not in M: continue
-    if k not in FINDES: ud['ens'][m]={'key':k,'findes_ikke':True}; print(m,k,'findes ikke hos QuranEnc',flush=True); continue
+    try: q=json.loads(urllib.request.urlopen(urllib.request.Request(f'{B}translation/sura/{k}/112',headers={'User-Agent':'Mozilla/5.0 (mitnour.com)'}),timeout=60).read()); assert q.get('result')
+    except Exception as e: ud['ens'][m]={'key':k,'findes_ikke':str(e)}; print(m,k,'findes ikke hos QuranEnc',e,flush=True); continue
     with ThreadPoolExecutor(12) as p: R=list(p.map(lambda n:g(f'{B}translation/sura/{k}/{n}'),range(1,115)))
     ens=naesten=forsk=mangler=0; ex=[]; fejl=[r['fejl'] for r in R if 'fejl' in r]
     for n,r in enumerate(R,1):
