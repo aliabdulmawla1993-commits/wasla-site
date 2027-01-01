@@ -2,6 +2,7 @@
    Alt er tegnet i kode. Mængder, solhøjde, soltimer og kollisioner regnes ud fra modellen, ikke skrevet ind. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {lysLoekke,lysSkygge} from '/lib/lys.js?v=1';lysLoekke(THREE);lysSkygge(THREE);
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {T} from './byggeri-3d-tekst.js?v=5';
 import {bygninger,skift} from './byggeri-valg.js?v=2';

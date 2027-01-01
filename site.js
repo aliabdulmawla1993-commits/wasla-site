@@ -78,7 +78,9 @@
   /* ---------- Årstallet nederst på siden følger med ---------- */
   function aarstal() {
     var y = new Date().getFullYear(); if (y < 2026) return;
-    document.querySelectorAll('footer, footer .fine').forEach(function (e) { var t = e.firstChild; if (t && t.nodeType === 3 && /^\s*© 20\d\d /.test(t.data)) t.data = t.data.replace(/20\d\d/, y); });
+    document.querySelectorAll('footer, footer .fine, footer span').forEach(function (e) {
+      if (e.className === 'yr') { e.textContent = y; return; }
+      var t = e.firstChild; if (t && t.nodeType === 3 && /^\s*© 20\d\d /.test(t.data)) t.data = t.data.replace(/20\d\d/, y); });
   }
 
   /* ---------- Store trykflader i footeren (min. 44 px) ---------- */
