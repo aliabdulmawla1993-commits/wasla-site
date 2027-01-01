@@ -77,13 +77,20 @@ with sync_playwright() as p:
     def del6():
         c=K();g=side(c);er.clear();g.goto(U+'/historie/nuh/');g.wait_for_timeout(1500)
         if not g.evaluate("!!document.querySelector('.st')&&!document.getElementById('mod')"): print('historierne har ikke egne sider i den her udgave');c.close();return
-        q=json.loads(g.evaluate("(async()=>{const x=await fetch('/sitemap.xml'),t=await x.text(),L=[...t.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]),r=await fetch('/robots.txt').then(r=>r.text());return JSON.stringify({s:x.status,n:L.length,x:new Set(L).size,r,sti:L.slice(1).map(u=>new URL(u).pathname)})})()"))
-        P('sidekortet: 79 adresser, og robots.txt peger på det',q['s']==200 and q['n']==79 and q['x']==79 and 'sitemap.xml' in q['r'],{k:v for k,v in q.items() if k!='sti'})
+        q=json.loads(g.evaluate("(async()=>{const x=await fetch('/sitemap.xml'),t=await x.text(),L=[...t.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]),r=await fetch('/robots.txt').then(r=>r.text());return JSON.stringify({s:x.status,n:L.length,x:new Set(L).size,r,sti:L.slice(1).map(u=>new URL(u).pathname)})})()"));ram='/ramadan/' in q['sti'];ant=82 if ram else 79
+        P(f'sidekortet: {ant} adresser, og robots.txt peger på det',q['s']==200 and q['n']==ant and q['x']==ant and 'sitemap.xml' in q['r'],{k:v for k,v in q.items() if k!='sti'})
         for st in q['sti'][::13]: P('sidekortets side findes '+st,g.evaluate("u=>fetch(u).then(async r=>r.status===200&&/<h1>/.test(await r.text()))",st));g.wait_for_timeout(250)
         P('historien: kilden er et link, og billedet til deling findes',g.evaluate("(async()=>!!document.querySelector('.kil a[href^=\"https://quran.com/\"]')&&(await fetch(document.querySelector('meta[property=\"og:image\"]').content.replace(/^https:\\/\\/[^/]+/,''))).status===200)()"))
         P('historien: genfortalt med udgangspunkt i Koranen','med udgangspunkt i Koranen' in g.inner_text('.gen'),g.inner_text('.gen'))
         for l in ('ur','ku'): g.goto(f'{U}/historie/nuh/{l}/');P(f'historien på {l} er ude af søgning',g.evaluate("document.querySelector('meta[name=robots]')?.content")=='noindex')
         P('historiernes sider: ingen fejl',not er,er[:4]);c.close()
+        if ram:# ramadankalenderens egen side og vejen til kalenderen
+            for l in ('da','ar','ku'):
+                c=K();g=side(c);er.clear();g.goto(f"{U}/ramadan/{'' if l=='da' else l+'/'}");g.wait_for_timeout(1200);n=json.loads(g.evaluate("JSON.stringify({li:document.querySelectorAll('.af a').length,br:document.documentElement.scrollWidth-innerWidth,d:document.documentElement.dir||'ltr',r:document.querySelector('meta[name=robots]')?.content||'',b:[...document.images].every(i=>i.complete&&i.naturalWidth>0)})"))
+                P(f'ramadansiden {l}',n['li']==30 and n['br']<=0 and n['d']==('rtl' if l=='ar' else 'ltr') and n['r']==('noindex' if l=='ku' else '') and n['b'],n)
+                g.click('.film');P(f'ramadansiden {l}: knappen åbner kalenderen',vent(g,"location.hash==='#ramadan'&&document.querySelectorAll('#ramk .rlb').length===30&&!!document.querySelector('#ramdel')",30000),g.url)
+                P(f'ramadansiden {l}: ingen fejl',not er,er[:4]);c.close()
+            print(M,'ramadan ok',flush=True)
         c=K();g=side(c);er.clear();g.goto(U+'/gennemlaes/')
         for l in ('da','ar','ku'):
             g.goto(f'{U}/gennemlaes/?sprog={l}');g.wait_for_selector('.li button',state='attached',timeout=30000);n=g.evaluate("[document.querySelectorAll('.li button').length,document.documentElement.scrollWidth-innerWidth,document.documentElement.dir]");P(f'gennemlæsning {l}',n[0]>100 and n[1]<=0 and n[2]==('rtl' if l=='ar' else 'ltr'),n)

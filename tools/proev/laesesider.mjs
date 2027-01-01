@@ -61,6 +61,8 @@ ${h.laerde.length?`<section><h2>${E(o['Hvad siger de lærde?'])}</h2>${h.laerde.
 <footer><p>${E(saet(d.om))}</p><a href="${app(l,'mening')}">${E(o['Skriv til os'])}</a></footer>
 <script>${JS(l,o)}</script></body></html>
 `;const m=`${ud}/historie/${h.id}${l==='da'?'':'/'+l}`;fs.mkdirSync(m,{recursive:true});fs.writeFileSync(m+'/index.html',html);n++;tung=Math.max(tung,Buffer.byteLength(html));if(l==='da')U.push(h.id)})}
+/* ramadankalenderens egen side, når kalenderen er med i udgaven (ramside.mjs). Den står lige efter forsiden i sidekortet */
+const ram=fs.existsSync(ud+'/nour/ramadan.js')?(await import('./ramside.mjs')).default({ud,D,R,E,GOOGLE,LOC,S,sti,app,CSS,JS,saet,dato,link}):'';
 const alt=id=>GOOGLE.map(x=>`<xhtml:link rel="alternate" hreflang="${x}" href="${R+sti(id,x)}"/>`).join('');
-fs.writeFileSync(ud+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${R}/</loc></url>\n${U.map(id=>GOOGLE.map(l=>`<url><loc>${R+sti(id,l)}</loc><lastmod>${dato}</lastmod>${alt(id)}</url>`).join('\n')).join('\n')}\n</urlset>\n`);
-console.log('sider',n,'største',Math.round(tung/1024)+' KB','sitemap',U.length*GOOGLE.length+1);
+fs.writeFileSync(ud+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${R}/</loc></url>\n${ram}${U.map(id=>GOOGLE.map(l=>`<url><loc>${R+sti(id,l)}</loc><lastmod>${dato}</lastmod>${alt(id)}</url>`).join('\n')).join('\n')}\n</urlset>\n`);
+console.log('sider',n,'største',Math.round(tung/1024)+' KB','sitemap',U.length*GOOGLE.length+1+(ram?GOOGLE.length:0));
