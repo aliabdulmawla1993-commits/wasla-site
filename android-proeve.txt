@@ -1,0 +1,28 @@
+
+added 159 packages, and audited 160 packages in 22s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+5 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   node@24.24.0 (preinstall: node installArchSpecificPackage)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+All files should be loaded. Notifying the device.
+    versionCode=1 minSdk=26 targetSdk=36  versionName=1.0.0
+OK   det er den rigtige udgave, som ingen kan kigge ind i 
+OK   forsiden vises 
+OK   en historie kan åbnes 
+OK   stemmen fortæller, og låseskærmen ved det 
+OK   stemmen fortsætter med slukket skærm 
+Failed to write while dumping service activity: Broken pipe
+OK   tilbageknappen lukker filmen, men ikke appen 
+OK   ingen nedbrud 
+OK   appen peger på Android 36 
+ALT OK
