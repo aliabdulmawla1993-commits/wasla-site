@@ -57,11 +57,11 @@ jobs:
           git init -q -b nour-app-android; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Android-udgaven af Mit Nour uden underskrift (${GITHUB_SHA::7})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
-  aeldre: # Android 11 med den indbyggede browser fra 2020 (appen siger, hvordan den bliver opdateret) og Android 13 med den fra 2023 (alt skal virke)
+  aeldre: # Android 11 med den indbyggede browser fra 2020 (appen siger, hvordan den bliver opdateret). Android 12 med den fra 2021 og Android 13 med den fra 2023: dér skal alt virke
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { api: [30, 33] } }
+    strategy: { fail-fast: false, matrix: { api: [30, 31, 33] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
