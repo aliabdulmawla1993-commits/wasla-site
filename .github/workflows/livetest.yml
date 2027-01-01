@@ -1,0 +1,17 @@
+name: Livetest
+on: {push: {branches: [livetest-alle]}}
+permissions: {contents: read}
+jobs:
+  side:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: {fail-fast: false, matrix: {site: [sikkertrafikant.dk, wasla.dk, parkai.dk, groentlys.com, mitnour.com]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --no-save playwright@latest axe-core && npx playwright install --with-deps chromium webkit
+      - run: node livetest.mjs ${{ matrix.site }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.site }}", path: ud}
