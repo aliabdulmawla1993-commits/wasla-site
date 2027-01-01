@@ -13,6 +13,7 @@ android {
     defaultConfig {
         applicationId "com.mitnour.app"
         minSdkVersion rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion // uden den her peger appen på den nyeste Android, den bliver bygget med
         versionCode udgave.build
         versionName udgave.version
         aaptOptions {

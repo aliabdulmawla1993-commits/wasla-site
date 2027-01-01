@@ -69,6 +69,7 @@ check(await p.evaluate(() => !("serviceWorker" in navigator) && !INDBYGGET), "al
 console.log("    telefon:", await p.evaluate(() => navigator.userAgent), "| skærm", await p.evaluate(() => innerWidth + "x" + innerHeight));
 const tilladt = sh(`dumpsys package ${ID} | grep -E "^ +android.permission|requested" | sort -u`); console.log(tilladt.split("\n").map((x) => "    " + x.trim()).join("\n"));
 check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|USE_EXACT_ALARM|READ_|AD_ID/.test(tilladt), "appen beder kun om det nødvendige");
+check(/targetSdk=36\b/.test(sh(`dumpsys package ${ID} | grep targetSdk`)), "appen peger på Android 36", sh(`dumpsys package ${ID} | grep -o "targetSdk=[0-9]*" | head -1`));
 
 // Dansk, som de fleste vil bruge den
 await p.evaluate(() => localStorage.setItem("nour_lang", "da")); await wait(8000); /* telefonen gemmer med lidt forsinkelse */ p.done(); p = await start(); shot("2-forside-dansk");

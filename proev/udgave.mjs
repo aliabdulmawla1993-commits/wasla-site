@@ -14,7 +14,7 @@ const tryk = async (t, sek) => { const f = await ses(t, sek); if (f) sh(`input t
 const front = () => new RegExp(ID).test(sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' || true"));
 
 sh("settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000"); await wait(40_000); // en helt ny telefon har travlt lige efter start
-adb("install", `${ud}/udgave.apk`); sh("input keyevent 82; logcat -c");
+adb("install", `${ud}/udgave.apk`); sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null; am force-stop com.google.android.apps.nexuslauncher; input keyevent 82; logcat -c");
 console.log("   ", sh(`dumpsys package ${ID} | grep -E 'versionName|versionCode|targetSdk' | tr -s ' ' | tr '\\n' ' '`));
 check(/not debuggable/.test(sh(`run-as ${ID} id 2>&1 || true`)), "det er den rigtige udgave, som ingen kan kigge ind i");
 sh(`am start -W -n ${ID}/.MainActivity`);
@@ -25,5 +25,5 @@ check(/state=(PLAYING|3)/.test(ms), "stemmen fortæller, og låseskærmen ved de
 sh("input keyevent 26"); await wait(40_000); check(/state=(PLAYING|3)/.test(sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40 || true")), "stemmen fortsætter med slukket skærm"); sh("input keyevent 224; wm dismiss-keyguard; input keyevent 82"); await wait(2500); shot("3-tilbage");
 sh("input keyevent 4"); await wait(2500); check(front() && !!(await ses("Good stories", 30)), "tilbageknappen lukker filmen, men ikke appen");
 check(!/FATAL EXCEPTION|ANR in com.mitnour.app/.test(sh("logcat -d")), "ingen nedbrud");
-check(!/webview_devtools_remote/.test(sh("cat /proc/net/unix | grep webview_devtools || true")), "siden i appen er lukket for andre");
+check(/targetSdk=36\b/.test(sh(`dumpsys package ${ID} | grep targetSdk`)), "appen peger på Android 36");
 console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);

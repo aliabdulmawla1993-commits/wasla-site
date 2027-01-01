@@ -5,6 +5,8 @@ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sud
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
 I="system-images;android-$1;google_apis;x86_64"
+# Den nyeste Android hedder noget med punktum
+L=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-$1(\.[0-9]+)?;google_apis(_ps16k)?;x86_64" | sort -u || true); echo "$L"; echo "$L" | grep -qxF "$I" || I=$(echo "$L" | head -1)
 sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
 yes | sdkmanager "$I" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n t -k "$I" -d pixel_6

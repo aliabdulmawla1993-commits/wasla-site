@@ -143,7 +143,7 @@ jobs:
       - run: bash proev/simulator.sh ${{ inputs.aeldre || '36' }} udgave.mjs
       - if: always()
         run: |
-          rm -f ud/udgave.apk; cd ud; git init -q -b nour-app-udgave; git config user.name app; git config user.email app@users.noreply.github.com; git add -A; git commit -qm "Den rigtige udgave prøvet (${GITHUB_SHA::7})"
+          rm -f ud/udgave.apk*; cd ud; git init -q -b nour-app-udgave; git config user.name app; git config user.email app@users.noreply.github.com; git add -A; git commit -qm "Den rigtige udgave prøvet (${GITHUB_SHA::7})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-udgave
   resultat:
     needs: [android, aeldre, iphone, iphone-udgave]
