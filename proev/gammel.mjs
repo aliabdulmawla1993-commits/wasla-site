@@ -22,6 +22,7 @@ export async function forbind(adresse, finger) {
   const til = async (proev, hvad, timeout = 30_000) => { const t0 = Date.now(); for (;;) { try { if (await proev()) return; } catch (e) { if (/væk/.test(e.message)) throw e; } if (Date.now() - t0 > timeout) throw new Error("Ventede forgæves på " + hvad); await vent(250); } };
   const synlig = (s) => { const e = document.querySelector(s); if (!e) return false; const b = e.getBoundingClientRect(), c = getComputedStyle(e); return b.width > 0 && b.height > 0 && c.visibility !== "hidden"; };
   await send("Runtime.enable"); await send("Page.enable");
+  url = await evaluate(() => location.href).catch(() => url); // siden kan være skiftet, mens vi koblede os på
   return {
     evaluate, url: () => url, done: () => ws.close(), on: (hvad, f) => { if (hvad === "pageerror") fejl.push(f); },
     waitForFunction: (f, { timeout } = {}) => til(() => evaluate(f), String(f).slice(0, 80), timeout),
