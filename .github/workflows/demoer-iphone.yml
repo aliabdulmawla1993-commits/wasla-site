@@ -1,0 +1,46 @@
+name: Demoer på iPhone
+on:
+  push:
+    branches: ['iphone-ny']
+permissions: {contents: read}
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {maskine: macos-latest, ios: '26', proever: 'testRetning'}
+          - {maskine: macos-15, ios: '18', proever: 'testRetning'}
+          - {maskine: macos-latest, ios: '26', proever: 'testKoldFoer'}
+          - {maskine: macos-latest, ios: '26', proever: 'testKoldNy'}
+          - {maskine: macos-latest, ios: '26', proever: 'testButik testKlodsen testStadion testBiograf testVilla testTaarn'}
+    runs-on: ${{ matrix.maskine }}
+    timeout-minutes: 70
+    env: {DEVELOPER_DIR: /Applications/Xcode.app}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Udgaven fra før
+        run: git fetch -q --depth 1 origin e16d3e798e5bdd9aefc44051c15e87ed81061766 && git log -1 --oneline FETCH_HEAD
+      - name: Start telefonen
+        run: |
+          mkdir -p /tmp/skud; xcodebuild -version; xcrun simctl list runtimes | grep iOS
+          python3 - <<'PY' > /tmp/udid
+          import json,subprocess,re,sys
+          D=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          x=tuple(int(t) for t in re.search(r'Xcode ([\d.]+)',subprocess.check_output(['xcodebuild','-version']).decode())[1].split('.'))
+          V=sorted((tuple(int(t) for t in m[1].split('-')),d['name'],d['udid']) for r,l in D.items() for m in [re.search(r'\.iOS-(${{ matrix.ios }}(?:-\d+)*)$',r)] if m for d in l if d['name'].startswith('iPhone'))
+          V=[v for v in V if v[0][0]!=x[0] or v[0][:2]<=x[:2]]
+          V=[v for v in V if re.match(r'iPhone \d+$',v[1])] or V
+          n=max(v[0] for v in V);v=[v for v in V if v[0]==n][-1];print(v[2]);print('TELEFON',v[1],'iOS',v[0],file=sys.stderr)
+          PY
+          xcrun simctl boot "$(cat /tmp/udid)"; open -a Simulator || true; xcrun simctl bootstatus "$(cat /tmp/udid)" -b | tail -2
+      - name: Byg prøven
+        run: cd tools/iphone && xcodebuild build-for-testing -project Proeve.xcodeproj -scheme Proeve -destination "id=$(cat /tmp/udid)" -derivedDataPath /tmp/dd -quiet 2>&1 | tail -40
+      - name: Prøv
+        run: |
+          U="$(cat /tmp/udid)"; git worktree add -q --detach /tmp/gammel FETCH_HEAD; node tools/iphone/server.mjs "$PWD" 8102 & sleep 1; node tools/iphone/server.mjs /tmp/gammel 8103 & sleep 2; cd tools/iphone
+          for i in 1 2 3 4; do xcrun simctl openurl "$U" http://localhost:8102/navne/ && break; echo "telefonen svarer ikke endnu, $i"; sleep 30; done; sleep 25
+          xcodebuild test-without-building -project Proeve.xcodeproj -scheme Proeve -destination "id=$U" -derivedDataPath /tmp/dd -parallel-testing-enabled NO $(for p in ${{ matrix.proever }}; do echo -only-testing:Proeve/Proeve/$p; done) 2>&1 | grep -vE "^\s+t =|^$" | tail -600
+      - name: Resultat
+        if: always()
+        run: python3 tools/iphone/resultat.py

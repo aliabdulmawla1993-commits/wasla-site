@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		B10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vindue.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vindue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000003 = {isa = PBXBuildFile; fileRef = B10000000000000000000001; };
+		B10000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000003, ); runOnlyForDeploymentPostprocessing = 0; };
+		B10000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = B10000000000000000000006; buildPhases = (B10000000000000000000004, ); buildRules = (); dependencies = (); name = Vindue; productName = Vindue; productReference = B10000000000000000000002; productType = "com.apple.product-type.application"; };
+		B10000000000000000000006 = {isa = XCConfigurationList; buildConfigurations = (B10000000000000000000007, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		B10000000000000000000007 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Vindue-Info.plist"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = dk.wasla.vindue; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; }; name = Debug; };
+		B10000000000000000000008 = {isa = PBXContainerItemProxy; containerPortal = A10000000000000000000006; proxyType = 1; remoteGlobalIDString = B10000000000000000000005; remoteInfo = Vindue; };
+		B10000000000000000000009 = {isa = PBXTargetDependency; target = B10000000000000000000005; targetProxy = B10000000000000000000008; };
+		A10000000000000000000002 = {isa = PBXBuildFile; fileRef = A10000000000000000000000; };
+		A10000000000000000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Proeve.swift; sourceTree = "<group>"; };
+		A10000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Proeve.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000004 = {isa = PBXGroup; children = (A10000000000000000000000, B10000000000000000000001, A1000000000000000000000B, ); sourceTree = "<group>"; };
+		A1000000000000000000000B = {isa = PBXGroup; children = (A10000000000000000000001, B10000000000000000000002, ); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000003 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A1000000000000000000000A; buildPhases = (A10000000000000000000003, ); buildRules = (); dependencies = (B10000000000000000000009, ); name = Proeve; productName = Proeve; productReference = A10000000000000000000001; productType = "com.apple.product-type.bundle.ui-testing"; };
+		A10000000000000000000006 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; TargetAttributes = {A10000000000000000000005 = {TestTargetID = B10000000000000000000005; }; }; }; buildConfigurationList = A10000000000000000000009; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = A10000000000000000000004; productRefGroup = A1000000000000000000000B; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005, B10000000000000000000005, ); };
+		A10000000000000000000007 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		A10000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; GENERATE_INFOPLIST_FILE = YES; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = dk.wasla.proeve; TEST_TARGET_NAME = Vindue; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		A10000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000007, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		A1000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000008, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+	};
+	rootObject = A10000000000000000000006;
+}
