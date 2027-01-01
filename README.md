@@ -249,7 +249,7 @@ Koden på bordet, menuen bag den og en side, hvor ejeren selv laver sit skilt. F
 ## Prøv siden som kunde (tools/test, 29.12.2026)
 Køb, booking, beregnere, chat, formularer, cookievalg og alle sider i ni bredder kan prøves på en gang uden at sende noget: se tools/test/README.md. Kør dem efter større rettelser.
 
-- Chatten (`wchat.js`): svarene vælges af mønstrene øverst i filen. Retter du i dem, så kør `node tools/test/chat.mjs`, og tilføj dit eget spørgsmål.
+- Chatten (`wchat.js`): `OM` har svarene om firmaet, betaling og levering i samme ordlyd som på siderne, og `KB` har ydelserne. Retter du en pris eller et løfte på en side, så ret det også dér. Kør `node tools/test/chat-svar.mjs` (spørgsmål på tre sprog, og at tallene står på siderne), `node tools/test/chat.mjs` (i browseren) og `node tools/test/chat-sendes.mjs` (samtalen kommer frem, når siden lukkes), og tilføj dit eget spørgsmål.
 - `site.js` sætter linket "Cookies" og årstallet nederst på alle sider. Skriv dem ikke ind i hånden.
 - Lange ord i store overskrifter: sæt `&shy;` der, hvor ordet må deles (Åbnings&shy;tider).
 - Skabelonernes store billede øverst: `sizes="100vw"`, når det fylder hele bredden, så det er skarpt på en pc.

@@ -1,0 +1,20 @@
+/* Kommer kundens samtale frem, når siden bliver lukket med det samme? En lille server på egen maskine viser siden, og en anden tager imod i stedet for den rigtige modtager.
+   Modtageren svarer langsomt og krypteret, som på en rigtig forbindelse, for ellers når beskeden altid frem.
+   Der bruges ingen omdirigering i browseren, for den stopper netop de beskeder, der bliver sendt, mens siden lukker */
+import { chromium, CHROME, rod, require } from './faelles.mjs'; const http = require('http'), https = require('https'), net = require('net'), os = require('os'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const faaet = [], T = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png', json: 'application/json' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
+  if (u === '/config.js') { r.writeHead(200, { 'Content-Type': T.js }); r.end("window.WASLA_CONFIG={LEAD_ENDPOINT:'https://127.0.0.1:8129/script.google.com/modtag',GA_ID:'',PSI_KEY:''};"); return; }
+  let f = path.join(rod, u); if (f.startsWith(rod) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.startsWith(rod) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': (T[f.split('.').pop()] || 'application/octet-stream') + (/html|js|css/.test(f) ? ';charset=utf-8' : '') }); fs.createReadStream(f).pipe(r); }).listen(8127, '127.0.0.1');
+const m = fs.mkdtempSync(path.join(os.tmpdir(), 'modtag-')); execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', m + '/n.pem', '-out', m + '/c.pem', '-days', '2', '-subj', '/CN=127.0.0.1'], { stdio: 'ignore' });
+const modtager = https.createServer({ key: fs.readFileSync(m + '/n.pem'), cert: fs.readFileSync(m + '/c.pem') }, (q, r) => { let b = ''; q.on('data', d => b += d); q.on('end', () => { if (q.method === 'POST') try { faaet.push(JSON.parse(b)); } catch (e) {} r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end('{"ok":true}'); }); }).listen(8128, '127.0.0.1');
+const langsom = net.createServer(k => { k.pause(); k.on('error', () => {}); setTimeout(() => { const v = net.connect(8128, '127.0.0.1'); v.on('error', () => {}); k.pipe(v); v.pipe(k); }, 400); }).listen(8129, '127.0.0.1');
+const her = 'http://127.0.0.1:8127', b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--ignore-certificate-errors', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] }); let fejl = 0;
+const c = await b.newContext({ viewport: { width: 1280, height: 800 }, locale: 'da-DK' }); await c.addInitScript(() => { try { localStorage.setItem('wasla-consent', 'no') } catch (e) {} });
+async function proev(navn, slut, q) { const p = await c.newPage(), foer = faaet.length; await p.goto(her + '/hjemmesider/', { waitUntil: 'load' }); await p.locator('#wc-b').click(); await p.locator('#wc form.in input').fill(q); await p.locator('#wc form.in button').click(); await p.waitForFunction(() => document.querySelectorAll('#wc .m.a').length > 1); await slut(p); await new Promise(r => setTimeout(r, 2500)); const nye = faaet.slice(foer).filter(x => x.type === 'chat' && x.samtale.includes('Kunde: ' + q)); const ok = nye.length === 1; if (!ok) fejl++; console.log(ok ? 'ok  ' : 'FEJL', navn, '· modtaget', nye.length); if (!p.isClosed()) await p.close(); }
+await proev('går videre til en anden side', p => p.goto(her + '/om/'), 'Hvor ligger I?');
+await proev('lukker fanen', p => p.close({ runBeforeUnload: true }), 'Er prisen med moms?');
+await proev('genindlæser', p => p.reload(), 'Har I en app?');
+await proev('går til en helt anden side', p => p.goto('about:blank'), 'Kan jeg fortryde?');
+await b.close(); srv.close(); modtager.close(); langsom.close(); fs.rmSync(m, { recursive: true }); console.log('samtalen kommer frem:', fejl ? 'NEJ' : 'JA'); process.exit(fejl ? 1 : 0);

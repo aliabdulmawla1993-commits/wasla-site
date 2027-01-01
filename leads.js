@@ -30,8 +30,10 @@
     var ep = endpoint();
     if (ep) {
       var gas = /script\.google(usercontent)?\.com/.test(ep);
-      return fetch(ep, gas ? { method: 'POST', body: JSON.stringify(data) }
-                           : { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      /* keepalive: beskeden kommer også frem, når siden bliver lukket imens. Browseren tager højst 64 kB på den måde, så meget lange tekster sendes som før */
+      var tekst = JSON.stringify(data), bliv = tekst.length < 15000;
+      return fetch(ep, gas ? { method: 'POST', keepalive: bliv, body: tekst }
+                           : { method: 'POST', keepalive: bliv, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: tekst })
         .then(function (r) {
           if (!r.ok) throw new Error('status ' + r.status);
           if (!gas) return { confirmed: true };
@@ -39,7 +41,7 @@
         });
     }
     var txt = Object.keys(data).filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
-    return fetch(GF, { method: 'POST', mode: 'no-cors', body: new URLSearchParams([[GF_FIELD, txt]]) }).then(function () { return { confirmed: false }; });
+    return fetch(GF, { method: 'POST', mode: 'no-cors', keepalive: txt.length < 15000, body: new URLSearchParams([[GF_FIELD, txt]]) }).then(function () { return { confirmed: false }; });
   }
   window.WaslaLead = { send: send };
 

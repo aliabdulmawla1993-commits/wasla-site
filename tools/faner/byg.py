@@ -14,7 +14,7 @@ sys.path.insert(0, HER)
 import menu as M
 from menu import SPROG, S, N, FANER, X, u, e, a
 
-V = dict(w=106, wjs=18, faner=1, side=3, site=12, leads=7, wchat=12, mikro=1, config=4, flade=2)  # hæves, når filen ændres
+V = dict(w=106, wjs=18, faner=1, side=3, site=12, leads=8, wchat=13, mikro=1, config=4, flade=2)  # hæves, når filen ændres
 EKS = json.load(open(os.path.join(HER, 'eksempler.json'), encoding='utf8'))
 PAK = json.load(open(os.path.join(HER, 'pakker.json'), encoding='utf8'))
 TXT = {l: importlib.import_module(l) for l in SPROG if os.path.exists(os.path.join(HER, l + '.py'))}
