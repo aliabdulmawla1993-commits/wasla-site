@@ -40,6 +40,13 @@ if (forkert.length) stop(`${forkert.length} lydfiler har et format, der ikke kan
 const erUindtalt = (slags) => uindtalt.some((id) => id.startsWith(slags + "-")), indtalte = (slags) => JSON.stringify(json("index.json").flatMap((id) => { const m = id.match(new RegExp(`^${slags}-(\\d+)-ar$`)); return m ? [+m[1]] : []; }));
 for (const l of ["", "en", "ar"]) { const med = new Set(json(path.join(l, "index.json"))); for (const f of fs.readdirSync(path.join(lyd, l))) if (f.endsWith(".mp3") && !med.has(f.slice(0, -4))) fs.rmSync(path.join(lyd, l, f)); }
 
+// Koranen og duaer på arabisk bliver aldrig sagt af computeren. Det lover vi i butikkerne. Fem ord i træk fra Koranen i en talt tekst er et citat: fortæl det med andre ord, og skriv "fri":1 i tekster.json
+const ord = (t) => t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").match(/[\u0621-\u064a]+/g) ?? [];
+const fem = (w) => w.slice(0, Math.max(0, w.length - 4)).map((_, i) => w.slice(i, i + 5).join(" ")), koran = new Set();
+for (let n = 1; n <= 114; n++) for (const v of JSON.parse(fs.readFileSync(path.join(www, `cases/nour-quran/${n}.json`), "utf8"))) for (const x of fem(ord(v.a))) koran.add(x);
+const talt = new Set(json("ar/index.json")), citat = json("ar/tekster.json").filter((x) => talt.has(x.id) && !uindtalt.includes(x.id) && fem(ord(x.text)).some((y) => koran.has(y))).map((x) => x.id);
+if (citat.length) stop(`computerstemmen citerer Koranen på arabisk i ${citat.join(", ")}`);
+
 // Første udgave har kun det fra Koranen, vi kan vise en tilladelse til: den arabiske tekst (Tanzil, CC BY 3.0) og oversættelser, noter og forklaringer fra QuranEnc.com, uændret.
 // Ingen recitation, ingen udtale med latinske bogstaver (Tanzil, kun uden fortjeneste) og ingen engelsk forklaring (kilden kan ikke dokumenteres). Siden beholder dem.
 const quran = path.join(www, "cases/nour-quran");
