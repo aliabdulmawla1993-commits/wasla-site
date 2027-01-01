@@ -68,7 +68,7 @@ check(await p.evaluate(() => NOUR_LANG) === "en", "engelsk telefon giver engelsk
 check(await p.evaluate(() => !("serviceWorker" in navigator) && !INDBYGGET), "alt ligger i appen");
 console.log("    telefon:", await p.evaluate(() => navigator.userAgent), "| skærm", await p.evaluate(() => innerWidth + "x" + innerHeight));
 const tilladt = sh(`dumpsys package ${ID} | grep -E "^ +android.permission|requested" | sort -u`); console.log(tilladt.split("\n").map((x) => "    " + x.trim()).join("\n"));
-check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|EXACT_ALARM|READ_|AD_ID/.test(tilladt), "appen beder kun om det nødvendige");
+check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|USE_EXACT_ALARM|READ_|AD_ID/.test(tilladt), "appen beder kun om det nødvendige");
 
 // Dansk, som de fleste vil bruge den
 await p.evaluate(() => localStorage.setItem("nour_lang", "da")); await wait(8000); /* telefonen gemmer med lidt forsinkelse */ p.done(); p = await start(); shot("2-forside-dansk");
@@ -149,13 +149,25 @@ if (API >= 33) sh(`pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await
 await p.evaluate(() => { for (const i of document.querySelectorAll(".budb input")) i.click(); }); await wait(4000); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(800); shot("12-paamindelser");
 const vent = await p.evaluate(async () => (await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length); check(vent === 60, "påmindelser er lagt på telefonen", String(vent));
 const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefonen har dem i sin liste", al);
+// Til tiden: fra Android 14 skal man selv sige ja til præcise påmindelser. Før det er de altid præcise
+{ const maa = () => p.evaluate(() => Capacitor.nativePromise("LocalNotifications", "checkExactNotificationSetting", {}).then((r) => r.exact_alarm)), vist = () => p.evaluate(() => document.querySelector("#tiltiden").offsetParent !== null);
+  const foer = await maa(), v = await vist(); check(foer === (API >= 34 ? "denied" : "granted") && v === (foer === "denied"), "kortet siger, hvis beskeden ikke kommer til tiden", `${foer}, knappen ${v ? "ses" : "ses ikke"}`);
+  if (foer === "denied") {
+    await tryk(p, "#tiltiden"); await wait(5000); shot("12b-til-tiden");
+    check(/settings/i.test(sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' || true")), "knappen åbner telefonens side om præcise påmindelser");
+    const k = (sh("uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml").match(/<node[^>]*checkable="true"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || []).slice(1).map(Number);
+    if (k.length) sh(`input tap ${(k[0] + k[2]) >> 1} ${(k[1] + k[3]) >> 1}`); await wait(2000); shot("12c-sagt-ja"); sh("input keyevent 4"); await wait(4000); shot("12d-tilbage");
+    check((await maa()) === "granted" && !(await vist()) && front(), "efter et ja er knappen væk, og beskederne er lagt om");
+  }
+  const t = sh(`dumpsys alarm | grep -A4 -E 'RTC_WAKEUP.*${ID}|${ID}.*RTC_WAKEUP' | grep -c 'window=0' || true`); check(+t > 10, "beskederne er lagt til et bestemt tidspunkt", t); }
 // spol uret frem til lige før den næste bøn
 const naeste = await p.evaluate(() => Math.min(...["fajr", "dhuhr", "asr", "maghrib", "isha"].flatMap((k) => [0, 1].map((d) => +prayTimes(new Date(Date.now() + d * 864e5), ...sted().slice(1))[k])).filter((t) => t > Date.now() + 6e4)));
 p.done(); sh("input keyevent 3");
-try { adb("root"); await wait(6000); adb("wait-for-device"); sh("settings put global auto_time 0"); const d = new Date(naeste - 8000), n = (x) => String(x).padStart(2, "0"); sh(`date -u ${n(d.getUTCMonth() + 1)}${n(d.getUTCDate())}${n(d.getUTCHours())}${n(d.getUTCMinutes())}${d.getUTCFullYear()}.${n(d.getUTCSeconds())}`); } catch (x) { console.log("    uret kunne ikke flyttes", String(x).slice(0, 200)); }
-let kom = ""; for (let i = 0; i < 75 && !kom; i++) { await wait(10_000); kom = (sh("dumpsys notification --noredact | grep -a -A40 'pkg=com.mitnour.app' | grep -a -E 'android.(title|text)=' || true").match(/android\.t.*/g) || []).join(" | "); }
-if (kom) console.log(`    beskeden var der ${Math.round((+sh("date +%s") * 1000 - naeste) / 1000)} sekunder efter bønnetiden`);
-sh("cmd statusbar expand-notifications"); await wait(2500); shot("13-besked"); check(/Det er tid til/.test(kom), "beskeden kommer ved bønnetid", kom); sh("cmd statusbar collapse");
+try { adb("root"); await wait(6000); adb("wait-for-device"); sh("settings put global auto_time 0"); const d = new Date(naeste - 30_000), n = (x) => String(x).padStart(2, "0"); sh(`date -u ${n(d.getUTCMonth() + 1)}${n(d.getUTCDate())}${n(d.getUTCHours())}${n(d.getUTCMinutes())}${d.getUTCFullYear()}.${n(d.getUTCSeconds())}`); } catch (x) { console.log("    uret kunne ikke flyttes", String(x).slice(0, 200)); }
+sh("dumpsys battery unplug; input keyevent 223"); await wait(3000); const sover = sh("dumpsys deviceidle force-idle || true"); // telefonen ligger og sover dybt, som om natten
+let kom = ""; for (let i = 0; i < 75 && !kom; i++) { await wait(2000); kom = (sh("dumpsys notification --noredact | grep -a -A40 'pkg=com.mitnour.app' | grep -a -E 'android.(title|text)=' || true").match(/android\.t.*/g) || []).join(" | "); }
+const sent = Math.round((+sh("date +%s") * 1000 - naeste) / 1000); sh("dumpsys deviceidle unforce; dumpsys battery reset; input keyevent 224; wm dismiss-keyguard; input keyevent 82"); await wait(2500);
+sh("cmd statusbar expand-notifications"); await wait(2500); shot("13-besked"); check(/Det er tid til/.test(kom) && sent <= 15, "beskeden kommer til tiden, også når telefonen sover", `${kom ? sent + " sekunder efter bønnetiden" : "kom ikke"} (${sover}) ${kom}`); sh("cmd statusbar collapse");
 
 // ── Forældrelås ──
 p = await start(); await p.evaluate(() => { location.hash = "privatliv"; }); await wait(1500);

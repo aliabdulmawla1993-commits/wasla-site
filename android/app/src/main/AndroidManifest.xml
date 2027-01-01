@@ -68,8 +68,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- En påmindelse må komme et par minutter for sent. Så skal man ikke give en ekstra tilladelse. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <!-- Så beskeden om bøn kommer til tiden. Uden den må Android vente længe, når telefonen sover. Fra Android 14 siger man selv ja til den -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <!-- Telefonens egen stemme siger de arabiske bogstaver og ord -->
     <queries>
