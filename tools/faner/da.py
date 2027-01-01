@@ -5,8 +5,8 @@ T['hjemmesider'] = dict(
     titel='Få lavet en hjemmeside fra 9.495 kr. | Wasla',
     besk='Få lavet en hjemmeside med booking, bestilling eller webshop. Op til 5 sider fra 9.495 kr. ekskl. moms, og den er jeres, når den er betalt. Ring 60 48 44 70.',
     navn='Hjemmesider', kick='Hjemmeside', h1=('Få lavet en hjemmeside,', 'der ligner jer.'),
-    lead='Op til 5 sider med booking, bestilling eller webshop. Jeres farver, jeres billeder og jeres priser, så kunden kan bestille, mens I har travlt med noget andet.',
-    knapper=[('#kontakt', 'Book en gratis snak'), ('eksempler', 'Se 33 eksempler')], vis='telefon', alt='Et pizzerias side på en telefon',
+    lead='Op til 5 sider med booking, bestilling eller webshop, fra 9.495 kr. én gang ekskl. moms. Jeres farver, jeres billeder og jeres priser, så kunden kan bestille, mens I har travlt med noget andet.',
+    knapper=[('#kontakt', 'Book en gratis snak'), ('#priser', 'Se prisen')], vis='telefon', alt='Et pizzerias side på en telefon',
     ydelse=('Hjemmeside', 9495, None),
     dele=[
         ('kort', 'Det får I', ('En side, der arbejder,', 'når I har lukket.'), None, [
@@ -15,7 +15,7 @@ T['hjemmesider'] = dict(
             ('Bygget til telefonen først', 'Siden skal kunne bruges med én hånd på vej ud ad døren. Derfor begynder vi med den lille skærm.'),
             ('Klar til Google', 'Titler, tekster og fart er på plads fra start. Vi lover ikke en bestemt placering, for den bestemmer Google.'),
             ('I siger til, når den er rigtig', 'I får et udkast på få dage. Vi retter, til I siger, at det er jer.'),
-            ('Den er jeres', 'Side og domæne er jeres, når de er betalt. Stopper I, tager I det hele med, og vi hjælper med at flytte det.')]),
+            ('Den er jeres', 'Siden er jeres, når den er betalt. Domænet står i jeres navn. Stopper I, tager I det hele med, og vi hjælper med at flytte det.')]),
         ('del', 'saadan'),
         ('eks', 'Eksempler', ('Prøv dem', 'på jeres egen telefon.'), 'Virksomhederne er opfundne, men siderne virker. Book en tid, læg en vare i kurven, eller bestil en pizza.', ['frisor', 'pizza', 'mode', 'koreskole']),
         ('del', 'proces'),
@@ -37,12 +37,12 @@ T['drift'] = dict(
     navn='Drift af hjemmeside', over='hjemmesider', kick='Drift af hjemmeside', h1=('Vi passer jeres hjemmeside,', 'så I slipper.'),
     lead='Langsom side, spam i formularen eller ingen backup? Vi flytter, retter og passer den side, I allerede har. Også når en anden har lavet den.',
     knapper=[('#kontakt', 'Få siden set igennem'), ('tjek', 'Tag det gratis tjek')], vis='liste',
-    vis_tekst=('Eksempel på en måned', 'Jeres hjemmeside', 'januar', [('Backup taget', ''), ('Opdateringer lagt ind', ''), ('Formularen er fri for spam', ''), ('Nye åbningstider rettet', '')]),
+    vis_tekst=('Eksempel på en måned', 'Jeres hjemmeside', 'januar', [('Backup taget', ''), ('Opdateringer lagt ind', ''), ('Spamfilteret set efter', ''), ('Nye åbningstider rettet', '')]),
     ydelse=('Drift af hjemmeside', 245, 'MON'),
     dele=[
         ('tabel', 'Kender I det?', ('Det driller.', 'Det gør vi ved det.'), None, ['Problemet', 'Det gør vi'], [
             ['Siden er langsom', 'Vi måler den med Googles eget værktøj og retter det, der fylder mest.'],
-            ['Der kommer spam i formularen', 'Vi sætter en spærre på, så det er rigtige kunder, der skriver.'],
+            ['Der kommer spam i formularen', 'Vi sætter spamfilter på formularen for at begrænse uønskede beskeder.'],
             ['Ingen ved, om der er backup', 'Vi tager faste kopier, så siden kan lægges op igen, hvis noget går galt.'],
             ['Den, der lavede siden, svarer ikke', 'Vi flytter siden til os og passer den derfra.'],
             ['I har fået nyt navn eller domæne', 'Vi flytter siden til den nye adresse og sender de gamle adresser videre.'],
@@ -93,7 +93,7 @@ T['google'] = dict(
             '<b>Spørg, mens kunden er glad.</b> Lov aldrig rabat for en anmeldelse. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=da" target="_blank" rel="noopener">Det er imod Googles regler</a>.']),
         ('trin', 'Sådan foregår det', ('I beholder profilen.', 'Vi gør arbejdet.'), None, [
             ('I giver os adgang', 'I tilføjer Wasla som administrator. I skal ikke give os jeres kodeord.'),
-            ('Vi sætter profilen op', 'Den kan være sat op og bekræftet på få dage.'),
+            ('Vi sætter profilen op', 'Google bekræfter den, ofte efter få dage.'),
             ('Vi passer den', 'Hver måned får I en kort rapport. Vil I selv overtage, fjerner I bare vores adgang.')]),
         ('pris', 'Pris', ('Pakken hedder', 'Synlig.'), [
             ('Synlig', '1.795 kr./md.', 'profil, svar på anmeldelser, skilt, 2 kort og rapport'), ('Alt-i-én', '3.495 kr./md.', 'det samme plus ny hjemmeside, fotodag og 3 opslag om ugen', 'priser')],
@@ -143,9 +143,9 @@ T['foto'] = dict(
 
 T['telefon'] = dict(
     titel='AI-telefonpasning til små virksomheder | Wasla',
-    besk='AI-telefonen svarer, når I har travlt eller lukket, booker tider og sender jer en besked. 1.795 kr. om måneden med 200 minutter, ekskl. moms.',
+    besk='AI-telefonen svarer, når I har travlt eller lukket, kan booke tider og sender jer en besked. 1.795 kr. om måneden med 200 minutter, ekskl. moms.',
     navn='AI-telefon', over='ydelser', kick='AI-telefon', h1=('Telefonen bliver taget,', 'også når I har travlt.'),
-    lead='Når I står med en kunde, tager vores AI-telefon den. Den kender jeres priser og åbningstider, booker tider og siger altid, at den er en AI. I får en besked med det samme.',
+    lead='Når I står med en kunde, tager vores AI-telefon den. Den kender jeres priser og åbningstider, kan booke tider og siger altid, at den er en AI. I får en besked med det samme.',
     knapper=[('#kontakt', 'Hør, om den passer til jer'), ('#priser', 'Se prisen')], vis='samtale',
     samtale=('Opdigtet eksempel', [
         ('a', 'AI-telefonen', 'Hej, du har ringet til Salon Klip. Jeg er salonens AI-assistent. Hvad kan jeg hjælpe med?'), ('k', 'Kunden', 'Hvad koster en herreklip, og har I tid på torsdag?'),
@@ -155,8 +155,8 @@ T['telefon'] = dict(
     dele=[
         ('kort', 'Det kan den', ('En kollega,', 'der altid når telefonen.'), None, [
             ('Svarer med det samme', 'I bestemmer, om den skal svare altid, kun når I har travlt, eller kun når I har lukket.'),
-            ('Booker tider', 'Den ser, hvad der er ledigt, og skriver kunden op i kalenderen.'),
-            ('Ringer tilbage', 'Den kan ringe op til dem, I ikke nåede at svare.'),
+            ('Booker tider', 'Når den er koblet til et bookingsystem, vi understøtter, ser den, hvad der er ledigt, og skriver kunden op i kalenderen.'),
+            ('Ringer tilbage', 'Den kan ringe tilbage til dem, der ringede, mens I havde travlt. Den ringer ikke til andre.'),
             ('Stiller videre', 'Haster det, sender den opkaldet eller beskeden videre til jer.'),
             ('Taler tre sprog', 'Dansk, engelsk og arabisk.'),
             ('Skriver et resumé', 'Efter hver samtale kan I se, hvem der ringede, hvad de ville, og hvad der blev aftalt.')]),
@@ -170,7 +170,7 @@ T['telefon'] = dict(
         ('pris', 'Pris', ('Ingen binding.', '1 måneds opsigelse.'), [
             ('AI-telefon', '1.795 kr./md.', 'med 200 minutter · derefter 3 kr. pr. minut'), ('AI-chat', '1.195 kr./md.', 'op til 1.000 samtaler om måneden', 'chat'),
             ('Begge dele', '2.395 kr./md.', 'telefon og chat samlet'), ('Opsætning', '3.495 kr.', 'én gang')],
-         'Priserne er ekskl. moms. AI-telefon og AI-chat er med i pakkerne Vækst og Komplet. <a href="{priser}">Se pakkerne</a>.'),
+         'Priserne er ekskl. moms. Koster jeres bookingsystem et abonnement, betaler I det selv. AI-telefon og AI-chat er med i pakkerne Vækst og Komplet. <a href="{priser}">Se pakkerne</a>.'),
         ('faq', [
             ('Kan vi beholde vores telefonnummer?', 'Ja. Vi kobler den på det nummer, I har, og I bestemmer, hvornår den svarer.'),
             ('Ved kunden, at det er en AI?', 'Ja. Den siger det altid selv.'),
@@ -193,7 +193,7 @@ T['chat'] = dict(
     dele=[
         ('kort', 'Det kan den', ('Den svarer,', 'hvor kunden skriver.'), None, [
             ('Fire steder', 'Hjemmesiden, Messenger, Instagram og WhatsApp.'), ('Kun jeres oplysninger', 'Den svarer ud fra de priser, tider og regler, I har givet den.'),
-            ('Booker tider', 'Den ser, hvad der er ledigt, og skriver kunden op.'), ('Kalder på jer', 'Haster det, eller beder kunden om et menneske, får I beskeden.'),
+            ('Booker tider', 'Når den er koblet til et bookingsystem, vi understøtter, ser den, hvad der er ledigt, og skriver kunden op.'), ('Kalder på jer', 'Haster det, eller beder kunden om et menneske, får I beskeden.'),
             ('Taler tre sprog', 'Dansk, engelsk og arabisk.'), ('Skriver et resumé', 'I kan se, hvem der skrev, hvad de ville, og hvad der blev aftalt.')]),
         ('huske', 'Gør klar', ('Det skal vi bruge', 'fra jer.'), 'Har I det liggende, går det hurtigt.', [
             '<b>Prislisten,</b> som den er i dag.', '<b>Åbningstider,</b> også på helligdage.', '<b>De ti spørgsmål,</b> I oftest får.',
@@ -203,7 +203,7 @@ T['chat'] = dict(
             ('Den svarer kunderne', 'Den svarer, booker eller tager imod en besked.'), ('I følger med', 'Et resumé efter hver samtale. Vi retter svarene, når noget skal være anderledes.')]),
         ('pris', 'Pris', ('Ingen binding.', '1 måneds opsigelse.'), [
             ('AI-chat', '1.195 kr./md.', 'op til 1.000 samtaler om måneden'), ('AI-telefon', '1.795 kr./md.', 'med 200 minutter', 'telefon'), ('Begge dele', '2.395 kr./md.', 'chat og telefon samlet'), ('Opsætning', '3.495 kr.', 'én gang')],
-         'Priserne er ekskl. moms. AI-chat og AI-telefon er med i pakkerne Vækst og Komplet. <a href="{priser}">Se pakkerne</a>.'),
+         'Priserne er ekskl. moms. Koster jeres bookingsystem et abonnement, betaler I det selv. AI-chat og AI-telefon er med i pakkerne Vækst og Komplet. <a href="{priser}">Se pakkerne</a>.'),
         ('faq', [
             ('Er det den samme chat som her på wasla.dk?', 'Nej. Chatten her på siden er enklere og har faste svar. Jeres AI-chat bliver sat op med jeres egne oplysninger.'),
             ('Kan den tage fejl?', 'Ja, det kan enhver AI. Derfor får I besked om samtalerne, så I kan følge op.'),
@@ -237,13 +237,14 @@ T['bog'] = dict(
             ('På jeres sprog', 'Dansk, engelsk eller arabisk, så I forstår, hvad der sker.'),
             ('Klar til revisoren', 'Jeres revisor får et ryddeligt regnskab, når året er slut.')]),
         ('pris', 'Pris', ('Fast pris', 'hver måned.'), [
-            ('Bogføring', 'fra 2.395 kr./md.', 'bilag, bank og moms'), ('Løn', 'fra 445 kr./md.', 'hvis I har ansatte'), ('Opsætning', '5.795 kr.', 'én gang'), ('Pakken Komplet', '11.995 kr./md.', 'her er bogføringen med', 'priser')],
-         'Priserne er ekskl. moms. 12 måneders binding og derefter 1 måneds opsigelse.'),
+            ('Bogføring', 'fra 2.395 kr./md.', 'bilag, bank og moms'), ('Løn', 'fra 445 kr./md.', 'hvis I har ansatte'), ('Opsætning', '5.795 kr.', 'én gang · vi sætter systemet op og kobler banken på'), ('Pakken Komplet', '11.995 kr./md.', 'her er bogføringen med', 'priser')],
+         'Priserne er ekskl. moms. 12 måneders binding og derefter 1 måneds opsigelse. I får jeres pris på skrift, før I siger ja.'),
         ('faq', [
             ('Er I revisorer?', 'Nej. Vi bogfører og gør momsen klar. Årsregnskabet laver jeres revisor.'),
             ('Kan I se eller bruge pengene på vores konto?', 'Vi kan se posteringerne gennem jeres bogføringssystem, men vi kan ikke overføre penge.'),
             ('Bruger I AI?', 'Ja, til at læse bilagene og foreslå bogføringen. Ali gennemgår selv hver post, før den bliver bogført.'),
             ('Hvem har ansvaret for momsen?', 'Det har virksomheden selv. Derfor godkender I altid momsen, før den bliver indberettet.'),
+            ('Hvorfor spørger I, hvem vi er?', 'Hvidvaskloven gælder for alle, der bogfører for andre virksomheder. Derfor skal vi se legitimation og vide, hvem der ejer virksomheden, før vi går i gang.'),
             ('Vi er nye i Danmark. Kan I hjælpe?', 'Ja. Vi forklarer reglerne på dansk, engelsk eller arabisk og minder jer om fristerne.')]),
         ('ogsaa', ['priser', 'telefon', 'hjemmesider', 'om'])])
 
@@ -316,8 +317,8 @@ T['priser'] = dict(
         ('tabel', 'Enkeltvis', ('Alt kan også', 'købes for sig.'), 'Priserne er ekskl. moms. Tryk på en ydelse, og læs, hvad der er med.', ['Ydelse', 'Pris', 'Godt at vide'], [
             ['{hjemmesider|Hjemmeside}', 'fra 9.495 kr. én gang', 'Op til 5 sider og 2 sprog'], ['{drift|Drift af hjemmeside}', 'fra 245 kr./md.', '1 måneds opsigelse'], ['{qr|QR-menu}', '1.995 kr. + 95 kr./md.', 'Op til 100 retter på 3 sprog'],
             ['{some|Sociale medier}', '795, 1.495 eller 2.495 kr./md.', '3 eller 5 opslag om ugen eller et hver dag'], ['{google|Google-profil}', '1.795 kr./md.', 'Pakken Synlig, 12 måneders binding'],
-            ['{telefon|AI-telefon}', '1.795 kr./md.', '200 minutter, derefter 3 kr. pr. minut'], ['{chat|AI-chat}', '1.195 kr./md.', 'Op til 1.000 samtaler om måneden'], ['AI-telefon og AI-chat samlet', '2.395 kr./md.', 'Opsætning 3.495 kr. én gang'],
-            ['{bog|Bogføring}', 'fra 2.395 kr./md.', 'Opsætning 5.795 kr. én gang · løn fra 445 kr./md.'], ['{foto|Fotodag}', '4.695 eller 7.995 kr.', '30 eller 50 billeder'], ['{foto|Video filmet hos jer}', 'fra 3.995 kr.', '4 videoer koster 13.995 kr.'],
+            ['{telefon|AI-telefon}', '1.795 kr./md.', '200 minutter, derefter 3 kr. pr. minut · opsætning 3.495 kr. én gang'], ['{chat|AI-chat}', '1.195 kr./md.', 'Op til 1.000 samtaler om måneden · opsætning 3.495 kr. én gang'], ['AI-telefon og AI-chat samlet', '2.395 kr./md.', 'Opsætning 3.495 kr. én gang'],
+            ['{bog|Bogføring}', 'fra 2.395 kr./md.', 'Opsætning 5.795 kr. én gang · 12 måneders binding · løn fra 445 kr./md.'], ['{foto|Fotodag}', '4.695 eller 7.995 kr.', '30 eller 50 billeder'], ['{foto|Video filmet hos jer}', 'fra 3.995 kr.', '4 videoer koster 13.995 kr.'],
             ['{foto|AI-video}', 'fra 2.395 kr.', '4 videoer koster 7.995 kr.'], ['{3d|Bolig i 3D}', '1.995 kr. pr. bolig', '1.495 kr. ved 10 sager eller flere om måneden'], ['Oversættelse', 'fra 595 kr. pr. side', '10 sider koster 4.695 kr.'], ['Præsentation eller brochure', 'fra 3.995 kr.', '10 sider. 25 sider koster 7.995 kr.']],
          'Annoncebudget til Google og Meta, domæne og betalte bookingsystemer er ikke med i priserne.', None, 'prisliste'),
         ('faq', [
@@ -384,7 +385,7 @@ T['tjek'] = dict(
 FORSIDE = dict(
     hjemmeside='Hjemmeside', fliser=['hjemmesider', 'drift', 'google', 'some', 'foto', 'kort', 'telefon', 'chat', 'bog', 'qr'],
     ydelser=('Ydelser', ('Hvad har I', 'brug for?'), 'Tryk på det, I mangler. Hver ydelse har sin egen side med pris, og hvad der er med. Priserne er ekskl. moms.'), alle_ydelser='Se alle ydelser',
-    eksempler=('Eksempler', ('Prøv en side', 'fra jeres branche.'), 'Fire af vores 33 eksempler. Hver har sin egen stil og en funktion, der passer til branchen: bestilling, booking eller webshop.'), eks=['pizza', 'frisor', 'sauna', 'mode'], alle_eksempler='Se alle 33 eksempler',
+    eksempler=('Eksempler', ('Prøv en side', 'fra jeres branche.'), 'Fire af vores 33 eksempler. Virksomhederne er opfundne, men siderne virker. Hver har sin egen stil og en funktion, der passer til branchen: bestilling, booking eller webshop.'), eks=['pizza', 'frisor', 'sauna', 'mode'], alle_eksempler='Se alle 33 eksempler',
     priser=('Priser', ('Prisen står her.', 'Og den holder.'), None),
     pakker=[('Alt-i-én', '3.495 kr./md.', 'ny hjemmeside, Google-profil, fotodag og 3 opslag om ugen'), ('Synlig', '1.795 kr./md.', 'Google-profil, svar på anmeldelser og NFC-skilt'), ('Kun hjemmeside', 'fra 9.495 kr.', 'én gang · drift fra 245 kr./md.'), ('Kun sociale medier', 'fra 795 kr./md.', '3 opslag og 3 stories om ugen')],
     prisnote='Priserne er ekskl. moms. Månedspakkerne koster 0 kr. i opstart og har 12 måneders binding. <a href="{priser}">Se alle pakker og priser</a>.')

@@ -5,8 +5,8 @@ T['hjemmesider'] = dict(
     titel='Get a website in Denmark from DKK 9,495 | Wasla',
     besk='Get a website with booking, ordering or a web shop. Up to 5 pages from DKK 9,495 excl. VAT, and it is yours once it is paid for. Call +45 60 48 44 70.',
     navn='Websites', kick='Website', h1=('Get a website', 'that looks like you.'),
-    lead='Up to 5 pages with booking, ordering or a web shop. Your colours, your photos and your prices, so customers can order while you are busy with something else.',
-    knapper=[('#kontakt', 'Book a free chat'), ('eksempler', 'See 33 examples')], vis='telefon', alt='A pizzeria’s website on a phone',
+    lead='Up to 5 pages with booking, ordering or a web shop, from DKK 9,495 one-off excl. VAT. Your colours, your photos and your prices, so customers can order while you are busy with something else.',
+    knapper=[('#kontakt', 'Book a free chat'), ('#priser', 'See the price')], vis='telefon', alt='A pizzeria’s website on a phone',
     ydelse=('Website', 9495, None),
     dele=[
         ('kort', 'What you get', ('A site that works', 'when you are closed.'), None, [
@@ -15,7 +15,7 @@ T['hjemmesider'] = dict(
             ('Built for the phone first', 'People should be able to use it with one hand on the way out the door. So we start with the small screen.'),
             ('Ready for Google', 'Titles, texts and speed are in place from the start. We never promise a certain ranking, because Google decides that.'),
             ('You say when it is right', 'You get a draft within a few days. We adjust it until you say it feels like you.'),
-            ('It is yours', 'The site and the domain are yours once they are paid for. If you stop, you take it all with you, and we help you move it.')]),
+            ('It is yours', 'The site is yours once it is paid for. The domain is in your name. If you stop, you take it all with you, and we help you move it.')]),
         ('del', 'saadan'),
         ('eks', 'Examples', ('Try them', 'on your own phone.'), 'The businesses are made up, but the sites work. Book a time, add something to the basket or order a pizza. The examples are in Danish.', ['frisor', 'pizza', 'mode', 'koreskole']),
         ('del', 'proces'),
@@ -24,7 +24,7 @@ T['hjemmesider'] = dict(
             ('All-in-one', 'DKK 3,495/month', 'new site, photo day, Google profile and 3 posts a week', 'priser'), ('Already have a site?', 'free check', 'see how fast it is in 30 seconds', 'tjek')],
          'Prices exclude VAT. The website is a one-off purchase with no lock-in: 50% when we start and 50% on delivery. All-in-one has a 12-month term. <a href="{priser}">See all prices and packages</a>.'),
         ('faq', [
-            ('What does a website cost?', 'From DKK 9,495 excl. VAT for up to 5 pages and 2 languages. Website care costs from DKK 245 a month.'),
+            ('What does a website cost?', 'From DKK 9,495 excl. VAT for up to 5 pages and 2 languages. Website care costs from DKK 245 a month. Our <a href="{guide}">price guide</a> (in Danish) shows what makes a website cheap or expensive.'),
             ('How soon is it ready?', 'About 14 days once we have your texts, photos and approvals.'),
             ('What do we have to do?', 'Find texts, photos and prices, and approve the draft. Getting started takes about half an hour.'),
             ('Can we keep our booking system?', 'Yes. If you already have one, we connect it to the site. The subscription for a paid booking system is not included.'),
@@ -37,12 +37,12 @@ T['drift'] = dict(
     navn='Website care', over='hjemmesider', kick='Website care', h1=('We look after your website', 'so you don’t have to.'),
     lead='Slow site, spam in the form or no backup? We move, fix and look after the site you already have. Even if somebody else built it.',
     knapper=[('#kontakt', 'Get your site looked at'), ('tjek', 'Take the free check')], vis='liste',
-    vis_tekst=('Example of a month', 'Your website', 'January', [('Backup taken', ''), ('Updates installed', ''), ('Form free of spam', ''), ('New opening hours added', '')]),
+    vis_tekst=('Example of a month', 'Your website', 'January', [('Backup taken', ''), ('Updates installed', ''), ('Spam filter checked', ''), ('New opening hours added', '')]),
     ydelse=('Website hosting and maintenance', 245, 'MON'),
     dele=[
         ('tabel', 'Sound familiar?', ('The problem.', 'What we do about it.'), None, ['The problem', 'What we do'], [
             ['The site is slow', 'We measure it with Google’s own tool and fix what weighs the most.'],
-            ['Spam comes in through the form', 'We put up a barrier, so the messages come from real customers.'],
+            ['Spam comes in through the form', 'We add a spam filter to the form to limit unwanted messages.'],
             ['Nobody knows if there is a backup', 'We take regular copies, so the site can be restored if something goes wrong.'],
             ['The person who built it doesn’t answer', 'We move the site to us and look after it from there.'],
             ['You have a new name or domain', 'We move the site to the new address and forward the old ones.'],
@@ -93,7 +93,7 @@ T['google'] = dict(
             '<b>Ask while the customer is happy.</b> Never offer a discount for a review. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" target="_blank" rel="noopener">It is against Google’s rules</a>.']),
         ('trin', 'How it works', ('You keep the profile.', 'We do the work.'), None, [
             ('You give us access', 'You add Wasla as a manager. You don’t have to give us your password.'),
-            ('We set up the profile', 'It can be set up and verified within a few days.'),
+            ('We set up the profile', 'Google verifies it, often within a few days.'),
             ('We look after it', 'You get a short report every month. If you want to take over, you just remove our access.')]),
         ('pris', 'Price', ('The package is called', 'Visible.'), [
             ('Visible', 'DKK 1,795/month', 'profile, replies to reviews, a sign, 2 cards and a report'), ('All-in-one', 'DKK 3,495/month', 'the same plus a new website, a photo day and 3 posts a week', 'priser')],
@@ -167,9 +167,9 @@ T['foto'] = dict(
 
 T['telefon'] = dict(
     titel='AI phone answering for small businesses | Wasla',
-    besk='The AI phone answers when you are busy or closed, books appointments and sends you a message. DKK 1,795 a month with 200 minutes, excl. VAT.',
+    besk='The AI phone answers when you are busy or closed, can book appointments and sends you a message. DKK 1,795 a month with 200 minutes, excl. VAT.',
     navn='AI phone', over='ydelser', kick='AI phone', h1=('Your phone gets answered', 'even when you are busy.'),
-    lead='When you are with a customer, our AI phone answers. It knows your prices and opening hours, books appointments and always says it is an AI. You get a message right away.',
+    lead='When you are with a customer, our AI phone answers. It knows your prices and opening hours, can book appointments and always says it is an AI. You get a message right away.',
     knapper=[('#kontakt', 'See if it fits you'), ('#priser', 'See the price')], vis='samtale',
     samtale=('Made-up example', [
         ('a', 'The AI phone', 'Hi, you have called Salon Klip. I am the salon’s AI assistant. How can I help?'), ('k', 'The customer', 'What does a men’s haircut cost, and do you have time on Thursday?'),
@@ -178,8 +178,8 @@ T['telefon'] = dict(
     ydelse=('AI phone', 1795, 'MON'),
     dele=[
         ('kort', 'What it can do', ('A colleague who always', 'gets to the phone.'), None, [
-            ('Answers right away', 'You decide if it should answer always, only when you are busy or only when you are closed.'), ('Books appointments', 'It sees what is free and puts the customer in the calendar.'),
-            ('Calls back', 'It can call the people you didn’t manage to answer.'), ('Puts calls through', 'If it is urgent, it passes the call or the message on to you.'),
+            ('Answers right away', 'You decide if it should answer always, only when you are busy or only when you are closed.'), ('Books appointments', 'Once it is connected to a booking system we support, it sees what is free and puts the customer in the calendar.'),
+            ('Calls back', 'It can call back the people who rang while you were busy. It does not call anyone else.'), ('Puts calls through', 'If it is urgent, it passes the call or the message on to you.'),
             ('Speaks three languages', 'Danish, English and Arabic.'), ('Writes a summary', 'After every call you can see who called, what they wanted and what was agreed.')]),
         ('lister', 'Honestly', ('What it is good at.', 'What you should take.'), None, [
             ('Leave to the AI phone', ['Questions about prices and services', 'Opening hours and where you are', 'New appointments in the calendar', 'Messages when you are closed']),
@@ -209,7 +209,7 @@ T['chat'] = dict(
     ydelse=('AI chat', 1195, 'MON'),
     dele=[
         ('kort', 'What it can do', ('It answers', 'where customers write.'), None, [
-            ('Four places', 'Your website, Messenger, Instagram and WhatsApp.'), ('Only your information', 'It answers from the prices, times and rules you have given it.'), ('Books appointments', 'It sees what is free and books the customer in.'),
+            ('Four places', 'Your website, Messenger, Instagram and WhatsApp.'), ('Only your information', 'It answers from the prices, times and rules you have given it.'), ('Books appointments', 'Once it is connected to a booking system we support, it sees what is free and books the customer in.'),
             ('Calls for you', 'If it is urgent, or the customer asks for a person, you get the message.'), ('Speaks three languages', 'Danish, English and Arabic.'), ('Writes a summary', 'You can see who wrote, what they wanted and what was agreed.')]),
         ('huske', 'Get ready', ('What we need', 'from you.'), 'If you have it at hand, it goes faster.', [
             '<b>The price list</b> as it is today.', '<b>Opening hours,</b> also on public holidays.', '<b>The ten questions</b> you get most.', '<b>What it must not answer.</b> Discounts and complaints, for example.',
@@ -247,11 +247,12 @@ T['bog'] = dict(
             ('Payroll', 'We run the payroll and send the payslips. From DKK 445 a month.'), ('Letters from the authorities', 'Take a photo of the letter. We explain what it says and what you should do.'),
             ('In your language', 'Danish, English or Arabic, so you understand what is going on.'), ('Ready for the auditor', 'Your auditor gets tidy accounts when the year ends.')]),
         ('pris', 'Price', ('Fixed price', 'every month.'), [
-            ('Bookkeeping', 'from DKK 2,395/month', 'receipts, bank and VAT'), ('Payroll', 'from DKK 445/month', 'if you have employees'), ('Setup', 'DKK 5,795', 'one-off'), ('The Complete package', 'DKK 11,995/month', 'bookkeeping is included here', 'priser')],
+            ('Bookkeeping', 'from DKK 2,395/month', 'receipts, bank and VAT'), ('Payroll', 'from DKK 445/month', 'if you have employees'), ('Setup', 'DKK 5,795', 'one-off · we set up the system and connect the bank'), ('The Complete package', 'DKK 11,995/month', 'bookkeeping is included here', 'priser')],
          'Prices exclude VAT. 12-month term and then 1 month’s notice.'),
         ('faq', [
             ('Are you auditors?', 'No. We do the books and get the VAT ready. Your auditor does the annual accounts.'), ('Can you see or use the money in our account?', 'We can see the transactions through your bookkeeping system, but we cannot transfer money.'),
             ('Do you use AI?', 'Yes, to read receipts and suggest entries. Ali checks every entry himself before it is booked.'), ('Who is responsible for the VAT?', 'The business is. That is why you always approve the VAT before it is filed.'),
+            ('Why do you ask who we are?', 'The Danish Anti-Money Laundering Act applies to everyone who does bookkeeping for other businesses. So we need to see ID and know who owns the company before we start.'),
             ('We are new in Denmark. Can you help?', 'Yes. We explain the rules in Danish, English or Arabic and remind you of the deadlines.')]),
         ('ogsaa', ['priser', 'telefon', 'hjemmesider', 'om'])])
 
@@ -291,7 +292,7 @@ T['ydelser'] = dict(
             ('Website', [('hjemmesider', 'Website', 'Up to 5 pages with booking, ordering or a web shop.'), ('drift', 'Website care', 'We move, fix and look after the site you already have.'), ('tjek', 'Free check', 'See how fast your site is on a phone.')]),
             ('More customers', [('google', 'Google profile', 'Opening hours, photos and replies to reviews.'), ('some', 'Social media', 'Regular posts on Facebook, Instagram and TikTok.'), ('foto', 'Photo and video', 'A photo day, reels and short films.'), ('kort', 'Review cards', 'NFC and QR cards at the till.')]),
             ('Less work', [('telefon', 'AI phone', 'Answers the phone when you are busy or closed.'), ('chat', 'AI chat', 'Answers on your website, Messenger, Instagram and WhatsApp.'), ('bog', 'Bookkeeping', 'Send receipts on WhatsApp. The VAT is ready to approve.')]),
-            ('At your place', [('qr', 'QR menu', 'The menu in three languages, right on the guest’s phone.'), ('3d', 'Homes in 3D', 'Buyers walk around the home on their phone, without an app.'), ('merch', 'Print and merch', 'Business cards, signs and clothes with your logo. We are finding the right producer first.')])]),
+            ('At your place', [('qr', 'QR menu', 'The menu in three languages, right on the guest’s phone.'), ('3d', 'Homes in 3D', 'Buyers walk around the home on their phone, without an app.'), ('merch', 'Print and merch', 'Business cards, signs and clothes with your logo. We find the right producer first.')])]),
         ('note', 'Terms', 'Prices exclude VAT. One-off purchases have no lock-in. Website care, the QR menu, social media, the AI phone and the AI chat can be cancelled with 1 month’s notice. Other monthly services and the monthly packages have a 12-month term.')])
 
 T['brancher'] = dict(
@@ -327,8 +328,8 @@ T['priser'] = dict(
         ('tabel', 'One by one', ('You can also buy', 'each thing separately.'), 'Prices exclude VAT. Tap a service to read what is included.', ['Service', 'Price', 'Good to know'], [
             ['{hjemmesider|Website}', 'from DKK 9,495 one-off', 'Up to 5 pages and 2 languages'], ['{drift|Website care}', 'from DKK 245/month', '1 month’s notice'], ['{qr|QR menu}', 'DKK 1,995 + 95/month', 'Up to 100 dishes in 3 languages'],
             ['{some|Social media}', 'DKK 795, 1,495 or 2,495/month', '3 or 5 posts a week or one every day'], ['{google|Google profile}', 'DKK 1,795/month', 'The Visible package, 12-month term'],
-            ['{telefon|AI phone}', 'DKK 1,795/month', '200 minutes, then DKK 3 per minute'], ['{chat|AI chat}', 'DKK 1,195/month', 'Up to 1,000 conversations a month'], ['AI phone and AI chat together', 'DKK 2,395/month', 'Setup DKK 3,495 one-off'],
-            ['{bog|Bookkeeping}', 'from DKK 2,395/month', 'Setup DKK 5,795 one-off · payroll from DKK 445/month'], ['{foto|Photo day}', 'DKK 4,695 or 7,995', '30 or 50 photos'], ['{foto|Video filmed at your place}', 'from DKK 3,995', '4 videos cost DKK 13,995'],
+            ['{telefon|AI phone}', 'DKK 1,795/month', '200 minutes, then DKK 3 per minute · setup DKK 3,495 one-off'], ['{chat|AI chat}', 'DKK 1,195/month', 'Up to 1,000 conversations a month · setup DKK 3,495 one-off'], ['AI phone and AI chat together', 'DKK 2,395/month', 'Setup DKK 3,495 one-off'],
+            ['{bog|Bookkeeping}', 'from DKK 2,395/month', 'Setup DKK 5,795 one-off · 12-month term · payroll from DKK 445/month'], ['{foto|Photo day}', 'DKK 4,695 or 7,995', '30 or 50 photos'], ['{foto|Video filmed at your place}', 'from DKK 3,995', '4 videos cost DKK 13,995'],
             ['{foto|AI video}', 'from DKK 2,395', '4 videos cost DKK 7,995'], ['{3d|A home in 3D}', 'DKK 1,995 per home', 'DKK 1,495 with 10 or more listings a month'], ['Translation', 'from DKK 595 per page', '10 pages cost DKK 4,695'], ['Presentation or brochure', 'from DKK 3,995', '10 pages. 25 pages cost DKK 7,995']],
          'Ad budgets for Google and Meta, the domain and paid booking systems are not included.', None, 'prisliste'),
         ('faq', [
@@ -390,7 +391,7 @@ T['tjek'] = dict(
 FORSIDE = dict(
     hjemmeside='Website', fliser=['hjemmesider', 'drift', 'google', 'some', 'foto', 'kort', 'telefon', 'chat', 'bog', 'qr'],
     ydelser=('Services', ('What do', 'you need?'), 'Tap what you are missing. Every service has its own page with the price and what is included. Prices exclude VAT.'), alle_ydelser='See all services',
-    eksempler=('Examples', ('Try a site', 'from your industry.'), 'Four of our 33 examples. Each has its own style and a feature that fits the industry: ordering, booking or a web shop.'), eks=['pizza', 'frisor', 'sauna', 'mode'], alle_eksempler='See all 33 examples',
+    eksempler=('Examples', ('Try a site', 'from your industry.'), 'Four of our 33 examples. The businesses are made up, but the sites work. Each has its own style and a feature that fits the industry: ordering, booking or a web shop.'), eks=['pizza', 'frisor', 'sauna', 'mode'], alle_eksempler='See all 33 examples',
     priser=('Prices', ('The price is right here.', 'And it sticks.'), None),
     pakker=[('All-in-one', 'DKK 3,495/month', 'new website, Google profile, photo day and 3 posts a week'), ('Visible', 'DKK 1,795/month', 'Google profile, replies to reviews and an NFC sign'), ('Website only', 'from DKK 9,495', 'one-off · website care from DKK 245/month'), ('Social media only', 'from DKK 795/month', '3 posts and 3 stories a week')],
     prisnote='Prices exclude VAT. The monthly packages cost DKK 0 to set up and have a 12-month term. <a href="{priser}">See all packages and prices</a>.')

@@ -12,8 +12,16 @@
       unconf: 'أُرسلت الرسالة من متصفحك، لكن لا يمكننا التأكد من وصولها. للتأكد، ', err: 'تعذر إرسال الرسالة الآن. يمكنك ', or: ' أو الاتصال على ', or2: ' أو اتصل على ', sending: 'جارٍ الإرسال …', hi: 'مرحبًا علي، اسمي ' }
   }[lang] || null;
 
+  /* Kommer der intet svar inden for 25 sekunder, siger vi ærligt, at vi ikke kan bekræfte, i stedet for at lade kunden vente */
+  function medFrist(p) {
+    return new Promise(function (ok, nej) {
+      var t = setTimeout(function () { ok({ confirmed: false }); }, 25000);
+      p.then(function (r) { clearTimeout(t); ok(r); }, function (e) { clearTimeout(t); nej(e); });
+    });
+  }
   /* Sender ét lead. Løser med {confirmed:true} kun når modtageren har svaret OK. Afviser ved fejl. */
-  function send(lead) {
+  function send(lead) { return medFrist(afsend(lead)); }
+  function afsend(lead) {
     var data = {
       type: lead.type || 'kontakt', navn: lead.navn || '', telefon: lead.telefon || '', besked: lead.besked || '',
       booking: lead.booking || '', virksomhed: lead.virksomhed || '', samtale: lead.samtale || '',
@@ -35,6 +43,14 @@
   }
   window.WaslaLead = { send: send };
 
+  /* Et telefonnummer skal have mindst 8 cifre, også når de er skrevet med arabiske tal. Gælder alle formularer og chatten. */
+  var TLF = { da: 'Skriv et telefonnummer med mindst 8 cifre.', ar: 'اكتب رقم هاتف من 8 أرقام على الأقل.' }[lang] || 'Enter a phone number with at least 8 digits.';
+  function tlf(e) {
+    var el = e.target; if (!el.matches || !el.matches('input[type="tel"]')) return;
+    el.setCustomValidity(el.value.trim() && (el.value.match(/[0-9\u0660-\u0669\u06F0-\u06F9]/g) || []).length < 8 ? TLF : '');
+  }
+  document.addEventListener('input', tlf); document.addEventListener('change', tlf);
+
   var f = document.getElementById('cf'), ok = document.getElementById('ok');
   if (!f || !ok || !TX) return;
   var T = TX;
@@ -46,6 +62,13 @@
   var ta = document.getElementById('b'), auto = '';
   var VALG = { da: ['Jeg er interesseret i: ', 'Jeg vil gerne have noget i stil med: '], en: ['I am interested in: ', 'I would like something like: '], ar: ['أنا مهتم بـ: ', 'أريد شيئًا مشابهًا لـ: '] }[lang];
   function valgt(t) { if (!ta) return; var egen = ta.value.replace(auto, ''); auto = t + '\n'; ta.value = auto + egen; }
+  window.WaslaLead.valgt = valgt;
+  /* Kommer kunden fra en ydelsesside, står ydelsen i beskeden */
+  var YD = {
+    '/hjemmesider/': 'Hjemmeside', '/drift-af-hjemmeside/': 'Drift af hjemmeside', '/google-profil/': 'Google-profil', '/foto-og-video/': 'Foto og video', '/anmeldelseskort/': 'Anmeldelseskort', '/ai-telefon/': 'AI-telefon', '/ai-chat/': 'AI-chat', '/bogfoering/': 'Bogføring',
+    '/en/websites/': 'Website', '/en/website-care/': 'Website care', '/en/google-profile/': 'Google profile', '/en/photo-video/': 'Photo and video', '/en/review-cards/': 'Review cards', '/en/ai-phone/': 'AI phone', '/en/ai-chat/': 'AI chat', '/en/bookkeeping/': 'Bookkeeping', '/en/social-media/': 'Social media',
+    '/ar/websites/': 'موقع إلكتروني', '/ar/website-care/': 'تشغيل الموقع', '/ar/google-profile/': 'ملف جوجل التجاري', '/ar/photo-video/': 'تصوير وفيديو', '/ar/review-cards/': 'بطاقات التقييم', '/ar/ai-phone/': 'مجيب هاتفي ذكي', '/ar/ai-chat/': 'دردشة ذكية', '/ar/bookkeeping/': 'مسك الدفاتر', '/ar/social-media/': 'وسائل التواصل'
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('.plan a[href="#kontakt"]') : null; if (!a) return;
     var p = a.closest('.plan'), q = function (s) { var x = p.querySelector(s); return x ? x.textContent.trim() : ''; };
@@ -55,6 +78,7 @@
   });
   if (location.hash === '#kontakt' || /^\/(kontakt|(en|ar)\/contact)\/$/.test(location.pathname)) { try { var fra = new URL(document.referrer);
     if (fra.origin === location.origin && /^\/(skabeloner|cases)\/[^/]+\.html$/.test(fra.pathname)) { valgt(VALG[1] + fra.host + fra.pathname); window.addEventListener('load', function () { f.scrollIntoView({ block: 'center' }); }); }
+    else if (fra.origin === location.origin && fra.pathname !== location.pathname && YD[fra.pathname]) valgt(VALG[0] + YD[fra.pathname]);
   } catch (x) {} }
   f.addEventListener('submit', function (e) {
     e.preventDefault();

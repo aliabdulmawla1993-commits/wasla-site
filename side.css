@@ -108,7 +108,7 @@ main>#kontakt:first-child{padding-top:calc(128px + var(--fane))}.kontaktside .to
  .ltpl{gap:10px}.ltpl b{font-size:18px;overflow-wrap:anywhere;hyphens:auto}.bk{display:flex;flex-direction:column}.bk a{min-height:250px}
  .lbtns .btn{flex:1 1 100%}
  .tb.stak thead{display:none}.tb.stak tr{display:block;padding:14px 18px;border-top:1px solid #dfe6f4}.tb.stak tr:first-child{border-top:0}.tb.stak th,.tb.stak td{display:block;padding:2px 0;border:0}
- .tb.prisliste tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}.tb.prisliste td:nth-child(2){font-weight:700;color:#131b4a;text-align:end;max-width:46vw}.tb.prisliste td:nth-child(3){grid-column:1/-1;font-size:15px;color:#545e86}
- .tb.pakker{min-width:640px;font-size:15.5px}.tb.pakker th,.tb.pakker td{padding:12px 12px}.tb.pakker :is(td,th):first-child{position:sticky;inset-inline-start:0;background:#fff;min-width:150px}
+ .tb.prisliste tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}.tb.prisliste td:nth-child(2){font-weight:700;color:#131b4a;text-align:end;max-width:46vw}.tb.prisliste td:nth-child(3){grid-column:1/-1;font-size:15px;color:#545e86}.tb.prisliste :is(th,td) a{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px}
+ .tb.pakker{min-width:640px;font-size:15.5px}.tb.pakker th,.tb.pakker td{padding:12px 12px}.tb.pakker :is(td,th):first-child{position:sticky;inset-inline-start:0;background:#fff;width:118px;min-width:118px;max-width:118px;overflow-wrap:anywhere;hyphens:auto}
 }
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

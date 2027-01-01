@@ -28,7 +28,6 @@
 <script>
 (function () {
 var GF = "https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse", GE = "entry.1793443643"; var of = window.fetch; if (of) window.fetch = function (u, o) { if (String(u).indexOf("formsubmit.co") < 0) return of.apply(this, arguments); var d = {}; try { d = JSON.parse((o && o.body) || "{}"); } catch (x) {} var txt = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n") + "\nside: " + location.href; var fd = new URLSearchParams(); fd.append(GE, txt); return of.call(window, GF, { method: "POST", mode: "no-cors", body: fd }).then(function () { return { ok: true, json: function () { return Promise.resolve({ success: true }); } }; }); };
-/* CVR-hjælp er skjult, til Wasla er registreret hos Erhvervsstyrelsen. Slet blokken for at vise den igen. */
 (function (X) {
   var K = {
     da: ["Kun hjemmeside", "En færdig hjemmeside. Ét engangskøb.", "Har I kun brug for en hjemmeside? Den er klar på cirka 14 dage, når vi har jeres tekster, billeder og godkendelser, og den er jeres, når den er betalt.", "Prisen er ekskl. moms.", "Kun på månedspakkerne. Kun hjemmeside er et engangskøb uden binding."],

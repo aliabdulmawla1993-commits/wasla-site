@@ -14,15 +14,15 @@ sys.path.insert(0, HER)
 import menu as M
 from menu import SPROG, S, N, FANER, X, u, e, a
 
-V = dict(w=105, wjs=17, faner=1, side=1, site=11, leads=6, wchat=10, mikro=1, config=4, flade=2)  # hæves, når filen ændres
+V = dict(w=106, wjs=18, faner=1, side=3, site=12, leads=7, wchat=12, mikro=1, config=4, flade=2)  # hæves, når filen ændres
 EKS = json.load(open(os.path.join(HER, 'eksempler.json'), encoding='utf8'))
 PAK = json.load(open(os.path.join(HER, 'pakker.json'), encoding='utf8'))
 TXT = {l: importlib.import_module(l) for l in SPROG if os.path.exists(os.path.join(HER, l + '.py'))}
 LOC = {'da': 'da_DK', 'en': 'en_GB', 'ar': 'ar_AR'}
 ORD = {
-    'da': dict(faq=('Spørgsmål', 'Det bliver vi', 'tit spurgt om.'), ogsaa='Læs også', laes='Læs mere', pil='→', proev='Prøv eksemplet', alle='Se alle', pakker='Pakkerne', ring='Ring 60 48 44 70'),
-    'en': dict(faq=('Questions', 'What people', 'usually ask.'), ogsaa='Read more', laes='Read more', pil='→', proev='Try the example', alle='See all', pakker='The packages', ring='Call +45 60 48 44 70'),
-    'ar': dict(faq=('أسئلة', 'أكثر ما', 'نُسأل عنه.'), ogsaa='اقرأ أيضًا', laes='اقرأ المزيد', pil='←', proev='جرّب المثال', alle='شاهد الكل', pakker='الباقات', ring='اتصل <bdi dir="ltr">+45 60 48 44 70</bdi>'),
+    'da': dict(faq=('Spørgsmål', 'Det bliver vi', 'tit spurgt om.'), ogsaa='Læs også', laes='Læs mere', pil='→', proev='Prøv eksemplet', alle='Se alle', vilkaar='Betaling, opsigelse, og hvad I beholder, står i <a href="{vilkaar}">handelsbetingelserne</a>.', pakker='Pakkerne', ring='Ring 60 48 44 70'),
+    'en': dict(faq=('Questions', 'What people', 'usually ask.'), ogsaa='Read more', laes='Read more', pil='→', proev='Try the example', alle='See all', vilkaar='Payment, notice and what you keep are in our <a href="{vilkaar}">terms of sale</a> (in Danish).', pakker='The packages', ring='Call +45 60 48 44 70'),
+    'ar': dict(faq=('أسئلة', 'أكثر ما', 'نُسأل عنه.'), ogsaa='اقرأ أيضًا', laes='اقرأ المزيد', pil='←', proev='جرّب المثال', alle='شاهد الكل', vilkaar='الدفع والإلغاء وما تحتفظ به موضحة في <a href="{vilkaar}">شروط البيع</a> (بالدنماركية).', pakker='الباقات', ring='اتصل <bdi dir="ltr">+45 60 48 44 70</bdi>'),
 }
 QRFINE = {'da': f'© {M.AAR} Wasla · wasla.dk · Stederne i eksemplerne er opdigtede. Fotos fra Pexels.', 'en': f'© {M.AAR} Wasla · wasla.dk · The places in the examples are made up. Photos from Pexels.', 'ar': f'© {M.AAR} وصلة · wasla.dk · الأماكن في الأمثلة غير حقيقية. الصور من Pexels.'}
 stop = lambda t: sys.exit('STOP: ' + t)
@@ -82,7 +82,7 @@ class Side:
         for x in liste:
             ind = f'<span>{e(x[0])}</span><b>{e(x[1])}</b><span>{s.r(x[2])}</span>'
             ud += f'<a href="{a(s.adr(x[3]))}">{ind}</a>' if len(x) > 3 else f'<div>{ind}</div>'
-        return s.hoved(kick, h, None) + f'<div class="wrap pp{n}">{ud}</div>' + (f'\n<div class="wrap"><p class="note">{s.r(note)}</p></div>' if note else '')
+        return s.hoved(kick, h, None) + f'<div class="wrap pp{n}">{ud}</div>' + (f'\n<div class="wrap"><p class="note">{s.r(note)} {s.r(s.o["vilkaar"])}</p></div>' if note else '')
 
     def faq(s, liste):
         k, h1, h2 = s.o['faq']

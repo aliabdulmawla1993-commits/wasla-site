@@ -132,9 +132,9 @@
   },
   "nordic-glow": {
    "billede": "/media/px/30630599-800.webp",
-   "da": {"link": "/cases/nordic-glow.html", "tag": "Eget projekt", "titel": "Nordic Glow", "tekst": "Selvlysende vejmarkering til cykelstier og skovstier."},
-   "en": {"link": "/cases/nordic-glow.html", "tag": "Own project", "titel": "Nordic Glow", "tekst": "Glow-in-the-dark markings for cycle paths and forest trails."},
-   "ar": {"link": "/cases/nordic-glow.html", "tag": "مشروع خاص", "titel": "Nordic Glow", "tekst": "علامات مضيئة لمسارات الدراجات وممرات الغابات."}
+   "da": {"link": "/cases/nordic-glow.html", "tag": "Koncept", "titel": "Nordic Glow", "tekst": "Selvlysende vejmarkering til cykelstier og skovstier."},
+   "en": {"link": "/cases/nordic-glow.html", "tag": "Concept", "titel": "Nordic Glow", "tekst": "Glow-in-the-dark markings for cycle paths and forest trails."},
+   "ar": {"link": "/cases/nordic-glow.html", "tag": "فكرة مشروع", "titel": "Nordic Glow", "tekst": "علامات مضيئة لمسارات الدراجات وممرات الغابات."}
   },
   "oeriget": {
    "billede": "/media/oeriget/cover.webp",
