@@ -1,0 +1,20 @@
+// de fire quizaftener i ramadankalenderen (LAEST=false): node quizaften.mjs <port> [sprog,sprog] [billeder=1]
+import {start,vent} from './cdp.mjs';import fs from 'fs';
+const [,,port='8175',spr='da,en,ar,ur,fa,ku,tr',bil='']=process.argv,S=spr.split(',');let ok=0,F=[];const T=(n,b,x='')=>{if(b)ok++;else{F.push(n);console.log('FEJL '+n+' '+String(x).slice(0,300))}};fs.mkdirSync('/tmp/kv',{recursive:true});
+const B=await start({port:9480+Math.floor(Math.random()*9)});
+const list=l=>{const t=fs.readFileSync(`/home/claude/kal/nour/sprog/${l}.js`,'utf8');return JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1))},DA=list('da');
+for(const l of S){const g=await B.side(`http://localhost:${port}/nour/?sprog=${l}#ramadan`);await g.mobil(390,844);await g.til(`document.querySelectorAll('.rlb').length===30`,20000);await vent(1200);
+ const d=new Date(Date.now()-29*864e5),iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ await g.ev(`{const d=document.querySelector('#ramd');if(d){d.value='${iso}';document.querySelector('#ramg').click()}}`);await vent(500);
+ const LI=l==='da'?null:list(l),o=t=>l==='da'?t:(LI[DA.indexOf(t)]||t);
+ for(const n of [1,20,28,29,2,22,30]){await g.ev(`document.querySelector('.rlb[data-n="${n}"]').click()`);await vent(1500);
+  const r=JSON.parse(await g.ev(`(()=>{const m=document.querySelector('#mbody'),q=s=>m.querySelector(s);return JSON.stringify({h:q('h3')?.textContent||'',kv:m.querySelectorAll('#rkv details').length,valg:[...m.querySelectorAll('.rvalg')].map(x=>x.children.length),svar:[...m.querySelectorAll('#rkv .qfb')].map(x=>x.textContent),sp:[...m.querySelectorAll('#rkv>p b')].map(x=>x.textContent),alle:!!q('#ralle'),laes:!!q('#rlaes'),stem:!!q('#rstem'),film:!!q('#rfilm'),tal:!!q('#rtal'),nat:q('.rnat')?.textContent||'',dua:q('.ar')?.textContent||'',kilde:(m.textContent.match(/Kilde:/g)||[]).length,bred:m.scrollWidth-m.clientWidth,tekst:m.innerText})})()`));
+  const kv=[1,20,28,29].includes(n),navn=`${l} aften ${n}`;
+  T(navn+': titel',r.h.trim().length>3&&(!kv||r.h.includes(o(n===1?'Ramadan begynder':'Familiequiz'))),r.h);T(navn+': quiz',kv?r.kv===3&&r.valg.every(x=>x===3)&&r.svar.every(x=>x.length>12):r.kv===0,JSON.stringify(r.valg));
+  T(navn+': knapper',kv?r.alle&&!r.laes&&!r.stem&&!r.film&&!r.tal:r.film&&r.tal&&!r.alle);T(navn+': nat',(n>=20&&n<=28&&n%2===0)?/\d/.test(r.nat)&&r.nat.includes(String(n+1)):!r.nat,r.nat);T(navn+': dua',r.dua.length>10);T(navn+': bredde',r.bred<=1,r.bred);
+  if(l!=='da'){const da=DA.filter((x,i)=>x&&x.length>14&&LI[i]&&LI[i]!==x);const rest=da.filter(x=>r.tekst.includes(x));T(navn+': oversat',!rest.length,rest.join(' / '))}
+  if(kv){const k=JSON.parse(await g.ev(`(()=>{const r=[...document.querySelectorAll('.rvalg')].map((p,j)=>{const d=p.nextElementSibling,foer=d.open,B=[...p.children],b=B[j%3];b.click();const ja=B.filter(x=>x.className==='ja');return{foer,aaben:d.open,ja:ja.length,rigtig:ja[0]&&d.querySelector('b').textContent===ja[0].textContent,nej:B.filter(x=>x.className==='nej').length===(ja[0]===b?0:1),h:b.getBoundingClientRect().height}});return JSON.stringify(r)})()`));T(navn+': svarknapper',k.length===3&&k.every(x=>!x.foer&&x.aaben&&x.ja===1&&x.rigtig&&x.nej&&x.h>=47.5),JSON.stringify(k))}
+  if(kv){await g.ev(`document.querySelectorAll('#rkv details').forEach(d=>d.open=true)`);await vent(300);if(bil){await g.foto(`/tmp/kv/${l}-${n}.jpg`);await g.ev(`document.querySelector('#rkv').scrollIntoView()`);await vent(300);await g.foto(`/tmp/kv/${l}-${n}b.jpg`)}}
+  if(n===28){await g.ev(`document.querySelector('#ralle').click()`);await vent(900);T(l+': alle historier',await g.ev(`location.hash==='#historier'&&!document.querySelector('#mod').classList.contains('on')`));await g.ev(`location.hash='ramadan'`);await vent(700)}else{await g.ev(`document.querySelector('#mbody .x').click()`);await vent(300)}}
+ T(l+': ingen fejl i siden',!(g.fejl||[]).length,JSON.stringify(g.fejl||[]).slice(0,300));await g.luk?.()}
+console.log('QUIZAFTEN OK',ok,'FEJL',F.length,JSON.stringify(F));await B.luk();process.exit(F.length?1:0);
