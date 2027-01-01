@@ -25,6 +25,7 @@ var W={/* ord i kildehenvisninger */
 var NV=window.NOUR_RTL[L]?{'Bukhari':L==='ar'?'البخاري':'بخاری','Muslim':'مسلم','Tirmidhi':L==='ar'?'الترمذي':'ترمذی','Abu Dawud':L==='ar'?'أبو داود':L==='ur'?'ابو داؤد':'ابو داود','Zamzam':'زمزم','Sira':L==='ar'?'السيرة':'سیرت','Tafsir':L==='ar'?'التفسير':'تفسیر','Ibn Kathir':L==='ar'?'ابن كثير':'ابن کثیر','Ibn Ishaq':L==='ar'?'ابن إسحاق':'ابن اسحاق',
  'Luqman':L==='ar'?'لقمان':'لقمان','Yusuf':'يوسف','al-Anbiya':'الأنبياء','as-Saffat':'الصافات','al-Fil':'الفيل','al-Kahf':'الكهف','hasan':'حسن'}:{};
 function words(s){s=s.replace(/Hulen Hira|Koranen|\bsura\b|\bog\b|\bvers\b|Hilsenen|Naboen|Samtykke/g,function(m){return W[m]||m});
+ if(L==='ar')s=s.replace(/(^|\s)و /g,'$1و');/* på arabisk skrives "og" sammen med næste ord */
  if(window.NOUR_RTL[L])s=s.replace(/Abu Dawud|Ibn Kathir|Tafsir|Ibn Ishaq|al-Anbiya|as-Saffat|al-Kahf|al-Fil|Bukhari|Muslim|Tirmidhi|Zamzam|Sira|Luqman|Yusuf|hasan/g,function(m){return NV[m]||m}).replace(/,/g,'،');
  return s}
 var X=function(d){var t=DICT.get(K(d));return t||d};
