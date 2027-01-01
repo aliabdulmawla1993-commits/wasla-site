@@ -4,26 +4,14 @@ on: { push: { branches: [claude/nour-kildetjek] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   tjek:
-    strategy: { fail-fast: false, matrix: { m: ["t/ar", "t/ku", "tafsir/ar", "tafsir/tr", "tafsir/fa", "tafsir/ku", "tafsir/ur", "tafsir/en"] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: { ref: claude/nour-naeste, path: side, sparse-checkout: cases/nour-quran }
-      - run: python3 -u tjek.py "${{ matrix.m }}"
-      - run: echo "n=$(ls svar-*.json | sed 's/.json//')" >> "$GITHUB_OUTPUT"
-        id: n
-      - uses: actions/upload-artifact@v4
-        with: { name: "${{ steps.n.outputs.n }}", path: svar-*.json, retention-days: 1 }
-  saml:
-    needs: tjek
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: ud, merge-multiple: true }
+      - run: python3 -u saadi.py
       - run: |
-          cd ud && git init -q -b nour-kildetjek-svar . && git config user.name Wasla && git config user.email aliabdulmawla1993-commits@users.noreply.github.com
+          mkdir ud && cp svar-saadi.json ud/ && cd ud && git init -q -b nour-kildetjek-svar . && git config user.name Wasla && git config user.email aliabdulmawla1993-commits@users.noreply.github.com
           git add -A && git commit -q -m "Svar på kildetjek"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-kildetjek-svar
