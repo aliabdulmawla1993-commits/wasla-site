@@ -697,7 +697,7 @@ const hent=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.jso
 const TALER=[['da','Dansk'],['en','English'],['ar','العربية'],['ur','اردو'],['fa','فارسی'],['tr','Türkçe']];
 let TALE=(()=>{const f=x=>TALER.some(t=>t[0]===x)&&x;let v=null;try{v=localStorage.getItem('nour_tale')}catch(e){}return f(v)||f(window.NOUR_LANG)||'da'})();
 const taleNavn=()=>TALER.find(t=>t[0]===TALE)[1];
-function hentTale(l){if(l==='da'){return Promise.resolve([{},{}])}const m='/cases/nour-lyd/'+l+'/';return Promise.all([hent(m+'index.json'),hent(m+'tid.json')]).then(([i,t])=>{const h={};i.forEach(id=>h[id]=m+id+'.mp3?v=7');return[h,t]})}
+function hentTale(l){if(l==='da'){return Promise.resolve([{},{}])}const m='/cases/nour-lyd/'+l+'/';return Promise.all([hent(m+'index.json'),hent(m+'tid.json')]).then(([i,t])=>{const h={};i.forEach(id=>h[id]=m+id+'.mp3?v=8');return[h,t]})}
 function brugTale(l,h,t){TALE=l;HUMT=h;TIDT=t;if(l==='ar')Object.keys(HUMF).forEach(id=>{const m=id.match(/^(hadith-\d+-)da$/);if(m)HUMT[id]=HUMF[m[1]+'ar']});samlLyd();visTale()}
 /* hvem læser op: på dansk, engelsk og arabisk er det en AI-genereret version af Alis stemme */
 const stemmen=()=>'🎧 '+(['da','en','ar'].includes(TALE)?'Oplæst med en AI-genereret version af Alis stemme':'Naturlig computerstemme');
