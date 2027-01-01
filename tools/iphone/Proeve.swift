@@ -238,12 +238,16 @@ final class Proeve: XCTestCase {
         let h = maalTraek(0.35, 0.42, 0.65, 0.42), v = maalTraek(0.65, 0.42, 0.35, 0.42), o = maalTraek(0.5, 0.5, 0.5, 0.38), n = maalTraek(0.5, 0.38, 0.5, 0.5)
         sig("RETNING \(hvor): højre \(h[0] > 1 ? "OK" : "FEJL") \(Int(h[0])) · venstre \(v[0] < -1 ? "OK" : "FEJL") \(Int(v[0])) · op \(o[1] > 0.5 ? "OK" : "FEJL") \(Int(o[1])) · ned \(n[1] < -0.5 ? "OK" : "FEJL") \(Int(n[1]))")
         if knib != "" {
+            js("if(!document.getElementById('kf')){var d=document.createElement('div');d.id='kf';d.setAttribute('role','img');d.setAttribute('aria-label','knibefelt');d.style.cssText='position:fixed;left:15%;top:25%;width:70%;height:35%;z-index:99999;pointer-events:none';document.body.appendChild(d);window.__T=[];['touchstart','touchend','touchcancel'].forEach(function(n){addEventListener(n,function(e){__T.push(n.slice(5)+e.touches.length+(e.target.tagName||''))},{passive:true,capture:true})})}return 1"); sov(1)
+            let felt = app.images["knibefelt"].firstMatch
+            sig("FELT \(hvor): \(felt.exists ? "\(felt.frame)" : "findes ikke")")
             func nip(_ skala: CGFloat) -> Double {
-                let a = tal(js(KAM)); app.windows.firstMatch.pinch(withScale: skala, velocity: skala > 1 ? 1.5 : -1.5); sov(2); let b = tal(js(KAM))
+                let a = tal(js(KAM)); if felt.exists { felt.pinch(withScale: skala, velocity: skala > 1 ? 1.5 : -1.5) }; sov(2); let b = tal(js(KAM))
                 guard a.count == 7, b.count == 7 else { return 0 }
                 return knib == "zoom" ? a[2] - b[2] : (b[3] - a[3]) * a[5] + (b[4] - a[4]) * a[6]
             }
-            let ind = nip(1.8); let ud = nip(0.55); let faner = iApp ? false : safari.buttons["Done"].firstMatch.exists || safari.otherElements["TabOverview"].firstMatch.exists; if faner { sig("SAFARI ÅBNEDE FANERNE på \(hvor)") }
+            let ind = nip(1.8); let ud = nip(0.55)
+            sig("FINGRE \(hvor): \(js("return __T.join(' ')") ?? "-")")
             sig("KNIB \(hvor): spred \(ind > 0.03 ? "OK" : "FEJL") \(String(format: "%.2f", ind)) · saml \(ud < -0.03 ? "OK" : "FEJL") \(String(format: "%.2f", ud))")
         }
         billede("retning-\(hvor)")
@@ -257,6 +261,11 @@ final class Proeve: XCTestCase {
         if aabn("cases/bolig-3d.html#e=5&b=5-tv&r=stue", "window.BOLIG_OK") { sov(9); retning("tårn", "zoom") }
         if aabn("cases/ferie-3d.html", "window.SOLVIG_OK") { sov(8); js("SOLVIG.jump(5,5,0);return 1"); sov(7); retning("villa", "") }
         if aabn("boliger/boegevej/#3d=stue", "window.A3&&window.__K", 120) { sov(9); maal(); retning("bolig", "") }
+    }
+    func testKnibFoer() {
+        navn = "knibfoer"; vaert = "http://localhost:8103/"
+        if aabn("cases/legetoej-3d.html", "window.TOY_OK") { js("TOY.skip();return 1"); sov(2); retning("klodsen", "gå") }
+        if aabn("cases/bio.html", "window.BIO_OK") { sov(3); tryk("#best", 7); retning("biograf", "zoom") }
     }
     func testKoldFoer() { navn = "foer"; vaert = "http://localhost:8103/"; kold() }
     func testKoldNy() { navn = "ny"; kold() }
