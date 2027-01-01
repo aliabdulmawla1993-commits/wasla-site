@@ -20,8 +20,12 @@ def lokal(m,n):
     if m=='d': return [v['d'] for v in json.load(open(f'{Q}{n}.json'))]
     return json.load(open(f'{Q}{m}/{n}.json'))
 norm=lambda s: re.sub(r'\s+',' ',str(s or '')).strip()
+FINDES={t['key'] for t in L}
+M=sys.argv[1].split(',') if len(sys.argv)>1 else list(P)
 for m,k in P.items():
-    with ThreadPoolExecutor(6) as p: R=list(p.map(lambda n:g(f'{B}translation/sura/{k}/{n}'),range(1,115)))
+    if m not in M: continue
+    if k not in FINDES: ud['ens'][m]={'key':k,'findes_ikke':True}; print(m,k,'findes ikke hos QuranEnc',flush=True); continue
+    with ThreadPoolExecutor(12) as p: R=list(p.map(lambda n:g(f'{B}translation/sura/{k}/{n}'),range(1,115)))
     ens=naesten=forsk=mangler=0; ex=[]; fejl=[r['fejl'] for r in R if 'fejl' in r]
     for n,r in enumerate(R,1):
         if 'result' not in r: mangler+=1; continue
@@ -39,4 +43,5 @@ for m,k in P.items():
     v=sorted(set(re.findall(r'[Vv]\s?(\d+\.\d+\.\d+)',re.sub(r'<script.*?</script>','',h,flags=re.S))))[:6]
     ud['ens'][m]={'key':k,'ens':ens,'ens_på_nær_mellemrum':naesten,'forskellige':forsk,'suraer_der_ikke_kunne_hentes':mangler,'fejl':fejl[:2],'versioner_på_siden':v,'eksempler':ex}
     print(m,k,ens,naesten,forsk,mangler,v,flush=True)
-json.dump(ud,open('svar.json','w'),ensure_ascii=False,indent=1)
+navn='svar-'+M[0].replace('/','-')+'.json' if len(sys.argv)>1 else 'svar.json'
+json.dump(ud,open(navn,'w'),ensure_ascii=False,indent=1)
