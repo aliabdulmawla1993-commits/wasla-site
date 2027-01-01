@@ -1,0 +1,7 @@
+Den lange hund, 18 sekunder, 1080 x 1920, 30 billeder i sekundet.
+
+wasla-lange-hund.mp4       Film om at dele én lang side op i fem. Strik og filt, tegnet fra bunden
+lange-hund-billeder.jpg    Tolv øjeblikke fra filmen
+
+Musik: bluegrass med banjo, kontrabas og fløjt, 208 slag, lavet fra bunden.
+Kilderne ligger i kilde/. Skriften Familjen Grotesk er fra npm (@fontsource). Salonen og prisen på klipningen er opfundet.
