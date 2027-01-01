@@ -53,3 +53,6 @@ footer.ff{background:#1b36c8;color:#eef2fa;--mut:#c7d0ff;padding:64px 0 34px;bor
 @media(max-width:900px){.ff .fk a{display:flex!important;align-items:center;min-height:36px!important;margin:0!important;padding:0!important}.ff .langs a{min-height:44px!important}}
 @media(max-width:700px){footer.ff{padding-top:48px}.ff .fk,.ff .fk.n5{grid-template-columns:1fr 1fr;gap:26px 18px}.ff .fk .fw{grid-column:1/-1}
  .ff .fk.n6>div:nth-child(4){grid-row:span 2}}
+/* de mindste telefoner: lange navne skal kunne stå på én linje */
+@media(max-width:380px){.fl a{padding:14px 12px}.fl b{font-size:16.5px}}
+@media(max-width:350px){.ltpl b,#arbejde .ltpl b{font-size:15px}}

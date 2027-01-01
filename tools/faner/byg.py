@@ -303,7 +303,7 @@ def forside(l, s):
     t = getattr(TXT.get(l), 'FORSIDE', None)
     if not t: return s
     x = Side(l, 'forside', t); i = SPROG.index(l); o = ORD[l]
-    fliser = ''.join(f'<a href="{a(u(n, l))}"><b>{e(N[n][i][0] if n != "hjemmesider" else t["hjemmeside"])}</b><span>{e(N[n][i][1])}</span></a>' for n in t['fliser'])
+    fliser = ''.join(f'<a href="{a(u(n, l))}"><b>{e(N[n][i][0] if n != "hjemmesider" else t["hjemmeside"]).replace("Anmeldelseskort", "Anmeldelses&shy;kort")}</b><span>{e(N[n][i][1])}</span></a>' for n in t['fliser'])
     dele = {
         'ydelser': x.hoved(*t['ydelser']) + f'<div class="wrap fl">{fliser}</div>\n<div class="wrap" style="margin-top:28px"><a class="btn" href="{u("ydelser", l)}">{e(t["alle_ydelser"])}</a></div>',
         'eksempler': x.hoved(*t['eksempler']) + '<div class="wrap ltpl">' + ''.join(x.eks1(n) for n in t['eks']) + f'</div>\n<div class="wrap" style="margin-top:28px"><a class="btn" href="{u("eksempler", l)}">{e(t["alle_eksempler"])}</a></div>',
