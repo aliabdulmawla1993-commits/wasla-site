@@ -5,3 +5,4 @@ nour-v61 mitnour.com acc30b4 er lagt live: historiernes sider og gennemlæsning
 nour-v69 mitnour.com 4f0beae er lagt live: oversættelser, oplæsning, spil nr. 9
 nour-v70 mitnour.com 484206c er lagt live: oversættelser, oplæsning, spil nr. 9
 nour-v71 mitnour.com 672d970 er lagt live: Koranen er kun tekst
+nour-v72 2.1 kl. 00.30: knappen Hør verset væk, to arabiske klip
