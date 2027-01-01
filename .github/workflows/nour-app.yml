@@ -10,11 +10,12 @@ on:
       fra: { description: "Kun den ældre Android: nummeret på en kørsel, der allerede har bygget appen", type: string, default: "" }
       aeldre: { description: "Hvilke ældre Android, med komma imellem. Tom er dem alle", type: string, default: "" }
       abe: { description: "Sammen med fra: 9.000 tilfældige tryk uden net i stedet for den almindelige prøve. Skriv ja", type: string, default: "" }
-concurrency: { group: "nour-app${{ inputs.fra && '-aeldre' || '' }}${{ inputs.abe && '-abe' || '' }}", cancel-in-progress: true }
+      udgave: { description: "Prøv kun den udgave, der skal udgives (fra grenen nour-app-android). Skriv ja", type: string, default: "" }
+concurrency: { group: "nour-app${{ inputs.fra && '-aeldre' || '' }}${{ inputs.abe && '-abe' || inputs.udgave && '-udgave' || '' }}", cancel-in-progress: true }
 permissions: { contents: write, actions: read }
 jobs:
   side:
-    if: ${{ !inputs.fra }}
+    if: ${{ !inputs.fra && !inputs.udgave }}
     runs-on: ubuntu-latest
     outputs: { gren: "${{ steps.s.outputs.gren }}" }
     steps:
@@ -64,7 +65,7 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
   aeldre: # Android 11 med den indbyggede browser fra 2020 (appen siger, hvordan den bliver opdateret). Android 12 med den fra 2021 og Android 13 med den fra 2023: dér skal alt virke
     needs: android
-    if: ${{ !cancelled() && (inputs.fra || needs.android.result == 'success') }}
+    if: ${{ !cancelled() && !inputs.udgave && (inputs.fra || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { ABE: "${{ inputs.abe }}" }
@@ -125,9 +126,28 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: iphone-udgave, path: ud, retention-days: 7 }
+  udgave: # den rigtige udgave uden testdele: samme fil, som Ali og Google Play får, bare med en anden underskrift
+    if: ${{ inputs.udgave }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Hent den, og skriv under med en nøgle, der kun bruges her
+        run: |
+          git clone -q --depth 1 -b nour-app-android "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" u; git -C u log -1 --format=%s; mkdir -p ud
+          (cd u; [ -f MitNour-usigneret.apk ] || cat MitNour-usigneret.apk.del* > MitNour-usigneret.apk; sha256sum -c --ignore-missing MitNour-usigneret.sha256)
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystore k.jks -storepass proeve -alias k -keyalg RSA -validity 2 -dname CN=proeve 2>/dev/null
+          $B/zipalign -p -f 4 u/MitNour-usigneret.apk a.apk; $B/apksigner sign --ks k.jks --ks-pass pass:proeve --out ud/udgave.apk a.apk
+      - run: bash proev/simulator.sh ${{ inputs.aeldre || '36' }} udgave.mjs
+      - if: always()
+        run: |
+          rm -f ud/udgave.apk; cd ud; git init -q -b nour-app-udgave; git config user.name app; git config user.email app@users.noreply.github.com; git add -A; git commit -qm "Den rigtige udgave prøvet (${GITHUB_SHA::7})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-udgave
   resultat:
     needs: [android, aeldre, iphone, iphone-udgave]
-    if: always()
+    if: ${{ always() && !inputs.udgave }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
