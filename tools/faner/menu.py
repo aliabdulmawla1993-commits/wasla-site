@@ -76,7 +76,7 @@ FANER = {
     'om': (('Om', 'About', 'من نحن'), None),
 }
 AAR = 2027  # årstallet i sidefoden på alle sider
-FIRMA = ''  # navn, adresse, e-mail og CVR på én linje. Vises i sidefoden på alle sider, når den er udfyldt
+FIRMA = 'Wasla v/ Ali Abdulmawla · Sorgenfrigårdsvej 78, 2800 Kongens Lyngby · aliabdulmawla1993@gmail.com'  # navn, adresse, e-mail og CVR på én linje. Vises i sidefoden på alle sider, når den er udfyldt
 TRE_I_EN = ('qr',)  # sider med alle tre sprog i samme fil (?l=en og ?l=ar): de får tre menuer og tre sidefødder, og sidens egen kode viser den rigtige
 KUN_DANSK = ('frisoer', 'restaurant', 'butik', 'maegler', 'koereskole')  # branchesiderne findes kun på dansk: på engelsk og arabisk er Brancher en fane uden undersider
 X = {
