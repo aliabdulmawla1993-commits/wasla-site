@@ -54,6 +54,8 @@ check(!/FINE_LOCATION|RECORD_AUDIO|CAMERA|EXACT_ALARM|READ_|AD_ID/.test(tilladt)
 // Dansk, som de fleste vil bruge den
 await p.evaluate(() => localStorage.setItem("nour_lang", "da")); await wait(8000); /* telefonen gemmer med lidt forsinkelse */ p.done(); p = await start(); shot("2-forside-dansk");
 check(await p.evaluate(() => NOUR_LANG) === "da", "valgt sprog bliver husket, når appen lukkes");
+{ const punkt = (x, y) => { const b = adb("exec-out", "screencap"), k = 16 + (y * b.readUInt32LE(0) + x) * 4; return [b[k], b[k + 1], b[k + 2]]; }, top = punkt(400, 12), side = [13, 20, 51], bund = punkt(300, 2390);
+  check([top, bund].every((f) => f.every((v, k) => Math.abs(v - side[k]) < 14)), "telefonens bjælker har appens farve", `${top} og ${bund}`); }
 
 // ── Fortælling: skærmen låses undervejs ──
 // På en langsom telefon kan Capacitor tømme sin liste over lyttere, efter at siden har meldt sig. Her sker det hver gang, og knapperne på låseskærmen skal virke alligevel

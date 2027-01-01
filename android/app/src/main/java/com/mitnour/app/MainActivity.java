@@ -1,7 +1,10 @@
 package com.mitnour.app;
 
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.graphics.Insets;
@@ -33,6 +36,8 @@ public class MainActivity extends BridgeActivity {
         View all = findViewById(android.R.id.content);
         all.setBackgroundColor(0xFF0D1433);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        // På Android 14 og ældre er telefonens egne bjælker ellers grå og sorte. Nyere telefoner gør dem selv gennemsigtige
+        if (Build.VERSION.SDK_INT < 35) gennemsigtigeBjaelker(getWindow());
         ViewCompat.setOnApplyWindowInsetsListener(all, (v, w) -> {
             Insets i = w.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             v.setPadding(i.left, i.top, i.right, i.bottom);
@@ -41,5 +46,12 @@ public class MainActivity extends BridgeActivity {
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), all);
         bars.setAppearanceLightStatusBars(false); // hvid skrift på mørk bund
         bars.setAppearanceLightNavigationBars(false);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void gennemsigtigeBjaelker(Window w) {
+        w.setStatusBarColor(Color.TRANSPARENT);
+        w.setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
     }
 }
