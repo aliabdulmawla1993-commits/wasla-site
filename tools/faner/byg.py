@@ -245,8 +245,8 @@ class Side:
 def her(p):
     """Sidens navn i menuen ud fra filen."""
     for n, adr in S.items():
-        if n not in ('qr', '3d') and p in {fil(x) for x in adr}: return n
-    if p == 'qr-menu/index.html': return 'qr'
+        if n not in M.TRE_I_EN + ('3d',) and p in {fil(x) for x in adr}: return n
+        if n in M.TRE_I_EN and p == fil(adr[0]): return n
     if re.match(r'((en|ar)/)?cases/', p) or p.startswith('case-'): return 'cases'
     return None
 
@@ -282,15 +282,15 @@ def ret(p, s):
     pille = re.search(r'<a class="pill" href="([^"]+)"', top0).group(1)
     if not (pille.startswith('#') and pille != '#') : pille = None
     if n == 'forside': pille = '#kontakt'
-    s = s.replace(top0, M.top(l, n, pille, alle=p == 'qr-menu/index.html'), 1)
+    s = s.replace(top0, M.top(l, n, pille, alle=n in M.TRE_I_EN), 1)
     f0 = re.search(r'<footer (?:data-l[^>]*? )?class="foot[^"]*">.*?</footer>', s, re.S)
     if f0:
         fine = [x for x in re.findall(r'<p class="fine[^"]*"[^>]*>(.*?)</p>', f0.group(0), re.S) if 'hreflang' not in x]
         fine = re.sub(r'<span class="yr">(\d+)</span>', r'\1', fine[-1]) if fine else None
         if fine: fine = re.sub(r'© \d{4}\b', f'© {M.AAR}', fine)
         ny = M.fod(l, n, stor='class="mega"' in f0.group(0), fine=fine)
-        if n == 'qr':  # siden skifter selv sprog: sidefoden findes på alle tre, og qr-menu/side.js viser den rigtige
-            ny = '\n'.join(M.fod(x, 'qr', fine=QRFINE[x]).replace('<footer ', f'<footer data-l="{x}" lang="{x}" dir="{"rtl" if x == "ar" else "ltr"}"{"" if x == "da" else " hidden"} ', 1) for x in SPROG)
+        if n in M.TRE_I_EN:  # siden skifter selv sprog: sidefoden findes på alle tre, og sidens egen kode viser den rigtige
+            ny = '\n'.join(M.fod(x, n, fine=QRFINE[x] if n == 'qr' else None).replace('<footer ', f'<footer data-l="{x}" lang="{x}" dir="{"rtl" if x == "ar" else "ltr"}"{"" if x == "da" else " hidden"} ', 1) for x in SPROG)
             s = re.sub(r'<footer[ >].*</footer>', lambda _: ny, s, count=1, flags=re.S)
         else: s = s.replace(f0.group(0), ny, 1)
     if 'faner.css' not in s: s = s.replace('</head>', f'<link rel="stylesheet" href="/faner.css?v={V["faner"]}">\n</head>', 1)

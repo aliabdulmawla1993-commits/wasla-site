@@ -115,7 +115,7 @@ Siden har faner øverst og en side til hver ydelse, på dansk, engelsk og arabis
 
 - `byg.py` skriver ydelsessiderne, sætter samme menu og sidefod på de sider, der er skrevet i hånden (brancher, byer, guider, vilkår og de tre forsider), fylder forsidens afsnit mellem `<!-- faner:… -->`, opdaterer `sitemap.xml` og kører `tools/cases/byg.py`.
 - `python3 tools/faner/byg.py --tjek` skriver intet, men siger til, hvis noget er forældet, et link eller et anker mangler, eller en titel eller beskrivelse er for lang til Google.
-- Ny side: giv den en adresse på alle tre sprog i `S` og et navn i `N` (menu.py), sæt den i en fane i `FANER`, og skriv teksten i `da.py`, `en.py` og `ar.py`. Findes en side kun på dansk, så skriv den i `KUN_DANSK`.
+- Ny side: giv den en adresse på alle tre sprog i `S` og et navn i `N` (menu.py), sæt den i en fane i `FANER`, og skriv teksten i `da.py`, `en.py` og `ar.py`. Findes en side kun på dansk, så skriv den i `KUN_DANSK`. Ligger alle tre sprog i samme fil som på `/qr-menu/`, så skriv den i `TRE_I_EN`, og lad sidens egen kode vise den rigtige menu og sidefod (se de første linjer i `qr-menu/side.js`).
 - Hver side skal kunne noget, de andre ikke kan: sit eget søgeord i titel og overskrift, egne svar og et eksempel. Lav ikke to sider om det samme.
 - Rettes en css- eller js-fil, så hæv dens nummer i `V` i `byg.py`.
 - Gamle links til forsiden, fx `/#priser`, sendes videre af linjen øverst i de tre forsider. Lad den stå.
