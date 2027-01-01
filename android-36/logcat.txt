@@ -1,0 +1,720 @@
+01-01 04:33:45.475   681  2248 W AS.HardeningEnforcer: AudioHardening focus request for req 1 ignored for com.mitnour.app (10216), android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959, level: partial
+01-01 04:33:45.562  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:33:45.563  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989143, pluginId: Nour, methodName: lyd
+01-01 04:33:45.563  6148  6148 V Capacitor: callback: 107989143, pluginId: Nour, methodName: lyd, methodData: {"titel":"إدريس عليه السلام واليسع عليه السلام وذو الكفل عليه السلام","under":"Mit Nour","billede":"\/nour\/ill\/tre-0.webp","spiller":false,"tid":8.302,"laengde":65.112,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 04:33:45.565  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:33:50.393  5093  5166 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:33:53.096  5093  5166 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:33:57.958  5093  5166 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:34:04.370  5093  5178 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:34:05.159  5093  5166 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:34:05.887  5093  5178 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:34:05.921  5093  5166 W eqfk    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+01-01 04:34:08.090  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:08.093  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:08.098   681  2220 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+01-01 04:34:08.098  1117  1181 V WindowManagerShell: Transition requested (#95): android.os.BinderProxy@7aff528 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.mitnour.app/.MainActivity } baseActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} numActivities=1 lastActiveTime=590388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@78dc241} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{7d1b3e6 com.mitnour.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 95 }
+01-01 04:34:08.100  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=false
+01-01 04:34:08.105  6148  6148 D Capacitor: App restarted
+01-01 04:34:08.106  6148  6148 D Capacitor: App started
+01-01 04:34:08.115   681  2248 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:08.109  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:08.117  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:08.117  6148  6148 D Capacitor: App resumed
+01-01 04:34:08.119   681  2220 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@628aa0e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:08.120   681  2201 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:08.121   681   707 V WindowManager: Sent Transition (#95) createdAt=01-01 04:34:08.095 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.mitnour.app/.MainActivity } baseActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity} numActivities=1 lastActiveTime=590388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{919f71 Task{ca5bfff #11 type=standard A=10216:com.mitnour.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{efb8156 com.mitnour.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 95 }
+01-01 04:34:08.121   681   707 V WindowManager:         {WCT{RemoteToken{919f71 Task{ca5bfff #11 type=standard A=10216:com.mitnour.app}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0x91a84fb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-01 04:34:08.736   681   812 W InputDispatcher: Not sending touch gesture to 104c359 ActivityRecordInputSink com.mitnour.app/.MainActivity because it has config NO_INPUT_CHANNEL
+01-01 04:34:08.749  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:08.755  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:08.756  6148  6148 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.mitnour.app.MainActivity@90c66c4, of which baseContext=androidx.appcompat.view.ContextThemeWrapper@5295f03, of which baseContext=android.app.ContextImpl@ce28e80
+01-01 04:34:08.790  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:08.796  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989144, pluginId: Nour, methodName: stemmer
+01-01 04:34:08.796  6148  6148 V Capacitor: callback: 107989144, pluginId: Nour, methodName: stemmer, methodData: {}
+01-01 04:34:08.844  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989145, pluginId: Nour, methodName: skaerm
+01-01 04:34:08.844  6148  6148 V Capacitor: callback: 107989145, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:08.887   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:08.975   681   821 I ImeTracker: com.mitnour.app:d546d1a1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 04:34:08.990  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:08.991   681  2220 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:08.995  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:09.195  6148  6148 I com.mitnour.app: AssetManager2(0x718fe1271678) locale list changing from [] to [en-US]
+01-01 04:34:09.224  6148  6148 I ImeTracker: com.mitnour.app:d546d1a1: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:09.265  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:09.808   681  2220 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:09.809   681  2220 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:09.822  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:09.899   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:09.952  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:10.257  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:10.418  6148  6187 D com.mitnour.app: PlayerBase::PlayerBase()
+01-01 04:34:10.437  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989146, pluginId: Nour, methodName: skaerm
+01-01 04:34:10.438  6148  6148 V Capacitor: callback: 107989146, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:10.457   681  2248 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:10.458   681  2248 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:10.569  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:10.959  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:10.969  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:11.025  6148  6153 I com.mitnour.app: Background concurrent mark compact GC freed 4000KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 3787KB/7575KB, paused 190us,6.178ms total 62.579ms
+01-01 04:34:11.027  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989147, pluginId: Nour, methodName: lyd
+01-01 04:34:11.028  6148  6148 V Capacitor: callback: 107989147, pluginId: Nour, methodName: lyd, methodData: {"titel":"إدريس عليه السلام واليسع عليه السلام وذو الكفل عليه السلام","under":"Mit Nour","billede":"\/nour\/ill\/tre-0.webp","spiller":true,"tid":41.579721,"laengde":65.112,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 04:34:11.042  6148  6148 I com.mitnour.app: AssetManager2(0x718fe12735b8) locale list changing from [] to [en-US]
+01-01 04:34:11.250  6148  6153 I com.mitnour.app: Background concurrent mark compact GC freed 4708KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4939KB/9879KB, paused 256us,9.871ms total 99.633ms
+01-01 04:34:11.251  6148  6148 I com.mitnour.app: AssetManager2(0x718fe12799b8) locale list changing from [] to [en-US]
+01-01 04:34:11.279  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989148, pluginId: Nour, methodName: skaerm
+01-01 04:34:11.279  6148  6148 V Capacitor: callback: 107989148, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:11.283   681  2220 I ActivityManager: Background started FGS: Allowed [callingPackage: com.mitnour.app; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.mitnour.app/.LydService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 04:34:11.313   681  2214 I MediaSessionStack: addSession to bottom of stack | record: com.mitnour.app/Mit Nour/10 (userId=0)
+01-01 04:34:11.313   681  2214 D MediaSessionService: Media button session is changed to com.mitnour.app/Mit Nour/10 (userId=0)
+01-01 04:34:11.315  6304  6304 I MediaPlayerList: Adding wrapped media player: com.mitnour.app at key: 1
+01-01 04:34:11.315  6304  6304 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.mitnour.app
+01-01 04:34:11.337   681  2214 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.mitnour.app/Mit Nour/10 (userId=0)
+01-01 04:34:11.337   681  2214 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/10 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=41579, buffered position=0, speed=1.0, updated=622052, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 04:34:11.338   681  2214 D MediaSessionService: onSessionActiveStateChanged: record=com.mitnour.app/Mit Nour/10 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=41579, buffered position=0, speed=1.0, updated=622052, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 04:34:11.353  6304  6304 I MediaPlayerList: Adding wrapped media player: com.mitnour.app at key: 1
+01-01 04:34:11.353  6304  6304 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.mitnour.app
+01-01 04:34:11.356   681  2241 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.mitnour.app reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+01-01 04:34:11.369  6304  6304 W MediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 04:34:11.577  1381  1381 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 04:34:11.787  1117  1264 D MediaResumeListener: Checking for service component for com.mitnour.app
+01-01 04:34:12.133   681  2220 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:12.133   681  2220 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:12.134   681  1221 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/6148 clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app
+01-01 04:34:12.156  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.157  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989149, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.157  6148  6148 V Capacitor: callback: 107989149, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:12.161  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.166  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.175  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989150, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.175  6148  6148 V Capacitor: callback: 107989150, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:12.175  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989151, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.175  6148  6148 V Capacitor: callback: 107989151, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:12.177  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-quran/19.json
+01-01 04:34:12.188  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.192  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: {"stemmer":[],"program":"com.google.android.tts"}
+01-01 04:34:12.192  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.193  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.193  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ill/tre-1.webp?v=7
+01-01 04:34:12.193  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/tre-3.webp?v=7
+01-01 04:34:12.201  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.202  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989152, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.202  6148  6148 V Capacitor: callback: 107989152, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:12.202  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989153, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.202  6148  6148 V Capacitor: callback: 107989153, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:12.206  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.209   681  2220 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:12.211  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.211  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.212  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.212  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.212   681  2220 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:12.243  6148  6176 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:12.243  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-quran/t/ar/19.json
+01-01 04:34:12.246  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.246  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:12.246  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:12.263   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:12.264  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989154, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.264  6148  6148 V Capacitor: callback: 107989154, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:12.264  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989155, pluginId: Nour, methodName: skaerm
+01-01 04:34:12.264  6148  6148 V Capacitor: callback: 107989155, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:12.265   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:12.277   681  2220 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:12.279   681  2220 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:12.894   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:13.536  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:13.551   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:13.553  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989156, pluginId: Nour, methodName: skaerm
+01-01 04:34:13.553  6148  6148 V Capacitor: callback: 107989156, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:13.623  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:13.630  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:13.630  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:13.633  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989157, pluginId: Nour, methodName: lydSlut
+01-01 04:34:13.634  6148  6148 V Capacitor: callback: 107989157, pluginId: Nour, methodName: lydSlut, methodData: {}
+01-01 04:34:13.639  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:13.644  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989158, pluginId: Nour, methodName: skaerm
+01-01 04:34:13.644  6148  6148 V Capacitor: callback: 107989158, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:13.653  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:13.666  1117  1117 D NotificationMediaManager: Not dismissing 0|com.mitnour.app|71|null|10216 because it was removed by the system
+01-01 04:34:13.686  1381  1381 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 04:34:13.696  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:13.706   681  2248 I MediaSessionStack: removeSession | record: com.mitnour.app/Mit Nour/10 (userId=0)
+01-01 04:34:13.706   681  2248 D MediaSessionService: Media button session is changed to null
+01-01 04:34:13.707   681  2248 D MediaSessionService: destroySessionLocked: record=com.mitnour.app/Mit Nour/10 (userId=0)
+01-01 04:34:13.716  6304  6304 W MediaPlayerWrapper: The session was destroyed com.mitnour.app
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: error unlinking to binder death
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: java.util.NoSuchElementException: Death link does not exist (NAME_NOT_FOUND)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at android.os.BinderProxy.unlinkToDeathNative(Native Method)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at android.os.BinderProxy.unlinkToDeath(BinderProxy.java:646)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at com.android.server.media.MediaSessionRecord$ControllerStub.unregisterCallback(MediaSessionRecord.java:1778)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at android.media.session.ISessionController$Stub.onTransact(ISessionController.java:396)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+01-01 04:34:13.717   681  2217 W MediaSessionRecord: 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 04:34:13.717  6304  6304 W MediaPlayerWrapper: The session was destroyed com.mitnour.app
+01-01 04:34:14.427  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:14.431  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:14.442   681  2248 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:14.447  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:14.738  6148  6148 D Capacitor: App paused
+01-01 04:34:14.739  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:14.739  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:14.739  6148  6148 D Capacitor: App resumed
+01-01 04:34:14.899   681  2220 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:14.901   681  2248 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:14.910   681  2220 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:14.911   681  2220 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:15.150  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:15.151  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989159, pluginId: Nour, methodName: skaerm
+01-01 04:34:15.151  6148  6148 V Capacitor: callback: 107989159, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:15.162  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:15.163  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/laer-tre-h.mp3?v=6
+01-01 04:34:15.163  6148  6177 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:15.164  6148  6176 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:15.181   681  2217 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:15.182   681  2248 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:16.265  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:16.301  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:16.314   681  2248 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:16.322  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:16.480  6148  6148 D Capacitor: App paused
+01-01 04:34:16.480  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:16.480  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:16.480  6148  6148 D Capacitor: App resumed
+01-01 04:34:16.719  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:16.755  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:16.786   681  2217 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:16.788   681  2220 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:16.791  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989160, pluginId: Nour, methodName: skaerm
+01-01 04:34:16.791  6148  6148 V Capacitor: callback: 107989160, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:17.203   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:17.213   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:17.358  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:20.191   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:20.947   681   821 I ImeTracker: com.mitnour.app:1695e2ae: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 04:34:20.949  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:20.986   681  2214 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:21.421   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:21.549  6148  6148 I ImeTracker: com.mitnour.app:1695e2ae: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:22.014   681  2220 D CoreBackPreview: Window{209c005 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1289467, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 04:34:22.084   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:22.458  1381  1381 D RecentsView: onGestureAnimationStart - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:22.460  1381  1381 D RecentsView: showCurrentTask(onGestureAnimationStart) - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:22.463  1381  1381 D RecentsView: onGestureAnimationStart - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:22.463  1381  1381 D RecentsView: showCurrentTask(onGestureAnimationStart) - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:22.649   681   707 V WindowManager:         {WCT{RemoteToken{919f71 Task{ca5bfff #11 type=standard A=10216:com.mitnour.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x91a84fb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-01 04:34:22.651   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:22.977   681   710 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}
+01-01 04:34:23.028   681  2214 D CoreBackPreview: Window{209c005 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback null
+01-01 04:34:23.176   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:23.482   681   821 I ImeTracker: com.mitnour.app:cdfa4411: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 04:34:23.483  6148  6148 I ImeTracker: com.mitnour.app:cdfa4411: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:23.502  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:23.513   681  2214 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:24.430  6148  6148 I ImeTracker: com.mitnour.app:daa20b4a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:24.439   681  2248 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:24.445  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:24.465   681  2248 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:24.466  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:25.098  6148  6148 I ImeTracker: com.mitnour.app:ed9ebe37: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:25.127   681  2214 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:25.134  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:25.142   681  1098 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:25.143  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:25.252   681  2217 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:25.252   681  2217 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:25.304  6148  6148 I ImeTracker: com.mitnour.app:a1db49e4: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:25.313  6148  6148 I ImeTracker: com.mitnour.app:509768dd: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:25.347  6148  6148 I ImeTracker: com.mitnour.app:8f44875d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:25.371   681  2220 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@48dd49c, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:25.381  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:25.523  1682  1682 I ImeTracker: com.mitnour.app:ed9ebe37: onHidden
+01-01 04:34:25.555  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:25.571   681  2220 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:25.574  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:25.577   681  2220 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:25.578  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:25.595   681  2220 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:25.598  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:25.700  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:25.709   681  2248 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:25.727   681  2248 D ImeInsetsSourceProvider: showImePostLayout aborted, isScheduledAndReadyToShowIme: false, mImeRequester: null, serverVisible: true, frozen: false, mWindowContainer is: non-null, windowState: Window{a03f96d u0 InputMethod}, isDrawn: true, mGivenInsetsPending: false, dcTarget: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}, controlTarget: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}
+01-01 04:34:25.727   681  2248 I ImeTracker: com.mitnour.app:a1db49e4: onFailed at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT
+01-01 04:34:25.727  1682  1682 I ImeTracker: com.mitnour.app:509768dd: onHidden
+01-01 04:34:25.727  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:26.303   681  2220 I ImeTracker: com.mitnour.app:8f44875d: onCancelled at PHASE_WM_POST_LAYOUT_NOTIFY_CONTROLS_CHANGED
+01-01 04:34:26.313  6148  6148 I ImeTracker: com.mitnour.app:7c84bbdb: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:26.313  6148  6148 I ImeTracker: com.mitnour.app:daa20b4a: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+01-01 04:34:26.341   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@83e5391, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:26.372  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:26.379   681  2220 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:26.379  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:26.405   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@77396f7, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:26.405   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e40b964, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:26.899  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:27.082   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:27.183  6148  6148 I ImeTracker: com.mitnour.app:daa20b4a: onShown
+01-01 04:34:27.184   681  2248 I ImeTracker: com.mitnour.app:daa20b4a: setFinished on previously finished token at PHASE_NOT_SET with STATUS_SUCCESS
+01-01 04:34:27.190  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:27.206   681  2230 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@16397cd, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:27.568  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:27.903  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:28.465   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@88065da, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:28.750  6148  6148 I ImeTracker: com.mitnour.app:b472b4b7: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:28.753  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:28.771  6148  6148 I ImeTracker: com.mitnour.app:a6130aa5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:28.771  6148  6148 I ImeTracker: com.mitnour.app:a6130aa5: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 04:34:28.773   681  2217 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:28.774  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:29.391   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:29.565   681  1088 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@195d632, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:29.738  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:30.096  6148  6148 I ImeTracker: com.mitnour.app:b472b4b7: onShown
+01-01 04:34:30.102   681   821 I ImeTracker: com.mitnour.app:2893cd9b: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+01-01 04:34:30.105  6148  6148 I ImeTracker: com.mitnour.app:f162810c: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:30.106  6148  6148 I ImeTracker: com.mitnour.app:f162810c: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 04:34:30.122  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:30.135   681  1222 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:30.135  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=4002, inputTypeString=Number, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000002, privateImeOptions=null, actionName=GO, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:31.171  6148  6148 I ImeTracker: com.mitnour.app:c13c3488: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:31.172   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e0eb0df, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:31.175  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:31.185   681  1088 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:31.186  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:31.189  6148  6148 W FrameTracker: Missed App frame:UNKNOWN: 3, 137061, 196406562, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:31.189  6148  6148 W FrameTracker: Missed SF frame:UNKNOWN: 3, 137061, 196406562, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:31.236  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-0.mp3?v=6
+01-01 04:34:31.237  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-1.mp3?v=6
+01-01 04:34:31.237  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-1x1.mp3?v=6
+01-01 04:34:31.247  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-2.mp3?v=6
+01-01 04:34:31.273  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-0.mp3?v=6
+01-01 04:34:31.372   681  2248 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:31.374   681  2248 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:31.376  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:31.422  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:31.442  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-3.mp3?v=6
+01-01 04:34:31.442  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-3x1.mp3?v=6
+01-01 04:34:31.450   681  1088 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:31.451   681  1088 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:31.459  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-4.mp3?v=6
+01-01 04:34:31.464  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-4x1.mp3?v=6
+01-01 04:34:31.647  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:31.653  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989161, pluginId: Nour, methodName: lyd
+01-01 04:34:31.653  6148  6148 V Capacitor: callback: 107989161, pluginId: Nour, methodName: lyd, methodData: {"titel":"آدم عليه السلام – أول إنسان","under":"Mit Nour","billede":"\/nour\/ill\/adam-2.webp","spiller":true,"tid":0,"laengde":0,"fart":1,"knapper":""}
+01-01 04:34:31.677  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:31.716   681   790 I ImeTracker: com.mitnour.app:2893cd9b: onCancelled at PHASE_WM_POST_LAYOUT_NOTIFY_CONTROLS_CHANGED
+01-01 04:34:31.775  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-5.mp3?v=6
+01-01 04:34:31.991   681   812 W InputDispatcher: Dispatching key to 35a077f com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:31.999  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989162, pluginId: Nour, methodName: lyd
+01-01 04:34:32.000  6148  6148 V Capacitor: callback: 107989162, pluginId: Nour, methodName: lyd, methodData: {"titel":"آدم عليه السلام – أول إنسان","under":"Mit Nour","billede":"\/nour\/ill\/adam-2.webp","spiller":true,"tid":0.007523,"laengde":2.4,"fart":1,"knapper":""}
+01-01 04:34:32.003   681  2217 I ActivityManager: Background started FGS: Allowed [callingPackage: com.mitnour.app; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.mitnour.app/.LydService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 04:34:32.037   681  2217 I MediaSessionStack: addSession to bottom of stack | record: com.mitnour.app/Mit Nour/11 (userId=0)
+01-01 04:34:32.037   681  2217 D MediaSessionService: Media button session is changed to com.mitnour.app/Mit Nour/11 (userId=0)
+01-01 04:34:32.037  6304  6304 I MediaPlayerList: Adding wrapped media player: com.mitnour.app at key: 1
+01-01 04:34:32.037  6304  6304 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.mitnour.app
+01-01 04:34:32.037  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:32.038  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:32.046  6304  6304 I MediaPlayerList: Adding wrapped media player: com.mitnour.app at key: 1
+01-01 04:34:32.046  6304  6304 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.mitnour.app
+01-01 04:34:32.047   681   790 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.mitnour.app reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+01-01 04:34:32.061   681  2217 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.mitnour.app/Mit Nour/11 (userId=0)
+01-01 04:34:32.061   681  2217 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/11 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=7, buffered position=0, speed=1.0, updated=642775, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 04:34:32.061   681  2217 D MediaSessionService: onSessionActiveStateChanged: record=com.mitnour.app/Mit Nour/11 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=7, buffered position=0, speed=1.0, updated=642775, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 04:34:32.098  6304  6304 W MediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 04:34:32.292  1381  1381 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 04:34:32.482  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 137586, 2347835, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:32.526  1117  1264 D MediaResumeListener: Checking for service component for com.mitnour.app
+01-01 04:34:33.296  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:33.297  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989163, pluginId: Nour, methodName: lyd
+01-01 04:34:33.297  6148  6148 V Capacitor: callback: 107989163, pluginId: Nour, methodName: lyd, methodData: {"titel":"آدم عليه السلام – أول إنسان","under":"Mit Nour","billede":"\/nour\/ill\/adam-2.webp","spiller":false,"tid":1.452621,"laengde":2.4,"fart":1,"knapper":""}
+01-01 04:34:33.300   681  1222 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/11 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=1452, buffered position=0, speed=0.0, updated=644015, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 04:34:33.303  6304  6304 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 04:34:33.308  6304  6304 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 04:34:33.321  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:33.393   681  2215 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:33.394   681  2215 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:33.628  1381  1381 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 04:34:33.795  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-1.mp3?v=6
+01-01 04:34:33.795  6148  6177 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-2.mp3?v=6
+01-01 04:34:33.795  6148  6178 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-3.mp3?v=6
+01-01 04:34:33.796  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-1x1.mp3?v=6
+01-01 04:34:33.854  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-1.mp3?v=6
+01-01 04:34:33.870  6148  6177 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-4.mp3?v=6
+01-01 04:34:33.872  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-3x1.mp3?v=6
+01-01 04:34:33.872  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-4x1.mp3?v=6
+01-01 04:34:33.873  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/historie-adam-5.mp3?v=6
+01-01 04:34:34.763  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:34.767  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:34.770   681  2215 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:34.771  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:34.771  6148  6148 D Capacitor: App paused
+01-01 04:34:34.771  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:34.771  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:34.771  6148  6148 D Capacitor: App resumed
+01-01 04:34:35.075  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:35.078  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:35.081   681  2215 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:35.082  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:35.083  6148  6148 D Capacitor: App paused
+01-01 04:34:35.083  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:35.083  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:35.083  6148  6148 D Capacitor: App resumed
+01-01 04:34:35.232  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:35.235  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:35.238   681  2215 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:35.240  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:35.240  6148  6148 D Capacitor: App paused
+01-01 04:34:35.240  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:35.241  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:35.241  6148  6148 D Capacitor: App resumed
+01-01 04:34:35.873  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:35.874  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989164, pluginId: Nour, methodName: skaerm
+01-01 04:34:35.875  6148  6148 V Capacitor: callback: 107989164, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:35.892  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:35.893  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:35.898   681  1222 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:35.902  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:35.906  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:35.932  6148  6148 D Capacitor: App paused
+01-01 04:34:35.932  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:35.932  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:35.932  6148  6148 D Capacitor: App resumed
+01-01 04:34:36.092  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:36.313   681   821 I ImeTracker: com.mitnour.app:7c84bbdb: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 04:34:36.510  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:36.659  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989165, pluginId: Nour, methodName: lydSlut
+01-01 04:34:36.662  6148  6148 V Capacitor: callback: 107989165, pluginId: Nour, methodName: lydSlut, methodData: {}
+01-01 04:34:36.750  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:36.754   681  2215 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:36.755   681  2215 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:36.781  1117  1117 D NotificationMediaManager: Not dismissing 0|com.mitnour.app|71|null|10216 because it was removed by the system
+01-01 04:34:36.784  1381  1381 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 04:34:36.880  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989166, pluginId: Nour, methodName: skaerm
+01-01 04:34:36.880  6148  6148 V Capacitor: callback: 107989166, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:36.891   681   790 I MediaSessionStack: removeSession | record: com.mitnour.app/Mit Nour/11 (userId=0)
+01-01 04:34:36.891   681   790 D MediaSessionService: Media button session is changed to null
+01-01 04:34:36.891   681   790 D MediaSessionService: destroySessionLocked: record=com.mitnour.app/Mit Nour/11 (userId=0)
+01-01 04:34:36.902  6304  6304 W MediaPlayerWrapper: The session was destroyed com.mitnour.app
+01-01 04:34:36.908  6304  6304 W MediaPlayerWrapper: The session was destroyed com.mitnour.app
+01-01 04:34:37.341  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.347  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989167, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.347  6148  6148 V Capacitor: callback: 107989167, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:37.366  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.366  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989168, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.366  6148  6148 V Capacitor: callback: 107989168, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:37.368   681   790 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:37.369   681   790 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:37.875  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.875  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989169, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.875  6148  6148 V Capacitor: callback: 107989169, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:37.877  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.880   681  2215 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798778048119
+01-01 04:34:37.880   681  2215 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/6148 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app req=1 flags=0x0 sdk=37
+01-01 04:34:37.891  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989170, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.891  6148  6148 V Capacitor: callback: 107989170, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:37.949  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:37.949  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:37.950  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.951  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989171, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.951  6148  6148 V Capacitor: callback: 107989171, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:37.961  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:37.965  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:37.965  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.965  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:37.966  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:37.967  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989172, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.969  6148  6148 V Capacitor: callback: 107989172, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:37.972  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989173, pluginId: Nour, methodName: skaerm
+01-01 04:34:37.972  6148  6148 V Capacitor: callback: 107989173, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:38.227  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.228  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:38.228  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.228  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:38.228  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.297  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:38.313  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.320  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.327  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989174, pluginId: Nour, methodName: skaerm
+01-01 04:34:38.327  6148  6148 V Capacitor: callback: 107989174, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:38.327  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989175, pluginId: Nour, methodName: skaerm
+01-01 04:34:38.328  6148  6148 V Capacitor: callback: 107989175, pluginId: Nour, methodName: skaerm, methodData: {"taendt":false}
+01-01 04:34:38.426  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:38.509  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:38.510  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989176, pluginId: Nour, methodName: skaerm
+01-01 04:34:38.510  6148  6148 V Capacitor: callback: 107989176, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:38.610  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:38.680  1381  1381 D RecentsView: onGestureAnimationStart - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:38.681  1381  1381 D RecentsView: showCurrentTask(onGestureAnimationStart) - groupedTaskInfo: Desk ID= -1, Desk Display ID=-1, Tasks=[id=11 winMode=fullscreen visReq=true vis=true excluded=false baseIntent=com.mitnour.app/.MainActivity], Type=FULLSCREEN, Minimized Task IDs=null
+01-01 04:34:38.753  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.754  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.770  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107989177, pluginId: Nour, methodName: skaerm
+01-01 04:34:38.770  6148  6148 V Capacitor: callback: 107989177, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:38.854  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.854  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:38.945   681   707 V WindowManager:         {WCT{RemoteToken{919f71 Task{ca5bfff #11 type=standard A=10216:com.mitnour.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x91a84fb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-01 04:34:40.573   681   821 I ImeTracker: com.mitnour.app:aa40ab13: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 04:34:40.575  6148  6148 I ImeTracker: com.mitnour.app:aa40ab13: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:40.576  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:40.579   681  2217 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:40.899   681  1222 D CoreBackPreview: startBackNavigation currentTask=Task{ca5bfff #11 type=standard A=10216:com.mitnour.app}, topRunningActivity=ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}, callbackInfo=OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e0eb0df, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}, currentFocus=Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}
+01-01 04:34:41.171   681   821 I ImeTracker: com.mitnour.app:c13c3488: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 04:34:41.243  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:41.333   681  2215 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:41.409  6248  6248 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.mitnour.app/.MainActivity;end
+01-01 04:34:41.418  6248  6248 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.mitnour.app/.MainActivity } in package com.mitnour.app
+01-01 04:34:41.428   681  2215 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mitnour.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-01 04:34:41.428  1117  1181 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{com.mitnour.app/com.mitnour.app.MainActivity}, wasVisible=true
+01-01 04:34:41.518   681  2215 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:41.752  6148  6148 D Capacitor: App paused
+01-01 04:34:41.752  6148  6148 D Capacitor/LN: LocalNotification received: null
+01-01 04:34:41.752  6148  6148 D Capacitor/LN: Activity started without notification attached
+01-01 04:34:41.752  6148  6148 D Capacitor: App resumed
+01-01 04:34:43.027   681  2215 D CoreBackPreview: Window{6f74e77 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@798df49, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 04:34:43.307   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:43.357  6148  6153 I com.mitnour.app: Background concurrent mark compact GC freed 5061KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5704KB/11MB, paused 432us,4.965ms total 142.748ms
+01-01 04:34:43.819   681   790 D CoreBackPreview: Window{6f74e77 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback null
+01-01 04:34:43.880   681   812 W InputDispatcher: Not creating InputTarget for 6f74e77 com.mitnour.app/com.mitnour.app.MainActivity, no input channel
+01-01 04:34:43.887   681   812 W InputDispatcher: Not creating InputTarget for 6f74e77 com.mitnour.app/com.mitnour.app.MainActivity, no input channel
+01-01 04:34:44.056   681   812 D InputDispatcher:     * [TOUCHED] package=com.mitnour.app/10216, id=547, mode=BLOCK_UNTRUSTED, alpha=1.00, frame=[0,0][1080,2400], touchableRegion=[0,0][1080,2400], window={35a077f com.mitnour.app/com.mitnour.app.MainActivity}, inputConfig={0x0}, hasToken=true, applicationInfo.name=ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}, applicationInfo.token=0x71912136af70
+01-01 04:34:44.101   681   821 I ImeTracker: com.mitnour.app:ff12eeb: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 04:34:44.109  6148  6148 I ImeTracker: com.mitnour.app:ff12eeb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:44.111  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:44.115   681   790 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:44.378   681  2217 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:44.380   681  2217 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:44.550   681  2215 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:44.553   681  2217 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:44.731   681   790 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:44.734  6148  6148 I ImeTracker: com.mitnour.app:fa5cbcb5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:44.738   681   790 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:44.740  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:44.743   681  2215 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:44.747  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:44.753  1682  1682 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:44.841   681  1222 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b88be5, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:45.142  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:45.522  6148  6148 I ImeTracker: com.mitnour.app:fa5cbcb5: onShown
+01-01 04:34:46.073  6148  6148 W FrameTracker: Missed App frame:UNKNOWN: 3, 142434, 106950793, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:46.073  6148  6148 W FrameTracker: Missed SF frame:UNKNOWN: 3, 142434, 106950793, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:46.161  6148  6148 I ImeTracker: com.mitnour.app:6618c1da: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:46.162  6148  6148 I ImeTracker: com.mitnour.app:6618c1da: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 04:34:46.366  6148  6148 I ImeTracker: com.mitnour.app:dd487110: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:46.366  6148  6148 I ImeTracker: com.mitnour.app:dd487110: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 04:34:47.256  6148  6148 I ImeTracker: com.mitnour.app:dc72f39: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:47.263   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ac67f8, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:47.280  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:47.285   681  2248 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:47.287  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:47.435  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:47.452  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:48.061   681   790 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:48.063   681  1222 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:48.393  6148  6148 W FrameTracker: Missed App frame:UNKNOWN: 3, 143040, 149628231, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:48.394  6148  6148 W FrameTracker: Missed SF frame:UNKNOWN: 3, 143040, 149628231, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:48.394  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143069, 1252900, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:48.394  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143084, 559528, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:48.639  6148  6148 I ImeTracker: com.mitnour.app:298a4cca: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:48.647  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=4, initialSelEnd=4, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:48.658   681  2248 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:48.659  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=4, initialSelEnd=4, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:48.663  1682  1682 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=4, initialSelEnd=4, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:48.944   681  2248 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@58ba5d4, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:49.338  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:49.341  6148  6148 I ImeTracker: com.mitnour.app:bb03d9a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:49.341  6148  6148 I ImeTracker: com.mitnour.app:bb03d9a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 04:34:49.936  6148  6148 I ImeTracker: com.mitnour.app:ff34eabd: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:49.936  6148  6148 I ImeTracker: com.mitnour.app:ff34eabd: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 04:34:49.937  6148  6148 I ImeTracker: com.mitnour.app:298a4cca: onShown
+01-01 04:34:50.002  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143738, 13463862, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.002  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143753, 9251584, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.002  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143775, 1585110, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143783, 5088400, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143791, 543580, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143798, 29615864, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143806, 1023161, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143814, 3596520, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.003  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 143822, 440280, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.mitnour.app>
+01-01 04:34:50.063  6148  6148 I ImeTracker: com.mitnour.app:12f15cdc: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:50.065   681  2215 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a7e73be, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:50.075  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:50.076   681  2248 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:50.076  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:50.179   681   790 D CoreBackPreview: Window{3318535 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3023fb1, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 04:34:50.387   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:50.535  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:50.551  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:51.116   681   812 W InputDispatcher: Dispatching key to 3318535 com.mitnour.app/com.mitnour.app.MainActivity even though there are other unprocessed events
+01-01 04:34:51.970   681  2217 D CoreBackPreview: Window{3318535 u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback null
+01-01 04:34:52.120   681   812 W InputDispatcher: Waiting because no window has focus but ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11} may eventually add a window when it finishes starting up. Will wait for 5000ms
+01-01 04:34:52.300   681   821 I ImeTracker: com.mitnour.app:e48b5c38: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 04:34:52.304  6148  6148 I ImeTracker: com.mitnour.app:e48b5c38: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 04:34:52.322  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:52.323   681  2230 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:53.638  6148  6175 D Capacitor: Handling local request: https://localhost/#mening
+01-01 04:34:53.674   681   790 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:53.674   681   790 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 04:34:53.721   681  2248 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/6148 clientId=android.media.AudioManager@834d9a0org.chromium.content.browser.AudioFocusDelegate@a8f9959 callingPack=com.mitnour.app
+01-01 04:34:53.791  6148  6176 D Capacitor: Handling local request: https://localhost/app/nour-app.css
+01-01 04:34:53.797  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/dhikr-is.webp?v=2
+01-01 04:34:53.803  6148  6175 D Capacitor: Handling local request: https://localhost/app/nour-app.js
+01-01 04:34:53.804  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/nuh-3.webp?v=7
+01-01 04:34:53.806  6148  6184 D Capacitor: Handling local request: https://localhost/nour/spil.js?v=17
+01-01 04:34:53.815  6148  6148 E Capacitor/Console: File: https://localhost/#mening - Line 1 - Msg: Uncaught TypeError: Cannot read properties of null (reading 'value')
+01-01 04:34:53.850  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ill/adam-1.webp?v=7
+01-01 04:34:53.851  6148  6178 D Capacitor: Handling local request: https://localhost/nour/sprog/da.js?v=40
+01-01 04:34:53.851  6148  6176 D Capacitor: Handling local request: https://localhost/nour/sprog.js?v=40
+01-01 04:34:53.851  6148  6178 D Capacitor: Handling local request: https://localhost/nour/ill/zakariya-0.webp?v=7
+01-01 04:34:53.851  6148  6195 D Capacitor: Handling local request: https://localhost/nour/sprog/ar.js?v=40
+01-01 04:34:53.887  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/tre-0.webp?v=7
+01-01 04:34:53.891  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ill/ismail-4.webp?v=7
+01-01 04:34:53.910  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ikon/due.svg
+01-01 04:34:53.911  6148  6175 D Capacitor: Handling local request: https://localhost/nour/liv.css?v=10
+01-01 04:34:53.928  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/index.json
+01-01 04:34:53.929  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/ar/tid.json
+01-01 04:34:53.929  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/index.json
+01-01 04:34:53.929  6148  6177 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/tid.json
+01-01 04:34:53.933  6148  6178 D Capacitor: Handling local request: https://localhost/nour/ikon/myre.svg
+01-01 04:34:53.934  6148  6184 D Capacitor: Handling local request: https://localhost/nour/ikon/hund.svg
+01-01 04:34:53.934  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ikon/hval.svg
+01-01 04:34:53.934  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ikon/elefant.svg
+01-01 04:34:53.934  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ikon/kamel.svg
+01-01 04:34:53.937  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-quran/index.json
+01-01 04:34:53.939  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ikon/mor.svg
+01-01 04:34:53.940  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ikon/bror.svg
+01-01 04:34:53.940  6148  6178 D Capacitor: Handling local request: https://localhost/nour/ikon/soster.svg
+01-01 04:34:53.940  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ikon/bedstefar.svg
+01-01 04:34:53.941  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ikon/bedstemor.svg
+01-01 04:34:53.941  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ikon/familie.svg
+01-01 04:34:53.941  6148  6184 D Capacitor: Handling local request: https://localhost/nour/ikon/far.svg
+01-01 04:34:53.942  6148  6178 D Capacitor: Handling local request: https://localhost/nour/ikon/barn.svg
+01-01 04:34:53.953  6148  6175 D Capacitor: Handling local request: https://localhost/nour/font/nunito-latin-wght-normal.woff2
+01-01 04:34:53.954  6148  6176 D Capacitor: Handling local request: https://localhost/nour/font/fredoka-latin-wght-normal.woff2
+01-01 04:34:54.021   681  2230 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:54.042   681  2230 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:54.048  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.050  6148  6175 D Capacitor: Handling local request: https://localhost/nour/laer.js?v=9
+01-01 04:34:54.138   681  2230 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:54.153  6148  6176 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:54.158   681  2230 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:54.159  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750647, pluginId: Nour, methodName: stemmer
+01-01 04:34:54.159  6148  6148 V Capacitor: callback: 131750647, pluginId: Nour, methodName: stemmer, methodData: {}
+01-01 04:34:54.339   681  2230 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:54.346  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.350   681  2230 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:54.445  6148  6148 I com.mitnour.app: AssetManager2(0x718fe1275e58) locale list changing from [] to [en-US]
+01-01 04:34:54.466  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.471  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750648, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.471  6148  6148 V Capacitor: callback: 131750648, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.472  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.511  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.512  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.516  6148  6148 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 04:34:54.518  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750649, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.518  6148  6148 V Capacitor: callback: 131750649, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.518  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750650, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.519  6148  6148 V Capacitor: callback: 131750650, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.668  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750651, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.668  6148  6148 V Capacitor: callback: 131750651, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.668  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750652, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.668  6148  6148 V Capacitor: callback: 131750652, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.668  6148  6148 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 131750653, pluginId: Nour, methodName: skaerm
+01-01 04:34:54.668  6148  6148 V Capacitor: callback: 131750653, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 04:34:54.778  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:54.778  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:54.778  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:54.898  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:54.898  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:54.898  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 04:34:55.509  6148  6148 I Capacitor/Console: File:  - Line 323 - Msg: {"stemmer":[],"program":"com.google.android.tts"}
+01-01 04:34:55.883   681  2248 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:55.883  6148  6148 I ImeTracker: com.mitnour.app:df2084e8: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:55.893  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:55.916   681  2217 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:55.919   681  2217 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:55.922  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:55.932  1682  1682 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:56.025   681   790 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7e31132, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:56.664  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:56.762  6148  6148 I ImeTracker: com.mitnour.app:c8c9999e: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:56.763  6148  6148 I ImeTracker: com.mitnour.app:df2084e8: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+01-01 04:34:56.763   681   790 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dfa3800, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:56.797  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:56.798   681   790 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:56.799  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:56.857  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:56.921  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:57.258   681   821 I ImeTracker: com.mitnour.app:dc72f39: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 04:34:57.630  6248  6248 I AndroidRuntime: VM exiting with result code 0.
+01-01 04:34:57.681   681  1222 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:57.684   681  2217 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:57.692  6148  6148 I ImeTracker: com.mitnour.app:98237310: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 04:34:57.693  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:57.694   681  1088 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d1e2ae2, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:57.699   681   790 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:57.703  6148  6148 I ImeTracker: com.mitnour.app:5f1c343: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 04:34:57.704  6148  6148 I ImeTracker: com.mitnour.app:98237310: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+01-01 04:34:57.704   681   790 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@541a05c, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:57.719  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 04:34:57.724  1682  1682 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=2c0a1, inputTypeString=WebEditText[MultiLine|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=12000001, privateImeOptions=null, actionName=NONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230928, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:57.772  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:57.780   681  2230 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:57.782   681  2230 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:57.782  6148  6148 I ImeTracker: com.mitnour.app:98237310: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+01-01 04:34:57.790   681  2248 I ImeTracker: com.mitnour.app:98237310: setFinished on previously finished token at PHASE_CLIENT_ON_CONTROLS_CHANGED with STATUS_CANCEL
+01-01 04:34:57.889  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:57.889   681  2230 W PackageConfigPersister: App-specific configuration not found for packageName: com.mitnour.app and userId: 0
+01-01 04:34:57.890  1682  1682 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 04:34:57.894  1682  1682 I AndroidIME: AbstractIme.onActivate():90 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=com.mitnour.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+01-01 04:34:57.903   681  2220 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8af9ef4, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:58.045  6148  6175 D Capacitor: Handling local request: https://localhost/cases/nour-quran/19.json
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146623, 78132851, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed App frame:UNKNOWN: 3, 146704, 19188697, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:UNKNOWN: 3, 146704, 19188697, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146711, 9945008, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed App frame:UNKNOWN: 3, 146726, 21679088, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:UNKNOWN: 3, 146726, 21679088, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146748, 11456086, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146763, 3338198, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146784, 4469246, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146805, 8051149, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146826, 5167595, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146841, 5025411, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146856, 10448401, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.158  6148  6148 W FrameTracker: Missed SF frame:JANK_COMPOSER, 146870, 1140177, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.mitnour.app>
+01-01 04:34:58.237  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/adam-2.webp?v=7
+01-01 04:34:58.242  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/hud-f.webp?v=7
+01-01 04:34:58.243  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/salih-f.webp?v=7
+01-01 04:34:58.243  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/ibrahim-stjerner-1.webp?v=7
+01-01 04:34:58.243  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/ibrahim-ild-f.webp?v=7
+01-01 04:34:58.243  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ill/lut-2.webp?v=7
+01-01 04:34:58.244  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/ismail-1.webp?v=7
+01-01 04:34:58.244  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ill/ishaq-yaqub-1.webp?v=7
+01-01 04:34:58.246  6148  6177 D Capacitor: Handling local request: https://localhost/nour/ill/yusuf-0.webp?v=7
+01-01 04:34:58.246  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/ayyub-3.webp?v=7
+01-01 04:34:58.246  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/shuayb-1.webp?v=7
+01-01 04:34:58.247  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/musa-kurv-2.webp?v=7
+01-01 04:34:58.248  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/musa-farao-f.webp?v=7
+01-01 04:34:58.248  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/dawud-2.webp?v=7
+01-01 04:34:58.248  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/sulayman-1.webp?v=7
+01-01 04:34:58.249  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/ilyas-f.webp?v=7
+01-01 04:34:58.250  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/yunus-2.webp?v=7
+01-01 04:34:58.251  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/zakariya-3.webp?v=7
+01-01 04:34:58.251  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/isa-1.webp?v=7
+01-01 04:34:58.251  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/muhammad-4.webp?v=7
+01-01 04:34:58.252  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/hulen-2.webp?v=7
+01-01 04:34:58.252  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/luqman-3.webp?v=7
+01-01 04:34:58.252  6148  6176 D Capacitor: Handling local request: https://localhost/nour/ill/elefanten-0.webp?v=7
+01-01 04:34:58.258  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ill/musa-hav-f.webp?v=7
+01-01 04:34:58.275  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ill/tre-1.webp?v=7
+01-01 04:34:58.286  6148  6195 D Capacitor: Handling local request: https://localhost/nour/ill/tre-3.webp?v=7
+01-01 04:34:58.287  6148  6175 D Capacitor: Handling local request: https://localhost/nour/ill/tre-2.webp?v=7
+01-01 04:34:58.375   681  2217 D CoreBackPreview: Window{35a077f u0 com.mitnour.app/com.mitnour.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7ece08d, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+01-01 04:34:58.528   681  2217 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:58.547   681  2220 I AppsFilter: interaction: PackageSetting{82215fc com.mitnour.app/10216} -> PackageSetting{b894e8 com.google.android.inputmethod.latin/10154} BLOCKED
+01-01 04:34:58.593  6148  6153 I com.mitnour.app: Background concurrent mark compact GC freed 4076KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4331KB/8663KB, paused 204us,12.649ms total 250.168ms
+01-01 04:34:58.622   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:58.628   681  2220 D ContentCapturePerUserService: Notified activity assist data for activity: Token{14ca1cc ActivityRecord{40008478 u0 com.mitnour.app/.MainActivity t11}} without a session Id
+01-01 04:34:58.699  6148  6175 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 04:34:58.739  6148  6176 D Capacitor: Handling local request: https://localhost/cases/nour-quran/t/ar/19.json
+01-01 04:34:58.764  6148  6176 D Capacitor: Handling local request: https://localhost/nour/font/amiri-arabic-400-normal.woff2
+01-01 04:34:59.244  6148  6562 I com.mitnour.app: Explicit concurrent mark compact GC freed 760KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 3687KB/7375KB, paused 183us,2.804ms total 30.928ms
