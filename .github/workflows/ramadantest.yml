@@ -1,0 +1,20 @@
+name: Ramadankalender
+on:
+  push:
+    branches: ['claude/nour-skaerm']
+    paths: ['tools/ramadantest.py']
+permissions: {contents: read}
+jobs:
+  motorer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: claude/nour-ramadan, path: side}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && playwright install --with-deps webkit chromium firefox
+      - run: |
+          python -m http.server 8102 -d side >/dev/null 2>&1 &
+          sleep 2; python -u tools/ramadantest.py 8102
