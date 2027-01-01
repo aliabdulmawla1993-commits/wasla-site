@@ -31,3 +31,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # 1.1.2027: prøvet på den samlede udgave med det niende spil og ramadankalenderen
 
 # 1.1.2027 kl. 11.30: igen efter rettelserne på arabisk
+# finpuds 1.1

@@ -1,7 +1,7 @@
 name: Gennemlæsning
 on:
   push:
-    branches: ['claude/nour-skaerm']
+    branches: ['claude/nour-ni-proev']
     paths: ['tools/gennemtest.py']
 jobs:
   motorer:
@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: {ref: claude/nour-ni-ramadan, path: side}
+        with: {ref: claude/nour-finpuds, path: side}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q playwright && playwright install --with-deps webkit chromium firefox
