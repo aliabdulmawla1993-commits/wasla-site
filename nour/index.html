@@ -8,7 +8,7 @@
 /* 1) Den side, adressen peger på, vises fra første øjeblik, så intet hopper. Kender vi ikke navnet, finder koden nederst siden */
 (function(d,w){var h=location.hash.slice(1);d.dataset.side={alder:'foraeldre',qibla:'bon',leg:'quiz',dhikr:'quiz',have:'quiz',ordbog:'islam'}[h]||(/^(historie|film)-/.test(h)?'historier':/^(|top|alt|start|idag|vigtigt|privatliv)$/.test(h)?'hjem':/^(foraeldre|bon|historier|duaer|koran|hadith|arabisk|quiz|islam|mening|app)$/.test(h)?h:'');
 /* 2) Sproget: ?sprog= i adressen, så det, man har valgt, så telefonens. Ordlisten hentes sammen med resten, og de latinske skrifter hentes kun på forhånd, hvor de bruges */
-var V=w.NOUR_V='45',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
+var V=w.NOUR_V='46',G=w.NOUR_LANGS=[['da','Dansk','da-DK'],['en','English','en-GB'],['ar','العربية','ar-SA'],['ur','اردو','ur-PK'],['fa','فارسی','fa-IR'],['ku','Kurdî','ku-TR'],['tr','Türkçe','tr-TR']],R=w.NOUR_RTL={ar:1,ur:1,fa:1},q=(location.search.match(/[?&]sprog=([a-z]{2})/)||[])[1],L=q;
 if(!L)try{L=localStorage.getItem('nour_lang')}catch(e){}
 if(!L){var n=(navigator.language||'').toLowerCase(),en=/^en/.test(n);L=/^ckb|^ku/.test(n)?'ku':({ar:'ar',ur:'ur',fa:'fa',tr:'tr',da:'da'})[n.slice(0,2)];
 /* en engelsk telefon får engelsk, også i Danmark. Er telefonen på et sprog, vi ikke har, er det dansk i Danmark og engelsk alle andre steder. Valget huskes, så sproget ikke skifter på ferien, og den, der har brugt siden før, beholder dansk (siden til gennemlæsning, nour_gl, tæller ikke med) */
@@ -1283,7 +1283,7 @@ addEventListener('hashchange',function(){var f=enHistorie();gaa();if(f)f()});if(
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.id!=='mereBtn'){e.preventDefault();gaa()}else if(a&&a.hash==='#top'&&!location.hash){e.preventDefault();gaa()}});
 document.addEventListener('click',function(e){var m=document.getElementById('mereSheet');if(m&&!m.hidden&&!e.target.closest('#mereSheet,#mereBtn'))m.hidden=true})})();
 </script>
-<script type="module" src="/nour/spil.js?v=20"></script>
+<script type="module" src="/nour/spil.js?v=21"></script>
 <script type="module">
 /* ramadankalenderen (ramadan.js) er klar, men vises først, når en islamkyndig har læst de fire tekster */
 </script>
