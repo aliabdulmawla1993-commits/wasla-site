@@ -31,7 +31,6 @@ ${FONT}
 ${CSS}
 ${VAR}
 <link rel="stylesheet" href="/boliger/bolig.css?v=${V.v}">
-<script src="/lib/knib.js?v=1"></script>
 </head>
 <body data-s="husmodel" data-b="${B.id}" class="t-editorial b-side">
 <div class="exbar" role="note"><span><b>Eksempel fra Wasla.</b> Boligoplysninger, priser, status og tider er opdigtede.</span><a href="https://wasla.dk/#kontakt">Få din egen side →</a></div>
