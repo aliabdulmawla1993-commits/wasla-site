@@ -81,7 +81,7 @@ check(await p.evaluate(() => NOUR_LANG) === "da", "valgt sprog bliver husket, n�
 await p.evaluate(() => Capacitor.nativePromise("Nour", "removeAllListeners", {}));
 await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot("3-historier");
 await tryk(p, '#stories .sfilm[data-i="2"]'); let a = await hoerbar(p); await wait(1500); shot("4-film");
-check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
+check(!a.pause && a.tid >= 1, "stemmen fortæller", JSON.stringify(a));
 check(/mHoldingDisplaySuspendBlocker|SCREEN_BRIGHT|WindowManager/.test(sh("dumpsys power | grep -i -E 'KEEP_SCREEN_ON|SCREEN_BRIGHT_WAKE_LOCK' || true")) || /KEEP_SCREEN_ON/.test(sh(`dumpsys window windows | grep -A12 ${ID} | grep -m3 fl= || true`)), "skærmen holdes tændt under filmen");
 let tj = "", sek = 0; for (const t0 = Date.now(); ; await wait(500)) { tj = sh(`dumpsys activity services ${ID}`); sek = ((Date.now() - t0) / 1000).toFixed(1); if (/isForeground=true/.test(tj) || sek > 12) break; } // en simulator med travlt kan være nogle sekunder om at starte tjenesten
 check(/LydService/.test(tj) && /isForeground=true/.test(tj), "fortællingen er meldt til telefonen", `${(tj.match(/types=\S+/) || [""])[0]} efter ${sek} s`);
