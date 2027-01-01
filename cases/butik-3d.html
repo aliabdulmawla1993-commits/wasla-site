@@ -249,7 +249,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as BAGT from '/cases/bolig-3d-model.js?v=3';
-import {ting} from '/cases/butik-ting.js?v=1';
+import {ting} from '/cases/butik-ting.js?v=2';
 import {figur} from '/cases/figur.js?v=1';
 
 const $=id=>document.getElementById(id);
@@ -477,7 +477,7 @@ async function stock(){
   const Q=[fur.table,...mid.slice(0,4),fur.shelf,fur.lamp,...mid.slice(4),fur.cab,...T(p=>p.at==='rack'),fur.ott,...T(p=>p.w==='left'),...T(p=>p.at==='table'),...T(p=>p.at==='shelf'),fur.arm,fur.pl2,...T(p=>p.at==='cab'),fur.pl1,fur.chair,fur.stand,loadStaff];
   $('strm').classList.add('on');
   await Promise.all(Array.from({length:4},async()=>{for(let j;(j=Q.shift());)try{await j();}catch(e){console.warn('vare',e);}}));
-  $('strm').classList.remove('on');window.BUTIK_ALL=true;setTimeout(()=>hentKunder().catch(e=>console.warn('kunder',e&&e.message)),700);alt=true;sondeSnart(1900);
+  $('strm').classList.remove('on');window.BUTIK_ALL=true;setTimeout(()=>TG.spejl.varm().then(hentKunder).catch(e=>console.warn('kunder',e&&e.message)).then(()=>TG.spejl.varm()),700);alt=true;sondeSnart(1900);
 }
 
 /* ---------- bevægelse ---------- */
