@@ -92,11 +92,14 @@ function tryk(n,b){if(!maa(n)){if(!G)return S1('#ramd').focus();toast2(b,'Den ka
  setTimeout(()=>{aften(n);tegn()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:900)}
 
 /* ── én aften ── */
-const lyd=(b,id,t,l)=>{const t0=b.textContent;if(b.dataset.paa){stopAll();return}stopAll();b.dataset.paa=1;b.textContent='⏸ Stop';const slut=()=>{delete b.dataset.paa;b.textContent=t0};play([].concat(id),[].concat(t),l,{end:slut,none:()=>{slut();toast2(b,HOWTO(l==='ar-SA'?'arabisk':'dansk'),8000)}})};
-function aften(n){const id=R[n-1],ny=NYE[id],i=N.indexOf(id),s=ny||STORIES[i],d=id==='ramadan'?IFTAR:n>=20&&n<=28&&n%2===0?QADR:DUAS[(n-2+DUAS.length)%DUAS.length],gi=(n-1)%GODT.length,M=S1('#mbody');stopAll();
+/* Én knap ad gangen: et nyt tryk eller en anden lyd sætter den forrige knap tilbage. K.part: stemmen er nået til stykke k · K.slut: færdig eller stoppet */
+let NU=null;
+const lyd=(b,id,t,l,K={})=>{const igen=NU&&NU.b===b;stopAll();if(NU)NU.slut();if(igen)return;const t0=b.textContent,mig=NU={b,slut(){if(NU===mig)NU=null;b.textContent=t0;K.slut&&K.slut()}},slut=()=>{if(NU===mig)mig.slut()};b.textContent='⏸ Stop';
+ play([].concat(id),[].concat(t),l,{part:K.part,end:slut,none:()=>{slut();toast2(b,HOWTO(l==='ar-SA'?'arabisk':'dansk'),8000)}})};
+function aften(n){const id=R[n-1],ny=NYE[id],i=N.indexOf(id),s=ny||STORIES[i],d=id==='ramadan'?IFTAR:n>=20&&n<=28&&n%2===0?QADR:DUAS[(n-2+DUAS.length)%DUAS.length],gi=(n-1)%GODT.length,M=S1('#mbody');stopAll();NU=null;
  M.innerHTML=`<div class="raf"><button class="x" aria-label="Luk">✕</button><span class="tag">Aften ${n}</span><h3>${s.ic} ${s.t}</h3>${ny?BIL[ny.bil]():`<img src="${forside(s)}" alt="" width="720" height="480">`}
 <div style="display:flex;gap:8px;flex-wrap:wrap">${ny?'<button class="btn b1" id="rlaes">🔊 Læs højt</button>':'<button class="btn b1" id="rfilm">▶ Se som film</button><button class="btn b2" id="rhist">📖 Læs historien</button>'}</div>
-${ny?`<div class="st">${s.p.map(x=>`<p>${x}</p>`).join('')}</div>`:''}${n>20&&n<=28&&n%2===0?`<p class="rnat">✨ <span>I aften er det nat ${n+1}. Det er en af de nætter, hvor vi leder efter Laylat al-Qadr.</span></p>`:''}<span class="src">Kilde: ${s.src}</span>
+${ny?`<p class="note" id="rstem" style="margin:10px 0 14px;color:var(--mint)" hidden></p><div class="st">${s.p.map(x=>`<p>${x}</p>`).join('')}</div>`:''}${n>20&&n<=28&&n%2===0?`<p class="rnat">✨ <span>I aften er det nat ${n+1}. Det er en af de nætter, hvor vi leder efter Laylat al-Qadr.</span></p>`:''}<span class="src">Kilde: ${s.src}</span>
 <h4>🤲 ${d===IFTAR||d===QADR?'Aftenens dua':'En dua at lære'}</h4><p class="rda"><b>${d.w}</b></p><div class="ar" lang="ar" dir="rtl">${d.ar}</div><p class="rtr" data-nt dir="ltr">${d.tr}</p><p class="rda">${d.da}</p><p class="rmid"><span class="src">${d.s}</span></p><p class="rmid"><button class="btn b2" id="rdua">🔊 Arabisk</button></p>
 <h4>🌱 En god gerning</h4><p>${GODT[gi]}</p>${G?`<button class="btn b2" id="rgod" aria-pressed="${G.g.includes(n)}">${G.g.includes(n)?'✅ Det har vi gjort':'Det har vi gjort'}</button>`:''}
 <h4>💬 Tal om det ved iftar</h4><div id="rtal"></div>
@@ -104,9 +107,15 @@ ${ny?`<div class="st">${s.p.map(x=>`<p>${x}</p>`).join('')}</div>`:''}${n>20&&n<
  S1('#mod').classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;M.querySelector('.x').onclick=()=>closeMod();
  const taend=k=>{if(G&&!G.t.includes(k)){G.t.push(k);gemG();tegn()}aften(k)},paa=(q,f)=>{const b=M.querySelector(q);if(b)b.onclick=()=>f(b)};
  paa('#rfilm',()=>openFilm(i));paa('#rhist',()=>openStory(i));paa('#rfor',()=>taend(n-1));paa('#rnae',()=>taend(n+1));
- /* er teksten ikke indtalt, læser telefonens stemme den på sidens sprog. Har den ingen, er knappen der ikke */
- if(ny){const SL=(NOUR_LANGS.find(x=>x[0]===NOUR_LANG)||[])[2]||'da-DK',ids=s.p.map((_,k)=>`ram-${id}-${k}`);if(NOUR_LANG!=='da'&&!HUM[ids[0]]&&!bestVoice(SL))M.querySelector('#rlaes').remove();else paa('#rlaes',b=>lyd(b,ids,s.p.map(t=>NOUR_LANG==='da'?t:(NOUR_T(t)||t)),SL))}
- const k=DUAS.indexOf(d);paa('#rdua',b=>{if(k>=0&&/Koranen/.test(d.s)){/* vers fra Koranen siges aldrig af computerstemmen */const m=d.s.match(/(\d+):(\d+)/),t0=b.textContent;if(b.dataset.paa){stopAll();return}stopAll();b.dataset.paa=1;const tok={stop(){AUD.pause();AUD.onended=null;b.textContent=t0;delete b.dataset.paa}};CUR=tok;AUD.src=recUrl(+m[1],+m[2]);AUD.playbackRate=1;AUD.onended=()=>{tok.stop();CUR=null};b.textContent='⏸ Stop';AUD.play().catch(()=>tok.stop())}else lyd(b,k>=0?`dua-${k}-ar`:`ram-dua-${d===QADR?'qadr':'iftar'}-ar`,d.ar,'ar-SA')});
+ /* De nye historier er indtalt på dansk, engelsk og arabisk. Ellers læser telefonens stemme dem på sidens sprog, og har den ingen, er knappen der ikke.
+    Er stemmens sprog et andet end sidens, står det ved siden af */
+ if(ny){const SL=(NOUR_LANGS.find(x=>x[0]===NOUR_LANG)||[])[2]||'da-DK',ids=s.p.map((_,k)=>`ram-${id}-${k}`),tekst=s.p.map(t=>NOUR_LANG==='da'?t:(NOUR_T(t)||t)),P=[...M.querySelectorAll('.st p')],kn=M.querySelector('#rlaes'),hv=M.querySelector('#rstem'),
+   valgt=()=>NOUR_TALE.har(ids)&&!!HUM[ids[0]],indtalt=()=>valgt()||NOUR_LANG==='da'&&!!HUM[ids[0]],
+   vis=()=>{if(!kn.isConnected)return;const i=indtalt();hv.hidden=!i;if(i)hv.innerHTML='<span>🎧 Oplæst med en AI-genereret version af Alis stemme</span>'+(valgt()&&NOUR_TALE.nu!==NOUR_LANG?`<span data-nt translate="no"> · ${taleNavn()}</span>`:'');kn.hidden=!i&&lydKlar&&NOUR_LANG!=='da'&&!bestVoice(SL)};
+  vis();if(!lydKlar)LYDKLAR.then(vis);
+  kn.onclick=()=>{const i=indtalt()||!lydKlar&&NOUR_LANG==='da';if(!NU||NU.b!==kn)laaseskaerm({title:NOUR_LANG==='da'?s.t:NOUR_T(s.t)||s.t,artwork:billede('/ramadan/ramadan.webp')});
+   lyd(kn,i?ids:ids.map(x=>x+'-tlf'),tekst,SL,{part:k=>{P.forEach((p,j)=>p.style.color=j===k?'':'var(--mut)');P[k]&&P[k].scrollIntoView({behavior:'smooth',block:'center'})},slut:()=>{P.forEach(p=>p.style.color='');VAAGEN.slut(60)}})}}
+ const k=DUAS.indexOf(d);paa('#rdua',b=>{if(k>=0&&/Koranen/.test(d.s)){/* vers fra Koranen siges aldrig af computerstemmen */const m=d.s.match(/(\d+):(\d+)/),t0=b.textContent;if(b.dataset.paa){stopAll();return}stopAll();if(NU)NU.slut();b.dataset.paa=1;const tok={stop(){AUD.pause();AUD.onended=null;b.textContent=t0;delete b.dataset.paa}};CUR=tok;AUD.src=recUrl(+m[1],+m[2]);AUD.playbackRate=1;AUD.onended=()=>{tok.stop();CUR=null};b.textContent='⏸ Stop';AUD.play().catch(()=>tok.stop())}else lyd(b,k>=0?`dua-${k}-ar`:`ram-dua-${d===QADR?'qadr':'iftar'}-ar`,d.ar,'ar-SA')});
  paa('#rgod',b=>{const x=G.g.indexOf(n);if(x<0)G.g.push(n);else G.g.splice(x,1);gemG();b.setAttribute('aria-pressed',x<0);b.textContent=x<0?'✅ Det har vi gjort':'Det har vi gjort'});
  const tal2=q=>{const e=M.querySelector('#rtal');if(e)e.innerHTML=q.map(([a,b])=>`<p style="margin:0 0 6px"><b>${a}</b></p><details class="qf" style="margin:0 0 14px"><summary>Se svaret</summary><div class="qfb">${b}</div></details>`).join('')};
  if(ny)tal2(ny.q);else laer().then(m=>{const q=m.SNAK[id]||[];tal2([q[ET.includes(id)?0:1]||q[0]].filter(Boolean))}).catch(()=>{})}
