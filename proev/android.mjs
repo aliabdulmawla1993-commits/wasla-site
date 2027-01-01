@@ -167,8 +167,10 @@ try {
 } catch (x) { console.log("    filmen til Google lykkedes ikke:", String(x).slice(0, 300)); p = await page(); }
 
 // ── Hovedtelefonerne tages fra: stemmen holder pause og fortsætter ikke højt i rummet (kræver "adb root" ovenfor, for kun telefonen selv må sende den besked) ──
-await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); await tryk(p, '#stories .sfilm[data-i="2"]'); await hoerbar(p); await wait(1500);
-{ const svar = sh("am broadcast -a android.media.AUDIO_BECOMING_NOISY 2>&1 || true"); let stille = false; for (let i = 0; i < 30 && !(stille = (await lyd(p)).pause); i++) await wait(500); check(stille, "hovedtelefonerne tages fra: stemmen holder pause", stille ? "" : svar); }
+await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); await tryk(p, '#stories .sfilm[data-i="2"]'); await hoerbar(p);
+for (let i = 0; i < 40 && !((await lyd(p)).spor && /isForeground=true/.test(sh(`dumpsys activity services ${ID}`))); i++) await wait(500); await wait(1500); // titlen er læst op, og selve historien er i gang
+{ const svar = sh("am broadcast -a android.media.AUDIO_BECOMING_NOISY 2>&1 || true"), t0 = Date.now(); let stille = false; while (!(stille = (await lyd(p)).pause) && Date.now() - t0 < 15_000) await wait(400);
+  const t = (await lyd(p)).tid; await wait(1500); const nu = await lyd(p); check(stille && nu.pause && nu.tid === t, "hovedtelefonerne tages fra: stemmen holder pause", stille ? `efter ${((Date.now() - t0 - 1500) / 1000).toFixed(1)} s` : svar); }
 
 p.done(); log();
 check(!/FATAL EXCEPTION.*\n.*Process: com\.mitnour\.app/.test(fs.readFileSync(`${ud}/logcat.txt`, "utf8")), "ingen nedbrud i appen");
