@@ -76,6 +76,7 @@ FANER = {
     'om': (('Om', 'About', 'من نحن'), None),
 }
 AAR = 2027  # årstallet i sidefoden på alle sider
+FIRMA = ''  # navn, adresse, e-mail og CVR på én linje. Vises i sidefoden på alle sider, når den er udfyldt
 TRE_I_EN = ('qr',)  # sider med alle tre sprog i samme fil (?l=en og ?l=ar): de får tre menuer og tre sidefødder, og sidens egen kode viser den rigtige
 KUN_DANSK = ('frisoer', 'restaurant', 'butik', 'maegler', 'koereskole')  # branchesiderne findes kun på dansk: på engelsk og arabisk er Brancher en fane uden undersider
 X = {
@@ -150,4 +151,4 @@ def fod(l, her=None, stor=False, fine=None, sti=''):
     andre = her if her in S and len(set(S[her])) == 3 and her not in TRE_I_EN else 'forside'
     sprog = ' · '.join(f'<a href="{a(u(andre, s) + sti)}" hreflang="{s}" lang="{s}">{n}</a>' for s, n in (('da', 'Dansk'), ('en', 'English'), ('ar', 'العربية')))
     return ('<footer class="foot dark ff"><div class="wrap">\n' + ('<div class="mega" aria-hidden="true">Wasla</div>\n' if stor else '') +
-            f'<div class="fk n{len(kol)}">{"".join(kol)}</div>\n<p class="fine langs">{sprog}</p>\n<p class="fine">{fine or e(x["fine"])}</p>\n</div></footer>')
+            f'<div class="fk n{len(kol)}">{"".join(kol)}</div>\n<p class="fine langs">{sprog}</p>\n' + (f'<p class="fine"><bdi>{e(FIRMA)}</bdi></p>\n' if FIRMA else '') + f'<p class="fine">{fine or e(x["fine"])}</p>\n</div></footer>')
