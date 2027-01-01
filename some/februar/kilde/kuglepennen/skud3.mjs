@@ -1,0 +1,7 @@
+import { createRequire } from 'module'; const require=createRequire('/opt/npm-tools/node_modules/'); const { chromium }=require('playwright');
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--hide-scrollbars']}); 
+for(const [l,pr] of [['da','72 kr.'],['da','75 kr.'],['en','75 kr.'],['ar','75 kr.']]){ const c=await b.newContext({viewport:{width:390,height:800},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:{da:'da-DK',en:'en-GB',ar:'ar'}[l]}); await c.route('**/*',r=>/127\.0\.0\.1/.test(r.request().url())?r.continue():r.abort()); await c.addInitScript(()=>{try{localStorage.setItem('wasla-consent','no')}catch(e){}});
+ const p=await c.newPage(); await p.goto('http://127.0.0.1:8126/menu/?sted=sahten&lang='+l,{waitUntil:'load'}); await p.waitForTimeout(1200); await p.evaluate(()=>{const e=document.querySelector('[data-se=falafel]');window.scrollTo(0,scrollY+e.getBoundingClientRect().top-74)}); await p.waitForTimeout(1500);
+ const inf=await p.evaluate(pr=>{ const e=document.querySelector('[data-se=falafel] bdi.kr'); e.textContent=pr; const q=e.getBoundingClientRect(), g=document.querySelector('[data-se=falafel]').getBoundingClientRect(); return [q.left,q.top,q.width,q.height,g.top] },pr); console.log(l,pr,inf.map(x=>+x.toFixed(1)).join(' '));
+ await p.screenshot({path:`/home/claude/w/feb/kuglepen/tlf_${l}_${pr.slice(0,2)}.png`}); await c.close(); }
+await b.close();

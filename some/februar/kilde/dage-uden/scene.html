@@ -1,0 +1,70 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><title>Dage uden ny hjemmeside</title>
+<style>
+@font-face{font-family:Tusch;src:url(permanent-marker-latin-400-normal.woff2)} @font-face{font-family:Haand;src:url(caveat-brush-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0} body{width:1080px;height:1920px;overflow:hidden;background:#1c5a5f;position:relative;font-family:"DM Sans"}
+#rum{position:absolute;inset:0;transform-origin:50% 50%}
+#vaeg{position:absolute;inset:-20px;background:radial-gradient(1100px 1000px at 24% 16%,#3a8a8b 0,#22666b 46%,#15454b 100%)}
+#korn{position:absolute;inset:-20px;opacity:.34;mix-blend-mode:overlay}
+#skilt{position:absolute;left:110px;top:176px;width:860px;height:372px;background:#fbfaf4;border-radius:26px;box-shadow:0 26px 34px #06252a8c,inset 0 0 0 10px #0f8a4b;overflow:hidden}
+#skilt h1{position:absolute;left:0;right:0;top:0;height:118px;background:#0f8a4b;color:#fff;font:400 63px/118px Anton;letter-spacing:2.5px;text-align:center;text-transform:uppercase}
+.skrue{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa3a3 60%,#5c6666);box-shadow:0 2px 3px #0006} .skrue:after{content:"";position:absolute;left:4px;right:4px;top:11px;height:4px;background:#5a6262;transform:rotate(38deg)}
+#tal{position:absolute;left:0;right:0;top:134px;height:216px;display:flex;justify-content:center;gap:16px;perspective:900px}
+.cif{position:relative;width:156px;height:212px;border-radius:18px;background:#17191a;color:#fff;font:400 186px/214px Anton;text-align:center;box-shadow:0 8px 12px #0004;overflow:hidden} .cif:after{content:"";position:absolute;left:0;right:0;top:104px;height:5px;background:#000}
+#seddel{position:absolute;left:0;right:0;top:588px;height:140px;display:flex;justify-content:center}
+#seddel span{display:block;background:#fffdf6;color:#1b2d30;font:400 108px/136px Haand;padding:0 48px 6px;box-shadow:0 12px 16px #06252a80;white-space:nowrap;clip-path:polygon(0 4%,3% 0,20% 3%,48% 0,77% 4%,98% 0,100% 6%,99% 50%,100% 96%,72% 100%,41% 96%,18% 100%,1% 97%,1.5% 50%)}
+#kal{position:absolute;left:92px;top:790px;width:896px;height:800px;perspective:2600px;perspective-origin:50% 40%}
+.side{position:absolute;left:0;top:26px;width:896px;height:774px;background:linear-gradient(#fffefb,#f6f3ea);border-radius:6px 6px 14px 14px;box-shadow:0 24px 34px #06252a73;transform-origin:50% 0;backface-visibility:hidden;padding:44px 40px 0}
+.side b{display:flex;justify-content:space-between;align-items:baseline;font:400 92px/1 Anton;color:#c22b2b;letter-spacing:1px;text-transform:uppercase;padding:0 8px} .side b i{font:600 54px/1 "DM Sans";color:#8a8478;letter-spacing:0}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);margin-top:18px} .gr u{text-decoration:none;font:600 27px/40px "DM Sans";color:#8a8478;text-align:center} .gr s{text-decoration:none;height:96px;border-top:3px solid #ddd6c6;font:700 46px/62px "DM Sans";color:#272420;text-align:left;padding-left:14px} .gr s.r{color:#c22b2b} .gr s.x{color:transparent}
+.sk{position:absolute;inset:0;background:linear-gradient(#0000 0,#0006 100%);opacity:0;border-radius:inherit}
+#spiral{position:absolute;left:0;top:0;width:896px;height:62px}
+.note{position:absolute;width:262px;height:262px;transform-origin:50% 8%}
+.note svg{position:absolute;left:-30px;top:-30px;width:322px;height:340px;overflow:visible}
+#slut{position:absolute;inset:0;display:none;background:#FFE23D;color:#1b1b1b;overflow:hidden}
+#slut .a{position:absolute;left:80px;right:60px;top:330px;font:400 164px/1.04 Tusch;color:#c8202c;transform-origin:0 50%} #slut .b{position:absolute;left:84px;top:770px;font:400 89px/1.16 Tusch;color:#1b1b1b}
+#slut .t{position:absolute;left:84px;top:1068px;background:#1b1b1b;color:#FFE23D;font:400 142px/1 Anton;letter-spacing:3px;padding:26px 46px 34px;border-radius:26px;white-space:nowrap;transform-origin:0 50%} #slut .w{position:absolute;left:88px;top:1310px;font:700 84px/1.1 "DM Sans";letter-spacing:-1px} #slut .p{position:absolute;left:90px;top:1412px;font:500 47px/1.2 "DM Sans"}
+</style><body>
+<div id="rum"><div id="vaeg"></div><svg id="korn" width="1120" height="1960"><filter id="fk"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.6 0 0 0 -.5"/></filter><rect width="1120" height="1960" filter="url(#fk)"/></svg>
+<div id="skilt"><h1>Dage uden ny hjemmeside</h1><div id="tal"></div><i class="skrue" style="left:26px;top:46px"></i><i class="skrue" style="right:26px;top:46px"></i><i class="skrue" style="left:26px;bottom:26px"></i><i class="skrue" style="right:26px;bottom:26px"></i></div>
+<div id="seddel"><span></span></div>
+<div id="kal"><div id="sider"></div><svg id="spiral" viewBox="0 0 896 62"></svg></div>
+<div class="note" id="n1"></div><div class="note" id="n2"></div></div>
+<div id="slut"><div class="a" id="s1">Eller ring<br>i dag.</div><div class="b" id="s2">Du passer butikken.<br>Vi bygger siden.</div><div class="t" id="s3">60 48 44 70</div><div class="w" id="s4">wasla.dk</div><div class="p" id="s5">Hjemmeside fra 9.495 kr. ekskl. moms</div></div>
+<script>
+const $=q=>document.querySelector(q), L=(a,b,u)=>a+(b-a)*u, K=(u,a=0,b=1)=>Math.max(a,Math.min(b,u)), S=(t,a,b)=>K((t-a)/(b-a)), E=u=>1-(1-u)**3, BO=u=>{const c=1.9;return 1+(c+1)*(u-1)**3+c*(u-1)**2}, rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const NAVNE=['Januar','Februar','Marts','April','Maj','Juni','Juli','August','September','Oktober','November','December'], ROED={'2027-1':[1],'2027-3':[25,26,28,29],'2027-5':[6,16,17],'2027-12':[25,26],'2028-1':[1]};
+const HV=[[0.0,0,1,0,'Nytårsforsæt!'],[1.2,0,2,1,'Efter weekenden.'],[2.0,0,4,3,'I morgen.'],[2.8,0,12,11,'Når der er ro på.'],[3.6,0,29,28,'Efter weekenden.'],[4.4,1,1,31,'I morgen.'],[5.6,1,15,45,'Efter vinterferien.'],[6.4,2,22,80,'Efter påske.'],[7.2,5,28,178,'Efter sommerferien.'],[8.0,9,11,283,'Efter efterårsferien.'],[8.8,11,1,334,'Efter jul.'],[9.6,12,1,365,'Nytårsforsæt!']];
+const NYSEDDEL=10.3, ZOOM=11.2, SLUT=14.8;
+const celle=(m,d)=>{ const y=m>11?2028:2027, f=(new Date(y,m%12,1).getDay()+6)%7, i=f+d-1; return [i%7,Math.floor(i/7)]; };
+const pos=(m,d)=>{ const [k,r]=celle(m,d); return [92+40+k*116.6-52, 790+26+44+92+18+40+r*96-16]; };
+function side(i){ const y=i>11?2028:2027,m=i%12,f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),ro=ROED[y+'-'+(m+1)]||[]; let h=''; for(const q of ['Man','Tir','Ons','Tor','Fre','Lør','Søn'])h+=`<u>${q}</u>`; for(let k=0;k<f;k++)h+='<s class="x">0</s>'; for(let d=1;d<=n;d++){const u=(f+d-1)%7;h+=`<s class="${u==6||ro.includes(d)?'r':''}">${d}</s>`} return `<div class="side" id="m${i}" style="z-index:${20-i}"><b>${NAVNE[m]}<i>${y}</i></b><div class="gr">${h}</div><div class="sk"></div></div>`; }
+const seddel=(id,l1,l2,ny)=>`<svg viewBox="-30 -30 322 340"><defs><linearGradient id="${id}g" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFE94F"/><stop offset=".7" stop-color="#FFE23D"/><stop offset="1" stop-color="#F6CF1E"/></linearGradient><filter id="${id}s" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <path id="${id}skygge" d="M4 8H258L266 262Q140 236 6 270z" fill="#06252a" opacity=".5" filter="url(#${id}s)"/><path id="${id}k" d="" fill="url(#${id}g)"/><path id="${id}fold" d="" fill="#fff3a0" opacity="0"/><rect x="0" y="0" width="262" height="44" fill="#000" opacity=".045"/>
+ <g font-family="Tusch" fill="#c8202c" text-anchor="middle"><text x="131" y="92" font-size="70">${l1}</text><text x="133" y="148" font-size="47">${l2}</text><text x="131" y="209" font-size="66">${ny}</text></g><path d="M58 228q70-13 150-4" stroke="#c8202c" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <g id="${id}kaffe" opacity="0"><circle cx="176" cy="182" r="58" fill="none" stroke="#7a4a1e" stroke-width="8" opacity=".55"/><circle cx="178" cy="184" r="60" fill="#7a4a1e" opacity=".10"/><path d="M96 214q8 18-4 28M118 236q5 9 1 16" stroke="#7a4a1e" stroke-width="8" opacity=".45" stroke-linecap="round" fill="none"/></g>
+ <g id="${id}tape" opacity="0"><path d="M76-26l118 10-4 44-118-10z" fill="#f4efdc" opacity=".88"/><path d="M76-26l-6 10 7 8-7 8 6 10M194-16l6 10-7 8 7 8-7 8" stroke="#d9d2b8" stroke-width="2" fill="none"/></g>
+ <g id="${id}krol" opacity="0" stroke="#b89a14" stroke-width="3" fill="none"><path d="M12 60L96 128 70 236M96 128L236 92M150 112l24 142"/></g><g id="${id}spind" opacity="0" stroke="#fff" stroke-width="2.6" fill="none"><path d="M262 0L130 26M262 0L186 96M262 0L250 122M214 10q6 30 40 44M176 18q14 52 74 78M144 24q24 74 104 98"/></g></svg>`;
+async function klar(){ await document.fonts.ready; $('#sider').innerHTML=Array.from({length:13},(_,i)=>side(i)).join(''); $('#spiral').innerHTML=Array.from({length:21},(_,i)=>`<g transform="translate(${28+i*42} 0)"><circle cx="0" cy="46" r="8" fill="#17393d"/><path d="M-3 46V16a7 7 0 0 1 14 0v26" stroke="#0a2c30" stroke-width="9" fill="none" opacity=".35" transform="translate(4 4)"/><path d="M-3 46V16a7 7 0 0 1 14 0v26" stroke="#d9dede" stroke-width="7" fill="none"/><path d="M-4 40V16" stroke="#fff" stroke-width="2.4"/></g>`).join('');
+ $('#n1').innerHTML=seddel('a','NY','HJEMME-','SIDE!'); $('#n2').innerHTML=seddel('b','NY','HJEMME-','SIDE!!'); tegn(0); return SLUT; }
+const vend=[]; { let nu=0; for(const h of HV){ const n=h[1]-nu; for(let k=0;k<n;k++) vend[nu+k]=[h[0]-.30+k*(.30/n)*.72, Math.max(.17,.30/n*1.5)]; nu=h[1]; } }
+function form(id,kr,kr2){ const a=262-26*kr, b=262-10*kr; const d=`M0 0H262L${262-3*kr2} ${b-46*kr2}Q${250-8*kr2} ${b-6} ${206-40*kr2} ${b+4-18*kr2}Q110 ${254-16*kr} 0 ${262-6*kr}z`; $('#'+id+'k').setAttribute('d',d); $('#'+id+'fold').setAttribute('d',`M${262-3*kr2} ${b-46*kr2}Q${250-8*kr2} ${b-6} ${206-40*kr2} ${b+4-18*kr2}Q${224-30*kr2} ${b-34*kr2-8} ${262-3*kr2} ${b-46*kr2}z`); $('#'+id+'fold').setAttribute('opacity',K(kr2*1.4)); }
+function tegn(tt){
+ const t=Math.floor(tt*12+1e-6)/12, n=Math.floor(tt*12+1e-6);
+ if(tt>=ZOOM+.42){ $('#rum').style.display='none'; $('#slut').style.display='block'; const q=tt-ZOOM-.42; const a=$('#s1'); a.style.clipPath=`inset(-20px ${100-100*E(S(q,.02,.40))}% -20px -20px)`; $('#s2').style.opacity=S(q,.55,.70); $('#s2').style.transform=`translateY(${L(40,0,E(S(q,.55,.85)))}px)`; const u=BO(S(q,1.0,1.32)); $('#s3').style.transform=`scale(${Math.max(.001,u)}) rotate(${-1.6+Math.sin(q*30)*Math.exp(-Math.max(0,q-1.32)*6)*(q>1.32?1.6:0)}deg)`; $('#s4').style.opacity=S(q,1.45,1.6); $('#s5').style.opacity=S(q,1.6,1.75); return; }
+ $('#rum').style.display='block'; $('#slut').style.display='none';
+ const jx=(rnd(n)-.5)*2.4, jy=(rnd(n+50)-.5)*2.4; $('#vaeg').style.filter=`brightness(${.985+rnd(n+90)*.03})`; $('#kal').style.transform=`translate(${jx}px,${jy}px) rotate(${(rnd(n+7)-.5)*.22}deg)`;
+ let i=0; while(i+1<HV.length&&t>=HV[i+1][0]) i++; const h=HV[i], f=HV[Math.max(0,i-1)];
+ // tal på skiltet
+ const u=S(t,h[0]-.0,h[0]+.22), v=i?String(h[3]).split(''):['0']; const c=$('#tal'), st=v.join('')+Math.round(u*9); if(c.dataset.s!==st){ c.dataset.s=st; const gl=i?String(f[3]).split(''):[]; c.innerHTML=v.map((x,k)=>{ const g=gl[k-(v.length-gl.length)]; const skift=g!==x&&i&&u<1; return `<div class="cif" style="transform:rotateX(${skift?-70*(1-E(u)):0}deg);${skift?'filter:brightness('+(1+.9*(1-u))+')':''}">${x}</div>` }).join(''); }
+ const s=$('#seddel span'); if(s.textContent!==h[4]) s.textContent=h[4]; const w=S(t,h[0],h[0]+.17); s.style.transform=`rotate(${(i%2?1.6:-1.8)+(rnd(n+3)-.5)*.3}deg) scale(${i?L(1.16,1,w):1})`;
+ // kalenderblade
+ for(let m=0;m<13;m++){ const e=$('#m'+m), V=vend[m]; const q=V?S(t,V[0],V[0]+V[1]):0; if(q>=1){e.style.visibility='hidden';continue;} e.style.visibility=(m<=h[1]+3)?'visible':'hidden'; e.style.transform=q>0?`rotateX(${L(0,104,q*q*(3-2*q))}deg)`:''; e.querySelector('.sk').style.opacity=q>0?q:(m>h[1]?.0:0); e.style.zIndex=q>0?40-m:20-m; }
+ // sedlen
+ const [x1,y1]=pos(h[1],h[2]), [x0,y0]=pos(f[1],f[2]); const g=i?S(t,h[0]-.0,h[0]+.25):1, lo=Math.sin(Math.PI*g); let x=L(x0,x1,E(g)), y=L(y0,y1,E(g))-lo*54; const alder=i/11, r0=[-3,4,-5,3,-4,5,-6,7,-8,9,-11,-9];
+ const e=$('#n1'); let ro=L(r0[Math.max(0,i-1)],r0[i],g)+(rnd(n+21)-.5)*.5, sc=1+lo*.13; const zu=tt>=ZOOM?S(tt,ZOOM,ZOOM+.42):0;
+ e.style.transform=`translate(${x}px,${y}px) rotate(${ro}deg) scale(${sc})`; e.style.zIndex=60; e.style.filter=`saturate(${1-.42*alder}) brightness(${1-.10*alder})`; form('a',.25+1.1*alder,K(alder*1.5-.15)); $('#askygge').setAttribute('opacity',.5-.18*lo); $('#askygge').setAttribute('transform',`translate(${10+lo*26} ${10+lo*34})`);
+ $('#akaffe').setAttribute('opacity',i>=6?1:0); $('#atape').setAttribute('opacity',i>=8?1:0); $('#akrol').setAttribute('opacity',i>=7?.55:0); $('#aspind').setAttribute('opacity',i>=10?.9:0);
+ // ny seddel 1. januar 2028
+ const n2=$('#n2'), z=S(t,NYSEDDEL,NYSEDDEL+.25); n2.style.display=t>=NYSEDDEL?'block':'none'; if(t>=NYSEDDEL){ const [a,b]=pos(12,1); const X=a-286,Y=b+130; n2.style.zIndex=70; if(zu>0){ const k=E(zu); n2.style.transform=`translate(${L(X,409,k)}px,${L(Y,829,k)}px) rotate(${L(-4,0,k)}deg) scale(${1+zu*zu*zu*9.5})`; } else n2.style.transform=`translate(${X}px,${Y-Math.sin(Math.PI*z)*30}px) rotate(${-4+(rnd(n+31)-.5)*.5}deg) scale(${L(1.5,1,E(z))})`; form('b',.2,0); $('#bskygge').setAttribute('transform',`translate(${10+(1-z)*30} ${10+(1-z)*40})`); }
+}
+</script></body></html>

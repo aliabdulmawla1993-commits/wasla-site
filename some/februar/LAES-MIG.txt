@@ -1,0 +1,8 @@
+Fire film til februar 2027, 1080 x 1920, 30 billeder i sekundet.
+
+wasla-dage-uden.mp4     14,8 sek.  Kalender og gul seddel, ventemusik gennem telefonen, 150 slag
+wasla-tonden.mp4        14,5 sek.  Linoleumstryk i sort, rødt og gult, kazoo-march med tuba, 120 slag
+wasla-dating.mp4        17,4 sek.  Tegnede browservinduer, slow jam med saxofon, 59 slag
+wasla-kuglepennen.mp4   14,4 sek.  Menukort på ternet dug, tarantel med mandolin, 133 slag
+
+Kilderne ligger i kilde/. Skrifterne hentes fra npm (@fontsource). Firmaer i filmene er opfundet.
