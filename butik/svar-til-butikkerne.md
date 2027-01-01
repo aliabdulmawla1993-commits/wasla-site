@@ -1,6 +1,6 @@
 # Svar til skemaerne hos Apple og Google (Mit Nour)
 
-Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svarene, før en ny udgave bliver sendt.
+Alt her er tjekket mod appens kode 1.1.2027. Ændrer appen sig, så ret svarene, før en ny udgave bliver sendt.
 
 ## Fælles
 - Gratis, ingen køb i appen, ingen reklamer, intet login. Alle lande.
@@ -16,6 +16,7 @@ Alt her er tjekket mod appens kode 31.12.2026. Ændrer appen sig, så ret svaren
 - **Målgruppe:** 5 år og derunder, 6-8, 9-12, 13-15, 16-17 og 18+. Appen er til hele familien, ikke kun til børn. Derfor må den bede om omtrentlig placering. Den beder aldrig om præcis placering.
 - **Datasikkerhed:** Indsamler data: ja. Kun "Beskeder i appen → Andre beskeder": det, man selv skriver under Ris og ros. Frivilligt, bruges til at rette appen, deles ikke, krypteret undervejs, kan slettes på forespørgsel. Placering: bruges kun på telefonen og bliver ikke sendt, så den tæller ikke som indsamlet. Ingen id'er, ingen statistik, ingen reklame-id.
 - **Tjeneste i forgrunden, mediePlayback:** "Reads bedtime stories aloud. The user starts a story and may turn off the screen; the voice continues and can be paused from the lock screen. It stops when the story is closed or after 10 minutes on pause." Google beder om et link til en kort video, der viser det.
+- **Præcise påmindelser (`SCHEDULE_EXACT_ALARM`, aldrig `USE_EXACT_ALARM`, som kun er til vækkeure og kalendere):** "Reminders for the prayers the user has chosen. A prayer begins at a given minute, so a late reminder is of little use. From Android 14 the user grants this in the phone's settings. Without it the reminders still work, but can be late, and the app says so." Prøvet 1.1.2027: uden tilladelsen kom beskeden mellem 1 og over 12 minutter for sent i simulatoren.
 - **Aldersmærke (IARC):** Opslagsværk, nyheder eller undervisning. Nej til vold, skræk, sex, stoffer, spil om penge, chat mellem brugere, deling af placering og køb.
 - **Reklamer:** nej. **Nyhedsapp:** nej. **Sundhed:** nej. **Login til anmelder:** ikke nødvendigt.
 
