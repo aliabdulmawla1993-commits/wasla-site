@@ -243,7 +243,7 @@ final class Proeve: XCTestCase {
                 guard a.count == 7, b.count == 7 else { return 0 }
                 return knib == "zoom" ? a[2] - b[2] : (b[3] - a[3]) * a[5] + (b[4] - a[4]) * a[6]
             }
-            let ind = nip(1.8), ud = nip(0.55)
+            let ind = nip(1.8); let ud = nip(0.55); let faner = iApp ? false : safari.buttons["Done"].firstMatch.exists || safari.otherElements["TabOverview"].firstMatch.exists; if faner { sig("SAFARI ÅBNEDE FANERNE på \(hvor)") }
             sig("KNIB \(hvor): spred \(ind > 0.03 ? "OK" : "FEJL") \(String(format: "%.2f", ind)) · saml \(ud < -0.03 ? "OK" : "FEJL") \(String(format: "%.2f", ud))")
         }
         billede("retning-\(hvor)")
