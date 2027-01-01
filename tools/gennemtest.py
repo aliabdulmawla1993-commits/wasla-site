@@ -27,3 +27,5 @@ with sync_playwright() as p:
             g.evaluate("location.hash=''");g.wait_for_selector('.af');P(N+'intet nyt at sende bagefter',g.evaluate("document.querySelector('#bar').hidden"));P(N+'ingen fejl i koden',not fejl,fejl);g.close()
         b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
+
+# 1.1.2027: prøvet på den samlede udgave med det niende spil og ramadankalenderen

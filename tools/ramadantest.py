@@ -42,3 +42,5 @@ with sync_playwright() as p:
             P(N+'ingen fejl i koden',not fejl,fejl);c.close()
         b.close()
 print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
+
+# 1.1.2027: prøvet på den samlede udgave med det niende spil og ramadankalenderen
