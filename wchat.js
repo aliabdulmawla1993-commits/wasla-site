@@ -114,7 +114,7 @@ ar:'علي هو مؤسس وصلة ومدرب قيادة في SikkerTrafikant ف�
 [/hvad betyder|what does .{0,8}wasla|\bwasla mean|meaning of wasla|ماذا تعني|معنى/i,{
 da:'Wasla er arabisk og betyder forbindelse.',en:'Wasla is Arabic and means connection.',ar:'وصلة كلمة عربية تعني التواصل.'},S('om/','about/')],
 [/(\b(mine|vores|personlige)\b.{0,12}(oplysninger|data))|persondata|\bgdpr\b|privatliv|\bcookies?\b|\b(my|our|personal) (data|details|information)\b|\bprivacy\b|بيانات|خصوصية/i,{
-da:'Vi bruger kun jeres oplysninger til at svare jer.',en:'We only use your details to reply to you.',ar:'نستخدم بياناتك للرد عليك فقط.'},'privatliv.html'],
+da:'Vi bruger kun jeres oplysninger til at besvare henvendelsen og håndtere samtalen som beskrevet i vores privatlivspolitik.',en:'We only use your details to answer your enquiry and handle the conversation as described in our privacy policy.',ar:'نستخدم بياناتك فقط للرد على استفسارك ومتابعة المحادثة كما هو موضح في سياسة الخصوصية.'},'privatliv.html'],
 [/kodeord|password|adgangskode|كلم(ة|ات) (المرور|السر)/i,{
 da:'I giver os ikke jeres kodeord. I tilføjer Wasla som bruger, og I kan altid fjerne adgangen igen.',
 en:'You do not give us your passwords. You add Wasla as a user, and you can remove the access at any time.',
@@ -124,7 +124,7 @@ da:'I beholder det, I har betalt for: hjemmeside, domæne, profiler, billeder og
 en:'You keep what you have paid for: website, domain, profiles, photos and video. We help you move it.',
 ar:'تحتفظ بما دفعت ثمنه: الموقع والنطاق والحسابات والصور والفيديو. ونساعدك في نقله.'},S('priser/','prices/')],
 [/fortryd|pengene tilbage|handelsbeting|\brefund|terms (and|of)|شروط|استرداد/i,{
-da:'Intet er bindende, før I siger ja på skrift. Køber du Sælg selv som privatperson, har du 14 dages fortrydelsesret.',en:'Nothing is binding until you say yes in writing. If you buy “Sell your home yourself” as a private person, you have a 14-day right to cancel.',ar:'لا شيء ملزم قبل أن توافق كتابيًا. وإذا اشتريت «بع منزلك بنفسك» كشخص عادي، فلك حق التراجع خلال 14 يومًا.'},'handelsbetingelser.html'],
+da:'Intet er bindende, før I siger ja på skrift. Ved køb som privatperson har I som udgangspunkt 14 dages fortrydelsesret ved fjernsalg. Der gælder lovbestemte undtagelser.',en:'Nothing is binding until you say yes in writing. If you buy as a private person, you generally have a 14-day right to cancel for distance sales. Statutory exceptions apply.',ar:'لا شيء ملزم قبل أن توافق كتابيًا. وعند الشراء كشخص عادي لك مبدئيًا حق التراجع خلال 14 يومًا في البيع عن بُعد، مع استثناءات ينص عليها القانون.'},'handelsbetingelser.html'],
 [/hvordan (betaler|foregår betaling)|betalingsfrist|betalingsbeting|\brater\b|afdrag|delbetal|mobile ?pay|\bhow (do|can) (we|i) pay|\binstall?ments?\b|payment terms|\bpay monthly\b|الدفع|ندفع|أدفع|تقسيط|أقساط/i,{
 da:'Engangskøb: 50 % ved start og 50 % ved levering. Månedspakker og løbende ydelser faktureres hver måned forud med 8 dages betalingsfrist.',
 en:'One-off purchases: 50% when we start and 50% on delivery. Monthly packages and ongoing services are invoiced monthly in advance, with 8 days to pay.',
