@@ -50,6 +50,19 @@ if (API < 31) { // dér er den indbyggede browser fra 2020. Appen skal sige, hvo
   check(await g.evaluate(() => location.pathname === "/app/gammel.html" && document.querySelectorAll("li").length === 4), "en meget gammel telefon får at vide, hvordan den bliver opdateret", await g.evaluate(() => navigator.userAgent.match(/Chrome\/\d+/)[0])); g.done(); log();
   console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);
 }
+if (process.env.ABE) { // En abe trykker tilfældigt overalt, som Googles egen kontrol gør det, før en app bliver udgivet. Appen har intet net imens, så intet bliver sendt til nogen
+  const net = "https://mitnour.com/robots.txt", uid = sh(`cmd package list packages -U ${ID}`).match(/uid:(\d+)/)[1]; if (!/uid=0/.test(sh("id"))) { adb("root"); await wait(5000); adb("wait-for-device"); }
+  for (const t of ["iptables", "ip6tables"]) sh(`${t} -I OUTPUT -m owner --uid-owner ${uid} -j REJECT`);
+  let p = await start(); await wait(3000); const svar = await p.evaluate((u) => fetch(u, { mode: "no-cors", cache: "no-store" }).then(() => "net", () => "intet net"), net); p.done();
+  check(svar === "intet net", "appen har intet net, mens aben trykker", svar); if (svar !== "intet net") process.exit(1);
+  for (const nr of [11, 22, 33]) {
+    sh(`am force-stop ${ID}; am start -W -n ${ID}/.MainActivity`); await wait(8000);
+    const u = sh(`monkey -p ${ID} -s ${nr} --throttle 150 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 3 --monitor-native-crashes -v 3000 2>&1 | grep -a -E 'CRASH|ANR|NOT RESPONDING|Exception|Events injected|aborted|Short Msg|Long Msg' | head -20`);
+    shot(`abe-${nr}`); const kB = (sh(`dumpsys meminfo ${ID} | grep -m1 -E 'TOTAL( PSS)?:? ' || true`).match(/\d+/) || ["?"])[0];
+    check(/Events injected: 3000/.test(u) && !/CRASH|ANR|NOT RESPONDING|aborted/.test(u), `3.000 tilfældige tryk uden nedbrud (${nr})`, `${u.replace(/\s+/g, " ").slice(0, 400)} | hukommelse ${kB} kB`);
+  }
+  log(); console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);
+}
 let p = await start(); shot("1-forside");
 check(await p.evaluate(() => NOUR_LANG) === "en", "engelsk telefon giver engelsk app");
 check(await p.evaluate(() => !("serviceWorker" in navigator) && !INDBYGGET), "alt ligger i appen");

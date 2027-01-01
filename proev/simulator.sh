@@ -11,4 +11,4 @@ echo no | avdmanager create avd -n t -k "$I" -d pixel_6
 echo "disk.dataPartition.size=4G" >> $ANDROID_AVD_HOME/t.avd/config.ini
 emulator -avd t -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -memory 4096 -cores 4 >ud/emulator.txt 2>&1 &
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-(cd proev && npm i --no-save puppeteer-core@24 && timeout 2100 node android.mjs ../ud) 2>&1 | tee ud/android-proeve.txt; exit ${PIPESTATUS[0]}
+(cd proev && npm i --no-save puppeteer-core@24 && timeout 2900 node android.mjs ../ud) 2>&1 | tee ud/android-proeve.txt; exit ${PIPESTATUS[0]}

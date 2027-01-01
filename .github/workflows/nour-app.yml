@@ -9,7 +9,8 @@ on:
     inputs:
       fra: { description: "Kun den ældre Android: nummeret på en kørsel, der allerede har bygget appen", type: string, default: "" }
       aeldre: { description: "Hvilke ældre Android, med komma imellem. Tom er dem alle", type: string, default: "" }
-concurrency: { group: "nour-app${{ inputs.fra && '-aeldre' || '' }}", cancel-in-progress: true }
+      abe: { description: "Sammen med fra: 9.000 tilfældige tryk uden net i stedet for den almindelige prøve. Skriv ja", type: string, default: "" }
+concurrency: { group: "nour-app${{ inputs.fra && '-aeldre' || '' }}${{ inputs.abe && '-abe' || '' }}", cancel-in-progress: true }
 permissions: { contents: write, actions: read }
 jobs:
   side:
@@ -65,7 +66,8 @@ jobs:
     needs: android
     if: ${{ !cancelled() && (inputs.fra || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
+    env: { ABE: "${{ inputs.abe }}" }
     strategy: { fail-fast: false, matrix: { api: "${{ fromJSON(format('[{0}]', inputs.aeldre || '30, 31, 33')) }}" } }
     steps:
       - uses: actions/checkout@v4
@@ -133,6 +135,6 @@ jobs:
       # Kun én commit uden historik, så testfilerne aldrig fylder i projektet. Appen er for stor til én fil på GitHub og bliver delt.
       - run: |
           cd ud; [ -f android/MitNour-test.apk ] && (cd android && split -b 90m -d MitNour-test.apk MitNour-test.apk.del && sha256sum MitNour-test.apk > MitNour-test.sha256 && rm MitNour-test.apk)
-          G=nour-app-${{ inputs.fra && 'aeldre' || 'proeve' }}; git init -q -b $G; git config user.name app; git config user.email app@users.noreply.github.com
+          G=nour-app-${{ inputs.abe && 'abe' || inputs.fra && 'aeldre' || 'proeve' }}; git init -q -b $G; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Seneste prøve af Mit Nour-appen (${GITHUB_SHA::7})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $G
