@@ -1,6 +1,7 @@
 /** Taler direkte med siden inde i appen. Til telefoner, hvor Androids indbyggede browser er ældre, end puppeteer kan tale med. Samme navne som i puppeteer, men kun det, prøven bruger. */
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
-export async function forbind(adresse) {
+/** finger(x, y) trykker på skærmen på samme måde som en rigtig finger. Den indbyggede browser fra 2021 svarer ikke på tryk, der sendes gennem browseren selv. */
+export async function forbind(adresse, finger) {
   const liste = await (await fetch(adresse + "/json", { signal: AbortSignal.timeout(8000) })).json(), side = liste.find((x) => x.type === "page" && x.webSocketDebuggerUrl); if (!side) return null;
   const ws = new WebSocket(side.webSocketDebuggerUrl); await new Promise((ok, nej) => { ws.onopen = ok; ws.onerror = () => nej(new Error("ingen forbindelse")); setTimeout(() => nej(new Error("svarer ikke")), 8000); });
   let nr = 0, url = side.url; const venter = new Map(), fejl = [];
@@ -29,8 +30,7 @@ export async function forbind(adresse) {
       return {
         evaluate: (f) => evaluate(`(${f})(document.querySelector(${JSON.stringify(s)}))`),
         async tap() {
-          const [x, y] = await evaluate((q) => { const b = document.querySelector(q).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, s);
-          await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+          await finger(await evaluate((q) => { const b = document.querySelector(q).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, hoejde: innerHeight, k: devicePixelRatio }; }, s));
         },
       };
     },

@@ -6,10 +6,14 @@ on:
     branches: [claude/nour-butik]
     paths-ignore: ["butik/**", "README.md"]
   workflow_dispatch:
-concurrency: { group: nour-app, cancel-in-progress: true }
-permissions: { contents: write }
+    inputs:
+      fra: { description: "Kun den ældre Android: nummeret på en kørsel, der allerede har bygget appen", type: string, default: "" }
+      aeldre: { description: "Hvilke ældre Android, med komma imellem. Tom er dem alle", type: string, default: "" }
+concurrency: { group: "nour-app${{ inputs.fra && '-aeldre' || '' }}", cancel-in-progress: true }
+permissions: { contents: write, actions: read }
 jobs:
   side:
+    if: ${{ !inputs.fra }}
     runs-on: ubuntu-latest
     outputs: { gren: "${{ steps.s.outputs.gren }}" }
     steps:
@@ -59,15 +63,16 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-android
   aeldre: # Android 11 med den indbyggede browser fra 2020 (appen siger, hvordan den bliver opdateret). Android 12 med den fra 2021 og Android 13 med den fra 2023: dér skal alt virke
     needs: android
+    if: ${{ !cancelled() && (inputs.fra || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { api: [30, 31, 33] } }
+    strategy: { fail-fast: false, matrix: { api: "${{ fromJSON(format('[{0}]', inputs.aeldre || '30, 31, 33')) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/download-artifact@v4
-        with: { name: android, path: hent }
+        with: { name: android, path: hent, run-id: "${{ inputs.fra || github.run_id }}", github-token: "${{ github.token }}" }
       - run: mkdir ud && mv hent/MitNour-test.apk ud/ && bash proev/simulator.sh ${{ matrix.api }}
       - if: always()
         run: rm -f ud/MitNour-test.apk ud/google-*
@@ -128,6 +133,6 @@ jobs:
       # Kun én commit uden historik, så testfilerne aldrig fylder i projektet. Appen er for stor til én fil på GitHub og bliver delt.
       - run: |
           cd ud; [ -f android/MitNour-test.apk ] && (cd android && split -b 90m -d MitNour-test.apk MitNour-test.apk.del && sha256sum MitNour-test.apk > MitNour-test.sha256 && rm MitNour-test.apk)
-          git init -q -b nour-app-proeve; git config user.name app; git config user.email app@users.noreply.github.com
+          G=nour-app-${{ inputs.fra && 'aeldre' || 'proeve' }}; git init -q -b $G; git config user.name app; git config user.email app@users.noreply.github.com
           git add -A; git commit -qm "Seneste prøve af Mit Nour-appen (${GITHUB_SHA::7})"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" nour-app-proeve
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $G

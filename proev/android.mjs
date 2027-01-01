@@ -12,13 +12,18 @@ let bad = 0;
 const check = (ok, what, more = "") => { console.log(`${ok ? "OK  " : "FEJL"} ${what} ${more}`); if (!ok) bad++; };
 const shot = (n) => { try { fs.writeFileSync(`${ud}/a-${n}.png`, adb("exec-out", "screencap", "-p")); } catch { /* telefonen har travlt */ } };
 const front = () => new RegExp(ID).test(sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' || true"));
+/** Et rigtigt tryk på skærmen. Siden begynder under telefonens øverste bjælke på Android 14 og ældre */
+const finger = ({ x, y, hoejde, k }) => {
+  const H = +sh("wm size").match(/x(\d+)/)[1], b = sh("dumpsys window | grep -i 'STATUS_BAR' | grep -m1 -o 'frame=\\[[0-9,]*\\]\\[[0-9,]*\\]' || true").match(/\]\[\d+,(\d+)\]/), top = hoejde * k > H - 20 ? 0 : b ? +b[1] : Math.round(24 * k);
+  sh(`input tap ${Math.round(x * k)} ${Math.round(top + y * k)}`);
+};
 /** Forbinder til siden inde i appen. Kun muligt i testudgaven. */
 async function page() {
   for (let i = 0; i < 40; i++) {
     const pid = sh(`pidof ${ID} || true`);
     if (pid) try {
       adb("forward", "tcp:9222", `localabstract:webview_devtools_remote_${pid}`);
-      if (API < 34) { const g = await forbind("http://127.0.0.1:9222"); if (g) return g; throw new Error("ikke klar"); }
+      if (API < 34) { const g = await forbind("http://127.0.0.1:9222", finger); if (g) return g; throw new Error("ikke klar"); }
       const b = await Promise.race([puppeteer.connect({ browserURL: "http://127.0.0.1:9222", defaultViewport: null, protocolTimeout: 90_000 }), wait(15_000).then(() => { throw new Error("svarer ikke"); })]), p = (await b.pages())[0];
       if (p) { p.done = () => b.disconnect(); return p; }
     } catch { /* ikke klar endnu */ }
