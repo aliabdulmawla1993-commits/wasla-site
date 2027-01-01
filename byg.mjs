@@ -45,6 +45,8 @@ const ord = (t) => t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u06
 const fem = (w) => w.slice(0, Math.max(0, w.length - 4)).map((_, i) => w.slice(i, i + 5).join(" ")), koran = new Set();
 for (let n = 1; n <= 114; n++) for (const v of JSON.parse(fs.readFileSync(path.join(www, `cases/nour-quran/${n}.json`), "utf8"))) for (const x of fem(ord(v.a))) koran.add(x);
 const talt = new Set(json("ar/index.json")), citat = json("ar/tekster.json").filter((x) => talt.has(x.id) && !uindtalt.includes(x.id) && fem(ord(x.text)).some((y) => koran.has(y))).map((x) => x.id);
+// Korte citater (to ord eller flere i anførselstegn) må heller ikke være med i den udgave, der sendes. Almindelige vendinger på to-tre ord er undtaget
+if (process.env.UDGIV) { const hele = []; for (let n = 1; n <= 114; n++) for (const v of JSON.parse(fs.readFileSync(path.join(www, `cases/nour-quran/${n}.json`), "utf8"))) hele.push(` ${ord(v.a).join(" ")} `); for (const x of json("ar/tekster.json")) if (talt.has(x.id)) for (const [, q] of x.text.matchAll(/["«“]([^"»”]+)["»”]/g)) { const w = ord(q).join(" "); if (w.includes(" ") && !["ان شاء الله", "بسم الله", "الحمد لله", "هذا ربي"].includes(w) && hele.some((v) => v.includes(` ${w} `))) citat.push(x.id); } }
 if (citat.length) stop(`computerstemmen citerer Koranen på arabisk i ${citat.join(", ")}`);
 
 // Første udgave har kun det fra Koranen, vi kan vise en tilladelse til: den arabiske tekst (Tanzil, CC BY 3.0) og oversættelser, noter og forklaringer fra QuranEnc.com, uændret.
