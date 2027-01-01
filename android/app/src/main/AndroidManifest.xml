@@ -40,6 +40,16 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+        <!-- Androids hjælpepakke henter ellers en skrifttype med emojier gennem Google Play-tjenester, når appen åbner. Siden bruger telefonens egne, og appen kan blive lukket, hvis tjenesten bliver opdateret imens -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
     </application>
 
     <!-- Internettet bruges kun til ris og ros -->
