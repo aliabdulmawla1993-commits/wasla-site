@@ -156,3 +156,4 @@ print('OK',ok,'FEJL',len(ned),ned);sys.exit(1 if ned else 0)
 # historiernes egne sider sammen med den nye oplæsning og oversættelserne (nour-v60)
 
 # 1.1.2027 kl. 11.30: igen efter rettelserne på arabisk
+# nour-klar 1.1 kl. 20

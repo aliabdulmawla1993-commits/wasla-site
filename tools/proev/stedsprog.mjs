@@ -10,9 +10,10 @@ const besoeg=async(navn,loc,tz,facit,{foer='',ua='',sti='#top',igen=null}={})=>{
 const DK='Europe/Copenhagen';
 await besoeg('dansk telefon i Danmark','da-DK',DK,'da');await besoeg('dansk telefon i Spanien','da-DK','Europe/Madrid','da');
 await besoeg('engelsk telefon i Danmark','en-GB',DK,'en',{igen:'Europe/Istanbul'});await besoeg('amerikansk telefon i Danmark','en-US',DK,'en');await besoeg('tysk telefon i Danmark, og så i Berlin','de-DE',DK,'da',{igen:'Europe/Berlin'});await besoeg('engelsk telefon i Danmark, har brugt siden på dansk før','en-GB',DK,'da',{foer:`localStorage.setItem('nour_film','{}')`});await besoeg('engelsk telefon i London','en-GB','Europe/London','en',{igen:DK});await besoeg('engelsk telefon i New York','en-US','America/New_York','en');
-await besoeg('tysk telefon i Berlin','de-DE','Europe/Berlin','en');await besoeg('somalisk telefon i Danmark','so-SO',DK,'da');await besoeg('norsk telefon i Oslo','nb-NO','Europe/Oslo','da');await besoeg('svensk telefon i Malmø','sv-SE','Europe/Stockholm','en');
+await besoeg('tysk telefon i Berlin','de-DE','Europe/Berlin','en');await besoeg('somalisk telefon i Danmark','so-SO',DK,'da');await besoeg('norsk telefon i Oslo','nb-NO','Europe/Oslo','en');await besoeg('svensk telefon i Malmø','sv-SE','Europe/Stockholm','en');
 await besoeg('arabisk telefon i Danmark','ar-LB',DK,'ar');await besoeg('tyrkisk telefon i Berlin','tr-TR','Europe/Berlin','tr');await besoeg('kurdisk telefon','ku-TR','Europe/Berlin','ku');
 await besoeg('har brugt siden før på dansk, nu i Tyrkiet','en-GB','Europe/Istanbul','da',{foer:`localStorage.setItem('nour_film','{}')`});await besoeg('har selv valgt arabisk','en-GB','Europe/London','ar',{foer:`localStorage.setItem('nour_lang','ar')`});
 await besoeg('Googles robot','en-US','America/Los_Angeles','da',{ua:'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'});
+await besoeg('engelsk telefon i Danmark, kun brugt gennemlæsningen','en-GB',DK,'en',{foer:`localStorage.setItem('nour_gl','da');localStorage.setItem('nour_gl_da','{}')`});
 await besoeg('link med sprog','en-GB',DK,'tr',{sti:'?sprog=tr#top'});
 console.log('STEDSPROG OK',ok,'FEJL',ned.length);ned.forEach(x=>console.log(' -',x));process.exit(ned.length?1:0);
