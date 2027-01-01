@@ -1,6 +1,6 @@
 MIT NOUR: DET, DER MANGLER ET JA (1. januar 2027)
 
-Mit Nour (https://mitnour.com) er en gratis side uden reklamer med godnathistorier, duaer, Koranen og spil for muslimske børn og deres familier. Fire ting er færdige og prøvet, men ikke lagt op. De venter på jer. Svar kun på de punkter, du ikke allerede har svaret på. Kan du ikke åbne koden, så svar ud fra teksten her.
+Mit Nour (https://mitnour.com) er en gratis side uden reklamer med godnathistorier, duaer, Koranen og spil for muslimske børn og deres familier. Fem ting er færdige og prøvet, men ikke lagt op. De venter på jer. Svar kun på de punkter, du ikke allerede har svaret på. Kan du ikke åbne koden, så svar ud fra teksten her.
 
 A. STEMME OG OVERSÆTTELSER (den næste udgave)
 Koden: https://github.com/aliabdulmawla1993-commits/wasla-site/compare/mitnour...claude/nour-naeste
@@ -28,6 +28,16 @@ Koden: https://github.com/aliabdulmawla1993-commits/wasla-site/compare/claude/no
 D. DEN ENGELSKE FORKLARING TIL KORANENS VERS
 Al-Mukhtasar på engelsk (Tafsir Center for Quranic Studies) har været på siden siden 25. december. Den findes ikke hos QuranEnc.com, og vi har ikke fundet nogen vilkår for at bruge den. Forslag: Den bliver taget af i næste udgave, og vi spørger udgiveren om lov. Danske og engelske besøgende har stadig den engelske oversættelse med noter, og de fem andre sprog beholder deres forklaring.
 
+E. SEKS KORTE FORKLARINGER PÅ ARABISK
+Ved seks duaer stod de samme ord to gange på den arabiske side. Nu står der en forklaring med lette ord, ligesom ved de andre duaer:
+1. Før toilettet (Bukhari 142): "يا الله، احمني من الجن الأشرار."
+2. Når man hilser (Muslim 54): "أدعو لكم بالسلام."
+3. For at lære mere (Koranen 20:114): "يا رب، علّمني المزيد."
+4. For mor og far (Koranen 17:24): "يا رب، ارحم أمي وأبي كما اعتنيا بي في صغري."
+5. Det gode i begge liv (Koranen 2:201): "يا رب، أعطنا الخير في الدنيا والخير في الآخرة، واحمنا من النار."
+6. Når man er bange eller ked af det, og i spil nr. 9 (Koranen 3:173): "يكفينا الله، وهو خير من نتوكل عليه."
+De er også med på siden til gennemlæsning, så en islamkyndig kan rette dem.
+
 PRØVET: hele siden på syv sprog og i browserne fra iPhone, Android og Firefox uden fejl, også med slukket skærm. Ikke prøvet på en rigtig telefon.
 
 Nævn kun fejl, og skriv den rettede ordlyd. Højst 150 ord på dansk. Slut med de her linjer:
@@ -35,3 +45,4 @@ A. STEMME OG OVERSÆTTELSER: UDGIV JA eller NEJ
 B. SPIL NR. 9: UDGIV JA eller NEJ
 C. KALENDERENS TEKSTER: JA eller NEJ. SIDEN: JA eller NEJ. UDEN ISLAMKYNDIG: JA eller NEJ
 D. ENGELSK FORKLARING: TAG AF eller LAD STÅ
+E. ARABISKE FORKLARINGER: JA eller NEJ

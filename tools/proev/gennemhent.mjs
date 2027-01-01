@@ -10,12 +10,12 @@ for(const l of Object.keys(D)){const g=await B.side('about:blank');await g.ev(`l
  const o=JSON.parse(await g.ev(`(async()=>{const T=t=>t?((window.NOUR_T&&NOUR_T(t))||t):'',t=e=>e?e.textContent.replace(/\\s+/g,' ').trim():'';
   const sp=await import(document.querySelector('script[src*="/nour/spil.js"]').src);
   return JSON.stringify({dir:document.documentElement.dir||'ltr',
-   duaer:DUAS.map((d,i)=>({id:'dua-'+i,t:DUAIC[i]+' '+T(d.w),a:d.ar,u:d.tr,d:'${l}'==='ar'?[]:[T(d.da)],k:T(d.s)})),
+   duaer:DUAS.map((d,i)=>({id:'dua-'+i,t:DUAIC[i]+' '+T(d.w),a:d.ar,u:d.tr,d:[T(d.da)],k:T(d.s)})),
    hadith:HAD.map((h,i)=>({id:'hadith-'+i,t:'',a:h.ar,d:['${l}'==='ar'?'':T(h.q),T(h.l)].filter(Boolean),k:T(h.s)})),
    islam:[...document.querySelectorAll('#islam .fi')].map((d,i)=>({id:'islam-'+i,t:t(d.querySelector('h3')),d:[...d.querySelectorAll('p:not(.src)')].map(t),k:t(d.querySelector('.src span'))})),
    ordbog:[...document.querySelectorAll('#ordbog .card')].map((d,i)=>({id:'ord-'+i,t:t(d.querySelector('h3')),d:[...d.querySelectorAll('p')].map(t)})),
    quiz:QZ.flatMap((L,n)=>L.map((q,i)=>({id:'quiz-'+n+'-'+i,t:T(q.q),d:[T(q.o[q.a]),T(q.e)],f:q.o.filter((x,j)=>j!==q.a).map(T)}))),
-   dhikr:sp.REJSER.map(r=>({id:'dhikr-'+r.id,t:r.ic+' '+T(r.t),a:r.o.map(x=>x.ar).join(' · '),u:r.o.map(x=>x.tr).join(' · '),d:[...('${l}'==='ar'?[]:r.o.map(x=>T(x.da))),T(r.f),T(r.k)].filter(Boolean),k:T(r.s)}))})})()`));
+   dhikr:sp.REJSER.map(r=>({id:'dhikr-'+r.id,t:r.ic+' '+T(r.t),a:r.o.map(x=>x.ar).join(' · '),u:r.o.map(x=>x.tr).join(' · '),d:[...r.o.map(x=>T(x.da)),T(r.f),T(r.k)].filter(Boolean),k:T(r.s)}))})})()`));
  o.historier=D[l].H.map(h=>({id:h.id,t:h.h3,d:h.dele.filter(x=>x.p).map(x=>x.p),q:h.qa,l:h.laerde.length?h.laerde:undefined,a:h.vers,v:h.versT,k:h.kilde}));const r=R(l);if(r)o.ramadan=r;
  const S=['ramadan','historier','duaer','hadith','islam','ordbog','quiz','dhikr'],j={sprog:l,dir:o.dir,dele:S.filter(s=>o[s]).map(s=>[s,o[s]])};const tom=j.dele.flatMap(x=>x[1]).filter(x=>!x.d&&!x.a||/undefined|null|NaN/.test(JSON.stringify(x)));
  fs.writeFileSync(`${ud}/gennemlaes/${l}.json`,JSON.stringify(j));console.log(l,j.dele.map(([s,x])=>s+' '+x.length).join(', '),Math.round(fs.statSync(`${ud}/gennemlaes/${l}.json`).size/1024)+' KB','tomme:',tom.map(x=>x.id).join(' '),g.er.join(' ').slice(0,200));await B.send('Target.closeTarget',{targetId:g.targetId})}
