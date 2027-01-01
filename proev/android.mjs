@@ -76,8 +76,8 @@ const ms = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(
 p.done(); sh("input keyevent 26"); await wait(2500); check(/mWakefulness=(Asleep|Dozing)/.test(sh("dumpsys power | grep mWakefulness=")), "telefonen er låst");
 await wait(55_000);
 p = await page(); const b = await lyd(p); check(b.spor, "hele historien er samlet til ét spor"); check(!b.pause && (b.del > a.del || b.tid > a.tid + 30) && b.skjult, "stemmen fortsætter med låst telefon i 55 sekunder", JSON.stringify(b));
-/** Et tryk på låseskærmen skal virke, men en simulator med travlt kan være nogle sekunder om det. Tiden bliver skrevet, så man kan se forskel på langsomt og tabt. */
-const knap = async (hvad, sket) => { const t0 = Date.now(); sh(API < 33 ? `input keyevent ${{ pause: 127, play: 126, next: 87 }[hvad]}` : `cmd media_session dispatch ${hvad}`); for (;;) { await wait(500); const t = ((Date.now() - t0) / 1000).toFixed(1); if (await sket()) return [true, `efter ${t} s`]; if (+t > 15) return [false, `ikke sket efter ${t} s`]; } };
+/** På Android 12 og ældre sender knapperne på låseskærmen den samme besked som her, og fra Android 13 går de gennem telefonens medieafspiller. Et tryk på låseskærmen skal virke, men en simulator med travlt kan være nogle sekunder om det. Tiden bliver skrevet, så man kan se forskel på langsomt og tabt. */
+const knap = async (hvad, sket) => { const t0 = Date.now(); sh(API < 33 ? `am startservice -n ${ID}/.LydService -a ${hvad === "next" ? "nexttrack" : hvad}` : `cmd media_session dispatch ${hvad}`); for (;;) { await wait(500); const t = ((Date.now() - t0) / 1000).toFixed(1); if (await sket()) return [true, `efter ${t} s`]; if (+t > 15) return [false, `ikke sket efter ${t} s`]; } };
 // Simulatoren med Android 12 falder helt i søvn, så snart stemmen holder pause, og så kan prøven ikke tale med den. En rigtig telefon bliver vækket af trykket
 if (API < 33) sh("echo proeve > /sys/power/wake_lock");
 { const [ok, tid] = await knap("pause", async () => (await lyd(p)).pause); check(ok, "pause fra låseskærmen", tid); }
