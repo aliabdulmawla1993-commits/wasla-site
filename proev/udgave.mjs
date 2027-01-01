@@ -3,7 +3,9 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
 const ud = process.argv[2], ID = "com.mitnour.app";
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 }), sh = (c) => adb("shell", c).toString().trim(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Simulatoren kan være væk et øjeblik, når maskinen har travlt. Så ventes der, og der prøves igen */
+const adb = (...a) => { for (let i = 0; ; i++) try { return execFileSync("adb", a, { maxBuffer: 1 << 28 }); } catch (e) { if (i > 4 || !/device offline|: closed|no devices|device .*not found/.test(String(e.stderr))) throw e; execFileSync("sleep", ["4"]); try { execFileSync("adb", ["reconnect", "offline"], { stdio: "ignore" }); execFileSync("timeout", ["60", "adb", "wait-for-device"]); } catch { /* prøv igen */ } } };
+const sh = (c) => adb("shell", c).toString().trim(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 const check = (ok, hvad, mere = "") => { console.log(`${ok ? "OK  " : "FEJL"} ${hvad} ${mere}`); if (!ok) bad++; };
 const shot = (n) => fs.writeFileSync(`${ud}/u-${n}.png`, adb("exec-out", "screencap", "-p"));

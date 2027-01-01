@@ -5,7 +5,9 @@ import puppeteer from "puppeteer-core";
 import { forbind } from "./gammel.mjs";
 
 const ud = process.argv[2], ID = "com.mitnour.app";
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 }), sh = (c) => adb("shell", c).toString().trim();
+/** Simulatoren kan være væk et øjeblik, når maskinen har travlt. Så ventes der, og der prøves igen */
+const adb = (...a) => { for (let i = 0; ; i++) try { return execFileSync("adb", a, { maxBuffer: 1 << 28 }); } catch (e) { if (i > 4 || !/device offline|: closed|no devices|device .*not found/.test(String(e.stderr))) throw e; execFileSync("sleep", ["4"]); try { execFileSync("adb", ["reconnect", "offline"], { stdio: "ignore" }); execFileSync("timeout", ["60", "adb", "wait-for-device"]); } catch { /* prøv igen */ } } };
+const sh = (c) => adb("shell", c).toString().trim();
 const API = +sh("getprop ro.build.version.sdk");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
