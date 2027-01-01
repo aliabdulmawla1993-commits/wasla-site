@@ -1,1 +1,1 @@
-muslim,dua,hadith,qibla,ramadan,bøn,sura,arabisk,profeter,salah,familie,tafsir,eid,islam,quran
+muslim,dua,hadith,qibla,ramadan,bøn,sura,arabisk,profeter,salah,familie,dhikr,eid,islam,quran

@@ -7,12 +7,12 @@ BEDTIME STORIES
 • The source is given under every story
 
 THE QURAN
-• All 114 surahs with Arabic text and translation into English, Urdu, Persian, Kurdish and Turkish
+• All 114 surahs with Arabic text and translation into English, Urdu, Persian, Kurdish (Sorani) and Turkish
 • Hide the text and practise knowing the verses by heart
 
 PRAYER TIMES AND QIBLA
 • Worked out on your phone from your approximate location or a Danish city
-• Reminders for the prayers you choose. From Android 14 you can allow exact reminders. Without that permission a reminder can be late
+• Reminders for the prayers you choose. Open the app at least once a week to keep them coming. From Android 14 you can allow exact reminders. Without that permission a reminder can be late
 • The direction of the Kaaba with your phone's compass
 
 PLAY AND LEARN
@@ -25,6 +25,6 @@ SAFE FOR THE FAMILY
 • All content is inside the app and works without internet
 • Links out of the app are behind a parental gate
 
-The app is in Danish, English, Arabic, Urdu, Persian, Kurdish and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Arabic letters, words and numbers are spoken by the phone's own Arabic voice, if it has one. The Quran is text and is never read by an artificial voice.
+The app is in Danish, English, Arabic, Urdu, Persian, Kurdish (Kurmanji) and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Arabic letters, words and numbers are spoken by the phone's own Arabic voice, if it has one. The same AI voice reads the duas and hadith in Danish and English, and some of the duas are verses from the Quran. The surahs themselves are text only and are not read aloud.
 
 The sources of the stories are given. The app has not yet been reviewed by an imam or a teacher of Islam. If you spot a mistake, write to us in the app.

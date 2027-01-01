@@ -7,12 +7,12 @@ GODNATHISTORIER
 • Kilden står under hver historie
 
 KORANEN
-• Alle 114 suraer med arabisk tekst og oversættelse til engelsk, urdu, persisk, kurdisk og tyrkisk (ikke dansk endnu)
+• Alle 114 suraer med arabisk tekst og oversættelse til engelsk, urdu, persisk, kurdisk (sorani) og tyrkisk (ikke dansk endnu)
 • Skjul teksten, og øv jer i at kunne versene udenad
 
 BØNNETIDER OG QIBLA
 • Regnet ud på telefonen efter jeres omtrentlige placering eller en dansk by
-• Påmindelser om de bønner, I selv vælger
+• Påmindelser om de bønner, I selv vælger. Åbn appen mindst én gang om ugen, så fortsætter de
 • Retningen til Kaaba med telefonens kompas
 
 LEG OG LÆR
@@ -25,6 +25,6 @@ TRYGT FOR FAMILIEN
 • Alt indhold ligger i appen og virker uden internet
 • Links ud af appen ligger bag en forældrelås
 
-Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en AI-genereret version af Alis stemme (Ali står bag Mit Nour). På de andre sprog er de tekst. De arabiske bogstaver, ord og tal bliver sagt af telefonens egen arabiske stemme, hvis den har en. Koranen er tekst og bliver aldrig læst op af en kunstig stemme.
+Appen er på dansk, engelsk, arabisk, urdu, persisk, kurdisk (kurmanji) og tyrkisk. Historierne bliver læst op på dansk, engelsk og arabisk med en AI-genereret version af Alis stemme (Ali står bag Mit Nour). På de andre sprog er de tekst. De arabiske bogstaver, ord og tal bliver sagt af telefonens egen arabiske stemme, hvis den har en. Den samme AI-stemme læser duaer og hadith op på dansk og engelsk, og nogle af duaerne er vers fra Koranen. Selve suraerne er kun tekst og bliver ikke læst op.
 
 Historiernes kilder er angivet. Appen er endnu ikke gennemgået af en imam eller islamlærer. Ser I en fejl, så skriv til os i appen.
