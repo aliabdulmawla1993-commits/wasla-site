@@ -1,6 +1,6 @@
 // alle lydspor på alle sprog: format, længde, og at hver del begynder dér, hvor sporet siger
 import {start,vent} from './cdp.mjs';import fs from 'fs';import {execSync} from 'child_process';
-const B=await start({port:9342});const g=await B.side('http://localhost:8102/nour/?sprog=da#historier');await vent(2000);
+const B=await start({port:9342});const g=await B.side(`http://localhost:${process.argv[2]||8102}/nour/?sprog=da#historier`);await vent(2000);
 let ialt=0,fejl=[];
 for(const l of ['da','en','ar','ur','fa','tr']){if(l!=='da')await g.ev(`NOUR_TALE.vaelg('${l}').then(()=>1)`);await vent(300);
  const r=JSON.parse(await g.ev(`(async()=>{const ud=[];const alle=[...STORIES.map(s=>[s.id,fuld(s).filter(p=>!p.x||HUM[p.id]).map(p=>p.id)]),...HAD.map((h,i)=>['hadith-'+i,['hadith-'+i+'-ar','hadith-'+i+'-da']])];

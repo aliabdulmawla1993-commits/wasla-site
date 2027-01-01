@@ -1,4 +1,4 @@
-"""Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>, kørt i mappen med siden. Grenen står i .github/workflows/skaermtest.yml"""
+"""Skærmen slukket og tændt i iPhone-motoren (WebKit), Firefox og Android-Chrome: film, læs højt, serviceworker.  python3 skaermtest.py <port>, kørt i mappen med siden. Grenen står i .github/workflows/skaermtest.yml. Kørt igen 1.1.2027 på 5ae6b33 (ny arabisk lyd)"""
 import sys,json,urllib.request,urllib.parse
 import glob,os
 # historien om Nuh: alle klip efter hinanden (48 kbit), ni pauser og lidt stilhed til sidst
