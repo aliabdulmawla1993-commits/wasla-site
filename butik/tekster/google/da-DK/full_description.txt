@@ -12,11 +12,11 @@ KORANEN
 
 BØNNETIDER OG QIBLA
 • Regnet ud på telefonen efter jeres omtrentlige placering eller en dansk by
-• Påmindelser om de bønner, I selv vælger
+• Påmindelser om de bønner, I selv vælger. Fra Android 14 kan I give lov til præcise påmindelser. Uden den lov kan beskeden komme for sent
 • Retningen til Kaaba med telefonens kompas
 
 LEG OG LÆR
-• 21 rolige spil og quizzer uden tidspres og uden minuspoint
+• 22 rolige spil og quizzer uden tidspres og uden minuspoint
 • Arabisk fra 0: bogstaver, vokaler, ord og skrivning
 • 12 duaer til hverdagen og 6 hadith med kilde
 

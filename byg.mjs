@@ -55,25 +55,16 @@ let vers = 0;
 for (let n = 1; n <= 114; n++) { const f = path.join(quran, `${n}.json`), v = JSON.parse(fs.readFileSync(f, "utf8")); vers += v.length; fs.writeFileSync(f, JSON.stringify(v.map((x) => ({ ...x, t: "" })))); }
 if (vers !== 6236) stop("Koranens vers er ikke 6236");
 if (!h.includes("QuranEnc.com, uændret")) stop("siden har ikke oversættelserne fra QuranEnc.com (grenen claude/nour-oversaettelser)");
-byt("const recUrl=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;", "const recUrl=()=>'';", "recitationens adresse");
-byt('<button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button>', '<span class="note">Koranen ${s.ref}</span>', "verset under historien");
-byt("  $('#rcv').onclick=e=>{", "  if($('#rcv'))$('#rcv').onclick=e=>{", "knappen ved verset");
-byt("const te=$('#svs .qf');", "const te=$('#svs .qf');te.hidden=!['ar','ur','fa','ku','tr'].includes(window.NOUR_LANG);", "forklaringen ved verset");
-byt('<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>', '${/Koranen/.test(d.s)||!' + indtalte("dua") + '.includes(i)?"":`<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>`}', "duaer fra Koranen");
+if (!h.includes("const RECIT=false;")) stop("recitationen er slået til på siden igen: appen må kun have den med en skriftlig tilladelse, så ret byg.mjs og butiksteksterne");
+h = h.replace(/const recUrl=.*?\.mp3`(:'')?;/, () => "const recUrl=()=>'';");
+byt('${!RECIT&&/Koranen/.test(d.s)?\'\':`<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>`}', '${/Koranen/.test(d.s)||!' + indtalte("dua") + '.includes(i)?"":`<button class="ly" data-i="${i}" data-l="ar">🔊 Arabisk</button>`}', "duaer fra Koranen");
 byt('<button class="ly hl" data-i="${i}" data-l="ar">🔊 Arabisk</button>', '${' + indtalte("hadith") + '.includes(i)?`<button class="ly hl" data-i="${i}" data-l="ar">🔊 Arabisk</button>`:""}', "hadith på arabisk");
-byt('<div class="qctl"><button class="btn b1" id="qall">▶ Afspil hele suraen</button></div>', '<button id="qall" hidden></button>', "afspil suraen");
-byt("<span>Oversættelse</span> · <span>Gentag hvert vers</span></summary>", "<span>Oversættelse</span></summary>", "suraens valg");
-byt('<div class="qctl"><label>Gentag hvert vers <select id="qrep">', '<div hidden><label>Gentag hvert vers <select id="qrep">', "gentagelser");
 byt("<label><input type=\"checkbox\" id=\"qtr\" ${QS.tr?'checked':''}> Udtale</label>", '<input type="checkbox" id="qtr" hidden>', "udtalen");
-byt('<button class="ly ap" data-a="${k+1}">▶</button>', "", "afspil ved verset");
-byt(`const TAFD='<details class="qf">`, `const TAFD='<details class="qf taf">`, "forklaringerne");
-byt("$('#qdn').hidden=window.NOUR_LANG!=='da';const l=QS.ql;", "const l=QS.ql,uden=l==='en';$('#qdn').hidden=uden||window.NOUR_LANG!=='da';$('#qtf').parentElement.hidden=uden;$$('#ayat .taf').forEach(e=>e.hidden=uden);", "forklaringens sprog");
 const ifil = (f, fra, til, navn) => { const p = path.join(www, f), t = fs.readFileSync(p, "utf8"); if (t.split(fra).length !== 2) stop(`${navn}: ${f} er ændret, så ret byg.mjs`); fs.writeFileSync(p, t.replace(fra, () => til)); };
-ifil("nour/film.js", "const r=add('🎧 Hør verset','b2',", "const r=(()=>({}))('🎧 Hør verset','b2',", "verset efter filmen");
-ifil("nour/spil.js", '<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>', '${/^Koranen/.test(DUAS[k].s)||!' + indtalte("dua") + '.includes(k)?"":`<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>`}', "duaspillets knap");
+ifil("nour/spil.js", '${!RECIT&&/^Koranen/.test(DUAS[k].s)?\'\':`<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>`}', '${/^Koranen/.test(DUAS[k].s)||!' + indtalte("dua") + '.includes(k)?"":`<button class="lys" data-h="${k}" aria-label="Hør">🔊</button>`}', "duaspillets knap");
 if (erUindtalt("dhikr")) ifil("nour/dhikr.js", '<button class="btn b2 med" aria-pressed="false">', '<button class="btn b2 med" aria-pressed="false" hidden>', "dhikr uden stemme");
-ifil("nour/spil.js", " stopAll();CUR={stop(){AUD.pause();AUD.onended=null}};AUD.src=recUrl(+m[1],+m[2]);AUD.onended=null;AUD.play().catch(()=>{})}", " stopAll()}", "duaspillets lyd");
 // Teksterne passer til: samme ændring på alle syv sprog. Første stykke er sidens tekst på dansk, som også er nøglen i sproglisterne
+{ const p = path.join(www, "nour/film.js"), t = fs.readFileSync(p, "utf8"), n = t.replace(/(if\(RECIT\)\{)?const r=add\('🎧 Hør verset'/, "if(RECIT){const r=add('🎧 Hør verset'").replace(/(AUD\.play\(\)\.catch\(\(\)=>\{r\.textContent='🎧 Hør verset'\}\)\}\))\}?\}/, "$1}}"); if (!n.includes("if(RECIT){const r=add('🎧 Hør verset'")) stop("verset efter filmen: nour/film.js er ændret, så ret byg.mjs"); fs.writeFileSync(p, n); }
 const SPROG = ["da", "en", "ar", "ur", "fa", "ku", "tr"], fil = (l) => path.join(www, `nour/sprog/${l}.js`);
 const lister = Object.fromEntries(SPROG.map((l) => { const t = fs.readFileSync(fil(l), "utf8"), a = t.indexOf('["'), b = t.lastIndexOf("]") + 1; return [l, { foer: t.slice(0, a), v: JSON.parse(t.slice(a, b)), efter: t.slice(b) }]; }));
 for (const { navn, mangler: slags, fil: hvor, ...par } of JSON.parse(fs.readFileSync(path.join(her, "butik/tekster-i-appen.json"), "utf8"))) {

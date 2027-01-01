@@ -163,6 +163,18 @@ const al = sh(`dumpsys alarm | grep -c ${ID} || true`); check(+al > 10, "telefon
     check((await maa()) === "granted" && !(await vist()) && front(), "efter et ja er knappen væk, og beskederne er lagt om");
   }
   const t = sh(`dumpsys alarm | grep -A4 -E 'RTC_WAKEUP.*${ID}|${ID}.*RTC_WAKEUP' | grep -c 'window=0' || true`); check(+t > 10, "beskederne er lagt til et bestemt tidspunkt", t); }
+// Telefonen genstartes, og appen bliver ikke åbnet: påmindelserne skal stadig ligge der. Og tager man tilladelsen til præcise påmindelser tilbage, skal appen sige det og lægge dem igen uden
+if (API >= 34) {
+  const lagt = (kun) => +sh(`dumpsys alarm | grep -A4 -E 'RTC_WAKEUP.*${ID}|${ID}.*RTC_WAKEUP' | grep -c '${kun}' || true`);
+  await wait(6000); p.done(); adb("reboot"); await wait(15_000); adb("wait-for-device"); for (let i = 0; i < 90 && sh("getprop sys.boot_completed || true") !== "1"; i++) await wait(2000);
+  let n = 0; for (let i = 0; i < 40 && n <= 10; i++) { await wait(3000); n = lagt("window=0"); }
+  check(n > 10, "efter en genstart ligger påmindelserne der stadig, uden at appen er åbnet", String(n));
+  sh("settings put system screen_off_timeout 1800000; wm dismiss-keyguard; input keyevent 82");
+  sh(`cmd appops set ${ID} SCHEDULE_EXACT_ALARM deny`); await wait(4000); const uden = lagt("window="); p = await start(); await p.evaluate(() => { location.hash = "bon"; }); await wait(5000);
+  const r = await p.evaluate(async () => [(await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length, document.querySelector("#tiltiden").offsetParent !== null]); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(600); shot("12e-tilladelse-taget-tilbage");
+  check(r[0] === 60 && r[1] && lagt("window=") > 10, "tages tilladelsen tilbage, siger appen det og lægger påmindelserne igen", `${r[0]}, ${uden} før appen blev åbnet`);
+  sh(`cmd appops set ${ID} SCHEDULE_EXACT_ALARM allow`); await wait(2000); p.done(); p = await start(); await wait(5000); check(lagt("window=0") > 10, "gives den igen, er de præcise igen", String(lagt("window=0")));
+}
 // spol uret frem til lige før den næste bøn
 const naeste = await p.evaluate(() => Math.min(...["fajr", "dhuhr", "asr", "maghrib", "isha"].flatMap((k) => [0, 1].map((d) => +prayTimes(new Date(Date.now() + d * 864e5), ...sted().slice(1))[k])).filter((t) => t > Date.now() + 6e4)));
 p.done(); sh("input keyevent 3");
