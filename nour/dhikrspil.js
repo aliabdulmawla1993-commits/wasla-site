@@ -1,4 +1,4 @@
-/* Syv dhikr-spil, hvert med sin egen bevægelse (det ottende, hoppet, ligger i dhikr.js).
+/* Otte dhikr-spil, hvert med sin egen bevægelse (det niende, hoppet, ligger i dhikr.js).
    Fælles regler: ingen tid, ingen minuspoint, intet kan tabes. Hver handling = én gang ordene. Ingen ansigter, ingen øjne. Verdenerne er fantasi. */
 import {T,K,G,m,mat,env,glow,dots,rng,sph,cyl,cone,ico,box,tor,starGeo,fuse,LINE} from './kit.js?v=9';
 const PI=Math.PI,TAU=PI*2,lerp=(a,b,t)=>a+(b-a)*t,kl=x=>Math.max(0,Math.min(1,x)),bl=x=>x*x*(3-2*x),V3=(x,y,z)=>new T.Vector3(x,y,z),fj=x=>1-Math.pow(1-x,3),hopp=x=>{const e=kl(x);return fj(e)+Math.sin(e*PI)*.18};
@@ -168,4 +168,41 @@ class Have extends Spil{
  tegn(d,t){if(this.selv){const s=d*TAU/.95;this.v-=s;this.sum+=s}if(this.sum>=TAU*.98&&!this.akt&&this.n<this.maal&&this.maa()){this.sum=0;this.selv=0;this.klik()}if(!this.fing&&!this.selv)this.v-=d*.12;const g=this.hj.rotation.z,D=this.v-g;this.hj.rotation.z+=D*(1-Math.exp(-d*16));this.fart=lerp(this.fart||0,Math.min(1,Math.abs(D)*3+(this.akt?.5:0)),1-Math.exp(-d*4));
   const P=this.dr.geometry.attributes.position;this.dv.forEach((q,i)=>{q[0]=(q[0]+d*1.1)%1;const u=q[0];P.setXYZ(i,this.C.x-1.5+q[1]*.6-u*.35,this.C.y+.5-u*u*2.2+(1-u)*.5,this.C.z+q[2])});P.needsUpdate=true;this.dr.material.opacity=this.fart*.95;this.vm.color.set('#6f8f9c').lerp(this.c.set('#3fb0ea'),kl(this.p*1.6+.15));this.pil.visible=!this.brugt&&!this.selv&&this.n<this.maal;this.pil.rotation.z=-(t*.9%1)*.5;this.B.forEach(o=>{const u=o.userData;if(u.t!=null&&t-u.t<1.2)o.scale.setScalar(Math.max(.001,u.k*hopp((t-u.t)/.9)))})}}
 
-export const SPIL={regn:Regn,hav:Hav,nat:Nat,palme:Palme,bjerg:Bjerg,lys:Lys,have:Have};
+/* ---------- dal: stryg sandet væk, så vejen gennem dalen kommer frem ---------- */
+class Dal extends Spil{
+ vej(i){return V3(Math.sin(i*.5)*.85,0,-i*2.15)}
+ byg(){this.fig=null;this.jord(-.02);const S=c=>F(G(m(cyl(1,1.06,.2,9),c,[0,.02,0]),m(cyl(.86,.9,.05,9),'#f1dfb4',[0,.13,0],null,null,{nl:1})));this.sP=[S('#cdb98f'),S('#c4ad84')];
+  const kl_=(a,b,c)=>F(G(m(ico(1,1),a,[0,.9,0],[.4,.7,.1],[1.5,1.9,1.2],{nl:1}),m(ico(1,0),b,[.95,.35,.5],[1,.2,0],.72,{nl:1}),m(ico(1,0),c,[-1,.25,.4],[.3,1.2,.4],.55,{nl:1})));this.kP=[kl_('#a48a70','#b89c7e','#977e67'),kl_('#977f6a','#ac9176','#b89c7e')];this.pP=[F(K.bush({c:'#7fae5c'})),F(K.flowers({n:9,w:1.5,d:1})),F(K.tree({c:'#86b564'}))];
+  const q=rng(21);this.sb=[...Array(34)].map(()=>{const a=q()*TAU,r=Math.sqrt(q())*.7;return[Math.cos(a)*r,Math.sin(a)*r,.3+q()*.16]});const sg=c=>this.sb.map(([x,z,r],i)=>m(sph(r,10),i%4?c:'#dcc495',[x,.15,z],null,[1,.2,1],{nl:1}));this.bP=F(G(...sg('#d8bf8f')));this.kl=G(...sg('#d8bf8f'));this.s.add(this.kl);
+  this.led=new Map();this.z=this.vej(this.n);this.nyt();
+  const by=this.by=G();[[-3.1,'#d9b88c',2],[-1.2,'#e6c79b',2.6],[1.5,'#d2ac80',2.1],[3.4,'#e0bd90',1.7]].forEach(([x,c,h],i)=>{const o=F(K.house({c,h}));o.position.set(x,0,-(i%2)*1.2);by.add(o)});this.vin=[[-3.1,1,1.1],[-1.2,1.2,-.1],[1.5,1.1,1.1],[3.4,1,-.1]].map(p=>{const g=glow('#ffcf7a',2.4,0,p);by.add(g);return g});by.scale.setScalar(1.3);by.position.copy(this.vej(this.maal+5));by.position.x*=.4;this.s.add(by);
+  this.st=[...Array(90)].map(()=>[(q()-.5)*16,q()*5,(q()-.5)*16,.7+q()]);this.sv=dots(90,i=>this.st[i],'#e9d6ac',.17,.7);this.s.add(this.sv);
+  this.gl=glow('#ffe2a0',3.4,0);this.s.add(this.gl);this.fest=V3(0,2,0)}
+ nyt(){const n=this.n;for(let i=Math.max(0,n-3);i<=Math.min(this.maal+4,n+12);i++){if(this.led.has(i))continue;const r=rng(i*71+5),o=G(),p=this.vej(i),u=o.userData;o.position.copy(p);const st=this.sP[i%2].clone();st.rotation.y=r()*3;o.add(st);if(i<this.maal){u.b=this.bP.clone();u.b.visible=i>n;o.add(u.b)}
+   for(const s of[-1,1]){if(i<=this.maal){const k=this.kP[Math.floor(r()*2)].clone();k.position.set(s*(3.9+r()*1.5)-p.x,-.25,(r()-.5)*1.4);k.rotation.y=r()*6;k.scale.set(1.3+r()*.5,1.1+r()*1.3,1.3);o.add(k)}
+    for(let j=0;j<2;j++){const v=j?1:[0,2,1,0][Math.floor(r()*4)],a=this.pP[v].clone(),g=r()*.85+.12;a.position.set(s*(v===2?2.7+r()*.5:v?1.4+j*.6+r()*.5:1.75+r()*.6),0,(r()-.5)*1.6);a.rotation.y=r()*6;a.userData={k:(v===2?.5:v?.6:.42)+r()*.28,g,t:i<n||g<this.q?-9:null};a.scale.setScalar(a.userData.t?a.userData.k:.001);(u.p??=[]).push(a);o.add(a)}}
+   if(i<n)u.t=-9;this.s.add(o);this.led.set(i,o)}
+  for(const[i,o]of this.led)if(i<n-3){this.s.remove(o);this.led.delete(i)}
+  const p=this.vej(n);this.kl.position.copy(p);this.kl.visible=n<this.maal;this.kl.children.forEach((b,i)=>{const[x,z]=this.sb[i];b.position.set(x,.15,z);b.scale.set(1,.2,1);b.visible=true;b.userData={}});this.vaek=0;this.str=0}
+ kam(){const h=this.hoej,z=this.z;if(!z)return;this.sted.set(z.x*.45,h?7:5.2,z.z+(h?8.2:7.6));this.kig.set(z.x*.75,h?.2:.6,z.z-(h?1.9:1.6))}
+ /* et sandkorn glider væk fra fingeren */
+ skub(b,x,z){const u=b.userData;if(u.v)return;const l=Math.hypot(x,z)||1;u.v=[x/l*2.6,z/l*2.6];u.t=0;this.vaek++}
+ fjern(x,z){const L=this.kl.children.filter(b=>!b.userData.v);if(!L.length)return;const b=x==null?L[0]:L.reduce((a,c)=>Math.hypot(c.position.x-x,c.position.z-z)<Math.hypot(a.position.x-x,a.position.z-z)?c:a);this.skub(b,b.position.x||.3,b.position.z)}
+ ned(x,y){this.fing=1;this.sx=[x,y];this.flyt(x,y)}op(){this.fing=0}
+ flyt(x,y){if(!this.fing||this.akt||this.n>=this.maal||this.selv)return;const d=Math.hypot((x-this.sx[0])*this.cam.aspect,y-this.sx[1]);this.sx=[x,y];this.str+=d;const p=this.paa(x,y,this.pl??=new T.Plane(V3(0,1,0),-.15));if(p){const a=p.x-this.kl.position.x,b=p.z-this.kl.position.z;for(const k of this.kl.children)if(d>.004&&Math.hypot(k.position.x-a,k.position.z-b)<.5)this.skub(k,k.position.x-a+(Math.random()-.5)*.4,k.position.z-b+(Math.random()-.5)*.4);
+   /* små hænder rammer ikke altid: et strøg et andet sted på skærmen hjælper også */
+   while(this.str>.16){this.str-=.16;this.fjern(a,b)}}}
+ auto(){if(this.akt||!this.maa()||this.selv||this.n>=this.maal)return false;this.selv=1;return true}
+ tast(){this.auto()}
+ ryd(){const i=this.n;return this.begynd(.55,null,()=>{const o=this.led.get(i);if(o)o.userData.t=this.t;const p=this.vej(i);this.gl.position.copy(p).y+=1.05;this.gt=this.t;this.puf(p.add(V3(0,.3,0)),'#ffe28a',16,.28);this.flytNu=1})}
+ tegn(d,t){if(this.selv){this.str+=d*(this.X.ROLIG?60:34);while(this.str>1){this.str--;this.fjern()}}
+  this.kl.children.forEach(b=>{const u=b.userData;if(!u.v||!b.visible)return;u.t+=d;const e=Math.exp(-d*3);b.position.x+=u.v[0]*d;b.position.z+=u.v[1]*d;u.v[0]*=e;u.v[1]*=e;const k=1-kl(u.t/.75);b.scale.set(k,.2*k,k);if(k<=0)b.visible=false});
+  if(this.vaek>=this.sb.length*.8&&!this.akt&&this.n<this.maal&&this.maa()){this.selv=0;while(this.vaek<this.sb.length)this.fjern();this.ryd()}
+  if(this.flytNu&&!this.akt){this.flytNu=0;const o=this.led.get(this.n);if(o&&o.userData.b)o.userData.b.visible=false;this.nyt()}
+  const m1=this.vej(Math.min(this.n,this.maal+.4)),k=1-Math.exp(-d*2.6);this.z.lerp(m1,k);this.kam();
+  for(const o of this.led.values()){const u=o.userData;for(const a of u.p||[]){const v=a.userData;if(v.t==null&&(u.t!=null||v.g<this.q))v.t=t;if(v.t!=null)a.scale.setScalar(Math.max(.001,v.k*hopp((t-v.t)/.9)))}}
+  const f=this.s.fog;f.near=lerp(8,20,this.q);f.far=lerp(24,75,this.q);
+  const P=this.sv.geometry.attributes.position;this.st.forEach((s,i)=>{s[0]+=d*s[3]*lerp(3.4,.3,this.q);if(s[0]>8)s[0]-=16;P.setXYZ(i,this.z.x+s[0],s[1]+Math.sin(t+i)*.15,this.z.z-2+s[2])});P.needsUpdate=true;this.sv.material.opacity=.75*(1-this.q);
+  const g=this.gt!=null?(t-this.gt)/.9:1;this.gl.material.opacity=g<1?.75*(1-g):0;this.vin.forEach((v,i)=>v.material.opacity=.75*kl(this.p*5-3.2-i*.3));this.fest.set(this.z.x,2.2,this.z.z-1.5);this.sol.position.set(this.z.x+7,15,this.z.z+7);this.sol.target.position.copy(this.z)}}
+
+export const SPIL={dal:Dal,regn:Regn,hav:Hav,nat:Nat,palme:Palme,bjerg:Bjerg,lys:Lys,have:Have};
