@@ -124,7 +124,7 @@ da:'I beholder det, I har betalt for: hjemmeside, domæne, profiler, billeder og
 en:'You keep what you have paid for: website, domain, profiles, photos and video. We help you move it.',
 ar:'تحتفظ بما دفعت ثمنه: الموقع والنطاق والحسابات والصور والفيديو. ونساعدك في نقله.'},S('priser/','prices/')],
 [/fortryd|pengene tilbage|handelsbeting|\brefund|terms (and|of)|شروط|استرداد/i,{
-da:'Intet er bindende, før I siger ja på skrift.',en:'Nothing is binding until you say yes in writing.',ar:'لا شيء ملزم قبل أن توافق كتابيًا.'},'handelsbetingelser.html'],
+da:'Intet er bindende, før I siger ja på skrift. Køber du Sælg selv som privatperson, har du 14 dages fortrydelsesret.',en:'Nothing is binding until you say yes in writing. If you buy the package for selling your own home as a private person, you have 14 days to change your mind.',ar:'لا شيء ملزم قبل أن توافق كتابيًا. وإذا اشتريت باقة بيع بيتك بنفسك كشخص عادي، فلك 14 يومًا للتراجع.'},'handelsbetingelser.html'],
 [/hvordan (betaler|foregår betaling)|betalingsfrist|betalingsbeting|\brater\b|afdrag|delbetal|mobile ?pay|\bhow (do|can) (we|i) pay|\binstall?ments?\b|payment terms|\bpay monthly\b|الدفع|ندفع|أدفع|تقسيط|أقساط/i,{
 da:'Engangskøb: 50 % ved start og 50 % ved levering. Månedspakker og løbende ydelser faktureres hver måned forud med 8 dages betalingsfrist.',
 en:'One-off purchases: 50% when we start and 50% on delivery. Monthly packages and ongoing services are invoiced monthly in advance, with 8 days to pay.',
@@ -140,9 +140,9 @@ da:'I finder tekster, billeder og priser og siger ja til udkastet. Selve opstart
 en:'You find texts, photos and prices, and approve the draft. Getting started takes about half an hour.',
 ar:'عليك تجهيز النصوص والصور والأسعار والموافقة على المسودة. أما البدء نفسه فيأخذ نحو نصف ساعة.'},S('hjemmesider/','websites/'),/moms|bilag|bogf|betal|kode/i],
 [/hvor hurtig er (min|vores)|\b(tjekke?|teste?|måle?) (min|vores) (hjemme)?side|gratis tjek|\bhow fast is (my|our)|\b(check|test) (my|our) (web)?site|free check|فحص (مجاني|موقعي)|سرعة موقعي/i,{
-da:'Skriv jeres adresse. Vi måler hastighed, Google-venlighed og tilgængelighed med Googles eget værktøj, lige her på siden.',
-en:'Enter your address. We measure speed, search readiness and accessibility with Google’s own tool, right here on the page.',
-ar:'اكتب عنوان موقعك. نقيس السرعة والملاءمة لجوجل وسهولة الاستخدام بأداة جوجل نفسها هنا في الصفحة.'},S('tjek/','free-check/')],
+da:'Tag det gratis tjek: Skriv jeres adresse, så måler vi hastighed, Google-venlighed og tilgængelighed med Googles eget værktøj.',
+en:'Take the free check: Enter your address, and we measure speed, search readiness and accessibility with Google’s own tool.',
+ar:'جرّب الفحص المجاني: اكتب عنوان موقعك، فنقيس السرعة والملاءمة لجوجل وسهولة الاستخدام بأداة جوجل نفسها.'},S('tjek/','free-check/')],
 [/(kund|gæst|folk|patient|elev|klient|customers?|guests?|people|clients?|patients?)\w*.{0,24}(book|bestil|reserv|order)|bookingsystem|booking system|\bbook(e|ing)?\b.{0,18}(på|via|on) (min|vores|siden|hjemmesiden|my|our|the site)|(زبائن|للزبائن|عملاء|عملائي|الزبون|العميل|الضيوف|للضيوف).{0,20}(حجز|الحجز|طلب|الطلب)|نظام (ال)?حجز/i,{
 da:'Ja. Op til 5 sider med booking, bestilling eller webshop koster fra 9.495 kr. én gang ekskl. moms. Har I allerede et bookingsystem, kobler vi det på siden. Abonnementet på et betalt bookingsystem er ikke med i prisen.',
 en:'Yes. Up to 5 pages with booking, ordering or a web shop cost from DKK 9,495 one-off excl. VAT. If you already have a booking system, we connect it to the site. The subscription for a paid booking system is not included.',
