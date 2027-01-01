@@ -8,7 +8,7 @@ Alt her er tjekket mod appens kode 1.1.2027. Ændrer appen sig, så ret svarene,
 - Privatlivspolitik: https://mitnour.com/privatliv/ (samme tekst ligger i appen under "Privatliv og kontakt")
 - Udgiver: Sikkertrafikant ApS (navn i butikken: Ali Abdul-Mawla). Kontakt: sikkertrafikant@gmail.com og https://mitnour.com/#mening
 - Forhandler efter EU's regler (DSA): appen er gratis og uden indtægt, men udgiveren er et firma. Det er udgiveren, der svarer på det.
-- Kunstigt lavet indhold: historierne bliver læst op på dansk, engelsk og arabisk af en AI-genereret version af Alis stemme, lavet efter hans egen optagelse og med hans ja. Det står ved hver historie, på filmens første billede og i butiksteksten. Koranen, duaer og hadith på arabisk bliver aldrig læst op af den.
+- Kunstigt lavet indhold: historierne bliver læst op på dansk, engelsk og arabisk af en AI-genereret version af Alis stemme, lavet efter hans egen optagelse og med hans ja. Det står ved hver historie, på filmens første billede og i butiksteksten. Den læser også duaer og hadith op på dansk og engelsk, og fire af duaerne er vers fra Koranen (20:114, 17:24, 2:201 og 3:173). Suraerne, og duaer og hadith på arabisk, bliver ikke læst op af den. To af de arabiske historier har to-tre ord fra Koranen i en replik (historie-ayyub-4 og historie-musa-hav-2).
 - De arabiske bogstaver, stavelser, ord og tal bliver sagt af telefonens egen arabiske stemme, til Ali har indtalt dem (242 korte klip i alt). Appen bruger kun stemmer, der ligger på telefonen, så intet bliver sendt. Har telefonen ingen, siger appen det og viser, hvor den kan hentes. Duaer, hadith og dhikr på arabisk er kun tekst og har ingen lydknap, til de er indtalt. `byg.mjs` tager kun klip med, der er hans egne.
 - Licenser og kilder: egen side i appen (`app/licenser.html`, link nederst på siden om privatliv). Teksterne hentes ved hver bygning.
 
@@ -46,7 +46,7 @@ Alt her er tjekket mod appens kode 1.1.2027. Ændrer appen sig, så ret svarene,
 >
 > All content is inside the app and works in airplane mode. Only the feedback form uses the internet.
 >
-> Voice: the stories are read aloud in Danish, English and Arabic by an artificial voice modelled on the publisher's own voice, with his consent. The app says so. In Urdu, Persian, Kurdish and Turkish the stories are text, and the voice can be set to one of the three languages. The Quran is text only and is never read by the artificial voice. Single Arabic letters, words and numbers are spoken by the phone's own text-to-speech, using only voices stored on the device.
+> Voice: the stories are read aloud in Danish, English and Arabic by an artificial voice modelled on the publisher's own voice, with his consent. The app says so. In Urdu, Persian, Kurdish and Turkish the stories are text, and the voice can be set to one of the three languages. The same voice reads the duas and hadith in Danish and English; some duas are Quran verses in translation. The surahs are text only and are not read aloud. Single Arabic letters, words and numbers are spoken by the phone's own text-to-speech, using only voices stored on the device.
 >
 > Background audio: open Stories, play a story and lock the phone. The voice continues, and the lock screen has a picture and controls.
 >
