@@ -166,6 +166,10 @@ try {
   fs.writeFileSync(`${ud}/google-tider.json`, JSON.stringify(maerk)); console.log("    film:", JSON.stringify(maerk)); p = await page();
 } catch (x) { console.log("    filmen til Google lykkedes ikke:", String(x).slice(0, 300)); p = await page(); }
 
+// ── Hovedtelefonerne tages fra: stemmen holder pause og fortsætter ikke højt i rummet (kræver "adb root" ovenfor, for kun telefonen selv må sende den besked) ──
+await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); await tryk(p, '#stories .sfilm[data-i="2"]'); await hoerbar(p); await wait(1500);
+{ const svar = sh("am broadcast -a android.media.AUDIO_BECOMING_NOISY 2>&1 || true"); let stille = false; for (let i = 0; i < 30 && !(stille = (await lyd(p)).pause); i++) await wait(500); check(stille, "hovedtelefonerne tages fra: stemmen holder pause", stille ? "" : svar); }
+
 p.done(); log();
 check(!/FATAL EXCEPTION.*\n.*Process: com\.mitnour\.app/.test(fs.readFileSync(`${ud}/logcat.txt`, "utf8")), "ingen nedbrud i appen");
 console.log(bad ? `${bad} FEJL` : "ALT OK"); process.exit(bad ? 1 : 0);

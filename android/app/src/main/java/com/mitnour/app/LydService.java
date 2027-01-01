@@ -5,12 +5,15 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Icon;
+import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -19,6 +22,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSObject;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -51,6 +55,14 @@ public class LydService extends Service {
     private MediaSession session;
     private PowerManager.WakeLock vaagen;
     private Bitmap foto;
+
+    /** Bliver hovedtelefonerne taget fra, holder fortællingen pause. Ellers ville den fortsætte højt i rummet. */
+    private final BroadcastReceiver hovedtelefoner = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            if (spiller) knap.accept("pause");
+        }
+    };
 
     static void opdater(Context c, JSObject d) {
         new Handler(Looper.getMainLooper()).post(() -> {
@@ -92,6 +104,7 @@ public class LydService extends Service {
         getSystemService(NotificationManager.class).createNotificationChannel(k);
         vaagen = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mitnour:fortaelling");
         vaagen.setReferenceCounted(false);
+        ContextCompat.registerReceiver(this, hovedtelefoner, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED);
         session = new MediaSession(this, "Mit Nour");
         session.setCallback(new MediaSession.Callback() {
             @Override
@@ -203,6 +216,7 @@ public class LydService extends Service {
     @Override
     public void onDestroy() {
         ur.removeCallbacks(luk);
+        unregisterReceiver(hovedtelefoner);
         if (vaagen.isHeld()) vaagen.release();
         session.release();
         hentet = "";
