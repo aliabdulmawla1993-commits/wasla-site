@@ -4,4 +4,4 @@ wasla-lange-hund.mp4       Film om at dele én lang side op i fem. Strik og filt
 lange-hund-billeder.jpg    Tolv øjeblikke fra filmen
 
 Musik: bluegrass med banjo, kontrabas og fløjt, 208 slag, lavet fra bunden.
-Kilderne ligger i kilde/. Skriften Familjen Grotesk er fra npm (@fontsource). Salonen og prisen på klipningen er opfundet.
+Kilderne ligger i kilde/. Skriften Familjen Grotesk er fra npm (@fontsource). Salonen, prisen, tiden og stedet er opfundet, og det står i filmen.
