@@ -170,10 +170,10 @@ if (API >= 34) {
   let n = 0; for (let i = 0; i < 40 && n <= 10; i++) { await wait(3000); n = lagt("window=0"); }
   check(n > 10, "efter en genstart ligger påmindelserne der stadig, uden at appen er åbnet", String(n));
   sh("settings put system screen_off_timeout 1800000; wm dismiss-keyguard; input keyevent 82");
-  sh(`cmd appops set ${ID} SCHEDULE_EXACT_ALARM deny`); await wait(4000); const uden = lagt("window="); p = await start(); await p.evaluate(() => { location.hash = "bon"; }); await wait(5000);
-  const r = await p.evaluate(async () => [(await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length, document.querySelector("#tiltiden").offsetParent !== null]); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(600); shot("12e-tilladelse-taget-tilbage");
-  check(r[0] === 60 && r[1] && lagt("window=") > 10, "tages tilladelsen tilbage, siger appen det og lægger påmindelserne igen", `${r[0]}, ${uden} før appen blev åbnet`);
-  sh(`cmd appops set ${ID} SCHEDULE_EXACT_ALARM allow`); await wait(2000); p.done(); p = await start(); await wait(5000); check(lagt("window=0") > 10, "gives den igen, er de præcise igen", String(lagt("window=0")));
+  sh(`cmd appops set --uid ${ID} SCHEDULE_EXACT_ALARM deny; cmd appops set ${ID} SCHEDULE_EXACT_ALARM deny`); /* telefonens egen side sætter den for hele appen (uid) */ await wait(4000); const uden = lagt("window="); p = await start(); await p.evaluate(() => { location.hash = "bon"; }); await wait(5000);
+  const r = await p.evaluate(async () => [(await Capacitor.nativePromise("LocalNotifications", "getPending", {})).notifications.length, document.querySelector("#tiltiden").offsetParent !== null, (await Capacitor.nativePromise("LocalNotifications", "checkExactNotificationSetting", {})).exact_alarm]); await p.evaluate(() => document.querySelector("#budk").scrollIntoView({ block: "center" })); await wait(600); shot("12e-tilladelse-taget-tilbage");
+  check(r[0] === 60 && r[1] && r[2] === "denied" && lagt("window=") > 10, "tages tilladelsen tilbage, siger appen det og lægger påmindelserne igen", `${r.join(", ")}, ${uden} før appen blev åbnet, ${lagt("window=")} efter`);
+  sh(`cmd appops set --uid ${ID} SCHEDULE_EXACT_ALARM allow; cmd appops set ${ID} SCHEDULE_EXACT_ALARM allow`); await wait(2000); p.done(); p = await start(); await wait(5000); check(lagt("window=0") > 10, "gives den igen, er de præcise igen", String(lagt("window=0")));
 }
 // spol uret frem til lige før den næste bøn
 const naeste = await p.evaluate(() => Math.min(...["fajr", "dhuhr", "asr", "maghrib", "isha"].flatMap((k) => [0, 1].map((d) => +prayTimes(new Date(Date.now() + d * 864e5), ...sted().slice(1))[k])).filter((t) => t > Date.now() + 6e4)));
