@@ -15,6 +15,7 @@ h1,h2{font-family:Fredoka,Amiri,system-ui,sans-serif;line-height:1.2}h1{font-siz
 a{color:#ffcf6b}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top a,.top button{font:700 15px Nunito,Amiri,sans-serif;color:#f6f1e7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 16px;min-height:44px;text-decoration:none;cursor:pointer}
 .top button[aria-pressed=true]{background:#ffcf6b;color:#2a1d00}.kort{background:#18224f;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px 18px;margin:14px 0}.kort p{margin:0}
 [lang=ar]{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:19px}article[hidden]{display:none}
+/*app*/#laas{background:#18224f;border-radius:16px;padding:14px 16px;margin:10px 0}#laas input{width:74px;font:inherit;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:12px;color:inherit;padding:8px;min-height:44px}#laas button{font:700 16px Nunito,Amiri,sans-serif;background:#ffcf6b;color:#2a1d00;border:0;border-radius:999px;padding:10px 20px;min-height:44px;margin-top:10px;display:block}#laas p{margin:6px 0 0;color:#ffb3b3}/*/app*/
 </style>
 </head>
 <body><main>
@@ -85,6 +86,12 @@ a{color:#ffcf6b}.top{display:flex;justify-content:space-between;align-items:cent
 function vis(l){if(!A.some(function(a){return a.lang===l}))l='en';A.forEach(function(a){a.hidden=a.lang!==l});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});document.documentElement.lang=l}
 var l=(location.search.match(/[?&]l=([a-z]{2})/)||[])[1];if(!l){try{l=localStorage.getItem('nour_lang')}catch(e){}}vis(l||(navigator.language||'da').slice(0,2));
 B.forEach(function(b){b.onclick=function(){vis(b.dataset.l);scrollTo(0,0)}});
-document.getElementById('hjem').onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.host)>0){e.preventDefault();history.back()}}})();
+document.getElementById('hjem').onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.host)>0){e.preventDefault();history.back()}};
+/*app*//* links ud af appen er for voksne, også her */
+var T={da:['For voksne. Regn stykket for at gå videre:','Videre','Ikke rigtigt. Prøv igen.'],en:['For grown-ups. Solve this to continue:','Continue','Not quite. Try again.'],ar:['للكبار. حلّ المسألة للمتابعة:','متابعة','ليس صحيحًا. حاول مرة أخرى.']};
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href^="https:"]');if(!x)return;e.preventDefault();var g=document.getElementById('laas');if(g)g.remove();
+var o=T[document.documentElement.lang]||T.en,a=6+Math.floor(Math.random()*4),b=3+Math.floor(Math.random()*6),f=document.createElement('form'),s=document.createElement('label'),i=document.createElement('input'),k=document.createElement('button'),m=document.createElement('p');
+f.id='laas';f.noValidate=true;s.append(o[0]+' ',Object.assign(document.createElement('bdi'),{textContent:a+' × '+b+' = '}),i);i.inputMode='numeric';i.maxLength=3;i.autocomplete='off';k.textContent=o[1];m.setAttribute('role','status');f.append(s,k,m);(x.closest('li')||x.parentNode).append(f);i.focus();
+f.onsubmit=function(v){v.preventDefault();var n=i.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});if(+n!==a*b){m.textContent=o[2];i.value='';i.focus();return}f.remove();if(window.Capacitor&&Capacitor.nativePromise)Capacitor.nativePromise('Nour','aabn',{url:x.href}).catch(function(){});else open(x.href,'_blank','noopener')}})/*/app*/})();
 </script>
 </body></html>

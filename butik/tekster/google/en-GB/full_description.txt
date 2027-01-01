@@ -16,7 +16,7 @@ PRAYER TIMES AND QIBLA
 • The direction of the Kaaba with your phone's compass
 
 PLAY AND LEARN
-• 22 calm games and quizzes with no time pressure and no minus points
+• 22 calm games and quizzes with no time pressure and no minus points (two need an Arabic voice on the phone)
 • Arabic from scratch: letters, vowels, words and writing
 • 12 everyday duas and 6 hadith with sources
 
@@ -25,6 +25,6 @@ SAFE FOR THE FAMILY
 • All content is inside the app and works without internet
 • Links out of the app are behind a parental gate
 
-The app is in Danish, English, Arabic, Urdu, Persian, Kurdish (Kurmanji) and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Arabic letters, words and numbers are spoken by the phone's own Arabic voice, if it has one. The same AI voice reads the duas and hadith in Danish and English, and some of the duas are verses from the Quran. The surahs themselves are text only and are not read aloud.
+The app is in Danish, English, Arabic, Urdu, Persian, Kurdish (Kurmanji) and Turkish. The stories are read aloud in Danish, English and Arabic by an AI-generated version of Ali's voice (Ali is behind Mit Nour). In the other languages they are text. The Arabic letters, words and numbers are spoken by the phone's own Arabic voice, if it has one. The Danish and English translations of the duas and hadith are read aloud by the same AI voice. Some of the duas are translations of Quran verses. The surahs are text only and are not read aloud.
 
 The sources of the stories are given. The app has not yet been reviewed by an imam or a teacher of Islam. If you spot a mistake, write to us in the app.
