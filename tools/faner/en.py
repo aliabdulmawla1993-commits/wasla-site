@@ -167,9 +167,9 @@ T['foto'] = dict(
 
 T['telefon'] = dict(
     titel='AI phone answering for small businesses | Wasla',
-    besk='The AI phone answers when you are busy or closed, can book appointments and sends you a message. DKK 1,795 a month with 200 minutes, excl. VAT.',
+    besk='The AI phone answers when you are busy or closed and sends you a message. Books in supported systems. DKK 1,795 a month with 200 minutes, excl. VAT.',
     navn='AI phone', over='ydelser', kick='AI phone', h1=('Your phone gets answered', 'even when you are busy.'),
-    lead='When you are with a customer, our AI phone answers. It knows your prices and opening hours, can book appointments and always says it is an AI. You get a message right away.',
+    lead='When you are with a customer, our AI phone answers. It knows your prices and opening hours, can book appointments in booking systems we support, and always says it is an AI. You get a message right away.',
     knapper=[('#kontakt', 'See if it fits you'), ('#priser', 'See the price')], vis='samtale',
     samtale=('Made-up example', [
         ('a', 'The AI phone', 'Hi, you have called Salon Klip. I am the salon’s AI assistant. How can I help?'), ('k', 'The customer', 'What does a men’s haircut cost, and do you have time on Thursday?'),
@@ -252,7 +252,7 @@ T['bog'] = dict(
         ('faq', [
             ('Are you auditors?', 'No. We do the books and get the VAT ready. Your auditor does the annual accounts.'), ('Can you see or use the money in our account?', 'We can see the transactions through your bookkeeping system, but we cannot transfer money.'),
             ('Do you use AI?', 'Yes, to read receipts and suggest entries. Ali checks every entry himself before it is booked.'), ('Who is responsible for the VAT?', 'The business is. That is why you always approve the VAT before it is filed.'),
-            ('Why do you ask who we are?', 'The Danish Anti-Money Laundering Act applies to everyone who does bookkeeping for other businesses. So we need to see ID and know who owns the company before we start.'),
+            ('Why do you ask who we are?', 'We do bookkeeping for other businesses, so the Danish Anti-Money Laundering Act applies to us. That is why we need to see ID and know who owns the company before we start.'),
             ('We are new in Denmark. Can you help?', 'Yes. We explain the rules in Danish, English or Arabic and remind you of the deadlines.')]),
         ('ogsaa', ['priser', 'telefon', 'hjemmesider', 'om'])])
 

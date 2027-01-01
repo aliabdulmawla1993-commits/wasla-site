@@ -143,9 +143,9 @@ T['foto'] = dict(
 
 T['telefon'] = dict(
     titel='AI-telefonpasning til små virksomheder | Wasla',
-    besk='AI-telefonen svarer, når I har travlt eller lukket, kan booke tider og sender jer en besked. 1.795 kr. om måneden med 200 minutter, ekskl. moms.',
+    besk='AI-telefonen svarer, når I har travlt eller lukket, og sender jer en besked. Kan booke i understøttede systemer. 1.795 kr. om måneden ekskl. moms.',
     navn='AI-telefon', over='ydelser', kick='AI-telefon', h1=('Telefonen bliver taget,', 'også når I har travlt.'),
-    lead='Når I står med en kunde, tager vores AI-telefon den. Den kender jeres priser og åbningstider, kan booke tider og siger altid, at den er en AI. I får en besked med det samme.',
+    lead='Når I står med en kunde, tager vores AI-telefon den. Den kender jeres priser og åbningstider, kan booke tider i bookingsystemer, vi understøtter, og siger altid, at den er en AI. I får en besked med det samme.',
     knapper=[('#kontakt', 'Hør, om den passer til jer'), ('#priser', 'Se prisen')], vis='samtale',
     samtale=('Opdigtet eksempel', [
         ('a', 'AI-telefonen', 'Hej, du har ringet til Salon Klip. Jeg er salonens AI-assistent. Hvad kan jeg hjælpe med?'), ('k', 'Kunden', 'Hvad koster en herreklip, og har I tid på torsdag?'),
@@ -244,7 +244,7 @@ T['bog'] = dict(
             ('Kan I se eller bruge pengene på vores konto?', 'Vi kan se posteringerne gennem jeres bogføringssystem, men vi kan ikke overføre penge.'),
             ('Bruger I AI?', 'Ja, til at læse bilagene og foreslå bogføringen. Ali gennemgår selv hver post, før den bliver bogført.'),
             ('Hvem har ansvaret for momsen?', 'Det har virksomheden selv. Derfor godkender I altid momsen, før den bliver indberettet.'),
-            ('Hvorfor spørger I, hvem vi er?', 'Hvidvaskloven gælder for alle, der bogfører for andre virksomheder. Derfor skal vi se legitimation og vide, hvem der ejer virksomheden, før vi går i gang.'),
+            ('Hvorfor spørger I, hvem vi er?', 'Vi bogfører for andre virksomheder og er derfor omfattet af hvidvaskloven. Derfor skal vi se legitimation og vide, hvem der ejer virksomheden, før vi går i gang.'),
             ('Vi er nye i Danmark. Kan I hjælpe?', 'Ja. Vi forklarer reglerne på dansk, engelsk eller arabisk og minder jer om fristerne.')]),
         ('ogsaa', ['priser', 'telefon', 'hjemmesider', 'om'])])
 
