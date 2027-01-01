@@ -40,6 +40,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+        <!-- Androids indbyggede browser må ikke sende målinger til Google fra appen -->
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
+
         <!-- Androids hjælpepakke henter ellers en skrifttype med emojier gennem Google Play-tjenester, når appen åbner. Siden bruger telefonens egne, og appen kan blive lukket, hvis tjenesten bliver opdateret imens -->
         <provider
             android:name="androidx.startup.InitializationProvider"
