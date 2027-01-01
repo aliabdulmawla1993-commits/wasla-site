@@ -68,9 +68,11 @@ if (!IOS) {
     }, 80);
   };
   saet(N, 'mediaSession', { get metadata() { return M }, set metadata(m) { M = m; meld() }, playbackState: 'none', setActionHandler: function (a, h) { if (h) H[a] = h; else delete H[a]; meld() }, setPositionState: function () {} });
-  C.addListener('Nour', 'lydknap', function (e) {
+  /* kommer fra NourPlugin.tilSiden. Ikke C.addListener: den liste kan telefonen nå at tømme, lige når appen åbner */
+  window.addEventListener('nour-knap', function (e) {
     var A = lyd(), k = e.knap;
-    if (H[k]) H[k]({ action: k }); else if (A && k === 'pause') A.pause(); else if (A && k === 'play') A.play();
+    if (H[k]) H[k]({ action: k }); else if (A && k === 'play') A.play();
+    if (k === 'pause' && A && !A.paused) A.pause(); // pause skal altid virke
   });
   D.addEventListener('DOMContentLoaded', function () { var A = lyd(); if (A) ['playing', 'pause', 'ended', 'seeked', 'durationchange', 'ratechange'].forEach(function (h) { A.addEventListener(h, meld) }) });
 }
@@ -98,7 +100,7 @@ if (!('speechSynthesis' in window)) {
   };
   window.SpeechSynthesisUtterance = function (t) { this.text = t; this.rate = 1; this.voice = null; this.lang = '' };
   saet(window, 'speechSynthesis', T);
-  C.addListener('Nour', 'sagt', sagt);
+  window.addEventListener('nour-sagt', sagt);
   var hentStemmer = function () {
     kald('stemmer').then(function (r) {
       STEMMER = (r.stemmer || []).map(function (v) { return { name: v.navn, voiceURI: v.navn, lang: v.sprog, localService: true, default: false } });

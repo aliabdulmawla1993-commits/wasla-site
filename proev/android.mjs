@@ -27,7 +27,7 @@ async function page() {
   throw new Error("Appen svarer ikke");
 }
 const start = async () => { sh(`am force-stop ${ID}; am start -W -n ${ID}/.MainActivity`); const p = await page(); await p.waitForFunction(() => typeof openFilm === "function" && document.querySelector("#budk"), { timeout: 90_000 }); await wait(1500); return p; };
-const log = () => { try { fs.writeFileSync(`${ud}/logcat.txt`, sh("logcat -d -t 9000").split("\n").filter((l) => /mitnour|Capacitor|AndroidRuntime|chromium|lowmemory|DEBUG  |LocalNotif/i.test(l)).join("\n")); } catch { /* telefonen er væk */ } };
+const log = (navn = "logcat") => { try { fs.writeFileSync(`${ud}/${navn}.txt`, sh("logcat -d -t 9000").split("\n").filter((l) => /mitnour|Capacitor|AndroidRuntime|chromium|lowmemory|DEBUG  |LocalNotif|MediaSession/i.test(l)).join("\n")); } catch { /* telefonen er væk */ } };
 for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.log("FEJL prøven stoppede:", x); shot("99-stop"); log(); process.exit(1); });
 const lyd = (p) => p.evaluate(() => ({ tid: +AUD.currentTime.toFixed(1), pause: AUD.paused, spor: AUD.src.startsWith("blob"), del: [...document.querySelectorAll('#film .fbars b')].filter((x) => x.style.width === '100%').length, skjult: document.hidden, src: AUD.src.slice(-40), fejl: AUD.error && AUD.error.code }));
 /** Venter, til stemmen kan høres, og skriver, hvor lang tid der gik. En simulator kan være meget langsom. */
@@ -56,6 +56,8 @@ await p.evaluate(() => localStorage.setItem("nour_lang", "da")); await wait(8000
 check(await p.evaluate(() => NOUR_LANG) === "da", "valgt sprog bliver husket, når appen lukkes");
 
 // ── Fortælling: skærmen låses undervejs ──
+// På en langsom telefon kan Capacitor tømme sin liste over lyttere, efter at siden har meldt sig. Her sker det hver gang, og knapperne på låseskærmen skal virke alligevel
+await p.evaluate(() => Capacitor.nativePromise("Nour", "removeAllListeners", {}));
 await p.evaluate(() => { location.hash = "historier"; }); await wait(1500); shot("3-historier");
 await tryk(p, '#stories .sfilm[data-i="2"]'); let a = await hoerbar(p); await wait(1500); shot("4-film");
 check(!a.pause && a.tid > 1, "stemmen fortæller", JSON.stringify(a));
@@ -69,8 +71,12 @@ p = await page(); const b = await lyd(p); check(b.spor, "hele historien er samle
 /** Et tryk på låseskærmen skal virke, men en simulator med travlt kan være nogle sekunder om det. Tiden bliver skrevet, så man kan se forskel på langsomt og tabt. */
 const knap = async (hvad, sket) => { const t0 = Date.now(); sh(`cmd media_session dispatch ${hvad}`); for (;;) { await wait(500); const t = ((Date.now() - t0) / 1000).toFixed(1); if (await sket()) return [true, `efter ${t} s`]; if (+t > 15) return [false, `ikke sket efter ${t} s`]; } };
 { const [ok, tid] = await knap("pause", async () => (await lyd(p)).pause); check(ok, "pause fra låseskærmen", tid); }
-{ const t = (await lyd(p)).tid, [ok, tid] = await knap("play", async () => { const x = await lyd(p); return !x.pause && x.tid > t; }); check(ok, "afspil igen fra låseskærmen", tid); }
-{ const foer = (await lyd(p)).del, [ok, tid] = await knap("next", async () => (await lyd(p)).del > foer); check(ok, "næste del fra låseskærmen", `${foer} → ${(await lyd(p)).del} ${tid}`); }
+{ await wait(1500); const t = (await lyd(p)).tid; await wait(1500); const stille = (await lyd(p)).tid === t && /state=PAUSED|state=2/.test(sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40")), [ok, tid] = await knap("play", async () => { const x = await lyd(p); return !x.pause && x.tid > t; }); check(stille, "der er stille efter pause, og telefonen ved det"); check(ok && stille, "afspil igen fra låseskærmen", tid); }
+{ // der trykkes midt i en del, og sporet skal springe frem. Ellers kunne historiens egen gang til næste del ligne et tryk, der virker
+  const rest = () => p.evaluate(async () => { const S = await SPOR.p, n = S.fra.find((x) => x > AUD.currentTime); return n ? n - AUD.currentTime : 0; });
+  for (let i = 0; i < 40 && (await rest()) < 3; i++) await wait(500);
+  const t0 = Date.now(), foer = await lyd(p), [ok, tid] = await knap("next", async () => (await lyd(p)).tid - foer.tid > (Date.now() - t0) / 1000 + 1.5), nu = await lyd(p); check(ok, "næste del fra låseskærmen", `del ${foer.del} → ${nu.del}, sekund ${foer.tid} → ${nu.tid} ${tid}`); }
+log("logcat-laas");
 await wait(1500);
 sh("input keyevent 224"); await wait(2500); shot("5-laaseskaerm"); sh("wm dismiss-keyguard; input keyevent 82"); await wait(2500); shot("6-tilbage");
 sh("input keyevent 4"); await wait(2500); check(await p.evaluate(() => !document.getElementById("film")) && front(), "tilbageknappen lukker filmen, men ikke appen");
@@ -95,7 +101,7 @@ const tale = await p.evaluate(async () => {
   const r = await Capacitor.nativePromise("Nour", "stemmer", {}), proev = (id, t) => new Promise((ok) => { play([id], [t], "ar-SA", { end: () => ok("sagt"), none: () => ok("tavs") }); setTimeout(() => ok("intet svar"), 12000); });
   const bogstav = await proev("bogstav-1", ANAME[1]), dua = await proev("dua-4-ar", DUAS[4].ar), sagt = [];
   /* simulatoren har ikke altid en arabisk stemme, men en engelsk: den viser, at telefonen taler og melder tilbage */
-  Capacitor.addListener("Nour", "sagt", (e) => sagt.push(e.hvad)); await Capacitor.nativePromise("Nour", "sig", { nr: 9001, tekst: "one two", stemme: "", fart: 1 }).catch((e) => sagt.push(String(e.message || e)));
+  addEventListener("nour-sagt", (e) => sagt.push(e.hvad)); await Capacitor.nativePromise("Nour", "sig", { nr: 9001, tekst: "one two", stemme: "", fart: 1 }).catch((e) => sagt.push(String(e.message || e)));
   for (let i = 0; i < 40 && !/end|error/.test(sagt.join()); i++) await new Promise((r) => setTimeout(r, 500));
   return { stemmer: r.stemmer, bogstav, dua, sagt: sagt.join(), skjult: document.documentElement.classList.contains("uden-arabisk"), knapper: document.querySelectorAll('.ly[data-l="ar"]').length };
 });
@@ -153,7 +159,7 @@ try {
   let o = optag("del1"); nu("del1"); await wait(2500); await tryk(p, '#stories .sfilm[data-i="2"]'); nu("historien startes"); await hoerbar(p); nu("stemmen høres"); await wait(7000); nu("skærmen slukkes"); await slut(o);
   sh("locksettings set-disabled false"); p.done(); sh("input keyevent 26"); await wait(8000); const s1 = sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40"); check(/state=PLAYING|state=3/.test(s1), "film: der fortælles med slukket skærm");
   sh("input keyevent 224"); await wait(700); o = optag("del2"); nu("del2"); await wait(4000);
-  shot("google-laas"); sh("cmd media_session dispatch pause"); nu("pause"); await wait(2000); sh("input keyevent 224"); await wait(2000); shot("google-laas-pause");
+  shot("google-laas"); sh("cmd media_session dispatch pause"); nu("pause"); await wait(2000); sh("input keyevent 224"); await wait(2000); shot("google-laas-pause"); check(/state=PAUSED|state=2/.test(sh("dumpsys media_session | grep -A25 'Mit Nour' | head -40")), "film: pause virker");
   sh("input keyevent 224; cmd media_session dispatch play"); nu("afspil"); await wait(2000); sh("input keyevent 224"); await wait(2000); /* låseskærmen slukker ellers af sig selv */
   sh("wm dismiss-keyguard; input keyevent 82"); nu("låst op"); await wait(5000); sh("input keyevent 4"); nu("historien lukkes"); await wait(3000); await slut(o);
   for (const n of ["del1", "del2"]) adb("pull", `/sdcard/${n}.mp4`, `${ud}/google-${n}.mp4`);

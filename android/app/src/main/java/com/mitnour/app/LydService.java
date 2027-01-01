@@ -146,7 +146,8 @@ public class LydService extends Service {
         if (foto != null) m.putBitmap(MediaMetadata.METADATA_KEY_ART, foto);
         session.setMetadata(m.build());
         boolean frem = knapper.contains("nexttrack"), tilbage = knapper.contains("previoustrack");
-        long kan = PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP | (spiller ? PlaybackState.ACTION_PAUSE : PlaybackState.ACTION_PLAY) | (frem ? PlaybackState.ACTION_SKIP_TO_NEXT : 0) | (tilbage ? PlaybackState.ACTION_SKIP_TO_PREVIOUS : 0);
+        // begge dele er altid med: ellers bliver et tryk fra et headset kastet væk, hvis telefonen et øjeblik tror noget andet om lyden end siden
+        long kan = PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP | (frem ? PlaybackState.ACTION_SKIP_TO_NEXT : 0) | (tilbage ? PlaybackState.ACTION_SKIP_TO_PREVIOUS : 0);
         session.setPlaybackState(new PlaybackState.Builder().setActions(kan).setState(spiller ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, tid, spiller ? fart : 0).build());
         session.setActive(true);
 

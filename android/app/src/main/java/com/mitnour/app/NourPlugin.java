@@ -37,7 +37,16 @@ public class NourPlugin extends Plugin {
 
     @Override
     public void load() {
-        LydService.knap = (k) -> notifyListeners("lydknap", new JSObject().put("knap", k));
+        LydService.knap = (k) -> tilSiden("knap", new JSObject().put("knap", k));
+    }
+
+    /**
+     * Fortæller siden, at der er sket noget på telefonen. Går med vilje ikke gennem Capacitors liste over lyttere (notifyListeners):
+     * den bliver tømt, når telefonen melder, at siden er begyndt, og på en langsom telefon kan det ske, efter at siden har meldt sig.
+     * Så ville knapperne på låseskærmen være døde, til appen blev startet igen.
+     */
+    private void tilSiden(String hvad, JSObject d) {
+        getBridge().triggerWindowJSEvent("nour-" + hvad, d.toString());
     }
 
     /** Skærmen holdes tændt, mens der bliver fortalt. */
@@ -221,7 +230,7 @@ public class NourPlugin extends Plugin {
     }
 
     private void sagt(String nr, String hvad) {
-        notifyListeners("sagt", new JSObject().put("nr", Integer.parseInt(nr)).put("hvad", hvad));
+        tilSiden("sagt", new JSObject().put("nr", Integer.parseInt(nr)).put("hvad", hvad));
     }
 
     /** De arabiske stemmer, den bedste først. Stemmer, der skal bruge nettet eller ikke er hentet, er ikke med. */
