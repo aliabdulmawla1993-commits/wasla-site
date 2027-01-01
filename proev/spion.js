@@ -29,11 +29,11 @@
     await proev("json", async () => (await fetch("/cases/nour-quran/2.json")).status);
     await proev("pakke", async () => (await fetch("/nour/pakke.php?h=nuh&l=da&d=film&v=16")).status);
     for (const l of ["da", "en", "ar"]) await proev("lyd-" + l, async () => {
-      await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2", "historie-nuh-3"], ["a", "b", "c", "d"], l); await sov(3500); const a = AUD.currentTime;
+      await NOUR_TALE.vaelg(l); play(["historie-nuh-0", "historie-nuh-1", "historie-nuh-2", "historie-nuh-3"], ["a", "b", "c", "d"], l); let s0 = 0; for (const t0 = Date.now(); AUD.currentTime < .9 && Date.now() - t0 < 15000;) { await sov(200); s0 = Date.now() - t0; } await sov(2600); const a = AUD.currentTime;
       // spring til slutningen, når sporet er i gang og længden er kendt. Er den ikke det, bliver tiden til NaN på iPhone, og så går resten af prøven galt
       for (let i = 0; i < 80 && !(AUD.src.startsWith("blob") && isFinite(AUD.duration)); i++) await sov(100);
       if (isFinite(AUD.duration)) AUD.currentTime = Math.max(0, AUD.duration - .6); await sov(4500);
-      const x = `${a > .8 ? "ok" : "STILLE"} ${a.toFixed(1)} s, spor ${AUD.src.startsWith("blob") ? "ja" : "NEJ"} ved ${AUD.currentTime.toFixed(1)} s`; stopAll(); return x; });
+      const x = `${a > .8 ? "ok" : "STILLE"} ${a.toFixed(1)} s (hørt efter ${(s0 / 1000).toFixed(1)} s), spor ${AUD.src.startsWith("blob") ? "ja" : "NEJ"} ved ${AUD.currentTime.toFixed(1)} s`; stopAll(); return x; });
     await proev("vaagen", async () => { const l = await navigator.wakeLock.request("screen"); await l.release(); return "ok"; });
     await proev("sted", async () => { const p = await kald("Nour", "sted"); return p.la.toFixed(2) + "," + p.lo.toFixed(2) + " ±" + Math.round(p.n); });
     await proev("lov", async () => (await navigator.permissions.query({ name: "geolocation" })).state);
