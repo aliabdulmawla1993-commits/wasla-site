@@ -2,10 +2,7 @@
 // Tager imod bedømmelser, ønsker og gennemlæsninger. Gemmes uden for det offentlige område. Ingen IP-adresser i svarene, og kun de navne, folk selv skriver.
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
 function ud($k,$o){http_response_code($k);echo json_encode($o);exit;}
-// gennemlæsninger, der er over et år gamle, slettes, hver gang der kommer et nyt svar. Alle andre linjer bliver stående, som de er
-function ryd($f,$foer){ $h=@fopen($f,'r+'); if(!$h||!flock($h,LOCK_EX)) return; $ud=''; $n=0;
- while(($l=fgets($h))!==false){ $j=json_decode($l,true); $t=is_array($j)&&($j['type']??'')==='gennemlaesning'&&is_string($j['tid']??null)?strtotime($j['tid']):false; if($t!==false&&$t<$foer){$n++;continue;} $ud.=$l; }
- if($n){ rewind($h); if(fwrite($h,$ud)===strlen($ud)){ fflush($h); ftruncate($h,strlen($ud)); } } flock($h,LOCK_UN); fclose($h); }
+require __DIR__.'/ryd.php';
 if(($_SERVER['REQUEST_METHOD']??'')!=='POST') ud(405,['ok'=>false]);
 $o=$_SERVER['HTTP_ORIGIN']??''; if($o!==''&&!in_array(parse_url($o,PHP_URL_HOST),['mitnour.com','www.mitnour.com'],true)) ud(403,['ok'=>false]);
 $raa=file_get_contents('php://input',false,null,0,120000); $d=json_decode($raa,true);

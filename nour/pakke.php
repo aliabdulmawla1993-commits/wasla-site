@@ -17,3 +17,5 @@ header('Content-Type: application/octet-stream'); header('Content-Length: '.(str
 header('Cache-Control: public, max-age='.($alt?3600:31536000)); header('X-Content-Type-Options: nosniff'); header('X-Robots-Tag: noindex');
 if(($_SERVER['REQUEST_METHOD']??'')==='HEAD') exit;
 echo $j; foreach($F as $x) readfile($x[1]);
+// og så ryddes der op i gamle gennemlæsninger, højst én gang i døgnet
+@flush(); require __DIR__.'/ryd.php'; rydDagligt(getenv('NOUR_DATA')?:dirname($_SERVER['DOCUMENT_ROOT']).'/nour-data');
