@@ -73,10 +73,9 @@ with sync_playwright() as p:
             for i,id in ((0,'is'),(4,'palme'),(6,'lys'),(8,'dal')):
                 g.click(f'#legD .spk[data-r="{i}"]');g.wait_for_selector('#dh .dhm .go',timeout=45000);g.click('#dh [data-m="10"]');g.click('#dh .go');g.wait_for_timeout(1500)
                 if not g.evaluate('!!window.DHR'):P(navn+f': dhikr {id}: 3D findes ikke her, tæller uden billede',True);g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(700);continue
-                g.click('#dh .hop');g.wait_for_function('DHR.n>=1',timeout=45000,polling=200);g.click('#dh .med');g.wait_for_function('DHR.n>=3',timeout=90000,polling=200);P(navn+f': dhikr {id}: tæller med stemmen',True,g.evaluate('DHR.n'));
+                g.click('#dh .hop');g.wait_for_function('DHR.n>=1',timeout=45000,polling=200);(g.click('#dh .med') if id!='dal' else [g.click('#dh .hop') or g.wait_for_function(f'DHR.n>={k}',timeout=45000,polling=200) for k in (2,3)]);g.wait_for_function('DHR.n>=3',timeout=90000,polling=200);P(navn+f': dhikr {id}: tæller med',True,g.evaluate('DHR.n'));
                 if id=='dal':
-                    L=g.evaluate("TALT.filter(x=>/003173/.test(JSON.stringify(x))).length");P(navn+': dhikr dal: reciterens stemme bruges',L>=2,L)
-                    g.evaluate("window.__v=new Audio('https://everyayah.com/data/Alafasy_128kbps/003173.mp3#t=18.18');__v.muted=false;__v.play().catch(e=>window.__e=String(e))");g.wait_for_timeout(5000);P(navn+': dhikr dal: lyden begynder ved ordene',g.evaluate("__v.currentTime>18.2"),g.evaluate("[__v.currentTime,__v.duration,window.__e||'']"))
+                    L=g.evaluate("TALT.filter(x=>/everyayah|003173/.test(JSON.stringify(x))).length");P(navn+': dhikr dal: ingen optagelse, man siger selv ordene',L==0 and not g.is_visible('#dh .med'),L)
                 g.click('#dh .dhx:not(.dhl)');g.wait_for_timeout(900);P(navn+f': dhikr {id}: lukket',g.evaluate("!document.querySelector('#dh')"))
             # siden åbner rigtigt med det samme, og et link til en historie åbner den
             q=c.new_page();q.goto(f'http://localhost:{PORT}/?sprog=ar#historie-nuh');q.wait_for_timeout(3500);P(navn+': link til en historie på arabisk',q.evaluate("document.querySelector('#mod').classList.contains('on')&&/نوح/.test(document.querySelector('#mbody h3').textContent)&&document.documentElement.dataset.side==='historier'"));q.close()
