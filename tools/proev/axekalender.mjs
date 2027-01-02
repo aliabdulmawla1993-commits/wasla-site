@@ -1,0 +1,6 @@
+import {start,vent} from './cdp.mjs';import fs from 'fs';
+const ax=fs.readFileSync('/tmp/axe/node_modules/axe-core/axe.min.js','utf8');const B=await start({port:9497});let f=0;
+for(const l of ['da','ar'])for(const [w,h] of [[390,844],[1366,768]]){const g=await B.side(`http://localhost:8175/nour/?sprog=${l}#ramadan`);await g.mobil(w,h);await g.til(`document.querySelectorAll('.rlb').length===30`,20000);await vent(900);await g.ev(ax+';0');
+ for(const n of [0,1,20]){if(n){await g.ev(`{const r=document.querySelector('#ramd');const d=new Date(Date.now()-29*864e5);if(r){r.value=d.toISOString().slice(0,10);document.querySelector('#ramg').click()}}`);await vent(300);await g.ev(`document.querySelector('.rlb[data-n="${n}"]').click()`);await vent(1300);await g.ev(`document.querySelector('.rvalg button').click()`);await vent(300)}
+  const r=JSON.parse(await g.ev(`axe.run(${n?"document.querySelector('#mod')":"document.querySelector('#ramadan')"},{resultTypes:['violations']}).then(r=>JSON.stringify(r.violations.map(v=>[v.id,v.nodes.length,v.nodes[0].html.slice(0,140),(v.nodes[0].any[0]||{}).message])))`));if(r.length){f++;console.log(l,w,'aften',n,JSON.stringify(r).slice(0,700))}if(n){await g.ev('closeMod()');await vent(300)}}}
+console.log('AXE kalender, steder med fund:',f);await B.luk();process.exit(0);
