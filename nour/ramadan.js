@@ -113,7 +113,8 @@ ${ny?`<p class="note" id="rstem" style="margin:10px 0 14px;color:var(--mint)" hi
 <div class="rnv">${n>1&&maa(n-1)?`<button class="btn b2" id="rfor">Aften ${n-1}</button>`:'<span></span>'}${n<30&&maa(n+1)?`<button class="btn b2" id="rnae">Aften ${n+1}</button>`:''}</div></div>`;
  S1('#mod').classList.add('on');document.body.style.overflow='hidden';M.scrollTop=0;M.querySelector('.x').onclick=()=>closeMod();
  const taend=k=>{if(G&&!G.t.includes(k)){G.t.push(k);gemG();tegn()}aften(k)},paa=(q,f)=>{const b=M.querySelector(q);if(b)b.onclick=()=>f(b)};
- paa('#rfilm',()=>openFilm(i));paa('#rhist',()=>openStory(i));paa('#ralle',()=>{closeMod();location.hash='historier'});
+ paa('#rfilm',()=>openFilm(i));paa('#rhist',()=>openStory(i));/* lanternen ligger som et ekstra trin i historikken (NOUR_LAG). Det trin bliver til siden med historier, så tilbage går til kalenderen i ét hug */
+ paa('#ralle',()=>{const l=history.state&&history.state.lag;if(l)history.replaceState(null,'');closeMod();if(l)location.replace('#historier');else location.hash='historier'});
  /* quizaften: et tryk på et svar viser det rigtige og åbner forklaringen. Ingen point, og man må gerne prøve igen */
  M.querySelectorAll('.rvalg button').forEach(b=>b.onclick=()=>{const p=b.parentNode,a=kv[+p.dataset.j].a;[...p.children].forEach((x,i)=>{x.className=i===a?'ja':x===b?'nej':'';x.setAttribute('aria-pressed',x===b)});p.nextElementSibling.open=true});paa('#rfor',()=>taend(n-1));paa('#rnae',()=>taend(n+1));
  /* De nye historier er indtalt på dansk, engelsk og arabisk. Ellers læser telefonens stemme dem på sidens sprog, og har den ingen, er knappen der ikke.
