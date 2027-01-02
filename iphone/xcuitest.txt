@@ -1,0 +1,650 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project Proeve.xcodeproj -scheme Proeve -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/ddp -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Proeve' in project 'Proeve' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 2d672f72dcce58dbebbb7525b0529b0e
+Build description path: /tmp/ddp/Build/Intermediates.noindex/XCBuildData/2d672f72dcce58dbebbb7525b0529b0e.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /tmp/ddp/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /tmp/ddp/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /tmp/ddp/Build/Products
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Products
+
+CreateBuildDirectory /tmp/ddp/Build/Intermediates.noindex
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve-5be1f78721f739017007e9d00c576e4a-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve-5be1f78721f739017007e9d00c576e4a-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/ddp/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/ddp/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/ddp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.xcodeproj
+    builtin-create-build-directory /tmp/ddp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/empty-Proeve.plist (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/empty-Proeve.plist
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyStaticMetadataFileList (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyMetadataFileList (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-project-headers.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-own-target-headers.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-generated-files.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-target-headers.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-non-framework-target-headers.hmap (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/ProductTypeInfoPlistAdditions.plist (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_const_extract_protocols.json (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftConstValuesFileList (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.LinkFileList (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.LinkFileList
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-OutputFileMap.json (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/Entitlements-Simulated.plist (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    write-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /bin/mkdir -p /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest
+
+ProcessProductPackaging "" /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.mitnour.proeve.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.com.mitnour.proeve.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent.der (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /usr/bin/derq query -f xml -i /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent -o /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Info.plist /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/empty-Proeve.plist (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-infoPlistUtility /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/empty-Proeve.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/ProductTypeInfoPlistAdditions.plist -o /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Info.plist
+
+SwiftDriver Proeve normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Proeve -Onone @/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/ddp/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/ddp/Index.noindex/DataStore -swift-version 5 -I /tmp/ddp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/ddp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/ddp/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/ddp/ModuleCache.noindex -sdk-module-cache-path /tmp/ddp/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/ddp/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-generated-files.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-own-target-headers.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-project-headers.hmap -Xcc -I/tmp/ddp/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources-normal/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-Swift.h -working-directory /Users/runner/work/wasla-site/wasla-site/proev/iphone -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_AvailabilityInternal-T36AQYUMVXCFW1EY9SCHDB8L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/DeveloperToolsSupport-C2Z22VHIIH1L2G3BCQ0LXUPEL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/SwiftShims-3A91B2ZS4UFZEG4D5K58PV6YN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_float-CUZ6P4J7VDFNQYQ8NU5C3TT3Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/ptrcheck-4ULA592FX90272B6J0BXKFE6C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_stdarg-1BKG0WM5TPDQ6OD9LC38DGSSG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_stddef-411UMGIEHF0MPCJFRVXUTC0CS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/ptrauth-BX6LIL5J3WV61EIZ9J542NLC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_stdbool-2ZDLV2LD4NUYDD3SRFSM5LYCJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_DarwinFoundation1-CQ862UC3L3NUMW63WX4FMHVRP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_SwiftConcurrencyShims-8ZOAIH8YGR0V941E7COQ3O63W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_limits-8F0CR4EI265WHNCCY4VCTTF4O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_DarwinFoundation2-CHZMTXICWO8MHGAOZHX8P4ZG3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_stdint-CXZMKW3U55JHNDUJRX6NOS4IO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_tgmath-E8QZ0I4HTAQZF7COMGJ2AUDSW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/sys_types-6PFVM2DWOAAWQ4MDHA5HNRV7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_intrinsics-B5BJBSS7HHL2QLQRH48JDJD48.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_stdatomic-9J264CCBV02X3UOIEAAM6B16D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_DarwinFoundation3-C4JD4FPSH6L1Q4STG1V28QGI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/_Builtin_inttypes-8WCYKRV8NQO5ISA7N2QYIG1QW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Darwin-C7DG2CWM9A2BNQZTFHHIH9OVO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/simd-S2FJUYELXQ6ASZUY3WMFMMEN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/MachO-9LBSL2XUTB03ON6P4X4X63I6F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/ObjectiveC-KK6QCXA8V4Q994TKLN0R446Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/os_object-A58XNPC861AJ6G3DMUVSUXHUI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/os_workgroup-5CLY66ACCUT2JY01GXVTKEEHC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Dispatch-3DSB9NEL554PWDMKM5368ZJAS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Spatial-29A1I371KWQYXIZJNYRUZTSX5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/XPC-9NIYJ7I3E6HLP9OW2ED79PJRY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreFoundation-8BZ3ADRF5R0P5FMDP6KECFQDN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/os-CT0DC41VCTJ8HBYIRAOS6O4BA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CFNetwork-8UIWLBRACBXMMBCIYAR5ML02A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Security-WCGJORSZCQYI56PJ3ABK97WY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreGraphics-2K6PGZCNWBXGRO8OD7BFGY6AY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Foundation-35UIN30LDD0HZAF9W77L16PYM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreText-2WLBPPVAAJXM4SGXNON6QDHJV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/ImageIO-JTNLS8BB5W9VK4FSH1TOIHZZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/DataDetection-BBQZYP6UDA3I60LIQ6J7QN2I0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/IOSurface-4D9W7CG7Z88096GZT9QCLNZL9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/FileProvider-FLO8A2PZF3JLBHWK2TN7O9GT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/OpenGLES-35A34FEXIZJBIIOLM8H4G6IGQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/OSLog-7XW30UPJ8BQYR9MFL4FLE9ZVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Metal-DNTUHWXVBRSWUBEDNMH0F5MBM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Accessibility-E5G14Z0VC9YLY2ZC3S3157GCZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreTransferable-LR2L2MH3H61G7DJ7YENN2EHJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/UniformTypeIdentifiers-452SYDPOKZDRLGXVGSVKS2AUX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/UserNotifications-CSWURQEJSCUANOMKRTVH065U5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/UIUtilities-D956ZEZJ4YPH59516U6VHSH5L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreVideo-2BTGZILXSQPTYYP6MCFTJ7Z2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/Symbols-8AULS9FUGPHVLATO3XCK1OGFI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/CoreImage-3YD7I1TPE98VEQPQDROM4CKMU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/QuartzCore-6ZYS4L5HYY3SZQX9KPQFJQ0CL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/SwiftUICore-7F08GTENAGGI3CW0QHZ6J8B65.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/ModuleCache.noindex/UIKit-EZBTH59P1VDZJFI8XNO9M26JH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-E69SVKL5TCR2B0WEHB0XN1B9D.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3CGNNPE7YC5XY.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-6ZK21CRE76HQ657Z2NYY7JL3S.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-1OYGECBIHT3SC.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Proeve (in target 'Proeve' from project 'Proeve')
+
+SwiftCompile normal arm64 /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.swift (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    
+
+SwiftCompile normal arm64 Compiling\ Proeve.swift /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.swift (in target 'Proeve' from project 'Proeve')
+SwiftCompile normal arm64 /Users/runner/work/wasla-site/wasla-site/proev/iphone/Proeve.swift (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Proeve (in target 'Proeve' from project 'Proeve')
+
+SwiftDriver\ Compilation\ Requirements Proeve normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Proeve -Onone @/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/ddp/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/ddp/Index.noindex/DataStore -swift-version 5 -I /tmp/ddp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/ddp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/ddp/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/ddp/ModuleCache.noindex -sdk-module-cache-path /tmp/ddp/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/ddp/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-generated-files.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-own-target-headers.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-project-headers.hmap -Xcc -I/tmp/ddp/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources-normal/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-Swift.h -working-directory /Users/runner/work/wasla-site/wasla-site/proev/iphone -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/Proeve-Swift.h /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-Swift.h (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-swiftHeaderTool -arch arm64 /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-Swift.h -o /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/Proeve-Swift.h
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftdoc (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftdoc /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.abi.json (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.abi.json /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftsourceinfo (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftsourceinfo /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Proeve.swift (in target 'Proeve' from project 'Proeve')
+
+SwiftDriver\ Compilation Proeve normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Proeve -Onone @/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/ddp/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/ddp/Index.noindex/DataStore -swift-version 5 -I /tmp/ddp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/ddp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/ddp/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/ddp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/ddp/ModuleCache.noindex -sdk-module-cache-path /tmp/ddp/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/ddp/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-generated-files.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-own-target-headers.hmap -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve-project-headers.hmap -Xcc -I/tmp/ddp/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources-normal/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources/arm64 -Xcc -I/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-Swift.h -working-directory /Users/runner/work/wasla-site/wasla-site/proev/iphone -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve normal (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/tmp/ddp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/ddp/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/ddp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/ddp/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.swiftmodule @/tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve
+
+CopySwiftLibs /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve --scan-folder /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Frameworks --scan-folder /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/PlugIns --scan-folder /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/SystemExtensions --scan-folder /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AFvJPy/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.AFvJPy/Metal.xctoolchain --module-name Proeve --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.mitnour.proeve --output /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve --dependency-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve_dependency_info.dat --stringsdata-file /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftFileList --metadata-file-list /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyMetadataFileList --static-metadata-file-list /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Objects-normal/arm64/Proeve.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-01 23:47:32.096 appintentsmetadataprocessor[10984:38368] Starting appintentsmetadataprocessor export
+2027-01-01 23:47:32.102 appintentsmetadataprocessor[10984:38368] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest.dSYM /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Proeve -o /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest.dSYM
+
+AppIntentsSSUTraining (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Info.plist --temp-dir-path /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/ssu --bundle-id com.mitnour.proeve --product-path /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest --extracted-metadata-path /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Metadata.appintents --metadata-file-list /tmp/ddp/Build/Intermediates.noindex/Proeve.build/Debug-iphonesimulator/Proeve.build/Proeve.DependencyMetadataFileList --source-file /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Info.plist --archive-ssu-assets
+2027-01-01 23:47:32.128 appintentsnltrainingprocessor[10986:38372] Parsing options for appintentsnltrainingprocessor
+2027-01-01 23:47:32.128 appintentsnltrainingprocessor[10986:38372] Starting AppIntents SSU YAML Generation
+2027-01-01 23:47:32.132 appintentsnltrainingprocessor[10986:38372] No AppShortcuts found - Skipping.
+
+MkDir /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /bin/mkdir -p /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app
+
+CopyPlistFile /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Proeve-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.mitnour.proeve.xctrunner --macro-expansion TESTPRODUCTNAME Proeve --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.mitnour.proeve --copy-value UIDeviceFamily /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest/Info.plist --outdir /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Proeve-Runner (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Proeve-Runner -extract arm64
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'Proeve' from project 'Proeve')
+
+Copy /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'Proeve' from project 'Proeve')
+
+CodeSign /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest
+
+CodeSign /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app
+/tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    builtin-RegisterExecutionPolicyException /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest
+
+Touch /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest (in target 'Proeve' from project 'Proeve')
+    cd /Users/runner/work/wasla-site/wasla-site/proev/iphone
+    /usr/bin/touch -c /tmp/ddp/Build/Products/Debug-iphonesimulator/Proeve-Runner.app/PlugIns/Proeve.xctest
+
+warning: Traditional headermap style is no longer supported; please migrate to using separate headermaps and set 'ALWAYS_SEARCH_USER_PATHS' to NO. (in target 'Proeve' from project 'Proeve')
+2027-01-01 23:47:43.529408+0000 Proeve-Runner[11021:38906] [Default] Running tests...
+objc[11021]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b414310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a7a8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 23:47:49.239.
+Test Suite 'Proeve.xctest' started at 2027-01-01 23:47:49.240.
+Test Suite 'Proeve' started at 2027-01-01 23:47:49.240.
+Test Case '-[Proeve.Proeve test1Laast]' started.
+    t =     0.00s Start Test at 2027-01-01 23:47:49.241
+    t =     0.74s Set Up
+    t =     0.74s Terminate com.mitnour.app:0
+    t =     0.74s Open com.mitnour.app
+    t =     0.74s     Launch com.mitnour.app
+    t =     1.89s         Setting up automation session
+    t =     2.52s         Wait for com.mitnour.app to idle
+    t =    11.18s Waiting 30.0s for Any (First Match) to exist
+    t =    12.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.19s         Checking existence of `Any (First Match)`
+    t =    12.58s Tap Any (First Match)
+    t =    12.58s     Wait for com.mitnour.app to idle
+    t =    12.59s     Find the Any (First Match)
+    t =    12.83s     Check for interrupting elements affecting "Se film: Nuh (AS) og den store båd" Button
+    t =    12.94s     Synthesize event
+    t =    13.42s     Wait for com.mitnour.app to idle
+PRØVE OK   stemmen fortæller
+    t =    23.90s Pressing lock button
+    t =    32.67s Pressing Home button
+    t =    38.14s Waiting 6.0s for Button (First Match) to exist
+    t =    39.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    39.16s         Checking existence of `Button (First Match)`
+    t =    40.29s         Capturing element debug description
+    t =    41.23s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    41.23s         Checking existence of `Button (First Match)`
+    t =    41.45s         Capturing element debug description
+    t =    42.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    42.20s         Checking existence of `Button (First Match)`
+    t =    42.41s         Capturing element debug description
+    t =    43.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    43.15s         Checking existence of `Button (First Match)`
+    t =    43.35s         Capturing element debug description
+    t =    44.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    44.16s         Checking existence of `Button (First Match)`
+    t =    44.42s         Capturing element debug description
+    t =    44.43s     Checking existence of `Button (First Match)`
+    t =    44.88s Collecting debug information to assist test failure triage
+    t =    44.88s     Requesting snapshot of accessibility hierarchy for app with pid 3484
+    t =    45.35s Pressing lock button
+    t =   101.23s Pressing Home button
+    t =   106.56s Waiting 6.0s for Button (First Match) to exist
+    t =   107.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   107.62s         Checking existence of `Button (First Match)`
+    t =   107.91s         Capturing element debug description
+    t =   108.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   108.56s         Checking existence of `Button (First Match)`
+    t =   108.94s         Capturing element debug description
+    t =   109.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   109.57s         Checking existence of `Button (First Match)`
+    t =   109.93s         Capturing element debug description
+    t =   110.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   110.57s         Checking existence of `Button (First Match)`
+    t =   110.83s         Capturing element debug description
+    t =   111.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   111.56s         Checking existence of `Button (First Match)`
+    t =   111.73s         Capturing element debug description
+    t =   112.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   112.57s         Checking existence of `Button (First Match)`
+    t =   112.71s         Capturing element debug description
+    t =   112.71s     Checking existence of `Button (First Match)`
+    t =   112.87s Collecting debug information to assist test failure triage
+    t =   112.87s     Requesting snapshot of accessibility hierarchy for app with pid 3484
+    t =   116.03s Pressing Home button
+    t =   118.58s Open com.mitnour.app
+    t =   118.58s     Activate com.mitnour.app
+    t =   118.76s         Wait for com.mitnour.app to idle
+    t =   124.10s Tear Down
+Test Case '-[Proeve.Proeve test1Laast]' passed (124.758 seconds).
+Test Case '-[Proeve.Proeve test2Placering]' started.
+    t =     0.00s Start Test at 2027-01-01 23:49:54.006
+    t =     0.09s Set Up
+    t =     0.09s Terminate com.mitnour.app:11696
+    t =     1.12s Open com.mitnour.app
+    t =     1.12s     Launch com.mitnour.app
+    t =     1.64s         Setting up automation session
+    t =     4.45s         Wait for com.mitnour.app to idle
+    t =    11.79s Waiting 20.0s for Any (First Match) to exist
+    t =    12.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.85s         Checking existence of `Any (First Match)`
+    t =    12.99s Tap Any (First Match)
+    t =    12.99s     Wait for com.mitnour.app to idle
+    t =    12.99s     Find the Any (First Match)
+    t =    13.06s     Check for interrupting elements affecting "📍 Brug min placering" Button
+    t =    13.56s     Synthesize event
+    t =    13.97s     Wait for com.mitnour.app to idle
+    t =    13.97s Checking existence of `"Allow While Using App" Button`
+    t =    14.44s Tap "Allow While Using App" Button
+    t =    14.45s     Wait for com.apple.springboard to idle
+    t =    14.48s     Find the "Allow While Using App" Button
+    t =    14.52s     Check for interrupting elements affecting "Allow While Using App" Button
+    t =    14.60s     Synthesize event
+    t =    14.91s     Wait for com.apple.springboard to idle
+PRØVE OK   telefonen spørger om placering
+PRØVE OK   bønnetider efter placeringen
+    t =    18.65s Tear Down
+Test Case '-[Proeve.Proeve test2Placering]' passed (18.880 seconds).
+Test Case '-[Proeve.Proeve test3Paamindelser]' started.
+    t =     0.00s Start Test at 2027-01-01 23:50:12.884
+    t =     0.03s Set Up
+    t =     0.03s Terminate com.mitnour.app:15660
+    t =     1.05s Open com.mitnour.app
+    t =     1.05s     Launch com.mitnour.app
+    t =     1.81s         Setting up automation session
+    t =     2.47s         Wait for com.mitnour.app to idle
+    t =     9.04s Get all elements bound by index for: Elements matching predicate 'label == "Maghrib"'
+    t =     9.44s Find the Any (Element at index 0)
+    t =     9.53s Find the Any (Element at index 1)
+    t =     9.62s Find the Any (Element at index 2)
+    t =     9.70s Tap "Maghrib" Switch
+    t =     9.70s     Wait for com.mitnour.app to idle
+    t =     9.70s     Find the "Maghrib" Switch
+    t =     9.79s     Check for interrupting elements affecting "Maghrib" Switch
+    t =     9.86s     Synthesize event
+    t =    10.17s     Wait for com.mitnour.app to idle
+    t =    10.19s Checking existence of `"Allow" Button`
+    t =    10.53s Tap "Allow" Button
+    t =    10.54s     Wait for com.apple.springboard to idle
+    t =    10.56s     Find the "Allow" Button
+    t =    10.59s     Check for interrupting elements affecting "Allow" Button
+    t =    10.64s     Synthesize event
+    t =    11.03s     Wait for com.apple.springboard to idle
+PRØVE OK   telefonen spørger om beskeder
+PRØVE OK   påmindelser er lagt på telefonen
+    t =    14.44s Tear Down
+Test Case '-[Proeve.Proeve test3Paamindelser]' passed (14.667 seconds).
+Test Case '-[Proeve.Proeve test4Laas]' started.
+    t =     0.00s Start Test at 2027-01-01 23:50:27.551
+    t =     0.03s Set Up
+    t =     0.03s Terminate com.mitnour.app:16454
+    t =     1.12s Open com.mitnour.app
+    t =     1.12s     Launch com.mitnour.app
+    t =     1.82s         Setting up automation session
+    t =     2.43s         Wait for com.mitnour.app to idle
+    t =     8.75s Waiting 20.0s for "Wasla" Link to exist
+    t =     9.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Wasla" Link`
+    t =     9.79s         Checking existence of `"Wasla" Link`
+    t =     9.98s Tap "Wasla" Link
+    t =     9.98s     Wait for com.mitnour.app to idle
+    t =     9.98s     Find the "Wasla" Link
+    t =    10.11s     Check for interrupting elements affecting "Wasla" Link
+    t =    10.18s     Synthesize event
+    t =    10.47s     Wait for com.mitnour.app to idle
+    t =    10.98s Waiting 10.0s for StaticText (First Match) to exist
+    t =    12.05s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.05s         Checking existence of `StaticText (First Match)`
+    t =    13.35s Find the StaticText (First Match)
+    t =    13.38s Tap TextField (First Match)
+    t =    13.38s     Wait for com.mitnour.app to idle
+    t =    13.38s     Find the TextField (First Match)
+    t =    13.41s     Check for interrupting elements affecting "8 × 6 =" TextField
+    t =    13.47s     Synthesize event
+    t =    13.76s     Wait for com.mitnour.app to idle
+    t =    13.77s Type '48' into "8 × 6 =" TextField
+    t =    13.77s     Wait for com.mitnour.app to idle
+    t =    13.77s     Find the "8 × 6 =" TextField
+    t =    13.81s     Check for interrupting elements affecting "8 × 6 =" TextField
+    t =    13.84s     Synthesize event
+    t =    14.07s     Wait for com.mitnour.app to idle
+    t =    14.30s Tap "Videre" Button
+    t =    14.30s     Wait for com.mitnour.app to idle
+    t =    14.30s     Find the "Videre" Button
+    t =    14.34s     Check for interrupting elements affecting "Videre" Button
+    t =    14.37s     Synthesize event
+    t =    14.76s     Wait for com.mitnour.app to idle
+    t =    14.99s Wait for com.apple.mobilesafari to become Running Foreground
+PRØVE OK   linket åbner i Safari efter forældrelåsen
+    t =    21.31s Tear Down
+Test Case '-[Proeve.Proeve test4Laas]' passed (22.346 seconds).
+Test Case '-[Proeve.Proeve test5Kontrol]' started.
+    t =     0.00s Start Test at 2027-01-01 23:50:49.900
+    t =     0.05s Set Up
+    t =     0.05s Terminate com.mitnour.app:16974
+    t =     6.08s Open com.mitnour.app
+    t =     6.08s     Launch com.mitnour.app
+    t =    10.51s         Setting up automation session
+    t =    10.71s         Wait for com.mitnour.app to idle
+    t =    18.26s Pressing lock button
+    t =    25.80s Pressing Home button
+    t =    30.76s Waiting 6.0s for Button (First Match) to exist
+    t =    31.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    31.82s         Checking existence of `Button (First Match)`
+    t =    31.96s         Capturing element debug description
+    t =    32.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    32.81s         Checking existence of `Button (First Match)`
+    t =    32.91s         Capturing element debug description
+    t =    33.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    33.85s         Checking existence of `Button (First Match)`
+    t =    33.94s         Capturing element debug description
+    t =    34.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    34.79s         Checking existence of `Button (First Match)`
+    t =    34.89s         Capturing element debug description
+    t =    35.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    35.77s         Checking existence of `Button (First Match)`
+    t =    35.86s         Capturing element debug description
+    t =    36.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.77s         Checking existence of `Button (First Match)`
+    t =    36.85s         Capturing element debug description
+    t =    36.85s     Checking existence of `Button (First Match)`
+    t =    36.92s Collecting debug information to assist test failure triage
+    t =    36.92s     Requesting snapshot of accessibility hierarchy for app with pid 3484
+PRØVE UVIST simulatoren viser slet ikke knapper på låseskærmen, heller ikke for Apples egen afspiller. Skal ses på en rigtig iPhone
+    t =    37.01s Pressing Home button
+    t =    39.61s Tear Down
+Test Case '-[Proeve.Proeve test5Kontrol]' passed (40.056 seconds).
+Test Suite 'Proeve' passed at 2027-01-01 23:51:29.956.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 220.706 (220.716) seconds
+Test Suite 'Proeve.xctest' passed at 2027-01-01 23:51:29.958.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 220.706 (220.718) seconds
+Test Suite 'All tests' passed at 2027-01-01 23:51:29.958.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 220.706 (220.719) seconds
+2027-01-01 23:51:31.473 xcodebuild[9752:35405] [MT] IDETestOperationsObserverDebug: 238.697 elapsed -- Testing started completed.
+2027-01-01 23:51:31.473 xcodebuild[9752:35405] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 23:51:31.473 xcodebuild[9752:35405] [MT] IDETestOperationsObserverDebug: 238.697 sec, +238.697 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/ddp/Logs/Test/Test-Proeve-2027.01.01_23-47-14-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

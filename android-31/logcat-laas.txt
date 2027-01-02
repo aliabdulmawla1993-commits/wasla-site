@@ -1,0 +1,190 @@
+01-01 23:56:27.673  6409  6456 D Capacitor: Handling local request: https://localhost/app/nour-app.css
+01-01 23:56:27.677   546   584 I ActivityTaskManager: Displayed com.mitnour.app/.MainActivity: +1s583ms
+01-01 23:56:27.765  6409  6465 D Capacitor: Handling local request: https://localhost/app/nour-app.js
+01-01 23:56:28.042  6409  6456 D Capacitor: Handling local request: https://localhost/nour/spil.js?v=22
+01-01 23:56:28.056  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/dhikr-is.webp?v=2
+01-01 23:56:28.076  6409  6456 D Capacitor: Handling local request: https://localhost/nour/font/fredoka-latin-wght-normal.woff2
+01-01 23:56:28.078  6409  6464 D Capacitor: Handling local request: https://localhost/nour/font/nunito-latin-wght-normal.woff2
+01-01 23:56:28.089  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/nuh-3.webp?v=7
+01-01 23:56:28.091  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/adam-1.webp?v=7
+01-01 23:56:28.094  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/zakariya-0.webp?v=7
+01-01 23:56:28.096  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/tre-0.webp?v=7
+01-01 23:56:28.099  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/ismail-4.webp?v=7
+01-01 23:56:28.101  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ikon/due.svg
+01-01 23:56:28.104  6409  6464 D Capacitor: Handling local request: https://localhost/nour/sprog.js?v=47
+01-01 23:56:28.107  6409  6464 D Capacitor: Handling local request: https://localhost/nour/liv.css?v=10
+01-01 23:56:28.321   546   973 D ContentCapturePerUserService: Notified activity assist data for activity: Token{3dc591c ActivityRecord{41bd7dd u0 com.mitnour.app/.MainActivity t14}} without a session Id
+01-01 23:56:28.346  6409  6464 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/index.json
+01-01 23:56:28.347  6409  6456 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/tid.json
+01-01 23:56:28.358   546   995 W InputManager-JNI: Input channel object '5e88f64 Splash Screen com.mitnour.app (client)' was disposed without first being removed with the input manager!
+01-01 23:56:28.365  6409  6464 D Capacitor: Handling local request: https://localhost/cases/nour-quran/index.json
+01-01 23:56:28.383  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/kamel.svg
+01-01 23:56:28.383  6409  6465 D Capacitor: Handling local request: https://localhost/nour/ikon/myre.svg
+01-01 23:56:28.384  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/hval.svg
+01-01 23:56:28.385  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/hund.svg
+01-01 23:56:28.385  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/elefant.svg
+01-01 23:56:28.386  6409  6465 D Capacitor: Handling local request: https://localhost/nour/ikon/mor.svg
+01-01 23:56:28.386  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/far.svg
+01-01 23:56:28.387  6409  6465 D Capacitor: Handling local request: https://localhost/nour/ikon/bror.svg
+01-01 23:56:28.387  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/soster.svg
+01-01 23:56:28.415  6409  6463 D Capacitor: Handling local request: https://localhost/nour/ikon/bedstefar.svg
+01-01 23:56:28.423  6409  6463 D Capacitor: Handling local request: https://localhost/nour/ikon/bedstemor.svg
+01-01 23:56:28.423  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ikon/familie.svg
+01-01 23:56:28.424  6409  6457 D Capacitor: Handling local request: https://localhost/nour/font/amiri-arabic-400-normal.woff2
+01-01 23:56:28.425  6409  6458 D Capacitor: Handling local request: https://localhost/nour/ikon/barn.svg
+01-01 23:56:28.468  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:28.479  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972894, pluginId: Nour, methodName: stemmer
+01-01 23:56:28.481  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/tre-2.webp?v=7
+01-01 23:56:28.485  6409  6409 V Capacitor: callback: 25972894, pluginId: Nour, methodName: stemmer, methodData: {}
+01-01 23:56:28.509  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/hadith-0-0.webp?v=7
+01-01 23:56:28.510  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/muhammad-4.webp?v=7
+01-01 23:56:28.514  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/adam-4.webp?v=7
+01-01 23:56:28.514  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:28.519  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972895, pluginId: LocalNotifications, methodName: checkExactNotificationSetting
+01-01 23:56:28.519  6409  6409 V Capacitor: callback: 25972895, pluginId: LocalNotifications, methodName: checkExactNotificationSetting, methodData: {}
+01-01 23:56:28.544   546  1245 D ContentCapturePerUserService: Notified activity assist data for activity: Token{3dc591c ActivityRecord{41bd7dd u0 com.mitnour.app/.MainActivity t14}} without a session Id
+01-01 23:56:33.641  6409  6457 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 23:56:33.774  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: {"exact_alarm":"granted"}
+01-01 23:56:33.787   546  2440 D ContentCapturePerUserService: Notified activity assist data for activity: Token{3dc591c ActivityRecord{41bd7dd u0 com.mitnour.app/.MainActivity t14}} without a session Id
+01-01 23:56:33.791  6409  6541 D ProfileInstaller: Installing profile for com.mitnour.app
+01-01 23:56:34.331  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: {"stemmer":[],"program":"com.google.android.tts"}
+01-01 23:56:40.045  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:40.046  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972896, pluginId: Nour, methodName: removeAllListeners
+01-01 23:56:40.046  6409  6409 V Capacitor: callback: 25972896, pluginId: Nour, methodName: removeAllListeners, methodData: {}
+01-01 23:56:40.158  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:56:40.494  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/adam-2.webp?v=7
+01-01 23:56:40.499  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/hud-f.webp?v=7
+01-01 23:56:40.525  6409  6458 D Capacitor: Handling local request: https://localhost/nour/ill/lut-2.webp?v=7
+01-01 23:56:40.525  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/ibrahim-ild-f.webp?v=7
+01-01 23:56:40.526  6409  6463 D Capacitor: Handling local request: https://localhost/nour/ill/salih-f.webp?v=7
+01-01 23:56:40.538  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/ismail-1.webp?v=7
+01-01 23:56:40.539  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/ishaq-yaqub-1.webp?v=7
+01-01 23:56:40.540  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/yusuf-0.webp?v=7
+01-01 23:56:40.541  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/ayyub-3.webp?v=7
+01-01 23:56:40.543  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/shuayb-1.webp?v=7
+01-01 23:56:40.544  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/musa-kurv-2.webp?v=7
+01-01 23:56:40.545  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/musa-farao-f.webp?v=7
+01-01 23:56:40.545  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/musa-hav-f.webp?v=7
+01-01 23:56:40.561  6409  6458 D Capacitor: Handling local request: https://localhost/nour/ill/sulayman-1.webp?v=7
+01-01 23:56:40.566  6409  6463 D Capacitor: Handling local request: https://localhost/nour/ill/ilyas-f.webp?v=7
+01-01 23:56:40.570  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/yunus-2.webp?v=7
+01-01 23:56:40.571  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/zakariya-3.webp?v=7
+01-01 23:56:40.571  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/hulen-2.webp?v=7
+01-01 23:56:40.571  6409  6456 D Capacitor: Handling local request: https://localhost/nour/ill/luqman-3.webp?v=7
+01-01 23:56:40.572  6409  6464 D Capacitor: Handling local request: https://localhost/nour/ill/elefanten-0.webp?v=7
+01-01 23:56:40.572  6409  6456 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 23:56:40.582  6409  6458 D Capacitor: Handling local request: https://localhost/nour/ill/isa-1.webp?v=7
+01-01 23:56:40.597  6409  6457 D Capacitor: Handling local request: https://localhost/nour/ill/dawud-2.webp?v=7
+01-01 23:56:40.623  6409  6465 D Capacitor: Handling local request: https://localhost/nour/ill/ibrahim-stjerner-1.webp?v=7
+01-01 23:56:44.099  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:44.100  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972897, pluginId: Nour, methodName: skaerm
+01-01 23:56:44.101  6409  6409 V Capacitor: callback: 25972897, pluginId: Nour, methodName: skaerm, methodData: {"taendt":true}
+01-01 23:56:44.572  6441  6466 I chromium: [INFO:audio_latency.cc(167)] audioHardwareBufferSize = 2048
+01-01 23:56:44.586  6409  6465 D Capacitor: Handling local request: https://localhost/nour/film.js?v=27
+01-01 23:56:44.595  6409  6465 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 23:56:44.599  6409  6456 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/laer-nuh-h.mp3?v=18
+01-01 23:56:44.635  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:56:44.641  6409  6462 D com.mitnour.ap: PlayerBase::PlayerBase()
+01-01 23:56:44.654  6409  6456 D Capacitor: Handling local request: https://localhost/nour/laer.js?v=9
+01-01 23:56:44.654  6409  6465 D Capacitor: Handling local request: https://localhost/nour/scener.js?v=6
+01-01 23:56:44.657  6409  6457 D Capacitor: Handling local request: https://localhost/nour/kit.js?v=9
+01-01 23:56:44.721  6409  6464 D Capacitor: Handling local request: https://localhost/nour/three.min.js
+01-01 23:56:44.740  6409  6462 D com.mitnour.ap: PlayerBase::PlayerBase()
+01-01 23:56:45.132   546  2440 I MediaFocusControl: requestAudioFocus() from uid/pid 10145/6409 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@2a09d3eorg.chromium.content.browser.AudioFocusDelegate@a40079f callingPack=com.mitnour.app req=1 flags=0x0 sdk=36
+01-01 23:56:45.455  6409  6464 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-1.mp3?v=18
+01-01 23:56:45.456  6409  6465 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-1x1.mp3?v=18
+01-01 23:56:45.457  6409  6457 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-2.mp3?v=18
+01-01 23:56:45.457  6409  6465 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-2x1.mp3?v=18
+01-01 23:56:45.470  6409  6463 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-3.mp3?v=18
+01-01 23:56:45.471  6409  6463 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-3x1.mp3?v=18
+01-01 23:56:45.471  6409  6458 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-4.mp3?v=18
+01-01 23:56:45.472  6409  6465 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-4x1.mp3?v=18
+01-01 23:56:45.493  6409  6465 D Capacitor: Handling local request: https://localhost/cases/nour-lyd/historie-nuh-5.mp3?v=18
+01-01 23:56:47.874   546   596 I ActivityManager: Start proc 6717:com.google.android.webview:webview_service/u0a108 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 23:56:49.652  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:49.655  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972898, pluginId: Nour, methodName: lyd
+01-01 23:56:49.656  6409  6409 V Capacitor: callback: 25972898, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":0,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:56:50.441  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:56:50.442  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:56:50.447  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972899, pluginId: Nour, methodName: lyd
+01-01 23:56:50.452  6409  6409 V Capacitor: callback: 25972899, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":0.075165,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:56:50.490   546   883 D MediaSessionService: Media button session is changed to com.mitnour.app/Mit Nour (userId=0)
+01-01 23:56:50.492  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:56:50.513   805   805 I MediaPlayerList: Adding wrapped media player: com.mitnour.app at key: 1
+01-01 23:56:50.513   805   805 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.mitnour.app
+01-01 23:56:50.531   805   805 D MediaPlayerList: setActivePlayer(): setting player to com.mitnour.app
+01-01 23:56:50.534   805   805 D MediaPlayerList: onActiveSessionsChanged: controller: com.mitnour.app
+01-01 23:56:50.534   805   805 D MediaPlayerList: Already have a controller for the player: com.mitnour.app, updating instead
+01-01 23:56:50.587   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:56:50.588   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:56:50.611   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:56:50.613   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=94, buffered position=0, speed=1.0, updated=134230, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:56:50.613   811   811 D MediaResumeListener: Checking for service component for com.mitnour.app
+01-01 23:56:50.749   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=75, buffered position=0, speed=1.0, updated=134354, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:56:50.770   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:56:50.770   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:56:50.770   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:56:50.780   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=75, buffered position=0, speed=1.0, updated=134354, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:56:50.784   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:56:50.806   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:56:54.290  6409  6465 D Capacitor: Handling local request: https://localhost/nour/icon-192.png?v=2
+01-01 23:56:55.929  6409  6409 D Capacitor: App paused
+01-01 23:56:56.889  6409  6409 D Capacitor: App stopped
+01-01 23:56:56.893  6409  6409 D Capacitor: Saving instance state!
+01-01 23:57:51.039   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:51.040   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=75, buffered position=0, speed=1.0, updated=194655, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:51.040   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=75, buffered position=0, speed=1.0, updated=194655, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:51.040   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:51.047   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:51.048   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:51.052   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:57:51.129  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:57:51.130  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972900, pluginId: Nour, methodName: lyd
+01-01 23:57:51.131  6409  6409 V Capacitor: callback: 25972900, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":false,"tid":61.103235,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:57:51.133   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=2, position=61103, buffered position=0, speed=0.0, updated=194750, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:51.133   811   811 V MediaTimeout: schedule timeout for 0|com.mitnour.app|71|null|10145
+01-01 23:57:51.133   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:51.134   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=2, position=61103, buffered position=0, speed=0.0, updated=194750, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:51.134   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:51.137  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:57:51.139   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:51.139   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:51.141   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:57:54.581   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=2, position=61103, buffered position=0, speed=0.0, updated=198197, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:54.581   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:54.582   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=2, position=61103, buffered position=0, speed=0.0, updated=198197, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:54.582   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:54.585   546  2022 I MediaFocusControl: requestAudioFocus() from uid/pid 10145/6409 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@2a09d3eorg.chromium.content.browser.AudioFocusDelegate@a40079f callingPack=com.mitnour.app req=1 flags=0x0 sdk=36
+01-01 23:57:54.586   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:54.586   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:54.589   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:57:54.665  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:57:54.666  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972901, pluginId: Nour, methodName: lyd
+01-01 23:57:54.666  6409  6409 V Capacitor: callback: 25972901, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":61.154781,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:57:54.668   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=61154, buffered position=0, speed=1.0, updated=198286, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:54.669   811   811 V MediaTimeout: media timeout cancelled for  0|com.mitnour.app|71|null|10145, reason: playback started - PlaybackState {state=3, position=61154, buffered position=0, speed=1.0, updated=198286, actions=567, custom actions=[], active item id=-1, error=null}, 0|com.mitnour.app|71|null|10145
+01-01 23:57:54.669   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:54.669   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=61154, buffered position=0, speed=1.0, updated=198286, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:54.669   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:54.673  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:57:54.690   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:54.691   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:54.692   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:57:55.106   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:55.106   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=61154, buffered position=0, speed=1.0, updated=198722, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:55.107   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=61154, buffered position=0, speed=1.0, updated=198722, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:55.107   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:55.110   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:55.110   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:55.114   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app
+01-01 23:57:55.192  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 342 - Msg: [object Object]
+01-01 23:57:55.193  6409  6409 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25972902, pluginId: Nour, methodName: lyd
+01-01 23:57:55.194  6409  6409 V Capacitor: callback: 25972902, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":69.375763,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:57:55.195   811   811 V MediaTimeout: processState 0|com.mitnour.app|71|null|10145: PlaybackState {state=3, position=69375, buffered position=0, speed=1.0, updated=198812, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:55.196   805   805 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-01 23:57:55.196   805   805 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=69375, buffered position=0, speed=1.0, updated=198812, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:57:55.197   805   805 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-01 23:57:55.199  6409  6409 I Capacitor/Console: File: https://localhost/ - Line 326 - Msg: undefined
+01-01 23:57:55.200   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:55.200   811   811 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mitnour.app|71|null|10145
+01-01 23:57:55.202   811   886 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.mitnour.app

@@ -1,0 +1,56 @@
+01-01 23:55:48.819  2001  2001 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.mitnour.app. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 23:55:48.819  1777  1777 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) }
+01-01 23:55:48.821   527  1795 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 23:55:48.821   527   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 23:55:48.821   527   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 23:55:48.821   527   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 23:55:48.822   740   740 D AvrcpMediaPlayerList: Name of package changed: com.mitnour.app
+01-01 23:55:48.826   527   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 23:55:48.826   527   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+01-01 23:55:48.844  1221  5894 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 23:55:48.852  1221  5902 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 23:55:48.875  1438  5897 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mitnour.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-01 23:55:48.885  1438  5897 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://-i3zrb3FQs1towY0nrwcq_kAcGqpdW3ECKxbi4mzVJ3Bj9I5dKIV9_MYb1fAYZnv22nlmyg81qsgFij7XDFVjg==@com.mitnour.app/ was not found. Marking affiliation data as stale...
+01-01 23:55:49.077  5974  5974 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 23:55:49.082  5974  5974 I AndroidRuntime: Using default boot image
+01-01 23:55:49.082  5974  5974 I AndroidRuntime: Leaving lock profiling enabled
+01-01 23:55:49.153  5974  5974 D AndroidRuntime: Calling main entry com.android.commands.svc.Svc
+01-01 23:55:49.155  5974  5974 D AndroidRuntime: Shutting down VM
+01-01 23:55:49.614  6002  6002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 23:55:49.615  6002  6002 I AndroidRuntime: Using default boot image
+01-01 23:55:49.615  6002  6002 I AndroidRuntime: Leaving lock profiling enabled
+01-01 23:55:49.666  6002  6002 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 23:55:49.673  6002  6002 D AndroidRuntime: Shutting down VM
+01-01 23:55:50.212   527  1836 I ActivityManager: Force stopping com.mitnour.app appid=10167 user=0: from pid 6022
+01-01 23:55:50.226   527  1836 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mitnour.app/.MainActivity} from uid 0
+01-01 23:55:50.276   527   573 I ActivityManager: Start proc 6034:com.mitnour.app/u0a167 for pre-top-activity {com.mitnour.app/com.mitnour.app.MainActivity}
+01-01 23:55:50.296  6034  6034 I com.mitnour.ap: Late-enabling -Xcheck:jni
+01-01 23:55:50.315  6034  6034 I com.mitnour.ap: Unquickening 12 vdex files!
+01-01 23:55:50.319  6034  6034 W com.mitnour.ap: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 23:55:50.344  6034  6034 I com.mitnour.ap: The ClassLoaderContext is a special shared library.
+01-01 23:55:50.774  6034  6034 W com.mitnour.ap: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (greylist, reflection, allowed)
+01-01 23:55:50.799  6034  6034 I com.mitnour.ap: The ClassLoaderContext is a special shared library.
+01-01 23:55:50.851  6034  6034 I com.mitnour.ap: The ClassLoaderContext is a special shared library.
+01-01 23:55:50.910   527   573 I ActivityManager: Start proc 6065:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 23:55:50.945  6034  6034 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.mitnour.app/cache/WebView/Crashpad: No such file or directory (2)
+01-01 23:55:50.949  6034  6034 I TetheringManager: registerTetheringEventCallback:com.mitnour.app
+01-01 23:55:50.950   527   573 I ActivityManager: Start proc 6096:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.mitnour.app/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 23:55:50.954  6034  6103 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+01-01 23:55:50.977  6034  6034 D Capacitor: Starting BridgeActivity
+01-01 23:55:50.988  6034  6034 D Capacitor: Registering plugin instance: CapacitorCookies
+01-01 23:55:50.990  6034  6034 D Capacitor: Registering plugin instance: WebView
+01-01 23:55:50.991  6034  6034 D Capacitor: Registering plugin instance: CapacitorHttp
+01-01 23:55:50.992  6034  6034 D Capacitor: Registering plugin instance: SystemBars
+01-01 23:55:50.994  6034  6034 D Capacitor: Registering plugin instance: Nour
+01-01 23:55:50.996  6034  6034 D Capacitor: Registering plugin instance: LocalNotifications
+01-01 23:55:51.009  6034  6034 W Capacitor: Unable to read file at path public/plugins
+01-01 23:55:51.009  6034  6034 W Capacitor: Display Features polyfill not installed: this WebView does not support document start scripts
+01-01 23:55:51.010  6034  6034 D Capacitor: Loading app at https://localhost
+01-01 23:55:51.012  6034  6034 E Capacitor: System WebView is not supported
+01-01 23:55:51.013  6034  6097 W com.mitnour.ap: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
+01-01 23:55:51.037  6034  6034 D Capacitor: App started
+01-01 23:55:51.038  6034  6034 D Capacitor: App resumed
+01-01 23:55:51.252   527   571 D ArtManagerInternalImpl: /data/misc/iorapd/com.mitnour.app/1/com.mitnour.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 23:55:51.253   527   571 I ActivityTaskManager: Displayed com.mitnour.app/.MainActivity: +1s14ms
+01-01 23:55:51.350  6034  6099 D Capacitor: Handling local request: https://localhost/app/gammel.html
+01-01 23:55:51.653  6034  6099 D Capacitor: Handling local request: https://localhost/favicon.ico

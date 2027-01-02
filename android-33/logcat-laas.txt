@@ -1,0 +1,55 @@
+01-02 00:24:06.331  7527  7527 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:06.396  7547  7547 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:06.465  7567  7567 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:09.600  7602  7602 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:09.667  7622  7622 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:11.286  7655  7655 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:11.367  7675  7675 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:14.041  7695  7695 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:14.124  7714  7714 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:14.182  7734  7734 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.382  7770  7770 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.447  7790  7790 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.508  7809  7809 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.567  7828  7828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.622  7847  7847 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:15.675  7866  7866 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:17.565  7906  7906 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:17.641  7925  7925 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:20.481  7946  7946 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:20.554  7966  7966 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 00:24:45.578   514  1181 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=199240000000, downTime=199240000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:45.578   514  1181 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+01-02 00:24:45.580   514  1181 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=199240000000, downTime=199240000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:45.580   514  1181 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+01-02 00:24:45.664  6117  6117 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 00:24:45.665  6117  6117 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 41832549, pluginId: Nour, methodName: lyd
+01-02 00:24:45.665  6117  6117 V Capacitor: callback: 41832549, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":false,"tid":60.174002,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-02 00:24:45.668  1040  1040 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-02 00:24:45.668  1040  1040 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=2, position=60174, buffered position=0, speed=0.0, updated=199329, actions=567, custom actions=[], active item id=-1, error=null}
+01-02 00:24:45.668  1040  1040 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-02 00:24:45.671  6117  6117 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 00:24:49.190   514  2174 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=202852000000, downTime=202852000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:49.193   514  2174 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_PLAY [WIU] [FGS]
+01-02 00:24:49.193   514  2174 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=202852000000, downTime=202852000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:49.193   514  2174 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_PLAY [WIU] [FGS]
+01-02 00:24:49.202   514  2176 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/6117 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@a221a46org.chromium.content.browser.AudioFocusDelegate@caab407 callingPack=com.mitnour.app req=1 flags=0x0 sdk=36
+01-02 00:24:49.284  6117  6117 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 00:24:49.286  6117  6117 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 41832550, pluginId: Nour, methodName: lyd
+01-02 00:24:49.286  6117  6117 V Capacitor: callback: 41832550, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":60.204591,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-02 00:24:49.289   514  1164 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:49.304  1040  1040 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-02 00:24:49.306  1040  1040 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=60204, buffered position=0, speed=1.0, updated=202951, actions=567, custom actions=[], active item id=-1, error=null}
+01-02 00:24:49.307  1040  1040 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-02 00:24:49.317  6117  6117 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 00:24:50.305   514  2176 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=203967000000, downTime=203967000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:50.306   514  2176 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_NEXT [WIU] [FGS]
+01-02 00:24:50.306   514  2176 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=203967000000, downTime=203967000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour (userId=0)
+01-02 00:24:50.306   514  2176 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_NEXT [WIU] [FGS]
+01-02 00:24:50.406  6117  6117 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 00:24:50.407  6117  6117 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 41832551, pluginId: Nour, methodName: lyd
+01-02 00:24:50.410  6117  6117 V Capacitor: callback: 41832551, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":69.382552,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-02 00:24:50.427  1040  1040 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mitnour.app
+01-02 00:24:50.428  1040  1040 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app : PlaybackState {state=3, position=69382, buffered position=0, speed=1.0, updated=204085, actions=567, custom actions=[], active item id=-1, error=null}
+01-02 00:24:50.428  1040  1040 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mitnour.app tried to update with no new data
+01-02 00:24:50.435  6117  6117 I Capacitor/Console: File:  - Line 323 - Msg: undefined

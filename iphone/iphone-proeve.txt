@@ -1,0 +1,58 @@
+TRIN 23:39:59 iPhone starter
+TELEFON iPhone 17 iOS (26, 5)
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 8E4C741C-6601-4350-9448-2B870516A020 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-1-forside.png
+PRØVE OK   mp3 200 16128
+PRØVE OK   json 200
+PRØVE OK   pakke 404
+PRØVE OK   lyd-da ok 3.5 s (hørt efter 1.8 s), spor ja ved 35.7 s
+PRØVE OK   lyd-en ok 3.3 s (hørt efter 1.2 s), spor ja ved 37.9 s
+PRØVE OK   lyd-ar ok 3.7 s (hørt efter 1.2 s), spor ja ved 41.3 s
+PRØVE OK   vaagen ok
+PRØVE OK   sted 56.17,10.22 ±3924
+PRØVE OK   lov granted
+PRØVE OK   sider ok
+PRØVE OK   koranen ok 4|0|0|Say, "He is Allāh, [who is] On
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 8E4C741C-6601-4350-9448-2B870516A020 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-sprog-ar.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 8E4C741C-6601-4350-9448-2B870516A020 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-sprog-en.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 8E4C741C-6601-4350-9448-2B870516A020 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-sprog-tr.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 8E4C741C-6601-4350-9448-2B870516A020 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-film-ar.png
+TRIN 23:47:08 rigtige tryk og låst telefon
+PRØVE OK   stemmen fortæller
+Test Case '-[Proeve.Proeve test1Laast]' passed (124.758 seconds).
+PRØVE OK   telefonen spørger om placering
+PRØVE OK   bønnetider efter placeringen
+Test Case '-[Proeve.Proeve test2Placering]' passed (18.880 seconds).
+PRØVE OK   telefonen spørger om beskeder
+PRØVE OK   påmindelser er lagt på telefonen
+Test Case '-[Proeve.Proeve test3Paamindelser]' passed (14.667 seconds).
+PRØVE OK   linket åbner i Safari efter forældrelåsen
+Test Case '-[Proeve.Proeve test4Laas]' passed (22.346 seconds).
+PRØVE UVIST simulatoren viser slet ikke knapper på låseskærmen, heller ikke for Apples egen afspiller. Skal ses på en rigtig iPhone
+Test Case '-[Proeve.Proeve test5Kontrol]' passed (40.056 seconds).
+** TEST SUCCEEDED **
+PRØVE OK   stemmen fortsætter med låst telefon i 56 s: fortalt 85 s på 85 s og historien blev fortalt færdig | før (1, 12.9) | sidst (3, 98.3, 'skjult')
+TRIN 23:51:34 iPad
+TELEFON iPad Pro 13-inch (M5) iOS (26, 5)
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 31AFF902-B4B5-4C09-8370-9029D8AFF490 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/wasla-site/wasla-site/ud/i-ipad-forside.png
+2027-01-02 00:10:50.784 simctl[24402:89346] Logging connection interrupted: <OS_xpc_error: <dictionary: 0x1efad9f18> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1efada080> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}>
+2027-01-02 00:10:50.786 simctl[24402:88467] CoreSimulatorService connection interrupted.  Resubscribing to notifications.
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3CB52833-CA02-43B1-A389-2E9180FEBDCC (screenID: 1, name: LCD)
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+The operation couldn’t be completed. Timeout waiting for screen surfaces
+Timeout waiting for screen surfaces
+TRIN 00:11:57 færdig

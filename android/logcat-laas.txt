@@ -1,0 +1,50 @@
+01-01 23:44:12.968   672  2130 I MR2ServiceImpl: registerManager | callerUid: 1000, callerPid: 1343, callerPackage: com.android.settings, targetPackageName: com.mitnour.app, targetUserId: UserHandle{0}, hasMediaRoutingControl: true
+01-01 23:44:12.975   672  2284 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: com.mitnour.app, scanningState: SCREEN_ON_ONLY
+01-01 23:44:13.004   672  2127 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: com.mitnour.app, scanningState: NOT_SCANNING
+01-01 23:44:13.065  5091  5189 W chromium: [0101/234413.065289:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-01 23:44:13.065  5091  5189 W chromium: 
+01-01 23:44:13.236   672  1233 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: com.mitnour.app, scanningState: SCREEN_ON_ONLY
+01-01 23:44:14.699   672  2344 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: com.mitnour.app, scanningState: NOT_SCANNING
+01-01 23:44:32.928   672  2103 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=220657000000, downTime=220657000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:32.928   672  2103 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+01-01 23:44:32.929   672  2103 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=220657000000, downTime=220657000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:32.929   672  2103 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+01-01 23:44:32.933   672  2103 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 23:44:32.933   672  2103 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 23:44:33.012  4352  4352 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 23:44:33.013  4352  4352 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 7665718, pluginId: Nour, methodName: lyd
+01-01 23:44:33.013  4352  4352 V Capacitor: callback: 7665718, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":false,"tid":59.763766,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:44:33.015   672  2103 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/6 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=59763, buffered position=0, speed=0.0, updated=220744, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:44:33.016  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:33.016  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:33.020  4352  4352 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 23:44:33.222  1355  1355 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 23:44:36.478   672  1232 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=224208000000, downTime=224208000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:36.478   672  1232 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_PLAY [WIU] [FGS]
+01-01 23:44:36.479   672  1232 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=224208000000, downTime=224208000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:36.479   672  1232 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_PLAY [WIU] [FGS]
+01-01 23:44:36.484   672  2124 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 23:44:36.485   672  2124 E AppOps  : attributionTag  not declared in manifest of com.mitnour.app
+01-01 23:44:36.486   672  2103 W AppOps  : Noting op not finished: uid 10216 pkg com.mitnour.app code 154 startTime of in progress event=1798847076485
+01-01 23:44:36.487   672  2103 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/4352 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@49a7c5aorg.chromium.content.browser.AudioFocusDelegate@f468e8b callingPack=com.mitnour.app req=1 flags=0x0 sdk=36
+01-01 23:44:36.561  4352  4352 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 23:44:36.562  4352  4352 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 7665719, pluginId: Nour, methodName: lyd
+01-01 23:44:36.562  4352  4352 V Capacitor: callback: 7665719, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":59.838565,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:44:36.564   672  2103 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:36.564   672  2103 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/6 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=59838, buffered position=0, speed=1.0, updated=224293, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:44:36.567  4352  4352 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 23:44:36.570  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:36.571  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:36.771  1355  1355 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
+01-01 23:44:38.009   672  2103 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=225738000000, downTime=225738000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:38.009   672  2103 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_NEXT [WIU] [FGS]
+01-01 23:44:38.009   672  2103 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=225738000000, downTime=225738000000, deviceId=-1, source=0x101, displayId=-1 } to com.mitnour.app/Mit Nour/6 (userId=0)
+01-01 23:44:38.009   672  2103 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:com.mitnour.app reason:action=ACTION_UP;code=KEYCODE_MEDIA_NEXT [WIU] [FGS]
+01-01 23:44:38.093  4352  4352 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-01 23:44:38.094  4352  4352 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 7665720, pluginId: Nour, methodName: lyd
+01-01 23:44:38.094  4352  4352 V Capacitor: callback: 7665720, pluginId: Nour, methodName: lyd, methodData: {"titel":"Nuh (AS) og den store båd","under":"Mit Nour","billede":"\/nour\/ill\/nuh-3.webp","spiller":true,"tid":69.386505,"laengde":86.64,"fart":1,"knapper":"play,pause,previoustrack,nexttrack"}
+01-01 23:44:38.096   672  1232 D MediaSessionService: onSessionPlaybackStateChanged: record=com.mitnour.app/Mit Nour/6 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=69386, buffered position=0, speed=1.0, updated=225826, actions=567, custom actions=[], active item id=-1, error=null}
+01-01 23:44:38.097  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:38.099  1260  1260 W MediaPlayerWrapper: onMetadataChanged(): com.mitnour.app tried to update with no new data
+01-01 23:44:38.100  4352  4352 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-01 23:44:38.304  1355  1355 I NotificationListener: received notification removed event - com.mitnour.app#UserHandle{0},category=-1
